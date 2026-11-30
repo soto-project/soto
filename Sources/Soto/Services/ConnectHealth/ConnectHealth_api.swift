@@ -111,6 +111,44 @@ public struct ConnectHealth: AWSService {
         return try await self.activateSubscription(input, logger: logger)
     }
 
+    /// Creates a Dataset in a Domain and starts building it. A new dataset has the status CREATING. When it's ready to use, its status changes to ACTIVE, or to CREATE_FAILED if it fails to build. To check the status, call GetDataset. This operation is idempotent: if you retry a request with the same clientToken, it returns the dataset that the first request created. For a medical coding dataset, Amazon Connect Health uses the coded examples that are in the s3InputPath when you create the dataset, and writes evaluation scores to the s3OutputPath. Later changes to the s3InputPath don't change the dataset. To use this operation, you must have s3:GetObject and s3:ListBucket permissions for the input location and s3:PutObject permission for the output location, and kms:Decrypt and kms:GenerateDataKey permissions if you encrypt the locations with an AWS KMS key. Datasets are in preview release and are subject to change.
+    @Sendable
+    @inlinable
+    public func createDataset(_ input: CreateDatasetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDatasetOutput {
+        try await self.client.execute(
+            operation: "CreateDataset", 
+            path: "/domains/{domainId}/datasets", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a Dataset in a Domain and starts building it. A new dataset has the status CREATING. When it's ready to use, its status changes to ACTIVE, or to CREATE_FAILED if it fails to build. To check the status, call GetDataset. This operation is idempotent: if you retry a request with the same clientToken, it returns the dataset that the first request created. For a medical coding dataset, Amazon Connect Health uses the coded examples that are in the s3InputPath when you create the dataset, and writes evaluation scores to the s3OutputPath. Later changes to the s3InputPath don't change the dataset. To use this operation, you must have s3:GetObject and s3:ListBucket permissions for the input location and s3:PutObject permission for the output location, and kms:Decrypt and kms:GenerateDataKey permissions if you encrypt the locations with an AWS KMS key. Datasets are in preview release and are subject to change.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the operation returns the dataset that the first request created. If you reuse a clientToken with different parameters, the request fails with ConflictException. Use a new clientToken for a request with different parameters.
+    ///   - config: The configuration of the dataset. The member that you set determines the dataset type. You can't change the configuration after you create the dataset.
+    ///   - domainId: The unique identifier of the parent Domain.
+    ///   - name: A name for the dataset.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createDataset(
+        clientToken: String? = CreateDatasetInput.idempotencyToken(),
+        config: DatasetConfig,
+        domainId: String,
+        name: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateDatasetOutput {
+        let input = CreateDatasetInput(
+            clientToken: clientToken, 
+            config: config, 
+            domainId: domainId, 
+            name: name
+        )
+        return try await self.createDataset(input, logger: logger)
+    }
+
     /// Creates a new Domain for managing HealthAgent resources.
     @Sendable
     @inlinable
@@ -210,6 +248,38 @@ public struct ConnectHealth: AWSService {
         return try await self.deactivateSubscription(input, logger: logger)
     }
 
+    /// Starts deleting a Dataset and the resources that Amazon Connect Health built for it. You can delete a dataset whose status is ACTIVE, CREATE_FAILED, or DELETE_FAILED. The dataset moves to DELETING, and then to DELETED. If the delete fails, the dataset moves to DELETE_FAILED, and you can call DeleteDataset again. Medical coding jobs that already use the dataset finish. Amazon Connect Health rejects new requests that specify the dataset. Datasets are in preview release and are subject to change.
+    @Sendable
+    @inlinable
+    public func deleteDataset(_ input: DeleteDatasetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatasetOutput {
+        try await self.client.execute(
+            operation: "DeleteDataset", 
+            path: "/domains/{domainId}/datasets/{datasetId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts deleting a Dataset and the resources that Amazon Connect Health built for it. You can delete a dataset whose status is ACTIVE, CREATE_FAILED, or DELETE_FAILED. The dataset moves to DELETING, and then to DELETED. If the delete fails, the dataset moves to DELETE_FAILED, and you can call DeleteDataset again. Medical coding jobs that already use the dataset finish. Amazon Connect Health rejects new requests that specify the dataset. Datasets are in preview release and are subject to change.
+    ///
+    /// Parameters:
+    ///   - datasetId: The unique identifier of the dataset to delete.
+    ///   - domainId: The unique identifier of the parent Domain.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteDataset(
+        datasetId: String,
+        domainId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteDatasetOutput {
+        let input = DeleteDatasetInput(
+            datasetId: datasetId, 
+            domainId: domainId
+        )
+        return try await self.deleteDataset(input, logger: logger)
+    }
+
     /// Deletes a Domain and all associated resources.
     @Sendable
     @inlinable
@@ -239,6 +309,38 @@ public struct ConnectHealth: AWSService {
         return try await self.deleteDomain(input, logger: logger)
     }
 
+    /// Retrieves information about a Dataset, including its status and, after it is built, its results. A dataset whose status is DELETED returns ResourceNotFoundException. Datasets are in preview release and are subject to change.
+    @Sendable
+    @inlinable
+    public func getDataset(_ input: GetDatasetInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatasetOutput {
+        try await self.client.execute(
+            operation: "GetDataset", 
+            path: "/domains/{domainId}/datasets/{datasetId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves information about a Dataset, including its status and, after it is built, its results. A dataset whose status is DELETED returns ResourceNotFoundException. Datasets are in preview release and are subject to change.
+    ///
+    /// Parameters:
+    ///   - datasetId: The unique identifier of the dataset.
+    ///   - domainId: The unique identifier of the parent Domain.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getDataset(
+        datasetId: String,
+        domainId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetDatasetOutput {
+        let input = GetDatasetInput(
+            datasetId: datasetId, 
+            domainId: domainId
+        )
+        return try await self.getDataset(input, logger: logger)
+    }
+
     /// Retrieves information about a Domain.
     @Sendable
     @inlinable
@@ -266,6 +368,39 @@ public struct ConnectHealth: AWSService {
             domainId: domainId
         )
         return try await self.getDomain(input, logger: logger)
+    }
+
+    /// Retrieves information about a medical coding job, including its status and, when it succeeds, the location of its results. Medical coding jobs are in preview release and are subject to change.
+    @Sendable
+    @inlinable
+    public func getMedicalCodingJob(_ input: GetMedicalCodingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMedicalCodingJobResponse {
+        try await self.client.execute(
+            operation: "GetMedicalCodingJob", 
+            path: "/domain/{domainId}/medical-coding-job/{jobId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            hostPrefix: "runtime.", 
+            logger: logger
+        )
+    }
+    /// Retrieves information about a medical coding job, including its status and, when it succeeds, the location of its results. Medical coding jobs are in preview release and are subject to change.
+    ///
+    /// Parameters:
+    ///   - domainId: The unique identifier of the parent Domain.
+    ///   - jobId: The unique identifier of the medical coding job.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getMedicalCodingJob(
+        domainId: String,
+        jobId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetMedicalCodingJobResponse {
+        let input = GetMedicalCodingJobRequest(
+            domainId: domainId, 
+            jobId: jobId
+        )
+        return try await self.getMedicalCodingJob(input, logger: logger)
     }
 
     /// Retrieves details about an existing Medical Scribe listening session
@@ -369,6 +504,44 @@ public struct ConnectHealth: AWSService {
         return try await self.getSubscription(input, logger: logger)
     }
 
+    /// Lists the Datasets in a Domain. You can list only the datasets of one type. The operation doesn't return datasets whose status is DELETED, and the order of the results isn't specified. We recommend using pagination to ensure that the operation returns quickly and successfully. Datasets are in preview release and are subject to change.
+    @Sendable
+    @inlinable
+    public func listDatasets(_ input: ListDatasetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetsOutput {
+        try await self.client.execute(
+            operation: "ListDatasets", 
+            path: "/domains/{domainId}/datasets", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the Datasets in a Domain. You can list only the datasets of one type. The operation doesn't return datasets whose status is DELETED, and the order of the results isn't specified. We recommend using pagination to ensure that the operation returns quickly and successfully. Datasets are in preview release and are subject to change.
+    ///
+    /// Parameters:
+    ///   - domainId: The unique identifier of the parent Domain.
+    ///   - maxResults: The maximum number of datasets to return in one page. The default is 100.
+    ///   - nextToken: The token for the next page of results, from a previous ListDatasets response. If you don't specify a value, the operation returns the first page of results.
+    ///   - type: Returns only datasets of this type.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listDatasets(
+        domainId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        type: DatasetType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListDatasetsOutput {
+        let input = ListDatasetsInput(
+            domainId: domainId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            type: type
+        )
+        return try await self.listDatasets(input, logger: logger)
+    }
+
     /// Lists Domains for a given account.
     @Sendable
     @inlinable
@@ -466,6 +639,54 @@ public struct ConnectHealth: AWSService {
             resourceArn: resourceArn
         )
         return try await self.listTagsForResource(input, logger: logger)
+    }
+
+    /// Starts an asynchronous job that generates medical codes (ICD-10 and CPT) for clinical text. Call GetMedicalCodingJob to check the status of the job. When the job succeeds, Amazon Connect Health writes the results to the output Amazon S3 location. To tailor the codes to your organization, specify an ACTIVE medical coding dataset in the Domain. If you don't specify a dataset, the job uses the general medical coding knowledge base. Medical coding jobs are in preview release and are subject to change.
+    @Sendable
+    @inlinable
+    public func startMedicalCodingJob(_ input: StartMedicalCodingJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMedicalCodingJobResponse {
+        try await self.client.execute(
+            operation: "StartMedicalCodingJob", 
+            path: "/domain/{domainId}/medical-coding-job", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            hostPrefix: "runtime.", 
+            logger: logger
+        )
+    }
+    /// Starts an asynchronous job that generates medical codes (ICD-10 and CPT) for clinical text. Call GetMedicalCodingJob to check the status of the job. When the job succeeds, Amazon Connect Health writes the results to the output Amazon S3 location. To tailor the codes to your organization, specify an ACTIVE medical coding dataset in the Domain. If you don't specify a dataset, the job uses the general medical coding knowledge base. Medical coding jobs are in preview release and are subject to change.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - datasetId: The unique identifier of an ACTIVE medical coding dataset in the Domain to code against. If you don't specify a dataset, the job uses the general medical coding knowledge base.
+    ///   - domainId: The unique identifier of the parent Domain.
+    ///   - encounterContext: Encounter context for the job. Providing this information can improve the accuracy of the medical codes.
+    ///   - outputDataConfig: The output configuration for the job.
+    ///   - patientContext: Patient context for the job. Providing this information can improve the accuracy of the medical codes.
+    ///   - text: The clinical text to generate medical codes for, such as a clinical note.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startMedicalCodingJob(
+        clientToken: String? = StartMedicalCodingJobRequest.idempotencyToken(),
+        datasetId: String? = nil,
+        domainId: String,
+        encounterContext: MedicalCodesEncounterContext? = nil,
+        outputDataConfig: MedicalCodingOutputDataConfig,
+        patientContext: MedicalCodesPatientContext? = nil,
+        text: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartMedicalCodingJobResponse {
+        let input = StartMedicalCodingJobRequest(
+            clientToken: clientToken, 
+            datasetId: datasetId, 
+            domainId: domainId, 
+            encounterContext: encounterContext, 
+            outputDataConfig: outputDataConfig, 
+            patientContext: patientContext, 
+            text: text
+        )
+        return try await self.startMedicalCodingJob(input, logger: logger)
     }
 
     /// Starts a new Medical Scribe listening session for real-time audio transcription
@@ -567,6 +788,57 @@ public struct ConnectHealth: AWSService {
         return try await self.startPatientInsightsJob(input, logger: logger)
     }
 
+    /// Submits feedback on a clinical document or a set of medical codes that Amazon Connect Health generated.
+    @Sendable
+    @inlinable
+    public func submitFeedback(_ input: SubmitFeedbackRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SubmitFeedbackResponse {
+        try await self.client.execute(
+            operation: "SubmitFeedback", 
+            path: "/domain/{domainId}/feedback", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            hostPrefix: "runtime.", 
+            logger: logger
+        )
+    }
+    /// Submits feedback on a clinical document or a set of medical codes that Amazon Connect Health generated.
+    ///
+    /// Parameters:
+    ///   - artifactSourceId: The identifier of the artifact source. For a clinical document, this is the session ID. For a set of medical codes, this is the medical coding job ID.
+    ///   - artifactType: The type of artifact that you submit feedback for. The following values are valid:   CLINICAL_DOC is the clinical document generated for an ambient documentation session.   MEDICAL_CODES is the set of medical codes generated by a medical coding job.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+    ///   - comments: Optional comments about the feedback.
+    ///   - domainId: The unique identifier of the parent Domain.
+    ///   - generatedArtifactS3Uri: The Amazon S3 URI of the clinical document or set of medical codes that Amazon Connect Health generated.
+    ///   - signedArtifactS3Uri: The Amazon Simple Storage Service (Amazon S3) URI of the final artifact that the clinician signed.
+    ///   - subscriptionId: The unique identifier of the Subscription.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func submitFeedback(
+        artifactSourceId: String,
+        artifactType: FeedbackArtifactType,
+        clientToken: String? = SubmitFeedbackRequest.idempotencyToken(),
+        comments: String? = nil,
+        domainId: String,
+        generatedArtifactS3Uri: String? = nil,
+        signedArtifactS3Uri: String,
+        subscriptionId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SubmitFeedbackResponse {
+        let input = SubmitFeedbackRequest(
+            artifactSourceId: artifactSourceId, 
+            artifactType: artifactType, 
+            clientToken: clientToken, 
+            comments: comments, 
+            domainId: domainId, 
+            generatedArtifactS3Uri: generatedArtifactS3Uri, 
+            signedArtifactS3Uri: signedArtifactS3Uri, 
+            subscriptionId: subscriptionId
+        )
+        return try await self.submitFeedback(input, logger: logger)
+    }
+
     /// Associates the specified tags with the specified resource
     @Sendable
     @inlinable
@@ -635,7 +907,7 @@ public struct ConnectHealth: AWSService {
 extension ConnectHealth {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: ConnectHealth, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -645,6 +917,46 @@ extension ConnectHealth {
 
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ConnectHealth {
+    /// Return PaginatorSequence for operation ``listDatasets(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDatasetsPaginator(
+        _ input: ListDatasetsInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListDatasetsInput, ListDatasetsOutput> {
+        return .init(
+            input: input,
+            command: self.listDatasets,
+            inputKey: \ListDatasetsInput.nextToken,
+            outputKey: \ListDatasetsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listDatasets(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - domainId: The unique identifier of the parent Domain.
+    ///   - maxResults: The maximum number of datasets to return in one page. The default is 100.
+    ///   - type: Returns only datasets of this type.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDatasetsPaginator(
+        domainId: String,
+        maxResults: Int? = nil,
+        type: DatasetType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListDatasetsInput, ListDatasetsOutput> {
+        let input = ListDatasetsInput(
+            domainId: domainId, 
+            maxResults: maxResults, 
+            type: type
+        )
+        return self.listDatasetsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listDomains(_:logger:)``.
     ///
     /// - Parameters:
@@ -717,6 +1029,18 @@ extension ConnectHealth {
             maxResults: maxResults
         )
         return self.listSubscriptionsPaginator(input, logger: logger)
+    }
+}
+
+extension ConnectHealth.ListDatasetsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ConnectHealth.ListDatasetsInput {
+        return .init(
+            domainId: self.domainId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            type: self.type
+        )
     }
 }
 

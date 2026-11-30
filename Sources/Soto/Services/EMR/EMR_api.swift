@@ -1111,6 +1111,35 @@ public struct EMR: AWSService {
         return try await self.getStudioSessionMapping(input, logger: logger)
     }
 
+    /// Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform.
+    @Sendable
+    @inlinable
+    public func getSystemTablesConfiguration(_ input: GetSystemTablesConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSystemTablesConfigurationOutput {
+        try await self.client.execute(
+            operation: "GetSystemTablesConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform.
+    ///
+    /// Parameters:
+    ///   - platform: The platform to return. If you omit it, the response includes every platform.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getSystemTablesConfiguration(
+        platform: SystemTablesPlatform? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetSystemTablesConfigurationOutput {
+        let input = GetSystemTablesConfigurationInput(
+            platform: platform
+        )
+        return try await self.getSystemTablesConfiguration(input, logger: logger)
+    }
+
     /// Provides information about the bootstrap actions associated with a cluster.
     @Sendable
     @inlinable
@@ -1799,6 +1828,35 @@ public struct EMR: AWSService {
         return try await self.putManagedScalingPolicy(input, logger: logger)
     }
 
+    /// Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call GetSystemTablesConfiguration to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports PROVISIONING until it is ready. Use GetSystemTablesConfiguration to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a ConflictException. Wait a few minutes and retry.
+    @Sendable
+    @inlinable
+    public func putSystemTablesConfiguration(_ input: PutSystemTablesConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutSystemTablesConfigurationOutput {
+        try await self.client.execute(
+            operation: "PutSystemTablesConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call GetSystemTablesConfiguration to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports PROVISIONING until it is ready. Use GetSystemTablesConfiguration to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a ConflictException. Wait a few minutes and retry.
+    ///
+    /// Parameters:
+    ///   - platforms: The system tables configuration to apply to each platform. Specify each platform at most once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putSystemTablesConfiguration(
+        platforms: [SystemTablesConfiguration]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutSystemTablesConfigurationOutput {
+        let input = PutSystemTablesConfigurationInput(
+            platforms: platforms
+        )
+        return try await self.putSystemTablesConfiguration(input, logger: logger)
+    }
+
     /// Removes an automatic scaling policy from a specified instance group within an Amazon EMR cluster.
     @Sendable
     @inlinable
@@ -2474,7 +2532,7 @@ public struct EMR: AWSService {
 extension EMR {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: EMR, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

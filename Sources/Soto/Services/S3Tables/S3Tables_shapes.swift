@@ -25,6 +25,49 @@ import Foundation
 extension S3Tables {
     // MARK: Enums
 
+    public enum ChannelErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case kmsAccessDenied = "kms_access_denied"
+        case kmsKeyDisabled = "kms_key_disabled"
+        case kmsKeyNotFound = "kms_key_not_found"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ChannelState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "active"
+        case failing = "failing"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ChecksumAlgorithm: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case crc32 = "CRC32"
+        case crc32c = "CRC32C"
+        case crc64nvme = "CRC64NVME"
+        case sha1 = "SHA1"
+        case sha256 = "SHA256"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum CompressionCodec: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case gzip = "gzip"
+        case snappy = "snappy"
+        case uncompressed = "uncompressed"
+        case zstd = "zstd"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DataFileFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case parquet = "parquet"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FindingCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `internal` = "internal"
+        case access = "access"
+        case data = "data"
+        case metadata = "metadata"
+        public var description: String { return self.rawValue }
+    }
+
     public enum IcebergCompactionStrategy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case auto = "auto"
         case binpack = "binpack"
@@ -45,6 +88,12 @@ extension S3Tables {
         public var description: String { return self.rawValue }
     }
 
+    public enum IncompatibleValuesPolicy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case fail = "fail"
+        case setNull = "setNull"
+        public var description: String { return self.rawValue }
+    }
+
     public enum JobStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disabled = "Disabled"
         case failed = "Failed"
@@ -59,8 +108,64 @@ extension S3Tables {
         public var description: String { return self.rawValue }
     }
 
+    public enum MigrationFailureCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case destinationPermissions = "destinationPermissions"
+        case internalError = "internalError"
+        case objectCompatibilityReport = "objectCompatibilityReport"
+        case objectMigrationReport = "objectMigrationReport"
+        case reportBucketNotSupported = "reportBucketNotSupported"
+        case resourceNotFound = "resourceNotFound"
+        case rolePermissions = "rolePermissions"
+        case sourceNotSupported = "sourceNotSupported"
+        case sourcePermissions = "sourcePermissions"
+        case tableCompatibilityReport = "tableCompatibilityReport"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum MigrationRequestedState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cancelled = "cancelled"
+        case queued = "queued"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum MigrationSourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case glueTable = "glueTable"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum MigrationState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cancelled = "cancelled"
+        case cancelling = "cancelling"
+        case failed = "failed"
+        case migrating = "migrating"
+        case new = "new"
+        case pendingReview = "pendingReview"
+        case planning = "planning"
+        case queued = "queued"
+        case succeeded = "succeeded"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum MigrationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case start = "start"
+        case sync = "sync"
+        public var description: String { return self.rawValue }
+    }
+
     public enum OpenTableFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case iceberg = "ICEBERG"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PartitionDateSource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case deliveryTime = "DeliveryTime"
+        case eventTime = "EventTime"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PayloadFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case avro = "AVRO"
+        case json = "JSON"
         public var description: String { return self.rawValue }
     }
 
@@ -85,6 +190,24 @@ extension S3Tables {
     public enum StorageClass: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case intelligentTiering = "INTELLIGENT_TIERING"
         case standard = "STANDARD"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StorageLensMetricsCategoryType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case activityMetrics = "ActivityMetrics"
+        case maintenanceMetrics = "MaintenanceMetrics"
+        case storageMetrics = "StorageMetrics"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StorageLensOutputFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case csv = "CSV"
+        case parquet = "Parquet"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StorageLensOutputSchemaVersion: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case v1 = "V_1"
         public var description: String { return self.rawValue }
     }
 
@@ -129,6 +252,12 @@ extension S3Tables {
     public enum TableType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case aws = "aws"
         case customer = "customer"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum UnmatchedSourceFieldsPolicy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case drop = "drop"
+        case fail = "fail"
         public var description: String { return self.rawValue }
     }
 
@@ -183,6 +312,30 @@ extension S3Tables {
     }
 
     // MARK: Shapes
+
+    public struct CompleteTableMigrationRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the migrated table to complete the migration of.
+        public let tableARN: String
+
+        @inlinable
+        public init(tableARN: String) {
+            self.tableARN = tableARN
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.tableARN, key: "tableARN")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tableARN, name: "tableARN", parent: name, max: 2048)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, min: 1)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
 
     public struct CreateNamespaceRequest: AWSEncodableShape {
         /// A name for the namespace.
@@ -372,6 +525,46 @@ extension S3Tables {
         }
     }
 
+    public struct DataMigrationOverview: AWSDecodableShape {
+        /// The maintenance settings for the destination table. For when these settings take effect and their default values, see MaintenanceSettings.
+        public let maintenanceSettings: MaintenanceSettings
+        /// The policies for source data that doesn't fit the destination schema.
+        public let migrationPolicies: MigrationPolicies
+
+        @inlinable
+        public init(maintenanceSettings: MaintenanceSettings, migrationPolicies: MigrationPolicies) {
+            self.maintenanceSettings = maintenanceSettings
+            self.migrationPolicies = migrationPolicies
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maintenanceSettings = "maintenanceSettings"
+            case migrationPolicies = "migrationPolicies"
+        }
+    }
+
+    public struct DataMigrationSettings: AWSEncodableShape {
+        /// The maintenance settings for the destination table. For when these settings take effect and their default values, see MaintenanceSettings.
+        public let maintenanceSettings: MaintenanceSettings?
+        /// The policies for source data that doesn't fit the destination schema.
+        public let migrationPolicies: MigrationPolicies?
+
+        @inlinable
+        public init(maintenanceSettings: MaintenanceSettings? = nil, migrationPolicies: MigrationPolicies? = nil) {
+            self.maintenanceSettings = maintenanceSettings
+            self.migrationPolicies = migrationPolicies
+        }
+
+        public func validate(name: String) throws {
+            try self.maintenanceSettings?.validate(name: "\(name).maintenanceSettings")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maintenanceSettings = "maintenanceSettings"
+            case migrationPolicies = "migrationPolicies"
+        }
+    }
+
     public struct DeleteNamespaceRequest: AWSEncodableShape {
         /// The name of the namespace.
         public let namespace: String
@@ -396,6 +589,30 @@ extension S3Tables {
             try self.validate(self.namespace, name: "namespace", parent: name, min: 1)
             try self.validate(self.namespace, name: "namespace", parent: name, pattern: "^[0-9a-z_]*$")
             try self.validate(self.tableBucketARN, name: "tableBucketARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteStorageLensConfigurationRequest: AWSEncodableShape {
+        /// The ID of the S3 Storage Lens configuration.
+        public let storageLensId: String
+
+        @inlinable
+        public init(storageLensId: String) {
+            self.storageLensId = storageLensId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.storageLensId, key: "storageLensId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.storageLensId, name: "storageLensId", parent: name, max: 64)
+            try self.validate(self.storageLensId, name: "storageLensId", parent: name, min: 1)
+            try self.validate(self.storageLensId, name: "storageLensId", parent: name, pattern: "^[a-zA-Z0-9-_.]+$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -623,6 +840,95 @@ extension S3Tables {
         private enum CodingKeys: CodingKey {}
     }
 
+    public struct DestinationTable: AWSEncodableShape {
+        /// The encryption configuration for the table. If you don't specify one, the table uses the default encryption configuration of its table bucket. If you specify an encryption configuration, the migration role must have the s3tables:PutTableEncryption permission. If you choose SSE-KMS, the migration role must have the kms:DescribeKey, kms:GenerateDataKey and kms:Decrypt permissions on the KMS key, and the S3 Tables maintenance principal must have access to it. For more information, see Permissions requirements for S3 Tables SSE-KMS encryption.
+        public let encryptionConfiguration: EncryptionConfiguration?
+        /// The sort order of the rows within each data file that the migration writes. A sort order can have up to five fields, each naming a column of the schema that you specify by its field ID, so to use a sort order you must specify a schema. StartTableMigration rejects a field that names no column of the schema, or whose transform doesn't fit the column's type.
+        public let icebergSortOrder: IcebergSortOrder?
+        /// The name of the table to create.
+        public let name: String
+        /// The namespace to create the table in.
+        public let namespace: String
+        /// The properties of the destination table, such as its Iceberg format version and the format of its data files.
+        public let properties: MigrationTableProperties?
+        /// The schema of the table to create. If you don't specify a schema, the migration infers it from the source table, with every column optional. A schema that you specify must include every partition column of the source table. It can leave out other columns only if unmatchedSourceFieldsPolicy is drop. A struct column must have the same fields as the source column. Column default values aren't supported. If you mark a column as required, every source object must have a value for it: an object with a null value in a required column fails to migrate. The destination table is partitioned in the same way as the source table. To specify fields in icebergSortOrder, you must specify a schema.
+        public let schema: IcebergSchemaV2?
+        /// The storage class configuration for the table. If you don't specify one, the table inherits the storage class configuration of its table bucket. If you specify a storage class configuration, the migration role must have the s3tables:PutTableStorageClass permission.
+        public let storageClassConfiguration: StorageClassConfiguration?
+        /// The Amazon Resource Name (ARN) of the table bucket to create the table in.
+        public let tableBucketARN: String
+        /// The tags to add to the table. A tag is a key-value pair that you apply to your resources. For more information, see Tagging for cost allocation or attribute-based access control (ABAC). If you specify tags, the migration role must have the s3tables:TagResource permission.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(encryptionConfiguration: EncryptionConfiguration? = nil, icebergSortOrder: IcebergSortOrder? = nil, name: String, namespace: String, properties: MigrationTableProperties? = nil, schema: IcebergSchemaV2? = nil, storageClassConfiguration: StorageClassConfiguration? = nil, tableBucketARN: String, tags: [String: String]? = nil) {
+            self.encryptionConfiguration = encryptionConfiguration
+            self.icebergSortOrder = icebergSortOrder
+            self.name = name
+            self.namespace = namespace
+            self.properties = properties
+            self.schema = schema
+            self.storageClassConfiguration = storageClassConfiguration
+            self.tableBucketARN = tableBucketARN
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[0-9a-z_]*$")
+            try self.validate(self.namespace, name: "namespace", parent: name, max: 255)
+            try self.validate(self.namespace, name: "namespace", parent: name, min: 1)
+            try self.validate(self.namespace, name: "namespace", parent: name, pattern: "^[0-9a-z_]*$")
+            try self.validate(self.tableBucketARN, name: "tableBucketARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryptionConfiguration = "encryptionConfiguration"
+            case icebergSortOrder = "icebergSortOrder"
+            case name = "name"
+            case namespace = "namespace"
+            case properties = "properties"
+            case schema = "schema"
+            case storageClassConfiguration = "storageClassConfiguration"
+            case tableBucketARN = "tableBucketARN"
+            case tags = "tags"
+        }
+    }
+
+    public struct DisassociateTableReplicationRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the replica table to disassociate from replication.
+        public let tableArn: String
+
+        @inlinable
+        public init(tableArn: String) {
+            self.tableArn = tableArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.tableArn, key: "tableArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tableArn, name: "tableArn", parent: name, max: 2048)
+            try self.validate(self.tableArn, name: "tableArn", parent: name, min: 1)
+            try self.validate(self.tableArn, name: "tableArn", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DisassociateTableReplicationResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct EncryptionConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the KMS key to use for encryption. This field is required only when sseAlgorithm is set to aws:kms.
         public let kmsKeyArn: String?
@@ -638,6 +944,63 @@ extension S3Tables {
         private enum CodingKeys: String, CodingKey {
             case kmsKeyArn = "kmsKeyArn"
             case sseAlgorithm = "sseAlgorithm"
+        }
+    }
+
+    public struct GetChannelRequest: AWSEncodableShape {
+        /// The identifier of the channel whose state you want to get. If you don't specify a channel, the operation uses default. Only default is supported.
+        public let channelId: String?
+        /// The Amazon Resource Name (ARN) of the table that the channel belongs to.
+        public let tableARN: String
+
+        @inlinable
+        public init(channelId: String? = nil, tableARN: String) {
+            self.channelId = channelId
+            self.tableARN = tableARN
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.channelId, key: "channelId")
+            request.encodeQuery(self.tableARN, key: "tableArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.channelId, name: "channelId", parent: name, max: 64)
+            try self.validate(self.channelId, name: "channelId", parent: name, min: 1)
+            try self.validate(self.channelId, name: "channelId", parent: name, pattern: "^[a-z0-9-]+$")
+            try self.validate(self.tableARN, name: "tableARN", parent: name, max: 2048)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, min: 1)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetChannelResponse: AWSDecodableShape {
+        /// The approximate number of rows that the channel has buffered and not yet committed to the table.
+        public let approximateNumberOfBufferedRows: Int64
+        /// The code of the error that's blocking the channel from committing buffered rows to the table. For how to fix each error, see ChannelErrorCode. GetChannel returns this value only when state is failing.
+        public let errorCode: ChannelErrorCode?
+        /// A message that describes the error in errorCode. GetChannel returns this value only together with errorCode.
+        public let errorMessage: String?
+        /// The current state of the channel. The state is one of the following values:    active – The channel is operating normally.    failing – The channel can't commit rows to the table because of an error that requires your action. For details, see errorCode and errorMessage.
+        public let state: ChannelState
+
+        @inlinable
+        public init(approximateNumberOfBufferedRows: Int64, errorCode: ChannelErrorCode? = nil, errorMessage: String? = nil, state: ChannelState) {
+            self.approximateNumberOfBufferedRows = approximateNumberOfBufferedRows
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approximateNumberOfBufferedRows = "approximateNumberOfBufferedRows"
+            case errorCode = "errorCode"
+            case errorMessage = "errorMessage"
+            case state = "state"
         }
     }
 
@@ -704,6 +1067,44 @@ extension S3Tables {
         }
     }
 
+    public struct GetStorageLensConfigurationRequest: AWSEncodableShape {
+        /// The ID of the S3 Storage Lens configuration.
+        public let storageLensId: String
+
+        @inlinable
+        public init(storageLensId: String) {
+            self.storageLensId = storageLensId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.storageLensId, key: "storageLensId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.storageLensId, name: "storageLensId", parent: name, max: 64)
+            try self.validate(self.storageLensId, name: "storageLensId", parent: name, min: 1)
+            try self.validate(self.storageLensId, name: "storageLensId", parent: name, pattern: "^[a-zA-Z0-9-_.]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetStorageLensConfigurationResponse: AWSDecodableShape {
+        /// The S3 Storage Lens configuration.
+        public let storageLensConfiguration: StorageLensConfiguration
+
+        @inlinable
+        public init(storageLensConfiguration: StorageLensConfiguration) {
+            self.storageLensConfiguration = storageLensConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case storageLensConfiguration = "storageLensConfiguration"
+        }
+    }
+
     public struct GetTableBucketEncryptionRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the table bucket.
         public let tableBucketARN: String
@@ -737,6 +1138,42 @@ extension S3Tables {
 
         private enum CodingKeys: String, CodingKey {
             case encryptionConfiguration = "encryptionConfiguration"
+        }
+    }
+
+    public struct GetTableBucketLoggingRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the table bucket.
+        public let tableBucketARN: String
+
+        @inlinable
+        public init(tableBucketARN: String) {
+            self.tableBucketARN = tableBucketARN
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.tableBucketARN, key: "tableBucketARN")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tableBucketARN, name: "tableBucketARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetTableBucketLoggingResponse: AWSDecodableShape {
+        /// The logging status of the table bucket. If logging is disabled, loggingEnabled is absent.
+        public let tableBucketLoggingStatus: TableBucketLoggingStatus
+
+        @inlinable
+        public init(tableBucketLoggingStatus: TableBucketLoggingStatus) {
+            self.tableBucketLoggingStatus = tableBucketLoggingStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tableBucketLoggingStatus = "tableBucketLoggingStatus"
         }
     }
 
@@ -1204,6 +1641,123 @@ extension S3Tables {
         }
     }
 
+    public struct GetTableMigrationRequest: AWSEncodableShape {
+        /// The ID of the migration to get. Specify either migrationId or tableARN, not both.
+        public let migrationId: String?
+        /// The Amazon Resource Name (ARN) of the destination table. Gets the table's most recent migration. Specify either tableARN or migrationId, not both.
+        public let tableARN: String?
+
+        @inlinable
+        public init(migrationId: String? = nil, tableARN: String? = nil) {
+            self.migrationId = migrationId
+            self.tableARN = tableARN
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.migrationId, key: "migrationId")
+            request.encodeQuery(self.tableARN, key: "tableARN")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.migrationId, name: "migrationId", parent: name, max: 64)
+            try self.validate(self.migrationId, name: "migrationId", parent: name, min: 1)
+            try self.validate(self.migrationId, name: "migrationId", parent: name, pattern: "^[a-z0-9-]+$")
+            try self.validate(self.tableARN, name: "tableARN", parent: name, max: 2048)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, min: 1)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetTableMigrationResponse: AWSDecodableShape {
+        /// The date and time that the migration was created.
+        public let createdAt: Date
+        /// The maintenance settings and migration policies for the destination table.
+        public let dataMigration: DataMigrationOverview
+        /// The reason that the migration failed. The code names the cause, such as a migration role that S3 Tables can't assume or an Amazon Web Services Glue table that doesn't exist, or the report that lists the findings. This value is returned only when the migration is in the failed state.
+        public let failureReason: MigrationFailureReason?
+        /// A Boolean value that specifies whether planning produced a plan that the migration can run. If planning hasn't finished, this value isn't returned.
+        public let hasValidPlan: Bool?
+        /// The ID of the migration.
+        public let migrationId: String
+        /// The bucket and prefixes for the migration's reports, and the location of each report once it is written.
+        public let migrationOutput: MigrationOutputOverview
+        /// The number of objects that migrated, failed or are pending. These counts are set when planning finishes and updated when the migration ends.
+        public let migrationStats: MigrationStats?
+        /// The name of the destination table.
+        public let name: String
+        /// The namespace of the destination table.
+        public let namespace: String
+        /// Statistics about the source and the partitions in the migration. This value is returned after planning finishes.
+        public let planningStats: PlanningStats?
+        /// A Boolean value that specifies whether the migration waits in the pendingReview state, so that you can review the compatibility reports before it migrates any data.
+        public let reviewMigrationPlan: Bool
+        /// The Amazon Resource Name (ARN) of the IAM role that the migration uses.
+        public let roleARN: String
+        /// The source table of the migration.
+        public let source: SourceConfiguration
+        /// The type of the migration's source.
+        public let sourceType: MigrationSourceType
+        /// The state of the migration. Valid values:    new - S3 Tables accepted the request.    planning - The migration is checking the source table, its objects and the destination for compatibility, and writing the compatibility reports.    pendingReview - Planning finished, and the migration waits for you to continue or cancel it with UpdateTableMigration.    queued - The migration is waiting to start migrating data.    migrating - The migration is running the plan from the planning state: it copies data and commits it to the destination table. A migration reaches this state only if hasValidPlan is true.    succeeded - Every planned object migrated.    failed - The migration failed. Check failureReason for the cause.    cancelling - You cancelled the migration, and it is finishing the work in progress.    cancelled - The migration is cancelled.   A migration ends in the succeeded, failed or cancelled state. You can cancel it until it ends.
+        public let state: MigrationState
+        /// The date and time that the migration's state last changed.
+        public let stateUpdatedAt: Date
+        /// The Amazon Resource Name (ARN) of the destination table, once the migration creates it.
+        public let tableARN: String?
+        /// The Amazon Resource Name (ARN) of the table bucket that contains the destination table.
+        public let tableBucketARN: String
+        /// The type of the migration. Valid values:    start - A migration that StartTableMigration started.    sync - A migration that SyncTableMigration started.
+        public let type: MigrationType
+
+        @inlinable
+        public init(createdAt: Date, dataMigration: DataMigrationOverview, failureReason: MigrationFailureReason? = nil, hasValidPlan: Bool? = nil, migrationId: String, migrationOutput: MigrationOutputOverview, migrationStats: MigrationStats? = nil, name: String, namespace: String, planningStats: PlanningStats? = nil, reviewMigrationPlan: Bool, roleARN: String, source: SourceConfiguration, sourceType: MigrationSourceType, state: MigrationState, stateUpdatedAt: Date, tableARN: String? = nil, tableBucketARN: String, type: MigrationType) {
+            self.createdAt = createdAt
+            self.dataMigration = dataMigration
+            self.failureReason = failureReason
+            self.hasValidPlan = hasValidPlan
+            self.migrationId = migrationId
+            self.migrationOutput = migrationOutput
+            self.migrationStats = migrationStats
+            self.name = name
+            self.namespace = namespace
+            self.planningStats = planningStats
+            self.reviewMigrationPlan = reviewMigrationPlan
+            self.roleARN = roleARN
+            self.source = source
+            self.sourceType = sourceType
+            self.state = state
+            self.stateUpdatedAt = stateUpdatedAt
+            self.tableARN = tableARN
+            self.tableBucketARN = tableBucketARN
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case dataMigration = "dataMigration"
+            case failureReason = "failureReason"
+            case hasValidPlan = "hasValidPlan"
+            case migrationId = "migrationId"
+            case migrationOutput = "migrationOutput"
+            case migrationStats = "migrationStats"
+            case name = "name"
+            case namespace = "namespace"
+            case planningStats = "planningStats"
+            case reviewMigrationPlan = "reviewMigrationPlan"
+            case roleARN = "roleARN"
+            case source = "source"
+            case sourceType = "sourceType"
+            case state = "state"
+            case stateUpdatedAt = "stateUpdatedAt"
+            case tableARN = "tableARN"
+            case tableBucketARN = "tableBucketARN"
+            case type = "type"
+        }
+    }
+
     public struct GetTablePolicyRequest: AWSEncodableShape {
         /// The name of the table.
         public let name: String
@@ -1597,6 +2151,28 @@ extension S3Tables {
         }
     }
 
+    public struct GlueTableSource: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the Data Catalog that contains the table. It must be your account ID.
+        public let catalogId: String
+        /// The name of the database that contains the table.
+        public let databaseName: String
+        /// The name of the table.
+        public let tableName: String
+
+        @inlinable
+        public init(catalogId: String, databaseName: String, tableName: String) {
+            self.catalogId = catalogId
+            self.databaseName = databaseName
+            self.tableName = tableName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogId = "catalogId"
+            case databaseName = "databaseName"
+            case tableName = "tableName"
+        }
+    }
+
     public struct IcebergCompactionSettings: AWSEncodableShape & AWSDecodableShape {
         /// The compaction strategy to use for the table. This determines how files are selected and combined during compaction operations.
         public let strategy: IcebergCompactionStrategy?
@@ -1627,7 +2203,7 @@ extension S3Tables {
         public let properties: [String: String]?
         /// The schema for an Iceberg table. Use this property to define table schemas with primitive types only. For schemas that include nested or complex types such as struct, list, or map, use schemaV2 instead.
         public let schema: IcebergSchema?
-        /// The schema for an Iceberg table using the V2 format. Use this property to define table schemas that include nested or complex data types such as struct, list, or map, in addition to primitive types. For schemas with only primitive types, you can use either schema or schemaV2.
+        /// The schema for an Iceberg table. Use this property to define table schemas that include nested or complex data types such as struct, list, or map, in addition to primitive types. For schemas with only primitive types, you can use either schema or schemaV2.
         public let schemaV2: IcebergSchemaV2?
         /// The sort order for the Iceberg table. Sort order defines how data is sorted within data files, which can improve query performance by enabling more efficient data skipping and filtering.
         public let writeOrder: IcebergSortOrder?
@@ -1711,9 +2287,9 @@ extension S3Tables {
     public struct IcebergSchemaV2: AWSEncodableShape {
         /// The schema fields for the table. Each field defines a column in the table, including its name, type, and whether it is required.
         public let fields: [SchemaV2Field]
-        /// A list of field IDs that are used as the identifier fields for the table. Identifier fields uniquely identify a row in the table.
+        /// The IDs of the fields that uniquely identify each row in the table.
         public let identifierFieldIds: [Int]?
-        /// An optional unique identifier for the schema. Schema IDs are used by Apache Iceberg to track schema evolution.
+        /// An optional ID for the schema. Apache Iceberg uses schema IDs to track schema evolution.
         public let schemaId: Int?
         /// The type of the top-level schema, which is always a struct type as defined in the Apache Iceberg specification. This value must be struct.
         public let type: SchemaV2FieldType
@@ -1786,9 +2362,9 @@ extension S3Tables {
     }
 
     public struct IcebergSortOrder: AWSEncodableShape {
-        /// The list of sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. This field is required if writeOrder is provided.
+        /// The sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. A sort order for a migration can have at most five fields.
         public let fields: [IcebergSortField]
-        /// The unique identifier for this sort order. If not specified, defaults to 1. The order ID is used by Apache Iceberg to track sort order evolution.
+        /// The ID of the sort order. Use 1 for a new sort order. Apache Iceberg uses the ID to track changes to a table's sort order.
         public let orderId: Int
 
         @inlinable
@@ -1902,6 +2478,47 @@ extension S3Tables {
         }
     }
 
+    public struct ListStorageLensConfigurationsRequest: AWSEncodableShape {
+        /// The nextToken from a previous response, to get the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(nextToken: String? = nil) {
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListStorageLensConfigurationsResponse: AWSDecodableShape {
+        /// A token to pass as nextToken to get the next page of results. If there are no more results, this value isn't returned.
+        public let nextToken: String?
+        /// The S3 Storage Lens configurations.
+        public let storageLensConfigurations: [StorageLensConfigurationSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, storageLensConfigurations: [StorageLensConfigurationSummary]) {
+            self.nextToken = nextToken
+            self.storageLensConfigurations = storageLensConfigurations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case storageLensConfigurations = "storageLensConfigurations"
+        }
+    }
+
     public struct ListTableBucketsRequest: AWSEncodableShape {
         ///  ContinuationToken indicates to Amazon S3 that the list is being continued on this bucket with a token. ContinuationToken is obfuscated and is not a real key. You can use this ContinuationToken for pagination of the list results.
         public let continuationToken: String?
@@ -1954,6 +2571,87 @@ extension S3Tables {
         private enum CodingKeys: String, CodingKey {
             case continuationToken = "continuationToken"
             case tableBuckets = "tableBuckets"
+        }
+    }
+
+    public struct ListTableMigrationsRequest: AWSEncodableShape {
+        /// The hasValidPlan value to filter the list by. Whichever value you specify, ListTableMigrations lists a migration only after planning records a result.
+        public let hasValidPlan: Bool?
+        /// The maximum number of migrations to return, from 1 to 1,000. If you don't specify a value, the default is 100.
+        public let maxResults: Int?
+        /// The name of the table to list migrations for. Requires tableBucketARN and namespace.
+        public let name: String?
+        /// The namespace to list migrations for. Requires tableBucketARN.
+        public let namespace: String?
+        /// The nextToken from a previous response, to get the next page of results.
+        public let nextToken: String?
+        /// The state to filter the list by. For the valid values, see the state member of GetTableMigration.
+        public let state: MigrationState?
+        /// The Amazon Resource Name (ARN) of the table to list migrations for. The list includes the migrations into this table. To also list migrations into an earlier table of the same name, specify tableBucketARN, namespace and name instead. Specify either tableARN or tableBucketARN, not both.
+        public let tableARN: String?
+        /// The Amazon Resource Name (ARN) of the table bucket to list migrations for.
+        public let tableBucketARN: String?
+
+        @inlinable
+        public init(hasValidPlan: Bool? = nil, maxResults: Int? = nil, name: String? = nil, namespace: String? = nil, nextToken: String? = nil, state: MigrationState? = nil, tableARN: String? = nil, tableBucketARN: String? = nil) {
+            self.hasValidPlan = hasValidPlan
+            self.maxResults = maxResults
+            self.name = name
+            self.namespace = namespace
+            self.nextToken = nextToken
+            self.state = state
+            self.tableARN = tableARN
+            self.tableBucketARN = tableBucketARN
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.hasValidPlan, key: "hasValidPlan")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.name, key: "name")
+            request.encodeQuery(self.namespace, key: "namespace")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.state, key: "state")
+            request.encodeQuery(self.tableARN, key: "tableARN")
+            request.encodeQuery(self.tableBucketARN, key: "tableBucketARN")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[0-9a-z_]*$")
+            try self.validate(self.namespace, name: "namespace", parent: name, max: 255)
+            try self.validate(self.namespace, name: "namespace", parent: name, min: 1)
+            try self.validate(self.namespace, name: "namespace", parent: name, pattern: "^[0-9a-z_]*$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, max: 2048)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, min: 1)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$")
+            try self.validate(self.tableBucketARN, name: "tableBucketARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListTableMigrationsResponse: AWSDecodableShape {
+        /// The migrations, newest first.
+        public let migrations: [MigrationSummary]
+        /// A token to pass as nextToken to get the next page of results. If there are no more results, this value isn't returned.
+        public let nextToken: String?
+
+        @inlinable
+        public init(migrations: [MigrationSummary], nextToken: String? = nil) {
+            self.migrations = migrations
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case migrations = "migrations"
+            case nextToken = "nextToken"
         }
     }
 
@@ -2021,7 +2719,7 @@ extension S3Tables {
     }
 
     public struct ListTagsForResourceRequest: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you want to list tags for. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
+        /// The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you want to list tags for. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
         public let resourceArn: String
 
         @inlinable
@@ -2038,7 +2736,7 @@ extension S3Tables {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 2048)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/.+$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:(bucket|storage-lens)/.+$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -2058,6 +2756,57 @@ extension S3Tables {
         }
     }
 
+    public struct LoggingEnabled: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the general purpose bucket that logs are delivered to. The bucket must be in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the table bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple table buckets to the same target bucket. In this case, choose a different targetPrefix for each table bucket so that you can tell their log objects apart.
+        public let targetBucket: String
+        /// The key format of the log objects. Log object keys are always partitioned by date.
+        public let targetObjectKeyFormat: TargetObjectKeyFormat
+        /// The prefix for the keys of the log objects that are delivered to the target bucket.
+        public let targetPrefix: String
+
+        @inlinable
+        public init(targetBucket: String, targetObjectKeyFormat: TargetObjectKeyFormat, targetPrefix: String) {
+            self.targetBucket = targetBucket
+            self.targetObjectKeyFormat = targetObjectKeyFormat
+            self.targetPrefix = targetPrefix
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.targetBucket, name: "targetBucket", parent: name, max: 63)
+            try self.validate(self.targetBucket, name: "targetBucket", parent: name, min: 3)
+            try self.validate(self.targetPrefix, name: "targetPrefix", parent: name, max: 1024)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case targetBucket = "targetBucket"
+            case targetObjectKeyFormat = "targetObjectKeyFormat"
+            case targetPrefix = "targetPrefix"
+        }
+    }
+
+    public struct MaintenanceSettings: AWSEncodableShape & AWSDecodableShape {
+        /// The compaction settings.
+        public let icebergCompaction: MigrationCompactionSettings?
+        /// The snapshot management settings.
+        public let icebergSnapshotManagement: MigrationSnapshotManagementSettings?
+
+        @inlinable
+        public init(icebergCompaction: MigrationCompactionSettings? = nil, icebergSnapshotManagement: MigrationSnapshotManagementSettings? = nil) {
+            self.icebergCompaction = icebergCompaction
+            self.icebergSnapshotManagement = icebergSnapshotManagement
+        }
+
+        public func validate(name: String) throws {
+            try self.icebergCompaction?.validate(name: "\(name).icebergCompaction")
+            try self.icebergSnapshotManagement?.validate(name: "\(name).icebergSnapshotManagement")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case icebergCompaction = "icebergCompaction"
+            case icebergSnapshotManagement = "icebergSnapshotManagement"
+        }
+    }
+
     public struct ManagedTableInformation: AWSDecodableShape {
         /// If this table is a replica, contains information about the source table from which it is replicated.
         public let replicationInformation: ReplicationInformation?
@@ -2069,6 +2818,266 @@ extension S3Tables {
 
         private enum CodingKeys: String, CodingKey {
             case replicationInformation = "replicationInformation"
+        }
+    }
+
+    public struct MigrationCompactionSettings: AWSEncodableShape & AWSDecodableShape {
+        /// The compaction strategy. The only valid value is binpack, which is the default. The request fails if you specify auto, sort, or z-order.
+        public let strategy: IcebergCompactionStrategy?
+        /// The target size, from 64 to 512 MB, of the data files that the migration writes, and of the files that compaction writes after you complete the migration. The default is 512.
+        public let targetFileSizeMB: Int?
+
+        @inlinable
+        public init(strategy: IcebergCompactionStrategy? = nil, targetFileSizeMB: Int? = nil) {
+            self.strategy = strategy
+            self.targetFileSizeMB = targetFileSizeMB
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.targetFileSizeMB, name: "targetFileSizeMB", parent: name, max: 512)
+            try self.validate(self.targetFileSizeMB, name: "targetFileSizeMB", parent: name, min: 64)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case strategy = "strategy"
+            case targetFileSizeMB = "targetFileSizeMB"
+        }
+    }
+
+    public struct MigrationFailureReason: AWSDecodableShape {
+        /// The failure code. It names the cause or the report that lists the findings. Valid values:    rolePermissions - S3 Tables couldn't assume the migration role, or the role doesn't have a permission that the migration needs. detail is the role ARN.    sourcePermissions - The migration role couldn't read the Amazon Web Services Glue table or the source objects. detail names the table (database.table) or the source bucket.    destinationPermissions - The migration role couldn't write to the table bucket, the destination table or the report bucket. detail names the destination table or the bucket.    resourceNotFound - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table, the source bucket, or the report bucket. detail names it.    sourceNotSupported - The source table can't be migrated, for example because it is empty, has too many objects, or has columns or partitions that can't be migrated. The table compatibility report lists the findings.    tableCompatibilityReport - The migration couldn't create the destination table, for example because a table with that name was created while the migration ran, or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.    objectCompatibilityReport - Some source objects can't be migrated, for example because they are archived, or because they were overwritten after an earlier migration migrated them. The object compatibility report lists them.    objectMigrationReport - Some source objects failed to migrate. The object migration report lists them and the cause for each.    reportBucketNotSupported - The report bucket can't receive the migration's reports, for example because it is in a different Region than the table bucket.    internalError - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists. A migration that waits in the pendingReview state for more than 30 days also fails with this code.
+        public let code: MigrationFailureCode
+        /// The resource that the failure applies to, such as the role ARN, the Amazon Web Services Glue table (database.table) or a bucket. For sourceNotSupported, the reason that the source isn't supported, such as EMPTY_TABLE. This value isn't returned for the report codes or for internalError.
+        public let detail: String?
+
+        @inlinable
+        public init(code: MigrationFailureCode, detail: String? = nil) {
+            self.code = code
+            self.detail = detail
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "code"
+            case detail = "detail"
+        }
+    }
+
+    public struct MigrationOutputConfiguration: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to, for example arn:aws:s3:::amzn-s3-demo-bucket. Specify the ARN, not the bucket name.
+        public let bucket: String
+        /// The key prefix for each report.
+        public let prefixes: MigrationReportPrefixes?
+
+        @inlinable
+        public init(bucket: String, prefixes: MigrationReportPrefixes? = nil) {
+            self.bucket = bucket
+            self.prefixes = prefixes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bucket, name: "bucket", parent: name, max: 1024)
+            try self.validate(self.bucket, name: "bucket", parent: name, min: 12)
+            try self.validate(self.bucket, name: "bucket", parent: name, pattern: "^arn:aws[-a-z0-9]*:s3[a-z]*:[-a-z0-9]*:([0-9]{12})?:.+$")
+            try self.prefixes?.validate(name: "\(name).prefixes")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucket = "bucket"
+            case prefixes = "prefixes"
+        }
+    }
+
+    public struct MigrationOutputOverview: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to.
+        public let bucket: String
+        /// The object compatibility report: one row for each source object under the source table's location, with whether the migration includes the object and its most severe finding. The migration writes it when planning finishes. If planning fails, the report might not be written.
+        public let objectCompatibilityReport: ReportOverview
+        /// The object migration report: one row for each source object that the migration tried to migrate, with whether it migrated, how it was transformed, and why it failed. The migration writes it once, when the migration ends. It isn't written if planning fails or if a sync has nothing to migrate.
+        public let objectMigrationReport: ReportOverview
+        /// The table compatibility report: the sample object that the schema is inferred from, the table-level findings, and one row for each destination column with its type change and how the migration policies apply to it. The migration writes it when planning finishes, before any data migrates. If planning fails, the report might not be written.
+        public let tableCompatibilityReport: ReportOverview
+
+        @inlinable
+        public init(bucket: String, objectCompatibilityReport: ReportOverview, objectMigrationReport: ReportOverview, tableCompatibilityReport: ReportOverview) {
+            self.bucket = bucket
+            self.objectCompatibilityReport = objectCompatibilityReport
+            self.objectMigrationReport = objectMigrationReport
+            self.tableCompatibilityReport = tableCompatibilityReport
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucket = "bucket"
+            case objectCompatibilityReport = "objectCompatibilityReport"
+            case objectMigrationReport = "objectMigrationReport"
+            case tableCompatibilityReport = "tableCompatibilityReport"
+        }
+    }
+
+    public struct MigrationPolicies: AWSEncodableShape & AWSDecodableShape {
+        /// The migration policy for a source value that the destination column's type can't hold. Valid values:    fail - Fails the migration. This is the default.    setNull - Writes null for a value that the destination column's type can't hold. If a column's or nested field's type in a source object is incompatible with the destination type, that column or field is null for that whole object.   A value that would be written as null in a required column, or a type that migration doesn't support, fails the migration under either value.
+        public let incompatibleValuesPolicy: IncompatibleValuesPolicy?
+        /// The migration policy for a source field that has no matching column in the destination schema. Valid values:    fail - Fails the migration. Source objects under the table location that no Amazon Web Services Glue partition references, including objects in a subdirectory of an unpartitioned table, also fail the migration. This is the default.    drop - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.   A destination schema that leaves out a partition column or a field of a struct column fails the migration under either value.
+        public let unmatchedSourceFieldsPolicy: UnmatchedSourceFieldsPolicy?
+
+        @inlinable
+        public init(incompatibleValuesPolicy: IncompatibleValuesPolicy? = nil, unmatchedSourceFieldsPolicy: UnmatchedSourceFieldsPolicy? = nil) {
+            self.incompatibleValuesPolicy = incompatibleValuesPolicy
+            self.unmatchedSourceFieldsPolicy = unmatchedSourceFieldsPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case incompatibleValuesPolicy = "incompatibleValuesPolicy"
+            case unmatchedSourceFieldsPolicy = "unmatchedSourceFieldsPolicy"
+        }
+    }
+
+    public struct MigrationReportPrefixes: AWSEncodableShape {
+        /// The key prefix for the object compatibility report, up to 512 bytes. If not specified, the report's keys start at the root of the bucket.
+        public let objectCompatibilityReport: String?
+        /// The key prefix for the object migration report, up to 512 bytes. If not specified, the report's keys start at the root of the bucket.
+        public let objectMigrationReport: String?
+        /// The key prefix for the table compatibility report, up to 512 bytes. If not specified, the report's keys start at the root of the bucket.
+        public let tableCompatibilityReport: String?
+
+        @inlinable
+        public init(objectCompatibilityReport: String? = nil, objectMigrationReport: String? = nil, tableCompatibilityReport: String? = nil) {
+            self.objectCompatibilityReport = objectCompatibilityReport
+            self.objectMigrationReport = objectMigrationReport
+            self.tableCompatibilityReport = tableCompatibilityReport
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.objectCompatibilityReport, name: "objectCompatibilityReport", parent: name, max: 512)
+            try self.validate(self.objectMigrationReport, name: "objectMigrationReport", parent: name, max: 512)
+            try self.validate(self.tableCompatibilityReport, name: "tableCompatibilityReport", parent: name, max: 512)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case objectCompatibilityReport = "objectCompatibilityReport"
+            case objectMigrationReport = "objectMigrationReport"
+            case tableCompatibilityReport = "tableCompatibilityReport"
+        }
+    }
+
+    public struct MigrationSnapshotManagementSettings: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum age, in hours, of a snapshot before it can be expired. The default is 120.
+        public let maxSnapshotAgeHours: Int?
+        /// The minimum number of snapshots to keep. The value must be 3 or more. The default is 3.
+        public let minSnapshotsToKeep: Int?
+
+        @inlinable
+        public init(maxSnapshotAgeHours: Int? = nil, minSnapshotsToKeep: Int? = nil) {
+            self.maxSnapshotAgeHours = maxSnapshotAgeHours
+            self.minSnapshotsToKeep = minSnapshotsToKeep
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxSnapshotAgeHours, name: "maxSnapshotAgeHours", parent: name, max: 2147483647)
+            try self.validate(self.maxSnapshotAgeHours, name: "maxSnapshotAgeHours", parent: name, min: 1)
+            try self.validate(self.minSnapshotsToKeep, name: "minSnapshotsToKeep", parent: name, min: 3)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxSnapshotAgeHours = "maxSnapshotAgeHours"
+            case minSnapshotsToKeep = "minSnapshotsToKeep"
+        }
+    }
+
+    public struct MigrationStats: AWSDecodableShape {
+        /// The number of source objects that didn't migrate, because they failed or because another object, such as an object in the same partition, failed. The object migration report lists the cause for each object.
+        public let objectsFailedMigration: Int64?
+        /// The number of source objects whose data the migration wrote to the destination table. Migrated data can be queried after the migration commits it. If the migration fails or is cancelled, some migrated objects might not be committed.
+        public let objectsMigrated: Int64?
+        /// The number of source objects that haven't migrated or failed yet. When a migration fails or is cancelled, these are the objects that it didn't migrate.
+        public let objectsPendingMigration: Int64?
+
+        @inlinable
+        public init(objectsFailedMigration: Int64? = nil, objectsMigrated: Int64? = nil, objectsPendingMigration: Int64? = nil) {
+            self.objectsFailedMigration = objectsFailedMigration
+            self.objectsMigrated = objectsMigrated
+            self.objectsPendingMigration = objectsPendingMigration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case objectsFailedMigration = "objectsFailedMigration"
+            case objectsMigrated = "objectsMigrated"
+            case objectsPendingMigration = "objectsPendingMigration"
+        }
+    }
+
+    public struct MigrationSummary: AWSDecodableShape {
+        /// The date and time that the migration was created.
+        public let createdAt: Date
+        /// A Boolean value that specifies whether planning produced a plan that the migration can run. If planning hasn't finished, this value isn't returned.
+        public let hasValidPlan: Bool?
+        /// The ID of the migration.
+        public let migrationId: String
+        /// The name of the destination table.
+        public let name: String
+        /// The namespace of the destination table.
+        public let namespace: String
+        /// The state of the migration. Valid values:    new - S3 Tables accepted the request.    planning - The migration is checking the source table, its objects and the destination for compatibility, and writing the compatibility reports.    pendingReview - Planning finished, and the migration waits for you to continue or cancel it with UpdateTableMigration.    queued - The migration is waiting to start migrating data.    migrating - The migration is running the plan from the planning state: it copies data and commits it to the destination table. A migration reaches this state only if hasValidPlan is true.    succeeded - Every planned object migrated.    failed - The migration failed. Check failureReason for the cause.    cancelling - You cancelled the migration, and it is finishing the work in progress.    cancelled - The migration is cancelled.
+        public let state: MigrationState
+        /// The date and time that the migration's state last changed.
+        public let stateUpdatedAt: Date
+        /// The Amazon Resource Name (ARN) of the destination table, once the migration creates it.
+        public let tableARN: String?
+        /// The Amazon Resource Name (ARN) of the table bucket that contains the destination table.
+        public let tableBucketARN: String
+        /// The type of the migration. Valid values:    start - A migration that StartTableMigration started.    sync - A migration that SyncTableMigration started.
+        public let type: MigrationType
+
+        @inlinable
+        public init(createdAt: Date, hasValidPlan: Bool? = nil, migrationId: String, name: String, namespace: String, state: MigrationState, stateUpdatedAt: Date, tableARN: String? = nil, tableBucketARN: String, type: MigrationType) {
+            self.createdAt = createdAt
+            self.hasValidPlan = hasValidPlan
+            self.migrationId = migrationId
+            self.name = name
+            self.namespace = namespace
+            self.state = state
+            self.stateUpdatedAt = stateUpdatedAt
+            self.tableARN = tableARN
+            self.tableBucketARN = tableBucketARN
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case hasValidPlan = "hasValidPlan"
+            case migrationId = "migrationId"
+            case name = "name"
+            case namespace = "namespace"
+            case state = "state"
+            case stateUpdatedAt = "stateUpdatedAt"
+            case tableARN = "tableARN"
+            case tableBucketARN = "tableBucketARN"
+            case type = "type"
+        }
+    }
+
+    public struct MigrationTableProperties: AWSEncodableShape {
+        /// The compression codec of the data files. The default is zstd.
+        public let compressionCodec: CompressionCodec?
+        /// Specifies whether the data files use dictionary encoding. The default is true.
+        public let dictionaryEncoding: Bool?
+        /// The Iceberg format version of the destination table. Valid values are 2 and 3. The default is 2.
+        public let icebergFormatVersion: Int?
+        /// The file format of the data files. The only supported format is parquet, the default.
+        public let writeFormat: DataFileFormat?
+
+        @inlinable
+        public init(compressionCodec: CompressionCodec? = nil, dictionaryEncoding: Bool? = nil, icebergFormatVersion: Int? = nil, writeFormat: DataFileFormat? = nil) {
+            self.compressionCodec = compressionCodec
+            self.dictionaryEncoding = dictionaryEncoding
+            self.icebergFormatVersion = icebergFormatVersion
+            self.writeFormat = writeFormat
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case compressionCodec = "compressionCodec"
+            case dictionaryEncoding = "dictionaryEncoding"
+            case icebergFormatVersion = "icebergFormatVersion"
+            case writeFormat = "writeFormat"
         }
     }
 
@@ -2106,6 +3115,155 @@ extension S3Tables {
         }
     }
 
+    public struct PartitionedPrefix: AWSEncodableShape & AWSDecodableShape {
+        /// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+        public let partitionDateSource: PartitionDateSource
+
+        @inlinable
+        public init(partitionDateSource: PartitionDateSource) {
+            self.partitionDateSource = partitionDateSource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case partitionDateSource = "partitionDateSource"
+        }
+    }
+
+    public struct PlanningStats: AWSDecodableShape {
+        /// The number of source objects in the migration. For a start, these are the source objects in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the source objects of the table after the sync, including objects that earlier migrations migrated.
+        public let objectsPlanned: Int64?
+        /// The number of source objects that the migration found under the source table's location, whether or not it migrates them. The object compatibility report has one row for each.
+        public let objectsScanned: Int64?
+        /// The number of partitions in the destination table after this migration, or 0 if the source table isn't partitioned. This value is returned when planning produces a valid plan.
+        public let partitionCount: Int64?
+
+        @inlinable
+        public init(objectsPlanned: Int64? = nil, objectsScanned: Int64? = nil, partitionCount: Int64? = nil) {
+            self.objectsPlanned = objectsPlanned
+            self.objectsScanned = objectsScanned
+            self.partitionCount = partitionCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case objectsPlanned = "objectsPlanned"
+            case objectsScanned = "objectsScanned"
+            case partitionCount = "partitionCount"
+        }
+    }
+
+    public struct PutRowsRequest: AWSEncodableShape {
+        public static let _options: AWSShapeOptions = [.checksumHeader, .checksumRequired]
+        /// The identifier of the channel to write rows to. If you don't specify a channel, the operation uses default. Only default is supported.
+        public let channelId: String?
+        /// (Optional) The algorithm to use to calculate the checksum of the payload. Each PutRows request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a BadRequestException error.
+        public let checksumAlgorithm: ChecksumAlgorithm?
+        /// The rows to write, encoded in the format that you specify in payloadFormat. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 500,000.
+        public let payload: AWSHTTPBody
+        /// Specifies the format of the rows in payload. The following values are valid:    JSON – Newline-delimited JSON: each row is one JSON object on its own line.    AVRO – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table.
+        public let payloadFormat: PayloadFormat
+        /// The Amazon Resource Name (ARN) of the table to write rows to.
+        public let tableARN: String
+
+        @inlinable
+        public init(channelId: String? = nil, checksumAlgorithm: ChecksumAlgorithm? = nil, payload: AWSHTTPBody, payloadFormat: PayloadFormat, tableARN: String) {
+            self.channelId = channelId
+            self.checksumAlgorithm = checksumAlgorithm
+            self.payload = payload
+            self.payloadFormat = payloadFormat
+            self.tableARN = tableARN
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.singleValueContainer()
+            request.encodeQuery(self.channelId, key: "channelId")
+            request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
+            try container.encode(self.payload)
+            request.encodeHeader(self.payloadFormat, key: "x-amz-payload-format")
+            request.encodeQuery(self.tableARN, key: "tableArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.channelId, name: "channelId", parent: name, max: 64)
+            try self.validate(self.channelId, name: "channelId", parent: name, min: 1)
+            try self.validate(self.channelId, name: "channelId", parent: name, pattern: "^[a-z0-9-]+$")
+            try self.validate(self.tableARN, name: "tableARN", parent: name, max: 2048)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, min: 1)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct PutRowsResponse: AWSDecodableShape {
+        /// The number of rows that the channel accepted.
+        public let acceptedRows: Int64
+
+        @inlinable
+        public init(acceptedRows: Int64) {
+            self.acceptedRows = acceptedRows
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case acceptedRows = "acceptedRows"
+        }
+    }
+
+    public struct PutStorageLensConfigurationRequest: AWSEncodableShape {
+        /// The S3 Storage Lens configuration.
+        public let storageLensConfiguration: StorageLensConfiguration
+        /// The ID of the S3 Storage Lens configuration. It must match the id in storageLensConfiguration.
+        public let storageLensId: String
+        /// A map of user-defined tags that you would like to apply to the S3 Storage Lens configuration. A tag is a key-value pair that you apply to your resources. Tags can help you organize, track costs for, and control access to resources. For more information, see Tagging for cost allocation or attribute-based access control (ABAC). If you specify tags for an existing configuration, they replace all of its tags. To remove all of its tags, specify an empty map. If you don't specify tags, the existing tags don't change. A configuration can have up to 50 tags.  You must have the s3tables:TagResource permission in addition to the s3tables:PutStorageLensConfiguration permission to apply tags. To remove tags from an existing configuration, you must also have the s3tables:UntagResource permission.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(storageLensConfiguration: StorageLensConfiguration, storageLensId: String, tags: [String: String]? = nil) {
+            self.storageLensConfiguration = storageLensConfiguration
+            self.storageLensId = storageLensId
+            self.tags = tags
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.storageLensConfiguration, forKey: .storageLensConfiguration)
+            request.encodePath(self.storageLensId, key: "storageLensId")
+            try container.encodeIfPresent(self.tags, forKey: .tags)
+        }
+
+        public func validate(name: String) throws {
+            try self.storageLensConfiguration.validate(name: "\(name).storageLensConfiguration")
+            try self.validate(self.storageLensId, name: "storageLensId", parent: name, max: 64)
+            try self.validate(self.storageLensId, name: "storageLensId", parent: name, min: 1)
+            try self.validate(self.storageLensId, name: "storageLensId", parent: name, pattern: "^[a-zA-Z0-9-_.]+$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case storageLensConfiguration = "storageLensConfiguration"
+            case tags = "tags"
+        }
+    }
+
+    public struct PutStorageLensConfigurationResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the S3 Storage Lens configuration.
+        public let arn: String
+
+        @inlinable
+        public init(arn: String) {
+            self.arn = arn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+        }
+    }
+
     public struct PutTableBucketEncryptionRequest: AWSEncodableShape {
         /// The encryption configuration to apply to the table bucket.
         public let encryptionConfiguration: EncryptionConfiguration
@@ -2131,6 +3289,35 @@ extension S3Tables {
 
         private enum CodingKeys: String, CodingKey {
             case encryptionConfiguration = "encryptionConfiguration"
+        }
+    }
+
+    public struct PutTableBucketLoggingRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the table bucket.
+        public let tableBucketARN: String
+        /// The logging status to apply to the table bucket. To disable logging, specify an empty tableBucketLoggingStatus.
+        public let tableBucketLoggingStatus: TableBucketLoggingStatus
+
+        @inlinable
+        public init(tableBucketARN: String, tableBucketLoggingStatus: TableBucketLoggingStatus) {
+            self.tableBucketARN = tableBucketARN
+            self.tableBucketLoggingStatus = tableBucketLoggingStatus
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.tableBucketARN, key: "tableBucketARN")
+            try container.encode(self.tableBucketLoggingStatus, forKey: .tableBucketLoggingStatus)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tableBucketARN, name: "tableBucketARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})$")
+            try self.tableBucketLoggingStatus.validate(name: "\(name).tableBucketLoggingStatus")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tableBucketLoggingStatus = "tableBucketLoggingStatus"
         }
     }
 
@@ -2597,6 +3784,75 @@ extension S3Tables {
         }
     }
 
+    public struct ReportOverview: AWSDecodableShape {
+        /// The Base64-encoded CRC64NVME checksum of the object that key names. For a report that has a manifest, the manifest lists the checksum of each report file. This value is returned after the migration writes the report.
+        public let checksumCRC64NVME: String?
+        /// For the compatibility reports, the number of blocking findings in each category. The object compatibility report counts each blocked object once, under its most severe finding. Categories with no blocking findings are left out.
+        public let invalidFindings: [FindingCategory: Int64]?
+        /// The key of the report object in the bucket. For the object compatibility and object migration reports, this is the report's manifest; for the table compatibility report, it is the report itself. This value is returned after the migration writes the report. A migration doesn't always write every report. For example, a migration that fails during planning doesn't write the object migration report.
+        public let key: String?
+        /// The key prefix that the report is written under.
+        public let prefix: String?
+
+        @inlinable
+        public init(checksumCRC64NVME: String? = nil, invalidFindings: [FindingCategory: Int64]? = nil, key: String? = nil, prefix: String? = nil) {
+            self.checksumCRC64NVME = checksumCRC64NVME
+            self.invalidFindings = invalidFindings
+            self.key = key
+            self.prefix = prefix
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case checksumCRC64NVME = "checksumCRC64NVME"
+            case invalidFindings = "invalidFindings"
+            case key = "key"
+            case prefix = "prefix"
+        }
+    }
+
+    public struct S3BucketDestination: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the account that owns the bucket.
+        public let accountId: String
+        /// The Amazon Resource Name (ARN) of the bucket, such as arn:aws:s3:::amzn-s3-demo-bucket.
+        public let arn: String
+        /// The server-side encryption for the export files. To use SSE-KMS, set sseAlgorithm to aws:kms and specify kmsKeyArn. The KMS key must be in the same Region as the configuration.
+        public let encryption: EncryptionConfiguration?
+        /// The format of the export files.
+        public let format: StorageLensOutputFormat
+        /// The schema version of the export files.
+        public let outputSchemaVersion: StorageLensOutputSchemaVersion
+        /// The prefix in the bucket where S3 Storage Lens delivers the export files.
+        public let prefix: String?
+
+        @inlinable
+        public init(accountId: String, arn: String, encryption: EncryptionConfiguration? = nil, format: StorageLensOutputFormat, outputSchemaVersion: StorageLensOutputSchemaVersion, prefix: String? = nil) {
+            self.accountId = accountId
+            self.arn = arn
+            self.encryption = encryption
+            self.format = format
+            self.outputSchemaVersion = outputSchemaVersion
+            self.prefix = prefix
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^[0-9].*$")
+            try self.validate(self.arn, name: "arn", parent: name, max: 1024)
+            try self.validate(self.arn, name: "arn", parent: name, min: 12)
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:aws[-a-z0-9]*:s3[a-z]*:[-a-z0-9]*:([0-9]{12})?:.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case arn = "arn"
+            case encryption = "encryption"
+            case format = "format"
+            case outputSchemaVersion = "outputSchemaVersion"
+            case prefix = "prefix"
+        }
+    }
+
     public struct SchemaField: AWSEncodableShape {
         /// An optional unique identifier for the schema field. Field IDs are used by Apache Iceberg to track schema evolution and maintain compatibility across schema changes. If not specified, S3 Tables automatically assigns field IDs.
         public let id: Int?
@@ -2653,6 +3909,71 @@ extension S3Tables {
         }
     }
 
+    public struct StartTableMigrationRequest: AWSEncodableShape {
+        /// The maintenance settings and migration policies for the destination table.
+        public let dataMigration: DataMigrationSettings?
+        /// The table to create and migrate the source into.
+        public let destinationTable: DestinationTable
+        /// The bucket and prefixes that the migration writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.
+        public let migrationOutput: MigrationOutputConfiguration
+        /// Specifies whether the migration waits in the pendingReview state, so that you can review the compatibility reports before it migrates any data. Valid values:    true - The migration waits in pendingReview until you call UpdateTableMigration with requestedState set to queued. If you don't continue or cancel the migration within 30 days, the migration fails with internalError.    false - The migration continues without waiting for review. This is the default.
+        public let reviewMigrationPlan: Bool?
+        /// The Amazon Resource Name (ARN) of the IAM role that the migration uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow migration.s3tables.amazonaws.com to assume it. You can limit the trust policy to the destination table bucket with the aws:SourceArn and aws:SourceAccount condition keys.
+        public let roleARN: String
+        /// The source table to migrate.
+        public let source: SourceConfiguration
+        /// The type of the source. It must match the member that you set in source.
+        public let sourceType: MigrationSourceType
+
+        @inlinable
+        public init(dataMigration: DataMigrationSettings? = nil, destinationTable: DestinationTable, migrationOutput: MigrationOutputConfiguration, reviewMigrationPlan: Bool? = nil, roleARN: String, source: SourceConfiguration, sourceType: MigrationSourceType) {
+            self.dataMigration = dataMigration
+            self.destinationTable = destinationTable
+            self.migrationOutput = migrationOutput
+            self.reviewMigrationPlan = reviewMigrationPlan
+            self.roleARN = roleARN
+            self.source = source
+            self.sourceType = sourceType
+        }
+
+        public func validate(name: String) throws {
+            try self.dataMigration?.validate(name: "\(name).dataMigration")
+            try self.destinationTable.validate(name: "\(name).destinationTable")
+            try self.migrationOutput.validate(name: "\(name).migrationOutput")
+            try self.validate(self.roleARN, name: "roleARN", parent: name, max: 2048)
+            try self.validate(self.roleARN, name: "roleARN", parent: name, min: 20)
+            try self.validate(self.roleARN, name: "roleARN", parent: name, pattern: "^arn:aws[-a-z0-9]*:iam::[0-9]{12}:role/.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataMigration = "dataMigration"
+            case destinationTable = "destinationTable"
+            case migrationOutput = "migrationOutput"
+            case reviewMigrationPlan = "reviewMigrationPlan"
+            case roleARN = "roleARN"
+            case source = "source"
+            case sourceType = "sourceType"
+        }
+    }
+
+    public struct StartTableMigrationResponse: AWSDecodableShape {
+        /// The ID of the migration.
+        public let migrationId: String
+        /// The state of the migration when the request is accepted, such as planning.
+        public let state: MigrationState
+
+        @inlinable
+        public init(migrationId: String, state: MigrationState) {
+            self.migrationId = migrationId
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case migrationId = "migrationId"
+            case state = "state"
+        }
+    }
+
     public struct StorageClassConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The storage class for the table or table bucket. Valid values include storage classes optimized for different access patterns and cost profiles.
         public let storageClass: StorageClass
@@ -2664,6 +3985,266 @@ extension S3Tables {
 
         private enum CodingKeys: String, CodingKey {
             case storageClass = "storageClass"
+        }
+    }
+
+    public struct StorageLensAwsOrg: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services organization that your account belongs to, such as arn:aws:organizations::111122223333:organization/o-exampleorgid.
+        public let arn: String?
+
+        @inlinable
+        public init(arn: String? = nil) {
+            self.arn = arn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.arn, name: "arn", parent: name, max: 2048)
+            try self.validate(self.arn, name: "arn", parent: name, min: 1)
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:aws[-a-z0-9]*:organizations::[0-9]{12}:organization/[a-z]-[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+        }
+    }
+
+    public struct StorageLensConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The metrics categories that S3 Storage Lens collects advanced metrics for. Every configuration includes the basic storage metrics. Advanced metrics are optional and incur charges. To collect only the basic storage metrics, specify an empty list. Each category can appear in the list only once. Valid values:    StorageMetrics - How much data your tables store, such as meterable bytes and file counts by Apache Iceberg file type (data files, delete files, metadata files, and manifest files), and each table's maintenance settings. Specify this category to collect the advanced storage metrics in addition to the basic storage metrics.    ActivityMetrics - How your tables are accessed, such as request counts by request type, bytes uploaded and downloaded, error counts by status code, and request latency.    MaintenanceMetrics - What managed table maintenance did, such as the outcomes of compaction, unreferenced file removal, and snapshot expiration, including the files that each operation removed and any errors that occurred.
+        public let advancedMetricsCategories: [StorageLensMetricsCategoryType]
+        /// The Amazon Web Services organization for an organization-level configuration. To create an organization-level configuration, you must send the request from the organization's management account or from a delegated administrator account for S3 Storage Lens, and trusted access for S3 Storage Lens must be enabled in Amazon Web Services Organizations. An organization-level configuration can't include or exclude specific table buckets.
+        public let awsOrg: StorageLensAwsOrg?
+        /// The properties of your S3 Storage Lens metrics export, including the destinations, schema, and format. If you specify dataExport, you must specify at least one destination.
+        public let dataExport: StorageLensDataExport?
+        /// The table buckets and Regions to exclude from the configuration. You can specify include or exclude, but not both. If you specify exclude, it must contain at least one table bucket or Region.
+        public let exclude: StorageLensScope?
+        /// The ID of the S3 Storage Lens configuration. In a PutStorageLensConfiguration request, it must match storageLensId.
+        public let id: String
+        /// The table buckets and Regions to include in the configuration. You can specify include or exclude, but not both. If you specify include, it must contain at least one table bucket or Region.
+        public let include: StorageLensScope?
+        /// Specifies whether the S3 Storage Lens configuration is enabled.
+        public let isEnabled: Bool
+        /// The Amazon Resource Name (ARN) of the S3 Storage Lens configuration, such as arn:aws:s3tables:us-east-1:111122223333:storage-lens/example-configuration. This property is read-only. S3 Storage Lens ignores it in a PutStorageLensConfiguration request.
+        public let storageLensArn: String?
+
+        @inlinable
+        public init(advancedMetricsCategories: [StorageLensMetricsCategoryType], awsOrg: StorageLensAwsOrg? = nil, dataExport: StorageLensDataExport? = nil, exclude: StorageLensScope? = nil, id: String, include: StorageLensScope? = nil, isEnabled: Bool, storageLensArn: String? = nil) {
+            self.advancedMetricsCategories = advancedMetricsCategories
+            self.awsOrg = awsOrg
+            self.dataExport = dataExport
+            self.exclude = exclude
+            self.id = id
+            self.include = include
+            self.isEnabled = isEnabled
+            self.storageLensArn = storageLensArn
+        }
+
+        public func validate(name: String) throws {
+            try self.awsOrg?.validate(name: "\(name).awsOrg")
+            try self.dataExport?.validate(name: "\(name).dataExport")
+            try self.exclude?.validate(name: "\(name).exclude")
+            try self.validate(self.id, name: "id", parent: name, max: 64)
+            try self.validate(self.id, name: "id", parent: name, min: 1)
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-zA-Z0-9-_.]+$")
+            try self.include?.validate(name: "\(name).include")
+            try self.validate(self.storageLensArn, name: "storageLensArn", parent: name, max: 1024)
+            try self.validate(self.storageLensArn, name: "storageLensArn", parent: name, min: 4)
+            try self.validate(self.storageLensArn, name: "storageLensArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:storage-lens/.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case advancedMetricsCategories = "advancedMetricsCategories"
+            case awsOrg = "awsOrg"
+            case dataExport = "dataExport"
+            case exclude = "exclude"
+            case id = "id"
+            case include = "include"
+            case isEnabled = "isEnabled"
+            case storageLensArn = "storageLensArn"
+        }
+    }
+
+    public struct StorageLensConfigurationItem: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether the feature is enabled.
+        public let isEnabled: Bool
+
+        @inlinable
+        public init(isEnabled: Bool) {
+            self.isEnabled = isEnabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case isEnabled = "isEnabled"
+        }
+    }
+
+    public struct StorageLensConfigurationSummary: AWSDecodableShape {
+        /// The home Region of the S3 Storage Lens configuration. S3 Storage Lens stores the configuration's metrics in this Region.
+        public let homeRegion: String
+        /// The ID of the S3 Storage Lens configuration.
+        public let id: String
+        /// Specifies whether the S3 Storage Lens configuration is enabled.
+        public let isEnabled: Bool?
+        /// The Amazon Resource Name (ARN) of the S3 Storage Lens configuration.
+        public let storageLensArn: String
+
+        @inlinable
+        public init(homeRegion: String, id: String, isEnabled: Bool? = nil, storageLensArn: String) {
+            self.homeRegion = homeRegion
+            self.id = id
+            self.isEnabled = isEnabled
+            self.storageLensArn = storageLensArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case homeRegion = "homeRegion"
+            case id = "id"
+            case isEnabled = "isEnabled"
+            case storageLensArn = "storageLensArn"
+        }
+    }
+
+    public struct StorageLensDataExport: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether S3 Storage Lens publishes metrics to Amazon CloudWatch.
+        public let cloudWatchMetrics: StorageLensConfigurationItem?
+        /// The general purpose bucket that S3 Storage Lens exports metrics files to.
+        public let s3BucketDestination: S3BucketDestination?
+        /// Specifies whether S3 Storage Lens exports metrics to read-only tables in the Amazon Web Services managed table bucket aws-s3.
+        public let storageLensTableDestination: StorageLensTableDestination?
+
+        @inlinable
+        public init(cloudWatchMetrics: StorageLensConfigurationItem? = nil, s3BucketDestination: S3BucketDestination? = nil, storageLensTableDestination: StorageLensTableDestination? = nil) {
+            self.cloudWatchMetrics = cloudWatchMetrics
+            self.s3BucketDestination = s3BucketDestination
+            self.storageLensTableDestination = storageLensTableDestination
+        }
+
+        public func validate(name: String) throws {
+            try self.s3BucketDestination?.validate(name: "\(name).s3BucketDestination")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cloudWatchMetrics = "cloudWatchMetrics"
+            case s3BucketDestination = "s3BucketDestination"
+            case storageLensTableDestination = "storageLensTableDestination"
+        }
+    }
+
+    public struct StorageLensScope: AWSEncodableShape & AWSDecodableShape {
+        /// The Regions, such as us-east-1, up to 50. A configuration can report on table buckets in Regions other than its home Region.
+        public let regions: [String]?
+        /// The Amazon Resource Names (ARNs) of the table buckets, up to 50.
+        public let tableBuckets: [String]?
+
+        @inlinable
+        public init(regions: [String]? = nil, tableBuckets: [String]? = nil) {
+            self.regions = regions
+            self.tableBuckets = tableBuckets
+        }
+
+        public func validate(name: String) throws {
+            try self.regions?.forEach {
+                try validate($0, name: "regions[]", parent: name, max: 30)
+                try validate($0, name: "regions[]", parent: name, min: 5)
+                try validate($0, name: "regions[]", parent: name, pattern: "^[a-z0-9-]+$")
+            }
+            try self.tableBuckets?.forEach {
+                try validate($0, name: "tableBuckets[]", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case regions = "regions"
+            case tableBuckets = "tableBuckets"
+        }
+    }
+
+    public struct StorageLensTableDestination: AWSEncodableShape & AWSDecodableShape {
+        /// The server-side encryption for the tables that S3 Storage Lens exports metrics to. To use SSE-KMS, set sseAlgorithm to aws:kms and specify kmsKeyArn. The KMS key must be in the same Region as the configuration. After S3 Storage Lens creates the tables, you can't change their encryption.
+        public let encryption: EncryptionConfiguration?
+        /// Specifies whether the export to tables is enabled. When set to true, S3 Storage Lens exports metrics to tables in addition to any other destinations that you configure.
+        public let isEnabled: Bool
+
+        @inlinable
+        public init(encryption: EncryptionConfiguration? = nil, isEnabled: Bool) {
+            self.encryption = encryption
+            self.isEnabled = isEnabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryption = "encryption"
+            case isEnabled = "isEnabled"
+        }
+    }
+
+    public struct SyncTableMigrationRequest: AWSEncodableShape {
+        /// The bucket and prefixes that the sync writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.
+        public let migrationOutput: MigrationOutputConfiguration
+        /// Specifies whether the sync waits in the pendingReview state, so that you can review the compatibility reports before it migrates any data. Valid values:    true - The sync waits in pendingReview until you call UpdateTableMigration with requestedState set to queued. If you don't continue or cancel the sync within 30 days, the sync fails with internalError.    false - The sync continues without waiting for review. This is the default.
+        public let reviewMigrationPlan: Bool?
+        /// The Amazon Resource Name (ARN) of the IAM role that the sync uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow migration.s3tables.amazonaws.com to assume it. You can limit the trust policy to the destination table bucket with the aws:SourceArn and aws:SourceAccount condition keys.
+        public let roleARN: String
+        /// The Amazon Resource Name (ARN) of the destination table to sync. The table must have a migration, and you must not have called CompleteTableMigration for it.
+        public let tableARN: String
+
+        @inlinable
+        public init(migrationOutput: MigrationOutputConfiguration, reviewMigrationPlan: Bool? = nil, roleARN: String, tableARN: String) {
+            self.migrationOutput = migrationOutput
+            self.reviewMigrationPlan = reviewMigrationPlan
+            self.roleARN = roleARN
+            self.tableARN = tableARN
+        }
+
+        public func validate(name: String) throws {
+            try self.migrationOutput.validate(name: "\(name).migrationOutput")
+            try self.validate(self.roleARN, name: "roleARN", parent: name, max: 2048)
+            try self.validate(self.roleARN, name: "roleARN", parent: name, min: 20)
+            try self.validate(self.roleARN, name: "roleARN", parent: name, pattern: "^arn:aws[-a-z0-9]*:iam::[0-9]{12}:role/.+$")
+            try self.validate(self.tableARN, name: "tableARN", parent: name, max: 2048)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, min: 1)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case migrationOutput = "migrationOutput"
+            case reviewMigrationPlan = "reviewMigrationPlan"
+            case roleARN = "roleARN"
+            case tableARN = "tableARN"
+        }
+    }
+
+    public struct SyncTableMigrationResponse: AWSDecodableShape {
+        /// The migration ID of the sync.
+        public let migrationId: String
+        /// The state of the migration when the request is accepted, such as planning.
+        public let state: MigrationState
+
+        @inlinable
+        public init(migrationId: String, state: MigrationState) {
+            self.migrationId = migrationId
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case migrationId = "migrationId"
+            case state = "state"
+        }
+    }
+
+    public struct TableBucketLoggingStatus: AWSEncodableShape & AWSDecodableShape {
+        /// Where logs for the table bucket are delivered and how the log objects are named. Must be populated to enable logging.
+        public let loggingEnabled: LoggingEnabled?
+
+        @inlinable
+        public init(loggingEnabled: LoggingEnabled? = nil) {
+            self.loggingEnabled = loggingEnabled
+        }
+
+        public func validate(name: String) throws {
+            try self.loggingEnabled?.validate(name: "\(name).loggingEnabled")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case loggingEnabled = "loggingEnabled"
         }
     }
 
@@ -2979,7 +4560,7 @@ extension S3Tables {
     }
 
     public struct TagResourceRequest: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're applying tags to. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
+        /// The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're applying tags to. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
         public let resourceArn: String
         /// The user-defined tag that you want to add to the specified S3 Tables resource. For more information, see Tagging for cost allocation or attribute-based access control (ABAC).
         public let tags: [String: String]
@@ -3000,7 +4581,7 @@ extension S3Tables {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 2048)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/.+$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:(bucket|storage-lens)/.+$")
             try self.tags.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -3017,8 +4598,22 @@ extension S3Tables {
         public init() {}
     }
 
+    public struct TargetObjectKeyFormat: AWSEncodableShape & AWSDecodableShape {
+        /// Partitions log object keys by date.
+        public let partitionedPrefix: PartitionedPrefix
+
+        @inlinable
+        public init(partitionedPrefix: PartitionedPrefix) {
+            self.partitionedPrefix = partitionedPrefix
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case partitionedPrefix = "partitionedPrefix"
+        }
+    }
+
     public struct UntagResourceRequest: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're removing tags from. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
+        /// The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're removing tags from. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
         public let resourceArn: String
         /// The array of tag keys that you're removing from the S3 Tables resource. For more information, see Tagging for cost allocation or attribute-based access control (ABAC).
         public let tagKeys: [String]
@@ -3039,7 +4634,7 @@ extension S3Tables {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 2048)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/.+$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:(bucket|storage-lens)/.+$")
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
@@ -3134,6 +4729,84 @@ extension S3Tables {
         }
     }
 
+    public struct UpdateTableMigrationRequest: AWSEncodableShape {
+        /// The ID of the migration to update. Specify either migrationId or tableARN, not both.
+        public let migrationId: String?
+        /// The state to move the migration to: queued to continue a migration in the pendingReview state, or cancelled to cancel a migration in the new, planning, pendingReview, queued, or migrating state.
+        public let requestedState: MigrationRequestedState
+        /// The Amazon Resource Name (ARN) of the destination table. Updates the table's most recent migration. Until the migration creates the destination table, specify migrationId. Specify either tableARN or migrationId, not both.
+        public let tableARN: String?
+        /// A description of the update, up to 1,024 characters, with no control characters. GetTableMigration doesn't return it.
+        public let updateDescription: String?
+
+        @inlinable
+        public init(migrationId: String? = nil, requestedState: MigrationRequestedState, tableARN: String? = nil, updateDescription: String? = nil) {
+            self.migrationId = migrationId
+            self.requestedState = requestedState
+            self.tableARN = tableARN
+            self.updateDescription = updateDescription
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.migrationId, key: "migrationId")
+            try container.encode(self.requestedState, forKey: .requestedState)
+            request.encodeQuery(self.tableARN, key: "tableARN")
+            try container.encodeIfPresent(self.updateDescription, forKey: .updateDescription)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.migrationId, name: "migrationId", parent: name, max: 64)
+            try self.validate(self.migrationId, name: "migrationId", parent: name, min: 1)
+            try self.validate(self.migrationId, name: "migrationId", parent: name, pattern: "^[a-z0-9-]+$")
+            try self.validate(self.tableARN, name: "tableARN", parent: name, max: 2048)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, min: 1)
+            try self.validate(self.tableARN, name: "tableARN", parent: name, pattern: "^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case requestedState = "requestedState"
+            case updateDescription = "updateDescription"
+        }
+    }
+
+    public struct UpdateTableMigrationResponse: AWSDecodableShape {
+        /// The ID of the migration.
+        public let migrationId: String
+        /// The state of the migration after the update, such as queued, migrating or cancelling.
+        public let state: MigrationState
+        /// The Amazon Resource Name (ARN) of the destination table.
+        public let tableARN: String?
+
+        @inlinable
+        public init(migrationId: String, state: MigrationState, tableARN: String? = nil) {
+            self.migrationId = migrationId
+            self.state = state
+            self.tableARN = tableARN
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case migrationId = "migrationId"
+            case state = "state"
+            case tableARN = "tableARN"
+        }
+    }
+
+    public struct SourceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// An Amazon Web Services Glue Data Catalog table to migrate. The table must be an external Apache Hive table whose data is stored as Parquet in a general purpose bucket in the same account and Region as the table bucket. Views, transactional (ACID) tables, tables in an open table format such as Apache Iceberg, and tables registered with Amazon Web Services Lake Formation can't be migrated. If the table can't be migrated, the migration fails, and the table compatibility report lists the reason.
+        public let glueTable: GlueTableSource?
+
+        @inlinable
+        public init(glueTable: GlueTableSource? = nil) {
+            self.glueTable = glueTable
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case glueTable = "glueTable"
+        }
+    }
+
     public struct TableBucketMaintenanceSettings: AWSEncodableShape & AWSDecodableShape {
         /// The unreferenced file removal settings for the table bucket.
         public let icebergUnreferencedFileRemoval: IcebergUnreferencedFileRemovalSettings?
@@ -3179,6 +4852,7 @@ public struct S3TablesErrorType: AWSErrorType {
         case internalServerErrorException = "InternalServerErrorException"
         case methodNotAllowedException = "MethodNotAllowedException"
         case notFoundException = "NotFoundException"
+        case serviceUnavailableException = "ServiceUnavailableException"
         case tooManyRequestsException = "TooManyRequestsException"
     }
 
@@ -3204,7 +4878,7 @@ public struct S3TablesErrorType: AWSErrorType {
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
     /// The request is invalid or malformed.
     public static var badRequestException: Self { .init(.badRequestException) }
-    /// The request failed because there is a conflict with a previous write. You can retry the request.
+    /// The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.
     public static var conflictException: Self { .init(.conflictException) }
     /// The caller isn't authorized to make the request.
     public static var forbiddenException: Self { .init(.forbiddenException) }
@@ -3214,6 +4888,8 @@ public struct S3TablesErrorType: AWSErrorType {
     public static var methodNotAllowedException: Self { .init(.methodNotAllowedException) }
     /// The request was rejected because the specified resource could not be found.
     public static var notFoundException: Self { .init(.notFoundException) }
+    /// The request failed because the service is temporarily unavailable. Retry your request.
+    public static var serviceUnavailableException: Self { .init(.serviceUnavailableException) }
     /// The limit on the number of requests per second was exceeded.
     public static var tooManyRequestsException: Self { .init(.tooManyRequestsException) }
 }

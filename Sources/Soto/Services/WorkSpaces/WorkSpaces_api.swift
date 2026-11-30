@@ -126,6 +126,67 @@ public struct WorkSpaces: AWSService {
         return try await self.acceptAccountLinkInvitation(input, logger: logger)
     }
 
+    /// Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func associateAccountModels(_ input: AssociateAccountModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAccountModelsResult {
+        try await self.client.execute(
+            operation: "AssociateAccountModels", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - modelIds: The identifiers of the models to add to your account's model list.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateAccountModels(
+        modelIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateAccountModelsResult {
+        let input = AssociateAccountModelsRequest(
+            modelIds: modelIds
+        )
+        return try await self.associateAccountModels(input, logger: logger)
+    }
+
+    /// Associates an agent-enforced policy with the specified WorkSpace, replacing its current agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns PolicyApplyFailedException. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's agent-enforced policy at the same time, the operation returns ConflictException.
+    @Sendable
+    @inlinable
+    public func associateAgentEnforcedPolicy(_ input: AssociateAgentEnforcedPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateAgentEnforcedPolicyResult {
+        try await self.client.execute(
+            operation: "AssociateAgentEnforcedPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates an agent-enforced policy with the specified WorkSpace, replacing its current agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns PolicyApplyFailedException. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's agent-enforced policy at the same time, the operation returns ConflictException.
+    ///
+    /// Parameters:
+    ///   - policyId: The identifier of the policy.
+    ///   - workspaceId: The identifier of the WorkSpace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateAgentEnforcedPolicy(
+        policyId: String,
+        workspaceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateAgentEnforcedPolicyResult {
+        let input = AssociateAgentEnforcedPolicyRequest(
+            policyId: policyId, 
+            workspaceId: workspaceId
+        )
+        return try await self.associateAgentEnforcedPolicy(input, logger: logger)
+    }
+
     /// Associates the specified connection alias with the specified directory to enable cross-Region redirection. For more information, see  Cross-Region Redirection for Amazon WorkSpaces.  Before performing this operation, call  DescribeConnectionAliases to make sure that the current state of the connection alias is CREATED.
     @Sendable
     @inlinable
@@ -190,6 +251,70 @@ public struct WorkSpaces: AWSService {
         return try await self.associateIpGroups(input, logger: logger)
     }
 
+    /// Associates agentic connectors with the specified WorkSpace. The operation ignores connectors that are already associated with the WorkSpace. The connectors must be activated for your account. To activate a connector, call UpdateAgenticConnectorActivationStatus. A WorkSpace can have up to 25 connectors. If the request would exceed this limit, the operation returns ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func associateWorkspaceAgenticConnectors(_ input: AssociateWorkspaceAgenticConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWorkspaceAgenticConnectorsResult {
+        try await self.client.execute(
+            operation: "AssociateWorkspaceAgenticConnectors", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates agentic connectors with the specified WorkSpace. The operation ignores connectors that are already associated with the WorkSpace. The connectors must be activated for your account. To activate a connector, call UpdateAgenticConnectorActivationStatus. A WorkSpace can have up to 25 connectors. If the request would exceed this limit, the operation returns ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - agenticConnectorIds: The identifiers of the connectors to associate.
+    ///   - workspaceId: The identifier of the WorkSpace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateWorkspaceAgenticConnectors(
+        agenticConnectorIds: [String],
+        workspaceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateWorkspaceAgenticConnectorsResult {
+        let input = AssociateWorkspaceAgenticConnectorsRequest(
+            agenticConnectorIds: agenticConnectorIds, 
+            workspaceId: workspaceId
+        )
+        return try await self.associateWorkspaceAgenticConnectors(input, logger: logger)
+    }
+
+    /// Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func associateWorkspaceAgenticContexts(_ input: AssociateWorkspaceAgenticContextsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWorkspaceAgenticContextsResult {
+        try await self.client.execute(
+            operation: "AssociateWorkspaceAgenticContexts", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - agenticContextIds: The identifiers of the contexts to associate.
+    ///   - workspaceId: The identifier of the WorkSpace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateWorkspaceAgenticContexts(
+        agenticContextIds: [String],
+        workspaceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateWorkspaceAgenticContextsResult {
+        let input = AssociateWorkspaceAgenticContextsRequest(
+            agenticContextIds: agenticContextIds, 
+            workspaceId: workspaceId
+        )
+        return try await self.associateWorkspaceAgenticContexts(input, logger: logger)
+    }
+
     /// Associates the specified application to the specified WorkSpace.
     @Sendable
     @inlinable
@@ -222,6 +347,70 @@ public struct WorkSpaces: AWSService {
         return try await self.associateWorkspaceApplication(input, logger: logger)
     }
 
+    /// Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns PolicyApplyFailedException. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's WorkSpace-enforced policy at the same time, the operation returns ConflictException.
+    @Sendable
+    @inlinable
+    public func associateWorkspaceEnforcedPolicy(_ input: AssociateWorkspaceEnforcedPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWorkspaceEnforcedPolicyResult {
+        try await self.client.execute(
+            operation: "AssociateWorkspaceEnforcedPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns PolicyApplyFailedException. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's WorkSpace-enforced policy at the same time, the operation returns ConflictException.
+    ///
+    /// Parameters:
+    ///   - policyId: The identifier of the policy.
+    ///   - workspaceId: The identifier of the WorkSpace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateWorkspaceEnforcedPolicy(
+        policyId: String,
+        workspaceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateWorkspaceEnforcedPolicyResult {
+        let input = AssociateWorkspaceEnforcedPolicyRequest(
+            policyId: policyId, 
+            workspaceId: workspaceId
+        )
+        return try await self.associateWorkspaceEnforcedPolicy(input, logger: logger)
+    }
+
+    /// Associates models with the specified WorkSpace. The models must be on your account's model list. The operation ignores models that are already associated with the WorkSpace. A WorkSpace can have up to 25 models. If the request would exceed this limit, the operation returns ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func associateWorkspaceModels(_ input: AssociateWorkspaceModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateWorkspaceModelsResult {
+        try await self.client.execute(
+            operation: "AssociateWorkspaceModels", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates models with the specified WorkSpace. The models must be on your account's model list. The operation ignores models that are already associated with the WorkSpace. A WorkSpace can have up to 25 models. If the request would exceed this limit, the operation returns ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - modelIds: The identifiers of the models to associate.
+    ///   - workspaceId: The identifier of the WorkSpace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateWorkspaceModels(
+        modelIds: [String],
+        workspaceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateWorkspaceModelsResult {
+        let input = AssociateWorkspaceModelsRequest(
+            modelIds: modelIds, 
+            workspaceId: workspaceId
+        )
+        return try await self.associateWorkspaceModels(input, logger: logger)
+    }
+
     /// Adds one or more rules to the specified IP access control group. This action gives users permission to access their WorkSpaces from the CIDR address ranges specified in the rules.
     @Sendable
     @inlinable
@@ -252,6 +441,209 @@ public struct WorkSpaces: AWSService {
             userRules: userRules
         )
         return try await self.authorizeIpRules(input, logger: logger)
+    }
+
+    /// Describes the specified agent-enforced policies.
+    @Sendable
+    @inlinable
+    public func batchGetAgentEnforcedPolicy(_ input: BatchGetAgentEnforcedPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAgentEnforcedPolicyResult {
+        try await self.client.execute(
+            operation: "BatchGetAgentEnforcedPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the specified agent-enforced policies.
+    ///
+    /// Parameters:
+    ///   - policyIds: The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetAgentEnforcedPolicy(
+        policyIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetAgentEnforcedPolicyResult {
+        let input = BatchGetAgentEnforcedPolicyRequest(
+            policyIds: policyIds
+        )
+        return try await self.batchGetAgentEnforcedPolicy(input, logger: logger)
+    }
+
+    /// Describes the specified agent runtimes.
+    @Sendable
+    @inlinable
+    public func batchGetAgentRuntime(_ input: BatchGetAgentRuntimeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAgentRuntimeResult {
+        try await self.client.execute(
+            operation: "BatchGetAgentRuntime", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the specified agent runtimes.
+    ///
+    /// Parameters:
+    ///   - agentRuntimeIds: The identifiers of the agent runtimes to describe. If you specify an identifier more than once, the response includes it only once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetAgentRuntime(
+        agentRuntimeIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetAgentRuntimeResult {
+        let input = BatchGetAgentRuntimeRequest(
+            agentRuntimeIds: agentRuntimeIds
+        )
+        return try await self.batchGetAgentRuntime(input, logger: logger)
+    }
+
+    /// Describes the specified agentic connectors.
+    @Sendable
+    @inlinable
+    public func batchGetAgenticConnector(_ input: BatchGetAgenticConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAgenticConnectorResult {
+        try await self.client.execute(
+            operation: "BatchGetAgenticConnector", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the specified agentic connectors.
+    ///
+    /// Parameters:
+    ///   - agenticConnectorIds: The identifiers of the connectors to describe. If you specify an identifier more than once, the response includes it only once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetAgenticConnector(
+        agenticConnectorIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetAgenticConnectorResult {
+        let input = BatchGetAgenticConnectorRequest(
+            agenticConnectorIds: agenticConnectorIds
+        )
+        return try await self.batchGetAgenticConnector(input, logger: logger)
+    }
+
+    /// Describes the specified agentic contexts, without their bodies. To get the body of a context, call GetAgenticContext. If you don't have permission to describe any one of the specified contexts, the operation returns AccessDeniedException and no results.
+    @Sendable
+    @inlinable
+    public func batchGetAgenticContextMetadata(_ input: BatchGetAgenticContextMetadataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAgenticContextMetadataResult {
+        try await self.client.execute(
+            operation: "BatchGetAgenticContextMetadata", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the specified agentic contexts, without their bodies. To get the body of a context, call GetAgenticContext. If you don't have permission to describe any one of the specified contexts, the operation returns AccessDeniedException and no results.
+    ///
+    /// Parameters:
+    ///   - agenticContextIds: The identifiers of the contexts to describe. If you specify an identifier more than once, the response includes it only once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetAgenticContextMetadata(
+        agenticContextIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetAgenticContextMetadataResult {
+        let input = BatchGetAgenticContextMetadataRequest(
+            agenticContextIds: agenticContextIds
+        )
+        return try await self.batchGetAgenticContextMetadata(input, logger: logger)
+    }
+
+    /// Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns AccessDeniedException and no results.
+    @Sendable
+    @inlinable
+    public func batchGetAgenticPersonaConfiguration(_ input: BatchGetAgenticPersonaConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetAgenticPersonaConfigurationResult {
+        try await self.client.execute(
+            operation: "BatchGetAgenticPersonaConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns AccessDeniedException and no results.
+    ///
+    /// Parameters:
+    ///   - agenticPersonaConfigurationIds: The identifiers of the persona configurations to describe. If you specify an identifier more than once, the response includes it only once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetAgenticPersonaConfiguration(
+        agenticPersonaConfigurationIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetAgenticPersonaConfigurationResult {
+        let input = BatchGetAgenticPersonaConfigurationRequest(
+            agenticPersonaConfigurationIds: agenticPersonaConfigurationIds
+        )
+        return try await self.batchGetAgenticPersonaConfiguration(input, logger: logger)
+    }
+
+    /// Describes the specified models from the supported model catalog.
+    @Sendable
+    @inlinable
+    public func batchGetModel(_ input: BatchGetModelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetModelResult {
+        try await self.client.execute(
+            operation: "BatchGetModel", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the specified models from the supported model catalog.
+    ///
+    /// Parameters:
+    ///   - modelIds: The identifiers of the models to describe. If you specify an identifier more than once, the response includes it only once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetModel(
+        modelIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetModelResult {
+        let input = BatchGetModelRequest(
+            modelIds: modelIds
+        )
+        return try await self.batchGetModel(input, logger: logger)
+    }
+
+    /// Describes the specified WorkSpace-enforced policies.
+    @Sendable
+    @inlinable
+    public func batchGetWorkspaceEnforcedPolicy(_ input: BatchGetWorkspaceEnforcedPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetWorkspaceEnforcedPolicyResult {
+        try await self.client.execute(
+            operation: "BatchGetWorkspaceEnforcedPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the specified WorkSpace-enforced policies.
+    ///
+    /// Parameters:
+    ///   - policyIds: The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetWorkspaceEnforcedPolicy(
+        policyIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetWorkspaceEnforcedPolicyResult {
+        let input = BatchGetWorkspaceEnforcedPolicyRequest(
+            policyIds: policyIds
+        )
+        return try await self.batchGetWorkspaceEnforcedPolicy(input, logger: logger)
     }
 
     /// Copies the specified image from the specified Region to the current Region. For more information about copying images, see  Copy a Custom WorkSpaces Image. In the China (Ningxia) Region, you can copy images only within the same Region. In Amazon Web Services GovCloud (US), to copy images to and from other Regions, contact Amazon Web Services Support.  Before copying a shared image, be sure to verify that it has been shared from the correct Amazon Web Services account. To determine if an image has been shared and to see the ID of the Amazon Web Services account that owns an image, use the DescribeWorkSpaceImages and DescribeWorkspaceImagePermissions API operations.
@@ -325,6 +717,144 @@ public struct WorkSpaces: AWSService {
             targetAccountId: targetAccountId
         )
         return try await self.createAccountLinkInvitation(input, logger: logger)
+    }
+
+    /// Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name must be unique among the agent-enforced policies in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing policy. If your account would exceed its maximum number of agent-enforced policies, the operation returns ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func createAgentEnforcedPolicy(_ input: CreateAgentEnforcedPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentEnforcedPolicyResult {
+        try await self.client.execute(
+            operation: "CreateAgentEnforcedPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name must be unique among the agent-enforced policies in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing policy. If your account would exceed its maximum number of agent-enforced policies, the operation returns ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another agent-enforced policy. If you reuse the token with different parameters, the operation returns ValidationException. If you deleted the policy created with this token, the operation returns ConflictException.
+    ///   - name: The name of the agent-enforced policy.
+    ///   - policyBody: Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.
+    ///   - tags: The tags to add to the agent-enforced policy. Each tag key can appear only once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createAgentEnforcedPolicy(
+        clientToken: String? = CreateAgentEnforcedPolicyRequest.idempotencyToken(),
+        name: String,
+        policyBody: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateAgentEnforcedPolicyResult {
+        let input = CreateAgentEnforcedPolicyRequest(
+            clientToken: clientToken, 
+            name: name, 
+            policyBody: policyBody, 
+            tags: tags
+        )
+        return try await self.createAgentEnforcedPolicy(input, logger: logger)
+    }
+
+    /// Creates an agentic context, which is Markdown content that the service writes to a file on the WorkSpace for the agent to use. The name must be unique among the contexts in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing context. If the tags would exceed the limit of 50 tags per resource, the operation returns ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func createAgenticContext(_ input: CreateAgenticContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgenticContextResult {
+        try await self.client.execute(
+            operation: "CreateAgenticContext", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an agentic context, which is Markdown content that the service writes to a file on the WorkSpace for the agent to use. The name must be unique among the contexts in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing context. If the tags would exceed the limit of 50 tags per resource, the operation returns ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another context. If you reuse the token with different parameters, the operation returns ValidationException. If you deleted the context created with this token, the operation returns ResourceNotFoundException.
+    ///   - contextBody: The Markdown content of the context, up to 1 MiB of UTF-8 text. Currently, you must specify this field.
+    ///   - contextType: The type of the context. Valid values:    STEERING – Guidance that shapes how the agent behaves.    SKILL – A reusable capability that the agent can use.    WORKFLOW – A multi-step procedure that the agent follows.
+    ///   - description: The description of the context.
+    ///   - name: The name of the context.
+    ///   - tags: The tags to add to the context. Each tag key can appear only once.
+    ///   - targetFilePath: The name of the Markdown file that the context is written to on the WorkSpace, for example code-review.md. This is a file name, not a path. It can contain letters, digits, periods (.), underscores (_), and hyphens (-), can be 1–255 characters long, and can't be . or ...
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createAgenticContext(
+        clientToken: String? = CreateAgenticContextRequest.idempotencyToken(),
+        contextBody: String? = nil,
+        contextType: AgenticContextType,
+        description: String? = nil,
+        name: String,
+        tags: [Tag]? = nil,
+        targetFilePath: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateAgenticContextResult {
+        let input = CreateAgenticContextRequest(
+            clientToken: clientToken, 
+            contextBody: contextBody, 
+            contextType: contextType, 
+            description: description, 
+            name: name, 
+            tags: tags, 
+            targetFilePath: targetFilePath
+        )
+        return try await self.createAgenticContext(input, logger: logger)
+    }
+
+    /// Creates an Amazon WorkSpaces agentic persona configuration with the specified models, connectors, contexts, and enforced policies. The name must be unique among the persona configurations in your account. If the name is in use, the operation returns ConflictException, and its ResourceId identifies the existing persona configuration. If you exceed the persona or tag limit, it returns ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func createAgenticPersonaConfiguration(_ input: CreateAgenticPersonaConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgenticPersonaConfigurationResult {
+        try await self.client.execute(
+            operation: "CreateAgenticPersonaConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an Amazon WorkSpaces agentic persona configuration with the specified models, connectors, contexts, and enforced policies. The name must be unique among the persona configurations in your account. If the name is in use, the operation returns ConflictException, and its ResourceId identifies the existing persona configuration. If you exceed the persona or tag limit, it returns ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - agentEnforcedPolicyId: The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.
+    ///   - agenticConnectorIds: The identifiers of the connectors to add to WorkSpaces created with this configuration. The connectors must be activated for your account.
+    ///   - agenticContextIds: The identifiers of the contexts to add to WorkSpaces created with this configuration.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another persona configuration. If you reuse the token with different parameters, the operation returns ValidationException. If you deleted the persona configuration created with this token, the operation returns ResourceNotFoundException.
+    ///   - description: The description of the persona configuration.
+    ///   - modelIds: The identifiers of the models that WorkSpaces created with this configuration can use. Specify 1–25 models. The models must be on your account's model list.
+    ///   - name: The name of the persona configuration.
+    ///   - tags: The tags to add to the persona configuration.
+    ///   - workspaceEnforcedPolicyId: The identifier of the WorkSpace-enforced policy to apply to WorkSpaces created with this configuration.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createAgenticPersonaConfiguration(
+        agentEnforcedPolicyId: String? = nil,
+        agenticConnectorIds: [String]? = nil,
+        agenticContextIds: [String]? = nil,
+        clientToken: String? = CreateAgenticPersonaConfigurationRequest.idempotencyToken(),
+        description: String? = nil,
+        modelIds: [String],
+        name: String,
+        tags: [Tag]? = nil,
+        workspaceEnforcedPolicyId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateAgenticPersonaConfigurationResult {
+        let input = CreateAgenticPersonaConfigurationRequest(
+            agentEnforcedPolicyId: agentEnforcedPolicyId, 
+            agenticConnectorIds: agenticConnectorIds, 
+            agenticContextIds: agenticContextIds, 
+            clientToken: clientToken, 
+            description: description, 
+            modelIds: modelIds, 
+            name: name, 
+            tags: tags, 
+            workspaceEnforcedPolicyId: workspaceEnforcedPolicyId
+        )
+        return try await self.createAgenticPersonaConfiguration(input, logger: logger)
     }
 
     /// Creates a client-add-in for Connect Customer within a directory. You can create only one Connect Customer client add-in within a directory. This client add-in allows WorkSpaces users to seamlessly connect to Connect Customer.
@@ -480,7 +1010,7 @@ public struct WorkSpaces: AWSService {
     /// Creates the specified tags for the specified WorkSpaces resource.
     ///
     /// Parameters:
-    ///   - resourceId: The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.
+    ///   - resourceId: The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.
     ///   - tags: The tags. Each WorkSpaces resource can have a maximum of 50 tags.
     ///   - logger: Logger use during operation
     @inlinable
@@ -579,6 +1109,44 @@ public struct WorkSpaces: AWSService {
             userStorage: userStorage
         )
         return try await self.createWorkspaceBundle(input, logger: logger)
+    }
+
+    /// Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be unique among the WorkSpace-enforced policies in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing policy. If your account would exceed its maximum number of WorkSpace-enforced policies, the operation returns ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func createWorkspaceEnforcedPolicy(_ input: CreateWorkspaceEnforcedPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkspaceEnforcedPolicyResult {
+        try await self.client.execute(
+            operation: "CreateWorkspaceEnforcedPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be unique among the WorkSpace-enforced policies in your account. If it isn't, the operation returns ConflictException, and its ResourceId identifies the existing policy. If your account would exceed its maximum number of WorkSpace-enforced policies, the operation returns ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another WorkSpace-enforced policy. If you reuse the token with different parameters, the operation returns ValidationException. If you deleted the policy created with this token, the operation returns ConflictException.
+    ///   - name: The name of the WorkSpace-enforced policy.
+    ///   - policyBody: Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.
+    ///   - tags: The tags to add to the WorkSpace-enforced policy. Each tag key can appear only once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createWorkspaceEnforcedPolicy(
+        clientToken: String? = CreateWorkspaceEnforcedPolicyRequest.idempotencyToken(),
+        name: String,
+        policyBody: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateWorkspaceEnforcedPolicyResult {
+        let input = CreateWorkspaceEnforcedPolicyRequest(
+            clientToken: clientToken, 
+            name: name, 
+            policyBody: policyBody, 
+            tags: tags
+        )
+        return try await self.createWorkspaceEnforcedPolicy(input, logger: logger)
     }
 
     /// Creates a new WorkSpace image from an existing WorkSpace.
@@ -737,6 +1305,93 @@ public struct WorkSpaces: AWSService {
         return try await self.deleteAccountLinkInvitation(input, logger: logger)
     }
 
+    /// Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns ValidationException. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the policy.
+    @Sendable
+    @inlinable
+    public func deleteAgentEnforcedPolicy(_ input: DeleteAgentEnforcedPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentEnforcedPolicyResult {
+        try await self.client.execute(
+            operation: "DeleteAgentEnforcedPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns ValidationException. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the policy.
+    ///
+    /// Parameters:
+    ///   - policyId: The identifier of the policy.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAgentEnforcedPolicy(
+        policyId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAgentEnforcedPolicyResult {
+        let input = DeleteAgentEnforcedPolicyRequest(
+            policyId: policyId
+        )
+        return try await self.deleteAgentEnforcedPolicy(input, logger: logger)
+    }
+
+    /// Deletes an agentic context. You can't undo this action. You can't delete a context that a persona configuration or WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the context.
+    @Sendable
+    @inlinable
+    public func deleteAgenticContext(_ input: DeleteAgenticContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgenticContextResult {
+        try await self.client.execute(
+            operation: "DeleteAgenticContext", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an agentic context. You can't undo this action. You can't delete a context that a persona configuration or WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the context.
+    ///
+    /// Parameters:
+    ///   - agenticContextId: The identifier of the context.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAgenticContext(
+        agenticContextId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAgenticContextResult {
+        let input = DeleteAgenticContextRequest(
+            agenticContextId: agenticContextId
+        )
+        return try await self.deleteAgenticContext(input, logger: logger)
+    }
+
+    /// Deletes an agentic persona configuration. You can't undo this action. Deleting a persona configuration doesn't affect WorkSpaces that you already created with it. If another request is already deleting the persona configuration, the operation returns ConflictException.
+    @Sendable
+    @inlinable
+    public func deleteAgenticPersonaConfiguration(_ input: DeleteAgenticPersonaConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgenticPersonaConfigurationResult {
+        try await self.client.execute(
+            operation: "DeleteAgenticPersonaConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an agentic persona configuration. You can't undo this action. Deleting a persona configuration doesn't affect WorkSpaces that you already created with it. If another request is already deleting the persona configuration, the operation returns ConflictException.
+    ///
+    /// Parameters:
+    ///   - agenticPersonaConfigurationId: The identifier of the persona configuration.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAgenticPersonaConfiguration(
+        agenticPersonaConfigurationId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAgenticPersonaConfigurationResult {
+        let input = DeleteAgenticPersonaConfigurationRequest(
+            agenticPersonaConfigurationId: agenticPersonaConfigurationId
+        )
+        return try await self.deleteAgenticPersonaConfiguration(input, logger: logger)
+    }
+
     /// Deletes customized client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. After you delete your customized client branding, your login portal reverts to the default client branding.
     @Sendable
     @inlinable
@@ -875,7 +1530,7 @@ public struct WorkSpaces: AWSService {
     /// Deletes the specified tags from the specified WorkSpaces resource.
     ///
     /// Parameters:
-    ///   - resourceId: The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.
+    ///   - resourceId: The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.
     ///   - tagKeys: The tag keys.
     ///   - logger: Logger use during operation
     @inlinable
@@ -918,6 +1573,35 @@ public struct WorkSpaces: AWSService {
             bundleId: bundleId
         )
         return try await self.deleteWorkspaceBundle(input, logger: logger)
+    }
+
+    /// Deletes a WorkSpace-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns ValidationException. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the policy.
+    @Sendable
+    @inlinable
+    public func deleteWorkspaceEnforcedPolicy(_ input: DeleteWorkspaceEnforcedPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkspaceEnforcedPolicyResult {
+        try await self.client.execute(
+            operation: "DeleteWorkspaceEnforcedPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a WorkSpace-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns ValidationException. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns ConflictException, and its ResourceId identifies a persona configuration or WorkSpace that uses the policy.
+    ///
+    /// Parameters:
+    ///   - policyId: The identifier of the policy.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteWorkspaceEnforcedPolicy(
+        policyId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteWorkspaceEnforcedPolicyResult {
+        let input = DeleteWorkspaceEnforcedPolicyRequest(
+            policyId: policyId
+        )
+        return try await self.deleteWorkspaceEnforcedPolicy(input, logger: logger)
     }
 
     /// Deletes the specified image from your account. To delete an image, you must first delete any bundles that are associated with the image and unshare the image if it is shared with other accounts.
@@ -1460,7 +2144,7 @@ public struct WorkSpaces: AWSService {
     /// Describes the specified tags for the specified WorkSpaces resource.
     ///
     /// Parameters:
-    ///   - resourceId: The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.
+    ///   - resourceId: The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeTags(
@@ -1846,6 +2530,35 @@ public struct WorkSpaces: AWSService {
         return try await self.describeWorkspacesPools(input, logger: logger)
     }
 
+    /// Removes models from your account's model list. The operation ignores models that aren't on the list. WorkSpaces and persona configurations that use a removed model continue to reference it in their configuration, but the service blocks requests to the model. Your account must keep at least one model. If the request would remove the last model, the operation returns ValidationException.
+    @Sendable
+    @inlinable
+    public func disassociateAccountModels(_ input: DisassociateAccountModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateAccountModelsResult {
+        try await self.client.execute(
+            operation: "DisassociateAccountModels", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes models from your account's model list. The operation ignores models that aren't on the list. WorkSpaces and persona configurations that use a removed model continue to reference it in their configuration, but the service blocks requests to the model. Your account must keep at least one model. If the request would remove the last model, the operation returns ValidationException.
+    ///
+    /// Parameters:
+    ///   - modelIds: The identifiers of the models to remove from your account's model list.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateAccountModels(
+        modelIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateAccountModelsResult {
+        let input = DisassociateAccountModelsRequest(
+            modelIds: modelIds
+        )
+        return try await self.disassociateAccountModels(input, logger: logger)
+    }
+
     /// Disassociates a connection alias from a directory. Disassociating a connection alias disables cross-Region redirection between two directories in different Regions. For more information, see  Cross-Region Redirection for Amazon WorkSpaces.  Before performing this operation, call  DescribeConnectionAliases to make sure that the current state of the connection alias is CREATED.
     @Sendable
     @inlinable
@@ -1907,6 +2620,70 @@ public struct WorkSpaces: AWSService {
         return try await self.disassociateIpGroups(input, logger: logger)
     }
 
+    /// Disassociates agentic connectors from the specified WorkSpace. The operation ignores connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException.
+    @Sendable
+    @inlinable
+    public func disassociateWorkspaceAgenticConnectors(_ input: DisassociateWorkspaceAgenticConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWorkspaceAgenticConnectorsResult {
+        try await self.client.execute(
+            operation: "DisassociateWorkspaceAgenticConnectors", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Disassociates agentic connectors from the specified WorkSpace. The operation ignores connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException.
+    ///
+    /// Parameters:
+    ///   - agenticConnectorIds: The identifiers of the connectors to disassociate.
+    ///   - workspaceId: The identifier of the WorkSpace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateWorkspaceAgenticConnectors(
+        agenticConnectorIds: [String],
+        workspaceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateWorkspaceAgenticConnectorsResult {
+        let input = DisassociateWorkspaceAgenticConnectorsRequest(
+            agenticConnectorIds: agenticConnectorIds, 
+            workspaceId: workspaceId
+        )
+        return try await self.disassociateWorkspaceAgenticConnectors(input, logger: logger)
+    }
+
+    /// Disassociates agentic contexts from the specified WorkSpace. The operation ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException.
+    @Sendable
+    @inlinable
+    public func disassociateWorkspaceAgenticContexts(_ input: DisassociateWorkspaceAgenticContextsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWorkspaceAgenticContextsResult {
+        try await self.client.execute(
+            operation: "DisassociateWorkspaceAgenticContexts", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Disassociates agentic contexts from the specified WorkSpace. The operation ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException.
+    ///
+    /// Parameters:
+    ///   - agenticContextIds: The identifiers of the contexts to disassociate.
+    ///   - workspaceId: The identifier of the WorkSpace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateWorkspaceAgenticContexts(
+        agenticContextIds: [String],
+        workspaceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateWorkspaceAgenticContextsResult {
+        let input = DisassociateWorkspaceAgenticContextsRequest(
+            agenticContextIds: agenticContextIds, 
+            workspaceId: workspaceId
+        )
+        return try await self.disassociateWorkspaceAgenticContexts(input, logger: logger)
+    }
+
     /// Disassociates the specified application from a WorkSpace.
     @Sendable
     @inlinable
@@ -1939,6 +2716,38 @@ public struct WorkSpaces: AWSService {
         return try await self.disassociateWorkspaceApplication(input, logger: logger)
     }
 
+    /// Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns ValidationException. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException.
+    @Sendable
+    @inlinable
+    public func disassociateWorkspaceModels(_ input: DisassociateWorkspaceModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateWorkspaceModelsResult {
+        try await self.client.execute(
+            operation: "DisassociateWorkspaceModels", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns ValidationException. If the WorkSpace is in a state that doesn't allow the change, the operation returns ConflictException.
+    ///
+    /// Parameters:
+    ///   - modelIds: The identifiers of the models to disassociate.
+    ///   - workspaceId: The identifier of the WorkSpace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateWorkspaceModels(
+        modelIds: [String],
+        workspaceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateWorkspaceModelsResult {
+        let input = DisassociateWorkspaceModelsRequest(
+            modelIds: modelIds, 
+            workspaceId: workspaceId
+        )
+        return try await self.disassociateWorkspaceModels(input, logger: logger)
+    }
+
     /// Retrieves account link information.
     @Sendable
     @inlinable
@@ -1969,6 +2778,90 @@ public struct WorkSpaces: AWSService {
             linkId: linkId
         )
         return try await self.getAccountLink(input, logger: logger)
+    }
+
+    /// Describes the agentic setup of your account in the current Region. If you haven't set up your account, the status is NOT_SET_UP.
+    @Sendable
+    @inlinable
+    public func getAgenticAccountSetup(_ input: GetAgenticAccountSetupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgenticAccountSetupResult {
+        try await self.client.execute(
+            operation: "GetAgenticAccountSetup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the agentic setup of your account in the current Region. If you haven't set up your account, the status is NOT_SET_UP.
+    ///
+    /// Parameters:
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgenticAccountSetup(
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgenticAccountSetupResult {
+        let input = GetAgenticAccountSetupRequest(
+        )
+        return try await self.getAgenticAccountSetup(input, logger: logger)
+    }
+
+    /// Describes an agentic context, including its body.
+    @Sendable
+    @inlinable
+    public func getAgenticContext(_ input: GetAgenticContextRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgenticContextResult {
+        try await self.client.execute(
+            operation: "GetAgenticContext", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes an agentic context, including its body.
+    ///
+    /// Parameters:
+    ///   - agenticContextId: The identifier of the context.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgenticContext(
+        agenticContextId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgenticContextResult {
+        let input = GetAgenticContextRequest(
+            agenticContextId: agenticContextId
+        )
+        return try await self.getAgenticContext(input, logger: logger)
+    }
+
+    /// Describes the agentic configuration of the specified WorkSpace, including its models, agent runtime, connectors, contexts, enforced policies, and agent health.
+    @Sendable
+    @inlinable
+    public func getAgenticWorkspaceConfiguration(_ input: GetAgenticWorkspaceConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgenticWorkspaceConfigurationResult {
+        try await self.client.execute(
+            operation: "GetAgenticWorkspaceConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the agentic configuration of the specified WorkSpace, including its models, agent runtime, connectors, contexts, enforced policies, and agent health.
+    ///
+    /// Parameters:
+    ///   - workspaceId: The identifier of the WorkSpace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgenticWorkspaceConfiguration(
+        workspaceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgenticWorkspaceConfigurationResult {
+        let input = GetAgenticWorkspaceConfigurationRequest(
+            workspaceId: workspaceId
+        )
+        return try await self.getAgenticWorkspaceConfiguration(input, logger: logger)
     }
 
     /// Imports client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in. After you import client branding, the default branding experience for the specified platform type is replaced with the imported experience    You must specify at least one platform type when importing client branding.   You can import up to 6 MB of data with each request. If your request exceeds this limit, you can import client branding for different platform types using separate requests.   In each platform type, the SupportEmail and SupportLink parameters are mutually exclusive. You can specify only one parameter for each platform type, but not both.   Imported data can take up to a minute to appear in the WorkSpaces client.
@@ -2038,6 +2931,7 @@ public struct WorkSpaces: AWSService {
     ///   - imageDescription: The description of the WorkSpace image.
     ///   - imageName: The name of the WorkSpace image.
     ///   - imageSource: The options for image import source.
+    ///   - imageValidationMode: The image validation mode for the WorkSpace image import.
     ///   - infrastructureConfigurationArn: The infrastructure configuration ARN that specifies how the WorkSpace image is built.
     ///   - osVersion: The OS version for the WorkSpace image source.
     ///   - platform: The platform for the WorkSpace image source.
@@ -2050,6 +2944,7 @@ public struct WorkSpaces: AWSService {
         imageDescription: String,
         imageName: String,
         imageSource: ImageSourceIdentifier,
+        imageValidationMode: ImageValidationMode? = nil,
         infrastructureConfigurationArn: String,
         osVersion: OSVersion,
         platform: Platform,
@@ -2062,6 +2957,7 @@ public struct WorkSpaces: AWSService {
             imageDescription: imageDescription, 
             imageName: imageName, 
             imageSource: imageSource, 
+            imageValidationMode: imageValidationMode, 
             infrastructureConfigurationArn: infrastructureConfigurationArn, 
             osVersion: osVersion, 
             platform: platform, 
@@ -2150,6 +3046,175 @@ public struct WorkSpaces: AWSService {
         return try await self.listAccountLinks(input, logger: logger)
     }
 
+    /// Lists the models on your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    @Sendable
+    @inlinable
+    public func listAccountModels(_ input: ListAccountModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccountModelsResult {
+        try await self.client.execute(
+            operation: "ListAccountModels", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the models on your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - nextToken: If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAccountModels(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAccountModelsResult {
+        let input = ListAccountModelsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listAccountModels(input, logger: logger)
+    }
+
+    /// Lists the agent-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    @Sendable
+    @inlinable
+    public func listAgentEnforcedPolicies(_ input: ListAgentEnforcedPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentEnforcedPoliciesResult {
+        try await self.client.execute(
+            operation: "ListAgentEnforcedPolicies", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the agent-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - nextToken: If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+    ///   - owner: If you specify this field, the operation returns only policies with this owner: SELF or AMAZON. Omit it to return both.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAgentEnforcedPolicies(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        owner: ResourceOwnerType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAgentEnforcedPoliciesResult {
+        let input = ListAgentEnforcedPoliciesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            owner: owner
+        )
+        return try await self.listAgentEnforcedPolicies(input, logger: logger)
+    }
+
+    /// Lists the agentic connectors available to your account, with their activation status. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    @Sendable
+    @inlinable
+    public func listAgenticConnectors(_ input: ListAgenticConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgenticConnectorsResult {
+        try await self.client.execute(
+            operation: "ListAgenticConnectors", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the agentic connectors available to your account, with their activation status. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    ///
+    /// Parameters:
+    ///   - activationStatus: If you specify this field, the operation returns only connectors with this activation status. Omit it to return connectors in every status.
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–25. The default is 25.
+    ///   - nextToken: If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAgenticConnectors(
+        activationStatus: AgenticConnectorActivationStatus? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAgenticConnectorsResult {
+        let input = ListAgenticConnectorsRequest(
+            activationStatus: activationStatus, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listAgenticConnectors(input, logger: logger)
+    }
+
+    /// Lists the agentic contexts in your account. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    @Sendable
+    @inlinable
+    public func listAgenticContexts(_ input: ListAgenticContextsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgenticContextsResult {
+        try await self.client.execute(
+            operation: "ListAgenticContexts", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the agentic contexts in your account. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    ///
+    /// Parameters:
+    ///   - contextType: If you specify this field, the operation returns only contexts of this type. Omit it to return contexts of every type. When you filter by type, a page can contain fewer than MaxResults items, or none, even when more results are available. Continue to call the operation until the response doesn't include a NextToken.
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - nextToken: If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAgenticContexts(
+        contextType: AgenticContextType? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAgenticContextsResult {
+        let input = ListAgenticContextsRequest(
+            contextType: contextType, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listAgenticContexts(input, logger: logger)
+    }
+
+    /// Lists the agentic persona configurations in your account. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    @Sendable
+    @inlinable
+    public func listAgenticPersonaConfigurations(_ input: ListAgenticPersonaConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgenticPersonaConfigurationsResult {
+        try await self.client.execute(
+            operation: "ListAgenticPersonaConfigurations", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the agentic persona configurations in your account. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - nextToken: If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAgenticPersonaConfigurations(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAgenticPersonaConfigurationsResult {
+        let input = ListAgenticPersonaConfigurationsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listAgenticPersonaConfigurations(input, logger: logger)
+    }
+
     /// Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks, that you can use for the network management interface when you enable Bring Your Own License (BYOL).  This operation can be run only by Amazon Web Services accounts that are enabled for BYOL. If your account isn't enabled for BYOL, you'll receive an AccessDeniedException error. The management network interface is connected to a secure Amazon WorkSpaces management network. It is used for interactive streaming of the WorkSpace desktop to Amazon WorkSpaces clients, and to allow Amazon WorkSpaces to manage the WorkSpace.
     @Sendable
     @inlinable
@@ -2183,6 +3248,73 @@ public struct WorkSpaces: AWSService {
             nextToken: nextToken
         )
         return try await self.listAvailableManagementCidrRanges(input, logger: logger)
+    }
+
+    /// Lists the models that you can add to your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    @Sendable
+    @inlinable
+    public func listSupportedModels(_ input: ListSupportedModelsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSupportedModelsResult {
+        try await self.client.execute(
+            operation: "ListSupportedModels", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the models that you can add to your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - nextToken: If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listSupportedModels(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListSupportedModelsResult {
+        let input = ListSupportedModelsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listSupportedModels(input, logger: logger)
+    }
+
+    /// Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    @Sendable
+    @inlinable
+    public func listWorkspaceEnforcedPolicies(_ input: ListWorkspaceEnforcedPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkspaceEnforcedPoliciesResult {
+        try await self.client.execute(
+            operation: "ListWorkspaceEnforcedPolicies", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the NextToken from the previous response.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - nextToken: If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+    ///   - owner: If you specify this field, the operation returns only policies with this owner: SELF or AMAZON. Omit it to return both.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listWorkspaceEnforcedPolicies(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        owner: ResourceOwnerType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListWorkspaceEnforcedPoliciesResult {
+        let input = ListWorkspaceEnforcedPoliciesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            owner: owner
+        )
+        return try await self.listWorkspaceEnforcedPolicies(input, logger: logger)
     }
 
     /// Migrates a WorkSpace from one operating system or bundle type to another, while retaining the data on the user volume. The migration process recreates the WorkSpace by using a new root volume from the target bundle image and the user volume from the last available snapshot of the original WorkSpace. During migration, the original D:\Users\%USERNAME% user profile folder is renamed to D:\Users\%USERNAME%MMddyyTHHmmss%.NotMigrated. A new D:\Users\%USERNAME%\ folder is generated by the new OS. Certain files in the old user profile are moved to the new user profile. For available migration scenarios, details about what happens during migration, and best practices, see Migrate a WorkSpace.  If the source WorkSpace has nested virtualization enabled and the target bundle does not support nested virtualization, the migration fails.
@@ -2663,6 +3795,7 @@ public struct WorkSpaces: AWSService {
     ///   - userIdentityType: The type of identity management the user is using.
     ///   - workspaceDirectoryDescription: Description of the directory to register.
     ///   - workspaceDirectoryName: The name of the directory to register.
+    ///   - workspaceOsUserMode: Indicates how users are set up on the WorkSpace operating system. To use local users with an AWS IAM Identity Center directory, specify LOCAL_USER.
     ///   - workspaceType: Indicates whether the directory's WorkSpace type is personal or pools.
     ///   - logger: Logger use during operation
     @inlinable
@@ -2678,6 +3811,7 @@ public struct WorkSpaces: AWSService {
         userIdentityType: UserIdentityType? = nil,
         workspaceDirectoryDescription: String? = nil,
         workspaceDirectoryName: String? = nil,
+        workspaceOsUserMode: WorkspaceOSUserMode? = nil,
         workspaceType: WorkspaceType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> RegisterWorkspaceDirectoryResult {
@@ -2693,6 +3827,7 @@ public struct WorkSpaces: AWSService {
             userIdentityType: userIdentityType, 
             workspaceDirectoryDescription: workspaceDirectoryDescription, 
             workspaceDirectoryName: workspaceDirectoryName, 
+            workspaceOsUserMode: workspaceOsUserMode, 
             workspaceType: workspaceType
         )
         return try await self.registerWorkspaceDirectory(input, logger: logger)
@@ -2789,6 +3924,35 @@ public struct WorkSpaces: AWSService {
             userRules: userRules
         )
         return try await self.revokeIpRules(input, logger: logger)
+    }
+
+    /// Starts setting up Agentic WorkSpaces for your account in the current Region. Setup is asynchronous. To track its progress, call GetAgenticAccountSetup. If setup fails, this operation doesn't return an error. Instead, GetAgenticAccountSetup returns the SETUP_FAILED status.
+    @Sendable
+    @inlinable
+    public func startAgenticAccountSetup(_ input: StartAgenticAccountSetupRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAgenticAccountSetupResult {
+        try await self.client.execute(
+            operation: "StartAgenticAccountSetup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts setting up Agentic WorkSpaces for your account in the current Region. Setup is asynchronous. To track its progress, call GetAgenticAccountSetup. If setup fails, this operation doesn't return an error. Instead, GetAgenticAccountSetup returns the SETUP_FAILED status.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to make the request idempotent. A new token starts setup only when the status is NOT_SET_UP or SETUP_FAILED; otherwise the current setup is returned.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startAgenticAccountSetup(
+        clientToken: String? = StartAgenticAccountSetupRequest.idempotencyToken(),
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartAgenticAccountSetupResult {
+        let input = StartAgenticAccountSetupRequest(
+            clientToken: clientToken
+        )
+        return try await self.startAgenticAccountSetup(input, logger: logger)
     }
 
     /// Starts the specified WorkSpaces. You cannot start a WorkSpace unless it has a running mode of AutoStop or Manual and a state of STOPPED.
@@ -3008,6 +4172,38 @@ public struct WorkSpaces: AWSService {
             sessionId: sessionId
         )
         return try await self.terminateWorkspacesPoolSession(input, logger: logger)
+    }
+
+    /// Activates or deactivates an agentic connector for your account. Your account setup must be READY first. The change is asynchronous. To track it, check the connector's ActivationStatus. You can repeat the same change safely. An account can have up to 25 activated connectors. If activating a connector would exceed this limit, the operation returns ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func updateAgenticConnectorActivationStatus(_ input: UpdateAgenticConnectorActivationStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgenticConnectorActivationStatusResult {
+        try await self.client.execute(
+            operation: "UpdateAgenticConnectorActivationStatus", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Activates or deactivates an agentic connector for your account. Your account setup must be READY first. The change is asynchronous. To track it, check the connector's ActivationStatus. You can repeat the same change safely. An account can have up to 25 activated connectors. If activating a connector would exceed this limit, the operation returns ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - activationStatus: The activation status to set:    ACTIVATED – You activated the connector.    DEACTIVATED – You deactivated the connector.
+    ///   - agenticConnectorId: The identifier of the connector.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateAgenticConnectorActivationStatus(
+        activationStatus: AgenticConnectorTargetActivationStatus,
+        agenticConnectorId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateAgenticConnectorActivationStatusResult {
+        let input = UpdateAgenticConnectorActivationStatusRequest(
+            activationStatus: activationStatus, 
+            agenticConnectorId: agenticConnectorId
+        )
+        return try await self.updateAgenticConnectorActivationStatus(input, logger: logger)
     }
 
     /// Updates a Connect Customer client add-in. Use this action to update the name and endpoint URL of a Connect Customer client add-in.
@@ -3237,7 +4433,7 @@ public struct WorkSpaces: AWSService {
 extension WorkSpaces {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: WorkSpaces, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -3501,6 +4697,256 @@ extension WorkSpaces {
         )
         return self.listAccountLinksPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``listAccountModels(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAccountModelsPaginator(
+        _ input: ListAccountModelsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAccountModelsRequest, ListAccountModelsResult> {
+        return .init(
+            input: input,
+            command: self.listAccountModels,
+            inputKey: \ListAccountModelsRequest.nextToken,
+            outputKey: \ListAccountModelsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAccountModels(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAccountModelsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAccountModelsRequest, ListAccountModelsResult> {
+        let input = ListAccountModelsRequest(
+            maxResults: maxResults
+        )
+        return self.listAccountModelsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAgentEnforcedPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgentEnforcedPoliciesPaginator(
+        _ input: ListAgentEnforcedPoliciesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAgentEnforcedPoliciesRequest, ListAgentEnforcedPoliciesResult> {
+        return .init(
+            input: input,
+            command: self.listAgentEnforcedPolicies,
+            inputKey: \ListAgentEnforcedPoliciesRequest.nextToken,
+            outputKey: \ListAgentEnforcedPoliciesResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAgentEnforcedPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - owner: If you specify this field, the operation returns only policies with this owner: SELF or AMAZON. Omit it to return both.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgentEnforcedPoliciesPaginator(
+        maxResults: Int? = nil,
+        owner: ResourceOwnerType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAgentEnforcedPoliciesRequest, ListAgentEnforcedPoliciesResult> {
+        let input = ListAgentEnforcedPoliciesRequest(
+            maxResults: maxResults, 
+            owner: owner
+        )
+        return self.listAgentEnforcedPoliciesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAgenticConnectors(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgenticConnectorsPaginator(
+        _ input: ListAgenticConnectorsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAgenticConnectorsRequest, ListAgenticConnectorsResult> {
+        return .init(
+            input: input,
+            command: self.listAgenticConnectors,
+            inputKey: \ListAgenticConnectorsRequest.nextToken,
+            outputKey: \ListAgenticConnectorsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAgenticConnectors(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - activationStatus: If you specify this field, the operation returns only connectors with this activation status. Omit it to return connectors in every status.
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–25. The default is 25.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgenticConnectorsPaginator(
+        activationStatus: AgenticConnectorActivationStatus? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAgenticConnectorsRequest, ListAgenticConnectorsResult> {
+        let input = ListAgenticConnectorsRequest(
+            activationStatus: activationStatus, 
+            maxResults: maxResults
+        )
+        return self.listAgenticConnectorsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAgenticContexts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgenticContextsPaginator(
+        _ input: ListAgenticContextsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAgenticContextsRequest, ListAgenticContextsResult> {
+        return .init(
+            input: input,
+            command: self.listAgenticContexts,
+            inputKey: \ListAgenticContextsRequest.nextToken,
+            outputKey: \ListAgenticContextsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAgenticContexts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - contextType: If you specify this field, the operation returns only contexts of this type. Omit it to return contexts of every type. When you filter by type, a page can contain fewer than MaxResults items, or none, even when more results are available. Continue to call the operation until the response doesn't include a NextToken.
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgenticContextsPaginator(
+        contextType: AgenticContextType? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAgenticContextsRequest, ListAgenticContextsResult> {
+        let input = ListAgenticContextsRequest(
+            contextType: contextType, 
+            maxResults: maxResults
+        )
+        return self.listAgenticContextsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAgenticPersonaConfigurations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgenticPersonaConfigurationsPaginator(
+        _ input: ListAgenticPersonaConfigurationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAgenticPersonaConfigurationsRequest, ListAgenticPersonaConfigurationsResult> {
+        return .init(
+            input: input,
+            command: self.listAgenticPersonaConfigurations,
+            inputKey: \ListAgenticPersonaConfigurationsRequest.nextToken,
+            outputKey: \ListAgenticPersonaConfigurationsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAgenticPersonaConfigurations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgenticPersonaConfigurationsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAgenticPersonaConfigurationsRequest, ListAgenticPersonaConfigurationsResult> {
+        let input = ListAgenticPersonaConfigurationsRequest(
+            maxResults: maxResults
+        )
+        return self.listAgenticPersonaConfigurationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listSupportedModels(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listSupportedModelsPaginator(
+        _ input: ListSupportedModelsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListSupportedModelsRequest, ListSupportedModelsResult> {
+        return .init(
+            input: input,
+            command: self.listSupportedModels,
+            inputKey: \ListSupportedModelsRequest.nextToken,
+            outputKey: \ListSupportedModelsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listSupportedModels(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listSupportedModelsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListSupportedModelsRequest, ListSupportedModelsResult> {
+        let input = ListSupportedModelsRequest(
+            maxResults: maxResults
+        )
+        return self.listSupportedModelsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listWorkspaceEnforcedPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkspaceEnforcedPoliciesPaginator(
+        _ input: ListWorkspaceEnforcedPoliciesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListWorkspaceEnforcedPoliciesRequest, ListWorkspaceEnforcedPoliciesResult> {
+        return .init(
+            input: input,
+            command: self.listWorkspaceEnforcedPolicies,
+            inputKey: \ListWorkspaceEnforcedPoliciesRequest.nextToken,
+            outputKey: \ListWorkspaceEnforcedPoliciesResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listWorkspaceEnforcedPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of items to return. Valid range: 1–100.
+    ///   - owner: If you specify this field, the operation returns only policies with this owner: SELF or AMAZON. Omit it to return both.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkspaceEnforcedPoliciesPaginator(
+        maxResults: Int? = nil,
+        owner: ResourceOwnerType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListWorkspaceEnforcedPoliciesRequest, ListWorkspaceEnforcedPoliciesResult> {
+        let input = ListWorkspaceEnforcedPoliciesRequest(
+            maxResults: maxResults, 
+            owner: owner
+        )
+        return self.listWorkspaceEnforcedPoliciesPaginator(input, logger: logger)
+    }
 }
 
 extension WorkSpaces.DescribeApplicationAssociationsRequest: AWSPaginateToken {
@@ -3576,6 +5022,80 @@ extension WorkSpaces.ListAccountLinksRequest: AWSPaginateToken {
             linkStatusFilter: self.linkStatusFilter,
             maxResults: self.maxResults,
             nextToken: token
+        )
+    }
+}
+
+extension WorkSpaces.ListAccountModelsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> WorkSpaces.ListAccountModelsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension WorkSpaces.ListAgentEnforcedPoliciesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> WorkSpaces.ListAgentEnforcedPoliciesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            owner: self.owner
+        )
+    }
+}
+
+extension WorkSpaces.ListAgenticConnectorsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> WorkSpaces.ListAgenticConnectorsRequest {
+        return .init(
+            activationStatus: self.activationStatus,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension WorkSpaces.ListAgenticContextsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> WorkSpaces.ListAgenticContextsRequest {
+        return .init(
+            contextType: self.contextType,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension WorkSpaces.ListAgenticPersonaConfigurationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> WorkSpaces.ListAgenticPersonaConfigurationsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension WorkSpaces.ListSupportedModelsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> WorkSpaces.ListSupportedModelsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension WorkSpaces.ListWorkspaceEnforcedPoliciesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> WorkSpaces.ListWorkspaceEnforcedPoliciesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            owner: self.owner
         )
     }
 }

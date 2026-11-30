@@ -71,6 +71,124 @@ extension WorkSpaces {
         public var description: String { return self.rawValue }
     }
 
+    public enum AccountModelStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case associated = "ASSOCIATED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgentEnforcedPolicyErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notFound = "NOT_FOUND"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgentRuntimeErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notFound = "NOT_FOUND"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticAccountSetupErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case gatewayFailed = "GATEWAY_FAILED"
+        case inferenceProviderAccessDenied = "INFERENCE_PROVIDER_ACCESS_DENIED"
+        case insufficientCapacity = "INSUFFICIENT_CAPACITY"
+        case internalError = "INTERNAL_ERROR"
+        case roleNotAssumable = "ROLE_NOT_ASSUMABLE"
+        case unknown = "UNKNOWN"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticAccountSetupStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failed = "FAILED"
+        case notSetUp = "NOT_SET_UP"
+        case ready = "READY"
+        case settingUp = "SETTING_UP"
+        case setupFailed = "SETUP_FAILED"
+        case updateFailed = "UPDATE_FAILED"
+        case updating = "UPDATING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticConnectorActivationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case activated = "ACTIVATED"
+        case activationError = "ACTIVATION_ERROR"
+        case deactivated = "DEACTIVATED"
+        case deactivationError = "DEACTIVATION_ERROR"
+        case pending = "PENDING"
+        case pendingDelete = "PENDING_DELETE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticConnectorAuthType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case apiKey = "API_KEY"
+        case none = "NONE"
+        case oauth = "OAUTH"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticConnectorErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notFound = "NOT_FOUND"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticConnectorServerType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case hosted = "HOSTED"
+        case local = "LOCAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticConnectorTargetActivationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case activated = "ACTIVATED"
+        case deactivated = "DEACTIVATED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticContextErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notFound = "NOT_FOUND"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticContextType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case skill = "SKILL"
+        case steering = "STEERING"
+        case workflow = "WORKFLOW"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticPersonaConfigurationErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notFound = "NOT_FOUND"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticRuntimeErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case agentUnreachable = "AGENT_UNREACHABLE"
+        case agentUpdateRequired = "AGENT_UPDATE_REQUIRED"
+        case boot = "BOOT"
+        case bootTimedOut = "BOOT_TIMED_OUT"
+        case codingAgentBinaryCorrupt = "CODING_AGENT_BINARY_CORRUPT"
+        case codingAgentBinaryMissing = "CODING_AGENT_BINARY_MISSING"
+        case configApplyFailed = "CONFIG_APPLY_FAILED"
+        case credentialRefreshFailing = "CREDENTIAL_REFRESH_FAILING"
+        case credentialsExpired = "CREDENTIALS_EXPIRED"
+        case dcvChannelUnavailable = "DCV_CHANNEL_UNAVAILABLE"
+        case install = "INSTALL"
+        case permissionDenied = "PERMISSION_DENIED"
+        case reconcile = "RECONCILE"
+        case reconcileTimedOut = "RECONCILE_TIMED_OUT"
+        case rollback = "ROLLBACK"
+        case selfUpdate = "SELF_UPDATE"
+        case sessionCapacityExhausted = "SESSION_CAPACITY_EXHAUSTED"
+        case workspaceNotRunning = "WORKSPACE_NOT_RUNNING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgenticRuntimeStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "AVAILABLE"
+        case error = "ERROR"
+        case impaired = "IMPAIRED"
+        case pending = "PENDING"
+        case unknown = "UNKNOWN"
+        public var description: String { return self.rawValue }
+    }
+
     public enum Application: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case microsoftOffice2016 = "Microsoft_Office_2016"
         case microsoftOffice2019 = "Microsoft_Office_2019"
@@ -290,6 +408,18 @@ extension WorkSpaces {
         public var description: String { return self.rawValue }
     }
 
+    public enum EnforcedPolicyErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case policyApplyFailed = "POLICY_APPLY_FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum EnforcedPolicySyncStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failed = "FAILED"
+        case inSync = "IN_SYNC"
+        case pendingUpdate = "PENDING_UPDATE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ImageAssociatedResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case application = "APPLICATION"
         public var description: String { return self.rawValue }
@@ -309,6 +439,12 @@ extension WorkSpaces {
         public var description: String { return self.rawValue }
     }
 
+    public enum ImageValidationMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case customerManaged = "CUSTOMER_MANAGED"
+        case serviceManaged = "SERVICE_MANAGED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum InternetFallbackProtocol: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case pcoip = "PCOIP"
         public var description: String { return self.rawValue }
@@ -317,6 +453,11 @@ extension WorkSpaces {
     public enum LogUploadEnum: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disabled = "DISABLED"
         case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ModelErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notFound = "NOT_FOUND"
         public var description: String { return self.rawValue }
     }
 
@@ -344,11 +485,17 @@ extension WorkSpaces {
 
     public enum OperatingSystemName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case amazonLinux2 = "AMAZON_LINUX_2"
+        case rhel10 = "RHEL_10"
         case rhel8 = "RHEL_8"
+        case rhel9 = "RHEL_9"
+        case rocky10 = "ROCKY_10"
         case rocky8 = "ROCKY_8"
+        case rocky9 = "ROCKY_9"
         case ubuntu1804 = "UBUNTU_18_04"
         case ubuntu2004 = "UBUNTU_20_04"
         case ubuntu2204 = "UBUNTU_22_04"
+        case ubuntu2404 = "UBUNTU_24_04"
+        case ubuntu2604 = "UBUNTU_26_04"
         case unknown = "UNKNOWN"
         case windows10 = "WINDOWS_10"
         case windows11 = "WINDOWS_11"
@@ -380,6 +527,12 @@ extension WorkSpaces {
     public enum ReconnectEnum: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disabled = "DISABLED"
         case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ResourceOwnerType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case _self = "SELF"
+        case amazon = "AMAZON"
         public var description: String { return self.rawValue }
     }
 
@@ -485,6 +638,12 @@ extension WorkSpaces {
         public var description: String { return self.rawValue }
     }
 
+    public enum WorkspaceCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case agentic = "AGENTIC"
+        case personal = "PERSONAL"
+        public var description: String { return self.rawValue }
+    }
+
     public enum WorkspaceDirectoryState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case deregistered = "DEREGISTERED"
         case deregistering = "DEREGISTERING"
@@ -499,6 +658,11 @@ extension WorkSpaces {
         case awsIamIdentityCenter = "AWS_IAM_IDENTITY_CENTER"
         case customerManaged = "CUSTOMER_MANAGED"
         case simpleAd = "SIMPLE_AD"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum WorkspaceEnforcedPolicyErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notFound = "NOT_FOUND"
         public var description: String { return self.rawValue }
     }
 
@@ -576,6 +740,14 @@ extension WorkSpaces {
         case available = "AVAILABLE"
         case error = "ERROR"
         case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum WorkspaceOSUserMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case domainJoin = "DOMAIN_JOIN"
+        case entraJoin = "ENTRA_JOIN"
+        case localUser = "LOCAL_USER"
+        case selfManaged = "SELF_MANAGED"
         public var description: String { return self.rawValue }
     }
 
@@ -842,6 +1014,28 @@ extension WorkSpaces {
         }
     }
 
+    public struct AccountModel: AWSDecodableShape {
+        /// The identifier of the model.
+        public let modelId: String
+        /// The name of the model. This field is absent when the model is no longer in the supported model catalog.
+        public let name: String?
+        /// The status of the model on your account's model list.
+        public let status: AccountModelStatus
+
+        @inlinable
+        public init(modelId: String, name: String? = nil, status: AccountModelStatus) {
+            self.modelId = modelId
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelId = "ModelId"
+            case name = "Name"
+            case status = "Status"
+        }
+    }
+
     public struct AccountModification: AWSDecodableShape {
         /// The IP address range, specified as an IPv4 CIDR block, for the management network interface used for the account.
         public let dedicatedTenancyManagementCidrRange: String?
@@ -896,6 +1090,640 @@ extension WorkSpaces {
         private enum CodingKeys: String, CodingKey {
             case domainName = "DomainName"
             case serviceAccountSecretArn = "ServiceAccountSecretArn"
+        }
+    }
+
+    public struct AgentEnforcedPolicy: AWSDecodableShape {
+        /// The time when the agent-enforced policy was created.
+        public let createdAt: Date
+        /// The identifier of the agent-enforced policy.
+        public let id: String
+        /// The name of the agent-enforced policy.
+        public let name: String
+        /// The owner of the agent-enforced policy:    SELF – Your account owns the policy.    AMAZON – Amazon owns the policy. You can use it, but you can't change or delete it.
+        public let owner: ResourceOwnerType
+        /// Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long.
+        public let policyBody: String
+
+        @inlinable
+        public init(createdAt: Date, id: String, name: String, owner: ResourceOwnerType, policyBody: String) {
+            self.createdAt = createdAt
+            self.id = id
+            self.name = name
+            self.owner = owner
+            self.policyBody = policyBody
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case id = "Id"
+            case name = "Name"
+            case owner = "Owner"
+            case policyBody = "PolicyBody"
+        }
+    }
+
+    public struct AgentEnforcedPolicyAssociation: AWSDecodableShape {
+        /// The reason that the policy wasn't applied. This field is returned only when SyncStatus is FAILED because of this policy. If SyncStatus is FAILED and this field isn't returned, the failure has another cause.
+        public let errorCode: EnforcedPolicyErrorCode?
+        /// A description of why the policy wasn't applied to the agent. This field is usually returned when ErrorCode is returned.
+        public let errorMessage: String?
+        /// The identifier of the policy.
+        public let policyId: String
+        /// Whether the policy is applied:    PENDING_UPDATE – The WorkSpace hasn't confirmed the policy yet.    IN_SYNC – The policy is applied.    FAILED – The policy isn't applied.   This field isn't returned if the service can't determine the status. Don't treat a missing value as IN_SYNC.
+        public let syncStatus: EnforcedPolicySyncStatus?
+
+        @inlinable
+        public init(errorCode: EnforcedPolicyErrorCode? = nil, errorMessage: String? = nil, policyId: String, syncStatus: EnforcedPolicySyncStatus? = nil) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.policyId = policyId
+            self.syncStatus = syncStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case policyId = "PolicyId"
+            case syncStatus = "SyncStatus"
+        }
+    }
+
+    public struct AgentEnforcedPolicyError: AWSDecodableShape {
+        /// The reason that the service couldn't return the item. NOT_FOUND indicates that the item doesn't exist or isn't available to your account.
+        public let errorCode: AgentEnforcedPolicyErrorCode
+        /// A description of the error.
+        public let message: String
+        /// The identifier of the policy.
+        public let policyId: String
+
+        @inlinable
+        public init(errorCode: AgentEnforcedPolicyErrorCode, message: String, policyId: String) {
+            self.errorCode = errorCode
+            self.message = message
+            self.policyId = policyId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case message = "Message"
+            case policyId = "PolicyId"
+        }
+    }
+
+    public struct AgentEnforcedPolicyListSummary: AWSDecodableShape {
+        /// The identifier of the agent-enforced policy.
+        public let id: String
+        /// The name of the agent-enforced policy.
+        public let name: String
+        /// The owner of the agent-enforced policy:    SELF – Your account owns the policy.    AMAZON – Amazon owns the policy. You can use it, but you can't change or delete it.
+        public let owner: ResourceOwnerType
+
+        @inlinable
+        public init(id: String, name: String, owner: ResourceOwnerType) {
+            self.id = id
+            self.name = name
+            self.owner = owner
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+            case name = "Name"
+            case owner = "Owner"
+        }
+    }
+
+    public struct AgentEnforcedPolicySummary: AWSDecodableShape {
+        /// The time when the agent-enforced policy was created.
+        public let createdAt: Date
+        /// The identifier of the agent-enforced policy.
+        public let id: String
+        /// The name of the agent-enforced policy.
+        public let name: String
+        /// The owner of the agent-enforced policy:    SELF – Your account owns the policy.    AMAZON – Amazon owns the policy. You can use it, but you can't change or delete it.
+        public let owner: ResourceOwnerType
+
+        @inlinable
+        public init(createdAt: Date, id: String, name: String, owner: ResourceOwnerType) {
+            self.createdAt = createdAt
+            self.id = id
+            self.name = name
+            self.owner = owner
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case id = "Id"
+            case name = "Name"
+            case owner = "Owner"
+        }
+    }
+
+    public struct AgentRuntime: AWSDecodableShape {
+        /// The identifier of the agent runtime.
+        public let id: String
+        /// The name of the agent runtime.
+        public let name: String
+
+        @inlinable
+        public init(id: String, name: String) {
+            self.id = id
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+            case name = "Name"
+        }
+    }
+
+    public struct AgentRuntimeError: AWSDecodableShape {
+        /// The identifier of the agent runtime.
+        public let agentRuntimeId: String
+        /// The reason that the service couldn't return the item. NOT_FOUND indicates that the item doesn't exist or isn't available to your account.
+        public let errorCode: AgentRuntimeErrorCode
+        /// A description of the error.
+        public let message: String
+
+        @inlinable
+        public init(agentRuntimeId: String, errorCode: AgentRuntimeErrorCode, message: String) {
+            self.agentRuntimeId = agentRuntimeId
+            self.errorCode = errorCode
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentRuntimeId = "AgentRuntimeId"
+            case errorCode = "ErrorCode"
+            case message = "Message"
+        }
+    }
+
+    public struct AgenticAccountSetup: AWSDecodableShape {
+        /// The reason that the setup failed. This field is returned only when the status is SETUP_FAILED. The service can add values, so make sure that your code handles values that aren't in the list of valid values.
+        public let errorCode: AgenticAccountSetupErrorCode?
+        /// A description of why the setup failed. This field is returned whenever ErrorCode is returned.
+        public let errorMessage: String?
+        /// The status of the account setup. The service doesn't currently return FAILED, UPDATING, or UPDATE_FAILED.
+        public let status: AgenticAccountSetupStatus
+
+        @inlinable
+        public init(errorCode: AgenticAccountSetupErrorCode? = nil, errorMessage: String? = nil, status: AgenticAccountSetupStatus) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case status = "Status"
+        }
+    }
+
+    public struct AgenticConnector: AWSDecodableShape {
+        /// The activation status of the connector for your account:    ACTIVATED – You activated the connector.    DEACTIVATED – You deactivated the connector.    PENDING – The service is activating the connector.    PENDING_DELETE – The service is deactivating the connector.    ACTIVATION_ERROR – The service couldn't activate the connector.    DEACTIVATION_ERROR – The service couldn't deactivate the connector.
+        public let activationStatus: AgenticConnectorActivationStatus
+        /// The connector tools the agent can use. If absent, all tools not in BlockedTools are allowed.
+        public let allowedTools: [String]?
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that holds the API key, when AuthType is API_KEY. This field is absent when AuthType isn't API_KEY.
+        public let apiKeySecretArn: String?
+        /// The arguments passed to a local connector's command.
+        public let args: [String]?
+        /// How the connector authenticates:    OAUTH – The connector uses OAuth.    API_KEY – The connector uses an API key.    NONE – The connector doesn't require authentication.
+        public let authType: AgenticConnectorAuthType
+        /// The connector tools the agent can't use.
+        public let blockedTools: [String]?
+        /// The command that starts a local connector's server.
+        public let command: String?
+        /// The creation time of the connector. You might not see this field for every connector.
+        public let createdAt: Date?
+        /// The description of the connector.
+        public let description: String?
+        /// The identifier of the connector.
+        public let id: String
+        /// The name of the connector.
+        public let name: String
+        /// The OAuth settings, when AuthType is OAUTH.
+        public let oAuthConfig: AgenticConnectorOAuthConfig?
+        /// Where the connector's server runs:    HOSTED – The server is accessed through a URL.    LOCAL – The server runs on the WorkSpace.
+        public let serverType: AgenticConnectorServerType
+        /// The time when the connector's activation status last changed for your account. Your account doesn't see this field for a connector it has never activated.
+        public let updatedAt: Date?
+        /// The URL of a hosted connector's server.
+        public let url: String?
+
+        @inlinable
+        public init(activationStatus: AgenticConnectorActivationStatus, allowedTools: [String]? = nil, apiKeySecretArn: String? = nil, args: [String]? = nil, authType: AgenticConnectorAuthType, blockedTools: [String]? = nil, command: String? = nil, createdAt: Date? = nil, description: String? = nil, id: String, name: String, oAuthConfig: AgenticConnectorOAuthConfig? = nil, serverType: AgenticConnectorServerType, updatedAt: Date? = nil, url: String? = nil) {
+            self.activationStatus = activationStatus
+            self.allowedTools = allowedTools
+            self.apiKeySecretArn = apiKeySecretArn
+            self.args = args
+            self.authType = authType
+            self.blockedTools = blockedTools
+            self.command = command
+            self.createdAt = createdAt
+            self.description = description
+            self.id = id
+            self.name = name
+            self.oAuthConfig = oAuthConfig
+            self.serverType = serverType
+            self.updatedAt = updatedAt
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case activationStatus = "ActivationStatus"
+            case allowedTools = "AllowedTools"
+            case apiKeySecretArn = "ApiKeySecretArn"
+            case args = "Args"
+            case authType = "AuthType"
+            case blockedTools = "BlockedTools"
+            case command = "Command"
+            case createdAt = "CreatedAt"
+            case description = "Description"
+            case id = "Id"
+            case name = "Name"
+            case oAuthConfig = "OAuthConfig"
+            case serverType = "ServerType"
+            case updatedAt = "UpdatedAt"
+            case url = "Url"
+        }
+    }
+
+    public struct AgenticConnectorError: AWSDecodableShape {
+        /// The identifier of the connector.
+        public let agenticConnectorId: String
+        /// The reason that the service couldn't return the item. NOT_FOUND indicates that the item doesn't exist or isn't available to your account.
+        public let errorCode: AgenticConnectorErrorCode
+        /// A description of the error.
+        public let message: String
+
+        @inlinable
+        public init(agenticConnectorId: String, errorCode: AgenticConnectorErrorCode, message: String) {
+            self.agenticConnectorId = agenticConnectorId
+            self.errorCode = errorCode
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticConnectorId = "AgenticConnectorId"
+            case errorCode = "ErrorCode"
+            case message = "Message"
+        }
+    }
+
+    public struct AgenticConnectorOAuthConfig: AWSDecodableShape {
+        /// The OAuth authorization URL.
+        public let authorizationUrl: String?
+        /// The OAuth client ID.
+        public let clientId: String?
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that holds the OAuth client secret.
+        public let clientSecretArn: String?
+        /// The OAuth scopes to request.
+        public let scopes: [String]?
+        /// The OAuth token URL.
+        public let tokenUrl: String?
+
+        @inlinable
+        public init(authorizationUrl: String? = nil, clientId: String? = nil, clientSecretArn: String? = nil, scopes: [String]? = nil, tokenUrl: String? = nil) {
+            self.authorizationUrl = authorizationUrl
+            self.clientId = clientId
+            self.clientSecretArn = clientSecretArn
+            self.scopes = scopes
+            self.tokenUrl = tokenUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case authorizationUrl = "AuthorizationUrl"
+            case clientId = "ClientId"
+            case clientSecretArn = "ClientSecretArn"
+            case scopes = "Scopes"
+            case tokenUrl = "TokenUrl"
+        }
+    }
+
+    public struct AgenticConnectorSummary: AWSDecodableShape {
+        /// The activation status of the connector for your account:    ACTIVATED – You activated the connector.    DEACTIVATED – You deactivated the connector.    PENDING – The service is activating the connector.    PENDING_DELETE – The service is deactivating the connector.    ACTIVATION_ERROR – The service couldn't activate the connector.    DEACTIVATION_ERROR – The service couldn't deactivate the connector.
+        public let activationStatus: AgenticConnectorActivationStatus
+        /// How the connector authenticates:    OAUTH – The connector uses OAuth.    API_KEY – The connector uses an API key.    NONE – The connector doesn't require authentication.
+        public let authType: AgenticConnectorAuthType
+        /// The description of the connector.
+        public let description: String?
+        /// The identifier of the connector.
+        public let id: String
+        /// The name of the connector.
+        public let name: String
+        /// Where the connector's server runs:    HOSTED – The server is accessed through a URL.    LOCAL – The server runs on the WorkSpace.
+        public let serverType: AgenticConnectorServerType
+
+        @inlinable
+        public init(activationStatus: AgenticConnectorActivationStatus, authType: AgenticConnectorAuthType, description: String? = nil, id: String, name: String, serverType: AgenticConnectorServerType) {
+            self.activationStatus = activationStatus
+            self.authType = authType
+            self.description = description
+            self.id = id
+            self.name = name
+            self.serverType = serverType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case activationStatus = "ActivationStatus"
+            case authType = "AuthType"
+            case description = "Description"
+            case id = "Id"
+            case name = "Name"
+            case serverType = "ServerType"
+        }
+    }
+
+    public struct AgenticContext: AWSDecodableShape {
+        /// The Markdown content of the context.
+        public let contextBody: String?
+        /// The size of the context body, in UTF-8 bytes.
+        public let contextBodySizeBytes: Int?
+        /// The type of the context. Valid values:    STEERING – Guidance that shapes how the agent behaves.    SKILL – A reusable capability that the agent can use.    WORKFLOW – A multi-step procedure that the agent follows.
+        public let contextType: AgenticContextType
+        /// The time when the context was created.
+        public let createdAt: Date
+        /// The description of the context.
+        public let description: String?
+        /// The identifier of the context.
+        public let id: String
+        /// The name of the context.
+        public let name: String
+        /// The name of the Markdown file that the context is written to on the WorkSpace, for example code-review.md.
+        public let targetFilePath: String
+        /// The time when the context was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(contextBody: String? = nil, contextBodySizeBytes: Int? = nil, contextType: AgenticContextType, createdAt: Date, description: String? = nil, id: String, name: String, targetFilePath: String, updatedAt: Date) {
+            self.contextBody = contextBody
+            self.contextBodySizeBytes = contextBodySizeBytes
+            self.contextType = contextType
+            self.createdAt = createdAt
+            self.description = description
+            self.id = id
+            self.name = name
+            self.targetFilePath = targetFilePath
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextBody = "ContextBody"
+            case contextBodySizeBytes = "ContextBodySizeBytes"
+            case contextType = "ContextType"
+            case createdAt = "CreatedAt"
+            case description = "Description"
+            case id = "Id"
+            case name = "Name"
+            case targetFilePath = "TargetFilePath"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct AgenticContextError: AWSDecodableShape {
+        /// The identifier of the context.
+        public let agenticContextId: String
+        /// The reason that the service couldn't return the item. NOT_FOUND indicates that the item doesn't exist or isn't available to your account.
+        public let errorCode: AgenticContextErrorCode
+        /// A description of the error.
+        public let message: String
+
+        @inlinable
+        public init(agenticContextId: String, errorCode: AgenticContextErrorCode, message: String) {
+            self.agenticContextId = agenticContextId
+            self.errorCode = errorCode
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContextId = "AgenticContextId"
+            case errorCode = "ErrorCode"
+            case message = "Message"
+        }
+    }
+
+    public struct AgenticContextMetadata: AWSDecodableShape {
+        /// The size of the context body, in UTF-8 bytes.
+        public let contextBodySizeBytes: Int?
+        /// The type of the context. Valid values:    STEERING – Guidance that shapes how the agent behaves.    SKILL – A reusable capability that the agent can use.    WORKFLOW – A multi-step procedure that the agent follows.
+        public let contextType: AgenticContextType
+        /// The time when the context was created.
+        public let createdAt: Date
+        /// The description of the context.
+        public let description: String?
+        /// The identifier of the context.
+        public let id: String
+        /// The name of the context.
+        public let name: String
+        /// The name of the Markdown file that the context is written to on the WorkSpace, for example code-review.md.
+        public let targetFilePath: String
+        /// The time when the context was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(contextBodySizeBytes: Int? = nil, contextType: AgenticContextType, createdAt: Date, description: String? = nil, id: String, name: String, targetFilePath: String, updatedAt: Date) {
+            self.contextBodySizeBytes = contextBodySizeBytes
+            self.contextType = contextType
+            self.createdAt = createdAt
+            self.description = description
+            self.id = id
+            self.name = name
+            self.targetFilePath = targetFilePath
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextBodySizeBytes = "ContextBodySizeBytes"
+            case contextType = "ContextType"
+            case createdAt = "CreatedAt"
+            case description = "Description"
+            case id = "Id"
+            case name = "Name"
+            case targetFilePath = "TargetFilePath"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct AgenticContextSummary: AWSDecodableShape {
+        /// The type of the context. Valid values:    STEERING – Guidance that shapes how the agent behaves.    SKILL – A reusable capability that the agent can use.    WORKFLOW – A multi-step procedure that the agent follows.
+        public let contextType: AgenticContextType
+        /// The description of the context.
+        public let description: String?
+        /// The identifier of the context.
+        public let id: String
+        /// The name of the context.
+        public let name: String
+
+        @inlinable
+        public init(contextType: AgenticContextType, description: String? = nil, id: String, name: String) {
+            self.contextType = contextType
+            self.description = description
+            self.id = id
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextType = "ContextType"
+            case description = "Description"
+            case id = "Id"
+            case name = "Name"
+        }
+    }
+
+    public struct AgenticPersonaConfiguration: AWSDecodableShape {
+        /// The identifier of the agent-enforced policy.
+        public let agentEnforcedPolicyId: String?
+        /// The identifiers of the connectors.
+        public let agenticConnectorIds: [String]?
+        /// The identifiers of the contexts.
+        public let agenticContextIds: [String]?
+        /// The identifier of the agent runtime.
+        public let agentRuntimeId: String
+        /// The time when the persona configuration was created.
+        public let createdAt: Date
+        /// The description of the persona configuration.
+        public let description: String?
+        /// The identifier of the persona configuration.
+        public let id: String
+        /// The identifiers of the models.
+        public let modelIds: [String]
+        /// The name of the persona configuration.
+        public let name: String
+        /// The identifier of the WorkSpace-enforced policy.
+        public let workspaceEnforcedPolicyId: String?
+
+        @inlinable
+        public init(agentEnforcedPolicyId: String? = nil, agenticConnectorIds: [String]? = nil, agenticContextIds: [String]? = nil, agentRuntimeId: String, createdAt: Date, description: String? = nil, id: String, modelIds: [String], name: String, workspaceEnforcedPolicyId: String? = nil) {
+            self.agentEnforcedPolicyId = agentEnforcedPolicyId
+            self.agenticConnectorIds = agenticConnectorIds
+            self.agenticContextIds = agenticContextIds
+            self.agentRuntimeId = agentRuntimeId
+            self.createdAt = createdAt
+            self.description = description
+            self.id = id
+            self.modelIds = modelIds
+            self.name = name
+            self.workspaceEnforcedPolicyId = workspaceEnforcedPolicyId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentEnforcedPolicyId = "AgentEnforcedPolicyId"
+            case agenticConnectorIds = "AgenticConnectorIds"
+            case agenticContextIds = "AgenticContextIds"
+            case agentRuntimeId = "AgentRuntimeId"
+            case createdAt = "CreatedAt"
+            case description = "Description"
+            case id = "Id"
+            case modelIds = "ModelIds"
+            case name = "Name"
+            case workspaceEnforcedPolicyId = "WorkspaceEnforcedPolicyId"
+        }
+    }
+
+    public struct AgenticPersonaConfigurationError: AWSDecodableShape {
+        /// The identifier of the persona configuration.
+        public let agenticPersonaConfigurationId: String
+        /// The reason that the service couldn't return the item. NOT_FOUND indicates that the item doesn't exist or isn't available to your account.
+        public let errorCode: AgenticPersonaConfigurationErrorCode
+        /// A description of the error.
+        public let message: String
+
+        @inlinable
+        public init(agenticPersonaConfigurationId: String, errorCode: AgenticPersonaConfigurationErrorCode, message: String) {
+            self.agenticPersonaConfigurationId = agenticPersonaConfigurationId
+            self.errorCode = errorCode
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticPersonaConfigurationId = "AgenticPersonaConfigurationId"
+            case errorCode = "ErrorCode"
+            case message = "Message"
+        }
+    }
+
+    public struct AgenticPersonaConfigurationSummary: AWSDecodableShape {
+        /// The description of the persona configuration.
+        public let description: String?
+        /// The identifier of the persona configuration.
+        public let id: String
+        /// The name of the persona configuration.
+        public let name: String
+
+        @inlinable
+        public init(description: String? = nil, id: String, name: String) {
+            self.description = description
+            self.id = id
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case id = "Id"
+            case name = "Name"
+        }
+    }
+
+    public struct AgenticRuntimeState: AWSDecodableShape {
+        /// The check or operation that set the agent's health status. This field isn't returned when the health status is AVAILABLE, and might not be returned for other statuses. The service can add values, so make sure that your code handles values that aren't in the list of valid values.
+        public let errorCode: AgenticRuntimeErrorCode?
+        /// A description of the agent's health status. This field isn't returned when the health status is AVAILABLE. It's returned for every other status, even when ErrorCode isn't returned.
+        public let errorMessage: String?
+        /// The health of the agent. UNKNOWN indicates that the service couldn't determine the agent's health, for example, because the WorkSpace isn't running.
+        public let status: AgenticRuntimeStatus
+
+        @inlinable
+        public init(errorCode: AgenticRuntimeErrorCode? = nil, errorMessage: String? = nil, status: AgenticRuntimeStatus) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case status = "Status"
+        }
+    }
+
+    public struct AgenticWorkspaceConfiguration: AWSDecodableShape {
+        /// The agent-enforced policy associated with the WorkSpace. This field is absent if none is associated.
+        public let agentEnforcedPolicy: AgentEnforcedPolicyAssociation?
+        /// The health of the agent on the WorkSpace. This field isn't returned if the service can't get the agent's health.
+        public let agenticRuntimeState: AgenticRuntimeState?
+        /// The agent runtime of the WorkSpace.
+        public let agentRuntime: WorkspaceAgentRuntime
+        /// The connectors associated with the WorkSpace.
+        public let connectors: [WorkspaceAgenticConnector]?
+        /// The contexts associated with the WorkSpace.
+        public let contexts: [WorkspaceAgenticContext]?
+        /// The models associated with the WorkSpace.
+        public let models: [WorkspaceModel]
+        /// The WorkSpace-enforced policy associated with the WorkSpace. This field is absent if none is associated.
+        public let workspaceEnforcedPolicy: WorkspaceEnforcedPolicyAssociation?
+
+        @inlinable
+        public init(agentEnforcedPolicy: AgentEnforcedPolicyAssociation? = nil, agenticRuntimeState: AgenticRuntimeState? = nil, agentRuntime: WorkspaceAgentRuntime, connectors: [WorkspaceAgenticConnector]? = nil, contexts: [WorkspaceAgenticContext]? = nil, models: [WorkspaceModel], workspaceEnforcedPolicy: WorkspaceEnforcedPolicyAssociation? = nil) {
+            self.agentEnforcedPolicy = agentEnforcedPolicy
+            self.agenticRuntimeState = agenticRuntimeState
+            self.agentRuntime = agentRuntime
+            self.connectors = connectors
+            self.contexts = contexts
+            self.models = models
+            self.workspaceEnforcedPolicy = workspaceEnforcedPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentEnforcedPolicy = "AgentEnforcedPolicy"
+            case agenticRuntimeState = "AgenticRuntimeState"
+            case agentRuntime = "AgentRuntime"
+            case connectors = "Connectors"
+            case contexts = "Contexts"
+            case models = "Models"
+            case workspaceEnforcedPolicy = "WorkspaceEnforcedPolicy"
         }
     }
 
@@ -982,6 +1810,63 @@ extension WorkSpaces {
         }
     }
 
+    public struct AssociateAccountModelsRequest: AWSEncodableShape {
+        /// The identifiers of the models to add to your account's model list.
+        public let modelIds: [String]
+
+        @inlinable
+        public init(modelIds: [String]) {
+            self.modelIds = modelIds
+        }
+
+        public func validate(name: String) throws {
+            try self.modelIds.forEach {
+                try validate($0, name: "modelIds[]", parent: name, max: 128)
+                try validate($0, name: "modelIds[]", parent: name, min: 1)
+                try validate($0, name: "modelIds[]", parent: name, pattern: "^[a-z0-9][a-z0-9._:-]*$")
+            }
+            try self.validate(self.modelIds, name: "modelIds", parent: name, max: 25)
+            try self.validate(self.modelIds, name: "modelIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelIds = "ModelIds"
+        }
+    }
+
+    public struct AssociateAccountModelsResult: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct AssociateAgentEnforcedPolicyRequest: AWSEncodableShape {
+        /// The identifier of the policy.
+        public let policyId: String
+        /// The identifier of the WorkSpace.
+        public let workspaceId: String
+
+        @inlinable
+        public init(policyId: String, workspaceId: String) {
+            self.policyId = policyId
+            self.workspaceId = workspaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.policyId, name: "policyId", parent: name, max: 64)
+            try self.validate(self.policyId, name: "policyId", parent: name, min: 13)
+            try self.validate(self.policyId, name: "policyId", parent: name, pattern: "^wsae-[0-9a-z]{8,59}$")
+            try self.validate(self.workspaceId, name: "workspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyId = "PolicyId"
+            case workspaceId = "WorkspaceId"
+        }
+    }
+
+    public struct AssociateAgentEnforcedPolicyResult: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct AssociateConnectionAliasRequest: AWSEncodableShape {
         /// The identifier of the connection alias.
         public let aliasId: String
@@ -1036,7 +1921,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.groupIds.forEach {
                 try validate($0, name: "groupIds[]", parent: name, pattern: "^wsipg-[0-9a-z]{8,63}$")
             }
@@ -1049,6 +1934,72 @@ extension WorkSpaces {
     }
 
     public struct AssociateIpGroupsResult: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct AssociateWorkspaceAgenticConnectorsRequest: AWSEncodableShape {
+        /// The identifiers of the connectors to associate.
+        public let agenticConnectorIds: [String]
+        /// The identifier of the WorkSpace.
+        public let workspaceId: String
+
+        @inlinable
+        public init(agenticConnectorIds: [String], workspaceId: String) {
+            self.agenticConnectorIds = agenticConnectorIds
+            self.workspaceId = workspaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.agenticConnectorIds.forEach {
+                try validate($0, name: "agenticConnectorIds[]", parent: name, max: 64)
+                try validate($0, name: "agenticConnectorIds[]", parent: name, min: 10)
+                try validate($0, name: "agenticConnectorIds[]", parent: name, pattern: "^wsacn-[0-9a-z]{4,58}$")
+            }
+            try self.validate(self.agenticConnectorIds, name: "agenticConnectorIds", parent: name, max: 25)
+            try self.validate(self.agenticConnectorIds, name: "agenticConnectorIds", parent: name, min: 1)
+            try self.validate(self.workspaceId, name: "workspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticConnectorIds = "AgenticConnectorIds"
+            case workspaceId = "WorkspaceId"
+        }
+    }
+
+    public struct AssociateWorkspaceAgenticConnectorsResult: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct AssociateWorkspaceAgenticContextsRequest: AWSEncodableShape {
+        /// The identifiers of the contexts to associate.
+        public let agenticContextIds: [String]
+        /// The identifier of the WorkSpace.
+        public let workspaceId: String
+
+        @inlinable
+        public init(agenticContextIds: [String], workspaceId: String) {
+            self.agenticContextIds = agenticContextIds
+            self.workspaceId = workspaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.agenticContextIds.forEach {
+                try validate($0, name: "agenticContextIds[]", parent: name, max: 64)
+                try validate($0, name: "agenticContextIds[]", parent: name, min: 15)
+                try validate($0, name: "agenticContextIds[]", parent: name, pattern: "^wsactx-[0-9a-z]{8,57}$")
+            }
+            try self.validate(self.agenticContextIds, name: "agenticContextIds", parent: name, max: 50)
+            try self.validate(self.agenticContextIds, name: "agenticContextIds", parent: name, min: 1)
+            try self.validate(self.workspaceId, name: "workspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContextIds = "AgenticContextIds"
+            case workspaceId = "WorkspaceId"
+        }
+    }
+
+    public struct AssociateWorkspaceAgenticContextsResult: AWSDecodableShape {
         public init() {}
     }
 
@@ -1087,6 +2038,68 @@ extension WorkSpaces {
         private enum CodingKeys: String, CodingKey {
             case association = "Association"
         }
+    }
+
+    public struct AssociateWorkspaceEnforcedPolicyRequest: AWSEncodableShape {
+        /// The identifier of the policy.
+        public let policyId: String
+        /// The identifier of the WorkSpace.
+        public let workspaceId: String
+
+        @inlinable
+        public init(policyId: String, workspaceId: String) {
+            self.policyId = policyId
+            self.workspaceId = workspaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.policyId, name: "policyId", parent: name, max: 64)
+            try self.validate(self.policyId, name: "policyId", parent: name, min: 13)
+            try self.validate(self.policyId, name: "policyId", parent: name, pattern: "^wsep-[0-9a-z]{8,59}$")
+            try self.validate(self.workspaceId, name: "workspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyId = "PolicyId"
+            case workspaceId = "WorkspaceId"
+        }
+    }
+
+    public struct AssociateWorkspaceEnforcedPolicyResult: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct AssociateWorkspaceModelsRequest: AWSEncodableShape {
+        /// The identifiers of the models to associate.
+        public let modelIds: [String]
+        /// The identifier of the WorkSpace.
+        public let workspaceId: String
+
+        @inlinable
+        public init(modelIds: [String], workspaceId: String) {
+            self.modelIds = modelIds
+            self.workspaceId = workspaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.modelIds.forEach {
+                try validate($0, name: "modelIds[]", parent: name, max: 128)
+                try validate($0, name: "modelIds[]", parent: name, min: 1)
+                try validate($0, name: "modelIds[]", parent: name, pattern: "^[a-z0-9][a-z0-9._:-]*$")
+            }
+            try self.validate(self.modelIds, name: "modelIds", parent: name, max: 25)
+            try self.validate(self.modelIds, name: "modelIds", parent: name, min: 1)
+            try self.validate(self.workspaceId, name: "workspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelIds = "ModelIds"
+            case workspaceId = "WorkspaceId"
+        }
+    }
+
+    public struct AssociateWorkspaceModelsResult: AWSDecodableShape {
+        public init() {}
     }
 
     public struct AssociationStateReason: AWSDecodableShape {
@@ -1131,6 +2144,300 @@ extension WorkSpaces {
 
     public struct AuthorizeIpRulesResult: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct BatchGetAgentEnforcedPolicyRequest: AWSEncodableShape {
+        /// The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.
+        public let policyIds: [String]
+
+        @inlinable
+        public init(policyIds: [String]) {
+            self.policyIds = policyIds
+        }
+
+        public func validate(name: String) throws {
+            try self.policyIds.forEach {
+                try validate($0, name: "policyIds[]", parent: name, max: 64)
+                try validate($0, name: "policyIds[]", parent: name, min: 13)
+                try validate($0, name: "policyIds[]", parent: name, pattern: "^wsae-[0-9a-z]{8,59}$")
+            }
+            try self.validate(self.policyIds, name: "policyIds", parent: name, max: 10)
+            try self.validate(self.policyIds, name: "policyIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyIds = "PolicyIds"
+        }
+    }
+
+    public struct BatchGetAgentEnforcedPolicyResult: AWSDecodableShape {
+        /// The identifiers that the service couldn't return, with the reason for each.
+        public let errors: [AgentEnforcedPolicyError]
+        /// The policies.
+        public let policies: [AgentEnforcedPolicy]
+
+        @inlinable
+        public init(errors: [AgentEnforcedPolicyError], policies: [AgentEnforcedPolicy]) {
+            self.errors = errors
+            self.policies = policies
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case policies = "Policies"
+        }
+    }
+
+    public struct BatchGetAgentRuntimeRequest: AWSEncodableShape {
+        /// The identifiers of the agent runtimes to describe. If you specify an identifier more than once, the response includes it only once.
+        public let agentRuntimeIds: [String]
+
+        @inlinable
+        public init(agentRuntimeIds: [String]) {
+            self.agentRuntimeIds = agentRuntimeIds
+        }
+
+        public func validate(name: String) throws {
+            try self.agentRuntimeIds.forEach {
+                try validate($0, name: "agentRuntimeIds[]", parent: name, max: 64)
+                try validate($0, name: "agentRuntimeIds[]", parent: name, min: 8)
+                try validate($0, name: "agentRuntimeIds[]", parent: name, pattern: "^wsart-[0-9a-z]{2,58}$")
+            }
+            try self.validate(self.agentRuntimeIds, name: "agentRuntimeIds", parent: name, max: 100)
+            try self.validate(self.agentRuntimeIds, name: "agentRuntimeIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentRuntimeIds = "AgentRuntimeIds"
+        }
+    }
+
+    public struct BatchGetAgentRuntimeResult: AWSDecodableShape {
+        /// The agent runtimes.
+        public let agentRuntimes: [AgentRuntime]
+        /// The identifiers that the service couldn't return, with the reason for each.
+        public let errors: [AgentRuntimeError]
+
+        @inlinable
+        public init(agentRuntimes: [AgentRuntime], errors: [AgentRuntimeError]) {
+            self.agentRuntimes = agentRuntimes
+            self.errors = errors
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentRuntimes = "AgentRuntimes"
+            case errors = "Errors"
+        }
+    }
+
+    public struct BatchGetAgenticConnectorRequest: AWSEncodableShape {
+        /// The identifiers of the connectors to describe. If you specify an identifier more than once, the response includes it only once.
+        public let agenticConnectorIds: [String]
+
+        @inlinable
+        public init(agenticConnectorIds: [String]) {
+            self.agenticConnectorIds = agenticConnectorIds
+        }
+
+        public func validate(name: String) throws {
+            try self.agenticConnectorIds.forEach {
+                try validate($0, name: "agenticConnectorIds[]", parent: name, max: 64)
+                try validate($0, name: "agenticConnectorIds[]", parent: name, min: 10)
+                try validate($0, name: "agenticConnectorIds[]", parent: name, pattern: "^wsacn-[0-9a-z]{4,58}$")
+            }
+            try self.validate(self.agenticConnectorIds, name: "agenticConnectorIds", parent: name, max: 25)
+            try self.validate(self.agenticConnectorIds, name: "agenticConnectorIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticConnectorIds = "AgenticConnectorIds"
+        }
+    }
+
+    public struct BatchGetAgenticConnectorResult: AWSDecodableShape {
+        /// The connectors.
+        public let connectors: [AgenticConnector]
+        /// The identifiers that the service couldn't return, with the reason for each.
+        public let errors: [AgenticConnectorError]
+
+        @inlinable
+        public init(connectors: [AgenticConnector], errors: [AgenticConnectorError]) {
+            self.connectors = connectors
+            self.errors = errors
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectors = "Connectors"
+            case errors = "Errors"
+        }
+    }
+
+    public struct BatchGetAgenticContextMetadataRequest: AWSEncodableShape {
+        /// The identifiers of the contexts to describe. If you specify an identifier more than once, the response includes it only once.
+        public let agenticContextIds: [String]
+
+        @inlinable
+        public init(agenticContextIds: [String]) {
+            self.agenticContextIds = agenticContextIds
+        }
+
+        public func validate(name: String) throws {
+            try self.agenticContextIds.forEach {
+                try validate($0, name: "agenticContextIds[]", parent: name, max: 64)
+                try validate($0, name: "agenticContextIds[]", parent: name, min: 15)
+                try validate($0, name: "agenticContextIds[]", parent: name, pattern: "^wsactx-[0-9a-z]{8,57}$")
+            }
+            try self.validate(self.agenticContextIds, name: "agenticContextIds", parent: name, max: 100)
+            try self.validate(self.agenticContextIds, name: "agenticContextIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContextIds = "AgenticContextIds"
+        }
+    }
+
+    public struct BatchGetAgenticContextMetadataResult: AWSDecodableShape {
+        /// The agentic context metadata.
+        public let agenticContextMetadata: [AgenticContextMetadata]
+        /// The identifiers that the service couldn't return, with the reason for each.
+        public let errors: [AgenticContextError]
+
+        @inlinable
+        public init(agenticContextMetadata: [AgenticContextMetadata], errors: [AgenticContextError]) {
+            self.agenticContextMetadata = agenticContextMetadata
+            self.errors = errors
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContextMetadata = "AgenticContextMetadata"
+            case errors = "Errors"
+        }
+    }
+
+    public struct BatchGetAgenticPersonaConfigurationRequest: AWSEncodableShape {
+        /// The identifiers of the persona configurations to describe. If you specify an identifier more than once, the response includes it only once.
+        public let agenticPersonaConfigurationIds: [String]
+
+        @inlinable
+        public init(agenticPersonaConfigurationIds: [String]) {
+            self.agenticPersonaConfigurationIds = agenticPersonaConfigurationIds
+        }
+
+        public func validate(name: String) throws {
+            try self.agenticPersonaConfigurationIds.forEach {
+                try validate($0, name: "agenticPersonaConfigurationIds[]", parent: name, max: 64)
+                try validate($0, name: "agenticPersonaConfigurationIds[]", parent: name, min: 14)
+                try validate($0, name: "agenticPersonaConfigurationIds[]", parent: name, pattern: "^wsapc-[0-9a-z]{8,58}$")
+            }
+            try self.validate(self.agenticPersonaConfigurationIds, name: "agenticPersonaConfigurationIds", parent: name, max: 100)
+            try self.validate(self.agenticPersonaConfigurationIds, name: "agenticPersonaConfigurationIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticPersonaConfigurationIds = "AgenticPersonaConfigurationIds"
+        }
+    }
+
+    public struct BatchGetAgenticPersonaConfigurationResult: AWSDecodableShape {
+        /// The agentic persona configurations.
+        public let agenticPersonaConfigurations: [AgenticPersonaConfiguration]
+        /// The identifiers that the service couldn't return, with the reason for each.
+        public let errors: [AgenticPersonaConfigurationError]
+
+        @inlinable
+        public init(agenticPersonaConfigurations: [AgenticPersonaConfiguration], errors: [AgenticPersonaConfigurationError]) {
+            self.agenticPersonaConfigurations = agenticPersonaConfigurations
+            self.errors = errors
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticPersonaConfigurations = "AgenticPersonaConfigurations"
+            case errors = "Errors"
+        }
+    }
+
+    public struct BatchGetModelRequest: AWSEncodableShape {
+        /// The identifiers of the models to describe. If you specify an identifier more than once, the response includes it only once.
+        public let modelIds: [String]
+
+        @inlinable
+        public init(modelIds: [String]) {
+            self.modelIds = modelIds
+        }
+
+        public func validate(name: String) throws {
+            try self.modelIds.forEach {
+                try validate($0, name: "modelIds[]", parent: name, max: 128)
+                try validate($0, name: "modelIds[]", parent: name, min: 1)
+                try validate($0, name: "modelIds[]", parent: name, pattern: "^[a-z0-9][a-z0-9._:-]*$")
+            }
+            try self.validate(self.modelIds, name: "modelIds", parent: name, max: 100)
+            try self.validate(self.modelIds, name: "modelIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelIds = "ModelIds"
+        }
+    }
+
+    public struct BatchGetModelResult: AWSDecodableShape {
+        /// The identifiers that the service couldn't return, with the reason for each.
+        public let errors: [ModelError]
+        /// The models.
+        public let models: [Model]
+
+        @inlinable
+        public init(errors: [ModelError], models: [Model]) {
+            self.errors = errors
+            self.models = models
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case models = "Models"
+        }
+    }
+
+    public struct BatchGetWorkspaceEnforcedPolicyRequest: AWSEncodableShape {
+        /// The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.
+        public let policyIds: [String]
+
+        @inlinable
+        public init(policyIds: [String]) {
+            self.policyIds = policyIds
+        }
+
+        public func validate(name: String) throws {
+            try self.policyIds.forEach {
+                try validate($0, name: "policyIds[]", parent: name, max: 64)
+                try validate($0, name: "policyIds[]", parent: name, min: 13)
+                try validate($0, name: "policyIds[]", parent: name, pattern: "^wsep-[0-9a-z]{8,59}$")
+            }
+            try self.validate(self.policyIds, name: "policyIds", parent: name, max: 10)
+            try self.validate(self.policyIds, name: "policyIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyIds = "PolicyIds"
+        }
+    }
+
+    public struct BatchGetWorkspaceEnforcedPolicyResult: AWSDecodableShape {
+        /// The identifiers that the service couldn't return, with the reason for each.
+        public let errors: [WorkspaceEnforcedPolicyError]
+        /// The policies.
+        public let policies: [WorkspaceEnforcedPolicy]
+
+        @inlinable
+        public init(errors: [WorkspaceEnforcedPolicyError], policies: [WorkspaceEnforcedPolicy]) {
+            self.errors = errors
+            self.policies = policies
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case policies = "Policies"
+        }
     }
 
     public struct BundleResourceAssociation: AWSDecodableShape {
@@ -1295,6 +2602,23 @@ extension WorkSpaces {
 
         private enum CodingKeys: String, CodingKey {
             case name = "Name"
+        }
+    }
+
+    public struct ConflictException: AWSErrorShape {
+        public let message: String?
+        /// The identifier of the existing resource that the request conflicts with. This field is present only when known.
+        public let resourceId: String?
+
+        @inlinable
+        public init(message: String? = nil, resourceId: String? = nil) {
+            self.message = message
+            self.resourceId = resourceId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+            case resourceId = "ResourceId"
         }
     }
 
@@ -1499,6 +2823,226 @@ extension WorkSpaces {
         }
     }
 
+    public struct CreateAgentEnforcedPolicyRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another agent-enforced policy. If you reuse the token with different parameters, the operation returns ValidationException. If you deleted the policy created with this token, the operation returns ConflictException.
+        public let clientToken: String?
+        /// The name of the agent-enforced policy.
+        public let name: String
+        /// Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.
+        public let policyBody: String
+        /// The tags to add to the agent-enforced policy. Each tag key can appear only once.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientToken: String? = CreateAgentEnforcedPolicyRequest.idempotencyToken(), name: String, policyBody: String, tags: [Tag]? = nil) {
+            self.clientToken = clientToken
+            self.name = name
+            self.policyBody = policyBody
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 128)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.policyBody, name: "policyBody", parent: name, max: 65536)
+            try self.validate(self.policyBody, name: "policyBody", parent: name, min: 1)
+            try self.validate(self.policyBody, name: "policyBody", parent: name, pattern: "^[^\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]+$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case name = "Name"
+            case policyBody = "PolicyBody"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateAgentEnforcedPolicyResult: AWSDecodableShape {
+        /// Summary information about the new policy. The response doesn't include the policy document.
+        public let policySummary: AgentEnforcedPolicySummary
+
+        @inlinable
+        public init(policySummary: AgentEnforcedPolicySummary) {
+            self.policySummary = policySummary
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policySummary = "PolicySummary"
+        }
+    }
+
+    public struct CreateAgenticContextRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another context. If you reuse the token with different parameters, the operation returns ValidationException. If you deleted the context created with this token, the operation returns ResourceNotFoundException.
+        public let clientToken: String?
+        /// The Markdown content of the context, up to 1 MiB of UTF-8 text. Currently, you must specify this field.
+        public let contextBody: String?
+        /// The type of the context. Valid values:    STEERING – Guidance that shapes how the agent behaves.    SKILL – A reusable capability that the agent can use.    WORKFLOW – A multi-step procedure that the agent follows.
+        public let contextType: AgenticContextType
+        /// The description of the context.
+        public let description: String?
+        /// The name of the context.
+        public let name: String
+        /// The tags to add to the context. Each tag key can appear only once.
+        public let tags: [Tag]?
+        /// The name of the Markdown file that the context is written to on the WorkSpace, for example code-review.md. This is a file name, not a path. It can contain letters, digits, periods (.), underscores (_), and hyphens (-), can be 1–255 characters long, and can't be . or ...
+        public let targetFilePath: String
+
+        @inlinable
+        public init(clientToken: String? = CreateAgenticContextRequest.idempotencyToken(), contextBody: String? = nil, contextType: AgenticContextType, description: String? = nil, name: String, tags: [Tag]? = nil, targetFilePath: String) {
+            self.clientToken = clientToken
+            self.contextBody = contextBody
+            self.contextType = contextType
+            self.description = description
+            self.name = name
+            self.tags = tags
+            self.targetFilePath = targetFilePath
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 128)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.validate(self.contextBody, name: "contextBody", parent: name, max: 1048576)
+            try self.validate(self.contextBody, name: "contextBody", parent: name, min: 1)
+            try self.validate(self.description, name: "description", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.targetFilePath, name: "targetFilePath", parent: name, max: 255)
+            try self.validate(self.targetFilePath, name: "targetFilePath", parent: name, min: 1)
+            try self.validate(self.targetFilePath, name: "targetFilePath", parent: name, pattern: "^(?!\\.\\.?$)[A-Za-z0-9._-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case contextBody = "ContextBody"
+            case contextType = "ContextType"
+            case description = "Description"
+            case name = "Name"
+            case tags = "Tags"
+            case targetFilePath = "TargetFilePath"
+        }
+    }
+
+    public struct CreateAgenticContextResult: AWSDecodableShape {
+        /// The identifier of the context.
+        public let agenticContextId: String
+
+        @inlinable
+        public init(agenticContextId: String) {
+            self.agenticContextId = agenticContextId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContextId = "AgenticContextId"
+        }
+    }
+
+    public struct CreateAgenticPersonaConfigurationRequest: AWSEncodableShape {
+        /// The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.
+        public let agentEnforcedPolicyId: String?
+        /// The identifiers of the connectors to add to WorkSpaces created with this configuration. The connectors must be activated for your account.
+        public let agenticConnectorIds: [String]?
+        /// The identifiers of the contexts to add to WorkSpaces created with this configuration.
+        public let agenticContextIds: [String]?
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another persona configuration. If you reuse the token with different parameters, the operation returns ValidationException. If you deleted the persona configuration created with this token, the operation returns ResourceNotFoundException.
+        public let clientToken: String?
+        /// The description of the persona configuration.
+        public let description: String?
+        /// The identifiers of the models that WorkSpaces created with this configuration can use. Specify 1–25 models. The models must be on your account's model list.
+        public let modelIds: [String]
+        /// The name of the persona configuration.
+        public let name: String
+        /// The tags to add to the persona configuration.
+        public let tags: [Tag]?
+        /// The identifier of the WorkSpace-enforced policy to apply to WorkSpaces created with this configuration.
+        public let workspaceEnforcedPolicyId: String?
+
+        @inlinable
+        public init(agentEnforcedPolicyId: String? = nil, agenticConnectorIds: [String]? = nil, agenticContextIds: [String]? = nil, clientToken: String? = CreateAgenticPersonaConfigurationRequest.idempotencyToken(), description: String? = nil, modelIds: [String], name: String, tags: [Tag]? = nil, workspaceEnforcedPolicyId: String? = nil) {
+            self.agentEnforcedPolicyId = agentEnforcedPolicyId
+            self.agenticConnectorIds = agenticConnectorIds
+            self.agenticContextIds = agenticContextIds
+            self.clientToken = clientToken
+            self.description = description
+            self.modelIds = modelIds
+            self.name = name
+            self.tags = tags
+            self.workspaceEnforcedPolicyId = workspaceEnforcedPolicyId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentEnforcedPolicyId, name: "agentEnforcedPolicyId", parent: name, max: 64)
+            try self.validate(self.agentEnforcedPolicyId, name: "agentEnforcedPolicyId", parent: name, min: 13)
+            try self.validate(self.agentEnforcedPolicyId, name: "agentEnforcedPolicyId", parent: name, pattern: "^wsae-[0-9a-z]{8,59}$")
+            try self.agenticConnectorIds?.forEach {
+                try validate($0, name: "agenticConnectorIds[]", parent: name, max: 64)
+                try validate($0, name: "agenticConnectorIds[]", parent: name, min: 10)
+                try validate($0, name: "agenticConnectorIds[]", parent: name, pattern: "^wsacn-[0-9a-z]{4,58}$")
+            }
+            try self.validate(self.agenticConnectorIds, name: "agenticConnectorIds", parent: name, max: 25)
+            try self.agenticContextIds?.forEach {
+                try validate($0, name: "agenticContextIds[]", parent: name, max: 64)
+                try validate($0, name: "agenticContextIds[]", parent: name, min: 15)
+                try validate($0, name: "agenticContextIds[]", parent: name, pattern: "^wsactx-[0-9a-z]{8,57}$")
+            }
+            try self.validate(self.agenticContextIds, name: "agenticContextIds", parent: name, max: 50)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 128)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.validate(self.description, name: "description", parent: name, max: 255)
+            try self.modelIds.forEach {
+                try validate($0, name: "modelIds[]", parent: name, max: 128)
+                try validate($0, name: "modelIds[]", parent: name, min: 1)
+                try validate($0, name: "modelIds[]", parent: name, pattern: "^[a-z0-9][a-z0-9._:-]*$")
+            }
+            try self.validate(self.modelIds, name: "modelIds", parent: name, max: 25)
+            try self.validate(self.modelIds, name: "modelIds", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.workspaceEnforcedPolicyId, name: "workspaceEnforcedPolicyId", parent: name, max: 64)
+            try self.validate(self.workspaceEnforcedPolicyId, name: "workspaceEnforcedPolicyId", parent: name, min: 13)
+            try self.validate(self.workspaceEnforcedPolicyId, name: "workspaceEnforcedPolicyId", parent: name, pattern: "^wsep-[0-9a-z]{8,59}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentEnforcedPolicyId = "AgentEnforcedPolicyId"
+            case agenticConnectorIds = "AgenticConnectorIds"
+            case agenticContextIds = "AgenticContextIds"
+            case clientToken = "ClientToken"
+            case description = "Description"
+            case modelIds = "ModelIds"
+            case name = "Name"
+            case tags = "Tags"
+            case workspaceEnforcedPolicyId = "WorkspaceEnforcedPolicyId"
+        }
+    }
+
+    public struct CreateAgenticPersonaConfigurationResult: AWSDecodableShape {
+        /// The identifier of the persona configuration.
+        public let agenticPersonaConfigurationId: String
+
+        @inlinable
+        public init(agenticPersonaConfigurationId: String) {
+            self.agenticPersonaConfigurationId = agenticPersonaConfigurationId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticPersonaConfigurationId = "AgenticPersonaConfigurationId"
+        }
+    }
+
     public struct CreateConnectClientAddInRequest: AWSEncodableShape {
         /// The name of the client add-in.
         public let name: String
@@ -1520,7 +3064,7 @@ extension WorkSpaces {
             try self.validate(self.name, name: "name", parent: name, pattern: "^.*$")
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.validate(self.url, name: "url", parent: name, max: 1024)
             try self.validate(self.url, name: "url", parent: name, min: 1)
             try self.validate(self.url, name: "url", parent: name, pattern: "^(http|https)\\://\\S+$")
@@ -1680,7 +3224,7 @@ extension WorkSpaces {
     }
 
     public struct CreateTagsRequest: AWSEncodableShape {
-        /// The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.
+        /// The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.
         public let resourceId: String
         /// The tags. Each WorkSpaces resource can have a maximum of 50 tags.
         public let tags: [Tag]
@@ -1824,6 +3368,60 @@ extension WorkSpaces {
         }
     }
 
+    public struct CreateWorkspaceEnforcedPolicyRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another WorkSpace-enforced policy. If you reuse the token with different parameters, the operation returns ValidationException. If you deleted the policy created with this token, the operation returns ConflictException.
+        public let clientToken: String?
+        /// The name of the WorkSpace-enforced policy.
+        public let name: String
+        /// Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.
+        public let policyBody: String
+        /// The tags to add to the WorkSpace-enforced policy. Each tag key can appear only once.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientToken: String? = CreateWorkspaceEnforcedPolicyRequest.idempotencyToken(), name: String, policyBody: String, tags: [Tag]? = nil) {
+            self.clientToken = clientToken
+            self.name = name
+            self.policyBody = policyBody
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 128)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.policyBody, name: "policyBody", parent: name, max: 65536)
+            try self.validate(self.policyBody, name: "policyBody", parent: name, min: 1)
+            try self.validate(self.policyBody, name: "policyBody", parent: name, pattern: "^[^\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]+$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case name = "Name"
+            case policyBody = "PolicyBody"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateWorkspaceEnforcedPolicyResult: AWSDecodableShape {
+        /// Summary information about the new policy. The response doesn't include the policy document.
+        public let policySummary: WorkspaceEnforcedPolicySummary
+
+        @inlinable
+        public init(policySummary: WorkspaceEnforcedPolicySummary) {
+            self.policySummary = policySummary
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policySummary = "PolicySummary"
+        }
+    }
+
     public struct CreateWorkspaceImageRequest: AWSEncodableShape {
         /// The description of the new WorkSpace image.
         public let description: String
@@ -1947,7 +3545,7 @@ extension WorkSpaces {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[a-zA-Z0-9_./() -]+$")
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.validate(self.poolName, name: "poolName", parent: name, pattern: "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
@@ -2210,6 +3808,78 @@ extension WorkSpaces {
         }
     }
 
+    public struct DeleteAgentEnforcedPolicyRequest: AWSEncodableShape {
+        /// The identifier of the policy.
+        public let policyId: String
+
+        @inlinable
+        public init(policyId: String) {
+            self.policyId = policyId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.policyId, name: "policyId", parent: name, max: 64)
+            try self.validate(self.policyId, name: "policyId", parent: name, min: 13)
+            try self.validate(self.policyId, name: "policyId", parent: name, pattern: "^wsae-[0-9a-z]{8,59}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyId = "PolicyId"
+        }
+    }
+
+    public struct DeleteAgentEnforcedPolicyResult: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteAgenticContextRequest: AWSEncodableShape {
+        /// The identifier of the context.
+        public let agenticContextId: String
+
+        @inlinable
+        public init(agenticContextId: String) {
+            self.agenticContextId = agenticContextId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agenticContextId, name: "agenticContextId", parent: name, max: 64)
+            try self.validate(self.agenticContextId, name: "agenticContextId", parent: name, min: 15)
+            try self.validate(self.agenticContextId, name: "agenticContextId", parent: name, pattern: "^wsactx-[0-9a-z]{8,57}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContextId = "AgenticContextId"
+        }
+    }
+
+    public struct DeleteAgenticContextResult: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteAgenticPersonaConfigurationRequest: AWSEncodableShape {
+        /// The identifier of the persona configuration.
+        public let agenticPersonaConfigurationId: String
+
+        @inlinable
+        public init(agenticPersonaConfigurationId: String) {
+            self.agenticPersonaConfigurationId = agenticPersonaConfigurationId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agenticPersonaConfigurationId, name: "agenticPersonaConfigurationId", parent: name, max: 64)
+            try self.validate(self.agenticPersonaConfigurationId, name: "agenticPersonaConfigurationId", parent: name, min: 14)
+            try self.validate(self.agenticPersonaConfigurationId, name: "agenticPersonaConfigurationId", parent: name, pattern: "^wsapc-[0-9a-z]{8,58}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticPersonaConfigurationId = "AgenticPersonaConfigurationId"
+        }
+    }
+
+    public struct DeleteAgenticPersonaConfigurationResult: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteClientBrandingRequest: AWSEncodableShape {
         /// The device type for which you want to delete client branding.
         public let platforms: [ClientDeviceType]
@@ -2227,7 +3897,7 @@ extension WorkSpaces {
             try self.validate(self.platforms, name: "platforms", parent: name, min: 1)
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2258,7 +3928,7 @@ extension WorkSpaces {
             try self.validate(self.addInId, name: "addInId", parent: name, pattern: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2318,7 +3988,7 @@ extension WorkSpaces {
     }
 
     public struct DeleteTagsRequest: AWSEncodableShape {
-        /// The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.
+        /// The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.
         public let resourceId: String
         /// The tag keys.
         public let tagKeys: [String]
@@ -2365,6 +4035,30 @@ extension WorkSpaces {
     }
 
     public struct DeleteWorkspaceBundleResult: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteWorkspaceEnforcedPolicyRequest: AWSEncodableShape {
+        /// The identifier of the policy.
+        public let policyId: String
+
+        @inlinable
+        public init(policyId: String) {
+            self.policyId = policyId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.policyId, name: "policyId", parent: name, max: 64)
+            try self.validate(self.policyId, name: "policyId", parent: name, min: 13)
+            try self.validate(self.policyId, name: "policyId", parent: name, pattern: "^wsep-[0-9a-z]{8,59}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyId = "PolicyId"
+        }
+    }
+
+    public struct DeleteWorkspaceEnforcedPolicyResult: AWSDecodableShape {
         public init() {}
     }
 
@@ -2438,7 +4132,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2686,7 +4380,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2786,7 +4480,7 @@ extension WorkSpaces {
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3082,7 +4776,7 @@ extension WorkSpaces {
     }
 
     public struct DescribeTagsRequest: AWSEncodableShape {
-        /// The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.
+        /// The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.
         public let resourceId: String
 
         @inlinable
@@ -3250,7 +4944,7 @@ extension WorkSpaces {
             try self.directoryIds?.forEach {
                 try validate($0, name: "directoryIds[]", parent: name, max: 65)
                 try validate($0, name: "directoryIds[]", parent: name, min: 10)
-                try validate($0, name: "directoryIds[]", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+                try validate($0, name: "directoryIds[]", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             }
             try self.validate(self.directoryIds, name: "directoryIds", parent: name, max: 25)
             try self.validate(self.directoryIds, name: "directoryIds", parent: name, min: 1)
@@ -3665,7 +5359,7 @@ extension WorkSpaces {
             try self.validate(self.bundleId, name: "bundleId", parent: name, pattern: "^wsb-[0-9a-z]{8,63}$")
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.validate(self.limit, name: "limit", parent: name, max: 25)
             try self.validate(self.limit, name: "limit", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
@@ -3709,6 +5403,34 @@ extension WorkSpaces {
         }
     }
 
+    public struct DisassociateAccountModelsRequest: AWSEncodableShape {
+        /// The identifiers of the models to remove from your account's model list.
+        public let modelIds: [String]
+
+        @inlinable
+        public init(modelIds: [String]) {
+            self.modelIds = modelIds
+        }
+
+        public func validate(name: String) throws {
+            try self.modelIds.forEach {
+                try validate($0, name: "modelIds[]", parent: name, max: 128)
+                try validate($0, name: "modelIds[]", parent: name, min: 1)
+                try validate($0, name: "modelIds[]", parent: name, pattern: "^[a-z0-9][a-z0-9._:-]*$")
+            }
+            try self.validate(self.modelIds, name: "modelIds", parent: name, max: 25)
+            try self.validate(self.modelIds, name: "modelIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelIds = "ModelIds"
+        }
+    }
+
+    public struct DisassociateAccountModelsResult: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DisassociateConnectionAliasRequest: AWSEncodableShape {
         /// The identifier of the connection alias to disassociate.
         public let aliasId: String
@@ -3748,7 +5470,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.groupIds.forEach {
                 try validate($0, name: "groupIds[]", parent: name, pattern: "^wsipg-[0-9a-z]{8,63}$")
             }
@@ -3761,6 +5483,72 @@ extension WorkSpaces {
     }
 
     public struct DisassociateIpGroupsResult: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DisassociateWorkspaceAgenticConnectorsRequest: AWSEncodableShape {
+        /// The identifiers of the connectors to disassociate.
+        public let agenticConnectorIds: [String]
+        /// The identifier of the WorkSpace.
+        public let workspaceId: String
+
+        @inlinable
+        public init(agenticConnectorIds: [String], workspaceId: String) {
+            self.agenticConnectorIds = agenticConnectorIds
+            self.workspaceId = workspaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.agenticConnectorIds.forEach {
+                try validate($0, name: "agenticConnectorIds[]", parent: name, max: 64)
+                try validate($0, name: "agenticConnectorIds[]", parent: name, min: 10)
+                try validate($0, name: "agenticConnectorIds[]", parent: name, pattern: "^wsacn-[0-9a-z]{4,58}$")
+            }
+            try self.validate(self.agenticConnectorIds, name: "agenticConnectorIds", parent: name, max: 25)
+            try self.validate(self.agenticConnectorIds, name: "agenticConnectorIds", parent: name, min: 1)
+            try self.validate(self.workspaceId, name: "workspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticConnectorIds = "AgenticConnectorIds"
+            case workspaceId = "WorkspaceId"
+        }
+    }
+
+    public struct DisassociateWorkspaceAgenticConnectorsResult: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DisassociateWorkspaceAgenticContextsRequest: AWSEncodableShape {
+        /// The identifiers of the contexts to disassociate.
+        public let agenticContextIds: [String]
+        /// The identifier of the WorkSpace.
+        public let workspaceId: String
+
+        @inlinable
+        public init(agenticContextIds: [String], workspaceId: String) {
+            self.agenticContextIds = agenticContextIds
+            self.workspaceId = workspaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.agenticContextIds.forEach {
+                try validate($0, name: "agenticContextIds[]", parent: name, max: 64)
+                try validate($0, name: "agenticContextIds[]", parent: name, min: 15)
+                try validate($0, name: "agenticContextIds[]", parent: name, pattern: "^wsactx-[0-9a-z]{8,57}$")
+            }
+            try self.validate(self.agenticContextIds, name: "agenticContextIds", parent: name, max: 50)
+            try self.validate(self.agenticContextIds, name: "agenticContextIds", parent: name, min: 1)
+            try self.validate(self.workspaceId, name: "workspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContextIds = "AgenticContextIds"
+            case workspaceId = "WorkspaceId"
+        }
+    }
+
+    public struct DisassociateWorkspaceAgenticContextsResult: AWSDecodableShape {
         public init() {}
     }
 
@@ -3799,6 +5587,39 @@ extension WorkSpaces {
         private enum CodingKeys: String, CodingKey {
             case association = "Association"
         }
+    }
+
+    public struct DisassociateWorkspaceModelsRequest: AWSEncodableShape {
+        /// The identifiers of the models to disassociate.
+        public let modelIds: [String]
+        /// The identifier of the WorkSpace.
+        public let workspaceId: String
+
+        @inlinable
+        public init(modelIds: [String], workspaceId: String) {
+            self.modelIds = modelIds
+            self.workspaceId = workspaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.modelIds.forEach {
+                try validate($0, name: "modelIds[]", parent: name, max: 128)
+                try validate($0, name: "modelIds[]", parent: name, min: 1)
+                try validate($0, name: "modelIds[]", parent: name, pattern: "^[a-z0-9][a-z0-9._:-]*$")
+            }
+            try self.validate(self.modelIds, name: "modelIds", parent: name, max: 25)
+            try self.validate(self.modelIds, name: "modelIds", parent: name, min: 1)
+            try self.validate(self.workspaceId, name: "workspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelIds = "ModelIds"
+            case workspaceId = "WorkspaceId"
+        }
+    }
+
+    public struct DisassociateWorkspaceModelsResult: AWSDecodableShape {
+        public init() {}
     }
 
     public struct ErrorDetails: AWSDecodableShape {
@@ -3919,6 +5740,90 @@ extension WorkSpaces {
 
         private enum CodingKeys: String, CodingKey {
             case accountLink = "AccountLink"
+        }
+    }
+
+    public struct GetAgenticAccountSetupRequest: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct GetAgenticAccountSetupResult: AWSDecodableShape {
+        /// The agentic account setup.
+        public let agenticAccountSetup: AgenticAccountSetup
+
+        @inlinable
+        public init(agenticAccountSetup: AgenticAccountSetup) {
+            self.agenticAccountSetup = agenticAccountSetup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticAccountSetup = "AgenticAccountSetup"
+        }
+    }
+
+    public struct GetAgenticContextRequest: AWSEncodableShape {
+        /// The identifier of the context.
+        public let agenticContextId: String
+
+        @inlinable
+        public init(agenticContextId: String) {
+            self.agenticContextId = agenticContextId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agenticContextId, name: "agenticContextId", parent: name, max: 64)
+            try self.validate(self.agenticContextId, name: "agenticContextId", parent: name, min: 15)
+            try self.validate(self.agenticContextId, name: "agenticContextId", parent: name, pattern: "^wsactx-[0-9a-z]{8,57}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContextId = "AgenticContextId"
+        }
+    }
+
+    public struct GetAgenticContextResult: AWSDecodableShape {
+        /// The agentic context.
+        public let agenticContext: AgenticContext
+
+        @inlinable
+        public init(agenticContext: AgenticContext) {
+            self.agenticContext = agenticContext
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContext = "AgenticContext"
+        }
+    }
+
+    public struct GetAgenticWorkspaceConfigurationRequest: AWSEncodableShape {
+        /// The identifier of the WorkSpace.
+        public let workspaceId: String
+
+        @inlinable
+        public init(workspaceId: String) {
+            self.workspaceId = workspaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workspaceId, name: "workspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case workspaceId = "WorkspaceId"
+        }
+    }
+
+    public struct GetAgenticWorkspaceConfigurationResult: AWSDecodableShape {
+        /// The agentic configuration of the WorkSpace.
+        public let agenticWorkspaceConfiguration: AgenticWorkspaceConfiguration
+
+        @inlinable
+        public init(agenticWorkspaceConfiguration: AgenticWorkspaceConfiguration) {
+            self.agenticWorkspaceConfiguration = agenticWorkspaceConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticWorkspaceConfiguration = "AgenticWorkspaceConfiguration"
         }
     }
 
@@ -4064,7 +5969,7 @@ extension WorkSpaces {
             try self.deviceTypeWindows?.validate(name: "\(name).deviceTypeWindows")
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4121,6 +6026,8 @@ extension WorkSpaces {
         public let imageName: String
         /// The options for image import source.
         public let imageSource: ImageSourceIdentifier
+        /// The image validation mode for the WorkSpace image import.
+        public let imageValidationMode: ImageValidationMode?
         /// The infrastructure configuration ARN that specifies how the WorkSpace image is built.
         public let infrastructureConfigurationArn: String
         /// The OS version for the WorkSpace image source.
@@ -4133,11 +6040,12 @@ extension WorkSpaces {
         public let tags: [Tag]?
 
         @inlinable
-        public init(computeType: ImageComputeType, imageDescription: String, imageName: String, imageSource: ImageSourceIdentifier, infrastructureConfigurationArn: String, osVersion: OSVersion, platform: Platform, protocol: CustomImageProtocol, tags: [Tag]? = nil) {
+        public init(computeType: ImageComputeType, imageDescription: String, imageName: String, imageSource: ImageSourceIdentifier, imageValidationMode: ImageValidationMode? = nil, infrastructureConfigurationArn: String, osVersion: OSVersion, platform: Platform, protocol: CustomImageProtocol, tags: [Tag]? = nil) {
             self.computeType = computeType
             self.imageDescription = imageDescription
             self.imageName = imageName
             self.imageSource = imageSource
+            self.imageValidationMode = imageValidationMode
             self.infrastructureConfigurationArn = infrastructureConfigurationArn
             self.osVersion = osVersion
             self.platform = platform
@@ -4166,6 +6074,7 @@ extension WorkSpaces {
             case imageDescription = "ImageDescription"
             case imageName = "ImageName"
             case imageSource = "ImageSource"
+            case imageValidationMode = "ImageValidationMode"
             case infrastructureConfigurationArn = "InfrastructureConfigurationArn"
             case osVersion = "OsVersion"
             case platform = "Platform"
@@ -4421,6 +6330,233 @@ extension WorkSpaces {
         }
     }
 
+    public struct ListAccountModelsRequest: AWSEncodableShape {
+        /// The maximum number of items to return. Valid range: 1–100.
+        public let maxResults: Int?
+        /// If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListAccountModelsResult: AWSDecodableShape {
+        /// The models.
+        public let models: [AccountModel]
+        /// The token to use to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(models: [AccountModel], nextToken: String? = nil) {
+            self.models = models
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case models = "Models"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListAgentEnforcedPoliciesRequest: AWSEncodableShape {
+        /// The maximum number of items to return. Valid range: 1–100.
+        public let maxResults: Int?
+        /// If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+        public let nextToken: String?
+        /// If you specify this field, the operation returns only policies with this owner: SELF or AMAZON. Omit it to return both.
+        public let owner: ResourceOwnerType?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, owner: ResourceOwnerType? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.owner = owner
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case owner = "Owner"
+        }
+    }
+
+    public struct ListAgentEnforcedPoliciesResult: AWSDecodableShape {
+        /// The token to use to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+        /// The policy summaries.
+        public let policySummaries: [AgentEnforcedPolicyListSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, policySummaries: [AgentEnforcedPolicyListSummary]) {
+            self.nextToken = nextToken
+            self.policySummaries = policySummaries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case policySummaries = "PolicySummaries"
+        }
+    }
+
+    public struct ListAgenticConnectorsRequest: AWSEncodableShape {
+        /// If you specify this field, the operation returns only connectors with this activation status. Omit it to return connectors in every status.
+        public let activationStatus: AgenticConnectorActivationStatus?
+        /// The maximum number of items to return. Valid range: 1–25. The default is 25.
+        public let maxResults: Int?
+        /// If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(activationStatus: AgenticConnectorActivationStatus? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.activationStatus = activationStatus
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 25)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case activationStatus = "ActivationStatus"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListAgenticConnectorsResult: AWSDecodableShape {
+        /// The agentic connector summaries.
+        public let agenticConnectorSummaries: [AgenticConnectorSummary]
+        /// The token to use to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(agenticConnectorSummaries: [AgenticConnectorSummary], nextToken: String? = nil) {
+            self.agenticConnectorSummaries = agenticConnectorSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticConnectorSummaries = "AgenticConnectorSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListAgenticContextsRequest: AWSEncodableShape {
+        /// If you specify this field, the operation returns only contexts of this type. Omit it to return contexts of every type. When you filter by type, a page can contain fewer than MaxResults items, or none, even when more results are available. Continue to call the operation until the response doesn't include a NextToken.
+        public let contextType: AgenticContextType?
+        /// The maximum number of items to return. Valid range: 1–100.
+        public let maxResults: Int?
+        /// If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(contextType: AgenticContextType? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.contextType = contextType
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextType = "ContextType"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListAgenticContextsResult: AWSDecodableShape {
+        /// The agentic context summaries.
+        public let agenticContextSummaries: [AgenticContextSummary]
+        /// The token to use to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(agenticContextSummaries: [AgenticContextSummary], nextToken: String? = nil) {
+            self.agenticContextSummaries = agenticContextSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticContextSummaries = "AgenticContextSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListAgenticPersonaConfigurationsRequest: AWSEncodableShape {
+        /// The maximum number of items to return. Valid range: 1–100.
+        public let maxResults: Int?
+        /// If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListAgenticPersonaConfigurationsResult: AWSDecodableShape {
+        /// The agentic persona configuration summaries.
+        public let agenticPersonaConfigurationSummaries: [AgenticPersonaConfigurationSummary]
+        /// The token to use to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(agenticPersonaConfigurationSummaries: [AgenticPersonaConfigurationSummary], nextToken: String? = nil) {
+            self.agenticPersonaConfigurationSummaries = agenticPersonaConfigurationSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticPersonaConfigurationSummaries = "AgenticPersonaConfigurationSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListAvailableManagementCidrRangesRequest: AWSEncodableShape {
         /// The IP address range to search. Specify an IP address range that is compatible with your network and in CIDR notation (that is, specify the range as an IPv4 CIDR block).
         public let managementCidrRangeConstraint: String
@@ -4466,6 +6602,96 @@ extension WorkSpaces {
         private enum CodingKeys: String, CodingKey {
             case managementCidrRanges = "ManagementCidrRanges"
             case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListSupportedModelsRequest: AWSEncodableShape {
+        /// The maximum number of items to return. Valid range: 1–100.
+        public let maxResults: Int?
+        /// If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListSupportedModelsResult: AWSDecodableShape {
+        /// The model summaries.
+        public let modelSummaries: [ModelSummary]
+        /// The token to use to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(modelSummaries: [ModelSummary], nextToken: String? = nil) {
+            self.modelSummaries = modelSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelSummaries = "ModelSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListWorkspaceEnforcedPoliciesRequest: AWSEncodableShape {
+        /// The maximum number of items to return. Valid range: 1–100.
+        public let maxResults: Int?
+        /// If you received a NextToken from a previous call that was paginated, provide this token to receive the next set of results.
+        public let nextToken: String?
+        /// If you specify this field, the operation returns only policies with this owner: SELF or AMAZON. Omit it to return both.
+        public let owner: ResourceOwnerType?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, owner: ResourceOwnerType? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.owner = owner
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case owner = "Owner"
+        }
+    }
+
+    public struct ListWorkspaceEnforcedPoliciesResult: AWSDecodableShape {
+        /// The token to use to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+        /// The policy summaries.
+        public let policySummaries: [WorkspaceEnforcedPolicyListSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, policySummaries: [WorkspaceEnforcedPolicyListSummary]) {
+            self.nextToken = nextToken
+            self.policySummaries = policySummaries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case policySummaries = "PolicySummaries"
         }
     }
 
@@ -4530,6 +6756,64 @@ extension WorkSpaces {
         private enum CodingKeys: String, CodingKey {
             case sourceWorkspaceId = "SourceWorkspaceId"
             case targetWorkspaceId = "TargetWorkspaceId"
+        }
+    }
+
+    public struct Model: AWSDecodableShape {
+        /// The identifier of the model.
+        public let modelId: String
+        /// The name of the model.
+        public let name: String
+
+        @inlinable
+        public init(modelId: String, name: String) {
+            self.modelId = modelId
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelId = "ModelId"
+            case name = "Name"
+        }
+    }
+
+    public struct ModelError: AWSDecodableShape {
+        /// The reason that the service couldn't return the item. NOT_FOUND indicates that the item doesn't exist or isn't available to your account.
+        public let errorCode: ModelErrorCode
+        /// A description of the error.
+        public let message: String
+        /// The identifier of the model.
+        public let modelId: String
+
+        @inlinable
+        public init(errorCode: ModelErrorCode, message: String, modelId: String) {
+            self.errorCode = errorCode
+            self.message = message
+            self.modelId = modelId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case message = "Message"
+            case modelId = "ModelId"
+        }
+    }
+
+    public struct ModelSummary: AWSDecodableShape {
+        /// The identifier of the model.
+        public let modelId: String
+        /// The name of the model.
+        public let name: String
+
+        @inlinable
+        public init(modelId: String, name: String) {
+            self.modelId = modelId
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modelId = "ModelId"
+            case name = "Name"
         }
     }
 
@@ -4606,7 +6890,7 @@ extension WorkSpaces {
             try self.certificateBasedAuthProperties?.validate(name: "\(name).certificateBasedAuthProperties")
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4662,7 +6946,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4693,7 +6977,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.samlProperties?.validate(name: "\(name).samlProperties")
         }
 
@@ -4723,7 +7007,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4751,7 +7035,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.streamingProperties?.validate(name: "\(name).streamingProperties")
         }
 
@@ -4780,7 +7064,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.workspaceAccessProperties.validate(name: "\(name).workspaceAccessProperties")
         }
 
@@ -4809,7 +7093,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.workspaceCreationProperties.validate(name: "\(name).workspaceCreationProperties")
         }
 
@@ -5086,11 +7370,13 @@ extension WorkSpaces {
         public let workspaceDirectoryDescription: String?
         /// The name of the directory to register.
         public let workspaceDirectoryName: String?
+        /// Indicates how users are set up on the WorkSpace operating system. To use local users with an AWS IAM Identity Center directory, specify LOCAL_USER.
+        public let workspaceOsUserMode: WorkspaceOSUserMode?
         /// Indicates whether the directory's WorkSpace type is personal or pools.
         public let workspaceType: WorkspaceType?
 
         @inlinable
-        public init(activeDirectoryConfig: ActiveDirectoryConfig? = nil, directoryId: String? = nil, enableSelfService: Bool? = nil, idcInstanceArn: String? = nil, microsoftEntraConfig: MicrosoftEntraConfig? = nil, subnetIds: [String]? = nil, tags: [Tag]? = nil, tenancy: Tenancy? = nil, userIdentityType: UserIdentityType? = nil, workspaceDirectoryDescription: String? = nil, workspaceDirectoryName: String? = nil, workspaceType: WorkspaceType? = nil) {
+        public init(activeDirectoryConfig: ActiveDirectoryConfig? = nil, directoryId: String? = nil, enableSelfService: Bool? = nil, idcInstanceArn: String? = nil, microsoftEntraConfig: MicrosoftEntraConfig? = nil, subnetIds: [String]? = nil, tags: [Tag]? = nil, tenancy: Tenancy? = nil, userIdentityType: UserIdentityType? = nil, workspaceDirectoryDescription: String? = nil, workspaceDirectoryName: String? = nil, workspaceOsUserMode: WorkspaceOSUserMode? = nil, workspaceType: WorkspaceType? = nil) {
             self.activeDirectoryConfig = activeDirectoryConfig
             self.directoryId = directoryId
             self.enableSelfService = enableSelfService
@@ -5102,6 +7388,7 @@ extension WorkSpaces {
             self.userIdentityType = userIdentityType
             self.workspaceDirectoryDescription = workspaceDirectoryDescription
             self.workspaceDirectoryName = workspaceDirectoryName
+            self.workspaceOsUserMode = workspaceOsUserMode
             self.workspaceType = workspaceType
         }
 
@@ -5109,7 +7396,7 @@ extension WorkSpaces {
             try self.activeDirectoryConfig?.validate(name: "\(name).activeDirectoryConfig")
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.validate(self.idcInstanceArn, name: "idcInstanceArn", parent: name, pattern: "^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$")
             try self.microsoftEntraConfig?.validate(name: "\(name).microsoftEntraConfig")
             try self.subnetIds?.forEach {
@@ -5137,6 +7424,7 @@ extension WorkSpaces {
             case userIdentityType = "UserIdentityType"
             case workspaceDirectoryDescription = "WorkspaceDirectoryDescription"
             case workspaceDirectoryName = "WorkspaceDirectoryName"
+            case workspaceOsUserMode = "WorkspaceOsUserMode"
             case workspaceType = "WorkspaceType"
         }
     }
@@ -5244,16 +7532,20 @@ extension WorkSpaces {
         public let message: String?
         /// The ID of the resource that could not be found.
         public let resourceId: String?
+        /// The type of the resource that wasn't found. This field is present only when known.
+        public let resourceType: String?
 
         @inlinable
-        public init(message: String? = nil, resourceId: String? = nil) {
+        public init(message: String? = nil, resourceId: String? = nil, resourceType: String? = nil) {
             self.message = message
             self.resourceId = resourceId
+            self.resourceType = resourceType
         }
 
         private enum CodingKeys: String, CodingKey {
             case message = "message"
             case resourceId = "ResourceId"
+            case resourceType = "ResourceType"
         }
     }
 
@@ -5373,8 +7665,12 @@ extension WorkSpaces {
     public struct SelfservicePermissions: AWSEncodableShape & AWSDecodableShape {
         /// Specifies whether users can change the compute type (bundle) for their WorkSpace.
         public let changeComputeType: ReconnectEnum?
+        /// Specifies whether users can use End User Advisor in the WorkSpaces client for Windows to see their session health and get recommended actions for common issues. The default value is ENABLED. For more information, see Proactive troubleshooting for your WorkSpaces users.
+        public let enableEndUserAdvisor: ReconnectEnum?
         /// Specifies whether users can increase the volume size of the drives on their WorkSpace.
         public let increaseVolumeSize: ReconnectEnum?
+        /// Specifies whether users can enable or disable nested virtualization on their WorkSpace. The default value is DISABLED. For more information, see Nested virtualization for Amazon WorkSpaces.
+        public let nestedVirtualization: ReconnectEnum?
         /// Specifies whether users can rebuild the operating system of a WorkSpace to its original state.
         public let rebuildWorkspace: ReconnectEnum?
         /// Specifies whether users can restart their WorkSpace.
@@ -5383,9 +7679,11 @@ extension WorkSpaces {
         public let switchRunningMode: ReconnectEnum?
 
         @inlinable
-        public init(changeComputeType: ReconnectEnum? = nil, increaseVolumeSize: ReconnectEnum? = nil, rebuildWorkspace: ReconnectEnum? = nil, restartWorkspace: ReconnectEnum? = nil, switchRunningMode: ReconnectEnum? = nil) {
+        public init(changeComputeType: ReconnectEnum? = nil, enableEndUserAdvisor: ReconnectEnum? = nil, increaseVolumeSize: ReconnectEnum? = nil, nestedVirtualization: ReconnectEnum? = nil, rebuildWorkspace: ReconnectEnum? = nil, restartWorkspace: ReconnectEnum? = nil, switchRunningMode: ReconnectEnum? = nil) {
             self.changeComputeType = changeComputeType
+            self.enableEndUserAdvisor = enableEndUserAdvisor
             self.increaseVolumeSize = increaseVolumeSize
+            self.nestedVirtualization = nestedVirtualization
             self.rebuildWorkspace = rebuildWorkspace
             self.restartWorkspace = restartWorkspace
             self.switchRunningMode = switchRunningMode
@@ -5393,10 +7691,42 @@ extension WorkSpaces {
 
         private enum CodingKeys: String, CodingKey {
             case changeComputeType = "ChangeComputeType"
+            case enableEndUserAdvisor = "EnableEndUserAdvisor"
             case increaseVolumeSize = "IncreaseVolumeSize"
+            case nestedVirtualization = "NestedVirtualization"
             case rebuildWorkspace = "RebuildWorkspace"
             case restartWorkspace = "RestartWorkspace"
             case switchRunningMode = "SwitchRunningMode"
+        }
+    }
+
+    public struct ServiceQuotaExceededException: AWSErrorShape {
+        /// The exception error message.
+        public let message: String
+        /// The code of the quota that would be exceeded. This field is present only when known.
+        public let quotaCode: String?
+        /// The identifier of the resource whose quota would be exceeded. This field is present only when known.
+        public let resourceId: String?
+        /// The type of the resource whose quota would be exceeded. This field is present only when known.
+        public let resourceType: String?
+        /// The code of the service that owns the quota. This field is present only when known.
+        public let serviceCode: String?
+
+        @inlinable
+        public init(message: String, quotaCode: String? = nil, resourceId: String? = nil, resourceType: String? = nil, serviceCode: String? = nil) {
+            self.message = message
+            self.quotaCode = quotaCode
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+            self.serviceCode = serviceCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+            case quotaCode = "QuotaCode"
+            case resourceId = "ResourceId"
+            case resourceType = "ResourceType"
+            case serviceCode = "ServiceCode"
         }
     }
 
@@ -5438,7 +7768,7 @@ extension WorkSpaces {
         public func validate(name: String) throws {
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.validate(self.primaryWorkspaceId, name: "primaryWorkspaceId", parent: name, pattern: "^ws-[0-9a-z]{8,63}$")
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
@@ -5473,6 +7803,40 @@ extension WorkSpaces {
             case dataReplication = "DataReplication"
             case recoverySnapshotTime = "RecoverySnapshotTime"
             case standbyWorkspaceId = "StandbyWorkspaceId"
+        }
+    }
+
+    public struct StartAgenticAccountSetupRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to make the request idempotent. A new token starts setup only when the status is NOT_SET_UP or SETUP_FAILED; otherwise the current setup is returned.
+        public let clientToken: String?
+
+        @inlinable
+        public init(clientToken: String? = StartAgenticAccountSetupRequest.idempotencyToken()) {
+            self.clientToken = clientToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 128)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+        }
+    }
+
+    public struct StartAgenticAccountSetupResult: AWSDecodableShape {
+        /// The agentic account setup.
+        public let agenticAccountSetup: AgenticAccountSetup
+
+        @inlinable
+        public init(agenticAccountSetup: AgenticAccountSetup) {
+            self.agenticAccountSetup = agenticAccountSetup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticAccountSetup = "AgenticAccountSetup"
         }
     }
 
@@ -5835,6 +8199,44 @@ extension WorkSpaces {
         }
     }
 
+    public struct UpdateAgenticConnectorActivationStatusRequest: AWSEncodableShape {
+        /// The activation status to set:    ACTIVATED – You activated the connector.    DEACTIVATED – You deactivated the connector.
+        public let activationStatus: AgenticConnectorTargetActivationStatus
+        /// The identifier of the connector.
+        public let agenticConnectorId: String
+
+        @inlinable
+        public init(activationStatus: AgenticConnectorTargetActivationStatus, agenticConnectorId: String) {
+            self.activationStatus = activationStatus
+            self.agenticConnectorId = agenticConnectorId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agenticConnectorId, name: "agenticConnectorId", parent: name, max: 64)
+            try self.validate(self.agenticConnectorId, name: "agenticConnectorId", parent: name, min: 10)
+            try self.validate(self.agenticConnectorId, name: "agenticConnectorId", parent: name, pattern: "^wsacn-[0-9a-z]{4,58}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case activationStatus = "ActivationStatus"
+            case agenticConnectorId = "AgenticConnectorId"
+        }
+    }
+
+    public struct UpdateAgenticConnectorActivationStatusResult: AWSDecodableShape {
+        /// The agentic connector.
+        public let agenticConnector: AgenticConnector
+
+        @inlinable
+        public init(agenticConnector: AgenticConnector) {
+            self.agenticConnector = agenticConnector
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agenticConnector = "AgenticConnector"
+        }
+    }
+
     public struct UpdateConnectClientAddInRequest: AWSEncodableShape {
         /// The identifier of the client add-in to update.
         public let addInId: String
@@ -5862,7 +8264,7 @@ extension WorkSpaces {
             try self.validate(self.name, name: "name", parent: name, pattern: "^.*$")
             try self.validate(self.resourceId, name: "resourceId", parent: name, max: 65)
             try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
-            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.validate(self.url, name: "url", parent: name, max: 1024)
             try self.validate(self.url, name: "url", parent: name, min: 1)
             try self.validate(self.url, name: "url", parent: name, pattern: "^(http|https)\\://\\S+$")
@@ -6050,7 +8452,7 @@ extension WorkSpaces {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[a-zA-Z0-9_./() -]+$")
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.validate(self.poolId, name: "poolId", parent: name, pattern: "^wspool-[0-9a-z]{9}$")
             try self.timeoutSettings?.validate(name: "\(name).timeoutSettings")
         }
@@ -6220,6 +8622,8 @@ extension WorkSpaces {
         public let userVolumeEncryptionEnabled: Bool?
         /// The ARN of the symmetric KMS key used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric KMS keys.
         public let volumeEncryptionKey: String?
+        /// The category of the WorkSpace: PERSONAL or AGENTIC.
+        public let workspaceCategory: WorkspaceCategory?
         /// The identifier of the WorkSpace.
         public let workspaceId: String?
         /// The name of the user-decoupled WorkSpace.
@@ -6228,7 +8632,7 @@ extension WorkSpaces {
         public let workspaceProperties: WorkspaceProperties?
 
         @inlinable
-        public init(bundleId: String? = nil, computerName: String? = nil, dataReplicationSettings: DataReplicationSettings? = nil, directoryId: String? = nil, errorCode: String? = nil, errorMessage: String? = nil, ipAddress: String? = nil, ipv6Address: String? = nil, modificationStates: [ModificationState]? = nil, relatedWorkspaces: [RelatedWorkspaceProperties]? = nil, rootVolumeEncryptionEnabled: Bool? = nil, standbyWorkspacesProperties: [StandbyWorkspacesProperties]? = nil, state: WorkspaceState? = nil, subnetId: String? = nil, userName: String? = nil, userVolumeEncryptionEnabled: Bool? = nil, volumeEncryptionKey: String? = nil, workspaceId: String? = nil, workspaceName: String? = nil, workspaceProperties: WorkspaceProperties? = nil) {
+        public init(bundleId: String? = nil, computerName: String? = nil, dataReplicationSettings: DataReplicationSettings? = nil, directoryId: String? = nil, errorCode: String? = nil, errorMessage: String? = nil, ipAddress: String? = nil, ipv6Address: String? = nil, modificationStates: [ModificationState]? = nil, relatedWorkspaces: [RelatedWorkspaceProperties]? = nil, rootVolumeEncryptionEnabled: Bool? = nil, standbyWorkspacesProperties: [StandbyWorkspacesProperties]? = nil, state: WorkspaceState? = nil, subnetId: String? = nil, userName: String? = nil, userVolumeEncryptionEnabled: Bool? = nil, volumeEncryptionKey: String? = nil, workspaceCategory: WorkspaceCategory? = nil, workspaceId: String? = nil, workspaceName: String? = nil, workspaceProperties: WorkspaceProperties? = nil) {
             self.bundleId = bundleId
             self.computerName = computerName
             self.dataReplicationSettings = dataReplicationSettings
@@ -6246,6 +8650,7 @@ extension WorkSpaces {
             self.userName = userName
             self.userVolumeEncryptionEnabled = userVolumeEncryptionEnabled
             self.volumeEncryptionKey = volumeEncryptionKey
+            self.workspaceCategory = workspaceCategory
             self.workspaceId = workspaceId
             self.workspaceName = workspaceName
             self.workspaceProperties = workspaceProperties
@@ -6269,6 +8674,7 @@ extension WorkSpaces {
             case userName = "UserName"
             case userVolumeEncryptionEnabled = "UserVolumeEncryptionEnabled"
             case volumeEncryptionKey = "VolumeEncryptionKey"
+            case workspaceCategory = "WorkspaceCategory"
             case workspaceId = "WorkspaceId"
             case workspaceName = "WorkspaceName"
             case workspaceProperties = "WorkspaceProperties"
@@ -6326,6 +8732,68 @@ extension WorkSpaces {
             case deviceTypeWindows = "DeviceTypeWindows"
             case deviceTypeWorkSpacesThinClient = "DeviceTypeWorkSpacesThinClient"
             case deviceTypeZeroClient = "DeviceTypeZeroClient"
+        }
+    }
+
+    public struct WorkspaceAgentRuntime: AWSDecodableShape {
+        /// The identifier of the agent runtime.
+        public let id: String
+        /// The name of the agent runtime.
+        public let name: String
+
+        @inlinable
+        public init(id: String, name: String) {
+            self.id = id
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+            case name = "Name"
+        }
+    }
+
+    public struct WorkspaceAgenticConnector: AWSDecodableShape {
+        /// The identifier of the connector.
+        public let id: String
+        /// The name of the connector.
+        public let name: String
+
+        @inlinable
+        public init(id: String, name: String) {
+            self.id = id
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+            case name = "Name"
+        }
+    }
+
+    public struct WorkspaceAgenticContext: AWSDecodableShape {
+        /// The type of the context. Valid values:    STEERING – Guidance that shapes how the agent behaves.    SKILL – A reusable capability that the agent can use.    WORKFLOW – A multi-step procedure that the agent follows.
+        public let contextType: AgenticContextType
+        /// The name of the Markdown file that the context is written to on the WorkSpace.
+        public let fileName: String
+        /// The identifier of the context.
+        public let id: String
+        /// The name of the context.
+        public let name: String
+
+        @inlinable
+        public init(contextType: AgenticContextType, fileName: String, id: String, name: String) {
+            self.contextType = contextType
+            self.fileName = fileName
+            self.id = id
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextType = "ContextType"
+            case fileName = "FileName"
+            case id = "Id"
+            case name = "Name"
         }
     }
 
@@ -6509,13 +8977,15 @@ extension WorkSpaces {
         public let workspaceDirectoryDescription: String?
         /// The name fo the WorkSpace directory.
         public let workspaceDirectoryName: String?
+        /// Indicates how users are set up on the WorkSpace operating system.
+        public let workspaceOsUserMode: WorkspaceOSUserMode?
         /// The identifier of the security group that is assigned to new WorkSpaces.
         public let workspaceSecurityGroupId: String?
         /// Indicates whether the directory's WorkSpace type is personal or pools.
         public let workspaceType: WorkspaceType?
 
         @inlinable
-        public init(activeDirectoryConfig: ActiveDirectoryConfig? = nil, alias: String? = nil, certificateBasedAuthProperties: CertificateBasedAuthProperties? = nil, customerUserName: String? = nil, directoryId: String? = nil, directoryName: String? = nil, directoryType: WorkspaceDirectoryType? = nil, dnsIpAddresses: [String]? = nil, dnsIpv6Addresses: [String]? = nil, endpointEncryptionMode: EndpointEncryptionMode? = nil, errorMessage: String? = nil, iamRoleId: String? = nil, idcConfig: IDCConfig? = nil, ipGroupIds: [String]? = nil, microsoftEntraConfig: MicrosoftEntraConfig? = nil, registrationCode: String? = nil, samlProperties: SamlProperties? = nil, selfservicePermissions: SelfservicePermissions? = nil, state: WorkspaceDirectoryState? = nil, streamingProperties: StreamingProperties? = nil, subnetIds: [String]? = nil, tenancy: Tenancy? = nil, userIdentityType: UserIdentityType? = nil, workspaceAccessProperties: WorkspaceAccessProperties? = nil, workspaceCreationProperties: DefaultWorkspaceCreationProperties? = nil, workspaceDirectoryDescription: String? = nil, workspaceDirectoryName: String? = nil, workspaceSecurityGroupId: String? = nil, workspaceType: WorkspaceType? = nil) {
+        public init(activeDirectoryConfig: ActiveDirectoryConfig? = nil, alias: String? = nil, certificateBasedAuthProperties: CertificateBasedAuthProperties? = nil, customerUserName: String? = nil, directoryId: String? = nil, directoryName: String? = nil, directoryType: WorkspaceDirectoryType? = nil, dnsIpAddresses: [String]? = nil, dnsIpv6Addresses: [String]? = nil, endpointEncryptionMode: EndpointEncryptionMode? = nil, errorMessage: String? = nil, iamRoleId: String? = nil, idcConfig: IDCConfig? = nil, ipGroupIds: [String]? = nil, microsoftEntraConfig: MicrosoftEntraConfig? = nil, registrationCode: String? = nil, samlProperties: SamlProperties? = nil, selfservicePermissions: SelfservicePermissions? = nil, state: WorkspaceDirectoryState? = nil, streamingProperties: StreamingProperties? = nil, subnetIds: [String]? = nil, tenancy: Tenancy? = nil, userIdentityType: UserIdentityType? = nil, workspaceAccessProperties: WorkspaceAccessProperties? = nil, workspaceCreationProperties: DefaultWorkspaceCreationProperties? = nil, workspaceDirectoryDescription: String? = nil, workspaceDirectoryName: String? = nil, workspaceOsUserMode: WorkspaceOSUserMode? = nil, workspaceSecurityGroupId: String? = nil, workspaceType: WorkspaceType? = nil) {
             self.activeDirectoryConfig = activeDirectoryConfig
             self.alias = alias
             self.certificateBasedAuthProperties = certificateBasedAuthProperties
@@ -6543,6 +9013,7 @@ extension WorkSpaces {
             self.workspaceCreationProperties = workspaceCreationProperties
             self.workspaceDirectoryDescription = workspaceDirectoryDescription
             self.workspaceDirectoryName = workspaceDirectoryName
+            self.workspaceOsUserMode = workspaceOsUserMode
             self.workspaceSecurityGroupId = workspaceSecurityGroupId
             self.workspaceType = workspaceType
         }
@@ -6575,8 +9046,135 @@ extension WorkSpaces {
             case workspaceCreationProperties = "WorkspaceCreationProperties"
             case workspaceDirectoryDescription = "WorkspaceDirectoryDescription"
             case workspaceDirectoryName = "WorkspaceDirectoryName"
+            case workspaceOsUserMode = "WorkspaceOsUserMode"
             case workspaceSecurityGroupId = "WorkspaceSecurityGroupId"
             case workspaceType = "WorkspaceType"
+        }
+    }
+
+    public struct WorkspaceEnforcedPolicy: AWSDecodableShape {
+        /// The time when the WorkSpace-enforced policy was created.
+        public let createdAt: Date
+        /// The identifier of the WorkSpace-enforced policy.
+        public let id: String
+        /// The name of the WorkSpace-enforced policy.
+        public let name: String
+        /// The owner of the WorkSpace-enforced policy:    SELF – Your account owns the policy.    AMAZON – Amazon owns the policy. You can use it, but you can't change or delete it.
+        public let owner: ResourceOwnerType
+        /// Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long.
+        public let policyBody: String
+
+        @inlinable
+        public init(createdAt: Date, id: String, name: String, owner: ResourceOwnerType, policyBody: String) {
+            self.createdAt = createdAt
+            self.id = id
+            self.name = name
+            self.owner = owner
+            self.policyBody = policyBody
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case id = "Id"
+            case name = "Name"
+            case owner = "Owner"
+            case policyBody = "PolicyBody"
+        }
+    }
+
+    public struct WorkspaceEnforcedPolicyAssociation: AWSDecodableShape {
+        /// The reason that the policy wasn't applied. This field is returned only when SyncStatus is FAILED because of this policy. If SyncStatus is FAILED and this field isn't returned, the failure has another cause.
+        public let errorCode: EnforcedPolicyErrorCode?
+        /// A description of why the policy wasn't applied to the WorkSpace. This field is usually returned when ErrorCode is returned.
+        public let errorMessage: String?
+        /// The identifier of the policy.
+        public let policyId: String
+        /// Whether the policy is applied:    PENDING_UPDATE – The WorkSpace hasn't confirmed the policy yet.    IN_SYNC – The policy is applied.    FAILED – The policy isn't applied.   This field isn't returned if the service can't determine the status. Don't treat a missing value as IN_SYNC.
+        public let syncStatus: EnforcedPolicySyncStatus?
+
+        @inlinable
+        public init(errorCode: EnforcedPolicyErrorCode? = nil, errorMessage: String? = nil, policyId: String, syncStatus: EnforcedPolicySyncStatus? = nil) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.policyId = policyId
+            self.syncStatus = syncStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case policyId = "PolicyId"
+            case syncStatus = "SyncStatus"
+        }
+    }
+
+    public struct WorkspaceEnforcedPolicyError: AWSDecodableShape {
+        /// The reason that the service couldn't return the item. NOT_FOUND indicates that the item doesn't exist or isn't available to your account.
+        public let errorCode: WorkspaceEnforcedPolicyErrorCode
+        /// A description of the error.
+        public let message: String
+        /// The identifier of the policy.
+        public let policyId: String
+
+        @inlinable
+        public init(errorCode: WorkspaceEnforcedPolicyErrorCode, message: String, policyId: String) {
+            self.errorCode = errorCode
+            self.message = message
+            self.policyId = policyId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case message = "Message"
+            case policyId = "PolicyId"
+        }
+    }
+
+    public struct WorkspaceEnforcedPolicyListSummary: AWSDecodableShape {
+        /// The identifier of the WorkSpace-enforced policy.
+        public let id: String
+        /// The name of the WorkSpace-enforced policy.
+        public let name: String
+        /// The owner of the WorkSpace-enforced policy:    SELF – Your account owns the policy.    AMAZON – Amazon owns the policy. You can use it, but you can't change or delete it.
+        public let owner: ResourceOwnerType
+
+        @inlinable
+        public init(id: String, name: String, owner: ResourceOwnerType) {
+            self.id = id
+            self.name = name
+            self.owner = owner
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+            case name = "Name"
+            case owner = "Owner"
+        }
+    }
+
+    public struct WorkspaceEnforcedPolicySummary: AWSDecodableShape {
+        /// The time when the WorkSpace-enforced policy was created.
+        public let createdAt: Date
+        /// The identifier of the WorkSpace-enforced policy.
+        public let id: String
+        /// The name of the WorkSpace-enforced policy.
+        public let name: String
+        /// The owner of the WorkSpace-enforced policy:    SELF – Your account owns the policy.    AMAZON – Amazon owns the policy. You can use it, but you can't change or delete it.
+        public let owner: ResourceOwnerType
+
+        @inlinable
+        public init(createdAt: Date, id: String, name: String, owner: ResourceOwnerType) {
+            self.createdAt = createdAt
+            self.id = id
+            self.name = name
+            self.owner = owner
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case id = "Id"
+            case name = "Name"
+            case owner = "Owner"
         }
     }
 
@@ -6638,6 +9236,24 @@ extension WorkSpaces {
         }
     }
 
+    public struct WorkspaceModel: AWSDecodableShape {
+        /// The identifier of the model.
+        public let id: String
+        /// The name of the model.
+        public let name: String
+
+        @inlinable
+        public init(id: String, name: String) {
+            self.id = id
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+            case name = "Name"
+        }
+    }
+
     public struct WorkspaceProperties: AWSEncodableShape & AWSDecodableShape {
         /// The compute type. For more information, see Amazon WorkSpaces Bundles.
         public let computeTypeName: Compute?
@@ -6647,7 +9263,7 @@ extension WorkSpaces {
         public let nestedVirtualizationEnabled: Bool?
         /// The name of the operating system.
         public let operatingSystemName: OperatingSystemName?
-        /// The protocol. For more information, see   Protocols for Amazon WorkSpaces.    Only available for WorkSpaces created with PCoIP bundles.   The Protocols property is case sensitive. Ensure you use PCOIP or DCV (formerly WSP).   Unavailable for Windows 7 WorkSpaces and WorkSpaces using GPU-based bundles  (Graphics, GraphicsPro, Graphics.g4dn, GraphicsPro.g4dn, Graphics.g6, and Graphics.g7).
+        /// The protocol. For more information, see   Protocols for Amazon WorkSpaces.    Only available for WorkSpaces created with PCoIP bundles.   The Protocols property is case sensitive. Make sure you specify PCOIP or WSP. To use DCV, specify WSP.   Unavailable for Windows 7 WorkSpaces and WorkSpaces using GPU-based bundles  (Graphics, GraphicsPro, Graphics.g4dn, GraphicsPro.g4dn, Graphics.g6, and Graphics.g7).
         public let protocols: [`Protocol`]?
         /// The size of the root volume. For important information about how to modify the size of the root and user volumes, see Modify a WorkSpace.
         public let rootVolumeSizeGib: Int?
@@ -6685,6 +9301,8 @@ extension WorkSpaces {
     }
 
     public struct WorkspaceRequest: AWSEncodableShape & AWSDecodableShape {
+        /// The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration. The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated. The bundle must meet all of these requirements:   It runs Windows Server 2025.   It uses the DCV (formerly WSP) protocol.   It isn't a Bring Your Own License or Bring Your Own Protocol bundle.   It doesn't use the Value, Standard, or Performance compute type.   If the persona configuration isn't found or your account can't use it, the request is listed in FailedRequests with the error code AgenticWorkspaceInvalidPersona, and the WorkSpace isn't created. An unsupported bundle is also listed in FailedRequests, and the WorkSpace isn't created. A WorkSpace that you create with a persona configuration has the AGENTIC category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the ERROR state with the error code AgenticConfiguration.PersonaNotFound.
+        public let agenticPersonaConfigurationId: String?
         /// The identifier of the bundle for the WorkSpace. You can use DescribeWorkspaceBundles to list the available bundles.
         public let bundleId: String
         /// The identifier of the Directory Service directory for the WorkSpace. You can use DescribeWorkspaceDirectories to list the available directories.
@@ -6707,7 +9325,8 @@ extension WorkSpaces {
         public let workspaceProperties: WorkspaceProperties?
 
         @inlinable
-        public init(bundleId: String, directoryId: String, ipv6Address: String? = nil, rootVolumeEncryptionEnabled: Bool? = nil, tags: [Tag]? = nil, userName: String, userVolumeEncryptionEnabled: Bool? = nil, volumeEncryptionKey: String? = nil, workspaceName: String? = nil, workspaceProperties: WorkspaceProperties? = nil) {
+        public init(agenticPersonaConfigurationId: String? = nil, bundleId: String, directoryId: String, ipv6Address: String? = nil, rootVolumeEncryptionEnabled: Bool? = nil, tags: [Tag]? = nil, userName: String, userVolumeEncryptionEnabled: Bool? = nil, volumeEncryptionKey: String? = nil, workspaceName: String? = nil, workspaceProperties: WorkspaceProperties? = nil) {
+            self.agenticPersonaConfigurationId = agenticPersonaConfigurationId
             self.bundleId = bundleId
             self.directoryId = directoryId
             self.ipv6Address = ipv6Address
@@ -6721,10 +9340,13 @@ extension WorkSpaces {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.agenticPersonaConfigurationId, name: "agenticPersonaConfigurationId", parent: name, max: 64)
+            try self.validate(self.agenticPersonaConfigurationId, name: "agenticPersonaConfigurationId", parent: name, min: 14)
+            try self.validate(self.agenticPersonaConfigurationId, name: "agenticPersonaConfigurationId", parent: name, pattern: "^wsapc-[0-9a-z]{8,58}$")
             try self.validate(self.bundleId, name: "bundleId", parent: name, pattern: "^wsb-[0-9a-z]{8,63}$")
             try self.validate(self.directoryId, name: "directoryId", parent: name, max: 65)
             try self.validate(self.directoryId, name: "directoryId", parent: name, min: 10)
-            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)$")
+            try self.validate(self.directoryId, name: "directoryId", parent: name, pattern: "^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))$")
             try self.validate(self.ipv6Address, name: "ipv6Address", parent: name, pattern: "^(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|[0-9a-fA-F]{1,4}(?::[0-9a-fA-F]{1,4}){0,6}::[0-9a-fA-F]{1,4}$")
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
@@ -6735,6 +9357,7 @@ extension WorkSpaces {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case agenticPersonaConfigurationId = "AgenticPersonaConfigurationId"
             case bundleId = "BundleId"
             case directoryId = "DirectoryId"
             case ipv6Address = "Ipv6Address"
@@ -6956,6 +9579,7 @@ public struct WorkSpacesErrorType: AWSErrorType {
         case operatingSystemNotCompatibleException = "OperatingSystemNotCompatibleException"
         case operationInProgressException = "OperationInProgressException"
         case operationNotSupportedException = "OperationNotSupportedException"
+        case policyApplyFailedException = "PolicyApplyFailedException"
         case resourceAlreadyExistsException = "ResourceAlreadyExistsException"
         case resourceAssociatedException = "ResourceAssociatedException"
         case resourceCreationFailedException = "ResourceCreationFailedException"
@@ -6963,6 +9587,8 @@ public struct WorkSpacesErrorType: AWSErrorType {
         case resourceLimitExceededException = "ResourceLimitExceededException"
         case resourceNotFoundException = "ResourceNotFoundException"
         case resourceUnavailableException = "ResourceUnavailableException"
+        case serviceQuotaExceededException = "ServiceQuotaExceededException"
+        case throttlingException = "ThrottlingException"
         case unsupportedNetworkConfigurationException = "UnsupportedNetworkConfigurationException"
         case unsupportedWorkspaceConfigurationException = "UnsupportedWorkspaceConfigurationException"
         case validationException = "ValidationException"
@@ -6993,11 +9619,11 @@ public struct WorkSpacesErrorType: AWSErrorType {
     public static var applicationNotSupportedException: Self { .init(.applicationNotSupportedException) }
     /// The compute type of the WorkSpace is not compatible with the application.
     public static var computeNotCompatibleException: Self { .init(.computeNotCompatibleException) }
-    /// The TargetAccountId is already linked or invited.
+    /// The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.
     public static var conflictException: Self { .init(.conflictException) }
     /// The specified application is not compatible with the resource.
     public static var incompatibleApplicationsException: Self { .init(.incompatibleApplicationsException) }
-    /// Unexpected server error occured.
+    /// An unexpected server error occurred. Retry your request.
     public static var internalServerException: Self { .init(.internalServerException) }
     /// Two or more of the selected parameter values cannot be used together.
     public static var invalidParameterCombinationException: Self { .init(.invalidParameterCombinationException) }
@@ -7011,6 +9637,8 @@ public struct WorkSpacesErrorType: AWSErrorType {
     public static var operationInProgressException: Self { .init(.operationInProgressException) }
     /// This operation is not supported.
     public static var operationNotSupportedException: Self { .init(.operationNotSupportedException) }
+    /// The service associated the enforced policy, but it couldn't apply it: the WorkSpace or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't retry. Fix the policy and associate it again. To see why, call GetAgenticWorkspaceConfiguration.
+    public static var policyApplyFailedException: Self { .init(.policyApplyFailedException) }
     /// The specified resource already exists.
     public static var resourceAlreadyExistsException: Self { .init(.resourceAlreadyExistsException) }
     /// The resource is associated with a directory.
@@ -7025,11 +9653,15 @@ public struct WorkSpacesErrorType: AWSErrorType {
     public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
     /// The specified resource is not available.
     public static var resourceUnavailableException: Self { .init(.resourceUnavailableException) }
+    /// The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.
+    public static var serviceQuotaExceededException: Self { .init(.serviceQuotaExceededException) }
+    /// The request was throttled. Retry the request with exponential backoff.
+    public static var throttlingException: Self { .init(.throttlingException) }
     /// The configuration of this network is not supported for this operation, or your network configuration  conflicts with the Amazon WorkSpaces management network IP range. For more information, see   Configure a VPC for Amazon WorkSpaces.
     public static var unsupportedNetworkConfigurationException: Self { .init(.unsupportedNetworkConfigurationException) }
     /// The configuration of this WorkSpace is not supported for this operation. For more information, see   Required  Configuration and Service Components for WorkSpaces .
     public static var unsupportedWorkspaceConfigurationException: Self { .init(.unsupportedWorkspaceConfigurationException) }
-    /// You either haven't provided a TargetAccountId or  are using the same value for TargetAccountId and SourceAccountId.
+    /// Your request failed validation. Check the error message for the parameter that isn't valid.
     public static var validationException: Self { .init(.validationException) }
     /// The workspaces_DefaultRole role could not be found. If this is the first time you are registering a directory, you will need to create the workspaces_DefaultRole role before you can register a directory. For more information, see Creating the workspaces_DefaultRole Role.
     public static var workspacesDefaultRoleNotFoundException: Self { .init(.workspacesDefaultRoleNotFoundException) }
@@ -7037,10 +9669,12 @@ public struct WorkSpacesErrorType: AWSErrorType {
 
 extension WorkSpacesErrorType: AWSServiceErrorType {
     public static let errorCodeMap: [String: AWSErrorShape.Type] = [
+        "ConflictException": WorkSpaces.ConflictException.self,
         "OperationNotSupportedException": WorkSpaces.OperationNotSupportedException.self,
         "ResourceInUseException": WorkSpaces.ResourceInUseException.self,
         "ResourceNotFoundException": WorkSpaces.ResourceNotFoundException.self,
-        "ResourceUnavailableException": WorkSpaces.ResourceUnavailableException.self
+        "ResourceUnavailableException": WorkSpaces.ResourceUnavailableException.self,
+        "ServiceQuotaExceededException": WorkSpaces.ServiceQuotaExceededException.self
     ]
 }
 

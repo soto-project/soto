@@ -774,6 +774,70 @@ extension IAM {
         }
     }
 
+    public struct ContextProvider: AWSEncodableShape & AWSDecodableShape {
+        /// A list of source-to-target key mappings that define how keys from the external identity provider's assertion or token are mapped into trusted context keys. You can specify from 0 to 10 mappings.
+        @OptionalCustomCoding<StandardArrayCoder<ContextProviderKeyDefinition>>
+        public var keyDefinitionList: [ContextProviderKeyDefinition]?
+        /// The source key that is used to derive the subject for the injected trusted context. This value identifies the claim or attribute in the external identity provider's assertion or token that supplies the subject. The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: _ . : / = + - @ #. It can't start or end with a space or contain two spaces in a row.
+        public let subjectSourceKey: String
+        /// The source key that supplies the subject type from the external identity provider's assertion or token. The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: _ . : / = + - @ #. It can't start or end with a space or contain two spaces in a row. This parameter is mutually exclusive with SubjectTypeValue. Specify either SubjectTypeSourceKey or SubjectTypeValue, but not both.
+        public let subjectTypeSourceKey: String?
+        /// A static value for the subject type, such as user or workload. This parameter is optional and is mutually exclusive with SubjectTypeSourceKey. Specify either SubjectTypeValue or SubjectTypeSourceKey, but not both.
+        public let subjectTypeValue: String?
+
+        @inlinable
+        public init(keyDefinitionList: [ContextProviderKeyDefinition]? = nil, subjectSourceKey: String, subjectTypeSourceKey: String? = nil, subjectTypeValue: String? = nil) {
+            self.keyDefinitionList = keyDefinitionList
+            self.subjectSourceKey = subjectSourceKey
+            self.subjectTypeSourceKey = subjectTypeSourceKey
+            self.subjectTypeValue = subjectTypeValue
+        }
+
+        public func validate(name: String) throws {
+            try self.keyDefinitionList?.forEach {
+                try $0.validate(name: "\(name).keyDefinitionList[]")
+            }
+            try self.validate(self.keyDefinitionList, name: "keyDefinitionList", parent: name, max: 10)
+            try self.validate(self.subjectSourceKey, name: "subjectSourceKey", parent: name, max: 128)
+            try self.validate(self.subjectSourceKey, name: "subjectSourceKey", parent: name, min: 1)
+            try self.validate(self.subjectTypeSourceKey, name: "subjectTypeSourceKey", parent: name, max: 128)
+            try self.validate(self.subjectTypeSourceKey, name: "subjectTypeSourceKey", parent: name, min: 1)
+            try self.validate(self.subjectTypeValue, name: "subjectTypeValue", parent: name, max: 128)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case keyDefinitionList = "KeyDefinitionList"
+            case subjectSourceKey = "SubjectSourceKey"
+            case subjectTypeSourceKey = "SubjectTypeSourceKey"
+            case subjectTypeValue = "SubjectTypeValue"
+        }
+    }
+
+    public struct ContextProviderKeyDefinition: AWSEncodableShape & AWSDecodableShape {
+        /// The key in the external identity provider's assertion or token to read the value from. The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: _ . : / = + - @ #. It can't start or end with a space or contain two spaces in a row.
+        public let sourceKey: String
+        /// The trusted context key to map the source value into. The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: _ . : / = + - @ #. It can't start or end with a space or contain two spaces in a row.
+        public let targetKey: String?
+
+        @inlinable
+        public init(sourceKey: String, targetKey: String? = nil) {
+            self.sourceKey = sourceKey
+            self.targetKey = targetKey
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sourceKey, name: "sourceKey", parent: name, max: 128)
+            try self.validate(self.sourceKey, name: "sourceKey", parent: name, min: 1)
+            try self.validate(self.targetKey, name: "targetKey", parent: name, max: 128)
+            try self.validate(self.targetKey, name: "targetKey", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sourceKey = "SourceKey"
+            case targetKey = "TargetKey"
+        }
+    }
+
     public struct CreateAccessKeyRequest: AWSEncodableShape {
         /// The name of the IAM user that the new key will belong to. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
         public let userName: String?
@@ -1004,6 +1068,8 @@ extension IAM {
     }
 
     public struct CreateLoginProfileRequest: AWSEncodableShape {
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for this IAM user. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.  This setting is not supported for the root user.
+        public let maxSigninSessionDuration: Int?
         /// The new password for the user. This parameter must be omitted when you make the request with an AssumeRoot session. It is required in all other cases. The regex pattern  that is used to validate this parameter is a string of characters. That string can include almost any printable  ASCII character from the space (\u0020) through the end of the ASCII character range (\u00FF).  You can also include the tab (\u0009), line feed (\u000A), and carriage return (\u000D)  characters. Any of these characters are valid in a password. However, many tools, such  as the Amazon Web Services Management Console, might restrict the ability to type certain characters because they have  special meaning within that tool.
         public let password: String?
         /// Specifies whether the user is required to set a new password on next sign-in.
@@ -1012,13 +1078,16 @@ extension IAM {
         public let userName: String?
 
         @inlinable
-        public init(password: String? = nil, passwordResetRequired: Bool? = nil, userName: String? = nil) {
+        public init(maxSigninSessionDuration: Int? = nil, password: String? = nil, passwordResetRequired: Bool? = nil, userName: String? = nil) {
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.password = password
             self.passwordResetRequired = passwordResetRequired
             self.userName = userName
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, max: 7776000)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, min: 3600)
             try self.validate(self.password, name: "password", parent: name, max: 128)
             try self.validate(self.password, name: "password", parent: name, min: 1)
             try self.validate(self.password, name: "password", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
@@ -1028,6 +1097,7 @@ extension IAM {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case password = "Password"
             case passwordResetRequired = "PasswordResetRequired"
             case userName = "UserName"
@@ -1052,6 +1122,10 @@ extension IAM {
         /// Provides a list of client IDs, also known as audiences. When a mobile or web app registers with an OpenID Connect provider, they establish a value that identifies the application. This is the value that's sent as the client_id parameter on OAuth requests. You can register multiple client IDs with the same provider. For example, you might have multiple applications that use the same OIDC provider. You cannot register more than 100 client IDs with a single IAM OIDC provider. There is no defined format for a client ID. The CreateOpenIDConnectProviderRequest operation accepts client IDs up to 255 characters long.
         @OptionalCustomCoding<StandardArrayCoder<String>>
         public var clientIDList: [String]?
+        /// The trusted identity propagation context provider configuration to associate with the OpenID Connect (OIDC) provider. The context provider defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see ContextProvider.
+        public let contextProvider: ContextProvider?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OpenID Connect (OIDC) provider. If you specify this parameter, you must also specify ContextProvider. For the format, see InstanceMetadata in the IAM Identity Center API Reference.
+        public let identityCenterInstanceArn: String?
         /// A list of tags that you want to attach to the new IAM OpenID Connect (OIDC) provider. Each tag consists of a key name and an associated value. For more information about tagging, see Tagging IAM resources in the IAM User Guide.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request  fails and the resource is not created.
         @OptionalCustomCoding<StandardArrayCoder<Tag>>
         public var tags: [Tag]?
@@ -1062,8 +1136,10 @@ extension IAM {
         public let url: String
 
         @inlinable
-        public init(clientIDList: [String]? = nil, tags: [Tag]? = nil, thumbprintList: [String]? = nil, url: String) {
+        public init(clientIDList: [String]? = nil, contextProvider: ContextProvider? = nil, identityCenterInstanceArn: String? = nil, tags: [Tag]? = nil, thumbprintList: [String]? = nil, url: String) {
             self.clientIDList = clientIDList
+            self.contextProvider = contextProvider
+            self.identityCenterInstanceArn = identityCenterInstanceArn
             self.tags = tags
             self.thumbprintList = thumbprintList
             self.url = url
@@ -1074,6 +1150,9 @@ extension IAM {
                 try validate($0, name: "clientIDList[]", parent: name, max: 255)
                 try validate($0, name: "clientIDList[]", parent: name, min: 1)
             }
+            try self.contextProvider?.validate(name: "\(name).contextProvider")
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, max: 1224)
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, min: 1)
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -1088,6 +1167,8 @@ extension IAM {
 
         private enum CodingKeys: String, CodingKey {
             case clientIDList = "ClientIDList"
+            case contextProvider = "ContextProvider"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
             case tags = "Tags"
             case thumbprintList = "ThumbprintList"
             case url = "Url"
@@ -1226,6 +1307,8 @@ extension IAM {
         public let description: String?
         /// The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours. Anyone who assumes the role from the CLI or API can use the DurationSeconds API parameter or the duration-seconds CLI parameter to request a longer session. The MaxSessionDuration setting determines the maximum duration that can be requested using the DurationSeconds parameter. If users don't specify a value for the DurationSeconds parameter, their security credentials are valid for one hour by default. This applies when you use the AssumeRole* API operations or the assume-role* CLI operations but does not apply when you use those operations to create a console URL. For more information, see Using IAM roles in the IAM User Guide.
         public let maxSessionDuration: Int?
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies. This setting is independent of MaxSessionDuration.
+        public let maxSigninSessionDuration: Int?
         ///  The path to the role. For more information about paths, see IAM Identifiers in the IAM User Guide. This parameter is optional. If it is not included, it defaults to a slash (/). This parameter allows (through its regex pattern) a string of characters consisting  of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (\u0021) through the DEL character (\u007F), including  most punctuation characters, digits, and upper and lowercased letters.
         public let path: String?
         /// The ARN of the managed policy that is used to set the permissions boundary for the role. A permissions boundary policy defines the maximum permissions that identity-based policies can grant to an entity, but does not grant permissions. Permissions boundaries do not define the maximum permissions that a resource-based policy can grant to an entity. To learn more, see Permissions boundaries for IAM entities in the IAM User Guide. For more information about policy types, see Policy types in the IAM User Guide.
@@ -1237,10 +1320,11 @@ extension IAM {
         public var tags: [Tag]?
 
         @inlinable
-        public init(assumeRolePolicyDocument: String, description: String? = nil, maxSessionDuration: Int? = nil, path: String? = nil, permissionsBoundary: String? = nil, roleName: String, tags: [Tag]? = nil) {
+        public init(assumeRolePolicyDocument: String, description: String? = nil, maxSessionDuration: Int? = nil, maxSigninSessionDuration: Int? = nil, path: String? = nil, permissionsBoundary: String? = nil, roleName: String, tags: [Tag]? = nil) {
             self.assumeRolePolicyDocument = assumeRolePolicyDocument
             self.description = description
             self.maxSessionDuration = maxSessionDuration
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.path = path
             self.permissionsBoundary = permissionsBoundary
             self.roleName = roleName
@@ -1255,6 +1339,8 @@ extension IAM {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$")
             try self.validate(self.maxSessionDuration, name: "maxSessionDuration", parent: name, max: 43200)
             try self.validate(self.maxSessionDuration, name: "maxSessionDuration", parent: name, min: 3600)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, max: 7776000)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, min: 3600)
             try self.validate(self.path, name: "path", parent: name, max: 512)
             try self.validate(self.path, name: "path", parent: name, min: 1)
             try self.validate(self.path, name: "path", parent: name, pattern: "^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$")
@@ -1273,6 +1359,7 @@ extension IAM {
             case assumeRolePolicyDocument = "AssumeRolePolicyDocument"
             case description = "Description"
             case maxSessionDuration = "MaxSessionDuration"
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case path = "Path"
             case permissionsBoundary = "PermissionsBoundary"
             case roleName = "RoleName"
@@ -1299,6 +1386,10 @@ extension IAM {
         public let addPrivateKey: String?
         /// Specifies the encryption setting for the SAML provider.
         public let assertionEncryptionMode: AssertionEncryptionModeType?
+        /// The trusted identity propagation context provider configuration to associate with the SAML provider. The context provider defines how the subject is derived and how keys from the provider's SAML assertion are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see ContextProvider.
+        public let contextProvider: ContextProvider?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. If you specify this parameter, you must also specify ContextProvider. For the format, see InstanceMetadata in the IAM Identity Center API Reference.
+        public let identityCenterInstanceArn: String?
         /// The name of the provider to create. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
         public let name: String
         /// An XML document generated by an identity provider (IdP) that supports SAML 2.0. The document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that are received from the IdP. You must generate the metadata document using the identity management software that is used as your organization's IdP. For more information, see About SAML 2.0-based federation in the IAM User Guide
@@ -1308,9 +1399,11 @@ extension IAM {
         public var tags: [Tag]?
 
         @inlinable
-        public init(addPrivateKey: String? = nil, assertionEncryptionMode: AssertionEncryptionModeType? = nil, name: String, samlMetadataDocument: String, tags: [Tag]? = nil) {
+        public init(addPrivateKey: String? = nil, assertionEncryptionMode: AssertionEncryptionModeType? = nil, contextProvider: ContextProvider? = nil, identityCenterInstanceArn: String? = nil, name: String, samlMetadataDocument: String, tags: [Tag]? = nil) {
             self.addPrivateKey = addPrivateKey
             self.assertionEncryptionMode = assertionEncryptionMode
+            self.contextProvider = contextProvider
+            self.identityCenterInstanceArn = identityCenterInstanceArn
             self.name = name
             self.samlMetadataDocument = samlMetadataDocument
             self.tags = tags
@@ -1320,6 +1413,9 @@ extension IAM {
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, max: 16384)
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, min: 1)
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
+            try self.contextProvider?.validate(name: "\(name).contextProvider")
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, max: 1224)
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, max: 128)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[\\w._-]+$")
@@ -1334,6 +1430,8 @@ extension IAM {
         private enum CodingKeys: String, CodingKey {
             case addPrivateKey = "AddPrivateKey"
             case assertionEncryptionMode = "AssertionEncryptionMode"
+            case contextProvider = "ContextProvider"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
             case name = "Name"
             case samlMetadataDocument = "SAMLMetadataDocument"
             case tags = "Tags"
@@ -2049,7 +2147,7 @@ extension IAM {
     }
 
     public struct DeleteServiceLinkedRoleResponse: AWSDecodableShape {
-        /// The deletion task identifier that you can use to check the status of the deletion. This identifier is returned in the format task/aws-service-role///.
+        /// The deletion task identifier that you can use to check the status of the deletion. This identifier is returned in the format task/aws-service-role/&lt;service-principal-name&gt;/&lt;role-name&gt;/&lt;task-uuid&gt;.
         public let deletionTaskId: String
 
         @inlinable
@@ -3247,8 +3345,14 @@ extension IAM {
         /// A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see CreateOpenIDConnectProvider.
         @OptionalCustomCoding<StandardArrayCoder<String>>
         public var clientIDList: [String]?
+        /// The trusted identity propagation context provider configuration associated with the IAM OIDC provider resource object. For more information, see ContextProvider. This element is returned only when a trusted identity propagation context provider is configured for the OIDC provider.
+        public let contextProvider: ContextProvider?
         /// The date and time when the IAM OIDC provider resource object was created in the Amazon Web Services account.
         public let createDate: Date?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance associated with the IAM OIDC provider resource object. For the format, see InstanceMetadata in the IAM Identity Center API Reference. This element is returned only when an IAM Identity Center instance is associated with the OIDC provider.
+        public let identityCenterInstanceArn: String?
+        /// The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance. For the format, see InstanceMetadata in the IAM Identity Center API Reference. This element is returned only when an IAM Identity Center instance is associated with the OIDC provider.
+        public let identityStoreArn: String?
         /// A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
         @OptionalCustomCoding<StandardArrayCoder<Tag>>
         public var tags: [Tag]?
@@ -3259,9 +3363,12 @@ extension IAM {
         public let url: String?
 
         @inlinable
-        public init(clientIDList: [String]? = nil, createDate: Date? = nil, tags: [Tag]? = nil, thumbprintList: [String]? = nil, url: String? = nil) {
+        public init(clientIDList: [String]? = nil, contextProvider: ContextProvider? = nil, createDate: Date? = nil, identityCenterInstanceArn: String? = nil, identityStoreArn: String? = nil, tags: [Tag]? = nil, thumbprintList: [String]? = nil, url: String? = nil) {
             self.clientIDList = clientIDList
+            self.contextProvider = contextProvider
             self.createDate = createDate
+            self.identityCenterInstanceArn = identityCenterInstanceArn
+            self.identityStoreArn = identityStoreArn
             self.tags = tags
             self.thumbprintList = thumbprintList
             self.url = url
@@ -3269,7 +3376,10 @@ extension IAM {
 
         private enum CodingKeys: String, CodingKey {
             case clientIDList = "ClientIDList"
+            case contextProvider = "ContextProvider"
             case createDate = "CreateDate"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
+            case identityStoreArn = "IdentityStoreArn"
             case tags = "Tags"
             case thumbprintList = "ThumbprintList"
             case url = "Url"
@@ -3589,11 +3699,20 @@ extension IAM {
     public struct GetSAMLProviderResponse: AWSDecodableShape {
         /// Specifies the encryption setting for the SAML provider.
         public let assertionEncryptionMode: AssertionEncryptionModeType?
+        /// The trusted identity propagation context provider configuration associated with the SAML provider. For more information, see ContextProvider. This element is returned only when a trusted identity propagation context provider is configured for the SAML provider.
+        public let contextProvider: ContextProvider?
         /// The date and time when the SAML provider was created.
         public let createDate: Date?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance associated with the SAML provider. For the format, see InstanceMetadata in the IAM Identity Center API Reference. This element is returned only when an IAM Identity Center instance is associated with the SAML provider.
+        public let identityCenterInstanceArn: String?
+        /// The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance. For the format, see InstanceMetadata in the IAM Identity Center API Reference. This element is returned only when an IAM Identity Center instance is associated with the SAML provider.
+        public let identityStoreArn: String?
         /// The private key metadata for the SAML provider.
         @OptionalCustomCoding<StandardArrayCoder<SAMLPrivateKey>>
         public var privateKeyList: [SAMLPrivateKey]?
+        /// The key hashes associated with the SAML provider, grouped by identity provider issuer. For more information, see SAMLKeyHashEntry.
+        @OptionalCustomCoding<StandardArrayCoder<SAMLKeyHashEntry>>
+        public var samlKeyHashes: [SAMLKeyHashEntry]?
         /// The XML metadata document that includes information about an identity provider.
         public let samlMetadataDocument: String?
         /// The unique identifier assigned to the SAML provider.
@@ -3605,10 +3724,14 @@ extension IAM {
         public let validUntil: Date?
 
         @inlinable
-        public init(assertionEncryptionMode: AssertionEncryptionModeType? = nil, createDate: Date? = nil, privateKeyList: [SAMLPrivateKey]? = nil, samlMetadataDocument: String? = nil, samlProviderUUID: String? = nil, tags: [Tag]? = nil, validUntil: Date? = nil) {
+        public init(assertionEncryptionMode: AssertionEncryptionModeType? = nil, contextProvider: ContextProvider? = nil, createDate: Date? = nil, identityCenterInstanceArn: String? = nil, identityStoreArn: String? = nil, privateKeyList: [SAMLPrivateKey]? = nil, samlKeyHashes: [SAMLKeyHashEntry]? = nil, samlMetadataDocument: String? = nil, samlProviderUUID: String? = nil, tags: [Tag]? = nil, validUntil: Date? = nil) {
             self.assertionEncryptionMode = assertionEncryptionMode
+            self.contextProvider = contextProvider
             self.createDate = createDate
+            self.identityCenterInstanceArn = identityCenterInstanceArn
+            self.identityStoreArn = identityStoreArn
             self.privateKeyList = privateKeyList
+            self.samlKeyHashes = samlKeyHashes
             self.samlMetadataDocument = samlMetadataDocument
             self.samlProviderUUID = samlProviderUUID
             self.tags = tags
@@ -3617,8 +3740,12 @@ extension IAM {
 
         private enum CodingKeys: String, CodingKey {
             case assertionEncryptionMode = "AssertionEncryptionMode"
+            case contextProvider = "ContextProvider"
             case createDate = "CreateDate"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
+            case identityStoreArn = "IdentityStoreArn"
             case privateKeyList = "PrivateKeyList"
+            case samlKeyHashes = "SAMLKeyHashes"
             case samlMetadataDocument = "SAMLMetadataDocument"
             case samlProviderUUID = "SAMLProviderUUID"
             case tags = "Tags"
@@ -3859,7 +3986,7 @@ extension IAM {
     }
 
     public struct GetServiceLinkedRoleDeletionStatusRequest: AWSEncodableShape {
-        /// The deletion task identifier. This identifier is returned by the DeleteServiceLinkedRole operation in the format task/aws-service-role///.
+        /// The deletion task identifier. This identifier is returned by the DeleteServiceLinkedRole operation in the format task/aws-service-role/&lt;service-principal-name&gt;/&lt;role-name&gt;/&lt;task-uuid&gt;.
         public let deletionTaskId: String
 
         @inlinable
@@ -6123,20 +6250,24 @@ extension IAM {
     public struct LoginProfile: AWSDecodableShape {
         /// The date when the password for the user was created.
         public let createDate: Date
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the user. This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies.
+        public let maxSigninSessionDuration: Int?
         /// Specifies whether the user is required to set a new password on next sign-in.
         public let passwordResetRequired: Bool?
         /// The name of the user, which can be used for signing in to the Amazon Web Services Management Console.
         public let userName: String
 
         @inlinable
-        public init(createDate: Date, passwordResetRequired: Bool? = nil, userName: String) {
+        public init(createDate: Date, maxSigninSessionDuration: Int? = nil, passwordResetRequired: Bool? = nil, userName: String) {
             self.createDate = createDate
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.passwordResetRequired = passwordResetRequired
             self.userName = userName
         }
 
         private enum CodingKeys: String, CodingKey {
             case createDate = "CreateDate"
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case passwordResetRequired = "PasswordResetRequired"
             case userName = "UserName"
         }
@@ -6224,14 +6355,18 @@ extension IAM {
 
     public struct OpenIDConnectProviderListEntry: AWSDecodableShape {
         public let arn: String?
+        /// Specifies whether trusted identity propagation is enabled for the OpenID Connect (OIDC) provider. This is true when an IAM Identity Center instance is associated with the provider.
+        public let isTrustedIdentityPropagationEnabled: Bool?
 
         @inlinable
-        public init(arn: String? = nil) {
+        public init(arn: String? = nil, isTrustedIdentityPropagationEnabled: Bool? = nil) {
             self.arn = arn
+            self.isTrustedIdentityPropagationEnabled = isTrustedIdentityPropagationEnabled
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
+            case isTrustedIdentityPropagationEnabled = "IsTrustedIdentityPropagationEnabled"
         }
     }
 
@@ -6327,7 +6462,7 @@ extension IAM {
         public let requireLowercaseCharacters: Bool?
         /// Specifies whether IAM user passwords must contain at least one numeric character (0 to 9).
         public let requireNumbers: Bool?
-        /// Specifies whether IAM user passwords must contain at least one of the following symbols: ! @ # $ % ^ & * ( ) _ + - = [ ] { } | '
+        /// Specifies whether IAM user passwords must contain at least one of the following symbols: ! @ # $ % ^ &amp; * ( ) _ + - = [ ] { } | '
         public let requireSymbols: Bool?
         /// Specifies whether IAM user passwords must contain at least one uppercase character (A to Z).
         public let requireUppercaseCharacters: Bool?
@@ -7047,6 +7182,8 @@ extension IAM {
         public let description: String?
         /// The maximum session duration (in seconds) for the specified role. Anyone who uses the CLI, or API to assume the role can specify the duration using the optional DurationSeconds API parameter or duration-seconds CLI parameter.
         public let maxSessionDuration: Int?
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This value is independent of MaxSessionDuration. This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies.
+        public let maxSigninSessionDuration: Int?
         ///  The path to the role. For more information about paths, see IAM identifiers in the IAM User Guide.
         public let path: String
         /// The ARN of the policy used to set the permissions boundary for the role. For more information about permissions boundaries, see Permissions boundaries for IAM identities  in the IAM User Guide.
@@ -7064,12 +7201,13 @@ extension IAM {
         public var tags: [Tag]?
 
         @inlinable
-        public init(arn: String, assumeRolePolicyDocument: String? = nil, createDate: Date, description: String? = nil, maxSessionDuration: Int? = nil, path: String, permissionsBoundary: AttachedPermissionsBoundary? = nil, roleId: String, roleLastUsed: RoleLastUsed? = nil, roleName: String, sourceRoleTemplate: SourceRoleTemplate? = nil, tags: [Tag]? = nil) {
+        public init(arn: String, assumeRolePolicyDocument: String? = nil, createDate: Date, description: String? = nil, maxSessionDuration: Int? = nil, maxSigninSessionDuration: Int? = nil, path: String, permissionsBoundary: AttachedPermissionsBoundary? = nil, roleId: String, roleLastUsed: RoleLastUsed? = nil, roleName: String, sourceRoleTemplate: SourceRoleTemplate? = nil, tags: [Tag]? = nil) {
             self.arn = arn
             self.assumeRolePolicyDocument = assumeRolePolicyDocument
             self.createDate = createDate
             self.description = description
             self.maxSessionDuration = maxSessionDuration
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.path = path
             self.permissionsBoundary = permissionsBoundary
             self.roleId = roleId
@@ -7085,6 +7223,7 @@ extension IAM {
             case createDate = "CreateDate"
             case description = "Description"
             case maxSessionDuration = "MaxSessionDuration"
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case path = "Path"
             case permissionsBoundary = "PermissionsBoundary"
             case roleId = "RoleId"
@@ -7299,6 +7438,25 @@ extension IAM {
         }
     }
 
+    public struct SAMLKeyHashEntry: AWSDecodableShape {
+        /// The issuer URL of the SAML identity provider that the key hashes are associated with.
+        public let issuerURL: String?
+        /// The list of key hashes for the SAML identity provider issuer.
+        @OptionalCustomCoding<StandardArrayCoder<String>>
+        public var keyHashes: [String]?
+
+        @inlinable
+        public init(issuerURL: String? = nil, keyHashes: [String]? = nil) {
+            self.issuerURL = issuerURL
+            self.keyHashes = keyHashes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case issuerURL = "IssuerURL"
+            case keyHashes = "KeyHashes"
+        }
+    }
+
     public struct SAMLPrivateKey: AWSDecodableShape {
         /// The unique identifier for the SAML private key.
         public let keyId: String?
@@ -7322,19 +7480,23 @@ extension IAM {
         public let arn: String?
         /// The date and time when the SAML provider was created.
         public let createDate: Date?
+        /// Specifies whether trusted identity propagation is enabled for the SAML provider. This is true when an IAM Identity Center instance is associated with the provider.
+        public let isTrustedIdentityPropagationEnabled: Bool?
         /// The expiration date and time for the SAML provider.
         public let validUntil: Date?
 
         @inlinable
-        public init(arn: String? = nil, createDate: Date? = nil, validUntil: Date? = nil) {
+        public init(arn: String? = nil, createDate: Date? = nil, isTrustedIdentityPropagationEnabled: Bool? = nil, validUntil: Date? = nil) {
             self.arn = arn
             self.createDate = createDate
+            self.isTrustedIdentityPropagationEnabled = isTrustedIdentityPropagationEnabled
             self.validUntil = validUntil
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
             case createDate = "CreateDate"
+            case isTrustedIdentityPropagationEnabled = "IsTrustedIdentityPropagationEnabled"
             case validUntil = "ValidUntil"
         }
     }
@@ -8553,7 +8715,7 @@ extension IAM {
         public let requireLowercaseCharacters: Bool?
         /// Specifies whether IAM user passwords must contain at least one numeric character (0 to 9). If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one numeric character.
         public let requireNumbers: Bool?
-        /// Specifies whether IAM user passwords must contain at least one of the following non-alphanumeric characters: ! @ # $ % ^ & * ( ) _ + - = [ ] { } | ' If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one symbol character.
+        /// Specifies whether IAM user passwords must contain at least one of the following non-alphanumeric characters: ! @ # $ % ^ &amp; * ( ) _ + - = [ ] { } | ' If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one symbol character.
         public let requireSymbols: Bool?
         /// Specifies whether IAM user passwords must contain at least one uppercase character from the ISO basic Latin alphabet (A to Z). If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one uppercase character.
         public let requireUppercaseCharacters: Bool?
@@ -8681,21 +8843,29 @@ extension IAM {
     }
 
     public struct UpdateLoginProfileRequest: AWSEncodableShape {
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the specified IAM user. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and replaces any value currently configured for the user. If you omit both this parameter and ResetMaxSigninSessionDuration, the current setting is unchanged. You cannot specify this parameter and set ResetMaxSigninSessionDuration to true in the same request. If you update only the sign-in session duration, the user's password and PasswordResetRequired setting do not change. Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.  This setting is not supported for the root user.
+        public let maxSigninSessionDuration: Int?
         /// The new password for the specified IAM user. The regex pattern  used to validate this parameter is a string of characters consisting of the following:   Any printable ASCII  character ranging from the space character (\u0020) through the end of the ASCII character range   The printable characters in the Basic Latin and  Latin-1 Supplement character set  (through \u00FF)   The special characters tab (\u0009), line feed (\u000A), and  carriage return (\u000D)   However, the format can be further restricted by the account administrator by setting a password policy on the Amazon Web Services account. For more information, see UpdateAccountPasswordPolicy.
         public let password: String?
         /// Allows this new password to be used only once by requiring the specified IAM user to set a new password on next sign-in.
         public let passwordResetRequired: Bool?
+        /// Specifies whether to clear the maximum sign-in session duration for the specified IAM user. Set this value to true to return the setting to its unset state, so that the existing sign-in session behavior applies. When the setting is unset, the user's MaxSigninSessionDuration is omitted from responses. If you set this value to false or omit it, the current setting is not cleared. You cannot set this value to true and specify MaxSigninSessionDuration in the same request. Clearing a setting that is already unset has no effect.
+        public let resetMaxSigninSessionDuration: Bool?
         /// The name of the user whose password you want to update. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
         public let userName: String
 
         @inlinable
-        public init(password: String? = nil, passwordResetRequired: Bool? = nil, userName: String) {
+        public init(maxSigninSessionDuration: Int? = nil, password: String? = nil, passwordResetRequired: Bool? = nil, resetMaxSigninSessionDuration: Bool? = nil, userName: String) {
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.password = password
             self.passwordResetRequired = passwordResetRequired
+            self.resetMaxSigninSessionDuration = resetMaxSigninSessionDuration
             self.userName = userName
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, max: 7776000)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, min: 3600)
             try self.validate(self.password, name: "password", parent: name, max: 128)
             try self.validate(self.password, name: "password", parent: name, min: 1)
             try self.validate(self.password, name: "password", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
@@ -8705,9 +8875,49 @@ extension IAM {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case password = "Password"
             case passwordResetRequired = "PasswordResetRequired"
+            case resetMaxSigninSessionDuration = "ResetMaxSigninSessionDuration"
             case userName = "UserName"
+        }
+    }
+
+    public struct UpdateOpenIDConnectProviderRequest: AWSEncodableShape {
+        /// The trusted identity propagation context provider configuration to set on the OIDC provider. This configuration defines the subject mapping and the source-to-target key mappings that are used when trusted context is injected. For more information, see ContextProvider. To remove the existing context provider instead of replacing it, use RemoveContextProvider. Do not specify both ContextProvider and RemoveContextProvider in the same request.
+        public let contextProvider: ContextProvider?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider. For the format, see InstanceMetadata in the IAM Identity Center API Reference. To disassociate the currently associated instance instead of changing it, use RemoveIdentityCenterInstance. Do not specify both IdentityCenterInstanceArn and RemoveIdentityCenterInstance in the same request.
+        public let identityCenterInstanceArn: String?
+        /// The Amazon Resource Name (ARN) of the IAM OIDC provider resource object to update. You can get a list of OIDC provider resource ARNs by using the ListOpenIDConnectProviders operation. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.
+        public let openIDConnectProviderArn: String
+        /// Specifies whether to remove the existing context provider configuration from the OIDC provider. Set this value to true to remove the context provider. This parameter is mutually exclusive with ContextProvider. In a single request, specify either a new ContextProvider value or RemoveContextProvider, but not both.
+        public let removeContextProvider: Bool?
+        /// Specifies whether to disassociate the IAM Identity Center instance from the OIDC provider. Set this value to true to remove the association. This parameter is mutually exclusive with IdentityCenterInstanceArn. In a single request, specify either a new IdentityCenterInstanceArn value or RemoveIdentityCenterInstance, but not both.
+        public let removeIdentityCenterInstance: Bool?
+
+        @inlinable
+        public init(contextProvider: ContextProvider? = nil, identityCenterInstanceArn: String? = nil, openIDConnectProviderArn: String, removeContextProvider: Bool? = nil, removeIdentityCenterInstance: Bool? = nil) {
+            self.contextProvider = contextProvider
+            self.identityCenterInstanceArn = identityCenterInstanceArn
+            self.openIDConnectProviderArn = openIDConnectProviderArn
+            self.removeContextProvider = removeContextProvider
+            self.removeIdentityCenterInstance = removeIdentityCenterInstance
+        }
+
+        public func validate(name: String) throws {
+            try self.contextProvider?.validate(name: "\(name).contextProvider")
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, max: 1224)
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, min: 1)
+            try self.validate(self.openIDConnectProviderArn, name: "openIDConnectProviderArn", parent: name, max: 2048)
+            try self.validate(self.openIDConnectProviderArn, name: "openIDConnectProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextProvider = "ContextProvider"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
+            case openIDConnectProviderArn = "OpenIDConnectProviderArn"
+            case removeContextProvider = "RemoveContextProvider"
+            case removeIdentityCenterInstance = "RemoveIdentityCenterInstance"
         }
     }
 
@@ -8784,13 +8994,19 @@ extension IAM {
         public let description: String?
         /// The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours. Anyone who assumes the role from the CLI or API can use the DurationSeconds API parameter or the duration-seconds CLI parameter to request a longer session. The MaxSessionDuration setting determines the maximum duration that can be requested using the DurationSeconds parameter. If users don't specify a value for the DurationSeconds parameter, their security credentials are valid for one hour by default. This applies when you use the AssumeRole* API operations or the assume-role* CLI operations but does not apply when you use those operations to create a console URL. For more information, see Using IAM roles in the IAM User Guide.  IAM role credentials provided by Amazon EC2 instances assigned to the role are not subject to the specified maximum session duration.
         public let maxSessionDuration: Int?
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with the specified role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and replaces any value currently configured for the role. This setting is independent of MaxSessionDuration. If you omit both this parameter and ResetMaxSigninSessionDuration, the current setting is unchanged. You cannot specify this parameter and set ResetMaxSigninSessionDuration to true in the same request. Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.  You cannot set this value on a service-linked role.
+        public let maxSigninSessionDuration: Int?
+        /// Specifies whether to clear the role's maximum sign-in session duration. Set this value to true to return the setting to its unset state, so that the existing sign-in session behavior applies. When the setting is unset, the role's MaxSigninSessionDuration is omitted from responses. If you set this value to false or omit it, the current setting is not cleared. You cannot set this value to true and specify MaxSigninSessionDuration in the same request. Clearing a setting that is already unset has no effect.  You cannot reset this value on a service-linked role.
+        public let resetMaxSigninSessionDuration: Bool?
         /// The name of the role that you want to modify.
         public let roleName: String
 
         @inlinable
-        public init(description: String? = nil, maxSessionDuration: Int? = nil, roleName: String) {
+        public init(description: String? = nil, maxSessionDuration: Int? = nil, maxSigninSessionDuration: Int? = nil, resetMaxSigninSessionDuration: Bool? = nil, roleName: String) {
             self.description = description
             self.maxSessionDuration = maxSessionDuration
+            self.maxSigninSessionDuration = maxSigninSessionDuration
+            self.resetMaxSigninSessionDuration = resetMaxSigninSessionDuration
             self.roleName = roleName
         }
 
@@ -8799,6 +9015,8 @@ extension IAM {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$")
             try self.validate(self.maxSessionDuration, name: "maxSessionDuration", parent: name, max: 43200)
             try self.validate(self.maxSessionDuration, name: "maxSessionDuration", parent: name, min: 3600)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, max: 7776000)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, min: 3600)
             try self.validate(self.roleName, name: "roleName", parent: name, max: 64)
             try self.validate(self.roleName, name: "roleName", parent: name, min: 1)
             try self.validate(self.roleName, name: "roleName", parent: name, pattern: "^[\\w+=,.@-]+$")
@@ -8807,6 +9025,8 @@ extension IAM {
         private enum CodingKeys: String, CodingKey {
             case description = "Description"
             case maxSessionDuration = "MaxSessionDuration"
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
+            case resetMaxSigninSessionDuration = "ResetMaxSigninSessionDuration"
             case roleName = "RoleName"
         }
     }
@@ -8820,6 +9040,14 @@ extension IAM {
         public let addPrivateKey: String?
         /// Specifies the encryption setting for the SAML provider.
         public let assertionEncryptionMode: AssertionEncryptionModeType?
+        /// The trusted identity propagation context provider configuration to associate with the SAML provider. This replaces the existing context provider configuration. For more information, see ContextProvider.
+        public let contextProvider: ContextProvider?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. For the format, see InstanceMetadata in the IAM Identity Center API Reference.
+        public let identityCenterInstanceArn: String?
+        /// Specifies whether to remove the existing trusted identity propagation context provider configuration from the SAML provider. When set to true, the context provider is removed. This parameter is mutually exclusive with ContextProvider.
+        public let removeContextProvider: Bool?
+        /// Specifies whether to disassociate the IAM Identity Center instance from the SAML provider. When set to true, the instance is disassociated. This parameter is mutually exclusive with IdentityCenterInstanceArn.
+        public let removeIdentityCenterInstance: Bool?
         /// The Key ID of the private key to remove.
         public let removePrivateKey: String?
         /// An XML document generated by an identity provider (IdP) that supports SAML 2.0. The document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that are received from the IdP. You must generate the metadata document using the identity management software that is used as your IdP.
@@ -8828,9 +9056,13 @@ extension IAM {
         public let samlProviderArn: String
 
         @inlinable
-        public init(addPrivateKey: String? = nil, assertionEncryptionMode: AssertionEncryptionModeType? = nil, removePrivateKey: String? = nil, samlMetadataDocument: String? = nil, samlProviderArn: String) {
+        public init(addPrivateKey: String? = nil, assertionEncryptionMode: AssertionEncryptionModeType? = nil, contextProvider: ContextProvider? = nil, identityCenterInstanceArn: String? = nil, removeContextProvider: Bool? = nil, removeIdentityCenterInstance: Bool? = nil, removePrivateKey: String? = nil, samlMetadataDocument: String? = nil, samlProviderArn: String) {
             self.addPrivateKey = addPrivateKey
             self.assertionEncryptionMode = assertionEncryptionMode
+            self.contextProvider = contextProvider
+            self.identityCenterInstanceArn = identityCenterInstanceArn
+            self.removeContextProvider = removeContextProvider
+            self.removeIdentityCenterInstance = removeIdentityCenterInstance
             self.removePrivateKey = removePrivateKey
             self.samlMetadataDocument = samlMetadataDocument
             self.samlProviderArn = samlProviderArn
@@ -8840,6 +9072,9 @@ extension IAM {
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, max: 16384)
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, min: 1)
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
+            try self.contextProvider?.validate(name: "\(name).contextProvider")
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, max: 1224)
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, min: 1)
             try self.validate(self.removePrivateKey, name: "removePrivateKey", parent: name, max: 64)
             try self.validate(self.removePrivateKey, name: "removePrivateKey", parent: name, min: 22)
             try self.validate(self.removePrivateKey, name: "removePrivateKey", parent: name, pattern: "^[A-Z0-9]+$")
@@ -8852,6 +9087,10 @@ extension IAM {
         private enum CodingKeys: String, CodingKey {
             case addPrivateKey = "AddPrivateKey"
             case assertionEncryptionMode = "AssertionEncryptionMode"
+            case contextProvider = "ContextProvider"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
+            case removeContextProvider = "RemoveContextProvider"
+            case removeIdentityCenterInstance = "RemoveIdentityCenterInstance"
             case removePrivateKey = "RemovePrivateKey"
             case samlMetadataDocument = "SAMLMetadataDocument"
             case samlProviderArn = "SAMLProviderArn"

@@ -199,6 +199,47 @@ public struct CustomerProfiles: AWSService {
         return try await self.batchGetCalculatedAttributeForProfile(input, logger: logger)
     }
 
+    /// Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a KeyName and a KeyValues list. The search key must match exactly one profile. If no profile matches the search key, the operation returns a ResourceNotFoundException. If more than one profile matches the search key, the operation returns a BadRequestException. The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in Errors.
+    @Sendable
+    @inlinable
+    public func batchGetIntentForProfile(_ input: BatchGetIntentForProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetIntentForProfileResponse {
+        try await self.client.execute(
+            operation: "BatchGetIntentForProfile", 
+            path: "/domains/{DomainName}/intents/{IntentDomain}/batch-get-for-profile", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a KeyName and a KeyValues list. The search key must match exactly one profile. If no profile matches the search key, the operation returns a ResourceNotFoundException. If more than one profile matches the search key, the operation returns a BadRequestException. The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in Errors.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the Customer Profiles domain.
+    ///   - intentDomain: The intent domain of the intent definition. The only supported value is DEFAULT.
+    ///   - intents: A list of intent types to generate. Intent types that aren't enabled in the intent definition are returned in Errors with the INTENT_NOT_ENABLED error code.
+    ///   - keyName: A searchable identifier of a customer profile. You can use a predefined key, such as _profileId, _phone, or _email, or a custom-defined key. For more information, see Key definitions in Customer Profiles object type mappings.
+    ///   - keyValues: A list of key values. Provide one value for each field of the search key.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetIntentForProfile(
+        domainName: String,
+        intentDomain: IntentDomain,
+        intents: [IntentType],
+        keyName: String,
+        keyValues: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetIntentForProfileResponse {
+        let input = BatchGetIntentForProfileRequest(
+            domainName: domainName, 
+            intentDomain: intentDomain, 
+            intents: intents, 
+            keyName: keyName, 
+            keyValues: keyValues
+        )
+        return try await self.batchGetIntentForProfile(input, logger: logger)
+    }
+
     /// Get a batch of profiles.
     @Sendable
     @inlinable
@@ -481,6 +522,7 @@ public struct CustomerProfiles: AWSService {
     ///   - eventTriggerConditions: A list of conditions that determine when an event should trigger the destination.
     ///   - eventTriggerLimits: Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.
     ///   - eventTriggerName: The unique name of the event trigger.
+    ///   - intentFilterDefinition: Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.
     ///   - objectTypeName: The unique name of the object type.
     ///   - segmentFilter: The destination is triggered only for profiles that meet the criteria of a segment definition.
     ///   - tags: An array of key-value pairs to apply to this resource.
@@ -492,6 +534,7 @@ public struct CustomerProfiles: AWSService {
         eventTriggerConditions: [EventTriggerCondition],
         eventTriggerLimits: EventTriggerLimits? = nil,
         eventTriggerName: String,
+        intentFilterDefinition: IntentFilterDefinition? = nil,
         objectTypeName: String,
         segmentFilter: String? = nil,
         tags: [String: String]? = nil,
@@ -503,6 +546,7 @@ public struct CustomerProfiles: AWSService {
             eventTriggerConditions: eventTriggerConditions, 
             eventTriggerLimits: eventTriggerLimits, 
             eventTriggerName: eventTriggerName, 
+            intentFilterDefinition: intentFilterDefinition, 
             objectTypeName: objectTypeName, 
             segmentFilter: segmentFilter, 
             tags: tags
@@ -1176,6 +1220,38 @@ public struct CustomerProfiles: AWSService {
             uri: uri
         )
         return try await self.deleteIntegration(input, logger: logger)
+    }
+
+    /// Deletes the intent definition for an intent domain in a domain.
+    @Sendable
+    @inlinable
+    public func deleteIntentDefinition(_ input: DeleteIntentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntentDefinitionResponse {
+        try await self.client.execute(
+            operation: "DeleteIntentDefinition", 
+            path: "/domains/{DomainName}/intents/{IntentDomain}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the intent definition for an intent domain in a domain.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the Customer Profiles domain.
+    ///   - intentDomain: The intent domain of the intent definition. The only supported value is DEFAULT.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteIntentDefinition(
+        domainName: String,
+        intentDomain: IntentDomain,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteIntentDefinitionResponse {
+        let input = DeleteIntentDefinitionRequest(
+            domainName: domainName, 
+            intentDomain: intentDomain
+        )
+        return try await self.deleteIntentDefinition(input, logger: logger)
     }
 
     /// Deletes the standard customer profile and all data pertaining to the profile.
@@ -1895,6 +1971,38 @@ public struct CustomerProfiles: AWSService {
             uri: uri
         )
         return try await self.getIntegration(input, logger: logger)
+    }
+
+    /// Returns the intent definition for an intent domain in a domain.
+    @Sendable
+    @inlinable
+    public func getIntentDefinition(_ input: GetIntentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntentDefinitionResponse {
+        try await self.client.execute(
+            operation: "GetIntentDefinition", 
+            path: "/domains/{DomainName}/intents/{IntentDomain}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the intent definition for an intent domain in a domain.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the Customer Profiles domain.
+    ///   - intentDomain: The intent domain of the intent definition. The only supported value is DEFAULT.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getIntentDefinition(
+        domainName: String,
+        intentDomain: IntentDomain,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetIntentDefinitionResponse {
+        let input = GetIntentDefinitionRequest(
+            domainName: domainName, 
+            intentDomain: intentDomain
+        )
+        return try await self.getIntentDefinition(input, logger: logger)
     }
 
     /// Before calling this API, use CreateDomain or UpdateDomain to enable identity resolution: set Matching to true. GetMatches returns potentially matching profiles, based on the results of the latest run of a machine learning process.   The process of matching duplicate profiles. If Matching = true, Amazon Connect Customer Profiles starts a weekly
@@ -2957,6 +3065,41 @@ public struct CustomerProfiles: AWSService {
         return try await self.listIntegrations(input, logger: logger)
     }
 
+    /// Returns the Predictive Intent types that you can enable in an intent definition, grouped by intent domain.
+    @Sendable
+    @inlinable
+    public func listIntentTypes(_ input: ListIntentTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntentTypesResponse {
+        try await self.client.execute(
+            operation: "ListIntentTypes", 
+            path: "/intent-types", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the Predictive Intent types that you can enable in an intent definition, grouped by intent domain.
+    ///
+    /// Parameters:
+    ///   - intentDomain: The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.
+    ///   - maxResults: The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.
+    ///   - nextToken: The token for the next set of results. Use the value returned in the previous
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listIntentTypes(
+        intentDomain: IntentDomain? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListIntentTypesResponse {
+        let input = ListIntentTypesRequest(
+            intentDomain: intentDomain, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listIntentTypes(input, logger: logger)
+    }
+
     /// The ListObjectTypeAttributeValues API provides access to the most recent distinct values for any specified attribute, making it valuable for real-time data validation and consistency checks within your object types. This API works across domain, supporting both custom and standard object types. The API accepts the object type name, attribute name, and domain name as input parameters and returns values up to the storage limit of approximately 350KB.
     @Sendable
     @inlinable
@@ -3717,6 +3860,44 @@ public struct CustomerProfiles: AWSService {
         return try await self.putIntegration(input, logger: logger)
     }
 
+    /// Creates or updates the intent definition for an intent domain in a domain. The intent definition specifies which Predictive Intent types are enabled. Each request replaces the full set of intent configurations, so include every intent type that you want to keep. To add or remove tags on an existing intent definition, see TagResource/UntagResource.
+    @Sendable
+    @inlinable
+    public func putIntentDefinition(_ input: PutIntentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutIntentDefinitionResponse {
+        try await self.client.execute(
+            operation: "PutIntentDefinition", 
+            path: "/domains/{DomainName}/intents/{IntentDomain}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates or updates the intent definition for an intent domain in a domain. The intent definition specifies which Predictive Intent types are enabled. Each request replaces the full set of intent configurations, so include every intent type that you want to keep. To add or remove tags on an existing intent definition, see TagResource/UntagResource.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the Customer Profiles domain.
+    ///   - intentDomain: The intent domain of the intent definition. The only supported value is DEFAULT.
+    ///   - intents: A list of intent configurations. Each entry configures one intent type, and each intent type can appear at most once. At least one intent type must be enabled.
+    ///   - tags: The tags used to organize, track, or control access for this resource. You can specify tags only when you create the intent definition. If you specify tags when you update an existing intent definition, the operation returns a BadRequestException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putIntentDefinition(
+        domainName: String,
+        intentDomain: IntentDomain,
+        intents: [IntentConfig],
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutIntentDefinitionResponse {
+        let input = PutIntentDefinitionRequest(
+            domainName: domainName, 
+            intentDomain: intentDomain, 
+            intents: intents, 
+            tags: tags
+        )
+        return try await self.putIntentDefinition(input, logger: logger)
+    }
+
     /// Adds additional objects to customer profiles of a given ObjectType. When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile. When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition. PutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.
     @Sendable
     @inlinable
@@ -4303,6 +4484,7 @@ public struct CustomerProfiles: AWSService {
     ///   - eventTriggerConditions: A list of conditions that determine when an event should trigger the destination.
     ///   - eventTriggerLimits: Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.
     ///   - eventTriggerName: The unique name of the event trigger.
+    ///   - intentFilterDefinition: Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.
     ///   - objectTypeName: The unique name of the object type.
     ///   - segmentFilter: The destination is triggered only for profiles that meet the criteria of a segment definition.
     ///   - logger: Logger use during operation
@@ -4313,6 +4495,7 @@ public struct CustomerProfiles: AWSService {
         eventTriggerConditions: [EventTriggerCondition]? = nil,
         eventTriggerLimits: EventTriggerLimits? = nil,
         eventTriggerName: String,
+        intentFilterDefinition: IntentFilterDefinition? = nil,
         objectTypeName: String? = nil,
         segmentFilter: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -4323,6 +4506,7 @@ public struct CustomerProfiles: AWSService {
             eventTriggerConditions: eventTriggerConditions, 
             eventTriggerLimits: eventTriggerLimits, 
             eventTriggerName: eventTriggerName, 
+            intentFilterDefinition: intentFilterDefinition, 
             objectTypeName: objectTypeName, 
             segmentFilter: segmentFilter
         )
@@ -4481,7 +4665,7 @@ public struct CustomerProfiles: AWSService {
 extension CustomerProfiles {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: CustomerProfiles, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -4683,6 +4867,43 @@ extension CustomerProfiles {
             maxResults: maxResults
         )
         return self.listEventTriggersPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listIntentTypes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listIntentTypesPaginator(
+        _ input: ListIntentTypesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListIntentTypesRequest, ListIntentTypesResponse> {
+        return .init(
+            input: input,
+            command: self.listIntentTypes,
+            inputKey: \ListIntentTypesRequest.nextToken,
+            outputKey: \ListIntentTypesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listIntentTypes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - intentDomain: The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.
+    ///   - maxResults: The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listIntentTypesPaginator(
+        intentDomain: IntentDomain? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListIntentTypesRequest, ListIntentTypesResponse> {
+        let input = ListIntentTypesRequest(
+            intentDomain: intentDomain, 
+            maxResults: maxResults
+        )
+        return self.listIntentTypesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listObjectTypeAttributes(_:logger:)``.
@@ -5074,6 +5295,17 @@ extension CustomerProfiles.ListEventTriggersRequest: AWSPaginateToken {
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListEventTriggersRequest {
         return .init(
             domainName: self.domainName,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension CustomerProfiles.ListIntentTypesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListIntentTypesRequest {
+        return .init(
+            intentDomain: self.intentDomain,
             maxResults: self.maxResults,
             nextToken: token
         )

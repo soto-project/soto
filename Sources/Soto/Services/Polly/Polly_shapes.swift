@@ -25,6 +25,25 @@ import Foundation
 extension Polly {
     // MARK: Enums
 
+    public enum AudioFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case flac = "flac"
+        case mp3 = "mp3"
+        case oggVorbis = "ogg_vorbis"
+        case wav = "wav"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum CustomVoiceLanguageCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case deDe = "de-DE"
+        case enUs = "en-US"
+        case esUs = "es-US"
+        case frFr = "fr-FR"
+        case hiIn = "hi-IN"
+        case itIt = "it-IT"
+        case ptBr = "pt-BR"
+        public var description: String { return self.rawValue }
+    }
+
     public enum Engine: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case generative = "generative"
         case longForm = "long-form"
@@ -97,8 +116,15 @@ extension Polly {
     }
 
     public enum QuotaCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case customVoiceMaxCount = "custom-voice-max-count"
         case inputStreamInboundEventTimeout = "input-stream-inbound-event-timeout"
         case inputStreamTimeout = "input-stream-timeout"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case lexicon = "lexicon"
+        case voice = "voice"
         public var description: String { return self.rawValue }
     }
 
@@ -132,6 +158,8 @@ extension Polly {
     public enum ValidationExceptionReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case fieldValidationFailed = "fieldValidationFailed"
         case invalidInboundEvent = "invalidInboundEvent"
+        case kmsKeyNotFound = "kmsKeyNotFound"
+        case kmsKeyUnusable = "kmsKeyUnusable"
         case other = "other"
         case unsupportedOperation = "unsupportedOperation"
         public var description: String { return self.rawValue }
@@ -144,6 +172,7 @@ extension Polly {
         case amy = "Amy"
         case andres = "Andres"
         case aria = "Aria"
+        case arjun = "Arjun"
         case arlet = "Arlet"
         case arthur = "Arthur"
         case astrid = "Astrid"
@@ -154,11 +183,14 @@ extension Polly {
         case burcu = "Burcu"
         case camila = "Camila"
         case carla = "Carla"
+        case carlos = "Carlos"
         case carmen = "Carmen"
+        case carolina = "Carolina"
         case celine = "Celine"
         case chantal = "Chantal"
         case conchita = "Conchita"
         case cristiano = "Cristiano"
+        case curtis = "Curtis"
         case daniel = "Daniel"
         case danielle = "Danielle"
         case dora = "Dora"
@@ -177,6 +209,7 @@ extension Polly {
         case hannah = "Hannah"
         case hans = "Hans"
         case hiujin = "Hiujin"
+        case hyunduk = "Hyunduk"
         case ida = "Ida"
         case ines = "Ines"
         case isabelle = "Isabelle"
@@ -193,11 +226,14 @@ extension Polly {
         case karl = "Karl"
         case kazuha = "Kazuha"
         case kendra = "Kendra"
+        case kenneth = "Kenneth"
         case kevin = "Kevin"
+        case kiara = "Kiara"
         case kimberly = "Kimberly"
         case laura = "Laura"
         case lea = "Lea"
         case lennart = "Lennart"
+        case leo = "Leo"
         case liam = "Liam"
         case lisa = "Lisa"
         case liv = "Liv"
@@ -215,6 +251,7 @@ extension Polly {
         case miguel = "Miguel"
         case mizuki = "Mizuki"
         case naja = "Naja"
+        case nate = "Nate"
         case niamh = "Niamh"
         case nicole = "Nicole"
         case ola = "Ola"
@@ -238,12 +275,26 @@ extension Polly {
         case tatyana = "Tatyana"
         case thiago = "Thiago"
         case tiffany = "Tiffany"
+        case tina = "Tina"
         case tomoko = "Tomoko"
         case vicki = "Vicki"
         case vitoria = "Vitoria"
         case zayd = "Zayd"
         case zeina = "Zeina"
         case zhiyu = "Zhiyu"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VoiceOrigin: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aws = "aws"
+        case customer = "customer"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VoiceStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "active"
+        case failed = "failed"
+        case pending = "pending"
         public var description: String { return self.rawValue }
     }
 
@@ -346,6 +397,128 @@ extension Polly {
         public init() {}
     }
 
+    public struct ConflictException: AWSErrorShape {
+        public let message: String
+        /// The ID of the resource that the request conflicts with.
+        public let resourceId: String
+        /// The type of the resource that the request conflicts with.
+        public let resourceType: ResourceType
+
+        @inlinable
+        public init(message: String, resourceId: String, resourceType: ResourceType) {
+            self.message = message
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+            case resourceId = "resourceId"
+            case resourceType = "resourceType"
+        }
+    }
+
+    public struct CreateVoiceInput: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDKs generate one for you. If you retry a request that succeeded with the same client token and the same parameters, Amazon Polly returns the voice that the first request created and doesn't create a second voice.
+        public let clientToken: String?
+        /// The customer managed key that you want Amazon Polly to encrypt the voice with. If you omit this parameter, Amazon Polly encrypts the voice with an Amazon Web Services owned key.
+        public let customerManagedEncryption: CustomerManagedEncryption?
+        /// The language of the recordings, for example, en-US. Amazon Polly doesn't detect the language from the recordings.
+        public let languageCode: CustomVoiceLanguageCode
+        /// The name of the voice. Use the name to identify the voice in your application. The name can contain letters, digits, hyphens, and underscores, and can be up to 64 characters long. The name doesn't have to be unique. The name isn't the voice ID, which Amazon Polly assigns.
+        public let name: String
+        /// The tags that you apply to the voice to help you categorize and organize it. Each tag consists of a key and an optional value, both of which you define.
+        public let tags: [String: String]?
+        /// Confirms the following two statements:   "I confirm that I have obtained all necessary consents required under any applicable laws and regulations, including biometric privacy laws, from the owner of this voice to clone these voice samples."   "I confirm that I will not use the generated content for any illegal, fraudulent, or harmful purpose and reaffirm my obligation to abide by the AWS Service Terms, Biometric Notice and Consent Terms, AWS Responsible AI Policy, and AWS Acceptable Use Policy."   You can read the AWS Service Terms, the Biometric Notice and Consent Terms, the AWS Responsible AI Policy, and the AWS Acceptable Use Policy on the Amazon Web Services website. You must set this parameter to true to create a voice. Otherwise, the request fails with ValidationException.
+        public let termsAccepted: Bool
+        /// The recordings that Amazon Polly uses to create the voice.
+        public let voiceCreationData: VoiceCreationData
+
+        @inlinable
+        public init(clientToken: String? = CreateVoiceInput.idempotencyToken(), customerManagedEncryption: CustomerManagedEncryption? = nil, languageCode: CustomVoiceLanguageCode, name: String, tags: [String: String]? = nil, termsAccepted: Bool = false, voiceCreationData: VoiceCreationData) {
+            self.clientToken = clientToken
+            self.customerManagedEncryption = customerManagedEncryption
+            self.languageCode = languageCode
+            self.name = name
+            self.tags = tags
+            self.termsAccepted = termsAccepted
+            self.voiceCreationData = voiceCreationData
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.customerManagedEncryption?.validate(name: "\(name).customerManagedEncryption")
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+            try self.voiceCreationData.validate(name: "\(name).voiceCreationData")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case customerManagedEncryption = "CustomerManagedEncryption"
+            case languageCode = "LanguageCode"
+            case name = "Name"
+            case tags = "Tags"
+            case termsAccepted = "TermsAccepted"
+            case voiceCreationData = "VoiceCreationData"
+        }
+    }
+
+    public struct CreateVoiceOutput: AWSDecodableShape {
+        /// The new voice, in pending status.
+        public let voice: Voice?
+
+        @inlinable
+        public init(voice: Voice? = nil) {
+            self.voice = voice
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case voice = "Voice"
+        }
+    }
+
+    public struct CustomerManagedEncryption: AWSEncodableShape & AWSDecodableShape {
+        /// The key-value pairs that Amazon Polly includes as the encryption context when it encrypts or decrypts the voice with the key. You can use these pairs in key policy conditions. Don't use keys that start with aws:, which are reserved.
+        public let encryptionContext: [String: String]?
+        /// The Amazon Resource Name (ARN) of the key. The key must be a symmetric encryption key in the same Amazon Web Services Region as the voice. To create the voice, you need kms:DescribeKey, kms:GenerateDataKey, and kms:Decrypt permissions on the key. To synthesize speech with the voice, you need kms:Decrypt permission on the key.
+        public let kmsKeyArn: String
+
+        @inlinable
+        public init(encryptionContext: [String: String]? = nil, kmsKeyArn: String) {
+            self.encryptionContext = encryptionContext
+            self.kmsKeyArn = kmsKeyArn
+        }
+
+        public func validate(name: String) throws {
+            try self.encryptionContext?.forEach {
+                try validate($0.key, name: "encryptionContext.key", parent: name, max: 128)
+                try validate($0.key, name: "encryptionContext.key", parent: name, min: 1)
+                try validate($0.value, name: "encryptionContext[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "encryptionContext[\"\($0.key)\"]", parent: name, min: 1)
+            }
+            try self.validate(self.encryptionContext, name: "encryptionContext", parent: name, max: 10)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 20)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws(-(cn|iso(-b)?|us-gov|eusc))?:kms:[a-z0-9_-]{1,50}:\\d{12}:key/[a-zA-Z0-9-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryptionContext = "EncryptionContext"
+            case kmsKeyArn = "KmsKeyArn"
+        }
+    }
+
     public struct DeleteLexiconInput: AWSEncodableShape {
         /// The name of the lexicon to delete. Must be an existing lexicon in the region.
         public let name: String
@@ -369,6 +542,33 @@ extension Polly {
     }
 
     public struct DeleteLexiconOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteVoiceInput: AWSEncodableShape {
+        /// The ID of the custom voice to delete, for example, vc-9a8fa85dd3. You can't specify the ARN of the voice.
+        public let voiceId: String
+
+        @inlinable
+        public init(voiceId: String) {
+            self.voiceId = voiceId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.voiceId, key: "VoiceId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.voiceId, name: "voiceId", parent: name, max: 32)
+            try self.validate(self.voiceId, name: "voiceId", parent: name, pattern: "^vc-[0-9a-f]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteVoiceOutput: AWSDecodableShape {
         public init() {}
     }
 
@@ -514,6 +714,43 @@ extension Polly {
         }
     }
 
+    public struct GetVoiceInput: AWSEncodableShape {
+        /// The ID of the custom voice that CreateVoice returned, for example, vc-9a8fa85dd3. You can't specify the ARN of the voice.
+        public let voiceId: String
+
+        @inlinable
+        public init(voiceId: String) {
+            self.voiceId = voiceId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.voiceId, key: "VoiceId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.voiceId, name: "voiceId", parent: name, max: 32)
+            try self.validate(self.voiceId, name: "voiceId", parent: name, pattern: "^vc-[0-9a-f]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetVoiceOutput: AWSDecodableShape {
+        /// The custom voice.
+        public let voice: Voice?
+
+        @inlinable
+        public init(voice: Voice? = nil) {
+            self.voice = voice
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case voice = "Voice"
+        }
+    }
+
     public struct Lexicon: AWSDecodableShape {
         /// Lexicon content in string format. The content of a lexicon must be in PLS format.
         public let content: String?
@@ -533,7 +770,7 @@ extension Polly {
     }
 
     public struct LexiconAttributes: AWSDecodableShape {
-        /// Phonetic alphabet used in the lexicon. Valid values are ipa and x-sampa.
+        /// Phonetic alphabet used in the lexicon. Valid values are ipa, x-sampa, x-amazon-pinyin, x-amazon-jyutping, x-amazon-pron-kana, and x-amazon-yomigana.
         public let alphabet: String?
         /// Language code that the lexicon applies to. A lexicon with a language code such as "en" would be applied to all English languages (en-GB, en-US, en-AUS, en-WLS, and so on.
         public let languageCode: LanguageCode?
@@ -674,16 +911,56 @@ extension Polly {
         }
     }
 
+    public struct ListTagsForResourceInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the resource to list the tags for. You can tag Amazon Polly lexicons and custom voices.
+        public let resourceArn: String
+
+        @inlinable
+        public init(resourceArn: String) {
+            self.resourceArn = resourceArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.resourceArn, key: "arn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListTagsForResourceOutput: AWSDecodableShape {
+        /// The tags for the resource.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(tags: [String: String]? = nil) {
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tags = "Tags"
+        }
+    }
+
     public struct PutLexiconInput: AWSEncodableShape {
         /// Content of the PLS lexicon as string data.
         public let content: String
-        /// Name of the lexicon. The name must follow the regular express format [0-9A-Za-z]{1,20}. That is, the name is a case-sensitive alphanumeric string up to 20 characters long.
+        /// Name of the lexicon. The name must follow the regular expression format [0-9A-Za-z]{1,20}. That is, the name is a case-sensitive alphanumeric string up to 20 characters long.
         public let name: String
+        /// The metadata that you apply to the lexicon to help you categorize and organize it. Each tag consists of a key and an optional value, both of which you define. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters. You can't replace the tags of an existing lexicon by overwriting it with PutLexicon.
+        public let tags: [String: String]?
 
         @inlinable
-        public init(content: String, name: String) {
+        public init(content: String, name: String, tags: [String: String]? = nil) {
             self.content = content
             self.name = name
+            self.tags = tags
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -691,19 +968,95 @@ extension Polly {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.content, forKey: .content)
             request.encodePath(self.name, key: "Name")
+            try container.encodeIfPresent(self.tags, forKey: .tags)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, pattern: "^[0-9A-Za-z]{1,20}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case content = "Content"
+            case tags = "Tags"
         }
     }
 
     public struct PutLexiconOutput: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct Recording: AWSEncodableShape & AWSDecodableShape {
+        /// The audio source of the recording. Specify either an Amazon S3 object or the audio data.
+        public let data: RecordingData
+        /// The audio format of the recording: wav, flac, ogg_vorbis, or mp3. The format must match the audio data.
+        public let format: AudioFormat
+
+        @inlinable
+        public init(data: RecordingData, format: AudioFormat) {
+            self.data = data
+            self.format = format
+        }
+
+        public func validate(name: String) throws {
+            try self.data.validate(name: "\(name).data")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case data = "Data"
+            case format = "Format"
+        }
+    }
+
+    public struct RecordingData: AWSEncodableShape & AWSDecodableShape {
+        /// The audio data, passed directly in the request. The data must be in the format that Format specifies and can be up to 5 MB. Amazon Polly doesn't store the audio after it creates the voice, and doesn't return this field in responses.
+        public let bytes: AWSBase64Data?
+        /// The Amazon S3 URL of the audio object, in the form s3://bucket/key. You need s3:GetObject permission on the object.
+        public let s3Url: String?
+
+        @inlinable
+        public init(bytes: AWSBase64Data? = nil, s3Url: String? = nil) {
+            self.bytes = bytes
+            self.s3Url = s3Url
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bytes, name: "bytes", parent: name, max: 5242880)
+            try self.validate(self.s3Url, name: "s3Url", parent: name, max: 1024)
+            try self.validate(self.s3Url, name: "s3Url", parent: name, pattern: "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]/.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bytes = "Bytes"
+            case s3Url = "S3Url"
+        }
+    }
+
+    public struct ResourceNotFoundException: AWSErrorShape {
+        public let message: String
+        /// The identifier of the resource that wasn't found.
+        public let resourceId: String
+        /// The type of the resource that wasn't found.
+        public let resourceType: ResourceType
+
+        @inlinable
+        public init(message: String, resourceId: String, resourceType: ResourceType) {
+            self.message = message
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+            case resourceId = "resourceId"
+            case resourceType = "resourceType"
+        }
     }
 
     public struct ServiceFailureException: AWSDecodableShape {
@@ -753,7 +1106,7 @@ extension Polly {
         public let outputFormat: OutputFormat
         /// The audio frequency, specified in Hz.
         public let sampleRate: String?
-        /// The voice to use in synthesis. To get a list of available voice IDs, use the DescribeVoices operation.
+        /// The voice ID to use for the synthesis. To get a list of available voice IDs, use the DescribeVoices operation. To use a custom voice, specify the voice ID that CreateVoice returned, for example, vc-9a8fa85dd3. You can't specify the ARN of a voice.
         public let voiceId: VoiceId
 
         @inlinable
@@ -830,7 +1183,7 @@ extension Polly {
         public let text: String
         /// Specifies whether the input text is plain text or SSML. The default value is plain text.
         public let textType: TextType?
-        /// Voice ID to use for the synthesis.
+        /// The voice ID to use for the synthesis. To use a custom voice, specify the voice ID that CreateVoice returned, for example, vc-9a8fa85dd3. You can't specify the ARN of a voice.
         public let voiceId: VoiceId
 
         @inlinable
@@ -856,7 +1209,7 @@ extension Polly {
             try self.validate(self.lexiconNames, name: "lexiconNames", parent: name, max: 5)
             try self.validate(self.outputS3BucketName, name: "outputS3BucketName", parent: name, pattern: "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$")
             try self.validate(self.outputS3KeyPrefix, name: "outputS3KeyPrefix", parent: name, pattern: "^[0-9a-zA-Z\\/\\!\\-_\\.\\*\\'\\(\\):;\\$@=+\\,\\?&]{0,800}$")
-            try self.validate(self.snsTopicArn, name: "snsTopicArn", parent: name, pattern: "^arn:aws(-(cn|iso(-b)?|us-gov))?:sns:[a-z0-9_-]{1,50}:\\d{12}:[a-zA-Z0-9_-]{1,251}([a-zA-Z0-9_-]{0,5}|\\.fifo)$")
+            try self.validate(self.snsTopicArn, name: "snsTopicArn", parent: name, pattern: "^arn:aws(-(cn|iso(-b)?|us-gov|eusc))?:sns:[a-z0-9_-]{1,50}:\\d{12}:[a-zA-Z0-9_-]{1,251}([a-zA-Z0-9_-]{0,5}|\\.fifo)$")
             try self.validate(self.speechMarkTypes, name: "speechMarkTypes", parent: name, max: 4)
         }
 
@@ -991,7 +1344,7 @@ extension Polly {
         public let text: String
         ///  Specifies whether the input text is plain text or SSML. The default value is plain text. For more information, see Using SSML.
         public let textType: TextType?
-        ///  Voice ID to use for the synthesis. You can get a list of available voice IDs by calling the DescribeVoices operation.
+        /// The voice ID to use for the synthesis. You can get a list of available voice IDs by calling the DescribeVoices operation. To use a custom voice, specify the voice ID that CreateVoice returned, for example, vc-9a8fa85dd3. You can't specify the ARN of a voice.
         public let voiceId: VoiceId
 
         @inlinable
@@ -1055,6 +1408,40 @@ extension Polly {
         private enum CodingKeys: CodingKey {}
     }
 
+    public struct TagResourceInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the resource to add tags to. You can tag Amazon Polly lexicons and custom voices.
+        public let resourceArn: String
+        /// The tags to add to the resource, as key-value pairs. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.
+        public let tags: [String: String]
+
+        @inlinable
+        public init(resourceArn: String, tags: [String: String]) {
+            self.resourceArn = resourceArn
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
+            try self.tags.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceArn = "ResourceArn"
+            case tags = "Tags"
+        }
+    }
+
+    public struct TagResourceOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct TextEvent: AWSEncodableShape {
         /// Configuration for controlling when synthesized audio flushes to the output stream.
         public let flushStreamConfiguration: FlushStreamConfiguration?
@@ -1112,11 +1499,44 @@ extension Polly {
         }
     }
 
+    public struct UntagResourceInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the resource to remove tags from. You can tag Amazon Polly lexicons and custom voices.
+        public let resourceArn: String
+        /// The keys of the tags to be removed.
+        public let tagKeys: [String]
+
+        @inlinable
+        public init(resourceArn: String, tagKeys: [String]) {
+            self.resourceArn = resourceArn
+            self.tagKeys = tagKeys
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
+            try self.tagKeys.forEach {
+                try validate($0, name: "tagKeys[]", parent: name, max: 128)
+                try validate($0, name: "tagKeys[]", parent: name, min: 1)
+            }
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 200)
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceArn = "ResourceArn"
+            case tagKeys = "TagKeys"
+        }
+    }
+
+    public struct UntagResourceOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct ValidationException: AWSErrorShape {
         /// The fields that caused the validation error.
         public let fields: [ValidationExceptionField]?
         public let message: String
-        /// The reason the request failed validation.
+        /// The reason the request failed validation. If Amazon Polly can't use the Amazon Web Services KMS key that you specified in CreateVoice, fields names CustomerManagedEncryption.KmsKeyArn and the reason is one of the following:  kmsKeyNotFound  No key with the specified ARN exists.  kmsKeyUnusable  The key is disabled, scheduled for deletion, or missing its key material, or it isn't a symmetric encryption key.
         public let reason: ValidationExceptionReason
 
         @inlinable
@@ -1154,38 +1574,88 @@ extension Polly {
     public struct Voice: AWSDecodableShape {
         /// Additional codes for languages available for the specified voice in addition to its default language.  For example, the default language for Aditi is Indian English (en-IN) because it was first used for that language. Since Aditi is bilingual and fluent in both Indian English and Hindi, this parameter would show the code hi-IN.
         public let additionalLanguageCodes: [LanguageCode]?
-        /// Gender of the voice.
+        /// The Amazon Resource Name (ARN) of a custom voice, in the form arn:partition:polly:region:account-id:voice/voice-id. CreateVoice and GetVoice return this field. Voices that Amazon Polly provides don't have an ARN.
+        public let arn: String?
+        /// The date and time when you created the custom voice. Voices that Amazon Polly provides don't include this field.
+        public let creationTime: Date?
+        /// The customer managed key that encrypts your custom voice. CreateVoice and GetVoice return this field if you specified a key in CreateVoice.
+        public let customerManagedEncryption: CustomerManagedEncryption?
+        /// The gender of the voice. Custom voices don't include this field.
         public let gender: Gender?
-        /// Amazon Polly assigned voice ID. This is the ID that you specify when calling the SynthesizeSpeech operation.
+        /// The voice ID that Amazon Polly assigns. You specify this ID when you call the SynthesizeSpeech operation. For a custom voice, Amazon Polly assigns an ID that consists of vc- followed by hexadecimal characters, for example, vc-9a8fa85dd3.
         public let id: VoiceId?
         /// Language code of the voice.
         public let languageCode: LanguageCode?
         /// Human readable name of the language in English.
         public let languageName: String?
-        /// Name of the voice (for example, Salli, Kendra, etc.). This provides a human readable voice name that you might display in your application.
+        /// The name of the voice, for example, Salli or Kendra. The name is human-readable, and you might display it in your application. For a custom voice, this is the Name that you specified in CreateVoice.
         public let name: String?
+        /// Indicates who provides the voice. The origin is one of the following:  aws  A voice that Amazon Polly provides.  customer  A custom voice that you created with CreateVoice.
+        public let origin: VoiceOrigin?
+        /// The status of a custom voice. Voices that Amazon Polly provides don't include this field. The status is one of the following:  pending  Amazon Polly is creating the voice.  active  The voice is ready for speech synthesis.  failed  Amazon Polly couldn't create the voice. StatusReason describes why.
+        public let status: VoiceStatus?
+        /// Additional information about the status of a custom voice. When the status is failed, this field describes why Amazon Polly couldn't create the voice.
+        public let statusReason: String?
         /// Specifies which engines (standard, neural, long-form or generative) are supported by a given voice.
         public let supportedEngines: [Engine]?
+        /// The data from which you created the custom voice. CreateVoice and GetVoice return this field. The response doesn't include the audio: a recording that Amazon Polly read from Amazon S3 includes its S3Url, and a recording that you passed as Bytes has no fields in Data.
+        public let voiceCreationData: VoiceCreationData?
 
         @inlinable
-        public init(additionalLanguageCodes: [LanguageCode]? = nil, gender: Gender? = nil, id: VoiceId? = nil, languageCode: LanguageCode? = nil, languageName: String? = nil, name: String? = nil, supportedEngines: [Engine]? = nil) {
+        public init(additionalLanguageCodes: [LanguageCode]? = nil, arn: String? = nil, creationTime: Date? = nil, customerManagedEncryption: CustomerManagedEncryption? = nil, gender: Gender? = nil, id: VoiceId? = nil, languageCode: LanguageCode? = nil, languageName: String? = nil, name: String? = nil, origin: VoiceOrigin? = nil, status: VoiceStatus? = nil, statusReason: String? = nil, supportedEngines: [Engine]? = nil, voiceCreationData: VoiceCreationData? = nil) {
             self.additionalLanguageCodes = additionalLanguageCodes
+            self.arn = arn
+            self.creationTime = creationTime
+            self.customerManagedEncryption = customerManagedEncryption
             self.gender = gender
             self.id = id
             self.languageCode = languageCode
             self.languageName = languageName
             self.name = name
+            self.origin = origin
+            self.status = status
+            self.statusReason = statusReason
             self.supportedEngines = supportedEngines
+            self.voiceCreationData = voiceCreationData
         }
 
         private enum CodingKeys: String, CodingKey {
             case additionalLanguageCodes = "AdditionalLanguageCodes"
+            case arn = "Arn"
+            case creationTime = "CreationTime"
+            case customerManagedEncryption = "CustomerManagedEncryption"
             case gender = "Gender"
             case id = "Id"
             case languageCode = "LanguageCode"
             case languageName = "LanguageName"
             case name = "Name"
+            case origin = "Origin"
+            case status = "Status"
+            case statusReason = "StatusReason"
             case supportedEngines = "SupportedEngines"
+            case voiceCreationData = "VoiceCreationData"
+        }
+    }
+
+    public struct VoiceCreationData: AWSEncodableShape & AWSDecodableShape {
+        /// The recordings of the speaker. Each recording specifies its audio format and its audio source.
+        public let recordings: [Recording]
+
+        @inlinable
+        public init(recordings: [Recording]) {
+            self.recordings = recordings
+        }
+
+        public func validate(name: String) throws {
+            try self.recordings.forEach {
+                try $0.validate(name: "\(name).recordings[]")
+            }
+            try self.validate(self.recordings, name: "recordings", parent: name, max: 10)
+            try self.validate(self.recordings, name: "recordings", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case recordings = "Recordings"
         }
     }
 }
@@ -1195,6 +1665,8 @@ extension Polly {
 /// Error enum for Polly
 public struct PollyErrorType: AWSErrorType {
     enum Code: String {
+        case accessDeniedException = "AccessDeniedException"
+        case conflictException = "ConflictException"
         case engineNotSupportedException = "EngineNotSupportedException"
         case invalidLexiconException = "InvalidLexiconException"
         case invalidNextTokenException = "InvalidNextTokenException"
@@ -1203,6 +1675,7 @@ public struct PollyErrorType: AWSErrorType {
         case invalidSampleRateException = "InvalidSampleRateException"
         case invalidSnsTopicArnException = "InvalidSnsTopicArnException"
         case invalidSsmlException = "InvalidSsmlException"
+        case invalidTagParameterException = "InvalidTagParameterException"
         case invalidTaskIdException = "InvalidTaskIdException"
         case languageNotSupportedException = "LanguageNotSupportedException"
         case lexiconNotFoundException = "LexiconNotFoundException"
@@ -1210,12 +1683,14 @@ public struct PollyErrorType: AWSErrorType {
         case marksNotSupportedForFormatException = "MarksNotSupportedForFormatException"
         case maxLexemeLengthExceededException = "MaxLexemeLengthExceededException"
         case maxLexiconsNumberExceededException = "MaxLexiconsNumberExceededException"
+        case resourceNotFoundException = "ResourceNotFoundException"
         case serviceFailureException = "ServiceFailureException"
         case serviceQuotaExceededException = "ServiceQuotaExceededException"
         case ssmlMarksNotSupportedForTextTypeException = "SsmlMarksNotSupportedForTextTypeException"
         case synthesisTaskNotFoundException = "SynthesisTaskNotFoundException"
         case textLengthExceededException = "TextLengthExceededException"
         case throttlingException = "ThrottlingException"
+        case tooManyTagsException = "TooManyTagsException"
         case unsupportedPlsAlphabetException = "UnsupportedPlsAlphabetException"
         case unsupportedPlsLanguageException = "UnsupportedPlsLanguageException"
         case validationException = "ValidationException"
@@ -1239,6 +1714,10 @@ public struct PollyErrorType: AWSErrorType {
     /// return error code string
     public var errorCode: String { self.error.rawValue }
 
+    /// You don't have sufficient permissions to perform this action. For a custom voice that uses a customer managed key, Amazon Polly also returns this exception if you don't have the required Amazon Web Services KMS permissions on the key.
+    public static var accessDeniedException: Self { .init(.accessDeniedException) }
+    /// The request conflicts with the current state of the resource. For a custom voice, the voice isn't in the status that the operation requires. Check the status with GetVoice, and then try again.
+    public static var conflictException: Self { .init(.conflictException) }
     /// This engine is not compatible with the voice that you have designated. Choose a new voice that is compatible with the engine or change the engine and restart the operation.
     public static var engineNotSupportedException: Self { .init(.engineNotSupportedException) }
     /// Amazon Polly can't find the specified lexicon. Verify that the lexicon's name is spelled correctly, and then try again.
@@ -1255,6 +1734,8 @@ public struct PollyErrorType: AWSErrorType {
     public static var invalidSnsTopicArnException: Self { .init(.invalidSnsTopicArnException) }
     /// The SSML you provided is invalid. Verify the SSML syntax, spelling of tags and values, and then try again.
     public static var invalidSsmlException: Self { .init(.invalidSsmlException) }
+    /// The resource ARN or a tag in the request isn't valid. Specify the ARN of a supported resource in the Amazon Web Services account and Region of the request. Tag keys can have a maximum length of 128 characters, and tag values can have a maximum length of 256 characters. Correct the ARN or the tags, and then try again.
+    public static var invalidTagParameterException: Self { .init(.invalidTagParameterException) }
     /// The provided Task ID is not valid. Please provide a valid Task ID and try again.
     public static var invalidTaskIdException: Self { .init(.invalidTaskIdException) }
     /// The language specified is not currently supported by Amazon Polly in this capacity.
@@ -1269,6 +1750,8 @@ public struct PollyErrorType: AWSErrorType {
     public static var maxLexemeLengthExceededException: Self { .init(.maxLexemeLengthExceededException) }
     /// The maximum number of lexicons would be exceeded by this operation.
     public static var maxLexiconsNumberExceededException: Self { .init(.maxLexiconsNumberExceededException) }
+    /// Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN or ID is spelled correctly, and then try again.
+    public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
     /// An unknown condition has caused a service failure.
     public static var serviceFailureException: Self { .init(.serviceFailureException) }
     /// The request would cause a service quota to be exceeded.
@@ -1281,7 +1764,9 @@ public struct PollyErrorType: AWSErrorType {
     public static var textLengthExceededException: Self { .init(.textLengthExceededException) }
     /// The request was denied because of request throttling.
     public static var throttlingException: Self { .init(.throttlingException) }
-    /// The alphabet specified by the lexicon is not a supported alphabet. Valid values are x-sampa and ipa.
+    /// The list of tags on the resource is over the limit. The maximum number of tags that can be applied to a resource is 50. Remove unused tags or reduce the number of tags in the request, and then try again.
+    public static var tooManyTagsException: Self { .init(.tooManyTagsException) }
+    /// The alphabet specified by the lexicon is not a supported alphabet. Valid values are ipa, x-sampa, x-amazon-pinyin, x-amazon-jyutping, x-amazon-pron-kana, and x-amazon-yomigana. Replace the unsupported alphabet with one of the valid values and resubmit your request.
     public static var unsupportedPlsAlphabetException: Self { .init(.unsupportedPlsAlphabetException) }
     /// The language specified in the lexicon is unsupported. For a list of supported languages, see Lexicon Attributes.
     public static var unsupportedPlsLanguageException: Self { .init(.unsupportedPlsLanguageException) }
@@ -1291,6 +1776,8 @@ public struct PollyErrorType: AWSErrorType {
 
 extension PollyErrorType: AWSServiceErrorType {
     public static let errorCodeMap: [String: AWSErrorShape.Type] = [
+        "ConflictException": Polly.ConflictException.self,
+        "ResourceNotFoundException": Polly.ResourceNotFoundException.self,
         "ServiceQuotaExceededException": Polly.ServiceQuotaExceededException.self,
         "ThrottlingException": Polly.ThrottlingException.self,
         "ValidationException": Polly.ValidationException.self

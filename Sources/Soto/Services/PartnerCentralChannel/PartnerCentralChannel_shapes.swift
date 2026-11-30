@@ -25,10 +25,31 @@ import Foundation
 extension PartnerCentralChannel {
     // MARK: Enums
 
+    public enum AccountScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case entireOrganization = "ENTIRE_ORGANIZATION"
+        case specificMemberAccounts = "SPECIFIC_MEMBER_ACCOUNTS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AssociationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case `internal` = "INTERNAL"
         case downstreamSeller = "DOWNSTREAM_SELLER"
         case endCustomer = "END_CUSTOMER"
+        case managedServicesEndCustomer = "MANAGED_SERVICES_END_CUSTOMER"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ChannelContractStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accepted = "ACCEPTED"
+        case canceled = "CANCELED"
+        case expired = "EXPIRED"
+        case inactive = "INACTIVE"
+        case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ChannelContractType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case managedServicesAttestation = "MANAGED_SERVICES_ATTESTATION"
         public var description: String { return self.rawValue }
     }
 
@@ -64,6 +85,23 @@ extension PartnerCentralChannel {
         public var description: String { return self.rawValue }
     }
 
+    public enum ManagedServicesAttestationTypeSortName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case updatedAt = "UpdatedAt"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ManagedServicesSupportedService: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case artificialIntelligenceAndMachineLearningOperations = "ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS"
+        case backupAndDisasterRecovery = "BACKUP_AND_DISASTER_RECOVERY"
+        case financialOperations = "FINANCIAL_OPERATIONS"
+        case infrastructureAsCodeAndAutomation = "INFRASTRUCTURE_AS_CODE_AND_AUTOMATION"
+        case monitoring = "MONITORING"
+        case patching = "PATCHING"
+        case security = "SECURITY"
+        case wellArchitected = "WELL_ARCHITECTED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ParticipantType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case receiver = "RECEIVER"
         case sender = "SENDER"
@@ -73,6 +111,7 @@ extension PartnerCentralChannel {
     public enum Program: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case distribution = "DISTRIBUTION"
         case distributionSeller = "DISTRIBUTION_SELLER"
+        case managedServicesProvider = "MANAGED_SERVICES_PROVIDER"
         case solutionProvider = "SOLUTION_PROVIDER"
         public var description: String { return self.rawValue }
     }
@@ -81,6 +120,12 @@ extension PartnerCentralChannel {
         case active = "ACTIVE"
         case inactive = "INACTIVE"
         case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ProgramManagementAccountType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case managedServices = "MANAGED_SERVICES"
+        case resaleBillingTransfer = "RESALE_BILLING_TRANSFER"
         public var description: String { return self.rawValue }
     }
 
@@ -380,6 +425,142 @@ extension PartnerCentralChannel {
         }
     }
 
+    public struct Address: AWSEncodableShape & AWSDecodableShape {
+        /// The first line of the street address.
+        public let addressLine: String
+        /// The second line of the street address.
+        public let addressLine2: String?
+        /// The city or locality.
+        public let city: String
+        /// The two-letter ISO 3166-1 country code.
+        public let countryCode: String
+        /// The postal code.
+        public let postalCode: String
+        /// The state, province, or prefecture.
+        public let stateOrRegion: String
+
+        @inlinable
+        public init(addressLine: String, addressLine2: String? = nil, city: String, countryCode: String, postalCode: String, stateOrRegion: String) {
+            self.addressLine = addressLine
+            self.addressLine2 = addressLine2
+            self.city = city
+            self.countryCode = countryCode
+            self.postalCode = postalCode
+            self.stateOrRegion = stateOrRegion
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.addressLine, name: "addressLine", parent: name, max: 200)
+            try self.validate(self.addressLine, name: "addressLine", parent: name, min: 1)
+            try self.validate(self.addressLine, name: "addressLine", parent: name, pattern: "^\\p{Z}*[^\\p{C}\\p{Z}][^\\p{C}]*$")
+            try self.validate(self.addressLine2, name: "addressLine2", parent: name, max: 200)
+            try self.validate(self.addressLine2, name: "addressLine2", parent: name, min: 1)
+            try self.validate(self.addressLine2, name: "addressLine2", parent: name, pattern: "^\\p{Z}*[^\\p{C}\\p{Z}][^\\p{C}]*$")
+            try self.validate(self.city, name: "city", parent: name, max: 50)
+            try self.validate(self.city, name: "city", parent: name, min: 1)
+            try self.validate(self.city, name: "city", parent: name, pattern: "^\\p{Z}*[^\\p{C}\\p{Z}][^\\p{C}]*$")
+            try self.validate(self.countryCode, name: "countryCode", parent: name, max: 2)
+            try self.validate(self.countryCode, name: "countryCode", parent: name, min: 2)
+            try self.validate(self.countryCode, name: "countryCode", parent: name, pattern: "^[A-Z]{2}$")
+            try self.validate(self.postalCode, name: "postalCode", parent: name, max: 10)
+            try self.validate(self.postalCode, name: "postalCode", parent: name, min: 1)
+            try self.validate(self.postalCode, name: "postalCode", parent: name, pattern: "^\\p{Z}*[^\\p{C}\\p{Z}][^\\p{C}]*$")
+            try self.validate(self.stateOrRegion, name: "stateOrRegion", parent: name, max: 50)
+            try self.validate(self.stateOrRegion, name: "stateOrRegion", parent: name, min: 1)
+            try self.validate(self.stateOrRegion, name: "stateOrRegion", parent: name, pattern: "^\\p{Z}*[^\\p{C}\\p{Z}][^\\p{C}]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case addressLine = "addressLine"
+            case addressLine2 = "addressLine2"
+            case city = "city"
+            case countryCode = "countryCode"
+            case postalCode = "postalCode"
+            case stateOrRegion = "stateOrRegion"
+        }
+    }
+
+    public struct CancelChannelContractDetail: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the canceled channel contract.
+        public let arn: String?
+        /// The reason the channel contract was canceled, if one was provided.
+        public let cancellationReason: String?
+        /// The unique identifier of the canceled channel contract.
+        public let id: String?
+        /// The current status of the canceled channel contract.
+        public let status: ChannelContractStatus?
+
+        @inlinable
+        public init(arn: String? = nil, cancellationReason: String? = nil, id: String? = nil, status: ChannelContractStatus? = nil) {
+            self.arn = arn
+            self.cancellationReason = cancellationReason
+            self.id = id
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case cancellationReason = "cancellationReason"
+            case id = "id"
+            case status = "status"
+        }
+    }
+
+    public struct CancelChannelContractRequest: AWSEncodableShape {
+        /// The catalog identifier for the channel contract.
+        public let catalog: String
+        /// A unique, case-sensitive identifier to ensure idempotency of the request.
+        public let clientToken: String?
+        /// The unique identifier of the channel contract to cancel.
+        public let identifier: String
+        /// The reason for canceling the channel contract. Later requests don't change or remove it.
+        public let reason: String?
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = CancelChannelContractRequest.idempotencyToken(), identifier: String, reason: String? = nil) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.identifier = identifier
+            self.reason = reason
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]*$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]*$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 1011)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 16)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/channel-contract/)?cc-[a-z0-9]{13}$")
+            try self.validate(self.reason, name: "reason", parent: name, max: 1024)
+            try self.validate(self.reason, name: "reason", parent: name, min: 1)
+            try self.validate(self.reason, name: "reason", parent: name, pattern: "^[^\\x00-\\x1F\\x7F]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "catalog"
+            case clientToken = "clientToken"
+            case identifier = "identifier"
+            case reason = "reason"
+        }
+    }
+
+    public struct CancelChannelContractResponse: AWSDecodableShape {
+        /// Details of the canceled channel contract.
+        public let channelContractDetail: CancelChannelContractDetail?
+
+        @inlinable
+        public init(channelContractDetail: CancelChannelContractDetail? = nil) {
+            self.channelContractDetail = channelContractDetail
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case channelContractDetail = "channelContractDetail"
+        }
+    }
+
     public struct CancelChannelHandshakeDetail: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the canceled handshake.
         public let arn: String?
@@ -440,6 +621,108 @@ extension PartnerCentralChannel {
 
         private enum CodingKeys: String, CodingKey {
             case channelHandshakeDetail = "channelHandshakeDetail"
+        }
+    }
+
+    public struct ChannelContractDetail: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the channel contract.
+        public let arn: String
+        /// The reason the channel contract was canceled, if one was provided.
+        public let cancellationReason: String?
+        /// The catalog identifier associated with the channel contract.
+        public let catalog: String
+        /// The type of the channel contract.
+        public let contractType: ChannelContractType
+        /// The timestamp when the channel contract was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// Type-specific details of the channel contract.
+        public let details: ChannelContractDetails
+        /// The unique identifier of the channel contract.
+        public let id: String
+        /// The timestamp when the channel contract was accepted, if applicable.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var respondedAt: Date?
+        /// The current status of the channel contract.
+        public let status: ChannelContractStatus
+        /// The timestamp when the channel contract was last updated.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(arn: String, cancellationReason: String? = nil, catalog: String, contractType: ChannelContractType, createdAt: Date, details: ChannelContractDetails, id: String, respondedAt: Date? = nil, status: ChannelContractStatus, updatedAt: Date) {
+            self.arn = arn
+            self.cancellationReason = cancellationReason
+            self.catalog = catalog
+            self.contractType = contractType
+            self.createdAt = createdAt
+            self.details = details
+            self.id = id
+            self.respondedAt = respondedAt
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case cancellationReason = "cancellationReason"
+            case catalog = "catalog"
+            case contractType = "contractType"
+            case createdAt = "createdAt"
+            case details = "details"
+            case id = "id"
+            case respondedAt = "respondedAt"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct ChannelContractSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the channel contract.
+        public let arn: String
+        /// The catalog identifier associated with the channel contract.
+        public let catalog: String
+        /// The type of the channel contract.
+        public let contractType: ChannelContractType
+        /// The timestamp when the channel contract was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// Type-specific summary details of the channel contract.
+        public let details: ChannelContractSummaryDetails
+        /// The unique identifier of the channel contract.
+        public let id: String
+        /// The timestamp when the channel contract was accepted, if applicable.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var respondedAt: Date?
+        /// The current status of the channel contract.
+        public let status: ChannelContractStatus
+        /// The timestamp when the channel contract was last updated.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(arn: String, catalog: String, contractType: ChannelContractType, createdAt: Date, details: ChannelContractSummaryDetails, id: String, respondedAt: Date? = nil, status: ChannelContractStatus, updatedAt: Date) {
+            self.arn = arn
+            self.catalog = catalog
+            self.contractType = contractType
+            self.createdAt = createdAt
+            self.details = details
+            self.id = id
+            self.respondedAt = respondedAt
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case catalog = "catalog"
+            case contractType = "contractType"
+            case createdAt = "createdAt"
+            case details = "details"
+            case id = "id"
+            case respondedAt = "respondedAt"
+            case status = "status"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -526,6 +809,81 @@ extension PartnerCentralChannel {
             case message = "message"
             case resourceId = "resourceId"
             case resourceType = "resourceType"
+        }
+    }
+
+    public struct CreateChannelContractDetail: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the created channel contract.
+        public let arn: String?
+        /// The unique identifier of the created channel contract.
+        public let id: String?
+
+        @inlinable
+        public init(arn: String? = nil, id: String? = nil) {
+            self.arn = arn
+            self.id = id
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case id = "id"
+        }
+    }
+
+    public struct CreateChannelContractRequest: AWSEncodableShape {
+        /// The catalog identifier for the channel contract.
+        public let catalog: String
+        /// A unique, case-sensitive identifier to ensure idempotency of the request.
+        public let clientToken: String?
+        /// The type of channel contract to create (for example, managed services attestation).
+        public let contractType: ChannelContractType
+        /// The payload containing specific details for the contract type.
+        public let payload: ChannelContractPayload
+        /// Key-value pairs to associate with the channel contract.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = CreateChannelContractRequest.idempotencyToken(), contractType: ChannelContractType, payload: ChannelContractPayload, tags: [Tag]? = nil) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.contractType = contractType
+            self.payload = payload
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]*$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]*$")
+            try self.payload.validate(name: "\(name).payload")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "catalog"
+            case clientToken = "clientToken"
+            case contractType = "contractType"
+            case payload = "payload"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateChannelContractResponse: AWSDecodableShape {
+        /// Details of the created channel contract.
+        public let channelContractDetail: CreateChannelContractDetail?
+
+        @inlinable
+        public init(channelContractDetail: CreateChannelContractDetail? = nil) {
+            self.channelContractDetail = channelContractDetail
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case channelContractDetail = "channelContractDetail"
         }
     }
 
@@ -642,15 +1000,18 @@ extension PartnerCentralChannel {
         public let program: Program
         /// Key-value pairs to associate with the program management account.
         public let tags: [Tag]?
+        /// The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.
+        public let type: ProgramManagementAccountType?
 
         @inlinable
-        public init(accountId: String, catalog: String, clientToken: String? = CreateProgramManagementAccountRequest.idempotencyToken(), displayName: String, program: Program, tags: [Tag]? = nil) {
+        public init(accountId: String, catalog: String, clientToken: String? = CreateProgramManagementAccountRequest.idempotencyToken(), displayName: String, program: Program, tags: [Tag]? = nil, type: ProgramManagementAccountType? = nil) {
             self.accountId = accountId
             self.catalog = catalog
             self.clientToken = clientToken
             self.displayName = displayName
             self.program = program
             self.tags = tags
+            self.type = type
         }
 
         public func validate(name: String) throws {
@@ -678,6 +1039,7 @@ extension PartnerCentralChannel {
             case displayName = "displayName"
             case program = "program"
             case tags = "tags"
+            case type = "type"
         }
     }
 
@@ -714,8 +1076,10 @@ extension PartnerCentralChannel {
     }
 
     public struct CreateRelationshipRequest: AWSEncodableShape {
+        /// The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.
+        public let accountScope: AccountScope?
         /// The AWS account ID to associate in this relationship.
-        public let associatedAccountId: String
+        public let associatedAccountId: String?
         /// The type of association for the relationship (e.g., reseller, distributor).
         public let associationType: AssociationType
         /// The catalog identifier for the relationship.
@@ -726,17 +1090,21 @@ extension PartnerCentralChannel {
         public let displayName: String
         /// The identifier of the program management account for this relationship.
         public let programManagementAccountIdentifier: String
-        /// The support plan requested for this relationship.
+        /// The support plan requested for this relationship. Applies only to billing transfer relationships.
         public let requestedSupportPlan: SupportPlan?
-        /// The resale account model for the relationship.
+        /// The resale account model for the relationship. Applies only to billing transfer relationships.
         public let resaleAccountModel: ResaleAccountModel?
         /// The business sector for the relationship.
         public let sector: Sector
+        /// The start date of the managed services relationship. Applies only to managed services relationships.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var startDate: Date?
         /// Key-value pairs to associate with the relationship.
         public let tags: [Tag]?
 
         @inlinable
-        public init(associatedAccountId: String, associationType: AssociationType, catalog: String, clientToken: String? = CreateRelationshipRequest.idempotencyToken(), displayName: String, programManagementAccountIdentifier: String, requestedSupportPlan: SupportPlan? = nil, resaleAccountModel: ResaleAccountModel? = nil, sector: Sector, tags: [Tag]? = nil) {
+        public init(accountScope: AccountScope? = nil, associatedAccountId: String? = nil, associationType: AssociationType, catalog: String, clientToken: String? = CreateRelationshipRequest.idempotencyToken(), displayName: String, programManagementAccountIdentifier: String, requestedSupportPlan: SupportPlan? = nil, resaleAccountModel: ResaleAccountModel? = nil, sector: Sector, startDate: Date? = nil, tags: [Tag]? = nil) {
+            self.accountScope = accountScope
             self.associatedAccountId = associatedAccountId
             self.associationType = associationType
             self.catalog = catalog
@@ -746,6 +1114,7 @@ extension PartnerCentralChannel {
             self.requestedSupportPlan = requestedSupportPlan
             self.resaleAccountModel = resaleAccountModel
             self.sector = sector
+            self.startDate = startDate
             self.tags = tags
         }
 
@@ -772,6 +1141,7 @@ extension PartnerCentralChannel {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case accountScope = "accountScope"
             case associatedAccountId = "associatedAccountId"
             case associationType = "associationType"
             case catalog = "catalog"
@@ -781,6 +1151,7 @@ extension PartnerCentralChannel {
             case requestedSupportPlan = "requestedSupportPlan"
             case resaleAccountModel = "resaleAccountModel"
             case sector = "sector"
+            case startDate = "startDate"
             case tags = "tags"
         }
     }
@@ -882,6 +1253,47 @@ extension PartnerCentralChannel {
         public init() {}
     }
 
+    public struct GetChannelContractRequest: AWSEncodableShape {
+        /// The catalog identifier for the channel contract.
+        public let catalog: String
+        /// The unique identifier of the channel contract to retrieve.
+        public let identifier: String
+
+        @inlinable
+        public init(catalog: String, identifier: String) {
+            self.catalog = catalog
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]*$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 1011)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 16)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/channel-contract/)?cc-[a-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "catalog"
+            case identifier = "identifier"
+        }
+    }
+
+    public struct GetChannelContractResponse: AWSDecodableShape {
+        /// Details of the requested channel contract.
+        public let channelContractDetail: ChannelContractDetail?
+
+        @inlinable
+        public init(channelContractDetail: ChannelContractDetail? = nil) {
+            self.channelContractDetail = channelContractDetail
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case channelContractDetail = "channelContractDetail"
+        }
+    }
+
     public struct GetRelationshipRequest: AWSEncodableShape {
         /// The catalog identifier for the relationship.
         public let catalog: String
@@ -927,6 +1339,72 @@ extension PartnerCentralChannel {
 
         private enum CodingKeys: String, CodingKey {
             case relationshipDetail = "relationshipDetail"
+        }
+    }
+
+    public struct ListChannelContractsRequest: AWSEncodableShape {
+        /// The catalog identifier to filter channel contracts.
+        public let catalog: String
+        /// Filter results by contract type.
+        public let contractType: ChannelContractType
+        /// Type-specific filters for channel contracts.
+        public let contractTypeFilters: ListChannelContractsTypeFilters?
+        /// Type-specific sorting options for channel contracts.
+        public let contractTypeSort: ListChannelContractsTypeSort?
+        /// The maximum number of results to return in a single call.
+        public let maxResults: Int?
+        /// Token for retrieving the next page of results.
+        public let nextToken: String?
+        /// Filter results by channel contract status.
+        public let statuses: [ChannelContractStatus]?
+
+        @inlinable
+        public init(catalog: String, contractType: ChannelContractType, contractTypeFilters: ListChannelContractsTypeFilters? = nil, contractTypeSort: ListChannelContractsTypeSort? = nil, maxResults: Int? = nil, nextToken: String? = nil, statuses: [ChannelContractStatus]? = nil) {
+            self.catalog = catalog
+            self.contractType = contractType
+            self.contractTypeFilters = contractTypeFilters
+            self.contractTypeSort = contractTypeSort
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.statuses = statuses
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]*$")
+            try self.contractTypeFilters?.validate(name: "\(name).contractTypeFilters")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[^\\x00-\\x1F\\x7F\\x20]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "catalog"
+            case contractType = "contractType"
+            case contractTypeFilters = "contractTypeFilters"
+            case contractTypeSort = "contractTypeSort"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case statuses = "statuses"
+        }
+    }
+
+    public struct ListChannelContractsResponse: AWSDecodableShape {
+        /// List of channel contracts matching the criteria.
+        public let items: [ChannelContractSummary]
+        /// Token for retrieving the next page of results, if available.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [ChannelContractSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
         }
     }
 
@@ -1025,9 +1503,11 @@ extension PartnerCentralChannel {
         public let sort: ListProgramManagementAccountsSortBase?
         /// Filter by program management account statuses.
         public let statuses: [ProgramManagementAccountStatus]?
+        /// Filter by program management account type.
+        public let type: ProgramManagementAccountType?
 
         @inlinable
-        public init(accountIds: [String]? = nil, catalog: String, displayNames: [String]? = nil, maxResults: Int? = nil, nextToken: String? = nil, programs: [Program]? = nil, sort: ListProgramManagementAccountsSortBase? = nil, statuses: [ProgramManagementAccountStatus]? = nil) {
+        public init(accountIds: [String]? = nil, catalog: String, displayNames: [String]? = nil, maxResults: Int? = nil, nextToken: String? = nil, programs: [Program]? = nil, sort: ListProgramManagementAccountsSortBase? = nil, statuses: [ProgramManagementAccountStatus]? = nil, type: ProgramManagementAccountType? = nil) {
             self.accountIds = accountIds
             self.catalog = catalog
             self.displayNames = displayNames
@@ -1036,6 +1516,7 @@ extension PartnerCentralChannel {
             self.programs = programs
             self.sort = sort
             self.statuses = statuses
+            self.type = type
         }
 
         public func validate(name: String) throws {
@@ -1066,6 +1547,7 @@ extension PartnerCentralChannel {
             case programs = "programs"
             case sort = "sort"
             case statuses = "statuses"
+            case type = "type"
         }
     }
 
@@ -1219,7 +1701,7 @@ extension PartnerCentralChannel {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(program-management-account/pma-[a-z0-9]{13}(/relationship/rs-[a-z0-9]{13})?|channel-handshake/ch-[a-z0-9]{13})$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(program-management-account/pma-[a-z0-9]{13}(/relationship/rs-[a-z0-9]{13})?|channel-handshake/ch-[a-z0-9]{13}|channel-contract/cc-[a-z0-9]{13})$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1238,6 +1720,208 @@ extension PartnerCentralChannel {
 
         private enum CodingKeys: String, CodingKey {
             case tags = "tags"
+        }
+    }
+
+    public struct ManagedServicesAttestationDetails: AWSDecodableShape {
+        /// The end date of the managed services attestation.
+        @CustomCoding<ISO8601DateCoder>
+        public var endDate: Date
+        /// The address of the end customer's legal entity, if available.
+        public let legalEntityAddress: Address?
+        /// The legal name of the end customer's legal entity.
+        public let legalEntityName: String
+        /// The AWS account IDs of the end customer's member accounts covered by the managed services.
+        public let memberAccountIds: [String]?
+        /// The identifier of the program management account.
+        public let programManagementAccountIdentifier: String
+        /// The identifier of the relationship covered by the attestation.
+        public let relationshipIdentifier: String
+        /// The email address of the signatory.
+        public let signatoryEmail: String
+        /// The name of the person who signs the attestation for the end customer.
+        public let signatoryName: String
+        /// The managed services that the partner provides to the end customer.
+        public let supportedServices: [ManagedServicesSupportedService]
+
+        @inlinable
+        public init(endDate: Date, legalEntityAddress: Address? = nil, legalEntityName: String, memberAccountIds: [String]? = nil, programManagementAccountIdentifier: String, relationshipIdentifier: String, signatoryEmail: String, signatoryName: String, supportedServices: [ManagedServicesSupportedService]) {
+            self.endDate = endDate
+            self.legalEntityAddress = legalEntityAddress
+            self.legalEntityName = legalEntityName
+            self.memberAccountIds = memberAccountIds
+            self.programManagementAccountIdentifier = programManagementAccountIdentifier
+            self.relationshipIdentifier = relationshipIdentifier
+            self.signatoryEmail = signatoryEmail
+            self.signatoryName = signatoryName
+            self.supportedServices = supportedServices
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endDate = "endDate"
+            case legalEntityAddress = "legalEntityAddress"
+            case legalEntityName = "legalEntityName"
+            case memberAccountIds = "memberAccountIds"
+            case programManagementAccountIdentifier = "programManagementAccountIdentifier"
+            case relationshipIdentifier = "relationshipIdentifier"
+            case signatoryEmail = "signatoryEmail"
+            case signatoryName = "signatoryName"
+            case supportedServices = "supportedServices"
+        }
+    }
+
+    public struct ManagedServicesAttestationPayload: AWSEncodableShape {
+        /// The end date of the attestation, which must be after the start date of the relationship.
+        @CustomCoding<ISO8601DateCoder>
+        public var endDate: Date
+        /// The address of the end customer's legal entity.
+        public let legalEntityAddress: Address
+        /// The legal name of the end customer's legal entity.
+        public let legalEntityName: String
+        /// The AWS account IDs of the end customer's member accounts to cover, not allowed when the account scope is the entire organization.
+        public let memberAccountIds: [String]?
+        /// The identifier of the program management account for the relationship.
+        public let programManagementAccountIdentifier: String
+        /// The identifier of the managed services relationship to cover with the attestation.
+        public let relationshipIdentifier: String
+        /// The email address to which the attestation is sent for signature.
+        public let signatoryEmail: String
+        /// The name of the person who signs the attestation for the end customer.
+        public let signatoryName: String
+        /// The managed services that the partner provides to the end customer.
+        public let supportedServices: [ManagedServicesSupportedService]
+
+        @inlinable
+        public init(endDate: Date, legalEntityAddress: Address, legalEntityName: String, memberAccountIds: [String]? = nil, programManagementAccountIdentifier: String, relationshipIdentifier: String, signatoryEmail: String, signatoryName: String, supportedServices: [ManagedServicesSupportedService]) {
+            self.endDate = endDate
+            self.legalEntityAddress = legalEntityAddress
+            self.legalEntityName = legalEntityName
+            self.memberAccountIds = memberAccountIds
+            self.programManagementAccountIdentifier = programManagementAccountIdentifier
+            self.relationshipIdentifier = relationshipIdentifier
+            self.signatoryEmail = signatoryEmail
+            self.signatoryName = signatoryName
+            self.supportedServices = supportedServices
+        }
+
+        public func validate(name: String) throws {
+            try self.legalEntityAddress.validate(name: "\(name).legalEntityAddress")
+            try self.validate(self.legalEntityName, name: "legalEntityName", parent: name, max: 300)
+            try self.validate(self.legalEntityName, name: "legalEntityName", parent: name, min: 1)
+            try self.validate(self.legalEntityName, name: "legalEntityName", parent: name, pattern: "^[^\\x00-\\x1F\\x7F]*$")
+            try self.memberAccountIds?.forEach {
+                try validate($0, name: "memberAccountIds[]", parent: name, max: 12)
+                try validate($0, name: "memberAccountIds[]", parent: name, min: 12)
+                try validate($0, name: "memberAccountIds[]", parent: name, pattern: "^[0-9]*$")
+            }
+            try self.validate(self.programManagementAccountIdentifier, name: "programManagementAccountIdentifier", parent: name, max: 1011)
+            try self.validate(self.programManagementAccountIdentifier, name: "programManagementAccountIdentifier", parent: name, min: 17)
+            try self.validate(self.programManagementAccountIdentifier, name: "programManagementAccountIdentifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/program-management-account/)?pma-[a-z0-9]{13}$")
+            try self.validate(self.relationshipIdentifier, name: "relationshipIdentifier", parent: name, max: 1011)
+            try self.validate(self.relationshipIdentifier, name: "relationshipIdentifier", parent: name, min: 16)
+            try self.validate(self.relationshipIdentifier, name: "relationshipIdentifier", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/program-management-account/pma-[a-z0-9]{13}/relationship/)?rs-[a-z0-9]{13}$")
+            try self.validate(self.signatoryEmail, name: "signatoryEmail", parent: name, max: 256)
+            try self.validate(self.signatoryEmail, name: "signatoryEmail", parent: name, min: 1)
+            try self.validate(self.signatoryEmail, name: "signatoryEmail", parent: name, pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+            try self.validate(self.signatoryName, name: "signatoryName", parent: name, max: 256)
+            try self.validate(self.signatoryName, name: "signatoryName", parent: name, min: 1)
+            try self.validate(self.signatoryName, name: "signatoryName", parent: name, pattern: "^[^\\x00-\\x1F\\x7F]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endDate = "endDate"
+            case legalEntityAddress = "legalEntityAddress"
+            case legalEntityName = "legalEntityName"
+            case memberAccountIds = "memberAccountIds"
+            case programManagementAccountIdentifier = "programManagementAccountIdentifier"
+            case relationshipIdentifier = "relationshipIdentifier"
+            case signatoryEmail = "signatoryEmail"
+            case signatoryName = "signatoryName"
+            case supportedServices = "supportedServices"
+        }
+    }
+
+    public struct ManagedServicesAttestationSummaryDetails: AWSDecodableShape {
+        /// The end date of the managed services attestation.
+        @CustomCoding<ISO8601DateCoder>
+        public var endDate: Date
+        /// The legal name of the end customer's legal entity.
+        public let legalEntityName: String
+        /// The AWS account IDs of the end customer's member accounts covered by the managed services.
+        public let memberAccountIds: [String]?
+        /// The identifier of the program management account.
+        public let programManagementAccountIdentifier: String
+        /// The identifier of the relationship covered by the attestation.
+        public let relationshipIdentifier: String
+        /// The managed services that the partner provides to the end customer.
+        public let supportedServices: [ManagedServicesSupportedService]
+
+        @inlinable
+        public init(endDate: Date, legalEntityName: String, memberAccountIds: [String]? = nil, programManagementAccountIdentifier: String, relationshipIdentifier: String, supportedServices: [ManagedServicesSupportedService]) {
+            self.endDate = endDate
+            self.legalEntityName = legalEntityName
+            self.memberAccountIds = memberAccountIds
+            self.programManagementAccountIdentifier = programManagementAccountIdentifier
+            self.relationshipIdentifier = relationshipIdentifier
+            self.supportedServices = supportedServices
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endDate = "endDate"
+            case legalEntityName = "legalEntityName"
+            case memberAccountIds = "memberAccountIds"
+            case programManagementAccountIdentifier = "programManagementAccountIdentifier"
+            case relationshipIdentifier = "relationshipIdentifier"
+            case supportedServices = "supportedServices"
+        }
+    }
+
+    public struct ManagedServicesAttestationTypeFilters: AWSEncodableShape {
+        /// Filter by legal entity names.
+        public let legalEntityNames: [String]?
+        /// Filter by relationship identifiers.
+        public let relationshipIdentifiers: [String]?
+
+        @inlinable
+        public init(legalEntityNames: [String]? = nil, relationshipIdentifiers: [String]? = nil) {
+            self.legalEntityNames = legalEntityNames
+            self.relationshipIdentifiers = relationshipIdentifiers
+        }
+
+        public func validate(name: String) throws {
+            try self.legalEntityNames?.forEach {
+                try validate($0, name: "legalEntityNames[]", parent: name, max: 300)
+                try validate($0, name: "legalEntityNames[]", parent: name, min: 1)
+                try validate($0, name: "legalEntityNames[]", parent: name, pattern: "^[^\\x00-\\x1F\\x7F]*$")
+            }
+            try self.relationshipIdentifiers?.forEach {
+                try validate($0, name: "relationshipIdentifiers[]", parent: name, max: 1011)
+                try validate($0, name: "relationshipIdentifiers[]", parent: name, min: 16)
+                try validate($0, name: "relationshipIdentifiers[]", parent: name, pattern: "^(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/program-management-account/pma-[a-z0-9]{13}/relationship/)?rs-[a-z0-9]{13}$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case legalEntityNames = "legalEntityNames"
+            case relationshipIdentifiers = "relationshipIdentifiers"
+        }
+    }
+
+    public struct ManagedServicesAttestationTypeSort: AWSEncodableShape {
+        /// The field to sort by.
+        public let sortBy: ManagedServicesAttestationTypeSortName
+        /// The sort order (ascending or descending).
+        public let sortOrder: SortOrder
+
+        @inlinable
+        public init(sortBy: ManagedServicesAttestationTypeSortName, sortOrder: SortOrder) {
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sortBy = "sortBy"
+            case sortOrder = "sortOrder"
         }
     }
 
@@ -1300,12 +1984,14 @@ extension PartnerCentralChannel {
         public var startDate: Date?
         /// The current status of the program management account.
         public let status: ProgramManagementAccountStatus?
+        /// The type of the program management account.
+        public let type: ProgramManagementAccountType?
         /// The timestamp when the account was last updated.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var updatedAt: Date?
 
         @inlinable
-        public init(accountId: String? = nil, arn: String? = nil, catalog: String? = nil, createdAt: Date? = nil, displayName: String? = nil, id: String? = nil, program: Program? = nil, revision: String? = nil, startDate: Date? = nil, status: ProgramManagementAccountStatus? = nil, updatedAt: Date? = nil) {
+        public init(accountId: String? = nil, arn: String? = nil, catalog: String? = nil, createdAt: Date? = nil, displayName: String? = nil, id: String? = nil, program: Program? = nil, revision: String? = nil, startDate: Date? = nil, status: ProgramManagementAccountStatus? = nil, type: ProgramManagementAccountType? = nil, updatedAt: Date? = nil) {
             self.accountId = accountId
             self.arn = arn
             self.catalog = catalog
@@ -1316,6 +2002,7 @@ extension PartnerCentralChannel {
             self.revision = revision
             self.startDate = startDate
             self.status = status
+            self.type = type
             self.updatedAt = updatedAt
         }
 
@@ -1330,6 +2017,7 @@ extension PartnerCentralChannel {
             case revision = "revision"
             case startDate = "startDate"
             case status = "status"
+            case type = "type"
             case updatedAt = "updatedAt"
         }
     }
@@ -1430,6 +2118,8 @@ extension PartnerCentralChannel {
     }
 
     public struct RelationshipDetail: AWSDecodableShape {
+        /// The account scope of the managed services relationship. Applies only to managed services relationships.
+        public let accountScope: AccountScope?
         /// The Amazon Resource Name (ARN) of the relationship.
         public let arn: String?
         /// The AWS account ID associated in this relationship.
@@ -1438,16 +2128,21 @@ extension PartnerCentralChannel {
         public let associationType: AssociationType?
         /// The catalog identifier associated with the relationship.
         public let catalog: String?
+        /// The identifier of the channel contract currently in effect for the relationship. Applies only to managed services relationships.
+        public let channelContractId: String?
         /// The timestamp when the relationship was created.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var createdAt: Date?
         /// The display name of the relationship.
         public let displayName: String?
+        /// The end date of the relationship.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endDate: Date?
         /// The unique identifier of the relationship.
         public let id: String?
         /// The identifier of the program management account.
         public let programManagementAccountId: String?
-        /// The resale account model for the relationship.
+        /// The resale account model for the relationship. Applies only to billing transfer relationships.
         public let resaleAccountModel: ResaleAccountModel?
         /// The current revision number of the relationship.
         public let revision: String?
@@ -1461,13 +2156,16 @@ extension PartnerCentralChannel {
         public var updatedAt: Date?
 
         @inlinable
-        public init(arn: String? = nil, associatedAccountId: String? = nil, associationType: AssociationType? = nil, catalog: String? = nil, createdAt: Date? = nil, displayName: String? = nil, id: String? = nil, programManagementAccountId: String? = nil, resaleAccountModel: ResaleAccountModel? = nil, revision: String? = nil, sector: Sector? = nil, startDate: Date? = nil, updatedAt: Date? = nil) {
+        public init(accountScope: AccountScope? = nil, arn: String? = nil, associatedAccountId: String? = nil, associationType: AssociationType? = nil, catalog: String? = nil, channelContractId: String? = nil, createdAt: Date? = nil, displayName: String? = nil, endDate: Date? = nil, id: String? = nil, programManagementAccountId: String? = nil, resaleAccountModel: ResaleAccountModel? = nil, revision: String? = nil, sector: Sector? = nil, startDate: Date? = nil, updatedAt: Date? = nil) {
+            self.accountScope = accountScope
             self.arn = arn
             self.associatedAccountId = associatedAccountId
             self.associationType = associationType
             self.catalog = catalog
+            self.channelContractId = channelContractId
             self.createdAt = createdAt
             self.displayName = displayName
+            self.endDate = endDate
             self.id = id
             self.programManagementAccountId = programManagementAccountId
             self.resaleAccountModel = resaleAccountModel
@@ -1478,12 +2176,15 @@ extension PartnerCentralChannel {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case accountScope = "accountScope"
             case arn = "arn"
             case associatedAccountId = "associatedAccountId"
             case associationType = "associationType"
             case catalog = "catalog"
+            case channelContractId = "channelContractId"
             case createdAt = "createdAt"
             case displayName = "displayName"
+            case endDate = "endDate"
             case id = "id"
             case programManagementAccountId = "programManagementAccountId"
             case resaleAccountModel = "resaleAccountModel"
@@ -1898,7 +2599,7 @@ extension PartnerCentralChannel {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(program-management-account/pma-[a-z0-9]{13}(/relationship/rs-[a-z0-9]{13})?|channel-handshake/ch-[a-z0-9]{13})$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(program-management-account/pma-[a-z0-9]{13}(/relationship/rs-[a-z0-9]{13})?|channel-handshake/ch-[a-z0-9]{13}|channel-contract/cc-[a-z0-9]{13})$")
             try self.tags.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -1951,7 +2652,7 @@ extension PartnerCentralChannel {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(program-management-account/pma-[a-z0-9]{13}(/relationship/rs-[a-z0-9]{13})?|channel-handshake/ch-[a-z0-9]{13})$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/(program-management-account/pma-[a-z0-9]{13}(/relationship/rs-[a-z0-9]{13})?|channel-handshake/ch-[a-z0-9]{13}|channel-contract/cc-[a-z0-9]{13})$")
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
@@ -2085,7 +2786,7 @@ extension PartnerCentralChannel {
         public let identifier: String
         /// The identifier of the program management account associated with the relationship.
         public let programManagementAccountIdentifier: String
-        /// The updated support plan for the relationship.
+        /// The updated support plan for the relationship. Applies only to billing transfer relationships.
         public let requestedSupportPlan: SupportPlan?
         /// The current revision number of the relationship.
         public let revision: String?
@@ -2184,6 +2885,84 @@ extension PartnerCentralChannel {
             case code = "code"
             case message = "message"
             case name = "name"
+        }
+    }
+
+    public struct ChannelContractDetails: AWSDecodableShape {
+        /// Details specific to managed services attestation channel contracts. Applies only to managed services attestation channel contracts.
+        public let managedServicesAttestationDetails: ManagedServicesAttestationDetails?
+
+        @inlinable
+        public init(managedServicesAttestationDetails: ManagedServicesAttestationDetails? = nil) {
+            self.managedServicesAttestationDetails = managedServicesAttestationDetails
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managedServicesAttestationDetails = "managedServicesAttestationDetails"
+        }
+    }
+
+    public struct ChannelContractPayload: AWSEncodableShape {
+        /// Payload for creating a managed services attestation channel contract. Applies only to managed services attestation channel contracts.
+        public let managedServicesAttestationPayload: ManagedServicesAttestationPayload?
+
+        @inlinable
+        public init(managedServicesAttestationPayload: ManagedServicesAttestationPayload? = nil) {
+            self.managedServicesAttestationPayload = managedServicesAttestationPayload
+        }
+
+        public func validate(name: String) throws {
+            try self.managedServicesAttestationPayload?.validate(name: "\(name).managedServicesAttestationPayload")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managedServicesAttestationPayload = "managedServicesAttestationPayload"
+        }
+    }
+
+    public struct ChannelContractSummaryDetails: AWSDecodableShape {
+        /// Summary details specific to managed services attestation channel contracts. Applies only to managed services attestation channel contracts.
+        public let managedServicesAttestationDetails: ManagedServicesAttestationSummaryDetails?
+
+        @inlinable
+        public init(managedServicesAttestationDetails: ManagedServicesAttestationSummaryDetails? = nil) {
+            self.managedServicesAttestationDetails = managedServicesAttestationDetails
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managedServicesAttestationDetails = "managedServicesAttestationDetails"
+        }
+    }
+
+    public struct ListChannelContractsTypeFilters: AWSEncodableShape {
+        /// Filters specific to managed services attestation channel contracts. Applies only to managed services attestation channel contracts.
+        public let managedServicesAttestationTypeFilters: ManagedServicesAttestationTypeFilters?
+
+        @inlinable
+        public init(managedServicesAttestationTypeFilters: ManagedServicesAttestationTypeFilters? = nil) {
+            self.managedServicesAttestationTypeFilters = managedServicesAttestationTypeFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.managedServicesAttestationTypeFilters?.validate(name: "\(name).managedServicesAttestationTypeFilters")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managedServicesAttestationTypeFilters = "managedServicesAttestationTypeFilters"
+        }
+    }
+
+    public struct ListChannelContractsTypeSort: AWSEncodableShape {
+        /// Sorting options specific to managed services attestation channel contracts. Applies only to managed services attestation channel contracts.
+        public let managedServicesAttestationTypeSort: ManagedServicesAttestationTypeSort?
+
+        @inlinable
+        public init(managedServicesAttestationTypeSort: ManagedServicesAttestationTypeSort? = nil) {
+            self.managedServicesAttestationTypeSort = managedServicesAttestationTypeSort
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managedServicesAttestationTypeSort = "managedServicesAttestationTypeSort"
         }
     }
 }

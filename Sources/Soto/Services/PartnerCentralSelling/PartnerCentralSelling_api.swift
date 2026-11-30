@@ -97,7 +97,7 @@ public struct PartnerCentralSelling: AWSService {
     ///
     /// Parameters:
     ///   - catalog: The CatalogType parameter specifies the catalog associated with the engagement invitation. Accepted values are AWS and Sandbox, which determine the environment in which the engagement invitation is managed.
-    ///   - identifier:  The Identifier parameter in the AcceptEngagementInvitationRequest specifies the unique identifier of the EngagementInvitation to be accepted. Providing the correct identifier ensures that the intended invitation is accepted.
+    ///   - identifier: The Identifier parameter in the AcceptEngagementInvitationRequest specifies the unique identifier of the EngagementInvitation to be accepted. Providing the correct identifier ensures that the intended invitation is accepted.
     ///   - logger: Logger use during operation
     @inlinable
     public func acceptEngagementInvitation(
@@ -185,6 +185,47 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.associateOpportunity(input, logger: logger)
     }
 
+    /// Use CreateCustomerAccount to map a customer account from your records to an AWS customer. Provide details about the customer, such as the company name and website. AWS then matches the account to a customer and adds enrichment information about it. Matching runs asynchronously. The response returns the new customer account with a status of PENDING. Use GetCustomerAccount to check the result and read the enrichment information.
+    @Sendable
+    @inlinable
+    public func createCustomerAccount(_ input: CreateCustomerAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCustomerAccountResponse {
+        try await self.client.execute(
+            operation: "CreateCustomerAccount", 
+            path: "/CreateCustomerAccount", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use CreateCustomerAccount to map a customer account from your records to an AWS customer. Provide details about the customer, such as the company name and website. AWS then matches the account to a customer and adds enrichment information about it. Matching runs asynchronously. The response returns the new customer account with a status of PENDING. Use GetCustomerAccount to check the result and read the enrichment information.
+    ///
+    /// Parameters:
+    ///   - account: Specifies the details of the customer, such as the company name, website, and address. AWS uses these details to match the account to a customer.
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - clientToken: Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the result of the original request instead of creating another customer account.
+    ///   - partnerAccountIdentifier: Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.
+    ///   - tags: Specifies the tags to add to the customer account. Each tag is a key-value pair.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createCustomerAccount(
+        account: CustomerAccountData,
+        catalog: String,
+        clientToken: String? = CreateCustomerAccountRequest.idempotencyToken(),
+        partnerAccountIdentifier: String? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateCustomerAccountResponse {
+        let input = CreateCustomerAccountRequest(
+            account: account, 
+            catalog: catalog, 
+            clientToken: clientToken, 
+            partnerAccountIdentifier: partnerAccountIdentifier, 
+            tags: tags
+        )
+        return try await self.createCustomerAccount(input, logger: logger)
+    }
+
     /// The CreateEngagement action allows you to create an Engagement, which serves as a collaborative space between different parties such as AWS Partners and AWS Sellers. This action automatically adds the caller's AWS account as an active member of the newly created Engagement.
     @Sendable
     @inlinable
@@ -245,7 +286,7 @@ public struct PartnerCentralSelling: AWSService {
     ///   - catalog: Specifies the catalog associated with the engagement context request. This field takes a string value from a predefined list: AWS or Sandbox. The catalog determines which environment the engagement context is created in. Use AWS to create contexts in the production environment, and Sandbox for testing in secure, isolated environments.
     ///   - clientToken: A unique, case-sensitive identifier provided by the client to ensure that the request is handled exactly once. This token helps prevent duplicate context creations and must not exceed sixty-four alphanumeric characters. Use a UUID or other unique string to ensure idempotency.
     ///   - engagementIdentifier: The unique identifier of the Engagement for which the context is being created. This parameter ensures the context is associated with the correct engagement and provides the necessary linkage between the engagement and its contextual information.
-    ///   - payload: 
+    ///   - payload: Contains the contextual information to add to the engagement. The structure of this payload depends on the context type in the Type field.
     ///   - type: Specifies the type of context being created for the engagement. This field determines the structure and content of the context payload. Valid values include CustomerProject for customer project-related contexts. The type field ensures that the context is properly categorized and processed according to its intended purpose.
     ///   - logger: Logger use during operation
     @inlinable
@@ -267,7 +308,7 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.createEngagementContext(input, logger: logger)
     }
 
-    ///  This action creates an invitation from a sender to a single receiver to join an engagement.
+    /// This action creates an invitation from a sender to a single receiver to join an engagement.
     @Sendable
     @inlinable
     public func createEngagementInvitation(_ input: CreateEngagementInvitationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateEngagementInvitationResponse {
@@ -280,13 +321,13 @@ public struct PartnerCentralSelling: AWSService {
             logger: logger
         )
     }
-    ///  This action creates an invitation from a sender to a single receiver to join an engagement.
+    /// This action creates an invitation from a sender to a single receiver to join an engagement.
     ///
     /// Parameters:
-    ///   - catalog:  Specifies the catalog related to the engagement. Accepted values are AWS and Sandbox, which determine the environment in which the engagement is managed.
-    ///   - clientToken:  Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate invitation creations.
-    ///   - engagementIdentifier:  The unique identifier of the Engagement associated with the invitation. This parameter ensures the invitation is created within the correct Engagement context.
-    ///   - invitation:  The Invitation object all information necessary to initiate an engagement invitation to a partner. It contains a personalized message from the sender, the invitation's receiver, and a payload. The Payload can be the OpportunityInvitation, which includes detailed structures for sender contacts, partner responsibilities, customer information, and project details, or LeadInvitation, which includes structures for customer information and interaction details.
+    ///   - catalog: Specifies the catalog related to the engagement. Accepted values are AWS and Sandbox, which determine the environment in which the engagement is managed.
+    ///   - clientToken: Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate invitation creations.
+    ///   - engagementIdentifier: The unique identifier of the Engagement associated with the invitation. This parameter ensures the invitation is created within the correct Engagement context.
+    ///   - invitation: The Invitation object all information necessary to initiate an engagement invitation to a partner. It contains a personalized message from the sender, the invitation's receiver, and a payload. The Payload can be the OpportunityInvitation, which includes detailed structures for sender contacts, partner responsibilities, customer information, and project details, or LeadInvitation, which includes structures for customer information and interaction details.
     ///   - logger: Logger use during operation
     @inlinable
     public func createEngagementInvitation(
@@ -373,7 +414,7 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.createOpportunity(input, logger: logger)
     }
 
-    ///  This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.
+    /// This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.
     @Sendable
     @inlinable
     public func createResourceSnapshot(_ input: CreateResourceSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceSnapshotResponse {
@@ -386,15 +427,15 @@ public struct PartnerCentralSelling: AWSService {
             logger: logger
         )
     }
-    ///  This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.
+    /// This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.
     ///
     /// Parameters:
-    ///   - catalog:  Specifies the catalog where the snapshot is created. Valid values are AWS and Sandbox.
-    ///   - clientToken:  Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations.
-    ///   - engagementIdentifier:  The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context.
-    ///   - resourceIdentifier:  The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the ResourceType specified. For example: For Opportunity type, it will be an opportunity ID.
-    ///   - resourceSnapshotTemplateIdentifier:  The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified ResourceType.
-    ///   - resourceType:  Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: Opportunity.
+    ///   - catalog: Specifies the catalog where the snapshot is created. Valid values are AWS and Sandbox.
+    ///   - clientToken: Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations.
+    ///   - engagementIdentifier: The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context.
+    ///   - resourceIdentifier: The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the ResourceType specified. For example: For Opportunity type, it will be an opportunity ID.
+    ///   - resourceSnapshotTemplateIdentifier: The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified ResourceType.
+    ///   - resourceType: Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: Opportunity.
     ///   - logger: Logger use during operation
     @inlinable
     public func createResourceSnapshot(
@@ -464,7 +505,39 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.createResourceSnapshotJob(input, logger: logger)
     }
 
-    ///  Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.
+    /// Use DeleteCustomerAccount to delete a customer account. This operation is idempotent. Deleting a customer account that was already deleted succeeds.
+    @Sendable
+    @inlinable
+    public func deleteCustomerAccount(_ input: DeleteCustomerAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCustomerAccountResponse {
+        try await self.client.execute(
+            operation: "DeleteCustomerAccount", 
+            path: "/DeleteCustomerAccount", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use DeleteCustomerAccount to delete a customer account. This operation is idempotent. Deleting a customer account that was already deleted succeeds.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - identifier: Specifies the ARN or the identifier of the customer account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteCustomerAccount(
+        catalog: String,
+        identifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteCustomerAccountResponse {
+        let input = DeleteCustomerAccountRequest(
+            catalog: catalog, 
+            identifier: identifier
+        )
+        return try await self.deleteCustomerAccount(input, logger: logger)
+    }
+
+    /// Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.
     @Sendable
     @inlinable
     public func deleteResourceSnapshotJob(_ input: DeleteResourceSnapshotJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -477,11 +550,11 @@ public struct PartnerCentralSelling: AWSService {
             logger: logger
         )
     }
-    ///  Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.
+    /// Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.
     ///
     /// Parameters:
-    ///   - catalog:  Specifies the catalog from which to delete the snapshot job. Valid values are AWS and Sandbox.
-    ///   - resourceSnapshotJobIdentifier:  The unique identifier of the resource snapshot job to be deleted.
+    ///   - catalog: Specifies the catalog from which to delete the snapshot job. Valid values are AWS and Sandbox.
+    ///   - resourceSnapshotJobIdentifier: The unique identifier of the resource snapshot job to be deleted.
     ///   - logger: Logger use during operation
     @inlinable
     public func deleteResourceSnapshotJob(
@@ -564,6 +637,143 @@ public struct PartnerCentralSelling: AWSService {
             relatedOpportunityIdentifier: relatedOpportunityIdentifier
         )
         return try await self.getAwsOpportunitySummary(input, logger: logger)
+    }
+
+    /// Use GetCustomerAccount to retrieve the details of a customer account, including the customer information that you provided, the enrichment status, and the enrichment information that AWS provides when the status is ENRICHED.
+    @Sendable
+    @inlinable
+    public func getCustomerAccount(_ input: GetCustomerAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomerAccountResponse {
+        try await self.client.execute(
+            operation: "GetCustomerAccount", 
+            path: "/GetCustomerAccount", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use GetCustomerAccount to retrieve the details of a customer account, including the customer information that you provided, the enrichment status, and the enrichment information that AWS provides when the status is ENRICHED.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - identifier: Specifies the ARN or the identifier of the customer account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getCustomerAccount(
+        catalog: String,
+        identifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetCustomerAccountResponse {
+        let input = GetCustomerAccountRequest(
+            catalog: catalog, 
+            identifier: identifier
+        )
+        return try await self.getCustomerAccount(input, logger: logger)
+    }
+
+    /// Use GetCustomerAccountBulkJob to retrieve the status and record counts of a bulk job.
+    @Sendable
+    @inlinable
+    public func getCustomerAccountBulkJob(_ input: GetCustomerAccountBulkJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomerAccountBulkJobResponse {
+        try await self.client.execute(
+            operation: "GetCustomerAccountBulkJob", 
+            path: "/GetCustomerAccountBulkJob", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use GetCustomerAccountBulkJob to retrieve the status and record counts of a bulk job.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - identifier: Specifies the ARN or the identifier of the bulk job.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getCustomerAccountBulkJob(
+        catalog: String,
+        identifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetCustomerAccountBulkJobResponse {
+        let input = GetCustomerAccountBulkJobRequest(
+            catalog: catalog, 
+            identifier: identifier
+        )
+        return try await self.getCustomerAccountBulkJob(input, logger: logger)
+    }
+
+    /// Use GetCustomerAccountBulkJobReportUrl to get a temporary URL for downloading the report of a bulk job, such as the list of records that failed. A report is available only after the job is COMPLETED or FAILED. For a job that is still running, the request fails with a ConflictException. The report is generated on request. If ReportStatus is not AVAILABLE, call the operation again later.
+    @Sendable
+    @inlinable
+    public func getCustomerAccountBulkJobReportUrl(_ input: GetCustomerAccountBulkJobReportUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomerAccountBulkJobReportUrlResponse {
+        try await self.client.execute(
+            operation: "GetCustomerAccountBulkJobReportUrl", 
+            path: "/GetCustomerAccountBulkJobReportUrl", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use GetCustomerAccountBulkJobReportUrl to get a temporary URL for downloading the report of a bulk job, such as the list of records that failed. A report is available only after the job is COMPLETED or FAILED. For a job that is still running, the request fails with a ConflictException. The report is generated on request. If ReportStatus is not AVAILABLE, call the operation again later.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - identifier: Specifies the ARN or the identifier of the bulk job.
+    ///   - reportType: Specifies which records the report covers. If you omit this field, the report covers the records that failed.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getCustomerAccountBulkJobReportUrl(
+        catalog: String,
+        identifier: String,
+        reportType: BulkReportType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetCustomerAccountBulkJobReportUrlResponse {
+        let input = GetCustomerAccountBulkJobReportUrlRequest(
+            catalog: catalog, 
+            identifier: identifier, 
+            reportType: reportType
+        )
+        return try await self.getCustomerAccountBulkJobReportUrl(input, logger: logger)
+    }
+
+    /// Use GetCustomerAccountStatistics to count your customer accounts and group them by fields such as industry, geography, or enrichment status. You can use the same filters as SearchCustomerAccounts.
+    @Sendable
+    @inlinable
+    public func getCustomerAccountStatistics(_ input: GetCustomerAccountStatisticsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCustomerAccountStatisticsResponse {
+        try await self.client.execute(
+            operation: "GetCustomerAccountStatistics", 
+            path: "/GetCustomerAccountStatistics", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use GetCustomerAccountStatistics to count your customer accounts and group them by fields such as industry, geography, or enrichment status. You can use the same filters as SearchCustomerAccounts.
+    ///
+    /// Parameters:
+    ///   - aggregations: Specifies how to group the customer accounts. Each aggregation returns the number of accounts for each value of a field.
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - filter: Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value. If you omit this field, the statistics cover all of your customer accounts.
+    ///   - includeMissing: Specifies whether to include a group for customer accounts that have no value for the grouped field.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getCustomerAccountStatistics(
+        aggregations: [AggregationRequest]? = nil,
+        catalog: String,
+        filter: Filter? = nil,
+        includeMissing: Bool? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetCustomerAccountStatisticsResponse {
+        let input = GetCustomerAccountStatisticsRequest(
+            aggregations: aggregations, 
+            catalog: catalog, 
+            filter: filter, 
+            includeMissing: includeMissing
+        )
+        return try await self.getCustomerAccountStatistics(input, logger: logger)
     }
 
     /// Use this action to retrieve the engagement record for a given EngagementIdentifier.
@@ -660,6 +870,44 @@ public struct PartnerCentralSelling: AWSService {
             identifier: identifier
         )
         return try await self.getOpportunity(input, logger: logger)
+    }
+
+    /// Gets the status of the failed-records report for a finished opportunity bulk job and, when the report is ready, a temporary URL to download it. A report is available only after the job is COMPLETED or FAILED. The URL expires after 15 minutes, and the report expires after about 7 days.
+    @Sendable
+    @inlinable
+    public func getOpportunityBulkJobReportUrl(_ input: GetOpportunityBulkJobReportUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOpportunityBulkJobReportUrlResponse {
+        try await self.client.execute(
+            operation: "GetOpportunityBulkJobReportUrl", 
+            path: "/GetOpportunityBulkJobReportUrl", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the status of the failed-records report for a finished opportunity bulk job and, when the report is ready, a temporary URL to download it. A report is available only after the job is COMPLETED or FAILED. The URL expires after 15 minutes, and the report expires after about 7 days.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - jobId: Specifies the identifier of the bulk job.
+    ///   - reportFormat: Specifies the format of the report. The only supported value is CSV.
+    ///   - reportType: Specifies which records the report covers. If you omit this field, the report covers the records that failed. ALL_RECORDS isn't supported yet, and a request for it fails with a ValidationException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getOpportunityBulkJobReportUrl(
+        catalog: String,
+        jobId: String,
+        reportFormat: BulkFileFormat,
+        reportType: BulkReportType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetOpportunityBulkJobReportUrlResponse {
+        let input = GetOpportunityBulkJobReportUrlRequest(
+            catalog: catalog, 
+            jobId: jobId, 
+            reportFormat: reportFormat, 
+            reportType: reportType
+        )
+        return try await self.getOpportunityBulkJobReportUrl(input, logger: logger)
     }
 
     /// Retrieves the details and current status of a prospecting task previously started with StartProspectingFromEngagementTask to enable polling for completion and access to per-engagement processing results.
@@ -799,7 +1047,86 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.getSellingSystemSettings(input, logger: logger)
     }
 
-    ///  Lists all in-progress, completed, or failed StartEngagementByAcceptingInvitationTask tasks that were initiated by the caller's account.
+    /// Use ListCustomerAccountBulkJobResults to list the outcome of each record in a bulk job. You can filter the results to records that succeeded or failed. A job that failed before it processed any records returns an empty list. Results are paginated. Use NextToken to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func listCustomerAccountBulkJobResults(_ input: ListCustomerAccountBulkJobResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomerAccountBulkJobResultsResponse {
+        try await self.client.execute(
+            operation: "ListCustomerAccountBulkJobResults", 
+            path: "/ListCustomerAccountBulkJobResults", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use ListCustomerAccountBulkJobResults to list the outcome of each record in a bulk job. You can filter the results to records that succeeded or failed. A job that failed before it processed any records returns an empty list. Results are paginated. Use NextToken to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - identifier: Specifies the ARN or the identifier of the bulk job.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Use this value together with NextToken to control pagination.
+    ///   - nextToken: Specifies the token for the next page of results. Use the NextToken value from a previous response to retrieve the next page.
+    ///   - status: Filters the results to records with the specified outcome. If you omit this field, records with all outcomes are returned.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listCustomerAccountBulkJobResults(
+        catalog: String,
+        identifier: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        status: BulkRecordStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListCustomerAccountBulkJobResultsResponse {
+        let input = ListCustomerAccountBulkJobResultsRequest(
+            catalog: catalog, 
+            identifier: identifier, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            status: status
+        )
+        return try await self.listCustomerAccountBulkJobResults(input, logger: logger)
+    }
+
+    /// Use ListCustomerAccountBulkJobs to list the bulk jobs in the specified catalog. You can filter the results by job identifier or status. Results are paginated. Use NextToken to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func listCustomerAccountBulkJobs(_ input: ListCustomerAccountBulkJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCustomerAccountBulkJobsResponse {
+        try await self.client.execute(
+            operation: "ListCustomerAccountBulkJobs", 
+            path: "/ListCustomerAccountBulkJobs", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use ListCustomerAccountBulkJobs to list the bulk jobs in the specified catalog. You can filter the results by job identifier or status. Results are paginated. Use NextToken to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - filter: Specifies criteria to filter the bulk jobs, such as the job identifier or status.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Use this value together with NextToken to control pagination.
+    ///   - nextToken: Specifies the token for the next page of results. Use the NextToken value from a previous response to retrieve the next page.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listCustomerAccountBulkJobs(
+        catalog: String,
+        filter: CustomerAccountBulkJobFilter? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListCustomerAccountBulkJobsResponse {
+        let input = ListCustomerAccountBulkJobsRequest(
+            catalog: catalog, 
+            filter: filter, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listCustomerAccountBulkJobs(input, logger: logger)
+    }
+
+    /// Lists all in-progress, completed, or failed StartEngagementByAcceptingInvitationTask tasks that were initiated by the caller's account.
     @Sendable
     @inlinable
     public func listEngagementByAcceptingInvitationTasks(_ input: ListEngagementByAcceptingInvitationTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEngagementByAcceptingInvitationTasksResponse {
@@ -812,16 +1139,16 @@ public struct PartnerCentralSelling: AWSService {
             logger: logger
         )
     }
-    ///  Lists all in-progress, completed, or failed StartEngagementByAcceptingInvitationTask tasks that were initiated by the caller's account.
+    /// Lists all in-progress, completed, or failed StartEngagementByAcceptingInvitationTask tasks that were initiated by the caller's account.
     ///
     /// Parameters:
-    ///   - catalog:  Specifies the catalog related to the request. Valid values are:     AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
-    ///   - engagementInvitationIdentifier:  Filters tasks by the identifiers of the engagement invitations they are processing.
-    ///   - maxResults:  Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
-    ///   - nextToken:  Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API.
-    ///   - opportunityIdentifier:  Filters tasks by the identifiers of the opportunities they created or are associated with.
+    ///   - catalog: Specifies the catalog related to the request. Valid values are:    AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
+    ///   - engagementInvitationIdentifier: Filters tasks by the identifiers of the engagement invitations they are processing.
+    ///   - maxResults: Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
+    ///   - nextToken: Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API.
+    ///   - opportunityIdentifier: Filters tasks by the identifiers of the opportunities they created or are associated with.
     ///   - sort:  Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes.
-    ///   - taskIdentifier:  Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
+    ///   - taskIdentifier: Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
     ///   - taskStatus:  Filters the tasks based on their current status. This allows you to focus on tasks in specific states.
     ///   - logger: Logger use during operation
     @inlinable
@@ -849,7 +1176,7 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.listEngagementByAcceptingInvitationTasks(input, logger: logger)
     }
 
-    ///  Lists all in-progress, completed, or failed EngagementFromOpportunity tasks that were initiated by the caller's account.
+    /// Lists all in-progress, completed, or failed EngagementFromOpportunity tasks that were initiated by the caller's account.
     @Sendable
     @inlinable
     public func listEngagementFromOpportunityTasks(_ input: ListEngagementFromOpportunityTasksRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEngagementFromOpportunityTasksResponse {
@@ -862,16 +1189,16 @@ public struct PartnerCentralSelling: AWSService {
             logger: logger
         )
     }
-    ///  Lists all in-progress, completed, or failed EngagementFromOpportunity tasks that were initiated by the caller's account.
+    /// Lists all in-progress, completed, or failed EngagementFromOpportunity tasks that were initiated by the caller's account.
     ///
     /// Parameters:
-    ///   - catalog:  Specifies the catalog related to the request. Valid values are:     AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
-    ///   - engagementIdentifier:  Filters tasks by the identifiers of the engagements they created or are associated with.
-    ///   - maxResults:  Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
-    ///   - nextToken:  The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages.
+    ///   - catalog: Specifies the catalog related to the request. Valid values are:    AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
+    ///   - engagementIdentifier: Filters tasks by the identifiers of the engagements they created or are associated with.
+    ///   - maxResults: Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
+    ///   - nextToken: The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages.
     ///   - opportunityIdentifier:  The identifier of the original opportunity associated with this task.
     ///   - sort:  Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes.
-    ///   - taskIdentifier:  Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
+    ///   - taskIdentifier: Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
     ///   - taskStatus:  Filters the tasks based on their current status. This allows you to focus on tasks in specific states.
     ///   - logger: Logger use during operation
     @inlinable
@@ -899,6 +1226,50 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.listEngagementFromOpportunityTasks(input, logger: logger)
     }
 
+    /// Lists the active, fully curated AWS Partner Central engagement groups that are available to you in the specified catalog. An engagement group is a curated set of engagements that share common characteristics, such as customer geography, industry, or solution category. To retrieve the engagements in a group, pass the group Id to SearchEngagements as GroupId, and use NextToken to retrieve additional pages of groups.
+    @Sendable
+    @inlinable
+    public func listEngagementGroups(_ input: ListEngagementGroupsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEngagementGroupsResponse {
+        try await self.client.execute(
+            operation: "ListEngagementGroups", 
+            path: "/ListEngagementGroups", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the active, fully curated AWS Partner Central engagement groups that are available to you in the specified catalog. An engagement group is a curated set of engagements that share common characteristics, such as customer geography, industry, or solution category. To retrieve the engagements in a group, pass the group Id to SearchEngagements as GroupId, and use NextToken to retrieve additional pages of groups.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog in which to list engagement groups. The following values are valid:    AWS: Production.    Sandbox: Testing environments.
+    ///   - engagementGroupIdentifiers: Filters the results to the specified engagement groups. Each entry can be an engagement group identifier or an engagement group ARN. You can specify 1 to 10 entries. Identifiers that don't match an active group available to you are ignored.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. If you omit this value, the operation returns up to 20 results. Use this value to control pagination together with NextToken.
+    ///   - nextToken: A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.
+    ///   - readinessLevel: Filters the results to engagement groups with the specified readiness level. If you omit this field, the operation returns groups of all readiness levels.
+    ///   - sort: Specifies the field and direction used to sort the results. You can sort by Count or UpdatedAt. If you omit this field, the operation returns groups in recommended order.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listEngagementGroups(
+        catalog: String,
+        engagementGroupIdentifiers: [String]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        readinessLevel: ReadinessLevel? = nil,
+        sort: EngagementGroupSort? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListEngagementGroupsResponse {
+        let input = ListEngagementGroupsRequest(
+            catalog: catalog, 
+            engagementGroupIdentifiers: engagementGroupIdentifiers, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            readinessLevel: readinessLevel, 
+            sort: sort
+        )
+        return try await self.listEngagementGroups(input, logger: logger)
+    }
+
     /// Retrieves a list of engagement invitations sent to the partner. This allows partners to view all pending or past engagement invitations, helping them track opportunities shared by AWS.
     @Sendable
     @inlinable
@@ -916,12 +1287,12 @@ public struct PartnerCentralSelling: AWSService {
     ///
     /// Parameters:
     ///   - catalog: Specifies the catalog from which to list the engagement invitations. Use AWS for production invitations or Sandbox for testing environments.
-    ///   - engagementIdentifier:  Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days.
+    ///   - engagementIdentifier: Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days.
     ///   - maxResults: Specifies the maximum number of engagement invitations to return in the response. If more results are available, a pagination token will be provided.
     ///   - nextToken: A pagination token used to retrieve additional pages of results when the response to a previous request was truncated. Pass this token to continue listing invitations from where the previous call left off.
     ///   - participantType: Specifies the type of participant for which to list engagement invitations. Identifies the role of the participant.
     ///   - payloadType: Defines the type of payload associated with the engagement invitations to be listed. The attributes in this payload help decide on acceptance or rejection of the invitation.
-    ///   - senderAwsAccountId:  List of sender AWS account IDs to filter the invitations.
+    ///   - senderAwsAccountId: List of sender AWS account IDs to filter the invitations.
     ///   - sort: Specifies the sorting options for listing engagement invitations. Invitations can be sorted by fields such as InvitationDate or Status to help partners view results in their preferred order.
     ///   - status:  Status values to filter the invitations.
     ///   - logger: Logger use during operation
@@ -1061,7 +1432,7 @@ public struct PartnerCentralSelling: AWSService {
     ///   - excludeCreatedBy: An array of strings representing AWS Account IDs. Use this to exclude engagements created by specific users.
     ///   - maxResults: The maximum number of results to return in a single call.
     ///   - nextToken: The token for the next set of results. This value is returned from a previous call.
-    ///   - sort: 
+    ///   - sort: Specifies how to sort the returned engagements.
     ///   - logger: Logger use during operation
     @inlinable
     public func listEngagements(
@@ -1149,6 +1520,88 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.listOpportunities(input, logger: logger)
     }
 
+    /// Lists the outcome of each record in an opportunity bulk job. You can filter the results by record status. Results are paginated. Use NextToken to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func listOpportunityBulkJobResults(_ input: ListOpportunityBulkJobResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOpportunityBulkJobResultsResponse {
+        try await self.client.execute(
+            operation: "ListOpportunityBulkJobResults", 
+            path: "/ListOpportunityBulkJobResults", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the outcome of each record in an opportunity bulk job. You can filter the results by record status. Results are paginated. Use NextToken to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - jobId: Specifies the identifier of the bulk job.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Default: 20
+    ///   - nextToken: A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.
+    ///   - status: Filters the results to records with this status.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listOpportunityBulkJobResults(
+        catalog: String,
+        jobId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        status: BulkRecordStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListOpportunityBulkJobResultsResponse {
+        let input = ListOpportunityBulkJobResultsRequest(
+            catalog: catalog, 
+            jobId: jobId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            status: status
+        )
+        return try await self.listOpportunityBulkJobResults(input, logger: logger)
+    }
+
+    /// Lists the opportunity bulk jobs in the specified catalog, newest first. You can filter the results by job identifier or status. Results are paginated. Use NextToken to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func listOpportunityBulkJobs(_ input: ListOpportunityBulkJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListOpportunityBulkJobsResponse {
+        try await self.client.execute(
+            operation: "ListOpportunityBulkJobs", 
+            path: "/ListOpportunityBulkJobs", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the opportunity bulk jobs in the specified catalog, newest first. You can filter the results by job identifier or status. Results are paginated. Use NextToken to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - jobId: Filters the results to the bulk job with this identifier.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Default: 20
+    ///   - nextToken: A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.
+    ///   - status: Filters the results to bulk jobs with this status.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listOpportunityBulkJobs(
+        catalog: String,
+        jobId: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        status: BulkJobStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListOpportunityBulkJobsResponse {
+        let input = ListOpportunityBulkJobsRequest(
+            catalog: catalog, 
+            jobId: jobId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            status: status
+        )
+        return try await self.listOpportunityBulkJobs(input, logger: logger)
+    }
+
     /// Lists all in-progress, completed, or failed opportunity creation tasks from engagements that were initiated by the caller's account.
     @Sendable
     @inlinable
@@ -1171,7 +1624,7 @@ public struct PartnerCentralSelling: AWSService {
     ///   - maxResults: Specifies the maximum number of results to return in a single page of the response. Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
     ///   - nextToken: The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages.
     ///   - opportunityIdentifier: Filters tasks by the identifiers of the opportunities they created or are associated with. Use this to find tasks related to specific opportunity creation processes.
-    ///   - sort: 
+    ///   - sort: Specifies how to sort the returned tasks. You can sort by the time that the tasks started.
     ///   - taskIdentifier: Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. Provide the task ID to get details about a particular opportunity creation task.
     ///   - taskStatus: Filters the tasks based on their current status. This allows you to focus on tasks in specific states. Valid values are COMPLETE for tasks that have finished successfully, INPROGRESS for tasks that are currently running, and FAILED for tasks that have encountered an error and failed to complete.
     ///   - logger: Logger use during operation
@@ -1252,7 +1705,7 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.listProspectingFromEngagementTasks(input, logger: logger)
     }
 
-    ///  Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters.
+    /// Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters.
     @Sendable
     @inlinable
     public func listResourceSnapshotJobs(_ input: ListResourceSnapshotJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceSnapshotJobsResponse {
@@ -1265,14 +1718,14 @@ public struct PartnerCentralSelling: AWSService {
             logger: logger
         )
     }
-    ///  Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters.
+    /// Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters.
     ///
     /// Parameters:
     ///   - catalog:  Specifies the catalog related to the request.
-    ///   - engagementIdentifier:  The identifier of the engagement to filter the response.
-    ///   - maxResults:  The maximum number of results to return in a single call. If omitted, defaults to 50.
-    ///   - nextToken:  The token for the next set of results.
-    ///   - sort:  Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order.
+    ///   - engagementIdentifier: The identifier of the engagement to filter the response.
+    ///   - maxResults: The maximum number of results to return in a single call. If omitted, defaults to 50.
+    ///   - nextToken: The token for the next set of results.
+    ///   - sort: Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order.
     ///   - status:  The status of the jobs to filter the response.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1492,6 +1945,173 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.rejectEngagementInvitation(input, logger: logger)
     }
 
+    /// Use SearchCustomerAccounts to find customer accounts in the specified catalog. You can filter the results by fields such as enrichment status, industry, geography, and creation date, and sort them by company name, date, or score. Results are paginated. Use NextToken to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func searchCustomerAccounts(_ input: SearchCustomerAccountsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchCustomerAccountsResponse {
+        try await self.client.execute(
+            operation: "SearchCustomerAccounts", 
+            path: "/SearchCustomerAccounts", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use SearchCustomerAccounts to find customer accounts in the specified catalog. You can filter the results by fields such as enrichment status, industry, geography, and creation date, and sort them by company name, date, or score. Results are paginated. Use NextToken to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - filter: Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Use this value together with NextToken to control pagination.
+    ///   - nextToken: Specifies the token for the next page of results. Use the NextToken value from a previous response to retrieve the next page.
+    ///   - sort: Specifies the field and direction used to sort the results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func searchCustomerAccounts(
+        catalog: String,
+        filter: Filter? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sort: CustomerAccountSort? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SearchCustomerAccountsResponse {
+        let input = SearchCustomerAccountsRequest(
+            catalog: catalog, 
+            filter: filter, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sort: sort
+        )
+        return try await self.searchCustomerAccounts(input, logger: logger)
+    }
+
+    /// Searches the engagements in AWS Partner Central that match your criteria, such as customer industry or geography. You can combine a free-text Keyword, a structured Filter tree, an engagement group (GroupId), and Sort options, and each search criterion that you specify narrows the results. Results are paginated, so use NextToken to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func searchEngagements(_ input: SearchEngagementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchEngagementsResponse {
+        try await self.client.execute(
+            operation: "SearchEngagements", 
+            path: "/SearchEngagements", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Searches the engagements in AWS Partner Central that match your criteria, such as customer industry or geography. You can combine a free-text Keyword, a structured Filter tree, an engagement group (GroupId), and Sort options, and each search criterion that you specify narrows the results. Results are paginated, so use NextToken to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog to search. The following values are valid:    AWS: Production.    Sandbox: Testing environments.
+    ///   - filter: A recursive, structured filter tree. Each node is either a boolean combinator (AndAllFilters, OrAllFilters, or NotFilter) or a leaf predicate (a single comparison such as EqualsTo). When provided together with Keyword or GroupId, each one narrows the result set.
+    ///   - groupId: The identifier of an engagement group that ListEngagementGroups returns. When you specify a group, the operation returns only the engagements that match the criteria that define the group. The group must be active and available to you in the specified catalog. Otherwise, the request fails with a ValidationException.
+    ///   - keyword: An optional free-text query string matched against the engagement title, description, customer company name, and member company names. When provided together with Filter or GroupId, each one narrows the result set.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. If you omit this value, the operation returns up to 20 results. Use this value to control pagination together with NextToken.
+    ///   - nextToken: A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.
+    ///   - sort: Specifies the field and direction used to sort the search results. If you omit this field, results are sorted by creation time, newest first.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func searchEngagements(
+        catalog: String,
+        filter: EngagementSearchFilter? = nil,
+        groupId: String? = nil,
+        keyword: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sort: EngagementSearchSort? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SearchEngagementsResponse {
+        let input = SearchEngagementsRequest(
+            catalog: catalog, 
+            filter: filter, 
+            groupId: groupId, 
+            keyword: keyword, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sort: sort
+        )
+        return try await self.searchEngagements(input, logger: logger)
+    }
+
+    /// The SearchOpportunities operation in the AWS Partner Central Selling API searches and filters the opportunities available to you in AWS Partner Central. You can optionally provide a free-text Keyword, a structured Filter tree, and Sort options. The operation returns a curated summary view of each matching opportunity. If you supply both Keyword and Filter, the operation combines them with a logical AND, so each one narrows the result set. Results are paginated. Use the NextToken parameter to retrieve additional pages of results.
+    @Sendable
+    @inlinable
+    public func searchOpportunities(_ input: SearchOpportunitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchOpportunitiesResponse {
+        try await self.client.execute(
+            operation: "SearchOpportunities", 
+            path: "/SearchOpportunities", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// The SearchOpportunities operation in the AWS Partner Central Selling API searches and filters the opportunities available to you in AWS Partner Central. You can optionally provide a free-text Keyword, a structured Filter tree, and Sort options. The operation returns a curated summary view of each matching opportunity. If you supply both Keyword and Filter, the operation combines them with a logical AND, so each one narrows the result set. Results are paginated. Use the NextToken parameter to retrieve additional pages of results.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog in which you run the search. Use AWS to search production opportunities, or use Sandbox to search opportunities in a testing environment.
+    ///   - filter: A recursive, structured filter tree. Each node is either a boolean combinator (AndAllFilters, OrAllFilters, or NotFilter) or a leaf predicate (a single comparison such as EqualsTo). When provided together with Keyword, both narrow the result set.
+    ///   - keyword: An optional free-text query string matched against opportunity fields. When provided together with Filter, both narrow the result set.
+    ///   - maxResults: The maximum number of results to return in a single call. Use this value to control pagination together with NextToken. If you omit this parameter, the service applies a default page size and returns the remaining results on subsequent pages.
+    ///   - nextToken: A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.
+    ///   - sort: Specifies the field and direction used to sort the search results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func searchOpportunities(
+        catalog: String,
+        filter: OpportunitySearchFilter? = nil,
+        keyword: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sort: OpportunitySearchSort? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SearchOpportunitiesResponse {
+        let input = SearchOpportunitiesRequest(
+            catalog: catalog, 
+            filter: filter, 
+            keyword: keyword, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sort: sort
+        )
+        return try await self.searchOpportunities(input, logger: logger)
+    }
+
+    /// Use StartCustomerAccountBulkJob to create many customer accounts from a single file. The job starts processing as soon as it is created. Use GetCustomerAccountBulkJob to track progress, ListCustomerAccountBulkJobResults to review the outcome of each record, and GetCustomerAccountBulkJobReportUrl to download a report when the job finishes.
+    @Sendable
+    @inlinable
+    public func startCustomerAccountBulkJob(_ input: StartCustomerAccountBulkJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCustomerAccountBulkJobResponse {
+        try await self.client.execute(
+            operation: "StartCustomerAccountBulkJob", 
+            path: "/StartCustomerAccountBulkJob", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use StartCustomerAccountBulkJob to create many customer accounts from a single file. The job starts processing as soon as it is created. Use GetCustomerAccountBulkJob to track progress, ListCustomerAccountBulkJobResults to review the outcome of each record, and GetCustomerAccountBulkJobReportUrl to download a report when the job finishes.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - clientToken: Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the original job instead of starting another one.
+    ///   - fileUri: Specifies the location of the file that contains the customer accounts to create.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startCustomerAccountBulkJob(
+        catalog: String,
+        clientToken: String = StartCustomerAccountBulkJobRequest.idempotencyToken(),
+        fileUri: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartCustomerAccountBulkJobResponse {
+        let input = StartCustomerAccountBulkJobRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            fileUri: fileUri
+        )
+        return try await self.startCustomerAccountBulkJob(input, logger: logger)
+    }
+
     /// This action starts the engagement by accepting an EngagementInvitation. The task is asynchronous and involves the following steps: accepting the invitation, creating an opportunity in the partner’s account from the AWS opportunity, and copying details for tracking. When completed, an Opportunity Created event is generated, indicating that the opportunity has been successfully created in the partner's account.
     @Sendable
     @inlinable
@@ -1546,7 +2166,7 @@ public struct PartnerCentralSelling: AWSService {
     /// Similar to StartEngagementByAcceptingInvitationTask, this action is asynchronous and performs multiple steps before completion. This action orchestrates a comprehensive workflow that combines multiple API operations into a single task to create and initiate an engagement from an existing opportunity. It automatically executes a sequence of operations including GetOpportunity, CreateEngagement (if it doesn't exist), CreateResourceSnapshot, CreateResourceSnapshotJob, CreateEngagementInvitation (if not already invited/accepted), and SubmitOpportunity.
     ///
     /// Parameters:
-    ///   - awsSubmission: 
+    ///   - awsSubmission: Specifies the level of AWS involvement for the opportunity. The value includes the involvement type and the visibility of that involvement.
     ///   - catalog: Specifies the catalog in which the engagement is tracked. Acceptable values include AWS for production and Sandbox for testing environments.
     ///   - clientToken: A unique token provided by the client to help ensure the idempotency of the request. It helps prevent the same task from being performed multiple times.
     ///   - identifier: The unique identifier of the opportunity from which the engagement task is to be initiated. This helps ensure that the task is applied to the correct opportunity.
@@ -1569,6 +2189,44 @@ public struct PartnerCentralSelling: AWSService {
             tags: tags
         )
         return try await self.startEngagementFromOpportunityTask(input, logger: logger)
+    }
+
+    /// The StartOpportunityBulkJob operation creates or updates many opportunities in AWS Partner Central (Partner Central) from a single CSV file. The column headers in the file determine whether the job creates or updates opportunities. Returns a JobId for the job. Use ListOpportunityBulkJobs to track the job, ListOpportunityBulkJobResults to review each record, and GetOpportunityBulkJobReportUrl to download a report of the failed records.
+    @Sendable
+    @inlinable
+    public func startOpportunityBulkJob(_ input: StartOpportunityBulkJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartOpportunityBulkJobResponse {
+        try await self.client.execute(
+            operation: "StartOpportunityBulkJob", 
+            path: "/StartOpportunityBulkJob", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// The StartOpportunityBulkJob operation creates or updates many opportunities in AWS Partner Central (Partner Central) from a single CSV file. The column headers in the file determine whether the job creates or updates opportunities. Returns a JobId for the job. Use ListOpportunityBulkJobs to track the job, ListOpportunityBulkJobResults to review each record, and GetOpportunityBulkJobReportUrl to download a report of the failed records.
+    ///
+    /// Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request with the same parameters, the operation returns the JobId of the original job. If you reuse the token with different parameters, the request fails with a ConflictException.
+    ///   - fileFormat: Specifies the format of the input file. The only supported value is CSV.
+    ///   - fileURI: Specifies the location of the CSV file that contains the opportunities to create or update. Use one of the following:   An s3:// URI of a file that you uploaded to Partner Central for your account. You can add only the versionId query parameter.   An https:// presigned Amazon S3 URL   The file must be a plain-text CSV file no larger than 100 MB.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startOpportunityBulkJob(
+        catalog: String,
+        clientToken: String = StartOpportunityBulkJobRequest.idempotencyToken(),
+        fileFormat: BulkFileFormat,
+        fileURI: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartOpportunityBulkJobResponse {
+        let input = StartOpportunityBulkJobRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            fileFormat: fileFormat, 
+            fileURI: fileURI
+        )
+        return try await self.startOpportunityBulkJob(input, logger: logger)
     }
 
     /// This action creates an opportunity from an existing engagement context. The task is asynchronous and orchestrates the process of converting engagement contextual information into a structured opportunity record within the partner's account.
@@ -1666,7 +2324,7 @@ public struct PartnerCentralSelling: AWSService {
     /// Starts a resource snapshot job that has been previously created.
     ///
     /// Parameters:
-    ///   - catalog: Specifies the catalog related to the request. Valid values are:   AWS: Starts the request from the production AWS environment.   Sandbox: Starts the request from a sandbox environment used for testing or development purposes.
+    ///   - catalog: Specifies the catalog related to the request. Valid values are:    AWS: Starts the request from the production AWS environment.     Sandbox: Starts the request from a sandbox environment used for testing or development purposes.
     ///   - resourceSnapshotJobIdentifier: The identifier of the resource snapshot job to start.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1698,7 +2356,7 @@ public struct PartnerCentralSelling: AWSService {
     /// Stops a resource snapshot job. The job must be started prior to being stopped.
     ///
     /// Parameters:
-    ///   - catalog: Specifies the catalog related to the request. Valid values are:   AWS: Stops the request from the production AWS environment.   Sandbox: Stops the request from a sandbox environment used for testing or development purposes.
+    ///   - catalog: Specifies the catalog related to the request. Valid values are:    AWS: Stops the request from the production AWS environment.     Sandbox: Stops the request from a sandbox environment used for testing or development purposes.
     ///   - resourceSnapshotJobIdentifier: The identifier of the job to stop.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1816,6 +2474,47 @@ public struct PartnerCentralSelling: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
+    /// Use UpdateCustomerAccount to replace the customer information on an existing customer account. AWS matches the account again with the updated information. To prevent concurrent changes from overwriting each other, specify the LastModifiedDate value that you last read for the account. If the account changed since then, the request fails with a ConflictException.
+    @Sendable
+    @inlinable
+    public func updateCustomerAccount(_ input: UpdateCustomerAccountRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCustomerAccountResponse {
+        try await self.client.execute(
+            operation: "UpdateCustomerAccount", 
+            path: "/UpdateCustomerAccount", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use UpdateCustomerAccount to replace the customer information on an existing customer account. AWS matches the account again with the updated information. To prevent concurrent changes from overwriting each other, specify the LastModifiedDate value that you last read for the account. If the account changed since then, the request fails with a ConflictException.
+    ///
+    /// Parameters:
+    ///   - account: Specifies the complete, updated details of the customer. These details replace the existing details on the customer account.
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - identifier: Specifies the ARN or the identifier of the customer account.
+    ///   - lastModifiedDate: Specifies the LastModifiedDate of the customer account as you last read it. If it doesn't match the current value, the request fails with a ConflictException.
+    ///   - partnerAccountIdentifier: Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateCustomerAccount(
+        account: CustomerAccountData,
+        catalog: String,
+        identifier: String,
+        lastModifiedDate: Date,
+        partnerAccountIdentifier: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateCustomerAccountResponse {
+        let input = UpdateCustomerAccountRequest(
+            account: account, 
+            catalog: catalog, 
+            identifier: identifier, 
+            lastModifiedDate: lastModifiedDate, 
+            partnerAccountIdentifier: partnerAccountIdentifier
+        )
+        return try await self.updateCustomerAccount(input, logger: logger)
+    }
+
     /// Updates the context information for an existing engagement with new or modified data.
     @Sendable
     @inlinable
@@ -1926,7 +2625,7 @@ public struct PartnerCentralSelling: AWSService {
 extension PartnerCentralSelling {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: PartnerCentralSelling, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1936,6 +2635,89 @@ extension PartnerCentralSelling {
 
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension PartnerCentralSelling {
+    /// Return PaginatorSequence for operation ``listCustomerAccountBulkJobResults(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCustomerAccountBulkJobResultsPaginator(
+        _ input: ListCustomerAccountBulkJobResultsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListCustomerAccountBulkJobResultsRequest, ListCustomerAccountBulkJobResultsResponse> {
+        return .init(
+            input: input,
+            command: self.listCustomerAccountBulkJobResults,
+            inputKey: \ListCustomerAccountBulkJobResultsRequest.nextToken,
+            outputKey: \ListCustomerAccountBulkJobResultsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listCustomerAccountBulkJobResults(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - identifier: Specifies the ARN or the identifier of the bulk job.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Use this value together with NextToken to control pagination.
+    ///   - status: Filters the results to records with the specified outcome. If you omit this field, records with all outcomes are returned.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCustomerAccountBulkJobResultsPaginator(
+        catalog: String,
+        identifier: String,
+        maxResults: Int? = nil,
+        status: BulkRecordStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListCustomerAccountBulkJobResultsRequest, ListCustomerAccountBulkJobResultsResponse> {
+        let input = ListCustomerAccountBulkJobResultsRequest(
+            catalog: catalog, 
+            identifier: identifier, 
+            maxResults: maxResults, 
+            status: status
+        )
+        return self.listCustomerAccountBulkJobResultsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listCustomerAccountBulkJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCustomerAccountBulkJobsPaginator(
+        _ input: ListCustomerAccountBulkJobsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListCustomerAccountBulkJobsRequest, ListCustomerAccountBulkJobsResponse> {
+        return .init(
+            input: input,
+            command: self.listCustomerAccountBulkJobs,
+            inputKey: \ListCustomerAccountBulkJobsRequest.nextToken,
+            outputKey: \ListCustomerAccountBulkJobsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listCustomerAccountBulkJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - filter: Specifies criteria to filter the bulk jobs, such as the job identifier or status.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Use this value together with NextToken to control pagination.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCustomerAccountBulkJobsPaginator(
+        catalog: String,
+        filter: CustomerAccountBulkJobFilter? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListCustomerAccountBulkJobsRequest, ListCustomerAccountBulkJobsResponse> {
+        let input = ListCustomerAccountBulkJobsRequest(
+            catalog: catalog, 
+            filter: filter, 
+            maxResults: maxResults
+        )
+        return self.listCustomerAccountBulkJobsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listEngagementByAcceptingInvitationTasks(_:logger:)``.
     ///
     /// - Parameters:
@@ -1957,12 +2739,12 @@ extension PartnerCentralSelling {
     /// Return PaginatorSequence for operation ``listEngagementByAcceptingInvitationTasks(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - catalog:  Specifies the catalog related to the request. Valid values are:     AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
-    ///   - engagementInvitationIdentifier:  Filters tasks by the identifiers of the engagement invitations they are processing.
-    ///   - maxResults:  Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
-    ///   - opportunityIdentifier:  Filters tasks by the identifiers of the opportunities they created or are associated with.
+    ///   - catalog: Specifies the catalog related to the request. Valid values are:    AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
+    ///   - engagementInvitationIdentifier: Filters tasks by the identifiers of the engagement invitations they are processing.
+    ///   - maxResults: Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
+    ///   - opportunityIdentifier: Filters tasks by the identifiers of the opportunities they created or are associated with.
     ///   - sort:  Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes.
-    ///   - taskIdentifier:  Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
+    ///   - taskIdentifier: Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
     ///   - taskStatus:  Filters the tasks based on their current status. This allows you to focus on tasks in specific states.
     ///   - logger: Logger used for logging
     @inlinable
@@ -2009,12 +2791,12 @@ extension PartnerCentralSelling {
     /// Return PaginatorSequence for operation ``listEngagementFromOpportunityTasks(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - catalog:  Specifies the catalog related to the request. Valid values are:     AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
-    ///   - engagementIdentifier:  Filters tasks by the identifiers of the engagements they created or are associated with.
-    ///   - maxResults:  Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
+    ///   - catalog: Specifies the catalog related to the request. Valid values are:    AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
+    ///   - engagementIdentifier: Filters tasks by the identifiers of the engagements they created or are associated with.
+    ///   - maxResults: Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
     ///   - opportunityIdentifier:  The identifier of the original opportunity associated with this task.
     ///   - sort:  Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes.
-    ///   - taskIdentifier:  Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
+    ///   - taskIdentifier: Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
     ///   - taskStatus:  Filters the tasks based on their current status. This allows you to focus on tasks in specific states.
     ///   - logger: Logger used for logging
     @inlinable
@@ -2040,6 +2822,52 @@ extension PartnerCentralSelling {
         return self.listEngagementFromOpportunityTasksPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listEngagementGroups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listEngagementGroupsPaginator(
+        _ input: ListEngagementGroupsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListEngagementGroupsRequest, ListEngagementGroupsResponse> {
+        return .init(
+            input: input,
+            command: self.listEngagementGroups,
+            inputKey: \ListEngagementGroupsRequest.nextToken,
+            outputKey: \ListEngagementGroupsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listEngagementGroups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: Specifies the catalog in which to list engagement groups. The following values are valid:    AWS: Production.    Sandbox: Testing environments.
+    ///   - engagementGroupIdentifiers: Filters the results to the specified engagement groups. Each entry can be an engagement group identifier or an engagement group ARN. You can specify 1 to 10 entries. Identifiers that don't match an active group available to you are ignored.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. If you omit this value, the operation returns up to 20 results. Use this value to control pagination together with NextToken.
+    ///   - readinessLevel: Filters the results to engagement groups with the specified readiness level. If you omit this field, the operation returns groups of all readiness levels.
+    ///   - sort: Specifies the field and direction used to sort the results. You can sort by Count or UpdatedAt. If you omit this field, the operation returns groups in recommended order.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listEngagementGroupsPaginator(
+        catalog: String,
+        engagementGroupIdentifiers: [String]? = nil,
+        maxResults: Int? = nil,
+        readinessLevel: ReadinessLevel? = nil,
+        sort: EngagementGroupSort? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListEngagementGroupsRequest, ListEngagementGroupsResponse> {
+        let input = ListEngagementGroupsRequest(
+            catalog: catalog, 
+            engagementGroupIdentifiers: engagementGroupIdentifiers, 
+            maxResults: maxResults, 
+            readinessLevel: readinessLevel, 
+            sort: sort
+        )
+        return self.listEngagementGroupsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listEngagementInvitations(_:logger:)``.
     ///
     /// - Parameters:
@@ -2062,11 +2890,11 @@ extension PartnerCentralSelling {
     ///
     /// - Parameters:
     ///   - catalog: Specifies the catalog from which to list the engagement invitations. Use AWS for production invitations or Sandbox for testing environments.
-    ///   - engagementIdentifier:  Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days.
+    ///   - engagementIdentifier: Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days.
     ///   - maxResults: Specifies the maximum number of engagement invitations to return in the response. If more results are available, a pagination token will be provided.
     ///   - participantType: Specifies the type of participant for which to list engagement invitations. Identifies the role of the participant.
     ///   - payloadType: Defines the type of payload associated with the engagement invitations to be listed. The attributes in this payload help decide on acceptance or rejection of the invitation.
-    ///   - senderAwsAccountId:  List of sender AWS account IDs to filter the invitations.
+    ///   - senderAwsAccountId: List of sender AWS account IDs to filter the invitations.
     ///   - sort: Specifies the sorting options for listing engagement invitations. Invitations can be sorted by fields such as InvitationDate or Status to help partners view results in their preferred order.
     ///   - status:  Status values to filter the invitations.
     ///   - logger: Logger used for logging
@@ -2212,7 +3040,7 @@ extension PartnerCentralSelling {
     ///   - excludeContextTypes: Filters engagements to exclude those containing the specified context types. Use this to find engagements that do not have certain types of contextual information, helping to narrow results based on context exclusion criteria.
     ///   - excludeCreatedBy: An array of strings representing AWS Account IDs. Use this to exclude engagements created by specific users.
     ///   - maxResults: The maximum number of results to return in a single call.
-    ///   - sort: 
+    ///   - sort: Specifies how to sort the returned engagements.
     ///   - logger: Logger used for logging
     @inlinable
     public func listEngagementsPaginator(
@@ -2300,6 +3128,92 @@ extension PartnerCentralSelling {
         return self.listOpportunitiesPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listOpportunityBulkJobResults(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOpportunityBulkJobResultsPaginator(
+        _ input: ListOpportunityBulkJobResultsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListOpportunityBulkJobResultsRequest, ListOpportunityBulkJobResultsResponse> {
+        return .init(
+            input: input,
+            command: self.listOpportunityBulkJobResults,
+            inputKey: \ListOpportunityBulkJobResultsRequest.nextToken,
+            outputKey: \ListOpportunityBulkJobResultsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listOpportunityBulkJobResults(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - jobId: Specifies the identifier of the bulk job.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Default: 20
+    ///   - status: Filters the results to records with this status.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOpportunityBulkJobResultsPaginator(
+        catalog: String,
+        jobId: String,
+        maxResults: Int? = nil,
+        status: BulkRecordStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListOpportunityBulkJobResultsRequest, ListOpportunityBulkJobResultsResponse> {
+        let input = ListOpportunityBulkJobResultsRequest(
+            catalog: catalog, 
+            jobId: jobId, 
+            maxResults: maxResults, 
+            status: status
+        )
+        return self.listOpportunityBulkJobResultsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listOpportunityBulkJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOpportunityBulkJobsPaginator(
+        _ input: ListOpportunityBulkJobsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListOpportunityBulkJobsRequest, ListOpportunityBulkJobsResponse> {
+        return .init(
+            input: input,
+            command: self.listOpportunityBulkJobs,
+            inputKey: \ListOpportunityBulkJobsRequest.nextToken,
+            outputKey: \ListOpportunityBulkJobsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listOpportunityBulkJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - jobId: Filters the results to the bulk job with this identifier.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Default: 20
+    ///   - status: Filters the results to bulk jobs with this status.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listOpportunityBulkJobsPaginator(
+        catalog: String,
+        jobId: String? = nil,
+        maxResults: Int? = nil,
+        status: BulkJobStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListOpportunityBulkJobsRequest, ListOpportunityBulkJobsResponse> {
+        let input = ListOpportunityBulkJobsRequest(
+            catalog: catalog, 
+            jobId: jobId, 
+            maxResults: maxResults, 
+            status: status
+        )
+        return self.listOpportunityBulkJobsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listOpportunityFromEngagementTasks(_:logger:)``.
     ///
     /// - Parameters:
@@ -2326,7 +3240,7 @@ extension PartnerCentralSelling {
     ///   - engagementIdentifier: Filters tasks by the identifiers of the engagements from which opportunities are being created. Use this to find all opportunity creation tasks associated with a specific engagement.
     ///   - maxResults: Specifies the maximum number of results to return in a single page of the response. Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
     ///   - opportunityIdentifier: Filters tasks by the identifiers of the opportunities they created or are associated with. Use this to find tasks related to specific opportunity creation processes.
-    ///   - sort: 
+    ///   - sort: Specifies how to sort the returned tasks. You can sort by the time that the tasks started.
     ///   - taskIdentifier: Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. Provide the task ID to get details about a particular opportunity creation task.
     ///   - taskStatus: Filters the tasks based on their current status. This allows you to focus on tasks in specific states. Valid values are COMPLETE for tasks that have finished successfully, INPROGRESS for tasks that are currently running, and FAILED for tasks that have encountered an error and failed to complete.
     ///   - logger: Logger used for logging
@@ -2429,9 +3343,9 @@ extension PartnerCentralSelling {
     ///
     /// - Parameters:
     ///   - catalog:  Specifies the catalog related to the request.
-    ///   - engagementIdentifier:  The identifier of the engagement to filter the response.
-    ///   - maxResults:  The maximum number of results to return in a single call. If omitted, defaults to 50.
-    ///   - sort:  Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order.
+    ///   - engagementIdentifier: The identifier of the engagement to filter the response.
+    ///   - maxResults: The maximum number of results to return in a single call. If omitted, defaults to 50.
+    ///   - sort: Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order.
     ///   - status:  The status of the jobs to filter the response.
     ///   - logger: Logger used for logging
     @inlinable
@@ -2556,6 +3470,169 @@ extension PartnerCentralSelling {
         )
         return self.listSolutionsPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``searchCustomerAccounts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func searchCustomerAccountsPaginator(
+        _ input: SearchCustomerAccountsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<SearchCustomerAccountsRequest, SearchCustomerAccountsResponse> {
+        return .init(
+            input: input,
+            command: self.searchCustomerAccounts,
+            inputKey: \SearchCustomerAccountsRequest.nextToken,
+            outputKey: \SearchCustomerAccountsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``searchCustomerAccounts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+    ///   - filter: Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. Use this value together with NextToken to control pagination.
+    ///   - sort: Specifies the field and direction used to sort the results.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func searchCustomerAccountsPaginator(
+        catalog: String,
+        filter: Filter? = nil,
+        maxResults: Int? = nil,
+        sort: CustomerAccountSort? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<SearchCustomerAccountsRequest, SearchCustomerAccountsResponse> {
+        let input = SearchCustomerAccountsRequest(
+            catalog: catalog, 
+            filter: filter, 
+            maxResults: maxResults, 
+            sort: sort
+        )
+        return self.searchCustomerAccountsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``searchEngagements(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func searchEngagementsPaginator(
+        _ input: SearchEngagementsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<SearchEngagementsRequest, SearchEngagementsResponse> {
+        return .init(
+            input: input,
+            command: self.searchEngagements,
+            inputKey: \SearchEngagementsRequest.nextToken,
+            outputKey: \SearchEngagementsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``searchEngagements(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: Specifies the catalog to search. The following values are valid:    AWS: Production.    Sandbox: Testing environments.
+    ///   - filter: A recursive, structured filter tree. Each node is either a boolean combinator (AndAllFilters, OrAllFilters, or NotFilter) or a leaf predicate (a single comparison such as EqualsTo). When provided together with Keyword or GroupId, each one narrows the result set.
+    ///   - groupId: The identifier of an engagement group that ListEngagementGroups returns. When you specify a group, the operation returns only the engagements that match the criteria that define the group. The group must be active and available to you in the specified catalog. Otherwise, the request fails with a ValidationException.
+    ///   - keyword: An optional free-text query string matched against the engagement title, description, customer company name, and member company names. When provided together with Filter or GroupId, each one narrows the result set.
+    ///   - maxResults: Specifies the maximum number of results to return in a single call. If you omit this value, the operation returns up to 20 results. Use this value to control pagination together with NextToken.
+    ///   - sort: Specifies the field and direction used to sort the search results. If you omit this field, results are sorted by creation time, newest first.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func searchEngagementsPaginator(
+        catalog: String,
+        filter: EngagementSearchFilter? = nil,
+        groupId: String? = nil,
+        keyword: String? = nil,
+        maxResults: Int? = nil,
+        sort: EngagementSearchSort? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<SearchEngagementsRequest, SearchEngagementsResponse> {
+        let input = SearchEngagementsRequest(
+            catalog: catalog, 
+            filter: filter, 
+            groupId: groupId, 
+            keyword: keyword, 
+            maxResults: maxResults, 
+            sort: sort
+        )
+        return self.searchEngagementsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``searchOpportunities(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func searchOpportunitiesPaginator(
+        _ input: SearchOpportunitiesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<SearchOpportunitiesRequest, SearchOpportunitiesResponse> {
+        return .init(
+            input: input,
+            command: self.searchOpportunities,
+            inputKey: \SearchOpportunitiesRequest.nextToken,
+            outputKey: \SearchOpportunitiesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``searchOpportunities(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: Specifies the catalog in which you run the search. Use AWS to search production opportunities, or use Sandbox to search opportunities in a testing environment.
+    ///   - filter: A recursive, structured filter tree. Each node is either a boolean combinator (AndAllFilters, OrAllFilters, or NotFilter) or a leaf predicate (a single comparison such as EqualsTo). When provided together with Keyword, both narrow the result set.
+    ///   - keyword: An optional free-text query string matched against opportunity fields. When provided together with Filter, both narrow the result set.
+    ///   - maxResults: The maximum number of results to return in a single call. Use this value to control pagination together with NextToken. If you omit this parameter, the service applies a default page size and returns the remaining results on subsequent pages.
+    ///   - sort: Specifies the field and direction used to sort the search results.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func searchOpportunitiesPaginator(
+        catalog: String,
+        filter: OpportunitySearchFilter? = nil,
+        keyword: String? = nil,
+        maxResults: Int? = nil,
+        sort: OpportunitySearchSort? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<SearchOpportunitiesRequest, SearchOpportunitiesResponse> {
+        let input = SearchOpportunitiesRequest(
+            catalog: catalog, 
+            filter: filter, 
+            keyword: keyword, 
+            maxResults: maxResults, 
+            sort: sort
+        )
+        return self.searchOpportunitiesPaginator(input, logger: logger)
+    }
+}
+
+extension PartnerCentralSelling.ListCustomerAccountBulkJobResultsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListCustomerAccountBulkJobResultsRequest {
+        return .init(
+            catalog: self.catalog,
+            identifier: self.identifier,
+            maxResults: self.maxResults,
+            nextToken: token,
+            status: self.status
+        )
+    }
+}
+
+extension PartnerCentralSelling.ListCustomerAccountBulkJobsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListCustomerAccountBulkJobsRequest {
+        return .init(
+            catalog: self.catalog,
+            filter: self.filter,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
 }
 
 extension PartnerCentralSelling.ListEngagementByAcceptingInvitationTasksRequest: AWSPaginateToken {
@@ -2586,6 +3663,20 @@ extension PartnerCentralSelling.ListEngagementFromOpportunityTasksRequest: AWSPa
             sort: self.sort,
             taskIdentifier: self.taskIdentifier,
             taskStatus: self.taskStatus
+        )
+    }
+}
+
+extension PartnerCentralSelling.ListEngagementGroupsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListEngagementGroupsRequest {
+        return .init(
+            catalog: self.catalog,
+            engagementGroupIdentifiers: self.engagementGroupIdentifiers,
+            maxResults: self.maxResults,
+            nextToken: token,
+            readinessLevel: self.readinessLevel,
+            sort: self.sort
         )
     }
 }
@@ -2670,6 +3761,32 @@ extension PartnerCentralSelling.ListOpportunitiesRequest: AWSPaginateToken {
     }
 }
 
+extension PartnerCentralSelling.ListOpportunityBulkJobResultsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListOpportunityBulkJobResultsRequest {
+        return .init(
+            catalog: self.catalog,
+            jobId: self.jobId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            status: self.status
+        )
+    }
+}
+
+extension PartnerCentralSelling.ListOpportunityBulkJobsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListOpportunityBulkJobsRequest {
+        return .init(
+            catalog: self.catalog,
+            jobId: self.jobId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            status: self.status
+        )
+    }
+}
+
 extension PartnerCentralSelling.ListOpportunityFromEngagementTasksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.ListOpportunityFromEngagementTasksRequest {
@@ -2745,6 +3862,48 @@ extension PartnerCentralSelling.ListSolutionsRequest: AWSPaginateToken {
             nextToken: token,
             sort: self.sort,
             status: self.status
+        )
+    }
+}
+
+extension PartnerCentralSelling.SearchCustomerAccountsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.SearchCustomerAccountsRequest {
+        return .init(
+            catalog: self.catalog,
+            filter: self.filter,
+            maxResults: self.maxResults,
+            nextToken: token,
+            sort: self.sort
+        )
+    }
+}
+
+extension PartnerCentralSelling.SearchEngagementsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.SearchEngagementsRequest {
+        return .init(
+            catalog: self.catalog,
+            filter: self.filter,
+            groupId: self.groupId,
+            keyword: self.keyword,
+            maxResults: self.maxResults,
+            nextToken: token,
+            sort: self.sort
+        )
+    }
+}
+
+extension PartnerCentralSelling.SearchOpportunitiesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralSelling.SearchOpportunitiesRequest {
+        return .init(
+            catalog: self.catalog,
+            filter: self.filter,
+            keyword: self.keyword,
+            maxResults: self.maxResults,
+            nextToken: token,
+            sort: self.sort
         )
     }
 }

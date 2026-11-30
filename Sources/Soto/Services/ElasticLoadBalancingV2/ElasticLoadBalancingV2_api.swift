@@ -208,7 +208,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     ///   - certificates: [HTTPS and TLS listeners] The default certificate for the listener. You must provide exactly one certificate. Set CertificateArn to the certificate ARN but do not set IsDefault.
     ///   - defaultActions: The actions for the default rule.
     ///   - loadBalancerArn: The Amazon Resource Name (ARN) of the load balancer.
-    ///   - mutualAuthentication: [HTTPS listeners] The mutual authentication configuration information.
+    ///   - mutualAuthentication: [HTTPS and TLS listeners] The mutual authentication configuration information.
     ///   - port: The port on which the load balancer is listening. You can't specify a port for a Gateway Load Balancer.
     ///   - protocol: The protocol for connections from clients to the load balancer. For Application Load Balancers, the supported protocols are HTTP and HTTPS. For Network Load Balancers, the supported protocols are TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC. You can’t specify the UDP, TCP_UDP, QUIC, or TCP_QUIC protocol if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer.
     ///   - sslPolicy: [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. For more information, see Security policies in the Application Load Balancers Guide and Security policies in the Network Load Balancers Guide.
@@ -424,7 +424,7 @@ public struct ElasticLoadBalancingV2: AWSService {
         return try await self.createTargetGroup(input, logger: logger)
     }
 
-    /// Creates a trust store. For more information, see Mutual TLS for Application Load Balancers.
+    /// Creates a trust store. For more information, see Mutual TLS for Application Load Balancers or Mutual TLS for Network Load Balancers.
     @Sendable
     @inlinable
     public func createTrustStore(_ input: CreateTrustStoreInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTrustStoreOutput {
@@ -437,7 +437,7 @@ public struct ElasticLoadBalancingV2: AWSService {
             logger: logger
         )
     }
-    /// Creates a trust store. For more information, see Mutual TLS for Application Load Balancers.
+    /// Creates a trust store. For more information, see Mutual TLS for Application Load Balancers or Mutual TLS for Network Load Balancers.
     ///
     /// Parameters:
     ///   - caCertificatesBundleS3Bucket: The Amazon S3 bucket for the ca certificates bundle.
@@ -1405,7 +1405,7 @@ public struct ElasticLoadBalancingV2: AWSService {
     ///   - certificates: [HTTPS and TLS listeners] The default certificate for the listener. You must provide exactly one certificate. Set CertificateArn to the certificate ARN but do not set IsDefault.
     ///   - defaultActions: The actions for the default rule.
     ///   - listenerArn: The Amazon Resource Name (ARN) of the listener.
-    ///   - mutualAuthentication: [HTTPS listeners] The mutual authentication configuration information.
+    ///   - mutualAuthentication: [HTTPS and TLS listeners] The mutual authentication configuration information.
     ///   - port: The port for connections from clients to the load balancer. You can't specify a port for a Gateway Load Balancer.
     ///   - protocol: The protocol for connections from clients to the load balancer. Application Load Balancers support the HTTP and HTTPS protocols. Network Load Balancers support the TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC protocols. You can’t change the protocol to UDP, TCP_UDP, QUIC, or TCP_QUIC if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer.
     ///   - sslPolicy: [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. For more information, see Security policies in the Application Load Balancers Guide or Security policies in the Network Load Balancers Guide.
@@ -1935,7 +1935,7 @@ public struct ElasticLoadBalancingV2: AWSService {
 extension ElasticLoadBalancingV2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: ElasticLoadBalancingV2, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

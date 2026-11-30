@@ -25,6 +25,19 @@ import Foundation
 extension ElementalInference {
     // MARK: Enums
 
+    public enum BedrockApi: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case invokeModel = "INVOKE_MODEL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContextType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case clipMetadata = "CLIP_METADATA"
+        case contextualMetadata = "CONTEXTUAL_METADATA"
+        case frames = "FRAMES"
+        case subtitles = "SUBTITLES"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DataSourceSport: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case americanFootball = "american-football"
         case basketball = "basketball"
@@ -32,6 +45,7 @@ extension ElementalInference {
     }
 
     public enum DictionaryLanguage: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ara = "ara"
         case deu = "deu"
         case eng = "eng"
         case fra = "fra"
@@ -47,6 +61,18 @@ extension ElementalInference {
         case deleted = "DELETED"
         case deleting = "DELETING"
         case referenced = "REFERENCED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum EventBridgeDeliveryMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ExtendedAnalysisMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
         public var description: String { return self.rawValue }
     }
 
@@ -66,6 +92,22 @@ extension ElementalInference {
         public var description: String { return self.rawValue }
     }
 
+    public enum FrameSamplingMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case first = "FIRST"
+        case last = "LAST"
+        case uniform = "UNIFORM"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FunctionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "AVAILABLE"
+        case creating = "CREATING"
+        case deleted = "DELETED"
+        case deleting = "DELETING"
+        case referenced = "REFERENCED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum OutputStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disabled = "DISABLED"
         case enabled = "ENABLED"
@@ -79,6 +121,19 @@ extension ElementalInference {
         public var description: String { return self.rawValue }
     }
 
+    public enum ScheduleActionErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case internalError = "INTERNAL_ERROR"
+        case invalidActionTarget = "INVALID_ACTION_TARGET"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ScheduleActionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case completed = "COMPLETED"
+        case failed = "FAILED"
+        case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SummaryGenerationMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disabled = "DISABLED"
         case enabled = "ENABLED"
@@ -86,6 +141,7 @@ extension ElementalInference {
     }
 
     public enum TranscriptionLanguage: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ara = "ara"
         case deu = "deu"
         case eng = "eng"
         case engAu = "eng-au"
@@ -98,6 +154,47 @@ extension ElementalInference {
         public var description: String { return self.rawValue }
     }
 
+    public enum FunctionTarget: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Send the request to an Amazon Bedrock model.
+        case bedrock(BedrockFunctionTarget)
+        /// Send the request nowhere. Use this target to reshape the metadata that Elemental Inference already produces, with no model invocation and no model charges.
+        case passthrough(PassthroughFunctionTarget)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .bedrock:
+                let value = try container.decode(BedrockFunctionTarget.self, forKey: .bedrock)
+                self = .bedrock(value)
+            case .passthrough:
+                let value = try container.decode(PassthroughFunctionTarget.self, forKey: .passthrough)
+                self = .passthrough(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .bedrock(let value):
+                try container.encode(value, forKey: .bedrock)
+            case .passthrough(let value):
+                try container.encode(value, forKey: .passthrough)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bedrock = "bedrock"
+            case passthrough = "passthrough"
+        }
+    }
+
     public enum OutputConfig: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// The output config type that applies to the clipping feature.
         case clipping(ClippingConfig)
@@ -105,6 +202,8 @@ extension ElementalInference {
         case contextualMetadata(ContextualMetadataConfig)
         /// The output config type that applies to the cropping feature.
         case cropping(CroppingConfig)
+        /// The output config type that applies to a function.
+        case function(FunctionConfig)
         /// The output config type that applies to the smart subtitling feature.
         case subtitling(SubtitlingConfig)
 
@@ -127,6 +226,9 @@ extension ElementalInference {
             case .cropping:
                 let value = try container.decode(CroppingConfig.self, forKey: .cropping)
                 self = .cropping(value)
+            case .function:
+                let value = try container.decode(FunctionConfig.self, forKey: .function)
+                self = .function(value)
             case .subtitling:
                 let value = try container.decode(SubtitlingConfig.self, forKey: .subtitling)
                 self = .subtitling(value)
@@ -142,6 +244,8 @@ extension ElementalInference {
                 try container.encode(value, forKey: .contextualMetadata)
             case .cropping(let value):
                 try container.encode(value, forKey: .cropping)
+            case .function(let value):
+                try container.encode(value, forKey: .function)
             case .subtitling(let value):
                 try container.encode(value, forKey: .subtitling)
             }
@@ -151,12 +255,14 @@ extension ElementalInference {
             switch self {
             case .clipping(let value):
                 try value.validate(name: "\(name).clipping")
+            case .contextualMetadata(let value):
+                try value.validate(name: "\(name).contextualMetadata")
             case .cropping(let value):
                 try value.validate(name: "\(name).cropping")
+            case .function(let value):
+                try value.validate(name: "\(name).function")
             case .subtitling(let value):
                 try value.validate(name: "\(name).subtitling")
-            default:
-                break
             }
         }
 
@@ -164,7 +270,125 @@ extension ElementalInference {
             case clipping = "clipping"
             case contextualMetadata = "contextualMetadata"
             case cropping = "cropping"
+            case function = "function"
             case subtitling = "subtitling"
+        }
+    }
+
+    public enum ScheduleActionOperation: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The operation type that removes the game from an event clipping output.
+        case removeClippingDataSourceConfiguration(RemoveClippingDataSourceConfiguration)
+        /// The operation type that attaches a game to an event clipping output.
+        case updateClippingDataSourceConfiguration(UpdateClippingDataSourceConfiguration)
+        /// The operation type that enables or disables an output.
+        case updateOutputStatus(UpdateOutputStatus)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .removeClippingDataSourceConfiguration:
+                let value = try container.decode(RemoveClippingDataSourceConfiguration.self, forKey: .removeClippingDataSourceConfiguration)
+                self = .removeClippingDataSourceConfiguration(value)
+            case .updateClippingDataSourceConfiguration:
+                let value = try container.decode(UpdateClippingDataSourceConfiguration.self, forKey: .updateClippingDataSourceConfiguration)
+                self = .updateClippingDataSourceConfiguration(value)
+            case .updateOutputStatus:
+                let value = try container.decode(UpdateOutputStatus.self, forKey: .updateOutputStatus)
+                self = .updateOutputStatus(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .removeClippingDataSourceConfiguration(let value):
+                try container.encode(value, forKey: .removeClippingDataSourceConfiguration)
+            case .updateClippingDataSourceConfiguration(let value):
+                try container.encode(value, forKey: .updateClippingDataSourceConfiguration)
+            case .updateOutputStatus(let value):
+                try container.encode(value, forKey: .updateOutputStatus)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .removeClippingDataSourceConfiguration(let value):
+                try value.validate(name: "\(name).removeClippingDataSourceConfiguration")
+            case .updateClippingDataSourceConfiguration(let value):
+                try value.validate(name: "\(name).updateClippingDataSourceConfiguration")
+            case .updateOutputStatus(let value):
+                try value.validate(name: "\(name).updateOutputStatus")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case removeClippingDataSourceConfiguration = "removeClippingDataSourceConfiguration"
+            case updateClippingDataSourceConfiguration = "updateClippingDataSourceConfiguration"
+            case updateOutputStatus = "updateOutputStatus"
+        }
+    }
+
+    public enum Trigger: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Run the function at a fixed interval of content. This is the only trigger for a function that references media.transcript. Can't be used with a function that references media.contextual.
+        case fixedInterval(FixedIntervalTrigger)
+        /// Run the function once for each clip that an event clipping output detects. Requires clippingSettings. Can't be used with a function that references media.transcript or media.contextual.
+        case perClip(ClipTrigger)
+        /// Run the function once for each scene boundary that a contextual metadata output reports. Requires contextualMetadataSettings. Can't be used with a function that references media.transcript or media.clip.
+        case perScene(SceneTrigger)
+        /// Run the function once for each shot that Elemental Inference detects. Can't be used with a function that references media.transcript or media.clip.
+        case perShot(ShotTrigger)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .fixedInterval:
+                let value = try container.decode(FixedIntervalTrigger.self, forKey: .fixedInterval)
+                self = .fixedInterval(value)
+            case .perClip:
+                let value = try container.decode(ClipTrigger.self, forKey: .perClip)
+                self = .perClip(value)
+            case .perScene:
+                let value = try container.decode(SceneTrigger.self, forKey: .perScene)
+                self = .perScene(value)
+            case .perShot:
+                let value = try container.decode(ShotTrigger.self, forKey: .perShot)
+                self = .perShot(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .fixedInterval(let value):
+                try container.encode(value, forKey: .fixedInterval)
+            case .perClip(let value):
+                try container.encode(value, forKey: .perClip)
+            case .perScene(let value):
+                try container.encode(value, forKey: .perScene)
+            case .perShot(let value):
+                try container.encode(value, forKey: .perShot)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fixedInterval = "fixedInterval"
+            case perClip = "perClip"
+            case perScene = "perScene"
+            case perShot = "perShot"
         }
     }
 
@@ -250,6 +474,62 @@ extension ElementalInference {
         }
     }
 
+    public struct BedrockFunctionTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Bedrock API to call. The only valid value is INVOKE_MODEL.
+        public let api: BedrockApi
+        /// The model to invoke. Specify one of the following:   A model ID.   An inference profile ID.   The ARN of a custom model.   The ARN of a provisioned model.   Elemental Inference invokes the model in the Region of the feed. To use a model in other Regions, specify a cross-Region inference profile ID. A custom or provisioned model must be in the Region of the feed.  The request expression must produce a request body that this model accepts, and the model must accept the kind of media that the request expression references. For example, a text-only model can't accept a request that references media.frames.
+        public let model: String
+
+        @inlinable
+        public init(api: BedrockApi, model: String) {
+            self.api = api
+            self.model = model
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case api = "api"
+            case model = "model"
+        }
+    }
+
+    public struct ChooseOneQuestion: AWSEncodableShape & AWSDecodableShape {
+        /// A name for the question. The name must be unique among all the questions in the version, across all question types. The name can be up to 64 characters. It must start with a letter or an underscore, and can contain only the letters A-Z and a-z, the digits 0-9, and underscores.
+        public let name: String
+        /// The options that Elemental Inference chooses from. You can specify from 2 to 26 options. The question counts as one item toward the limit of 100 scored items in a version, regardless of how many options it has.
+        public let options: [QuestionOption]
+        /// The text of the question. The text can be up to 256 bytes, encoded in UTF-8. It can contain letters in any language, combining marks, digits, spaces, and the following characters: . , ? ! ' " ( ) - : ; / &amp; %, plus the curly apostrophe and quotation marks (U+2019, U+201C, and U+201D).
+        public let question: String
+
+        @inlinable
+        public init(name: String, options: [QuestionOption], question: String) {
+            self.name = name
+            self.options = options
+            self.question = question
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+            try self.options.forEach {
+                try $0.validate(name: "\(name).options[]")
+            }
+            try self.validate(self.options, name: "options", parent: name, max: 26)
+            try self.validate(self.options, name: "options", parent: name, min: 2)
+            try self.validate(self.question, name: "question", parent: name, max: 256)
+            try self.validate(self.question, name: "question", parent: name, min: 1)
+            try self.validate(self.question, name: "question", parent: name, pattern: "^[\\p{L}\\p{M}\\p{N} .,?!'\"’“”()\\-:;/&%]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case options = "options"
+            case question = "question"
+        }
+    }
+
+    public struct ClipTrigger: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
     public struct ClippingConfig: AWSEncodableShape & AWSDecodableShape {
         /// A string that you want Elemental Inference to always include in the event clipping metadata for this output. The string might identify the sports event in the source media, for example.
         public let callbackMetadata: String?
@@ -274,6 +554,24 @@ extension ElementalInference {
         }
     }
 
+    public struct ClippingSettings: AWSEncodableShape & AWSDecodableShape {
+        /// The name of an ENABLED event clipping output on this feed.
+        public let outputName: String
+
+        @inlinable
+        public init(outputName: String) {
+            self.outputName = outputName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.outputName, name: "outputName", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outputName = "outputName"
+        }
+    }
+
     public struct Competitor: AWSDecodableShape {
         /// Specifies whether this competitor is the home side in the fixture. If true, this competitor is the home side. If false, this competitor is the away side.
         public let isHome: Bool?
@@ -293,23 +591,53 @@ extension ElementalInference {
     }
 
     public struct ContextualMetadataConfig: AWSEncodableShape & AWSDecodableShape {
-        /// Specifies whether Elemental Inference generates a descriptive summary of the media content for this output.  Valid values:   ENABLED (default) – Elemental Inference generates a descriptive summary along with IAB taxonomy and GARM suitability classifications.    DISABLED – No descriptive summary is generated.
+        /// The question sets that you ask Elemental Inference about each shot, each scene, or both, in this output.  If you specify customQuestions, you must also set extendedAnalysis to DISABLED. If you omit extendedAnalysis, it defaults to ENABLED, and the request fails.  While a feed references a version of a question set, you can't delete that version or the question set.
+        public let customQuestions: CustomQuestionsConfig?
+        /// Specifies whether Elemental Inference generates extended analysis of the media content for this output. Extended analysis identifies the people, environments, brands, and on-screen text in the media content. This setting is independent of summaryGeneration.  Valid values:   ENABLED (default) – Elemental Inference populates the people, environments, brands, and on-screen text fields.    DISABLED – Elemental Inference doesn't populate the people, environments, brands, and on-screen text fields.    If you specify customQuestions, you must set this property to DISABLED.
+        public let extendedAnalysis: ExtendedAnalysisMode?
+        /// Specifies whether Elemental Inference generates a descriptive summary of the media content for this output, along with the objects and actions that it detects. This setting is independent of extendedAnalysis.  Valid values:   ENABLED (default) – Elemental Inference populates the summary, objects, and actions fields, along with the IAB taxonomy and GARM suitability classifications.    DISABLED – Elemental Inference doesn't populate the summary, objects, and actions fields.
         public let summaryGeneration: SummaryGenerationMode?
 
         @inlinable
-        public init(summaryGeneration: SummaryGenerationMode? = nil) {
+        public init(customQuestions: CustomQuestionsConfig? = nil, extendedAnalysis: ExtendedAnalysisMode? = nil, summaryGeneration: SummaryGenerationMode? = nil) {
+            self.customQuestions = customQuestions
+            self.extendedAnalysis = extendedAnalysis
             self.summaryGeneration = summaryGeneration
         }
 
+        public func validate(name: String) throws {
+            try self.customQuestions?.validate(name: "\(name).customQuestions")
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case customQuestions = "customQuestions"
+            case extendedAnalysis = "extendedAnalysis"
             case summaryGeneration = "summaryGeneration"
+        }
+    }
+
+    public struct ContextualMetadataSettings: AWSEncodableShape & AWSDecodableShape {
+        /// The name of an ENABLED contextual metadata output on this feed.
+        public let outputName: String
+
+        @inlinable
+        public init(outputName: String) {
+            self.outputName = outputName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.outputName, name: "outputName", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outputName = "outputName"
         }
     }
 
     public struct CreateDictionaryRequest: AWSEncodableShape {
         /// The dictionary entries payload. Contains the custom words and phrases for the dictionary. Maximum size is 40,960 characters.
         public let entries: String?
-        /// The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: eng, fra, ita, deu, spa, por.
+        /// The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values:    eng – English   fra – French   ita – Italian   deu – German   spa – Spanish   por – Portuguese   ara – Arabic
         public let language: DictionaryLanguage
         /// A user-friendly name for this dictionary.
         public let name: String
@@ -467,6 +795,115 @@ extension ElementalInference {
         }
     }
 
+    public struct CreateFunctionRequest: AWSEncodableShape {
+        /// The description of the function. Maximum length: 1,024 characters.
+        public let description: String?
+        /// Specifies whether Elemental Inference also sends this function's results to Amazon EventBridge. Elemental Inference sends a result only when the result is a JSON object with a top-level eventBridge field set to true. It sends the result, unchanged, as a Function Metadata Generated event to the default event bus in your account, after the result is available from GetMetadata. If the result is larger than 64 KB, the event has resultOmitted set to true in place of the result.  Valid values:   ENABLED – Elemental Inference sends each marked result as an event.   DISABLED (default) – Elemental Inference doesn't send events.   For a Bedrock target, ENABLED requires a response expression, because the model response itself never has a top-level eventBridge field. A feed output that runs a function with ENABLED can't use a fixedInterval trigger shorter than 4 seconds.
+        public let eventBridgeDelivery: EventBridgeDeliveryMode?
+        /// A name for this function.
+        public let name: String
+        /// The JSONata expression that builds the request. Elemental Inference evaluates it against the media object of the feed, which holds the media and metadata that the function asked for. Maximum length: 5,120 characters.  When you save the function, Elemental Inference evaluates the expression against sample media and rejects it if the evaluation fails. For a Bedrock target, the result must be a JSON object; Elemental Inference doesn't check that the object is a valid request body for the model. The expression can reference at most one of media.transcript, media.contextual, and media.clip. For a passthrough target, it can't reference media.frames.
+        public let requestExpression: String
+        /// The JSONata expression that selects what to store. Elemental Inference evaluates it against the result as its root: the model response for a Bedrock target, or the output of the request expression for a passthrough target. If a function has no response expression, Elemental Inference stores the entire result. Maximum length: 5,120 characters.  When you save the function, Elemental Inference checks that the expression is valid JSONata. For a passthrough target, it also evaluates the request and response expressions together against sample media, and rejects them if they produce no value.
+        public let responseExpression: String?
+        /// The tags to associate with this function.
+        public let tags: [String: String]?
+        /// The destination for the request that the function builds.
+        public let target: FunctionTarget
+
+        @inlinable
+        public init(description: String? = nil, eventBridgeDelivery: EventBridgeDeliveryMode? = nil, name: String, requestExpression: String, responseExpression: String? = nil, tags: [String: String]? = nil, target: FunctionTarget) {
+            self.description = description
+            self.eventBridgeDelivery = eventBridgeDelivery
+            self.name = name
+            self.requestExpression = requestExpression
+            self.responseExpression = responseExpression
+            self.tags = tags
+            self.target = target
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\w \\-\\.',@:;]*$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+            try self.validate(self.requestExpression, name: "requestExpression", parent: name, max: 5120)
+            try self.validate(self.responseExpression, name: "responseExpression", parent: name, max: 5120)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case eventBridgeDelivery = "eventBridgeDelivery"
+            case name = "name"
+            case requestExpression = "requestExpression"
+            case responseExpression = "responseExpression"
+            case tags = "tags"
+            case target = "target"
+        }
+    }
+
+    public struct CreateFunctionResponse: AWSDecodableShape {
+        /// The ARN of the function.
+        public let arn: String
+        /// The kinds of media context that this function uses. Elemental Inference derives this field from the media paths that the request expression references; you can't set it. An empty list means that the expression references no media, so Elemental Inference supplies none at run time.
+        public let contextTypes: [ContextType]?
+        /// The description of the function.
+        public let description: String?
+        /// Indicates whether Elemental Inference also sends this function's results to Amazon EventBridge. With ENABLED, each result that is a JSON object with a top-level eventBridge field set to true is also sent as a Function Metadata Generated event to the default event bus in your account.
+        public let eventBridgeDelivery: EventBridgeDeliveryMode?
+        /// The ID of the function.
+        public let id: String
+        /// The name of the function.
+        public let name: String
+        /// The IDs of the feeds that have a function output, enabled or disabled, that references this function. While this list isn't empty, the function can't be deleted, and its name and target can't be changed.
+        public let references: [String]?
+        /// The JSONata expression that builds the request. Elemental Inference evaluates it against the media object of the feed, which holds the media and metadata that the function asked for.
+        public let requestExpression: String
+        /// The JSONata expression that selects what to store. Elemental Inference evaluates it against the result as its root: the model response for a Bedrock target, or the output of the request expression for a passthrough target. If a function has no response expression, Elemental Inference stores the entire result.
+        public let responseExpression: String?
+        /// The status of the function. A successful request returns CREATING. The function is ready to use as soon as the request succeeds.
+        public let status: FunctionStatus
+        /// The tags associated with the function.
+        public let tags: [String: String]?
+        /// The destination for the request that the function builds.
+        public let target: FunctionTarget
+
+        @inlinable
+        public init(arn: String, contextTypes: [ContextType]? = nil, description: String? = nil, eventBridgeDelivery: EventBridgeDeliveryMode? = nil, id: String, name: String, references: [String]? = nil, requestExpression: String, responseExpression: String? = nil, status: FunctionStatus, tags: [String: String]? = nil, target: FunctionTarget) {
+            self.arn = arn
+            self.contextTypes = contextTypes
+            self.description = description
+            self.eventBridgeDelivery = eventBridgeDelivery
+            self.id = id
+            self.name = name
+            self.references = references
+            self.requestExpression = requestExpression
+            self.responseExpression = responseExpression
+            self.status = status
+            self.tags = tags
+            self.target = target
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case contextTypes = "contextTypes"
+            case description = "description"
+            case eventBridgeDelivery = "eventBridgeDelivery"
+            case id = "id"
+            case name = "name"
+            case references = "references"
+            case requestExpression = "requestExpression"
+            case responseExpression = "responseExpression"
+            case status = "status"
+            case tags = "tags"
+            case target = "target"
+        }
+    }
+
     public struct CreateOutput: AWSEncodableShape {
         /// A description for the output.
         public let description: String?
@@ -500,6 +937,284 @@ extension ElementalInference {
         }
     }
 
+    public struct CreateQuestionSetRequest: AWSEncodableShape {
+        /// An array of questions that Elemental Inference answers by choosing one of their options. You can specify up to 10 chooseOne questions. An empty array is the same as omitting this property.
+        public let chooseOne: [ChooseOneQuestion]?
+        /// A user-friendly name for this question set.
+        public let name: String
+        /// Optional tags to associate with the question set. You can also add tags later, using TagResource.
+        public let tags: [String: String]?
+        /// An array of questions that Elemental Inference answers with yes or no. You can specify up to 50 yesNo questions. An empty array is the same as omitting this property.
+        public let yesNo: [YesNoQuestion]?
+        /// An array of questions that you ask about each of their options. Elemental Inference answers yes or no for each option. You can specify up to 10 yesNoPerOption questions. An empty array is the same as omitting this property.
+        public let yesNoPerOption: [YesNoPerOptionQuestion]?
+
+        @inlinable
+        public init(chooseOne: [ChooseOneQuestion]? = nil, name: String, tags: [String: String]? = nil, yesNo: [YesNoQuestion]? = nil, yesNoPerOption: [YesNoPerOptionQuestion]? = nil) {
+            self.chooseOne = chooseOne
+            self.name = name
+            self.tags = tags
+            self.yesNo = yesNo
+            self.yesNoPerOption = yesNoPerOption
+        }
+
+        public func validate(name: String) throws {
+            try self.chooseOne?.forEach {
+                try $0.validate(name: "\(name).chooseOne[]")
+            }
+            try self.validate(self.chooseOne, name: "chooseOne", parent: name, max: 10)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.yesNo?.forEach {
+                try $0.validate(name: "\(name).yesNo[]")
+            }
+            try self.validate(self.yesNo, name: "yesNo", parent: name, max: 50)
+            try self.yesNoPerOption?.forEach {
+                try $0.validate(name: "\(name).yesNoPerOption[]")
+            }
+            try self.validate(self.yesNoPerOption, name: "yesNoPerOption", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case chooseOne = "chooseOne"
+            case name = "name"
+            case tags = "tags"
+            case yesNo = "yesNo"
+            case yesNoPerOption = "yesNoPerOption"
+        }
+    }
+
+    public struct CreateQuestionSetResponse: AWSDecodableShape {
+        /// The ARN of the question set.
+        public let arn: String
+        /// The chooseOne questions that you specified in the request, in the order that you specified them. Elemental Inference doesn't return this property if the request didn't include any chooseOne questions.
+        public let chooseOne: [ChooseOneQuestion]?
+        /// The description of the version. Elemental Inference doesn't return this property for CreateQuestionSet, because the DRAFT version has no description.
+        public let description: String?
+        /// A unique ID that Elemental Inference assigns to the question set.
+        public let id: String
+        /// The number of the highest version that you have published for this question set. Elemental Inference doesn't return this property for CreateQuestionSet, because a new question set has no published versions.
+        public let latestVersion: String?
+        /// The name that you specified in the request.
+        public let name: String
+        /// A list of feed IDs that reference this version of the question set. For a new question set, the list is empty.
+        public let references: [String]?
+        /// The SHA-256 hash of the DRAFT version, as 64 lowercase hexadecimal characters. The hash covers the name of the question set and its questions. You can specify this value in a CreateQuestionSetVersion request, so that Elemental Inference publishes DRAFT only if it hasn't changed.
+        public let sha256: String
+        /// Any tags that you included when you created the question set.
+        public let tags: [String: String]?
+        /// The version that this response describes. For CreateQuestionSet, the version is always DRAFT.
+        public let version: String
+        /// The yesNo questions that you specified in the request, in the order that you specified them. Elemental Inference doesn't return this property if the request didn't include any yesNo questions.
+        public let yesNo: [YesNoQuestion]?
+        /// The yesNoPerOption questions that you specified in the request, in the order that you specified them. Elemental Inference doesn't return this property if the request didn't include any yesNoPerOption questions.
+        public let yesNoPerOption: [YesNoPerOptionQuestion]?
+
+        @inlinable
+        public init(arn: String, chooseOne: [ChooseOneQuestion]? = nil, description: String? = nil, id: String, latestVersion: String? = nil, name: String, references: [String]? = nil, sha256: String, tags: [String: String]? = nil, version: String, yesNo: [YesNoQuestion]? = nil, yesNoPerOption: [YesNoPerOptionQuestion]? = nil) {
+            self.arn = arn
+            self.chooseOne = chooseOne
+            self.description = description
+            self.id = id
+            self.latestVersion = latestVersion
+            self.name = name
+            self.references = references
+            self.sha256 = sha256
+            self.tags = tags
+            self.version = version
+            self.yesNo = yesNo
+            self.yesNoPerOption = yesNoPerOption
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case chooseOne = "chooseOne"
+            case description = "description"
+            case id = "id"
+            case latestVersion = "latestVersion"
+            case name = "name"
+            case references = "references"
+            case sha256 = "sha256"
+            case tags = "tags"
+            case version = "version"
+            case yesNo = "yesNo"
+            case yesNoPerOption = "yesNoPerOption"
+        }
+    }
+
+    public struct CreateQuestionSetVersionRequest: AWSEncodableShape {
+        /// A description of the new version. You can't change the description after Elemental Inference publishes the version. If DRAFT hasn't changed since the latest version, Elemental Inference ignores this value and returns the latest version with its existing description.  The description can be up to 256 characters. It can contain the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: - . ' , @ : ;.
+        public let description: String?
+        /// The ID of the question set whose DRAFT version you want to publish.
+        public let id: String
+        /// The SHA-256 hash of the DRAFT version that you want to publish, as returned by GetQuestionSet or UpdateQuestionSet. If you specify this value, Elemental Inference publishes DRAFT only if its current hash matches. If it doesn't match, because DRAFT changed after you retrieved it, the request fails with ConflictException.  If you don't specify this value, Elemental Inference publishes DRAFT as it is when it receives the request.
+        public let sha256: String?
+
+        @inlinable
+        public init(description: String? = nil, id: String, sha256: String? = nil) {
+            self.description = description
+            self.id = id
+            self.sha256 = sha256
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            request.encodePath(self.id, key: "id")
+            try container.encodeIfPresent(self.sha256, forKey: .sha256)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.description, name: "description", parent: name, min: 1)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\w \\-\\.',@:;]*$")
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+            try self.validate(self.sha256, name: "sha256", parent: name, pattern: "^[a-f0-9]{64}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case sha256 = "sha256"
+        }
+    }
+
+    public struct CreateQuestionSetVersionResponse: AWSDecodableShape {
+        /// The ARN of the question set.
+        public let arn: String
+        /// The chooseOne questions in this version. Elemental Inference doesn't return this property if the version has no chooseOne questions.
+        public let chooseOne: [ChooseOneQuestion]?
+        /// The description of the version. For a new version, this is the description that you specified in the request. If DRAFT hadn't changed since the latest version, this is the description of that existing version. Elemental Inference doesn't return this property if the version has no description.
+        public let description: String?
+        /// The ID of the question set.
+        public let id: String
+        /// The number of the highest version that you have published for this question set. It's the same as version.
+        public let latestVersion: String?
+        /// The name of the question set at this version.
+        public let name: String
+        /// A list of feed IDs that reference this version of the question set. For a new version, the list is empty.
+        public let references: [String]?
+        /// The SHA-256 hash of the version, as 64 lowercase hexadecimal characters. It's the same as the hash of the DRAFT version that Elemental Inference published.
+        public let sha256: String
+        /// Any tags associated with the question set.
+        public let tags: [String: String]?
+        /// The number of the version that Elemental Inference published. If DRAFT hadn't changed since the latest version, this is the number of that existing version.
+        public let version: String
+        /// The yesNo questions in this version. Elemental Inference doesn't return this property if the version has no yesNo questions.
+        public let yesNo: [YesNoQuestion]?
+        /// The yesNoPerOption questions in this version. Elemental Inference doesn't return this property if the version has no yesNoPerOption questions.
+        public let yesNoPerOption: [YesNoPerOptionQuestion]?
+
+        @inlinable
+        public init(arn: String, chooseOne: [ChooseOneQuestion]? = nil, description: String? = nil, id: String, latestVersion: String? = nil, name: String, references: [String]? = nil, sha256: String, tags: [String: String]? = nil, version: String, yesNo: [YesNoQuestion]? = nil, yesNoPerOption: [YesNoPerOptionQuestion]? = nil) {
+            self.arn = arn
+            self.chooseOne = chooseOne
+            self.description = description
+            self.id = id
+            self.latestVersion = latestVersion
+            self.name = name
+            self.references = references
+            self.sha256 = sha256
+            self.tags = tags
+            self.version = version
+            self.yesNo = yesNo
+            self.yesNoPerOption = yesNoPerOption
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case chooseOne = "chooseOne"
+            case description = "description"
+            case id = "id"
+            case latestVersion = "latestVersion"
+            case name = "name"
+            case references = "references"
+            case sha256 = "sha256"
+            case tags = "tags"
+            case version = "version"
+            case yesNo = "yesNo"
+            case yesNoPerOption = "yesNoPerOption"
+        }
+    }
+
+    public struct CreateScheduleActionRequest: AWSEncodableShape {
+        /// A name for the schedule action. The name must be unique within the feed. You can reuse the name of an action that you deleted.
+        public let actionName: String
+        /// Specifies the ID of the feed that you want to add the schedule action to.
+        public let id: String
+        /// Specifies the list of configuration changes that you want to make to the feed. Elemental Inference applies all the operations in an action together, in the order that you specify them. If any operation fails, Elemental Inference doesn't apply any of them.
+        public let operations: [ScheduleActionOperation]
+        /// Specifies when the action runs.
+        public let startConfiguration: ScheduleActionStartConfiguration
+
+        @inlinable
+        public init(actionName: String, id: String, operations: [ScheduleActionOperation], startConfiguration: ScheduleActionStartConfiguration) {
+            self.actionName = actionName
+            self.id = id
+            self.operations = operations
+            self.startConfiguration = startConfiguration
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.actionName, forKey: .actionName)
+            request.encodePath(self.id, key: "id")
+            try container.encode(self.operations, forKey: .operations)
+            try container.encode(self.startConfiguration, forKey: .startConfiguration)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.actionName, name: "actionName", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+            try self.operations.forEach {
+                try $0.validate(name: "\(name).operations[]")
+            }
+            try self.validate(self.operations, name: "operations", parent: name, max: 10)
+            try self.validate(self.operations, name: "operations", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actionName = "actionName"
+            case operations = "operations"
+            case startConfiguration = "startConfiguration"
+        }
+    }
+
+    public struct CreateScheduleActionResponse: AWSDecodableShape {
+        /// The name that you specified.
+        public let actionName: String
+        /// A description of why the action failed. Elemental Inference returns this property only when the status is FAILED.
+        public let error: ScheduleActionError?
+        /// The configuration changes that the action makes to the feed.
+        public let operations: [ScheduleActionOperation]
+        /// Specifies when the action runs.
+        public let startConfiguration: ScheduleActionStartConfiguration
+        /// The status of the action. After you create the action successfully, Elemental Inference sets the status to PENDING.
+        public let status: ScheduleActionStatus
+
+        @inlinable
+        public init(actionName: String, error: ScheduleActionError? = nil, operations: [ScheduleActionOperation], startConfiguration: ScheduleActionStartConfiguration, status: ScheduleActionStatus) {
+            self.actionName = actionName
+            self.error = error
+            self.operations = operations
+            self.startConfiguration = startConfiguration
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actionName = "actionName"
+            case error = "error"
+            case operations = "operations"
+            case startConfiguration = "startConfiguration"
+            case status = "status"
+        }
+    }
+
     public struct CroppingConfig: AWSEncodableShape & AWSDecodableShape {
         /// An array of template groups for the crop output. Each template group provides the graphics-compositing templates that Elemental Inference applies to the cropped video. You can specify from 1 to 4 template groups.
         public let templateGroups: [TemplateGroup]?
@@ -519,6 +1234,29 @@ extension ElementalInference {
 
         private enum CodingKeys: String, CodingKey {
             case templateGroups = "templateGroups"
+        }
+    }
+
+    public struct CustomQuestionsConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The version of a question set to ask Elemental Inference about each scene.
+        public let scene: QuestionSetReference?
+        /// The version of a question set to ask Elemental Inference about each shot.
+        public let shot: QuestionSetReference?
+
+        @inlinable
+        public init(scene: QuestionSetReference? = nil, shot: QuestionSetReference? = nil) {
+            self.scene = scene
+            self.shot = shot
+        }
+
+        public func validate(name: String) throws {
+            try self.scene?.validate(name: "\(name).scene")
+            try self.shot?.validate(name: "\(name).shot")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scene = "scene"
+            case shot = "shot"
         }
     }
 
@@ -650,6 +1388,164 @@ extension ElementalInference {
             case arn = "arn"
             case id = "id"
             case status = "status"
+        }
+    }
+
+    public struct DeleteFunctionRequest: AWSEncodableShape {
+        /// The ID of the function.
+        public let id: String
+
+        @inlinable
+        public init(id: String) {
+            self.id = id
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.id, key: "id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteFunctionResponse: AWSDecodableShape {
+        /// The ARN of the function.
+        public let arn: String
+        /// The ID of the function.
+        public let id: String
+        /// The status of the function. A successful request returns DELETING. Elemental Inference removes the function before it returns the response.
+        public let status: FunctionStatus
+
+        @inlinable
+        public init(arn: String, id: String, status: FunctionStatus) {
+            self.arn = arn
+            self.id = id
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case id = "id"
+            case status = "status"
+        }
+    }
+
+    public struct DeleteQuestionSetRequest: AWSEncodableShape {
+        /// The ID of the question set to delete.
+        public let id: String
+
+        @inlinable
+        public init(id: String) {
+            self.id = id
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.id, key: "id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteQuestionSetResponse: AWSDecodableShape {
+        /// The ARN of the deleted question set.
+        public let arn: String
+        /// The ID of the deleted question set.
+        public let id: String
+
+        @inlinable
+        public init(arn: String, id: String) {
+            self.arn = arn
+            self.id = id
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case id = "id"
+        }
+    }
+
+    public struct DeleteQuestionSetVersionRequest: AWSEncodableShape {
+        /// The ID of the question set that contains the version.
+        public let id: String
+        /// The number of the published version to delete. You can't specify DRAFT.
+        public let questionSetVersion: String
+
+        @inlinable
+        public init(id: String, questionSetVersion: String) {
+            self.id = id
+            self.questionSetVersion = questionSetVersion
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.id, key: "id")
+            request.encodePath(self.questionSetVersion, key: "questionSetVersion")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+            try self.validate(self.questionSetVersion, name: "questionSetVersion", parent: name, max: 10)
+            try self.validate(self.questionSetVersion, name: "questionSetVersion", parent: name, min: 1)
+            try self.validate(self.questionSetVersion, name: "questionSetVersion", parent: name, pattern: "^[1-9][0-9]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteQuestionSetVersionResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteScheduleActionRequest: AWSEncodableShape {
+        /// The name of the schedule action that you want to delete.
+        public let actionName: String
+        /// The ID of the feed that holds the schedule action.
+        public let id: String
+
+        @inlinable
+        public init(actionName: String, id: String) {
+            self.actionName = actionName
+            self.id = id
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.actionName, key: "actionName")
+            request.encodePath(self.id, key: "id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.actionName, name: "actionName", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteScheduleActionResponse: AWSDecodableShape {
+        /// The name of the schedule action that Elemental Inference deleted.
+        public let actionName: String
+
+        @inlinable
+        public init(actionName: String) {
+            self.actionName = actionName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actionName = "actionName"
         }
     }
 
@@ -819,6 +1715,34 @@ extension ElementalInference {
         }
     }
 
+    public struct FixedIntervalTrigger: AWSEncodableShape & AWSDecodableShape {
+        /// The amount of content, in seconds, between runs of the function. Valid range: 1 to 60. For a function with eventBridgeDelivery set to ENABLED, the minimum is 4.
+        public let intervalSeconds: Int
+
+        @inlinable
+        public init(intervalSeconds: Int) {
+            self.intervalSeconds = intervalSeconds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case intervalSeconds = "intervalSeconds"
+        }
+    }
+
+    public struct FixedModeScheduleActionStartSettings: AWSEncodableShape & AWSDecodableShape {
+        /// The UTC time at which the action runs. Specify the time in whole seconds. For the range of times that you can specify, see the AWS Elemental Inference User Guide.  This time is approximate. The change can take a few minutes to take effect on the media that the feed is processing.
+        public let scheduledAt: Date
+
+        @inlinable
+        public init(scheduledAt: Date) {
+            self.scheduledAt = scheduledAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scheduledAt = "scheduledAt"
+        }
+    }
+
     public struct FixtureSummary: AWSDecodableShape {
         /// An array of the competitors (the teams or individuals) in the fixture.
         public let competitors: [Competitor]
@@ -850,6 +1774,138 @@ extension ElementalInference {
             case name = "name"
             case scheduledStart = "scheduledStart"
             case status = "status"
+        }
+    }
+
+    public struct FrameSamplingStrategy: AWSEncodableShape & AWSDecodableShape {
+        /// The number of frames to send on each run. Valid range: 1 to 64. The default is 1. Each frame adds to the size of the model request and to what the model charges for it.
+        public let count: Int?
+        /// Which frames of the window to send: FIRST (the first frames), UNIFORM (frames spread evenly across the window), or LAST (the last frames).
+        public let mode: FrameSamplingMode
+
+        @inlinable
+        public init(count: Int? = nil, mode: FrameSamplingMode) {
+            self.count = count
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "count"
+            case mode = "mode"
+        }
+    }
+
+    public struct FrameSettings: AWSEncodableShape & AWSDecodableShape {
+        /// The method for choosing which frames to send.
+        public let frameSampling: FrameSamplingStrategy
+        /// The size to resize each frame to. If you omit this structure, frames keep their source size. Smaller frames reduce the size of the model request.
+        public let frameSize: FrameSize?
+
+        @inlinable
+        public init(frameSampling: FrameSamplingStrategy, frameSize: FrameSize? = nil) {
+            self.frameSampling = frameSampling
+            self.frameSize = frameSize
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case frameSampling = "frameSampling"
+            case frameSize = "frameSize"
+        }
+    }
+
+    public struct FrameSize: AWSEncodableShape & AWSDecodableShape {
+        /// The height of each frame, in pixels. Valid range: 1 to 720.
+        public let heightPixels: Int
+        /// The width of each frame, in pixels. Valid range: 1 to 1280.
+        public let widthPixels: Int
+
+        @inlinable
+        public init(heightPixels: Int, widthPixels: Int) {
+            self.heightPixels = heightPixels
+            self.widthPixels = widthPixels
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case heightPixels = "heightPixels"
+            case widthPixels = "widthPixels"
+        }
+    }
+
+    public struct FunctionConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The event clipping output on this feed to read clips from. Required for a perClip trigger, and for a function that references media.clip.
+        public let clippingSettings: ClippingSettings?
+        /// The contextual metadata output on this feed to read scenes and classifications from. Required for a perScene trigger, and for a function that references media.contextual on a perShot trigger.
+        public let contextualMetadataSettings: ContextualMetadataSettings?
+        /// The frames to send on each run: how many, which ones, and at what size. Applies to a function that references media.frames. If you omit this structure, Elemental Inference sends the first frame of the window, at its source size.
+        public let frameSettings: FrameSettings?
+        /// The ARN of the function to run. The function must exist in the same account and the same Region as the feed.
+        public let functionArn: String
+        /// The smart subtitles output on this feed to read the transcript from. Required for a function that references media.transcript.
+        public let subtitlingSettings: SubtitlingSettings?
+        /// Determines when the function runs.
+        public let trigger: Trigger
+
+        @inlinable
+        public init(clippingSettings: ClippingSettings? = nil, contextualMetadataSettings: ContextualMetadataSettings? = nil, frameSettings: FrameSettings? = nil, functionArn: String, subtitlingSettings: SubtitlingSettings? = nil, trigger: Trigger) {
+            self.clippingSettings = clippingSettings
+            self.contextualMetadataSettings = contextualMetadataSettings
+            self.frameSettings = frameSettings
+            self.functionArn = functionArn
+            self.subtitlingSettings = subtitlingSettings
+            self.trigger = trigger
+        }
+
+        public func validate(name: String) throws {
+            try self.clippingSettings?.validate(name: "\(name).clippingSettings")
+            try self.contextualMetadataSettings?.validate(name: "\(name).contextualMetadataSettings")
+            try self.subtitlingSettings?.validate(name: "\(name).subtitlingSettings")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clippingSettings = "clippingSettings"
+            case contextualMetadataSettings = "contextualMetadataSettings"
+            case frameSettings = "frameSettings"
+            case functionArn = "functionArn"
+            case subtitlingSettings = "subtitlingSettings"
+            case trigger = "trigger"
+        }
+    }
+
+    public struct FunctionSummary: AWSDecodableShape {
+        /// The ARN of the function.
+        public let arn: String
+        /// The kinds of media context that this function uses. Elemental Inference derives this field from the media paths that the request expression references; you can't set it. An empty list means that the expression references no media, so Elemental Inference supplies none at run time.
+        public let contextTypes: [ContextType]?
+        /// The description of the function.
+        public let description: String?
+        /// The ID of the function.
+        public let id: String
+        /// The name of the function.
+        public let name: String
+        /// The status of the function.
+        public let status: FunctionStatus
+        /// The destination for the request that the function builds.
+        public let target: FunctionTarget?
+
+        @inlinable
+        public init(arn: String, contextTypes: [ContextType]? = nil, description: String? = nil, id: String, name: String, status: FunctionStatus, target: FunctionTarget? = nil) {
+            self.arn = arn
+            self.contextTypes = contextTypes
+            self.description = description
+            self.id = id
+            self.name = name
+            self.status = status
+            self.target = target
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case contextTypes = "contextTypes"
+            case description = "description"
+            case id = "id"
+            case name = "name"
+            case status = "status"
+            case target = "target"
         }
     }
 
@@ -1076,6 +2132,86 @@ extension ElementalInference {
         }
     }
 
+    public struct GetFunctionRequest: AWSEncodableShape {
+        /// The ID of the function.
+        public let id: String
+
+        @inlinable
+        public init(id: String) {
+            self.id = id
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.id, key: "id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetFunctionResponse: AWSDecodableShape {
+        /// The ARN of the function.
+        public let arn: String
+        /// The kinds of media context that this function uses. Elemental Inference derives this field from the media paths that the request expression references; you can't set it. An empty list means that the expression references no media, so Elemental Inference supplies none at run time.
+        public let contextTypes: [ContextType]?
+        /// The description of the function.
+        public let description: String?
+        /// Indicates whether Elemental Inference also sends this function's results to Amazon EventBridge. With ENABLED, each result that is a JSON object with a top-level eventBridge field set to true is also sent as a Function Metadata Generated event to the default event bus in your account.
+        public let eventBridgeDelivery: EventBridgeDeliveryMode?
+        /// The ID of the function.
+        public let id: String
+        /// The name of the function.
+        public let name: String
+        /// The IDs of the feeds that have a function output, enabled or disabled, that references this function. While this list isn't empty, the function can't be deleted, and its name and target can't be changed.
+        public let references: [String]?
+        /// The JSONata expression that builds the request. Elemental Inference evaluates it against the media object of the feed, which holds the media and metadata that the function asked for.
+        public let requestExpression: String
+        /// The JSONata expression that selects what to store. Elemental Inference evaluates it against the result as its root: the model response for a Bedrock target, or the output of the request expression for a passthrough target. If a function has no response expression, Elemental Inference stores the entire result.
+        public let responseExpression: String?
+        /// The status of the function.
+        public let status: FunctionStatus
+        /// The tags associated with the function.
+        public let tags: [String: String]?
+        /// The destination for the request that the function builds.
+        public let target: FunctionTarget
+
+        @inlinable
+        public init(arn: String, contextTypes: [ContextType]? = nil, description: String? = nil, eventBridgeDelivery: EventBridgeDeliveryMode? = nil, id: String, name: String, references: [String]? = nil, requestExpression: String, responseExpression: String? = nil, status: FunctionStatus, tags: [String: String]? = nil, target: FunctionTarget) {
+            self.arn = arn
+            self.contextTypes = contextTypes
+            self.description = description
+            self.eventBridgeDelivery = eventBridgeDelivery
+            self.id = id
+            self.name = name
+            self.references = references
+            self.requestExpression = requestExpression
+            self.responseExpression = responseExpression
+            self.status = status
+            self.tags = tags
+            self.target = target
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case contextTypes = "contextTypes"
+            case description = "description"
+            case eventBridgeDelivery = "eventBridgeDelivery"
+            case id = "id"
+            case name = "name"
+            case references = "references"
+            case requestExpression = "requestExpression"
+            case responseExpression = "responseExpression"
+            case status = "status"
+            case tags = "tags"
+            case target = "target"
+        }
+    }
+
     public struct GetOutput: AWSDecodableShape {
         /// The description of the output.
         public let description: String?
@@ -1103,6 +2239,93 @@ extension ElementalInference {
             case name = "name"
             case outputConfig = "outputConfig"
             case status = "status"
+        }
+    }
+
+    public struct GetQuestionSetRequest: AWSEncodableShape {
+        /// The ID of the question set to retrieve.
+        public let id: String
+        /// The version of the question set to retrieve: DRAFT or the number of a published version. If you don't specify a version, Elemental Inference returns DRAFT.
+        public let questionSetVersion: String?
+
+        @inlinable
+        public init(id: String, questionSetVersion: String? = nil) {
+            self.id = id
+            self.questionSetVersion = questionSetVersion
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.id, key: "id")
+            request.encodeQuery(self.questionSetVersion, key: "questionSetVersion")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+            try self.validate(self.questionSetVersion, name: "questionSetVersion", parent: name, max: 10)
+            try self.validate(self.questionSetVersion, name: "questionSetVersion", parent: name, min: 1)
+            try self.validate(self.questionSetVersion, name: "questionSetVersion", parent: name, pattern: "^(DRAFT|[1-9][0-9]*)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetQuestionSetResponse: AWSDecodableShape {
+        /// The ARN of the question set.
+        public let arn: String
+        /// The chooseOne questions in this version. Elemental Inference doesn't return this property if the version has no chooseOne questions.
+        public let chooseOne: [ChooseOneQuestion]?
+        /// The description that you specified when you published this version. Elemental Inference doesn't return this property for DRAFT, or for a version that you published without a description.
+        public let description: String?
+        /// The ID of the question set.
+        public let id: String
+        /// The number of the highest version that you have published for this question set, even if you have since deleted that version. Elemental Inference doesn't return this property if you haven't published a version.
+        public let latestVersion: String?
+        /// The name of the question set at this version. For a published version, this is the name that the question set had when the version was published.
+        public let name: String
+        /// A list of feed IDs that reference this version of the question set. The list doesn't include feeds that reference other versions.
+        public let references: [String]?
+        /// The SHA-256 hash of this version, as 64 lowercase hexadecimal characters. The hash covers the name of the question set and its questions at this version. For DRAFT, you can specify this value in a CreateQuestionSetVersion request, so that Elemental Inference publishes DRAFT only if it hasn't changed.
+        public let sha256: String
+        /// The tags associated with the question set.
+        public let tags: [String: String]?
+        /// The version that this response describes: DRAFT or the number of a published version.
+        public let version: String
+        /// The yesNo questions in this version. Elemental Inference doesn't return this property if the version has no yesNo questions.
+        public let yesNo: [YesNoQuestion]?
+        /// The yesNoPerOption questions in this version. Elemental Inference doesn't return this property if the version has no yesNoPerOption questions.
+        public let yesNoPerOption: [YesNoPerOptionQuestion]?
+
+        @inlinable
+        public init(arn: String, chooseOne: [ChooseOneQuestion]? = nil, description: String? = nil, id: String, latestVersion: String? = nil, name: String, references: [String]? = nil, sha256: String, tags: [String: String]? = nil, version: String, yesNo: [YesNoQuestion]? = nil, yesNoPerOption: [YesNoPerOptionQuestion]? = nil) {
+            self.arn = arn
+            self.chooseOne = chooseOne
+            self.description = description
+            self.id = id
+            self.latestVersion = latestVersion
+            self.name = name
+            self.references = references
+            self.sha256 = sha256
+            self.tags = tags
+            self.version = version
+            self.yesNo = yesNo
+            self.yesNoPerOption = yesNoPerOption
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case chooseOne = "chooseOne"
+            case description = "description"
+            case id = "id"
+            case latestVersion = "latestVersion"
+            case name = "name"
+            case references = "references"
+            case sha256 = "sha256"
+            case tags = "tags"
+            case version = "version"
+            case yesNo = "yesNo"
+            case yesNoPerOption = "yesNoPerOption"
         }
     }
 
@@ -1186,6 +2409,182 @@ extension ElementalInference {
         }
     }
 
+    public struct ListFunctionsRequest: AWSEncodableShape {
+        /// The maximum number of functions to return in one response. Valid range: 1 to 100. The default is 100.
+        public let maxResults: Int?
+        /// The token that identifies the page of results to return. Use the nextToken value from a previous response.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListFunctionsResponse: AWSDecodableShape {
+        /// An array of function summaries.
+        public let functions: [FunctionSummary]
+        /// The token to use in a subsequent request to get the next page of results. This field is absent when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(functions: [FunctionSummary], nextToken: String? = nil) {
+            self.functions = functions
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case functions = "functions"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListQuestionSetVersionsRequest: AWSEncodableShape {
+        /// The ID of the question set whose versions you want to list.
+        public let id: String
+        /// The maximum number of results to return per API request. Valid range: 1 to 100.
+        public let maxResults: Int?
+        /// The token that identifies the next batch of results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(id: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.id = id
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.id, key: "id")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListQuestionSetVersionsResponse: AWSDecodableShape {
+        /// The token to use to retrieve the next batch of results.
+        public let nextToken: String?
+        /// A list of QuestionSetVersionSummary objects.
+        public let versions: [QuestionSetVersionSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, versions: [QuestionSetVersionSummary]) {
+            self.nextToken = nextToken
+            self.versions = versions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case versions = "versions"
+        }
+    }
+
+    public struct ListQuestionSetsRequest: AWSEncodableShape {
+        /// The maximum number of results to return per API request. Valid range: 1 to 100.
+        public let maxResults: Int?
+        /// The token that identifies the next batch of results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListQuestionSetsResponse: AWSDecodableShape {
+        /// The token to use to retrieve the next batch of results.
+        public let nextToken: String?
+        /// A list of QuestionSetSummary objects.
+        public let questionSets: [QuestionSetSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, questionSets: [QuestionSetSummary]) {
+            self.nextToken = nextToken
+            self.questionSets = questionSets
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case questionSets = "questionSets"
+        }
+    }
+
+    public struct ListScheduleActionsRequest: AWSEncodableShape {
+        /// The ID of the feed that you want to query.
+        public let id: String
+        /// The maximum number of results to return for each API request. If you don't specify MaxResults, Elemental Inference returns a maximum of 10 results for each page.
+        public let maxResults: Int?
+        /// The token that identifies the batch of results that you want to see. To see the next batch, submit the request a second time and specify the NextToken value that Elemental Inference returned.
+        public let nextToken: String?
+
+        @inlinable
+        public init(id: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.id = id
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.id, key: "id")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListScheduleActionsResponse: AWSDecodableShape {
+        /// The token that identifies the next batch of results. Elemental Inference returns it only when more results are available.
+        public let nextToken: String?
+        /// A list of the schedule actions on the feed.
+        public let scheduleActions: [ScheduleAction]
+
+        @inlinable
+        public init(nextToken: String? = nil, scheduleActions: [ScheduleAction]) {
+            self.nextToken = nextToken
+            self.scheduleActions = scheduleActions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case scheduleActions = "scheduleActions"
+        }
+    }
+
     public struct ListTagsForResourceRequest: AWSEncodableShape {
         /// The ARN of the resource whose tags you want to query.
         public let resourceArn: String
@@ -1202,7 +2601,7 @@ extension ElementalInference {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[a-z\\-]*:elemental-inference[a-z\\-]*:[a-z0-9\\-]+:[0-9]{12}:(feed|dictionary)/[a-zA-Z0-9]{1,19}$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[a-z\\-]*:elemental-inference[a-z\\-]*:[a-z0-9\\-]+:[0-9]{12}:[a-z\\-]+/[a-zA-Z0-9]{1,19}$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -1220,6 +2619,10 @@ extension ElementalInference {
         private enum CodingKeys: String, CodingKey {
             case tags = "tags"
         }
+    }
+
+    public struct PassthroughFunctionTarget: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
     }
 
     public struct PutFeedPolicyRequest: AWSEncodableShape {
@@ -1254,6 +2657,178 @@ extension ElementalInference {
 
     public struct PutFeedPolicyResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct QuestionOption: AWSEncodableShape & AWSDecodableShape {
+        /// A name for the option. The name must be unique among the options of the question. The name can be up to 64 characters. It must start with a letter or an underscore, and can contain only the letters A-Z and a-z, the digits 0-9, and underscores.
+        public let name: String
+        /// The text of the option. The text must be unique among the options of the question, ignoring case. The text can be up to 16 bytes, encoded in UTF-8. It can contain the same characters as the text of a question.
+        public let text: String
+
+        @inlinable
+        public init(name: String, text: String) {
+            self.name = name
+            self.text = text
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+            try self.validate(self.text, name: "text", parent: name, max: 16)
+            try self.validate(self.text, name: "text", parent: name, min: 1)
+            try self.validate(self.text, name: "text", parent: name, pattern: "^[\\p{L}\\p{M}\\p{N} .,?!'\"’“”()\\-:;/&%]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case text = "text"
+        }
+    }
+
+    public struct QuestionSetReference: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the question set. The question set must be in your account.
+        public let questionSetId: String
+        /// The version of the question set: DRAFT or the number of a published version. The version must exist.  If you specify DRAFT, the output uses the current DRAFT questions and picks up changes that you make later by using UpdateQuestionSet. To keep the questions for the output fixed, specify a published version.
+        public let version: String
+
+        @inlinable
+        public init(questionSetId: String, version: String) {
+            self.questionSetId = questionSetId
+            self.version = version
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.questionSetId, name: "questionSetId", parent: name, pattern: "^[a-z0-9]{19}$")
+            try self.validate(self.version, name: "version", parent: name, max: 10)
+            try self.validate(self.version, name: "version", parent: name, min: 1)
+            try self.validate(self.version, name: "version", parent: name, pattern: "^(DRAFT|[1-9][0-9]*)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case questionSetId = "questionSetId"
+            case version = "version"
+        }
+    }
+
+    public struct QuestionSetSummary: AWSDecodableShape {
+        /// The ARN of the question set.
+        public let arn: String
+        /// The ID of the question set.
+        public let id: String
+        /// The number of the highest version that you have published for this question set, even if you have since deleted that version. Elemental Inference doesn't return this property if you haven't published a version.
+        public let latestVersion: String?
+        /// The name of the question set.
+        public let name: String
+
+        @inlinable
+        public init(arn: String, id: String, latestVersion: String? = nil, name: String) {
+            self.arn = arn
+            self.id = id
+            self.latestVersion = latestVersion
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case id = "id"
+            case latestVersion = "latestVersion"
+            case name = "name"
+        }
+    }
+
+    public struct QuestionSetVersionSummary: AWSDecodableShape {
+        /// The description that you specified when you published this version. Elemental Inference doesn't return this property for DRAFT, or for a version that you published without a description.
+        public let description: String?
+        /// For DRAFT, the time when you created the question set or last updated DRAFT. For a published version, the time when you published it.
+        public let lastModifiedAt: Date
+        /// The SHA-256 hash of this version, as 64 lowercase hexadecimal characters. The hash covers the name of the question set and its questions at this version.
+        public let sha256: String
+        /// The version: DRAFT or the number of a published version.
+        public let version: String
+
+        @inlinable
+        public init(description: String? = nil, lastModifiedAt: Date, sha256: String, version: String) {
+            self.description = description
+            self.lastModifiedAt = lastModifiedAt
+            self.sha256 = sha256
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case lastModifiedAt = "lastModifiedAt"
+            case sha256 = "sha256"
+            case version = "version"
+        }
+    }
+
+    public struct RemoveClippingDataSourceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the output that you want to remove the game from.
+        public let outputName: String
+
+        @inlinable
+        public init(outputName: String) {
+            self.outputName = outputName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.outputName, name: "outputName", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outputName = "outputName"
+        }
+    }
+
+    public struct SceneTrigger: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct ScheduleAction: AWSDecodableShape {
+        /// The name of the schedule action. The name is unique within the feed.
+        public let actionName: String
+        /// A description of why the action failed. Elemental Inference returns this property only when the status is FAILED.
+        public let error: ScheduleActionError?
+        /// The configuration changes that the action makes to the feed.
+        public let operations: [ScheduleActionOperation]
+        /// Specifies when the action runs.
+        public let startConfiguration: ScheduleActionStartConfiguration
+        /// The status of the action. Valid values are the following:  PENDING  The action is waiting for its scheduled time.  COMPLETED  Elemental Inference applied all the action's operations to the feed.  FAILED  Elemental Inference couldn't apply the action.
+        public let status: ScheduleActionStatus
+
+        @inlinable
+        public init(actionName: String, error: ScheduleActionError? = nil, operations: [ScheduleActionOperation], startConfiguration: ScheduleActionStartConfiguration, status: ScheduleActionStatus) {
+            self.actionName = actionName
+            self.error = error
+            self.operations = operations
+            self.startConfiguration = startConfiguration
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actionName = "actionName"
+            case error = "error"
+            case operations = "operations"
+            case startConfiguration = "startConfiguration"
+            case status = "status"
+        }
+    }
+
+    public struct ScheduleActionError: AWSDecodableShape {
+        /// The type of failure. Valid values are the following:  INVALID_ACTION_TARGET  The action referred to something that didn't exist or wasn't valid at the scheduled time, for example an output that you deleted.   INTERNAL_ERROR  An unexpected error prevented the action from completing.
+        public let errorCode: ScheduleActionErrorCode
+        /// A description of the failure.
+        public let errorMessage: String
+
+        @inlinable
+        public init(errorCode: ScheduleActionErrorCode, errorMessage: String) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "errorCode"
+            case errorMessage = "errorMessage"
+        }
     }
 
     public struct SearchFilter: AWSEncodableShape {
@@ -1343,12 +2918,16 @@ extension ElementalInference {
         }
     }
 
+    public struct ShotTrigger: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
     public struct SubtitlingConfig: AWSEncodableShape & AWSDecodableShape {
         /// The aspect ratio of the output video, specified as width and height integer values. Elemental Inference uses the aspect ratio to determine subtitle layout and line lengths.
         public let aspectRatio: AspectRatio?
         /// The ID of a custom dictionary to improve transcription accuracy for domain-specific terminology. Use the CreateDictionary operation to create a dictionary.
         public let dictionary: String?
-        /// The language of the audio in the source media. Elemental Inference uses this setting to optimize transcription accuracy. Specify the language using an ISO 639-2/T three-letter code, optionally with a region subtag. Supported values: eng, eng-au, eng-gb, eng-us, fra, ita, deu, spa, por.
+        /// The language of the audio in the source media. Elemental Inference uses this setting to optimize transcription accuracy. Specify the language using an ISO 639-2/T three-letter code, optionally with a region subtag. Supported values:    eng – English   eng-au – English (Australia)   eng-gb – English (United Kingdom)   eng-us – English (United States)   fra – French   ita – Italian   deu – German   spa – Spanish   por – Portuguese   ara – Arabic
         public let language: TranscriptionLanguage
         /// Controls how profanity is handled in the generated subtitles. Valid values: DISABLED (no filtering, default), CENSOR (replace profanity with asterisks), DROP (remove profanity from the transcript).
         public let profanityFilter: ProfanityFilterMode?
@@ -1375,6 +2954,24 @@ extension ElementalInference {
         }
     }
 
+    public struct SubtitlingSettings: AWSEncodableShape & AWSDecodableShape {
+        /// The name of an ENABLED smart subtitles output on this feed.
+        public let outputName: String
+
+        @inlinable
+        public init(outputName: String) {
+            self.outputName = outputName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.outputName, name: "outputName", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outputName = "outputName"
+        }
+    }
+
     public struct TagResourceRequest: AWSEncodableShape {
         /// The ARN of the resource where you want to add tags.
         public let resourceArn: String
@@ -1395,7 +2992,7 @@ extension ElementalInference {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[a-z\\-]*:elemental-inference[a-z\\-]*:[a-z0-9\\-]+:[0-9]{12}:(feed|dictionary)/[a-zA-Z0-9]{1,19}$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[a-z\\-]*:elemental-inference[a-z\\-]*:[a-z0-9\\-]+:[0-9]{12}:[a-z\\-]+/[a-zA-Z0-9]{1,19}$")
             try self.tags.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -1457,7 +3054,7 @@ extension ElementalInference {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[a-z\\-]*:elemental-inference[a-z\\-]*:[a-z0-9\\-]+:[0-9]{12}:(feed|dictionary)/[a-zA-Z0-9]{1,19}$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws[a-z\\-]*:elemental-inference[a-z\\-]*:[a-z0-9\\-]+:[0-9]{12}:[a-z\\-]+/[a-zA-Z0-9]{1,19}$")
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
@@ -1465,6 +3062,29 @@ extension ElementalInference {
         }
 
         private enum CodingKeys: CodingKey {}
+    }
+
+    public struct UpdateClippingDataSourceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The game that you want to attach to the output.
+        public let dataSourceConfiguration: DataSourceConfiguration
+        /// The name of the output that you want to attach the game to.
+        public let outputName: String
+
+        @inlinable
+        public init(dataSourceConfiguration: DataSourceConfiguration, outputName: String) {
+            self.dataSourceConfiguration = dataSourceConfiguration
+            self.outputName = outputName
+        }
+
+        public func validate(name: String) throws {
+            try self.dataSourceConfiguration.validate(name: "\(name).dataSourceConfiguration")
+            try self.validate(self.outputName, name: "outputName", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataSourceConfiguration = "dataSourceConfiguration"
+            case outputName = "outputName"
+        }
     }
 
     public struct UpdateDictionaryRequest: AWSEncodableShape {
@@ -1638,6 +3258,122 @@ extension ElementalInference {
         }
     }
 
+    public struct UpdateFunctionRequest: AWSEncodableShape {
+        /// A new description for the function.
+        public let description: String?
+        /// Specifies whether Elemental Inference also sends this function's marked results to Amazon EventBridge, as described for CreateFunction. If you omit this parameter, the current value is kept. While a feed references the function, you can change this value to DISABLED, but not to ENABLED.
+        public let eventBridgeDelivery: EventBridgeDeliveryMode?
+        /// The ID of the function.
+        public let id: String
+        /// A new name for the function. You can't change the name while the function is referenced by a feed.
+        public let name: String?
+        /// A new request expression for the function. Elemental Inference derives contextTypes again from the new expression. While a feed references the function, the new expression must reference the same media context as the current one.
+        public let requestExpression: String?
+        /// A new response expression for the function. To remove the response expression, specify an empty string. A function with a Bedrock target and eventBridgeDelivery set to ENABLED must keep a response expression.
+        public let responseExpression: String?
+        /// A new target for the function. You can't change the target while the function is referenced by a feed.
+        public let target: FunctionTarget?
+
+        @inlinable
+        public init(description: String? = nil, eventBridgeDelivery: EventBridgeDeliveryMode? = nil, id: String, name: String? = nil, requestExpression: String? = nil, responseExpression: String? = nil, target: FunctionTarget? = nil) {
+            self.description = description
+            self.eventBridgeDelivery = eventBridgeDelivery
+            self.id = id
+            self.name = name
+            self.requestExpression = requestExpression
+            self.responseExpression = responseExpression
+            self.target = target
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encodeIfPresent(self.eventBridgeDelivery, forKey: .eventBridgeDelivery)
+            request.encodePath(self.id, key: "id")
+            try container.encodeIfPresent(self.name, forKey: .name)
+            try container.encodeIfPresent(self.requestExpression, forKey: .requestExpression)
+            try container.encodeIfPresent(self.responseExpression, forKey: .responseExpression)
+            try container.encodeIfPresent(self.target, forKey: .target)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\w \\-\\.',@:;]*$")
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+            try self.validate(self.requestExpression, name: "requestExpression", parent: name, max: 5120)
+            try self.validate(self.responseExpression, name: "responseExpression", parent: name, max: 5120)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case eventBridgeDelivery = "eventBridgeDelivery"
+            case name = "name"
+            case requestExpression = "requestExpression"
+            case responseExpression = "responseExpression"
+            case target = "target"
+        }
+    }
+
+    public struct UpdateFunctionResponse: AWSDecodableShape {
+        /// The ARN of the function.
+        public let arn: String
+        /// The kinds of media context that this function uses. Elemental Inference derives this field from the media paths that the request expression references; you can't set it. An empty list means that the expression references no media, so Elemental Inference supplies none at run time.
+        public let contextTypes: [ContextType]?
+        /// The description of the function.
+        public let description: String?
+        /// Indicates whether Elemental Inference also sends this function's results to Amazon EventBridge. With ENABLED, each result that is a JSON object with a top-level eventBridge field set to true is also sent as a Function Metadata Generated event to the default event bus in your account.
+        public let eventBridgeDelivery: EventBridgeDeliveryMode?
+        /// The ID of the function.
+        public let id: String
+        /// The name of the function.
+        public let name: String
+        /// The IDs of the feeds that have a function output, enabled or disabled, that references this function. While this list isn't empty, the function can't be deleted, and its name and target can't be changed.
+        public let references: [String]?
+        /// The JSONata expression that builds the request. Elemental Inference evaluates it against the media object of the feed, which holds the media and metadata that the function asked for.
+        public let requestExpression: String
+        /// The JSONata expression that selects what to store. Elemental Inference evaluates it against the result as its root: the model response for a Bedrock target, or the output of the request expression for a passthrough target. If a function has no response expression, Elemental Inference stores the entire result.
+        public let responseExpression: String?
+        /// The status of the function.
+        public let status: FunctionStatus
+        /// The tags associated with the function.
+        public let tags: [String: String]?
+        /// The destination for the request that the function builds.
+        public let target: FunctionTarget
+
+        @inlinable
+        public init(arn: String, contextTypes: [ContextType]? = nil, description: String? = nil, eventBridgeDelivery: EventBridgeDeliveryMode? = nil, id: String, name: String, references: [String]? = nil, requestExpression: String, responseExpression: String? = nil, status: FunctionStatus, tags: [String: String]? = nil, target: FunctionTarget) {
+            self.arn = arn
+            self.contextTypes = contextTypes
+            self.description = description
+            self.eventBridgeDelivery = eventBridgeDelivery
+            self.id = id
+            self.name = name
+            self.references = references
+            self.requestExpression = requestExpression
+            self.responseExpression = responseExpression
+            self.status = status
+            self.tags = tags
+            self.target = target
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case contextTypes = "contextTypes"
+            case description = "description"
+            case eventBridgeDelivery = "eventBridgeDelivery"
+            case id = "id"
+            case name = "name"
+            case references = "references"
+            case requestExpression = "requestExpression"
+            case responseExpression = "responseExpression"
+            case status = "status"
+            case tags = "tags"
+            case target = "target"
+        }
+    }
+
     public struct UpdateOutput: AWSEncodableShape {
         /// A description of the output.
         public let description: String?
@@ -1672,6 +3408,215 @@ extension ElementalInference {
             case name = "name"
             case outputConfig = "outputConfig"
             case status = "status"
+        }
+    }
+
+    public struct UpdateOutputStatus: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the output that you want to enable or disable. The output must exist in the feed when you create the action.
+        public let outputName: String
+        /// Specifies whether the output is enabled or disabled after the action runs.
+        public let status: OutputStatus
+
+        @inlinable
+        public init(outputName: String, status: OutputStatus) {
+            self.outputName = outputName
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.outputName, name: "outputName", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outputName = "outputName"
+            case status = "status"
+        }
+    }
+
+    public struct UpdateQuestionSetRequest: AWSEncodableShape {
+        /// An array of questions that Elemental Inference answers by choosing one of their options, to replace all the chooseOne questions in DRAFT. You can specify up to 10 chooseOne questions. If not specified, the chooseOne questions are not changed. To remove all the chooseOne questions, specify an empty array.
+        public let chooseOne: [ChooseOneQuestion]?
+        /// The ID of the question set to update.
+        public let id: String
+        /// A new name for the question set. If not specified, the name is not changed.
+        public let name: String?
+        /// An array of questions that Elemental Inference answers with yes or no, to replace all the yesNo questions in DRAFT. You can specify up to 50 yesNo questions. If not specified, the yesNo questions are not changed. To remove all the yesNo questions, specify an empty array.
+        public let yesNo: [YesNoQuestion]?
+        /// An array of questions that you ask about each of their options, to replace all the yesNoPerOption questions in DRAFT. You can specify up to 10 yesNoPerOption questions. If not specified, the yesNoPerOption questions are not changed. To remove all the yesNoPerOption questions, specify an empty array.
+        public let yesNoPerOption: [YesNoPerOptionQuestion]?
+
+        @inlinable
+        public init(chooseOne: [ChooseOneQuestion]? = nil, id: String, name: String? = nil, yesNo: [YesNoQuestion]? = nil, yesNoPerOption: [YesNoPerOptionQuestion]? = nil) {
+            self.chooseOne = chooseOne
+            self.id = id
+            self.name = name
+            self.yesNo = yesNo
+            self.yesNoPerOption = yesNoPerOption
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.chooseOne, forKey: .chooseOne)
+            request.encodePath(self.id, key: "id")
+            try container.encodeIfPresent(self.name, forKey: .name)
+            try container.encodeIfPresent(self.yesNo, forKey: .yesNo)
+            try container.encodeIfPresent(self.yesNoPerOption, forKey: .yesNoPerOption)
+        }
+
+        public func validate(name: String) throws {
+            try self.chooseOne?.forEach {
+                try $0.validate(name: "\(name).chooseOne[]")
+            }
+            try self.validate(self.chooseOne, name: "chooseOne", parent: name, max: 10)
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-z0-9]{19}$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?$")
+            try self.yesNo?.forEach {
+                try $0.validate(name: "\(name).yesNo[]")
+            }
+            try self.validate(self.yesNo, name: "yesNo", parent: name, max: 50)
+            try self.yesNoPerOption?.forEach {
+                try $0.validate(name: "\(name).yesNoPerOption[]")
+            }
+            try self.validate(self.yesNoPerOption, name: "yesNoPerOption", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case chooseOne = "chooseOne"
+            case name = "name"
+            case yesNo = "yesNo"
+            case yesNoPerOption = "yesNoPerOption"
+        }
+    }
+
+    public struct UpdateQuestionSetResponse: AWSDecodableShape {
+        /// The ARN of the question set.
+        public let arn: String
+        /// The chooseOne questions in this version. Elemental Inference doesn't return this property if the version has no chooseOne questions.
+        public let chooseOne: [ChooseOneQuestion]?
+        /// The description of the version. Elemental Inference doesn't return this property for UpdateQuestionSet, because the DRAFT version has no description.
+        public let description: String?
+        /// The ID of the question set.
+        public let id: String
+        /// The number of the highest version that you have published for this question set, even if you have since deleted that version. Elemental Inference doesn't return this property if you haven't published a version.
+        public let latestVersion: String?
+        /// The updated or original name of the question set.
+        public let name: String
+        /// A list of feed IDs that reference the DRAFT version of the question set.
+        public let references: [String]?
+        /// The SHA-256 hash of the DRAFT version after the update, as 64 lowercase hexadecimal characters. The hash covers the name of the question set and its questions, so it changes when you rename the question set. You can specify this value in a CreateQuestionSetVersion request, so that Elemental Inference publishes DRAFT only if it hasn't changed since this update.
+        public let sha256: String
+        /// Any tags associated with the question set.
+        public let tags: [String: String]?
+        /// The version that this response describes. For UpdateQuestionSet, the version is always DRAFT.
+        public let version: String
+        /// The yesNo questions in this version. Elemental Inference doesn't return this property if the version has no yesNo questions.
+        public let yesNo: [YesNoQuestion]?
+        /// The yesNoPerOption questions in this version. Elemental Inference doesn't return this property if the version has no yesNoPerOption questions.
+        public let yesNoPerOption: [YesNoPerOptionQuestion]?
+
+        @inlinable
+        public init(arn: String, chooseOne: [ChooseOneQuestion]? = nil, description: String? = nil, id: String, latestVersion: String? = nil, name: String, references: [String]? = nil, sha256: String, tags: [String: String]? = nil, version: String, yesNo: [YesNoQuestion]? = nil, yesNoPerOption: [YesNoPerOptionQuestion]? = nil) {
+            self.arn = arn
+            self.chooseOne = chooseOne
+            self.description = description
+            self.id = id
+            self.latestVersion = latestVersion
+            self.name = name
+            self.references = references
+            self.sha256 = sha256
+            self.tags = tags
+            self.version = version
+            self.yesNo = yesNo
+            self.yesNoPerOption = yesNoPerOption
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case chooseOne = "chooseOne"
+            case description = "description"
+            case id = "id"
+            case latestVersion = "latestVersion"
+            case name = "name"
+            case references = "references"
+            case sha256 = "sha256"
+            case tags = "tags"
+            case version = "version"
+            case yesNo = "yesNo"
+            case yesNoPerOption = "yesNoPerOption"
+        }
+    }
+
+    public struct YesNoPerOptionQuestion: AWSEncodableShape & AWSDecodableShape {
+        /// A name for the question. The name must be unique among all the questions in the version, across all question types. The name can be up to 64 characters. It must start with a letter or an underscore, and can contain only the letters A-Z and a-z, the digits 0-9, and underscores.
+        public let name: String
+        /// The options that you ask the question about. You can specify from 1 to 50 options. Each option counts as one item toward the limit of 100 scored items in a version.
+        public let options: [QuestionOption]
+        /// The text of the question. The text can be up to 256 bytes, encoded in UTF-8. It can contain letters in any language, combining marks, digits, spaces, and the following characters: . , ? ! ' " ( ) - : ; / &amp; %, plus the curly apostrophe and quotation marks (U+2019, U+201C, and U+201D).
+        public let question: String
+
+        @inlinable
+        public init(name: String, options: [QuestionOption], question: String) {
+            self.name = name
+            self.options = options
+            self.question = question
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+            try self.options.forEach {
+                try $0.validate(name: "\(name).options[]")
+            }
+            try self.validate(self.options, name: "options", parent: name, max: 50)
+            try self.validate(self.options, name: "options", parent: name, min: 1)
+            try self.validate(self.question, name: "question", parent: name, max: 256)
+            try self.validate(self.question, name: "question", parent: name, min: 1)
+            try self.validate(self.question, name: "question", parent: name, pattern: "^[\\p{L}\\p{M}\\p{N} .,?!'\"’“”()\\-:;/&%]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case options = "options"
+            case question = "question"
+        }
+    }
+
+    public struct YesNoQuestion: AWSEncodableShape & AWSDecodableShape {
+        /// A name for the question. The name must be unique among all the questions in the version, across all question types. The name can be up to 64 characters. It must start with a letter or an underscore, and can contain only the letters A-Z and a-z, the digits 0-9, and underscores.
+        public let name: String
+        /// The text of the question. The text can be up to 256 bytes, encoded in UTF-8. It can contain letters in any language, combining marks, digits, spaces, and the following characters: . , ? ! ' " ( ) - : ; / &amp; %, plus the curly apostrophe and quotation marks (U+2019, U+201C, and U+201D).
+        public let question: String
+
+        @inlinable
+        public init(name: String, question: String) {
+            self.name = name
+            self.question = question
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+            try self.validate(self.question, name: "question", parent: name, max: 256)
+            try self.validate(self.question, name: "question", parent: name, min: 1)
+            try self.validate(self.question, name: "question", parent: name, pattern: "^[\\p{L}\\p{M}\\p{N} .,?!'\"’“”()\\-:;/&%]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case question = "question"
+        }
+    }
+
+    public struct ScheduleActionStartConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The start settings type for an action that runs once, at a fixed time.
+        public let fixedModeScheduleActionStartSettings: FixedModeScheduleActionStartSettings?
+
+        @inlinable
+        public init(fixedModeScheduleActionStartSettings: FixedModeScheduleActionStartSettings? = nil) {
+            self.fixedModeScheduleActionStartSettings = fixedModeScheduleActionStartSettings
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fixedModeScheduleActionStartSettings = "fixedModeScheduleActionStartSettings"
         }
     }
 }

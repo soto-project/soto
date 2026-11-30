@@ -664,6 +664,67 @@ public struct RTBFabric: AWSService {
         return try await self.disassociateCertificate(input, logger: logger)
     }
 
+    /// Returns a module that you can attach. If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one.
+    @Sendable
+    @inlinable
+    public func getAvailableModule(_ input: GetAvailableModuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAvailableModuleResponse {
+        try await self.client.execute(
+            operation: "GetAvailableModule", 
+            path: "/available-modules/{moduleId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a module that you can attach. If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one.
+    ///
+    /// Parameters:
+    ///   - moduleId: The module's ID.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAvailableModule(
+        moduleId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAvailableModuleResponse {
+        let input = GetAvailableModuleRequest(
+            moduleId: moduleId
+        )
+        return try await self.getAvailableModule(input, logger: logger)
+    }
+
+    /// Returns an ACTIVE or DEPRECATED version of a module that you can attach. If you can't attach the module, or the version is in another status, the operation returns ResourceNotFoundException, the same as for a missing one.
+    @Sendable
+    @inlinable
+    public func getAvailableModuleVersion(_ input: GetAvailableModuleVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAvailableModuleVersionResponse {
+        try await self.client.execute(
+            operation: "GetAvailableModuleVersion", 
+            path: "/available-modules/{moduleId}/versions/{version}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns an ACTIVE or DEPRECATED version of a module that you can attach. If you can't attach the module, or the version is in another status, the operation returns ResourceNotFoundException, the same as for a missing one.
+    ///
+    /// Parameters:
+    ///   - moduleId: The module's ID.
+    ///   - version: The version.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAvailableModuleVersion(
+        moduleId: String,
+        version: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAvailableModuleVersionResponse {
+        let input = GetAvailableModuleVersionRequest(
+            moduleId: moduleId, 
+            version: version
+        )
+        return try await self.getAvailableModuleVersion(input, logger: logger)
+    }
+
     /// Retrieves the details of a certificate association with a responder gateway.
     @Sendable
     @inlinable
@@ -885,6 +946,111 @@ public struct RTBFabric: AWSService {
         return try await self.getResponderGateway(input, logger: logger)
     }
 
+    /// Returns ResourceNotFoundException for an updateId past the 90-day retention window, indistinguishable in the response from an id that never existed.
+    @Sendable
+    @inlinable
+    public func getUpdate(_ input: GetUpdateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUpdateResponse {
+        try await self.client.execute(
+            operation: "GetUpdate", 
+            path: "/gateway/{gatewayId}/updates/{updateId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns ResourceNotFoundException for an updateId past the 90-day retention window, indistinguishable in the response from an id that never existed.
+    ///
+    /// Parameters:
+    ///   - gatewayId: The unique identifier of the gateway.
+    ///   - updateId: The unique identifier of the update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getUpdate(
+        gatewayId: String,
+        updateId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetUpdateResponse {
+        let input = GetUpdateRequest(
+            gatewayId: gatewayId, 
+            updateId: updateId
+        )
+        return try await self.getUpdate(input, logger: logger)
+    }
+
+    /// Lists the ACTIVE and DEPRECATED versions of a module that you can attach, highest version first (numerically by MAJOR, then MINOR, then PATCH). If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one. If the module has no ACTIVE or DEPRECATED versions, the operation returns an empty list. The operation lists DEPRECATED versions so that you can inspect one that you've attached, but you can't attach them. Results are paginated. Use nextToken to get the next page.
+    @Sendable
+    @inlinable
+    public func listAvailableModuleVersions(_ input: ListAvailableModuleVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableModuleVersionsResponse {
+        try await self.client.execute(
+            operation: "ListAvailableModuleVersions", 
+            path: "/available-modules/{moduleId}/versions", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the ACTIVE and DEPRECATED versions of a module that you can attach, highest version first (numerically by MAJOR, then MINOR, then PATCH). If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one. If the module has no ACTIVE or DEPRECATED versions, the operation returns an empty list. The operation lists DEPRECATED versions so that you can inspect one that you've attached, but you can't attach them. Results are paginated. Use nextToken to get the next page.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results for each page, from 1 to 10. The default is 10.
+    ///   - moduleId: The module's ID.
+    ///   - nextToken: If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.
+    ///   - status: Lists only versions in this status. Only ACTIVE and DEPRECATED versions are listed, so another value returns an empty list.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAvailableModuleVersions(
+        maxResults: Int? = nil,
+        moduleId: String,
+        nextToken: String? = nil,
+        status: ModuleVersionStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAvailableModuleVersionsResponse {
+        let input = ListAvailableModuleVersionsRequest(
+            maxResults: maxResults, 
+            moduleId: moduleId, 
+            nextToken: nextToken, 
+            status: status
+        )
+        return try await self.listAvailableModuleVersions(input, logger: logger)
+    }
+
+    /// Lists the modules that you can attach, newest first by createdAt. Results are paginated. Use nextToken to get the next page.
+    @Sendable
+    @inlinable
+    public func listAvailableModules(_ input: ListAvailableModulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailableModulesResponse {
+        try await self.client.execute(
+            operation: "ListAvailableModules", 
+            path: "/available-modules", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the modules that you can attach, newest first by createdAt. Results are paginated. Use nextToken to get the next page.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results for each page, from 1 to 10. The default is 10.
+    ///   - nextToken: If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.
+    ///   - subscriptionType: Lists only modules that you have access to this way.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAvailableModules(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        subscriptionType: SubscriptionType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAvailableModulesResponse {
+        let input = ListAvailableModulesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            subscriptionType: subscriptionType
+        )
+        return try await self.listAvailableModules(input, logger: logger)
+    }
+
     /// Lists the certificate associations for a responder gateway.
     @Sendable
     @inlinable
@@ -1086,6 +1252,94 @@ public struct RTBFabric: AWSService {
         return try await self.listTagsForResource(input, logger: logger)
     }
 
+    /// Lists the updates on a gateway. Results are paginated. Use nextToken to get the next page.
+    @Sendable
+    @inlinable
+    public func listUpdates(_ input: ListUpdatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListUpdatesResponse {
+        try await self.client.execute(
+            operation: "ListUpdates", 
+            path: "/gateway/{gatewayId}/updates", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the updates on a gateway. Results are paginated. Use nextToken to get the next page.
+    ///
+    /// Parameters:
+    ///   - gatewayId: The unique identifier of the gateway.
+    ///   - linkId: The ID of a link on this gateway, to list only that link's updates. Omit both linkId and ruleId to list the gateway's own updates.
+    ///   - maxResults: The maximum number of results to return for each call.
+    ///   - nextToken: If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged.
+    ///   - ruleId: The ID of a routing rule, to list only that rule's updates. Requires linkId, because you address a rule through its link. A ruleId without linkId fails with ValidationException.
+    ///   - status: Lists only updates in this status.
+    ///   - type: Lists only updates of this type.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listUpdates(
+        gatewayId: String,
+        linkId: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        ruleId: String? = nil,
+        status: UpdateStatus? = nil,
+        type: UpdateType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListUpdatesResponse {
+        let input = ListUpdatesRequest(
+            gatewayId: gatewayId, 
+            linkId: linkId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            ruleId: ruleId, 
+            status: status, 
+            type: type
+        )
+        return try await self.listUpdates(input, logger: logger)
+    }
+
+    /// Replaces a link's flow configuration. The change applies asynchronously. The call returns once the change is accepted, and the link serves its prior flows until the update commits atomically. RTB Fabric validates the request before accepting it, and a request that fails validation changes nothing. After the call, use GetLink. Once the change completes, the link's status is ACTIVE again and its flows show the change.
+    @Sendable
+    @inlinable
+    public func putLinkFlows(_ input: PutLinkFlowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLinkFlowsResponse {
+        try await self.client.execute(
+            operation: "PutLinkFlows", 
+            path: "/gateway/{gatewayId}/link/{linkId}/flows", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Replaces a link's flow configuration. The change applies asynchronously. The call returns once the change is accepted, and the link serves its prior flows until the update commits atomically. RTB Fabric validates the request before accepting it, and a request that fails validation changes nothing. After the call, use GetLink. Once the change completes, the link's status is ACTIVE again and its flows show the change.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry with the same token and parameters, you get the original response without an error. If you retry with the same token but different parameters, the call fails with ValidationException. If you don't provide a token, the SDK generates one, and RTB Fabric remembers it for 8 hours. A retry returns the original updateId before lockToken is checked.
+    ///   - flows: The link's flows, replacing the current ones. An empty list removes every flow.
+    ///   - gatewayId: The unique identifier of the gateway.
+    ///   - linkId: The unique identifier of the link.
+    ///   - lockToken: The concurrency token that you read from GetLink. If the link changed since that read, by any operation, the call fails with ConflictException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putLinkFlows(
+        clientToken: String? = PutLinkFlowsRequest.idempotencyToken(),
+        flows: [Flow],
+        gatewayId: String,
+        linkId: String,
+        lockToken: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutLinkFlowsResponse {
+        let input = PutLinkFlowsRequest(
+            clientToken: clientToken, 
+            flows: flows, 
+            gatewayId: gatewayId, 
+            linkId: linkId, 
+            lockToken: lockToken
+        )
+        return try await self.putLinkFlows(input, logger: logger)
+    }
+
     /// Rejects a link request between gateways. When a requester gateway requests to link with a responder gateway, the responder can use this operation to decline the link request.
     @Sendable
     @inlinable
@@ -1198,6 +1452,7 @@ public struct RTBFabric: AWSService {
     /// Updates the configuration of a link between gateways. Allows you to modify settings and parameters for an existing link.
     ///
     /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier for the request. The SDK generates one when you don't.
     ///   - gatewayId: The unique identifier of the gateway.
     ///   - linkId: The unique identifier of the link.
     ///   - logSettings: Settings for the application logs.
@@ -1205,6 +1460,7 @@ public struct RTBFabric: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func updateLink(
+        clientToken: String? = UpdateLinkRequest.idempotencyToken(),
         gatewayId: String,
         linkId: String,
         logSettings: LinkLogSettings? = nil,
@@ -1212,6 +1468,7 @@ public struct RTBFabric: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateLinkResponse {
         let input = UpdateLinkRequest(
+            clientToken: clientToken, 
             gatewayId: gatewayId, 
             linkId: linkId, 
             logSettings: logSettings, 
@@ -1274,6 +1531,7 @@ public struct RTBFabric: AWSService {
     /// Updates a routing rule for a link.
     ///
     /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier for the request. The SDK generates one when you don't.
     ///   - conditions: The updated conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.
     ///   - gatewayId: The unique identifier of the gateway.
     ///   - linkId: The unique identifier of the link.
@@ -1282,6 +1540,7 @@ public struct RTBFabric: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func updateLinkRoutingRule(
+        clientToken: String? = UpdateLinkRoutingRuleRequest.idempotencyToken(),
         conditions: RuleCondition,
         gatewayId: String,
         linkId: String,
@@ -1290,6 +1549,7 @@ public struct RTBFabric: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateLinkRoutingRuleResponse {
         let input = UpdateLinkRoutingRuleRequest(
+            clientToken: clientToken, 
             conditions: conditions, 
             gatewayId: gatewayId, 
             linkId: linkId, 
@@ -1394,7 +1654,7 @@ public struct RTBFabric: AWSService {
 extension RTBFabric {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: RTBFabric, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1404,6 +1664,83 @@ extension RTBFabric {
 
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension RTBFabric {
+    /// Return PaginatorSequence for operation ``listAvailableModuleVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAvailableModuleVersionsPaginator(
+        _ input: ListAvailableModuleVersionsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAvailableModuleVersionsRequest, ListAvailableModuleVersionsResponse> {
+        return .init(
+            input: input,
+            command: self.listAvailableModuleVersions,
+            inputKey: \ListAvailableModuleVersionsRequest.nextToken,
+            outputKey: \ListAvailableModuleVersionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAvailableModuleVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results for each page, from 1 to 10. The default is 10.
+    ///   - moduleId: The module's ID.
+    ///   - status: Lists only versions in this status. Only ACTIVE and DEPRECATED versions are listed, so another value returns an empty list.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAvailableModuleVersionsPaginator(
+        maxResults: Int? = nil,
+        moduleId: String,
+        status: ModuleVersionStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAvailableModuleVersionsRequest, ListAvailableModuleVersionsResponse> {
+        let input = ListAvailableModuleVersionsRequest(
+            maxResults: maxResults, 
+            moduleId: moduleId, 
+            status: status
+        )
+        return self.listAvailableModuleVersionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAvailableModules(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAvailableModulesPaginator(
+        _ input: ListAvailableModulesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAvailableModulesRequest, ListAvailableModulesResponse> {
+        return .init(
+            input: input,
+            command: self.listAvailableModules,
+            inputKey: \ListAvailableModulesRequest.nextToken,
+            outputKey: \ListAvailableModulesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAvailableModules(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results for each page, from 1 to 10. The default is 10.
+    ///   - subscriptionType: Lists only modules that you have access to this way.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAvailableModulesPaginator(
+        maxResults: Int? = nil,
+        subscriptionType: SubscriptionType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAvailableModulesRequest, ListAvailableModulesResponse> {
+        let input = ListAvailableModulesRequest(
+            maxResults: maxResults, 
+            subscriptionType: subscriptionType
+        )
+        return self.listAvailableModulesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listCertificateAssociations(_:logger:)``.
     ///
     /// - Parameters:
@@ -1585,6 +1922,78 @@ extension RTBFabric {
         )
         return self.listResponderGatewaysPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``listUpdates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listUpdatesPaginator(
+        _ input: ListUpdatesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListUpdatesRequest, ListUpdatesResponse> {
+        return .init(
+            input: input,
+            command: self.listUpdates,
+            inputKey: \ListUpdatesRequest.nextToken,
+            outputKey: \ListUpdatesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listUpdates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - gatewayId: The unique identifier of the gateway.
+    ///   - linkId: The ID of a link on this gateway, to list only that link's updates. Omit both linkId and ruleId to list the gateway's own updates.
+    ///   - maxResults: The maximum number of results to return for each call.
+    ///   - ruleId: The ID of a routing rule, to list only that rule's updates. Requires linkId, because you address a rule through its link. A ruleId without linkId fails with ValidationException.
+    ///   - status: Lists only updates in this status.
+    ///   - type: Lists only updates of this type.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listUpdatesPaginator(
+        gatewayId: String,
+        linkId: String? = nil,
+        maxResults: Int? = nil,
+        ruleId: String? = nil,
+        status: UpdateStatus? = nil,
+        type: UpdateType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListUpdatesRequest, ListUpdatesResponse> {
+        let input = ListUpdatesRequest(
+            gatewayId: gatewayId, 
+            linkId: linkId, 
+            maxResults: maxResults, 
+            ruleId: ruleId, 
+            status: status, 
+            type: type
+        )
+        return self.listUpdatesPaginator(input, logger: logger)
+    }
+}
+
+extension RTBFabric.ListAvailableModuleVersionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RTBFabric.ListAvailableModuleVersionsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            moduleId: self.moduleId,
+            nextToken: token,
+            status: self.status
+        )
+    }
+}
+
+extension RTBFabric.ListAvailableModulesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RTBFabric.ListAvailableModulesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            subscriptionType: self.subscriptionType
+        )
+    }
 }
 
 extension RTBFabric.ListCertificateAssociationsRequest: AWSPaginateToken {
@@ -1637,6 +2046,21 @@ extension RTBFabric.ListResponderGatewaysRequest: AWSPaginateToken {
         return .init(
             maxResults: self.maxResults,
             nextToken: token
+        )
+    }
+}
+
+extension RTBFabric.ListUpdatesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RTBFabric.ListUpdatesRequest {
+        return .init(
+            gatewayId: self.gatewayId,
+            linkId: self.linkId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            ruleId: self.ruleId,
+            status: self.status,
+            type: self.type
         )
     }
 }
@@ -1743,6 +2167,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetInboundExternalLinkRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "CREATE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "ACTIVE")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "REJECTED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "FAILED")),
@@ -1786,6 +2211,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetInboundExternalLinkRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "DELETE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "DELETED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "FAILED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "REJECTED")),
@@ -1827,6 +2253,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "CREATE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "ACCEPTED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "REJECTED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "FAILED")),
@@ -1869,6 +2296,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "CREATE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "ACTIVE")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "REJECTED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "FAILED")),
@@ -1911,6 +2339,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "DELETE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "DELETED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "FAILED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "REJECTED")),
@@ -1952,6 +2381,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRoutingRuleRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "CREATE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "ACTIVE")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "FAILED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "DELETED")),
@@ -1996,6 +2426,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetLinkRoutingRuleRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "DELETE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "DELETED")),
                 .init(state: .success, matcher: AWSErrorCodeMatcher("ResourceNotFoundException")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "FAILED")),
@@ -2040,6 +2471,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetOutboundExternalLinkRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "CREATE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "ACTIVE")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "REJECTED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "FAILED")),
@@ -2083,6 +2515,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetOutboundExternalLinkRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "DELETE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "DELETED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "FAILED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "REJECTED")),
@@ -2124,6 +2557,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetRequesterGatewayRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "CREATE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "ACTIVE")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "DELETED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "ERROR")),
@@ -2163,6 +2597,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetRequesterGatewayRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "DELETE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "DELETED")),
                 .init(state: .success, matcher: AWSErrorCodeMatcher("ResourceNotFoundException")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "ERROR")),
@@ -2202,6 +2637,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetResponderGatewayRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "CREATE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "ACTIVE")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "DELETED")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "ERROR")),
@@ -2241,6 +2677,7 @@ extension RTBFabric {
     ) async throws {
         let waiter = AWSClient.Waiter<GetResponderGatewayRequest, _>(
             acceptors: [
+                .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "DELETE_FAILED")),
                 .init(state: .success, matcher: try! JMESPathMatcher("status", expected: "DELETED")),
                 .init(state: .success, matcher: AWSErrorCodeMatcher("ResourceNotFoundException")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("status", expected: "ERROR")),

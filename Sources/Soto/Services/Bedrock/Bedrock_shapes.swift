@@ -194,6 +194,42 @@ extension Bedrock {
         public var description: String { return self.rawValue }
     }
 
+    public enum DataRetentionStorageDestination: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Retained data uses Amazon-managed storage. Do not provide storageConfiguration.
+        case amazonManaged = "amazon_managed"
+        /// Stores retained data in the Amazon S3 bucket you specify and encrypts it with the AWS KMS key you specify. You must provide storageConfiguration.
+        case customerManaged = "customer_managed"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DataRetentionStorageModelProvider: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The Anthropic model provider.
+        case anthropic = "anthropic"
+        /// The OpenAI model provider.
+        case openai = "openai"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DataRetentionStorageResourceStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Access to the destination resource was denied.
+        case accessDenied = "access_denied"
+        /// The destination resource has passed validation.
+        case active = "active"
+        /// Validation of the destination resource is pending.
+        case pending = "pending"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DataRetentionStorageScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The calling AWS account.
+        case account = "account"
+        /// The calling account's organization.
+        case organization = "organization"
+        /// The named project addressed by the request.
+        case project = "project"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EntitlementAvailability: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case available = "AVAILABLE"
         case notAvailable = "NOT_AVAILABLE"
@@ -277,6 +313,12 @@ extension Bedrock {
     public enum GuardrailContextualGroundingFilterType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case grounding = "GROUNDING"
         case relevance = "RELEVANCE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum GuardrailContextualGroundingTierName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case classic = "CLASSIC"
+        case standard = "STANDARD"
         public var description: String { return self.rawValue }
     }
 
@@ -487,6 +529,14 @@ extension Bedrock {
         public var description: String { return self.rawValue }
     }
 
+    public enum ProjectStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The project has not been archived.
+        case active = "active"
+        /// The project rejects new inference requests and mutations. Its stored data remains readable until it expires.
+        case archived = "archived"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PromptRouterStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case available = "AVAILABLE"
         public var description: String { return self.rawValue }
@@ -577,6 +627,42 @@ extension Bedrock {
     public enum Status: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case incompatibleEndpoint = "INCOMPATIBLE_ENDPOINT"
         case registered = "REGISTERED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TrustedAccessProgramOptIn: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Explicitly opt out at this scope.
+        case disabled = "disabled"
+        /// Accept the program's terms and opt in at this scope.
+        case enabled = "enabled"
+        /// Defer to a broader scope without accepting or declining the program at this scope.
+        case inherit = "inherit"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TrustedAccessProgramScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The calling AWS account.
+        case account = "account"
+        /// The calling account's current organization.
+        case organization = "organization"
+        /// Program fallback when no stored record decides the status. This is not a writable scope.
+        case programDefault = "program_default"
+        /// The named project addressed by the request.
+        case project = "project"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TrustedAccessProgramStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Approved and explicitly opted out at the deciding enrollment scope.
+        case disabled = "disabled"
+        /// Approved with no resolved enabled or disabled preference, or qualified by a read-only automatic eligibility preview.
+        case eligible = "eligible"
+        /// Approved and opted in for the evaluated context.
+        case enabled = "enabled"
+        /// No applicable approval or revocation exists. The status reason explains how to request access.
+        case requestable = "requestable"
+        /// An applicable revocation removes eligibility. The saved opt-in preference is preserved.
+        case revoked = "revoked"
         public var description: String { return self.rawValue }
     }
 
@@ -2022,6 +2108,70 @@ extension Bedrock {
         }
     }
 
+    public struct ArchiveProjectRequest: AWSEncodableShape {
+        /// The id or ARN of the project to archive.
+        public let projectIdentifier: String
+
+        @inlinable
+        public init(projectIdentifier: String) {
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ArchiveProjectResponse: AWSDecodableShape {
+        /// The time the project was archived.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var archivedAt: Date?
+        /// The Amazon Resource Name (ARN) of the project.
+        public let arn: String
+        /// The time the project was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The project's data retention setting. A mode of inherit defers to the account setting or model default.
+        public let dataRetention: ProjectDataRetention
+        /// The project ID. The account's default project uses default; a named project's generated ID starts with proj_.
+        public let id: String
+        /// The project's display name. Project names do not have to be unique.
+        public let name: String
+        /// The project's lifecycle status.
+        public let status: ProjectStatus
+
+        @inlinable
+        public init(archivedAt: Date? = nil, arn: String, createdAt: Date, dataRetention: ProjectDataRetention, id: String, name: String, status: ProjectStatus) {
+            self.archivedAt = archivedAt
+            self.arn = arn
+            self.createdAt = createdAt
+            self.dataRetention = dataRetention
+            self.id = id
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archivedAt = "archivedAt"
+            case arn = "arn"
+            case createdAt = "createdAt"
+            case dataRetention = "dataRetention"
+            case id = "id"
+            case name = "name"
+            case status = "status"
+        }
+    }
+
     public struct AutomatedEvaluationConfig: AWSEncodableShape & AWSDecodableShape {
         /// Defines the configuration of custom metrics to be used in an evaluation job.
         public let customMetricConfig: AutomatedEvaluationCustomMetricConfig?
@@ -2405,7 +2555,7 @@ extension Bedrock {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]+$")
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
             try self.values.forEach {
                 try $0.validate(name: "\(name).values[]")
             }
@@ -2451,7 +2601,7 @@ extension Bedrock {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]+$")
             try self.validate(self.value, name: "value", parent: name, max: 64)
             try self.validate(self.value, name: "value", parent: name, min: 1)
-            try self.validate(self.value, name: "value", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.value, name: "value", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2480,10 +2630,10 @@ extension Bedrock {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]+$")
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
             try self.validate(self.type, name: "type", parent: name, max: 64)
             try self.validate(self.type, name: "type", parent: name, min: 1)
-            try self.validate(self.type, name: "type", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.type, name: "type", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2925,7 +3075,7 @@ extension Bedrock {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]+$")
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
             try self.values.forEach {
                 try $0.validate(name: "\(name).values[]")
             }
@@ -2957,7 +3107,7 @@ extension Bedrock {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]+$")
             try self.validate(self.value, name: "value", parent: name, max: 64)
             try self.validate(self.value, name: "value", parent: name, min: 1)
-            try self.validate(self.value, name: "value", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.value, name: "value", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3004,10 +3154,10 @@ extension Bedrock {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]+$")
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
             try self.validate(self.type, name: "type", parent: name, max: 64)
             try self.validate(self.type, name: "type", parent: name, min: 1)
-            try self.validate(self.type, name: "type", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.type, name: "type", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3063,7 +3213,7 @@ extension Bedrock {
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3097,7 +3247,7 @@ extension Bedrock {
         public func validate(name: String) throws {
             try self.validate(self.value, name: "value", parent: name, max: 64)
             try self.validate(self.value, name: "value", parent: name, min: 1)
-            try self.validate(self.value, name: "value", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.value, name: "value", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3117,7 +3267,7 @@ extension Bedrock {
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3680,10 +3830,10 @@ extension Bedrock {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]+$")
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
             try self.validate(self.newName, name: "newName", parent: name, max: 64)
             try self.validate(self.newName, name: "newName", parent: name, min: 1)
-            try self.validate(self.newName, name: "newName", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.newName, name: "newName", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
             try self.values.forEach {
                 try $0.validate(name: "\(name).values[]")
             }
@@ -3732,10 +3882,10 @@ extension Bedrock {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]+$")
             try self.validate(self.newValue, name: "newValue", parent: name, max: 64)
             try self.validate(self.newValue, name: "newValue", parent: name, min: 1)
-            try self.validate(self.newValue, name: "newValue", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.newValue, name: "newValue", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
             try self.validate(self.value, name: "value", parent: name, max: 64)
             try self.validate(self.value, name: "value", parent: name, min: 1)
-            try self.validate(self.value, name: "value", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.value, name: "value", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3765,10 +3915,10 @@ extension Bedrock {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]+$")
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
             try self.validate(self.newName, name: "newName", parent: name, max: 64)
             try self.validate(self.newName, name: "newName", parent: name, min: 1)
-            try self.validate(self.newName, name: "newName", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.validate(self.newName, name: "newName", parent: name, pattern: "^\\p{L}[\\p{L}\\p{M}0-9_]*( [\\p{L}\\p{M}0-9_]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5353,6 +5503,78 @@ extension Bedrock {
         }
     }
 
+    public struct CreateProjectRequest: AWSEncodableShape {
+        /// The project's data-retention mode. If you omit this field, Amazon Bedrock sets the mode to inherit. The project then uses the account setting or the model default.
+        public let dataRetention: ProjectDataRetention?
+        /// The display name for the project. Project names do not have to be unique.
+        public let name: String
+        /// The tags to associate with the project.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(dataRetention: ProjectDataRetention? = nil, name: String, tags: [Tag]? = nil) {
+            self.dataRetention = dataRetention
+            self.name = name
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 127)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "\\S")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataRetention = "dataRetention"
+            case name = "name"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateProjectResponse: AWSDecodableShape {
+        /// The time the project was archived.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var archivedAt: Date?
+        /// The Amazon Resource Name (ARN) of the project.
+        public let arn: String
+        /// The time the project was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The project's data retention setting. A mode of inherit defers to the account setting or model default.
+        public let dataRetention: ProjectDataRetention
+        /// The project ID. The account's default project uses default; a named project's generated ID starts with proj_.
+        public let id: String
+        /// The project's display name. Project names do not have to be unique.
+        public let name: String
+        /// The project's lifecycle status.
+        public let status: ProjectStatus
+
+        @inlinable
+        public init(archivedAt: Date? = nil, arn: String, createdAt: Date, dataRetention: ProjectDataRetention, id: String, name: String, status: ProjectStatus) {
+            self.archivedAt = archivedAt
+            self.arn = arn
+            self.createdAt = createdAt
+            self.dataRetention = dataRetention
+            self.id = id
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archivedAt = "archivedAt"
+            case arn = "arn"
+            case createdAt = "createdAt"
+            case dataRetention = "dataRetention"
+            case id = "id"
+            case name = "name"
+            case status = "status"
+        }
+    }
+
     public struct CreatePromptRouterRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier that you provide to ensure idempotency of your requests. If not specified, the Amazon Web Services SDK automatically generates one for you.
         public let clientRequestToken: String?
@@ -5710,6 +5932,60 @@ extension Bedrock {
         }
     }
 
+    public struct DataRetentionStorageConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the customer managed AWS Key Management Service (AWS KMS) key you use to encrypt retained data. Specify an enabled symmetric encryption key in the AWS Region where you register the configuration. You cannot specify a key alias.
+        public let kmsKeyArn: String
+        /// The Amazon Resource Name (ARN) of the Amazon S3 bucket that receives retained data. The bucket must be in the AWS Region where you register the configuration.
+        public let s3BucketArn: String
+        /// The AWS account ID of the destination bucket's owner. You must specify the owner, even when the bucket belongs to another account. Amazon Bedrock uses this ID to verify bucket ownership for each delivery request.
+        public let s3BucketOwner: String
+
+        @inlinable
+        public init(kmsKeyArn: String, s3BucketArn: String, s3BucketOwner: String) {
+            self.kmsKeyArn = kmsKeyArn
+            self.s3BucketArn = s3BucketArn
+            self.s3BucketOwner = s3BucketOwner
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws(-[^:]+)?:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$")
+            try self.validate(self.s3BucketArn, name: "s3BucketArn", parent: name, max: 2048)
+            try self.validate(self.s3BucketArn, name: "s3BucketArn", parent: name, min: 1)
+            try self.validate(self.s3BucketArn, name: "s3BucketArn", parent: name, pattern: "^arn:aws(-[^:]+)?:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$")
+            try self.validate(self.s3BucketOwner, name: "s3BucketOwner", parent: name, pattern: "^[0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyArn = "kmsKeyArn"
+            case s3BucketArn = "s3BucketArn"
+            case s3BucketOwner = "s3BucketOwner"
+        }
+    }
+
+    public struct DeleteAccountDataRetentionStorageRequest: AWSEncodableShape {
+        /// The model provider whose retention storage configuration is addressed by this request.
+        public let modelProvider: DataRetentionStorageModelProvider
+
+        @inlinable
+        public init(modelProvider: DataRetentionStorageModelProvider) {
+            self.modelProvider = modelProvider
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.modelProvider, key: "modelProvider")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteAccountDataRetentionStorageResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteAutomatedReasoningPolicyBuildWorkflowRequest: AWSEncodableShape {
         /// The unique identifier of the build workflow to delete.
         public let buildWorkflowId: String
@@ -6044,6 +6320,60 @@ extension Bedrock {
     }
 
     public struct DeleteModelInvocationLoggingConfigurationResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteOrganizationDataRetentionStorageRequest: AWSEncodableShape {
+        /// The model provider whose retention storage configuration is addressed by this request.
+        public let modelProvider: DataRetentionStorageModelProvider
+
+        @inlinable
+        public init(modelProvider: DataRetentionStorageModelProvider) {
+            self.modelProvider = modelProvider
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.modelProvider, key: "modelProvider")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteOrganizationDataRetentionStorageResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteProjectDataRetentionStorageRequest: AWSEncodableShape {
+        /// The model provider whose retention storage configuration is addressed by this request.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.
+        public let projectIdentifier: String
+
+        @inlinable
+        public init(modelProvider: DataRetentionStorageModelProvider, projectIdentifier: String) {
+            self.modelProvider = modelProvider
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.modelProvider, key: "modelProvider")
+            request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteProjectDataRetentionStorageResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -6858,6 +7188,63 @@ extension Bedrock {
 
         private enum CodingKeys: String, CodingKey {
             case mode = "mode"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetAccountDataRetentionStorageRequest: AWSEncodableShape {
+        /// The model provider whose retention storage configuration is addressed by this request.
+        public let modelProvider: DataRetentionStorageModelProvider
+
+        @inlinable
+        public init(modelProvider: DataRetentionStorageModelProvider) {
+            self.modelProvider = modelProvider
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.modelProvider, key: "modelProvider")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetAccountDataRetentionStorageResponse: AWSDecodableShape {
+        /// Validation state of the KMS key. Present only when storageDestination is customer_managed.
+        public let kmsKeyStatus: DataRetentionStorageResourceStatus?
+        /// Model provider this configuration applies to.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// Validation state of the bucket. Present only when storageDestination is customer_managed.
+        public let s3BucketStatus: DataRetentionStorageResourceStatus?
+        /// Scope addressed by the operation that returned this record.
+        public let scope: DataRetentionStorageScope
+        /// The stored destination and key. Present only when storageDestination is customer_managed.
+        public let storageConfiguration: DataRetentionStorageConfiguration?
+        /// Where this record delivers retained data.
+        public let storageDestination: DataRetentionStorageDestination
+        /// Time the stored record last changed.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(kmsKeyStatus: DataRetentionStorageResourceStatus? = nil, modelProvider: DataRetentionStorageModelProvider, s3BucketStatus: DataRetentionStorageResourceStatus? = nil, scope: DataRetentionStorageScope, storageConfiguration: DataRetentionStorageConfiguration? = nil, storageDestination: DataRetentionStorageDestination, updatedAt: Date) {
+            self.kmsKeyStatus = kmsKeyStatus
+            self.modelProvider = modelProvider
+            self.s3BucketStatus = s3BucketStatus
+            self.scope = scope
+            self.storageConfiguration = storageConfiguration
+            self.storageDestination = storageDestination
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyStatus = "kmsKeyStatus"
+            case modelProvider = "modelProvider"
+            case s3BucketStatus = "s3BucketStatus"
+            case scope = "scope"
+            case storageConfiguration = "storageConfiguration"
+            case storageDestination = "storageDestination"
             case updatedAt = "updatedAt"
         }
     }
@@ -7686,22 +8073,29 @@ extension Bedrock {
     public struct GetFoundationModelRequest: AWSEncodableShape {
         /// The model identifier.
         public let modelIdentifier: String
+        /// The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return the model. The project must belong to your account in the same AWS Region and partition as the request. If you omit this parameter or specify default, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a ValidationException. A model outside the project's available model catalog causes a ResourceNotFoundException.
+        public let projectIdentifier: String?
 
         @inlinable
-        public init(modelIdentifier: String) {
+        public init(modelIdentifier: String, projectIdentifier: String? = nil) {
             self.modelIdentifier = modelIdentifier
+            self.projectIdentifier = projectIdentifier
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelIdentifier, key: "modelIdentifier")
+            request.encodeQuery(self.projectIdentifier, key: "projectIdentifier")
         }
 
         public func validate(name: String) throws {
             try self.validate(self.modelIdentifier, name: "modelIdentifier", parent: name, max: 2048)
             try self.validate(self.modelIdentifier, name: "modelIdentifier", parent: name, min: 1)
             try self.validate(self.modelIdentifier, name: "modelIdentifier", parent: name, pattern: "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}::foundation-model/[a-z0-9-]{1,63}[.]{1}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2})|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.]?[a-z0-9-]{1,63})([:][a-z0-9-]{1,63}){0,2})$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -7919,22 +8313,29 @@ extension Bedrock {
     public struct GetInferenceProfileRequest: AWSEncodableShape {
         /// The ID or Amazon Resource Name (ARN) of the inference profile.
         public let inferenceProfileIdentifier: String
+        /// The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return a system-defined inference profile. The project must belong to your account in the same AWS Region and partition as the request. If you omit this parameter or specify default, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a ValidationException. Specifying a project other than default for an application inference profile also causes a ValidationException.
+        public let projectIdentifier: String?
 
         @inlinable
-        public init(inferenceProfileIdentifier: String) {
+        public init(inferenceProfileIdentifier: String, projectIdentifier: String? = nil) {
             self.inferenceProfileIdentifier = inferenceProfileIdentifier
+            self.projectIdentifier = projectIdentifier
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.inferenceProfileIdentifier, key: "inferenceProfileIdentifier")
+            request.encodeQuery(self.projectIdentifier, key: "projectIdentifier")
         }
 
         public func validate(name: String) throws {
             try self.validate(self.inferenceProfileIdentifier, name: "inferenceProfileIdentifier", parent: name, max: 2048)
             try self.validate(self.inferenceProfileIdentifier, name: "inferenceProfileIdentifier", parent: name, min: 1)
             try self.validate(self.inferenceProfileIdentifier, name: "inferenceProfileIdentifier", parent: name, pattern: "^(arn:aws(|-us-gov|-cn|-iso|-iso-b):bedrock:(|[0-9a-z-]{0,20}):(|[0-9]{12}):(inference-profile|application-inference-profile)/)?[a-zA-Z0-9-:.]+$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -8453,6 +8854,198 @@ extension Bedrock {
         }
     }
 
+    public struct GetOrganizationDataRetentionStorageRequest: AWSEncodableShape {
+        /// The model provider whose retention storage configuration is addressed by this request.
+        public let modelProvider: DataRetentionStorageModelProvider
+
+        @inlinable
+        public init(modelProvider: DataRetentionStorageModelProvider) {
+            self.modelProvider = modelProvider
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.modelProvider, key: "modelProvider")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetOrganizationDataRetentionStorageResponse: AWSDecodableShape {
+        /// Validation state of the KMS key. Present only when storageDestination is customer_managed.
+        public let kmsKeyStatus: DataRetentionStorageResourceStatus?
+        /// Model provider this configuration applies to.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// Validation state of the bucket. Present only when storageDestination is customer_managed.
+        public let s3BucketStatus: DataRetentionStorageResourceStatus?
+        /// Scope addressed by the operation that returned this record.
+        public let scope: DataRetentionStorageScope
+        /// The stored destination and key. Present only when storageDestination is customer_managed.
+        public let storageConfiguration: DataRetentionStorageConfiguration?
+        /// Where this record delivers retained data.
+        public let storageDestination: DataRetentionStorageDestination
+        /// Time the stored record last changed.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(kmsKeyStatus: DataRetentionStorageResourceStatus? = nil, modelProvider: DataRetentionStorageModelProvider, s3BucketStatus: DataRetentionStorageResourceStatus? = nil, scope: DataRetentionStorageScope, storageConfiguration: DataRetentionStorageConfiguration? = nil, storageDestination: DataRetentionStorageDestination, updatedAt: Date) {
+            self.kmsKeyStatus = kmsKeyStatus
+            self.modelProvider = modelProvider
+            self.s3BucketStatus = s3BucketStatus
+            self.scope = scope
+            self.storageConfiguration = storageConfiguration
+            self.storageDestination = storageDestination
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyStatus = "kmsKeyStatus"
+            case modelProvider = "modelProvider"
+            case s3BucketStatus = "s3BucketStatus"
+            case scope = "scope"
+            case storageConfiguration = "storageConfiguration"
+            case storageDestination = "storageDestination"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetProjectDataRetentionStorageRequest: AWSEncodableShape {
+        /// The model provider whose retention storage configuration is addressed by this request.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.
+        public let projectIdentifier: String
+
+        @inlinable
+        public init(modelProvider: DataRetentionStorageModelProvider, projectIdentifier: String) {
+            self.modelProvider = modelProvider
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.modelProvider, key: "modelProvider")
+            request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetProjectDataRetentionStorageResponse: AWSDecodableShape {
+        /// Validation state of the KMS key. Present only when storageDestination is customer_managed.
+        public let kmsKeyStatus: DataRetentionStorageResourceStatus?
+        /// Model provider this configuration applies to.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// ARN of the configured project.
+        public let projectArn: String
+        /// Validation state of the bucket. Present only when storageDestination is customer_managed.
+        public let s3BucketStatus: DataRetentionStorageResourceStatus?
+        /// Scope addressed by the operation that returned this record.
+        public let scope: DataRetentionStorageScope
+        /// The stored destination and key. Present only when storageDestination is customer_managed.
+        public let storageConfiguration: DataRetentionStorageConfiguration?
+        /// Where this record delivers retained data.
+        public let storageDestination: DataRetentionStorageDestination
+        /// Time the stored record last changed.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(kmsKeyStatus: DataRetentionStorageResourceStatus? = nil, modelProvider: DataRetentionStorageModelProvider, projectArn: String, s3BucketStatus: DataRetentionStorageResourceStatus? = nil, scope: DataRetentionStorageScope, storageConfiguration: DataRetentionStorageConfiguration? = nil, storageDestination: DataRetentionStorageDestination, updatedAt: Date) {
+            self.kmsKeyStatus = kmsKeyStatus
+            self.modelProvider = modelProvider
+            self.projectArn = projectArn
+            self.s3BucketStatus = s3BucketStatus
+            self.scope = scope
+            self.storageConfiguration = storageConfiguration
+            self.storageDestination = storageDestination
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyStatus = "kmsKeyStatus"
+            case modelProvider = "modelProvider"
+            case projectArn = "projectArn"
+            case s3BucketStatus = "s3BucketStatus"
+            case scope = "scope"
+            case storageConfiguration = "storageConfiguration"
+            case storageDestination = "storageDestination"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetProjectRequest: AWSEncodableShape {
+        /// The id or ARN of the project to retrieve.
+        public let projectIdentifier: String
+
+        @inlinable
+        public init(projectIdentifier: String) {
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetProjectResponse: AWSDecodableShape {
+        /// The time the project was archived.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var archivedAt: Date?
+        /// The Amazon Resource Name (ARN) of the project.
+        public let arn: String
+        /// The time the project was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The project's data retention setting. A mode of inherit defers to the account setting or model default.
+        public let dataRetention: ProjectDataRetention
+        /// The project ID. The account's default project uses default; a named project's generated ID starts with proj_.
+        public let id: String
+        /// The project's display name. Project names do not have to be unique.
+        public let name: String
+        /// The project's lifecycle status.
+        public let status: ProjectStatus
+
+        @inlinable
+        public init(archivedAt: Date? = nil, arn: String, createdAt: Date, dataRetention: ProjectDataRetention, id: String, name: String, status: ProjectStatus) {
+            self.archivedAt = archivedAt
+            self.arn = arn
+            self.createdAt = createdAt
+            self.dataRetention = dataRetention
+            self.id = id
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archivedAt = "archivedAt"
+            case arn = "arn"
+            case createdAt = "createdAt"
+            case dataRetention = "dataRetention"
+            case id = "id"
+            case name = "name"
+            case status = "status"
+        }
+    }
+
     public struct GetPromptRouterRequest: AWSEncodableShape {
         /// The prompt router's ARN
         public let promptRouterArn: String
@@ -8650,6 +9243,236 @@ extension Bedrock {
 
         private enum CodingKeys: String, CodingKey {
             case resourcePolicy = "resourcePolicy"
+        }
+    }
+
+    public struct GetTrustedAccessProgramAccountEnrollmentRequest: AWSEncodableShape {
+        /// The identifier of the trusted access program.
+        public let programIdentifier: String
+
+        @inlinable
+        public init(programIdentifier: String) {
+            self.programIdentifier = programIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetTrustedAccessProgramAccountEnrollmentResponse: AWSDecodableShape {
+        /// Stored preference at the addressed scope. A missing enrollment returns inherit without updatedAt.
+        public let optIn: TrustedAccessProgramOptIn
+        /// Last change to the stored enrollment. Present whenever a row exists, including an explicitly stored inherit setting.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(optIn: TrustedAccessProgramOptIn, updatedAt: Date? = nil) {
+            self.optIn = optIn
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optIn = "optIn"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetTrustedAccessProgramOrganizationEnrollmentRequest: AWSEncodableShape {
+        /// The identifier of the trusted access program.
+        public let programIdentifier: String
+
+        @inlinable
+        public init(programIdentifier: String) {
+            self.programIdentifier = programIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetTrustedAccessProgramOrganizationEnrollmentResponse: AWSDecodableShape {
+        /// Stored preference at the addressed scope. A missing enrollment returns inherit without updatedAt.
+        public let optIn: TrustedAccessProgramOptIn
+        /// Last change to the stored enrollment. Present whenever a row exists, including an explicitly stored inherit setting.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(optIn: TrustedAccessProgramOptIn, updatedAt: Date? = nil) {
+            self.optIn = optIn
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optIn = "optIn"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetTrustedAccessProgramProjectEnrollmentRequest: AWSEncodableShape {
+        /// The identifier of the trusted access program.
+        public let programIdentifier: String
+        /// The id or ARN of the named Bedrock project. The default project is not supported; use GetTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+        public let projectIdentifier: String
+
+        @inlinable
+        public init(programIdentifier: String, projectIdentifier: String) {
+            self.programIdentifier = programIdentifier
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+            request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetTrustedAccessProgramProjectEnrollmentResponse: AWSDecodableShape {
+        /// Stored preference at the addressed scope. A missing enrollment returns inherit without updatedAt.
+        public let optIn: TrustedAccessProgramOptIn
+        /// Last change to the stored enrollment. Present whenever a row exists, including an explicitly stored inherit setting.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(optIn: TrustedAccessProgramOptIn, updatedAt: Date? = nil) {
+            self.optIn = optIn
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optIn = "optIn"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetTrustedAccessProgramRequest: AWSEncodableShape {
+        /// Identifier of the trusted access program.
+        public let programIdentifier: String
+        /// The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+        public let projectIdentifier: String?
+
+        @inlinable
+        public init(programIdentifier: String, projectIdentifier: String? = nil) {
+            self.programIdentifier = programIdentifier
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+            request.encodeQuery(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetTrustedAccessProgramResponse: AWSDecodableShape {
+        /// Description of the program and its effects on model access or data handling.
+        public let description: String
+        /// URL with program details, terms, and instructions for obtaining access.
+        public let detailsUrl: String
+        /// Scope supplying the applicable approval or most-specific revocation. Omitted when no approval or revocation applies.
+        public let eligibilityScope: TrustedAccessProgramScope?
+        /// Provider application intake URL. Omitted when the program has no customer-facing intake URL.
+        public let enrollmentUrl: String?
+        /// Display name of the program.
+        public let name: String
+        /// Resolved customer preference, preserved independently of eligibility, including while revoked.
+        public let optIn: TrustedAccessProgramOptIn
+        /// Identifier of the trusted access program.
+        public let programId: String
+        /// Name of the model provider offering the program.
+        public let providerName: String
+        /// Account and optional project context for which participation was resolved.
+        public let resolvedFor: TrustedAccessResolutionContext
+        /// Scope deciding the status. This can differ from the scope supplying the resolved opt-in preference and enrollment timestamps.
+        public let source: TrustedAccessProgramScope
+        /// Participation status resolved for the account and optional project context.
+        public let status: TrustedAccessProgramStatus
+        /// Nonempty explanation for requestable or revoked status. Omitted for other statuses.
+        public let statusReason: String?
+        /// Last change to the enrollment supplying the resolved opt-in. Present for enabled or disabled, including while revoked; omitted for inherit.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(description: String, detailsUrl: String, eligibilityScope: TrustedAccessProgramScope? = nil, enrollmentUrl: String? = nil, name: String, optIn: TrustedAccessProgramOptIn, programId: String, providerName: String, resolvedFor: TrustedAccessResolutionContext, source: TrustedAccessProgramScope, status: TrustedAccessProgramStatus, statusReason: String? = nil, updatedAt: Date? = nil) {
+            self.description = description
+            self.detailsUrl = detailsUrl
+            self.eligibilityScope = eligibilityScope
+            self.enrollmentUrl = enrollmentUrl
+            self.name = name
+            self.optIn = optIn
+            self.programId = programId
+            self.providerName = providerName
+            self.resolvedFor = resolvedFor
+            self.source = source
+            self.status = status
+            self.statusReason = statusReason
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case detailsUrl = "detailsUrl"
+            case eligibilityScope = "eligibilityScope"
+            case enrollmentUrl = "enrollmentUrl"
+            case name = "name"
+            case optIn = "optIn"
+            case programId = "programId"
+            case providerName = "providerName"
+            case resolvedFor = "resolvedFor"
+            case source = "source"
+            case status = "status"
+            case statusReason = "statusReason"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -8961,24 +9784,31 @@ extension Bedrock {
     public struct GuardrailContextualGroundingPolicy: AWSDecodableShape {
         /// The filter details for the guardrails contextual grounding policy.
         public let filters: [GuardrailContextualGroundingFilter]
+        /// The tier that your guardrail uses for contextual grounding.
+        public let tier: GuardrailContextualGroundingTier?
 
         @inlinable
-        public init(filters: [GuardrailContextualGroundingFilter]) {
+        public init(filters: [GuardrailContextualGroundingFilter], tier: GuardrailContextualGroundingTier? = nil) {
             self.filters = filters
+            self.tier = tier
         }
 
         private enum CodingKeys: String, CodingKey {
             case filters = "filters"
+            case tier = "tier"
         }
     }
 
     public struct GuardrailContextualGroundingPolicyConfig: AWSEncodableShape {
         /// The filter configuration details for the guardrails contextual grounding policy.
         public let filtersConfig: [GuardrailContextualGroundingFilterConfig]
+        /// The tier that your guardrail uses for contextual grounding.
+        public let tierConfig: GuardrailContextualGroundingTierConfig?
 
         @inlinable
-        public init(filtersConfig: [GuardrailContextualGroundingFilterConfig]) {
+        public init(filtersConfig: [GuardrailContextualGroundingFilterConfig], tierConfig: GuardrailContextualGroundingTierConfig? = nil) {
             self.filtersConfig = filtersConfig
+            self.tierConfig = tierConfig
         }
 
         public func validate(name: String) throws {
@@ -8987,6 +9817,35 @@ extension Bedrock {
 
         private enum CodingKeys: String, CodingKey {
             case filtersConfig = "filtersConfig"
+            case tierConfig = "tierConfig"
+        }
+    }
+
+    public struct GuardrailContextualGroundingTier: AWSDecodableShape {
+        /// The tier that your guardrail uses for contextual grounding. Valid values include:    CLASSIC tier – Provides established contextual grounding functionality supporting English, French, and Spanish languages.    STANDARD tier – Provides a more robust solution than the CLASSIC tier, with support for reasoning, conversational content and more comprehensive language support. This tier requires that your guardrail use cross-Region inference.
+        public let tierName: GuardrailContextualGroundingTierName
+
+        @inlinable
+        public init(tierName: GuardrailContextualGroundingTierName) {
+            self.tierName = tierName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tierName = "tierName"
+        }
+    }
+
+    public struct GuardrailContextualGroundingTierConfig: AWSEncodableShape {
+        /// The tier that your guardrail uses for contextual grounding. Valid values include:    CLASSIC tier – Provides established contextual grounding functionality supporting English, French, and Spanish languages.    STANDARD tier – Provides a more robust solution than the CLASSIC tier, with support for reasoning, conversational content and more comprehensive language support. This tier requires that your guardrail use cross-Region inference.
+        public let tierName: GuardrailContextualGroundingTierName
+
+        @inlinable
+        public init(tierName: GuardrailContextualGroundingTierName) {
+            self.tierName = tierName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tierName = "tierName"
         }
     }
 
@@ -9272,7 +10131,7 @@ extension Bedrock {
 
         public func validate(name: String) throws {
             try self.validate(self.piiEntitiesConfig, name: "piiEntitiesConfig", parent: name, min: 1)
-            try self.validate(self.regexesConfig, name: "regexesConfig", parent: name, max: 10)
+            try self.validate(self.regexesConfig, name: "regexesConfig", parent: name, max: 30)
             try self.validate(self.regexesConfig, name: "regexesConfig", parent: name, min: 1)
         }
 
@@ -10650,13 +11509,16 @@ extension Bedrock {
         public let byOutputModality: ModelModality?
         /// Return models belonging to the model provider that you specify.
         public let byProvider: String?
+        /// The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which models to return. The project must belong to your account in the same AWS Region and partition as the request. If you omit this parameter or specify default, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a ValidationException.
+        public let projectIdentifier: String?
 
         @inlinable
-        public init(byCustomizationType: ModelCustomization? = nil, byInferenceType: InferenceType? = nil, byOutputModality: ModelModality? = nil, byProvider: String? = nil) {
+        public init(byCustomizationType: ModelCustomization? = nil, byInferenceType: InferenceType? = nil, byOutputModality: ModelModality? = nil, byProvider: String? = nil, projectIdentifier: String? = nil) {
             self.byCustomizationType = byCustomizationType
             self.byInferenceType = byInferenceType
             self.byOutputModality = byOutputModality
             self.byProvider = byProvider
+            self.projectIdentifier = projectIdentifier
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -10666,10 +11528,14 @@ extension Bedrock {
             request.encodeQuery(self.byInferenceType, key: "byInferenceType")
             request.encodeQuery(self.byOutputModality, key: "byOutputModality")
             request.encodeQuery(self.byProvider, key: "byProvider")
+            request.encodeQuery(self.projectIdentifier, key: "projectIdentifier")
         }
 
         public func validate(name: String) throws {
             try self.validate(self.byProvider, name: "byProvider", parent: name, pattern: "^[A-Za-z0-9- ]{1,63}$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -10821,13 +11687,16 @@ extension Bedrock {
         public let maxResults: Int?
         /// If the total number of results is greater than the maxResults value provided in the request, enter the token returned in the nextToken field in the response in this field to return the next batch of results.
         public let nextToken: String?
+        /// The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which system-defined inference profiles to return. The project must belong to your account in the same AWS Region and partition as the request. If you omit this parameter or specify default, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a ValidationException. Specifying a project other than default with typeEquals set to APPLICATION also causes a ValidationException. Omit typeEquals or set it to SYSTEM_DEFINED to list system-defined inference profiles for the project.
+        public let projectIdentifier: String?
         /// Filters for inference profiles that match the type you specify.    SYSTEM_DEFINED – The inference profile is defined by Amazon Bedrock. You can route inference requests across regions with these inference profiles.    APPLICATION – The inference profile was created by a user. This type of inference profile can track metrics and costs when invoking the model in it. The inference profile may route requests to one or multiple regions.
         public let typeEquals: InferenceProfileType?
 
         @inlinable
-        public init(maxResults: Int? = nil, nextToken: String? = nil, typeEquals: InferenceProfileType? = nil) {
+        public init(maxResults: Int? = nil, nextToken: String? = nil, projectIdentifier: String? = nil, typeEquals: InferenceProfileType? = nil) {
             self.maxResults = maxResults
             self.nextToken = nextToken
+            self.projectIdentifier = projectIdentifier
             self.typeEquals = typeEquals
         }
 
@@ -10836,6 +11705,7 @@ extension Bedrock {
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.projectIdentifier, key: "projectIdentifier")
             request.encodeQuery(self.typeEquals, key: "type")
         }
 
@@ -10845,6 +11715,9 @@ extension Bedrock {
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S*$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -11242,6 +12115,58 @@ extension Bedrock {
         }
     }
 
+    public struct ListProjectsRequest: AWSEncodableShape {
+        /// The maximum number of projects to return in one response, from 1 to 100. The default is 20.
+        public let maxResults: Int?
+        /// Continuation token from a previous ListProjects response.
+        public let nextToken: String?
+        /// Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the ProjectStatus enum, and with it this filter, compatibly.
+        public let statusFilter: ProjectStatus?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, statusFilter: ProjectStatus? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.statusFilter = statusFilter
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.statusFilter, key: "statusFilter")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListProjectsResponse: AWSDecodableShape {
+        /// Continuation token; present only when more results exist. Pass it in the next request to fetch the following page.
+        public let nextToken: String?
+        /// The projects returned for this page, including their details and data retention settings.
+        public let projectSummaries: [ProjectSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, projectSummaries: [ProjectSummary]) {
+            self.nextToken = nextToken
+            self.projectSummaries = projectSummaries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case projectSummaries = "projectSummaries"
+        }
+    }
+
     public struct ListPromptRoutersRequest: AWSEncodableShape {
         /// The maximum number of prompt routers to return in one page of results.
         public let maxResults: Int?
@@ -11390,7 +12315,7 @@ extension Bedrock {
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 1011)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 20)
-            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "(^[a-zA-Z0-9][a-zA-Z0-9\\-]*$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:custom-model/(imported)/[a-z0-9]{12}$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:([0-9]{12}|)((:(fine-tuning-job|model-customization-job|custom-model)/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2}(/[a-z0-9]{12})$)|(:guardrail/[a-z0-9]+$)|(:automated-reasoning-policy/[a-zA-Z0-9]+(:[a-zA-Z0-9]+)?$)|(:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+$)|(:(provisioned-model|model-invocation-job|model-evaluation-job|evaluation-job|model-import-job|imported-model|async-invoke|provisioned-model-v2|provisioned-model-reservation|prompt-router|custom-model-deployment)/[a-z0-9]{12}$)))")
+            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "(^[a-zA-Z0-9][a-zA-Z0-9\\-]*$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:custom-model/(imported)/[a-z0-9]{12}$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:([0-9]{12}|)((:(fine-tuning-job|model-customization-job|custom-model)/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2}(/[a-z0-9]{12})$)|(:guardrail/[a-z0-9]+$)|(:automated-reasoning-policy/[a-zA-Z0-9]+(:[a-zA-Z0-9]+)?$)|(:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+$)|(:project/(proj_[a-z2-7]{20}|default)$)|(:(provisioned-model|model-invocation-job|model-evaluation-job|evaluation-job|model-import-job|imported-model|async-invoke|provisioned-model-v2|provisioned-model-reservation|prompt-router|custom-model-deployment)/[a-z0-9]{12}$)))")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -11409,6 +12334,61 @@ extension Bedrock {
 
         private enum CodingKeys: String, CodingKey {
             case tags = "tags"
+        }
+    }
+
+    public struct ListTrustedAccessProgramsRequest: AWSEncodableShape {
+        /// Reserved for future pagination support. Currently ignored; the response includes all visible programs.
+        public let maxResults: Int?
+        /// Reserved for future pagination support. Omit this field.
+        public let nextToken: String?
+        /// The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+        public let projectIdentifier: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, projectIdentifier: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S*$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListTrustedAccessProgramsResponse: AWSDecodableShape {
+        /// Reserved for future pagination support. Currently omitted because the response contains the complete list.
+        public let nextToken: String?
+        /// All visible programs with resolved participation, ordered by program ID. Always present, including an empty array when no programs are visible.
+        public let programSummaries: [TrustedAccessProgramSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, programSummaries: [TrustedAccessProgramSummary]) {
+            self.nextToken = nextToken
+            self.programSummaries = programSummaries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case programSummaries = "programSummaries"
         }
     }
 
@@ -12056,6 +13036,60 @@ extension Bedrock {
         }
     }
 
+    public struct ProjectDataRetention: AWSEncodableShape & AWSDecodableShape {
+        /// The project's data retention mode. Use inherit to defer to the account setting or model default.
+        public let mode: DataRetentionMode
+
+        @inlinable
+        public init(mode: DataRetentionMode) {
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mode = "mode"
+        }
+    }
+
+    public struct ProjectSummary: AWSDecodableShape {
+        /// The time the project was archived.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var archivedAt: Date?
+        /// The Amazon Resource Name (ARN) of the project.
+        public let arn: String
+        /// The time the project was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The project's data retention setting. A mode of inherit defers to the account setting or model default.
+        public let dataRetention: ProjectDataRetention
+        /// The project ID. The account's default project uses default; a named project's generated ID starts with proj_.
+        public let id: String
+        /// The project's display name. Project names do not have to be unique.
+        public let name: String
+        /// The project's lifecycle status.
+        public let status: ProjectStatus
+
+        @inlinable
+        public init(archivedAt: Date? = nil, arn: String, createdAt: Date, dataRetention: ProjectDataRetention, id: String, name: String, status: ProjectStatus) {
+            self.archivedAt = archivedAt
+            self.arn = arn
+            self.createdAt = createdAt
+            self.dataRetention = dataRetention
+            self.id = id
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archivedAt = "archivedAt"
+            case arn = "arn"
+            case createdAt = "createdAt"
+            case dataRetention = "dataRetention"
+            case id = "id"
+            case name = "name"
+            case status = "status"
+        }
+    }
+
     public struct PromptRouterSummary: AWSDecodableShape {
         /// When the router was created.
         @OptionalCustomCoding<ISO8601DateCoder>
@@ -12241,6 +13275,78 @@ extension Bedrock {
         }
     }
 
+    public struct PutAccountDataRetentionStorageRequest: AWSEncodableShape {
+        /// The model provider whose retention storage configuration is addressed by this request.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.
+        public let storageConfiguration: DataRetentionStorageConfiguration?
+        /// Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.
+        public let storageDestination: DataRetentionStorageDestination
+
+        @inlinable
+        public init(modelProvider: DataRetentionStorageModelProvider, storageConfiguration: DataRetentionStorageConfiguration? = nil, storageDestination: DataRetentionStorageDestination) {
+            self.modelProvider = modelProvider
+            self.storageConfiguration = storageConfiguration
+            self.storageDestination = storageDestination
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.modelProvider, key: "modelProvider")
+            try container.encodeIfPresent(self.storageConfiguration, forKey: .storageConfiguration)
+            try container.encode(self.storageDestination, forKey: .storageDestination)
+        }
+
+        public func validate(name: String) throws {
+            try self.storageConfiguration?.validate(name: "\(name).storageConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case storageConfiguration = "storageConfiguration"
+            case storageDestination = "storageDestination"
+        }
+    }
+
+    public struct PutAccountDataRetentionStorageResponse: AWSDecodableShape {
+        /// Validation state of the KMS key. Present only when storageDestination is customer_managed.
+        public let kmsKeyStatus: DataRetentionStorageResourceStatus?
+        /// Model provider this configuration applies to.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// Validation state of the bucket. Present only when storageDestination is customer_managed.
+        public let s3BucketStatus: DataRetentionStorageResourceStatus?
+        /// Scope addressed by the operation that returned this record.
+        public let scope: DataRetentionStorageScope
+        /// The stored destination and key. Present only when storageDestination is customer_managed.
+        public let storageConfiguration: DataRetentionStorageConfiguration?
+        /// Where this record delivers retained data.
+        public let storageDestination: DataRetentionStorageDestination
+        /// Time the stored record last changed.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(kmsKeyStatus: DataRetentionStorageResourceStatus? = nil, modelProvider: DataRetentionStorageModelProvider, s3BucketStatus: DataRetentionStorageResourceStatus? = nil, scope: DataRetentionStorageScope, storageConfiguration: DataRetentionStorageConfiguration? = nil, storageDestination: DataRetentionStorageDestination, updatedAt: Date) {
+            self.kmsKeyStatus = kmsKeyStatus
+            self.modelProvider = modelProvider
+            self.s3BucketStatus = s3BucketStatus
+            self.scope = scope
+            self.storageConfiguration = storageConfiguration
+            self.storageDestination = storageDestination
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyStatus = "kmsKeyStatus"
+            case modelProvider = "modelProvider"
+            case s3BucketStatus = "s3BucketStatus"
+            case scope = "scope"
+            case storageConfiguration = "storageConfiguration"
+            case storageDestination = "storageDestination"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct PutEnforcedGuardrailConfigurationRequest: AWSEncodableShape {
         /// Unique ID for the account enforced configuration.
         public let configId: String?
@@ -12309,6 +13415,161 @@ extension Bedrock {
         public init() {}
     }
 
+    public struct PutOrganizationDataRetentionStorageRequest: AWSEncodableShape {
+        /// The model provider whose retention storage configuration is addressed by this request.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.
+        public let storageConfiguration: DataRetentionStorageConfiguration?
+        /// Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.
+        public let storageDestination: DataRetentionStorageDestination
+
+        @inlinable
+        public init(modelProvider: DataRetentionStorageModelProvider, storageConfiguration: DataRetentionStorageConfiguration? = nil, storageDestination: DataRetentionStorageDestination) {
+            self.modelProvider = modelProvider
+            self.storageConfiguration = storageConfiguration
+            self.storageDestination = storageDestination
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.modelProvider, key: "modelProvider")
+            try container.encodeIfPresent(self.storageConfiguration, forKey: .storageConfiguration)
+            try container.encode(self.storageDestination, forKey: .storageDestination)
+        }
+
+        public func validate(name: String) throws {
+            try self.storageConfiguration?.validate(name: "\(name).storageConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case storageConfiguration = "storageConfiguration"
+            case storageDestination = "storageDestination"
+        }
+    }
+
+    public struct PutOrganizationDataRetentionStorageResponse: AWSDecodableShape {
+        /// Validation state of the KMS key. Present only when storageDestination is customer_managed.
+        public let kmsKeyStatus: DataRetentionStorageResourceStatus?
+        /// Model provider this configuration applies to.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// Validation state of the bucket. Present only when storageDestination is customer_managed.
+        public let s3BucketStatus: DataRetentionStorageResourceStatus?
+        /// Scope addressed by the operation that returned this record.
+        public let scope: DataRetentionStorageScope
+        /// The stored destination and key. Present only when storageDestination is customer_managed.
+        public let storageConfiguration: DataRetentionStorageConfiguration?
+        /// Where this record delivers retained data.
+        public let storageDestination: DataRetentionStorageDestination
+        /// Time the stored record last changed.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(kmsKeyStatus: DataRetentionStorageResourceStatus? = nil, modelProvider: DataRetentionStorageModelProvider, s3BucketStatus: DataRetentionStorageResourceStatus? = nil, scope: DataRetentionStorageScope, storageConfiguration: DataRetentionStorageConfiguration? = nil, storageDestination: DataRetentionStorageDestination, updatedAt: Date) {
+            self.kmsKeyStatus = kmsKeyStatus
+            self.modelProvider = modelProvider
+            self.s3BucketStatus = s3BucketStatus
+            self.scope = scope
+            self.storageConfiguration = storageConfiguration
+            self.storageDestination = storageDestination
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyStatus = "kmsKeyStatus"
+            case modelProvider = "modelProvider"
+            case s3BucketStatus = "s3BucketStatus"
+            case scope = "scope"
+            case storageConfiguration = "storageConfiguration"
+            case storageDestination = "storageDestination"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct PutProjectDataRetentionStorageRequest: AWSEncodableShape {
+        /// The model provider whose retention storage configuration is addressed by this request.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.
+        public let projectIdentifier: String
+        /// Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.
+        public let storageConfiguration: DataRetentionStorageConfiguration?
+        /// Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.
+        public let storageDestination: DataRetentionStorageDestination
+
+        @inlinable
+        public init(modelProvider: DataRetentionStorageModelProvider, projectIdentifier: String, storageConfiguration: DataRetentionStorageConfiguration? = nil, storageDestination: DataRetentionStorageDestination) {
+            self.modelProvider = modelProvider
+            self.projectIdentifier = projectIdentifier
+            self.storageConfiguration = storageConfiguration
+            self.storageDestination = storageDestination
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.modelProvider, key: "modelProvider")
+            request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+            try container.encodeIfPresent(self.storageConfiguration, forKey: .storageConfiguration)
+            try container.encode(self.storageDestination, forKey: .storageDestination)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+            try self.storageConfiguration?.validate(name: "\(name).storageConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case storageConfiguration = "storageConfiguration"
+            case storageDestination = "storageDestination"
+        }
+    }
+
+    public struct PutProjectDataRetentionStorageResponse: AWSDecodableShape {
+        /// Validation state of the KMS key. Present only when storageDestination is customer_managed.
+        public let kmsKeyStatus: DataRetentionStorageResourceStatus?
+        /// Model provider this configuration applies to.
+        public let modelProvider: DataRetentionStorageModelProvider
+        /// ARN of the configured project.
+        public let projectArn: String
+        /// Validation state of the bucket. Present only when storageDestination is customer_managed.
+        public let s3BucketStatus: DataRetentionStorageResourceStatus?
+        /// Scope addressed by the operation that returned this record.
+        public let scope: DataRetentionStorageScope
+        /// The stored destination and key. Present only when storageDestination is customer_managed.
+        public let storageConfiguration: DataRetentionStorageConfiguration?
+        /// Where this record delivers retained data.
+        public let storageDestination: DataRetentionStorageDestination
+        /// Time the stored record last changed.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(kmsKeyStatus: DataRetentionStorageResourceStatus? = nil, modelProvider: DataRetentionStorageModelProvider, projectArn: String, s3BucketStatus: DataRetentionStorageResourceStatus? = nil, scope: DataRetentionStorageScope, storageConfiguration: DataRetentionStorageConfiguration? = nil, storageDestination: DataRetentionStorageDestination, updatedAt: Date) {
+            self.kmsKeyStatus = kmsKeyStatus
+            self.modelProvider = modelProvider
+            self.projectArn = projectArn
+            self.s3BucketStatus = s3BucketStatus
+            self.scope = scope
+            self.storageConfiguration = storageConfiguration
+            self.storageDestination = storageDestination
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyStatus = "kmsKeyStatus"
+            case modelProvider = "modelProvider"
+            case projectArn = "projectArn"
+            case s3BucketStatus = "s3BucketStatus"
+            case scope = "scope"
+            case storageConfiguration = "storageConfiguration"
+            case storageDestination = "storageDestination"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct PutResourcePolicyRequest: AWSEncodableShape {
         /// The ARN of the Bedrock resource to which this resource policy applies.
         public let resourceArn: String
@@ -12346,6 +13607,160 @@ extension Bedrock {
 
         private enum CodingKeys: String, CodingKey {
             case resourceArn = "resourceArn"
+        }
+    }
+
+    public struct PutTrustedAccessProgramAccountEnrollmentRequest: AWSEncodableShape {
+        /// The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.
+        public let optIn: TrustedAccessProgramOptIn
+        /// The identifier of the trusted access program.
+        public let programIdentifier: String
+
+        @inlinable
+        public init(optIn: TrustedAccessProgramOptIn, programIdentifier: String) {
+            self.optIn = optIn
+            self.programIdentifier = programIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.optIn, forKey: .optIn)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optIn = "optIn"
+        }
+    }
+
+    public struct PutTrustedAccessProgramAccountEnrollmentResponse: AWSDecodableShape {
+        /// Stored preference at the addressed scope. A missing enrollment returns inherit without updatedAt.
+        public let optIn: TrustedAccessProgramOptIn
+        /// The time the stored enrollment setting last changed.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(optIn: TrustedAccessProgramOptIn, updatedAt: Date) {
+            self.optIn = optIn
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optIn = "optIn"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct PutTrustedAccessProgramOrganizationEnrollmentRequest: AWSEncodableShape {
+        /// The enrollment preference to store for the organization. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.
+        public let optIn: TrustedAccessProgramOptIn
+        /// The identifier of the trusted access program.
+        public let programIdentifier: String
+
+        @inlinable
+        public init(optIn: TrustedAccessProgramOptIn, programIdentifier: String) {
+            self.optIn = optIn
+            self.programIdentifier = programIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.optIn, forKey: .optIn)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optIn = "optIn"
+        }
+    }
+
+    public struct PutTrustedAccessProgramOrganizationEnrollmentResponse: AWSDecodableShape {
+        /// Stored preference at the addressed scope. A missing enrollment returns inherit without updatedAt.
+        public let optIn: TrustedAccessProgramOptIn
+        /// The time the stored enrollment setting last changed.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(optIn: TrustedAccessProgramOptIn, updatedAt: Date) {
+            self.optIn = optIn
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optIn = "optIn"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct PutTrustedAccessProgramProjectEnrollmentRequest: AWSEncodableShape {
+        /// The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.
+        public let optIn: TrustedAccessProgramOptIn
+        /// The identifier of the trusted access program.
+        public let programIdentifier: String
+        /// The id or ARN of the named Bedrock project. The default project is not supported; use PutTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+        public let projectIdentifier: String
+
+        @inlinable
+        public init(optIn: TrustedAccessProgramOptIn, programIdentifier: String, projectIdentifier: String) {
+            self.optIn = optIn
+            self.programIdentifier = programIdentifier
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.optIn, forKey: .optIn)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+            request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optIn = "optIn"
+        }
+    }
+
+    public struct PutTrustedAccessProgramProjectEnrollmentResponse: AWSDecodableShape {
+        /// Stored preference at the addressed scope. A missing enrollment returns inherit without updatedAt.
+        public let optIn: TrustedAccessProgramOptIn
+        /// The time the stored enrollment setting last changed.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(optIn: TrustedAccessProgramOptIn, updatedAt: Date) {
+            self.optIn = optIn
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optIn = "optIn"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -12867,6 +14282,127 @@ extension Bedrock {
         }
     }
 
+    public struct StartTrustedAccessProgramAccountApplicationRequest: AWSEncodableShape {
+        /// Identifier of the trusted access program.
+        public let programIdentifier: String
+
+        @inlinable
+        public init(programIdentifier: String) {
+            self.programIdentifier = programIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct StartTrustedAccessProgramAccountApplicationResponse: AWSDecodableShape {
+        /// Provider handoff for the calling account.
+        public let result: TrustedAccessProgramApplicationResult
+
+        @inlinable
+        public init(result: TrustedAccessProgramApplicationResult) {
+            self.result = result
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case result = "result"
+        }
+    }
+
+    public struct StartTrustedAccessProgramOrganizationApplicationRequest: AWSEncodableShape {
+        /// Identifier of the trusted access program.
+        public let programIdentifier: String
+
+        @inlinable
+        public init(programIdentifier: String) {
+            self.programIdentifier = programIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct StartTrustedAccessProgramOrganizationApplicationResponse: AWSDecodableShape {
+        /// Provider handoff for the calling account's current organization.
+        public let result: TrustedAccessProgramApplicationResult
+
+        @inlinable
+        public init(result: TrustedAccessProgramApplicationResult) {
+            self.result = result
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case result = "result"
+        }
+    }
+
+    public struct StartTrustedAccessProgramProjectApplicationRequest: AWSEncodableShape {
+        /// Identifier of the trusted access program.
+        public let programIdentifier: String
+        /// The id or ARN of the named Bedrock project. The default project is not supported; use StartTrustedAccessProgramAccountApplication for an account-level application. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+        public let projectIdentifier: String
+
+        @inlinable
+        public init(programIdentifier: String, projectIdentifier: String) {
+            self.programIdentifier = programIdentifier
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.programIdentifier, key: "programIdentifier")
+            request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, max: 115)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, min: 3)
+            try self.validate(self.programIdentifier, name: "programIdentifier", parent: name, pattern: "^([a-z0-9]+-[a-z0-9-]+|arn:aws(-[^:]+)?:bedrock::aws:trusted-access-program/[a-z0-9]+-[a-z0-9-]+)$")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct StartTrustedAccessProgramProjectApplicationResponse: AWSDecodableShape {
+        /// Provider handoff for the named project.
+        public let result: TrustedAccessProgramApplicationResult
+
+        @inlinable
+        public init(result: TrustedAccessProgramApplicationResult) {
+            self.result = result
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case result = "result"
+        }
+    }
+
     public struct StatusDetails: AWSDecodableShape {
         /// The status details for the data processing sub-task of the job.
         public let dataProcessingDetails: DataProcessingDetails?
@@ -13052,7 +14588,7 @@ extension Bedrock {
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 1011)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 20)
-            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "(^[a-zA-Z0-9][a-zA-Z0-9\\-]*$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:custom-model/(imported)/[a-z0-9]{12}$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:([0-9]{12}|)((:(fine-tuning-job|model-customization-job|custom-model)/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2}(/[a-z0-9]{12})$)|(:guardrail/[a-z0-9]+$)|(:automated-reasoning-policy/[a-zA-Z0-9]+(:[a-zA-Z0-9]+)?$)|(:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+$)|(:(provisioned-model|model-invocation-job|model-evaluation-job|evaluation-job|model-import-job|imported-model|async-invoke|provisioned-model-v2|provisioned-model-reservation|prompt-router|custom-model-deployment)/[a-z0-9]{12}$)))")
+            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "(^[a-zA-Z0-9][a-zA-Z0-9\\-]*$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:custom-model/(imported)/[a-z0-9]{12}$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:([0-9]{12}|)((:(fine-tuning-job|model-customization-job|custom-model)/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2}(/[a-z0-9]{12})$)|(:guardrail/[a-z0-9]+$)|(:automated-reasoning-policy/[a-zA-Z0-9]+(:[a-zA-Z0-9]+)?$)|(:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+$)|(:project/(proj_[a-z2-7]{20}|default)$)|(:(provisioned-model|model-invocation-job|model-evaluation-job|evaluation-job|model-import-job|imported-model|async-invoke|provisioned-model-v2|provisioned-model-reservation|prompt-router|custom-model-deployment)/[a-z0-9]{12}$)))")
             try self.tags.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -13232,6 +14768,110 @@ extension Bedrock {
         }
     }
 
+    public struct TrustedAccessProgramProviderHandoff: AWSDecodableShape {
+        /// Opaque token binding the application to the authenticated customer, requested program, and scope.
+        public let applicationToken: String
+        /// Deadline for the provider to accept the application context. Start another application handoff if the token expires before acceptance.
+        @CustomCoding<ISO8601DateCoder>
+        public var applicationTokenExpiresAt: Date
+        /// Provider intake URL. When present, open it and paste the complete application token into the provider's token field. Omitted when the provider receives the application token through a separate integration.
+        public let enrollmentUrl: String?
+
+        @inlinable
+        public init(applicationToken: String, applicationTokenExpiresAt: Date, enrollmentUrl: String? = nil) {
+            self.applicationToken = applicationToken
+            self.applicationTokenExpiresAt = applicationTokenExpiresAt
+            self.enrollmentUrl = enrollmentUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applicationToken = "applicationToken"
+            case applicationTokenExpiresAt = "applicationTokenExpiresAt"
+            case enrollmentUrl = "enrollmentUrl"
+        }
+    }
+
+    public struct TrustedAccessProgramSummary: AWSDecodableShape {
+        /// Description of the program and its effects on model access or data handling.
+        public let description: String
+        /// URL with program details, terms, and instructions for obtaining access.
+        public let detailsUrl: String
+        /// Scope supplying the applicable approval or most-specific revocation. Omitted when no approval or revocation applies.
+        public let eligibilityScope: TrustedAccessProgramScope?
+        /// Provider application intake URL. Omitted when the program has no customer-facing intake URL.
+        public let enrollmentUrl: String?
+        /// Display name of the program.
+        public let name: String
+        /// Resolved customer preference, preserved independently of eligibility, including while revoked.
+        public let optIn: TrustedAccessProgramOptIn
+        /// Identifier of the trusted access program.
+        public let programId: String
+        /// Name of the model provider offering the program.
+        public let providerName: String
+        /// Account and optional project context for which participation was resolved.
+        public let resolvedFor: TrustedAccessResolutionContext
+        /// Scope deciding the status. This can differ from the scope supplying the resolved opt-in preference and enrollment timestamps.
+        public let source: TrustedAccessProgramScope
+        /// Participation status resolved for the account and optional project context.
+        public let status: TrustedAccessProgramStatus
+        /// Nonempty explanation for requestable or revoked status. Omitted for other statuses.
+        public let statusReason: String?
+        /// Last change to the enrollment supplying the resolved opt-in. Present for enabled or disabled, including while revoked; omitted for inherit.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(description: String, detailsUrl: String, eligibilityScope: TrustedAccessProgramScope? = nil, enrollmentUrl: String? = nil, name: String, optIn: TrustedAccessProgramOptIn, programId: String, providerName: String, resolvedFor: TrustedAccessResolutionContext, source: TrustedAccessProgramScope, status: TrustedAccessProgramStatus, statusReason: String? = nil, updatedAt: Date? = nil) {
+            self.description = description
+            self.detailsUrl = detailsUrl
+            self.eligibilityScope = eligibilityScope
+            self.enrollmentUrl = enrollmentUrl
+            self.name = name
+            self.optIn = optIn
+            self.programId = programId
+            self.providerName = providerName
+            self.resolvedFor = resolvedFor
+            self.source = source
+            self.status = status
+            self.statusReason = statusReason
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case detailsUrl = "detailsUrl"
+            case eligibilityScope = "eligibilityScope"
+            case enrollmentUrl = "enrollmentUrl"
+            case name = "name"
+            case optIn = "optIn"
+            case programId = "programId"
+            case providerName = "providerName"
+            case resolvedFor = "resolvedFor"
+            case source = "source"
+            case status = "status"
+            case statusReason = "statusReason"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct TrustedAccessResolutionContext: AWSDecodableShape {
+        /// AWS account for which the program status was resolved, including applicable organization settings.
+        public let accountId: String
+        /// The canonical ARN of the authorized named project for which participation was resolved. Omitted when the request has no project context.
+        public let projectArn: String?
+
+        @inlinable
+        public init(accountId: String, projectArn: String? = nil) {
+            self.accountId = accountId
+            self.projectArn = projectArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case projectArn = "projectArn"
+        }
+    }
+
     public struct UntagResourceRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the resource to untag.
         public let resourceARN: String
@@ -13247,7 +14887,7 @@ extension Bedrock {
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 1011)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 20)
-            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "(^[a-zA-Z0-9][a-zA-Z0-9\\-]*$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:custom-model/(imported)/[a-z0-9]{12}$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:([0-9]{12}|)((:(fine-tuning-job|model-customization-job|custom-model)/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2}(/[a-z0-9]{12})$)|(:guardrail/[a-z0-9]+$)|(:automated-reasoning-policy/[a-zA-Z0-9]+(:[a-zA-Z0-9]+)?$)|(:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+$)|(:(provisioned-model|model-invocation-job|model-evaluation-job|evaluation-job|model-import-job|imported-model|async-invoke|provisioned-model-v2|provisioned-model-reservation|prompt-router|custom-model-deployment)/[a-z0-9]{12}$)))")
+            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "(^[a-zA-Z0-9][a-zA-Z0-9\\-]*$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:custom-model/(imported)/[a-z0-9]{12}$)|(^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:([0-9]{12}|)((:(fine-tuning-job|model-customization-job|custom-model)/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2}(/[a-z0-9]{12})$)|(:guardrail/[a-z0-9]+$)|(:automated-reasoning-policy/[a-zA-Z0-9]+(:[a-zA-Z0-9]+)?$)|(:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+$)|(:project/(proj_[a-z2-7]{20}|default)$)|(:(provisioned-model|model-invocation-job|model-evaluation-job|evaluation-job|model-import-job|imported-model|async-invoke|provisioned-model-v2|provisioned-model-reservation|prompt-router|custom-model-deployment)/[a-z0-9]{12}$)))")
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
@@ -13726,6 +15366,84 @@ extension Bedrock {
 
         private enum CodingKeys: String, CodingKey {
             case marketplaceModelEndpoint = "marketplaceModelEndpoint"
+        }
+    }
+
+    public struct UpdateProjectRequest: AWSEncodableShape {
+        /// The project's new data-retention mode. Must be set on its own.
+        public let dataRetention: ProjectDataRetention?
+        /// The project's new display name. Specify this field only when dataRetention is omitted. Project names do not have to be unique.
+        public let name: String?
+        /// The id or ARN of the project to update.
+        public let projectIdentifier: String
+
+        @inlinable
+        public init(dataRetention: ProjectDataRetention? = nil, name: String? = nil, projectIdentifier: String) {
+            self.dataRetention = dataRetention
+            self.name = name
+            self.projectIdentifier = projectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.dataRetention, forKey: .dataRetention)
+            try container.encodeIfPresent(self.name, forKey: .name)
+            request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 127)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "\\S")
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, max: 2048)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, min: 1)
+            try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^([a-zA-Z0-9_-]+|arn:aws(-[^:]+)?:bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project/[a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataRetention = "dataRetention"
+            case name = "name"
+        }
+    }
+
+    public struct UpdateProjectResponse: AWSDecodableShape {
+        /// The time the project was archived.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var archivedAt: Date?
+        /// The Amazon Resource Name (ARN) of the project.
+        public let arn: String
+        /// The time the project was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The project's data retention setting. A mode of inherit defers to the account setting or model default.
+        public let dataRetention: ProjectDataRetention
+        /// The project ID. The account's default project uses default; a named project's generated ID starts with proj_.
+        public let id: String
+        /// The project's display name. Project names do not have to be unique.
+        public let name: String
+        /// The project's lifecycle status.
+        public let status: ProjectStatus
+
+        @inlinable
+        public init(archivedAt: Date? = nil, arn: String, createdAt: Date, dataRetention: ProjectDataRetention, id: String, name: String, status: ProjectStatus) {
+            self.archivedAt = archivedAt
+            self.arn = arn
+            self.createdAt = createdAt
+            self.dataRetention = dataRetention
+            self.id = id
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archivedAt = "archivedAt"
+            case arn = "arn"
+            case createdAt = "createdAt"
+            case dataRetention = "dataRetention"
+            case id = "id"
+            case name = "name"
+            case status = "status"
         }
     }
 
@@ -14215,6 +15933,20 @@ extension Bedrock {
 
         private enum CodingKeys: String, CodingKey {
             case s3OutputDataConfig = "s3OutputDataConfig"
+        }
+    }
+
+    public struct TrustedAccessProgramApplicationResult: AWSDecodableShape {
+        /// Information for continuing the application with the provider.
+        public let providerHandoff: TrustedAccessProgramProviderHandoff?
+
+        @inlinable
+        public init(providerHandoff: TrustedAccessProgramProviderHandoff? = nil) {
+            self.providerHandoff = providerHandoff
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case providerHandoff = "providerHandoff"
         }
     }
 }

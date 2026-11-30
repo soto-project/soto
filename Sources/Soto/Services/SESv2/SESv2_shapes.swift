@@ -25,6 +25,12 @@ import Foundation
 extension SESv2 {
     // MARK: Enums
 
+    public enum AccountSharedPoolDeliveryMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case global = "GLOBAL"
+        case regional = "REGIONAL"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AttachmentContentDisposition: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case attachment = "ATTACHMENT"
         case inline = "INLINE"
@@ -66,6 +72,11 @@ extension SESv2 {
         case success = "SUCCESS"
         case templateNotFound = "TEMPLATE_NOT_FOUND"
         case transientFailure = "TRANSIENT_FAILURE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ConfigurationSetFilterKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case configurationSetNameContains = "CONFIGURATION_SET_NAME_CONTAINS"
         public var description: String { return self.rawValue }
     }
 
@@ -222,6 +233,13 @@ extension SESv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum IdentityFilterKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case identityNameContains = "IDENTITY_NAME_CONTAINS"
+        case identityType = "IDENTITY_TYPE"
+        case verificationStatus = "VERIFICATION_STATUS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum IdentityType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case domain = "DOMAIN"
         case emailAddress = "EMAIL_ADDRESS"
@@ -254,6 +272,12 @@ extension SESv2 {
 
     public enum ListTenantResourcesFilterKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case resourceType = "RESOURCE_TYPE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ListTenantsFilterKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case sendingStatus = "SENDING_STATUS"
+        case tenantNameContains = "TENANT_NAME_CONTAINS"
         public var description: String { return self.rawValue }
     }
 
@@ -383,6 +407,13 @@ extension SESv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum SharedPoolDeliveryMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "ACCOUNT"
+        case global = "GLOBAL"
+        case regional = "REGIONAL"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SignatureFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case detached = "DETACHED"
         public var description: String { return self.rawValue }
@@ -509,7 +540,7 @@ extension SESv2 {
     public struct AccountDetails: AWSDecodableShape {
         /// Additional email addresses where updates are sent about your account review process.
         public let additionalContactEmailAddresses: [String]?
-        /// The language you would prefer for the case. The contact language can be one of ENGLISH or JAPANESE.
+        /// The language you would prefer for the case. The contact language can be one of EN or JA.
         public let contactLanguage: ContactLanguage?
         /// The type of email your account is sending. The mail type can be one of the following:    MARKETING – Most of your sending traffic is to keep your customers informed of your latest offering.    TRANSACTIONAL – Most of your sending traffic is to communicate during a transaction with a customer.
         public let mailType: MailType?
@@ -808,7 +839,7 @@ extension SESv2 {
         public let replacementEmailContent: ReplacementEmailContent?
         /// The list of message headers associated with the BulkEmailEntry data type.   Headers Not Present in BulkEmailEntry: If a header is specified in  Template but not in BulkEmailEntry, the header from Template will be added to the outgoing email.   Headers Present in BulkEmailEntry: If a header is specified in BulkEmailEntry, it takes precedence over any header of the same name specified in  Template :   If the header is also defined within Template, the value from BulkEmailEntry will replace the header's value in the email.   If the header is not defined within Template, it will simply be added to the email as specified in BulkEmailEntry.
         public let replacementHeaders: [MessageHeader]?
-        /// A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendBulkTemplatedEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
+        /// A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendBulkEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
         public let replacementTags: [MessageTag]?
 
         @inlinable
@@ -836,11 +867,11 @@ extension SESv2 {
     }
 
     public struct BulkEmailEntryResult: AWSDecodableShape {
-        /// A description of an error that prevented a message being sent using the SendBulkTemplatedEmail operation.
+        /// A description of an error that prevented a message being sent using the SendBulkEmail operation.
         public let error: String?
-        /// The unique message identifier returned from the SendBulkTemplatedEmail operation.
+        /// The unique message identifier returned from the SendBulkEmail operation.
         public let messageId: String?
-        /// The status of a message sent using the SendBulkTemplatedEmail operation. Possible values for this parameter include:   SUCCESS: Amazon SES accepted the message, and will attempt to deliver it to the recipients.   MESSAGE_REJECTED: The message was rejected because it contained a virus.   MAIL_FROM_DOMAIN_NOT_VERIFIED: The sender's email address or domain was not verified.   CONFIGURATION_SET_DOES_NOT_EXIST: The configuration set you specified does not exist.   TEMPLATE_DOES_NOT_EXIST: The template you specified does not exist.   ACCOUNT_SUSPENDED: Your account has been shut down because of issues related to your email sending practices.   ACCOUNT_THROTTLED: The number of emails you can send has been reduced because your account has exceeded its allocated sending limit.   ACCOUNT_DAILY_QUOTA_EXCEEDED: You have reached or exceeded the maximum number of emails you can send from your account in a 24-hour period.   INVALID_SENDING_POOL_NAME: The configuration set you specified refers to an IP pool that does not exist.   ACCOUNT_SENDING_PAUSED: Email sending for the Amazon SES account was disabled using the UpdateAccountSendingEnabled operation.   CONFIGURATION_SET_SENDING_PAUSED: Email sending for this configuration set was disabled using the UpdateConfigurationSetSendingEnabled operation.   INVALID_PARAMETER_VALUE: One or more of the parameters you specified when calling this operation was invalid. See the error message for additional information.   TRANSIENT_FAILURE: Amazon SES was unable to process your request because of a temporary issue.   FAILED: Amazon SES was unable to process your request. See the error message for additional information.
+        /// The status of a message sent using the SendBulkEmail operation. Possible values for this parameter include:    SUCCESS – Amazon SES accepted the message, and will attempt to deliver it to the recipients.    MESSAGE_REJECTED – The message was rejected because it contained a virus.    MAIL_FROM_DOMAIN_NOT_VERIFIED – The sender's email address or domain was not verified.    CONFIGURATION_SET_NOT_FOUND – The configuration set you specified does not exist.    TEMPLATE_NOT_FOUND – The template you specified does not exist.    ACCOUNT_SUSPENDED – Your account has been shut down because of issues related to your email sending practices.    ACCOUNT_THROTTLED – The number of emails you can send has been reduced because your account has exceeded its allocated sending limit.    ACCOUNT_DAILY_QUOTA_EXCEEDED – You have reached or exceeded the maximum number of emails you can send from your account in a 24-hour period.    INVALID_SENDING_POOL_NAME – The configuration set you specified refers to an IP pool that does not exist.    ACCOUNT_SENDING_PAUSED – Email sending for the Amazon SES account was disabled using the PutAccountSendingAttributes operation.    CONFIGURATION_SET_SENDING_PAUSED – Email sending for this configuration set was disabled using the PutConfigurationSetSendingOptions operation.    INVALID_PARAMETER – One or more of the parameters you specified when calling this operation was invalid. See the error message for additional information.    TRANSIENT_FAILURE – Amazon SES was unable to process your request because of a temporary issue.    FAILED – Amazon SES was unable to process your request. See the error message for additional information.
         public let status: BulkEmailStatus?
 
         @inlinable
@@ -902,7 +933,7 @@ extension SESv2 {
         public let defaultDimensionValue: String
         /// The name of an Amazon CloudWatch dimension associated with an email sending metric. The name has to meet the following criteria:   It can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores (_), or dashes (-).   It can contain no more than 255 characters.
         public let dimensionName: String
-        /// The location where the Amazon SES API v2 finds the value of a dimension to publish to Amazon CloudWatch. To use the message tags that you specify using an X-SES-MESSAGE-TAGS header or a parameter to the SendEmail or SendRawEmail API, choose messageTag. To use your own email headers, choose emailHeader. To use link tags, choose linkTags.
+        /// The location where the Amazon SES API v2 finds the value of a dimension to publish to Amazon CloudWatch. To use the message tags that you specify using an X-SES-MESSAGE-TAGS header or a parameter to the SendEmail or SendBulkEmail operation, choose MESSAGE_TAG. To use your own email headers, choose EMAIL_HEADER. To use link tags, choose LINK_TAG.
         public let dimensionValueSource: DimensionValueSource
 
         @inlinable
@@ -1307,7 +1338,7 @@ extension SESv2 {
     }
 
     public struct CreateDeliverabilityTestReportResponse: AWSDecodableShape {
-        /// The status of the predictive inbox placement test. If the status is IN_PROGRESS, then the predictive inbox placement test is currently running. Predictive inbox placement tests are usually complete within 24 hours of creating the test. If the status is COMPLETE, then the test is finished, and you can use the GetDeliverabilityTestReport to view the results of the test.
+        /// The status of the predictive inbox placement test. If the status is IN_PROGRESS, then the predictive inbox placement test is currently running. Predictive inbox placement tests are usually complete within 24 hours of creating the test. If the status is COMPLETED, then the test is finished, and you can use the GetDeliverabilityTestReport operation to view the results of the test.
         public let deliverabilityTestStatus: DeliverabilityTestStatus
         /// A unique string that identifies the predictive inbox placement test.
         public let reportId: String
@@ -1449,7 +1480,7 @@ extension SESv2 {
     public struct CreateExportJobRequest: AWSEncodableShape {
         /// The data source for the export job.
         public let exportDataSource: ExportDataSource
-        /// The destination for the export job.
+        /// The destination for the export job. Specify only DataFormat. Do not include S3Url in this request. SES writes the export file to a location that it manages and returns the download URL in GetExportJob.
         public let exportDestination: ExportDestination
 
         @inlinable
@@ -2131,7 +2162,7 @@ extension SESv2 {
     public struct DeliverabilityTestReport: AWSDecodableShape {
         /// The date and time when the predictive inbox placement test was created.
         public let createDate: Date?
-        /// The status of the predictive inbox placement test. If the status is IN_PROGRESS, then the predictive inbox placement test is currently running. Predictive inbox placement tests are usually complete within 24 hours of creating the test. If the status is COMPLETE, then the test is finished, and you can use the GetDeliverabilityTestReport to view the results of the test.
+        /// The status of the predictive inbox placement test. If the status is IN_PROGRESS, then the predictive inbox placement test is currently running. Predictive inbox placement tests are usually complete within 24 hours of creating the test. If the status is COMPLETED, then the test is finished, and you can use the GetDeliverabilityTestReport operation to view the results of the test.
         public let deliverabilityTestStatus: DeliverabilityTestStatus?
         /// The sender address that you specified for the predictive inbox placement test.
         public let fromEmailAddress: String?
@@ -2162,18 +2193,35 @@ extension SESv2 {
         }
     }
 
+    public struct DeliveryAttributes: AWSDecodableShape {
+        /// The shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. This mode applies to email that you send from shared IP addresses. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.   Accounts that start sending in a Region on or after the launch of Global Shared Delivery use GLOBAL in that Region.
+        public let sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode?
+
+        @inlinable
+        public init(sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode? = nil) {
+            self.sharedPoolDeliveryMode = sharedPoolDeliveryMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sharedPoolDeliveryMode = "SharedPoolDeliveryMode"
+        }
+    }
+
     public struct DeliveryOptions: AWSEncodableShape & AWSDecodableShape {
         /// The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes).
         public let maxDeliverySeconds: Int64?
         /// The name of the dedicated IP pool to associate with the configuration set.
         public let sendingPoolName: String?
-        /// Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is Require, messages are only delivered if a TLS connection can be established. If the value is Optional, messages can be delivered in plain text if a TLS connection can't be established.
+        /// The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.    ACCOUNT – The configuration set uses the shared pool delivery mode of your account.   If you don't specify a value, the configuration set uses the shared pool delivery mode of your account.
+        public let sharedPoolDeliveryMode: SharedPoolDeliveryMode?
+        /// Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is REQUIRE, messages are only delivered if a TLS connection can be established. If the value is OPTIONAL, messages can be delivered in plain text if a TLS connection can't be established.
         public let tlsPolicy: TlsPolicy?
 
         @inlinable
-        public init(maxDeliverySeconds: Int64? = nil, sendingPoolName: String? = nil, tlsPolicy: TlsPolicy? = nil) {
+        public init(maxDeliverySeconds: Int64? = nil, sendingPoolName: String? = nil, sharedPoolDeliveryMode: SharedPoolDeliveryMode? = nil, tlsPolicy: TlsPolicy? = nil) {
             self.maxDeliverySeconds = maxDeliverySeconds
             self.sendingPoolName = sendingPoolName
+            self.sharedPoolDeliveryMode = sharedPoolDeliveryMode
             self.tlsPolicy = tlsPolicy
         }
 
@@ -2185,6 +2233,7 @@ extension SESv2 {
         private enum CodingKeys: String, CodingKey {
             case maxDeliverySeconds = "MaxDeliverySeconds"
             case sendingPoolName = "SendingPoolName"
+            case sharedPoolDeliveryMode = "SharedPoolDeliveryMode"
             case tlsPolicy = "TlsPolicy"
         }
     }
@@ -2258,7 +2307,7 @@ extension SESv2 {
         public let lastKeyGenerationTimestamp: Date?
         /// [Easy DKIM] The key length of the future DKIM key pair to be generated. This can be changed at most once per day.
         public let nextSigningKeyLength: DkimSigningKeyLength?
-        /// A string that indicates how DKIM was configured for the identity. These are the possible values:    AWS_SES – Indicates that DKIM was configured for the identity by using Easy DKIM.    EXTERNAL – Indicates that DKIM was configured for the identity by using Bring Your Own DKIM (BYODKIM).    AWS_SES_AF_SOUTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Africa (Cape Town) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_NORTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Stockholm) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Mumbai) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTH_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Hyderabad) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_3 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Paris) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (London) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_SOUTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Milan) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Ireland) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_3 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Osaka) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Seoul) region using Deterministic Easy-DKIM (DEED).     AWS_SES_ME_CENTRAL_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Middle East (UAE) region using Deterministic Easy-DKIM (DEED).     AWS_SES_ME_SOUTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Middle East (Bahrain) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Tokyo) region using Deterministic Easy-DKIM (DEED).     AWS_SES_IL_CENTRAL_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Israel (Tel Aviv) region using Deterministic Easy-DKIM (DEED).     AWS_SES_SA_EAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in South America (São Paulo) region using Deterministic Easy-DKIM (DEED).     AWS_SES_CA_CENTRAL_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Canada (Central) region using Deterministic Easy-DKIM (DEED).     AWS_SES_CA_WEST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Canada (Calgary) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Singapore) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Sydney) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_3 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Jakarta) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_5 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Malaysia) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_CENTRAL_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Frankfurt) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_CENTRAL_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Zurich) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_EAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in US East (N. Virginia) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_EAST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in US East (Ohio) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_WEST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in US West (N. California) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_WEST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in US West (Oregon) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_GOV_EAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in AWS GovCloud (US-East) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_GOV_WEST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in AWS GovCloud (US-West) region using Deterministic Easy-DKIM (DEED).
+        /// A string that indicates how DKIM was configured for the identity. These are the possible values:    AWS_SES – Indicates that DKIM was configured for the identity by using Easy DKIM.    EXTERNAL – Indicates that DKIM was configured for the identity by using Bring Your Own DKIM (BYODKIM).    AWS_SES_ – Indicates that DKIM was configured for the identity by replicating the signing attributes of a parent identity in another Amazon Web Services Region, using Deterministic Easy-DKIM (DEED).  is the Amazon Web Services Region of the parent identity, in uppercase with each hyphen replaced by an underscore. Amazon SES uses this format for every Amazon Web Services Region in which it supports DEED. For example, a parent identity in us-east-1 is reported as AWS_SES_US_EAST_1.
         public let signingAttributesOrigin: DkimSigningAttributesOrigin?
         /// If the value is true, then the messages that you send from the identity are signed using DKIM. If the value is false, then the messages that you send from the identity aren't DKIM-signed.
         public let signingEnabled: Bool?
@@ -2294,7 +2343,7 @@ extension SESv2 {
     }
 
     public struct DkimSigningAttributes: AWSEncodableShape {
-        /// The attribute to use for configuring DKIM for the identity depends on the operation:    For PutEmailIdentityDkimSigningAttributes:    None of the values are allowed - use the  SigningAttributesOrigin  parameter instead      For CreateEmailIdentity when replicating a parent identity's DKIM configuration:    Allowed values: All values except AWS_SES and EXTERNAL         AWS_SES – Configure DKIM for the identity by using Easy DKIM.     EXTERNAL – Configure DKIM for the identity by using Bring Your Own DKIM (BYODKIM).     AWS_SES_AF_SOUTH_1 – Configure DKIM for the identity by replicating from a parent identity in Africa (Cape Town) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_NORTH_1 – Configure DKIM for the identity by replicating from a parent identity in Europe (Stockholm) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTH_1 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Mumbai) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTH_2 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Hyderabad) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_3 – Configure DKIM for the identity by replicating from a parent identity in Europe (Paris) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_2 – Configure DKIM for the identity by replicating from a parent identity in Europe (London) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_SOUTH_1 – Configure DKIM for the identity by replicating from a parent identity in Europe (Milan) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_1 – Configure DKIM for the identity by replicating from a parent identity in Europe (Ireland) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_3 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Osaka) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_2 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Seoul) region using Deterministic Easy-DKIM (DEED).     AWS_SES_ME_CENTRAL_1 – Configure DKIM for the identity by replicating from a parent identity in Middle East (UAE) region using Deterministic Easy-DKIM (DEED).     AWS_SES_ME_SOUTH_1 – Configure DKIM for the identity by replicating from a parent identity in Middle East (Bahrain) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_1 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Tokyo) region using Deterministic Easy-DKIM (DEED).     AWS_SES_IL_CENTRAL_1 – Configure DKIM for the identity by replicating from a parent identity in Israel (Tel Aviv) region using Deterministic Easy-DKIM (DEED).     AWS_SES_SA_EAST_1 – Configure DKIM for the identity by replicating from a parent identity in South America (São Paulo) region using Deterministic Easy-DKIM (DEED).     AWS_SES_CA_CENTRAL_1 – Configure DKIM for the identity by replicating from a parent identity in Canada (Central) region using Deterministic Easy-DKIM (DEED).     AWS_SES_CA_WEST_1 – Configure DKIM for the identity by replicating from a parent identity in Canada (Calgary) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_1 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Singapore) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_2 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Sydney) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_3 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Jakarta) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_5 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Malaysia) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_CENTRAL_1 – Configure DKIM for the identity by replicating from a parent identity in Europe (Frankfurt) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_CENTRAL_2 – Configure DKIM for the identity by replicating from a parent identity in Europe (Zurich) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_EAST_1 – Configure DKIM for the identity by replicating from a parent identity in US East (N. Virginia) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_EAST_2 – Configure DKIM for the identity by replicating from a parent identity in US East (Ohio) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_WEST_1 – Configure DKIM for the identity by replicating from a parent identity in US West (N. California) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_WEST_2 – Configure DKIM for the identity by replicating from a parent identity in US West (Oregon) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_GOV_EAST_1 – Configure DKIM for the identity by replicating from a parent identity in AWS GovCloud (US-East) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_GOV_WEST_1 – Configure DKIM for the identity by replicating from a parent identity in AWS GovCloud (US-West) region using Deterministic Easy-DKIM (DEED).
+        /// The attribute to use for configuring DKIM for the identity depends on the operation:    For PutEmailIdentityDkimSigningAttributes:    None of the values are allowed - use the  SigningAttributesOrigin  parameter instead      For CreateEmailIdentity when replicating a parent identity's DKIM configuration:    Allowed values: All values except AWS_SES and EXTERNAL         AWS_SES – Configure DKIM for the identity by using Easy DKIM.     EXTERNAL – Configure DKIM for the identity by using Bring Your Own DKIM (BYODKIM).     AWS_SES_ – Configure DKIM for the identity by replicating the signing attributes of a parent identity in another Amazon Web Services Region, using Deterministic Easy-DKIM (DEED). Replace  with the Amazon Web Services Region of the parent identity, in uppercase with each hyphen replaced by an underscore. You can specify any Amazon Web Services Region in which Amazon SES supports DEED. For example, to replicate from a parent identity in us-east-1, specify AWS_SES_US_EAST_1.  The parent identity must already exist in the specified Amazon Web Services Region and have Easy DKIM configured.
         public let domainSigningAttributesOrigin: DkimSigningAttributesOrigin?
         /// [Bring Your Own DKIM] A private key that's used to generate a DKIM signature. The private key must use 1024 or 2048-bit RSA encryption, and must be encoded using base64 encoding.
         public let domainSigningPrivateKey: String?
@@ -2730,7 +2779,7 @@ extension SESv2 {
     public struct ExportDestination: AWSEncodableShape & AWSDecodableShape {
         /// The data format of the final export job file, can be one of the following:    CSV - A comma-separated values file.    JSON - A Json file.
         public let dataFormat: DataFormat
-        /// An Amazon S3 pre-signed URL that points to the generated export file.
+        /// An Amazon S3 pre-signed URL that points to the generated export file. SES sets this value. It's returned only in the GetExportJob response, after the export job status is COMPLETED. The URL expires five minutes after GetExportJob returns it. Call GetExportJob again to get a new URL. If you include this field in a CreateExportJob request, the request fails with a BadRequestException.
         public let s3Url: String?
 
         @inlinable
@@ -2838,6 +2887,8 @@ extension SESv2 {
     public struct GetAccountResponse: AWSDecodableShape {
         /// Indicates whether or not the automatic warm-up feature is enabled for dedicated IP addresses that are associated with your account.
         public let dedicatedIpAutoWarmupEnabled: Bool?
+        /// The delivery attributes that apply to your Amazon SES account in the current Amazon Web Services Region.
+        public let deliveryAttributes: DeliveryAttributes?
         /// An object that defines your account details.
         public let details: AccountDetails?
         /// The reputation status of your Amazon SES account. The status can be one of the following:    HEALTHY – There are no reputation-related issues that currently impact your account.    PROBATION – We've identified potential issues with your Amazon SES account. We're placing your account under review while you work on correcting these issues.    SHUTDOWN – Your account's ability to send email is currently paused because of an issue with the email sent from your account. When you correct the issue, you can contact us and request that your account's ability to send email is resumed.
@@ -2856,8 +2907,9 @@ extension SESv2 {
         public let vdmAttributes: VdmAttributes?
 
         @inlinable
-        public init(dedicatedIpAutoWarmupEnabled: Bool? = nil, details: AccountDetails? = nil, enforcementStatus: String? = nil, pricingAttributes: PricingAttributes? = nil, productionAccessEnabled: Bool? = nil, sendingEnabled: Bool? = nil, sendQuota: SendQuota? = nil, suppressionAttributes: SuppressionAttributes? = nil, vdmAttributes: VdmAttributes? = nil) {
+        public init(dedicatedIpAutoWarmupEnabled: Bool? = nil, deliveryAttributes: DeliveryAttributes? = nil, details: AccountDetails? = nil, enforcementStatus: String? = nil, pricingAttributes: PricingAttributes? = nil, productionAccessEnabled: Bool? = nil, sendingEnabled: Bool? = nil, sendQuota: SendQuota? = nil, suppressionAttributes: SuppressionAttributes? = nil, vdmAttributes: VdmAttributes? = nil) {
             self.dedicatedIpAutoWarmupEnabled = dedicatedIpAutoWarmupEnabled
+            self.deliveryAttributes = deliveryAttributes
             self.details = details
             self.enforcementStatus = enforcementStatus
             self.pricingAttributes = pricingAttributes
@@ -2870,6 +2922,7 @@ extension SESv2 {
 
         private enum CodingKeys: String, CodingKey {
             case dedicatedIpAutoWarmupEnabled = "DedicatedIpAutoWarmupEnabled"
+            case deliveryAttributes = "DeliveryAttributes"
             case details = "Details"
             case enforcementStatus = "EnforcementStatus"
             case pricingAttributes = "PricingAttributes"
@@ -3668,7 +3721,7 @@ extension SESv2 {
         public let createdTimestamp: Date?
         /// The data source of the export job.
         public let exportDataSource: ExportDataSource?
-        /// The destination of the export job.
+        /// The destination of the export job. When JobStatus is COMPLETED, this object includes S3Url, a pre-signed URL that you use to download the export file.
         public let exportDestination: ExportDestination?
         /// The type of source of the export job.
         public let exportSourceType: ExportSourceType?
@@ -4226,25 +4279,31 @@ extension SESv2 {
     }
 
     public struct ListConfigurationSetsRequest: AWSEncodableShape {
+        /// An object that contains filters to apply when listing configuration sets. You can filter by a substring of the configuration set name.
+        public let filter: [ConfigurationSetFilterKey: String]?
         /// A token returned from a previous call to ListConfigurationSets to indicate the position in the list of configuration sets.
         public let nextToken: String?
         /// The number of results to show in a single call to ListConfigurationSets. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
         public let pageSize: Int?
 
         @inlinable
-        public init(nextToken: String? = nil, pageSize: Int? = nil) {
+        public init(filter: [ConfigurationSetFilterKey: String]? = nil, nextToken: String? = nil, pageSize: Int? = nil) {
+            self.filter = filter
             self.nextToken = nextToken
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
-            _ = encoder.container(keyedBy: CodingKeys.self)
-            request.encodeQuery(self.nextToken, key: "NextToken")
-            request.encodeQuery(self.pageSize, key: "PageSize")
+        public func validate(name: String) throws {
+            try self.filter?.forEach {
+                try validate($0.value, name: "filter[\"\($0.key)\"]", parent: name, min: 1)
+            }
         }
 
-        private enum CodingKeys: CodingKey {}
+        private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
+            case nextToken = "NextToken"
+            case pageSize = "PageSize"
+        }
     }
 
     public struct ListConfigurationSetsResponse: AWSDecodableShape {
@@ -4548,25 +4607,31 @@ extension SESv2 {
     }
 
     public struct ListEmailIdentitiesRequest: AWSEncodableShape {
+        /// An object that contains filters to apply when listing email identities. You can filter by a substring of the identity name, by identity type, or by verification status.
+        public let filter: [IdentityFilterKey: String]?
         /// A token returned from a previous call to ListEmailIdentities to indicate the position in the list of identities.
         public let nextToken: String?
         /// The number of results to show in a single call to ListEmailIdentities. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results. The value you specify has to be at least 0, and can be no more than 1000.
         public let pageSize: Int?
 
         @inlinable
-        public init(nextToken: String? = nil, pageSize: Int? = nil) {
+        public init(filter: [IdentityFilterKey: String]? = nil, nextToken: String? = nil, pageSize: Int? = nil) {
+            self.filter = filter
             self.nextToken = nextToken
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
-            _ = encoder.container(keyedBy: CodingKeys.self)
-            request.encodeQuery(self.nextToken, key: "NextToken")
-            request.encodeQuery(self.pageSize, key: "PageSize")
+        public func validate(name: String) throws {
+            try self.filter?.forEach {
+                try validate($0.value, name: "filter[\"\($0.key)\"]", parent: name, min: 1)
+            }
         }
 
-        private enum CodingKeys: CodingKey {}
+        private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
+            case nextToken = "NextToken"
+            case pageSize = "PageSize"
+        }
     }
 
     public struct ListEmailIdentitiesResponse: AWSDecodableShape {
@@ -5110,18 +5175,28 @@ extension SESv2 {
     }
 
     public struct ListTenantsRequest: AWSEncodableShape {
+        /// An object that contains filters to apply when listing tenants. You can filter by a substring of the tenant name or by sending status.
+        public let filter: [ListTenantsFilterKey: String]?
         /// A token returned from a previous call to ListTenants to indicate the position in the list of tenants.
         public let nextToken: String?
         /// The number of results to show in a single call to ListTenants. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
         public let pageSize: Int?
 
         @inlinable
-        public init(nextToken: String? = nil, pageSize: Int? = nil) {
+        public init(filter: [ListTenantsFilterKey: String]? = nil, nextToken: String? = nil, pageSize: Int? = nil) {
+            self.filter = filter
             self.nextToken = nextToken
             self.pageSize = pageSize
         }
 
+        public func validate(name: String) throws {
+            try self.filter?.forEach {
+                try validate($0.value, name: "filter[\"\($0.key)\"]", parent: name, min: 1)
+            }
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
             case nextToken = "NextToken"
             case pageSize = "PageSize"
         }
@@ -5146,7 +5221,7 @@ extension SESv2 {
     }
 
     public struct MailFromAttributes: AWSDecodableShape {
-        /// The action to take if the required MX record can't be found when you send an email. When you set this value to USE_DEFAULT_VALUE, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to REJECT_MESSAGE, the Amazon SES API v2 returns a MailFromDomainNotVerified error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the Pending, Failed, and TemporaryFailure states.
+        /// The action to take if the required MX record can't be found when you send an email. When you set this value to USE_DEFAULT_VALUE, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to REJECT_MESSAGE, the Amazon SES API v2 returns a MailFromDomainNotVerifiedException error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the PENDING, FAILED, and TEMPORARY_FAILURE states.
         public let behaviorOnMxFailure: BehaviorOnMxFailure
         /// The name of a domain that an email identity uses as a custom MAIL FROM domain.
         public let mailFromDomain: String
@@ -5605,10 +5680,28 @@ extension SESv2 {
         public init() {}
     }
 
+    public struct PutAccountDeliveryAttributesRequest: AWSEncodableShape {
+        /// The shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. This mode applies to email that you send from shared IP addresses. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.
+        public let sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode
+
+        @inlinable
+        public init(sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode) {
+            self.sharedPoolDeliveryMode = sharedPoolDeliveryMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sharedPoolDeliveryMode = "SharedPoolDeliveryMode"
+        }
+    }
+
+    public struct PutAccountDeliveryAttributesResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct PutAccountDetailsRequest: AWSEncodableShape {
         /// Additional email addresses that you would like to be notified regarding Amazon SES matters.
         public let additionalContactEmailAddresses: [String]?
-        /// The language you would prefer to be contacted with.
+        /// The language you would prefer to be contacted with. The contact language can be one of EN or JA.
         public let contactLanguage: ContactLanguage?
         /// The type of email your account will send.
         public let mailType: MailType
@@ -5774,14 +5867,17 @@ extension SESv2 {
         public let maxDeliverySeconds: Int64?
         /// The name of the dedicated IP pool to associate with the configuration set.
         public let sendingPoolName: String?
-        /// Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is Require, messages are only delivered if a TLS connection can be established. If the value is Optional, messages can be delivered in plain text if a TLS connection can't be established.
+        /// The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.    ACCOUNT – The configuration set uses the shared pool delivery mode of your account.   If you don't specify a value, the current value doesn't change.
+        public let sharedPoolDeliveryMode: SharedPoolDeliveryMode?
+        /// Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is REQUIRE, messages are only delivered if a TLS connection can be established. If the value is OPTIONAL, messages can be delivered in plain text if a TLS connection can't be established.
         public let tlsPolicy: TlsPolicy?
 
         @inlinable
-        public init(configurationSetName: String, maxDeliverySeconds: Int64? = nil, sendingPoolName: String? = nil, tlsPolicy: TlsPolicy? = nil) {
+        public init(configurationSetName: String, maxDeliverySeconds: Int64? = nil, sendingPoolName: String? = nil, sharedPoolDeliveryMode: SharedPoolDeliveryMode? = nil, tlsPolicy: TlsPolicy? = nil) {
             self.configurationSetName = configurationSetName
             self.maxDeliverySeconds = maxDeliverySeconds
             self.sendingPoolName = sendingPoolName
+            self.sharedPoolDeliveryMode = sharedPoolDeliveryMode
             self.tlsPolicy = tlsPolicy
         }
 
@@ -5791,6 +5887,7 @@ extension SESv2 {
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.maxDeliverySeconds, forKey: .maxDeliverySeconds)
             try container.encodeIfPresent(self.sendingPoolName, forKey: .sendingPoolName)
+            try container.encodeIfPresent(self.sharedPoolDeliveryMode, forKey: .sharedPoolDeliveryMode)
             try container.encodeIfPresent(self.tlsPolicy, forKey: .tlsPolicy)
         }
 
@@ -5802,6 +5899,7 @@ extension SESv2 {
         private enum CodingKeys: String, CodingKey {
             case maxDeliverySeconds = "MaxDeliverySeconds"
             case sendingPoolName = "SendingPoolName"
+            case sharedPoolDeliveryMode = "SharedPoolDeliveryMode"
             case tlsPolicy = "TlsPolicy"
         }
     }
@@ -6223,7 +6321,7 @@ extension SESv2 {
     }
 
     public struct PutEmailIdentityMailFromAttributesRequest: AWSEncodableShape {
-        /// The action to take if the required MX record isn't found when you send an email. When you set this value to UseDefaultValue, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to RejectMessage, the Amazon SES API v2 returns a MailFromDomainNotVerified error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the Pending, Failed, and TemporaryFailure states.
+        /// The action to take if the required MX record isn't found when you send an email. When you set this value to USE_DEFAULT_VALUE, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to REJECT_MESSAGE, the Amazon SES API v2 returns a MailFromDomainNotVerifiedException error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the PENDING, FAILED, and TEMPORARY_FAILURE states.
         public let behaviorOnMxFailure: BehaviorOnMxFailure?
         /// The verified email identity.
         public let emailIdentity: String
@@ -6566,7 +6664,7 @@ extension SESv2 {
         public let configurationSetName: String?
         /// An object that contains the body of the message. You can specify a template message.
         public let defaultContent: BulkEmailContent
-        /// A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
+        /// A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendBulkEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
         public let defaultEmailTags: [MessageTag]?
         /// The ID of the multi-region endpoint (global-endpoint).
         public let endpointId: String?
@@ -7128,7 +7226,7 @@ extension SESv2 {
     public struct Tenant: AWSDecodableShape {
         /// The date and time when the tenant was created.
         public let createdTimestamp: Date?
-        /// The status of sending capability for the tenant.
+        /// The status of sending capability for the tenant:    ENABLED – Sending is allowed for the tenant.    DISABLED – Sending is prevented for the tenant.    REINSTATED – Sending is allowed even if there are active reputation findings.
         public let sendingStatus: SendingStatus?
         /// An object that contains information about the suppression list preferences for the tenant.
         public let suppressionAttributes: TenantSuppressionAttributes?
@@ -7166,6 +7264,8 @@ extension SESv2 {
     public struct TenantInfo: AWSDecodableShape {
         /// The date and time when the tenant was created.
         public let createdTimestamp: Date?
+        /// The status of sending capability for the tenant:    ENABLED – Sending is allowed for the tenant.    DISABLED – Sending is prevented for the tenant.    REINSTATED – Sending is allowed even if there are active reputation findings.
+        public let sendingStatus: SendingStatus?
         /// The Amazon Resource Name (ARN) of the tenant.
         public let tenantArn: String?
         /// A unique identifier for the tenant.
@@ -7174,8 +7274,9 @@ extension SESv2 {
         public let tenantName: String?
 
         @inlinable
-        public init(createdTimestamp: Date? = nil, tenantArn: String? = nil, tenantId: String? = nil, tenantName: String? = nil) {
+        public init(createdTimestamp: Date? = nil, sendingStatus: SendingStatus? = nil, tenantArn: String? = nil, tenantId: String? = nil, tenantName: String? = nil) {
             self.createdTimestamp = createdTimestamp
+            self.sendingStatus = sendingStatus
             self.tenantArn = tenantArn
             self.tenantId = tenantId
             self.tenantName = tenantName
@@ -7183,6 +7284,7 @@ extension SESv2 {
 
         private enum CodingKeys: String, CodingKey {
             case createdTimestamp = "CreatedTimestamp"
+            case sendingStatus = "SendingStatus"
             case tenantArn = "TenantArn"
             case tenantId = "TenantId"
             case tenantName = "TenantName"

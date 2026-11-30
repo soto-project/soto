@@ -341,6 +341,7 @@ public struct MediaLive: AWSService {
     ///   - inferenceSettings: Include this setting to include Elemental Inference features in this channel.
     ///   - inputAttachments: List of input attachments for channel.
     ///   - inputSpecification: Specification of network and file inputs for this channel
+    ///   - jpegXsInputSpecification: Specification of JPEG XS inputs for this channel
     ///   - linkedChannelSettings: The linked channel settings for the channel.
     ///   - logLevel: The log level to write to CloudWatch Logs.
     ///   - maintenance: Maintenance settings for this channel.
@@ -363,6 +364,7 @@ public struct MediaLive: AWSService {
         inferenceSettings: InferenceSettings? = nil,
         inputAttachments: [InputAttachment]? = nil,
         inputSpecification: InputSpecification? = nil,
+        jpegXsInputSpecification: JpegXsInputSpecification? = nil,
         linkedChannelSettings: LinkedChannelSettings? = nil,
         logLevel: LogLevel? = nil,
         maintenance: MaintenanceCreateSettings? = nil,
@@ -385,6 +387,7 @@ public struct MediaLive: AWSService {
             inferenceSettings: inferenceSettings, 
             inputAttachments: inputAttachments, 
             inputSpecification: inputSpecification, 
+            jpegXsInputSpecification: jpegXsInputSpecification, 
             linkedChannelSettings: linkedChannelSettings, 
             logLevel: logLevel, 
             maintenance: maintenance, 
@@ -1531,7 +1534,7 @@ public struct MediaLive: AWSService {
         return try await self.deleteNode(input, logger: logger)
     }
 
-    /// Delete an expired reservation.
+    /// Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month.
     @Sendable
     @inlinable
     public func deleteReservation(_ input: DeleteReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteReservationResponse {
@@ -1544,7 +1547,7 @@ public struct MediaLive: AWSService {
             logger: logger
         )
     }
-    /// Delete an expired reservation.
+    /// Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month.
     ///
     /// Parameters:
     ///   - reservationId: Unique reservation ID, e.g. '1234567'
@@ -3756,6 +3759,7 @@ public struct MediaLive: AWSService {
     ///   - inferenceSettings: Include this setting to include Elemental Inference features in this channel.
     ///   - inputAttachments: 
     ///   - inputSpecification: Specification of network and file inputs for this channel
+    ///   - jpegXsInputSpecification: Specification of JPEG XS inputs for this channel
     ///   - linkedChannelSettings: The linked channel settings for the channel.
     ///   - logLevel: The log level to write to CloudWatch Logs.
     ///   - maintenance: Maintenance settings for this channel.
@@ -3776,6 +3780,7 @@ public struct MediaLive: AWSService {
         inferenceSettings: InferenceSettings? = nil,
         inputAttachments: [InputAttachment]? = nil,
         inputSpecification: InputSpecification? = nil,
+        jpegXsInputSpecification: JpegXsInputSpecification? = nil,
         linkedChannelSettings: LinkedChannelSettings? = nil,
         logLevel: LogLevel? = nil,
         maintenance: MaintenanceUpdateSettings? = nil,
@@ -3796,6 +3801,7 @@ public struct MediaLive: AWSService {
             inferenceSettings: inferenceSettings, 
             inputAttachments: inputAttachments, 
             inputSpecification: inputSpecification, 
+            jpegXsInputSpecification: jpegXsInputSpecification, 
             linkedChannelSettings: linkedChannelSettings, 
             logLevel: logLevel, 
             maintenance: maintenance, 
@@ -4489,7 +4495,7 @@ public struct MediaLive: AWSService {
 extension MediaLive {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: MediaLive, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

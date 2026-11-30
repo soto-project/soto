@@ -188,9 +188,10 @@ public struct LambdaMicrovms: AWSService {
     ///   - codeArtifact: The code artifact containing the application code and metadata for the MicroVM image.
     ///   - cpuConfigurations: The list of supported CPU configurations for the MicroVM.
     ///   - description: A description of the MicroVM image.
-    ///   - egressNetworkConnectors: The list of egress network connectors available to the MicroVM at runtime.
+    ///   - egressNetworkConnectors: The list of egress network connectors available to the MicroVM at image build time.
     ///   - environmentVariables: Environment variables set in the MicroVM runtime environment.
     ///   - hooks: 
+    ///   - kmsKeyIdentifier: The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:   Key ARN   Alias ARN   If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.
     ///   - logging: The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.
     ///   - name: The name of the MicroVM image. Must be unique within the AWS account.
     ///   - resources: The resource requirements for the MicroVM.
@@ -209,6 +210,7 @@ public struct LambdaMicrovms: AWSService {
         egressNetworkConnectors: [String]? = nil,
         environmentVariables: [String: String]? = nil,
         hooks: Hooks? = nil,
+        kmsKeyIdentifier: String? = nil,
         logging: Logging? = nil,
         name: String,
         resources: [Resources]? = nil,
@@ -227,6 +229,7 @@ public struct LambdaMicrovms: AWSService {
             egressNetworkConnectors: egressNetworkConnectors, 
             environmentVariables: environmentVariables, 
             hooks: hooks, 
+            kmsKeyIdentifier: kmsKeyIdentifier, 
             logging: logging, 
             name: name, 
             resources: resources, 
@@ -750,12 +753,13 @@ public struct LambdaMicrovms: AWSService {
     ///
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier you provide to ensure the idempotency of the request.
-    ///   - egressNetworkConnectors: The list of egress network connectors to configure for the MicroVM.
+    ///   - egressNetworkConnectors: The list of egress network connectors available to the MicroVM at runtime.
     ///   - executionRoleArn: The ARN of the IAM role to be assumed by the MicroVM during execution.
     ///   - idlePolicy: Configuration to control auto-suspend and auto-resume behavior.
     ///   - imageIdentifier: The identifier (ARN or ID) of the MicroVM image to run.
     ///   - imageVersion: The version of the MicroVM image to run.
     ///   - ingressNetworkConnectors: The list of ingress network connectors to configure for the MicroVM.
+    ///   - kmsKeyIdentifier: The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN. If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.
     ///   - logging: The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.
     ///   - maximumDurationInSeconds: The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).
     ///   - runHookPayload: Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.
@@ -769,6 +773,7 @@ public struct LambdaMicrovms: AWSService {
         imageIdentifier: String,
         imageVersion: String? = nil,
         ingressNetworkConnectors: [String]? = nil,
+        kmsKeyIdentifier: String? = nil,
         logging: Logging? = nil,
         maximumDurationInSeconds: Int? = nil,
         runHookPayload: String? = nil,
@@ -782,6 +787,7 @@ public struct LambdaMicrovms: AWSService {
             imageIdentifier: imageIdentifier, 
             imageVersion: imageVersion, 
             ingressNetworkConnectors: ingressNetworkConnectors, 
+            kmsKeyIdentifier: kmsKeyIdentifier, 
             logging: logging, 
             maximumDurationInSeconds: maximumDurationInSeconds, 
             runHookPayload: runHookPayload
@@ -935,10 +941,11 @@ public struct LambdaMicrovms: AWSService {
     ///   - codeArtifact: The code artifact containing the application code and metadata for the MicroVM image.
     ///   - cpuConfigurations: The list of supported CPU configurations for the MicroVM.
     ///   - description: The description of the MicroVM image.
-    ///   - egressNetworkConnectors: The list of egress network connectors available to the MicroVM at runtime.
+    ///   - egressNetworkConnectors: The list of egress network connectors available to the MicroVM at image build time.
     ///   - environmentVariables: Environment variables set in the MicroVM runtime environment.
     ///   - hooks: 
     ///   - imageIdentifier: The unique identifier (ARN or ID) of the MicroVM image to update.
+    ///   - kmsKeyIdentifier: The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:   Key ARN   Alias ARN   If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.
     ///   - logging: The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.
     ///   - resources: The resource requirements for the MicroVM.
     ///   - logger: Logger use during operation
@@ -956,6 +963,7 @@ public struct LambdaMicrovms: AWSService {
         environmentVariables: [String: String]? = nil,
         hooks: Hooks? = nil,
         imageIdentifier: String,
+        kmsKeyIdentifier: String? = nil,
         logging: Logging? = nil,
         resources: [Resources]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -973,6 +981,7 @@ public struct LambdaMicrovms: AWSService {
             environmentVariables: environmentVariables, 
             hooks: hooks, 
             imageIdentifier: imageIdentifier, 
+            kmsKeyIdentifier: kmsKeyIdentifier, 
             logging: logging, 
             resources: resources
         )
@@ -1018,7 +1027,7 @@ public struct LambdaMicrovms: AWSService {
 extension LambdaMicrovms {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: LambdaMicrovms, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

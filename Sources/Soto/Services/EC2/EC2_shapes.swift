@@ -95,6 +95,12 @@ extension EC2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum AdditionalKeyExchangeRequirement: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case optional = "optional"
+        case required = "required"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AddressAttributeName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case domainName = "domain-name"
         public var description: String { return self.rawValue }
@@ -571,6 +577,12 @@ extension EC2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum CapacityReservationLaunchStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case launchable = "launchable"
+        case unlaunchable = "unlaunchable"
+        public var description: String { return self.rawValue }
+    }
+
     public enum CapacityReservationModificationQuoteState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "active"
         case expired = "expired"
@@ -616,6 +628,12 @@ extension EC2 {
     public enum CapacityTenancy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case `default` = "default"
         case dedicated = "dedicated"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum CapacityUnit: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case instances = "instances"
+        case vcpus = "vcpus"
         public var description: String { return self.rawValue }
     }
 
@@ -1076,6 +1094,19 @@ extension EC2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum FirewallMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case enforce = "enforce"
+        case monitor = "monitor"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FirewallOnboardingStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "active"
+        case disabling = "disabling"
+        case pending = "pending"
+        public var description: String { return self.rawValue }
+    }
+
     public enum FleetActivityStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case error = "error"
         case fulfilled = "fulfilled"
@@ -1161,6 +1192,43 @@ extension EC2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum FlexCostAllocationAssociationMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case direct = "direct"
+        case scope = "scope"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FlexCostAllocationCostDimension: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case dataProcessing = "data-processing"
+        case dataTransfer = "data-transfer"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FlexCostAllocationNetworkResourceScopeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "account"
+        case subnet = "subnet"
+        case vpc = "vpc"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FlexCostAllocationNetworkResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ec2 = "ec2"
+        case natgw = "natgw"
+        case pcx = "pcx"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FlexCostAllocationReportingGranularity: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "account"
+        case cidr = "cidr"
+        case ec2 = "ec2"
+        case eni = "eni"
+        case peeringId = "peering-id"
+        case subnet = "subnet"
+        case vpc = "vpc"
+        public var description: String { return self.rawValue }
+    }
+
     public enum FlexibleEnaQueuesSupport: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case supported = "supported"
         case unsupported = "unsupported"
@@ -1168,6 +1236,9 @@ extension EC2 {
     }
 
     public enum FlowLogsResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case coreNetwork = "CoreNetwork"
+        case coreNetworkAttachment = "CoreNetworkAttachment"
+        case coreNetworkEdge = "CoreNetworkEdge"
         case networkInterface = "NetworkInterface"
         case regionalNatGateway = "RegionalNatGateway"
         case subnet = "Subnet"
@@ -2019,6 +2090,7 @@ extension EC2 {
         public static var i8g8Xlarge: Self { .init(rawValue: "i8g.8xlarge") }
         public static var i8gLarge: Self { .init(rawValue: "i8g.large") }
         public static var i8gMetal24Xl: Self { .init(rawValue: "i8g.metal-24xl") }
+        public static var i8gMetal48Xl: Self { .init(rawValue: "i8g.metal-48xl") }
         public static var i8gXlarge: Self { .init(rawValue: "i8g.xlarge") }
         public static var i8ge12Xlarge: Self { .init(rawValue: "i8ge.12xlarge") }
         public static var i8ge18Xlarge: Self { .init(rawValue: "i8ge.18xlarge") }
@@ -2424,6 +2496,7 @@ extension EC2 {
         public static var m9gd4Xlarge: Self { .init(rawValue: "m9gd.4xlarge") }
         public static var m9gd8Xlarge: Self { .init(rawValue: "m9gd.8xlarge") }
         public static var m9gdLarge: Self { .init(rawValue: "m9gd.large") }
+        public static var m9gdMedium: Self { .init(rawValue: "m9gd.medium") }
         public static var m9gdMetal24Xl: Self { .init(rawValue: "m9gd.metal-24xl") }
         public static var m9gdMetal48Xl: Self { .init(rawValue: "m9gd.metal-48xl") }
         public static var m9gdXlarge: Self { .init(rawValue: "m9gd.xlarge") }
@@ -2672,11 +2745,13 @@ extension EC2 {
         public static var r8gb16Xlarge: Self { .init(rawValue: "r8gb.16xlarge") }
         public static var r8gb24Xlarge: Self { .init(rawValue: "r8gb.24xlarge") }
         public static var r8gb2Xlarge: Self { .init(rawValue: "r8gb.2xlarge") }
+        public static var r8gb48Xlarge: Self { .init(rawValue: "r8gb.48xlarge") }
         public static var r8gb4Xlarge: Self { .init(rawValue: "r8gb.4xlarge") }
         public static var r8gb8Xlarge: Self { .init(rawValue: "r8gb.8xlarge") }
         public static var r8gbLarge: Self { .init(rawValue: "r8gb.large") }
         public static var r8gbMedium: Self { .init(rawValue: "r8gb.medium") }
         public static var r8gbMetal24Xl: Self { .init(rawValue: "r8gb.metal-24xl") }
+        public static var r8gbMetal48Xl: Self { .init(rawValue: "r8gb.metal-48xl") }
         public static var r8gbXlarge: Self { .init(rawValue: "r8gb.xlarge") }
         public static var r8gd12Xlarge: Self { .init(rawValue: "r8gd.12xlarge") }
         public static var r8gd16Xlarge: Self { .init(rawValue: "r8gd.16xlarge") }
@@ -2838,11 +2913,16 @@ extension EC2 {
         public static var t4gNano: Self { .init(rawValue: "t4g.nano") }
         public static var t4gSmall: Self { .init(rawValue: "t4g.small") }
         public static var t4gXlarge: Self { .init(rawValue: "t4g.xlarge") }
+        public static var t8iMedium: Self { .init(rawValue: "t8i.medium") }
+        public static var t8iMicro: Self { .init(rawValue: "t8i.micro") }
+        public static var t8iNano: Self { .init(rawValue: "t8i.nano") }
+        public static var t8iSmall: Self { .init(rawValue: "t8i.small") }
         public static var trn12Xlarge: Self { .init(rawValue: "trn1.2xlarge") }
         public static var trn132Xlarge: Self { .init(rawValue: "trn1.32xlarge") }
         public static var trn1n32Xlarge: Self { .init(rawValue: "trn1n.32xlarge") }
         public static var trn23Xlarge: Self { .init(rawValue: "trn2.3xlarge") }
         public static var trn248Xlarge: Self { .init(rawValue: "trn2.48xlarge") }
+        public static var trn2u48Xlarge: Self { .init(rawValue: "trn2u.48xlarge") }
         public static var u12Tb1112Xlarge: Self { .init(rawValue: "u-12tb1.112xlarge") }
         public static var u12Tb1Metal: Self { .init(rawValue: "u-12tb1.metal") }
         public static var u18Tb1112Xlarge: Self { .init(rawValue: "u-18tb1.112xlarge") }
@@ -3126,6 +3206,8 @@ extension EC2 {
     public enum IpamPolicyResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case alb = "alb"
         case eip = "eip"
+        case igwFirewall = "igw-firewall"
+        case lambdaNetworkConnector = "lambda-network-connector"
         case rds = "rds"
         case rnat = "rnat"
         public var description: String { return self.rawValue }
@@ -3154,6 +3236,7 @@ extension EC2 {
         case eip = "eip"
         case ipamPool = "ipam-pool"
         case subnet = "subnet"
+        case virtualEdgeNetworkGatewayAllowedAdvertisement = "virtual-edge-network-gateway-allowed-advertisement"
         case vpc = "vpc"
         public var description: String { return self.rawValue }
     }
@@ -3161,6 +3244,7 @@ extension EC2 {
     public enum IpamPoolAwsService: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case ec2 = "ec2"
         case globalServices = "global-services"
+        case virtualEdgeNetwork = "virtual-edge-network"
         public var description: String { return self.rawValue }
     }
 
@@ -3356,6 +3440,7 @@ extension EC2 {
         case createInProgress = "create-in-progress"
         case deleteComplete = "delete-complete"
         case deleteInProgress = "delete-in-progress"
+        case disableComplete = "disable-complete"
         case pendingActivate = "pending-activate"
         case updateComplete = "update-complete"
         case updateInProgress = "update-in-progress"
@@ -3644,6 +3729,11 @@ extension EC2 {
     }
 
     public enum Metric: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case avgInstAzCountPerRequestedVcpu = "avg-inst-az-count-per-requested-vcpu"
+        case capacityRequestFulfillmentRate = "capacity-request-fulfillment-rate"
+        case capacityTotalFulfilledVcpu = "capacity-total-fulfilled-vcpu"
+        case capacityTotalRequestedVcpu = "capacity-total-requested-vcpu"
+        case instAzFulfillmentRate = "inst-az-fulfillment-rate"
         case reservationAvgCommittedSizeInst = "reservation-avg-committed-size-inst"
         case reservationAvgCommittedSizeVcpu = "reservation-avg-committed-size-vcpu"
         case reservationAvgFutureSizeInst = "reservation-avg-future-size-inst"
@@ -3678,7 +3768,12 @@ extension EC2 {
         case reservedTotalEstimatedCost = "reserved-total-estimated-cost"
         case reservedTotalUsageHrsInst = "reserved-total-usage-hrs-inst"
         case reservedTotalUsageHrsVcpu = "reserved-total-usage-hrs-vcpu"
+        case spotAvgInstAzCountPerRequestedVcpu = "spot-avg-inst-az-count-per-requested-vcpu"
         case spotAvgRunTimeBeforeInterruptionInst = "spot-avg-run-time-before-interruption-inst"
+        case spotCapacityRequestFulfillmentRate = "spot-capacity-request-fulfillment-rate"
+        case spotCapacityTotalFulfilledVcpu = "spot-capacity-total-fulfilled-vcpu"
+        case spotCapacityTotalRequestedVcpu = "spot-capacity-total-requested-vcpu"
+        case spotInstAzFulfillmentRate = "spot-inst-az-fulfillment-rate"
         case spotInterruptionRateInst = "spot-interruption-rate-inst"
         case spotInterruptionRateVcpu = "spot-interruption-rate-vcpu"
         case spotMaxRunTimeBeforeInterruptionInst = "spot-max-run-time-before-interruption-inst"
@@ -3724,6 +3819,18 @@ extension EC2 {
     public enum MulticastSupportValue: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disable = "disable"
         case enable = "enable"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum MultipathResilienceMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case alwaysOn = "always-on"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum MultipathResilienceStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "disabled"
+        case enabled = "enabled"
+        case pending = "pending"
         public var description: String { return self.rawValue }
     }
 
@@ -3779,6 +3886,15 @@ extension EC2 {
         case efaOnly = "efa-only"
         case interface = "interface"
         case secondary = "secondary"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NetworkFirewallConnectivityType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case azUnsupported = "az-unsupported"
+        case bidirectional = "bidirectional"
+        case exclude = "exclude"
+        case flexible = "flexible"
+        case outboundOnly = "outbound-only"
         public var description: String { return self.rawValue }
     }
 
@@ -3935,6 +4051,12 @@ extension EC2 {
 
     public enum PermissionGroup: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case all = "all"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PermissionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case transitGatewayAttachment = "transit-gateway-attachment"
+        case vpcEndpoint = "vpc-endpoint"
         public var description: String { return self.rawValue }
     }
 
@@ -4155,6 +4277,7 @@ extension EC2 {
         case elasticIp = "elastic-ip"
         case exportImageTask = "export-image-task"
         case exportInstanceTask = "export-instance-task"
+        case fcaPolicy = "fca-policy"
         case fleet = "fleet"
         case fpgaImage = "fpga-image"
         case hostReservation = "host-reservation"
@@ -4188,6 +4311,7 @@ extension EC2 {
         case localGatewayVirtualInterface = "local-gateway-virtual-interface"
         case localGatewayVirtualInterfaceGroup = "local-gateway-virtual-interface-group"
         case macModificationTask = "mac-modification-task"
+        case metricCategory = "metric-category"
         case natgateway = "natgateway"
         case networkAcl = "network-acl"
         case networkInsightsAccessScope = "network-insights-access-scope"
@@ -4206,6 +4330,8 @@ extension EC2 {
         case routeTable = "route-table"
         case secondaryInterface = "secondary-interface"
         case secondaryNetwork = "secondary-network"
+        case secondaryNetworkAcl = "secondary-network-acl"
+        case secondaryNetworkAclAssociation = "secondary-network-acl-association"
         case secondarySubnet = "secondary-subnet"
         case securityGroup = "security-group"
         case securityGroupRule = "security-group-rule"
@@ -4233,6 +4359,10 @@ extension EC2 {
         case verifiedAccessInstance = "verified-access-instance"
         case verifiedAccessPolicy = "verified-access-policy"
         case verifiedAccessTrustProvider = "verified-access-trust-provider"
+        case virtualEdgeNetworkGateway = "virtual-edge-network-gateway"
+        case virtualEdgeNetworkGatewayRouteTable = "virtual-edge-network-gateway-route-table"
+        case virtualEdgeNetworkGatewayRouteTableAssociation = "virtual-edge-network-gateway-route-table-association"
+        case virtualEdgeNetworkRouteServerPeer = "virtual-edge-network-route-server-peer"
         case volume = "volume"
         case vpc = "vpc"
         case vpcBlockPublicAccessExclusion = "vpc-block-public-access-exclusion"
@@ -4416,6 +4546,55 @@ extension EC2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum SecondaryInterfaceVlanMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case access = "access"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SecondaryNetworkAclAddressType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ipv4 = "ipv4"
+        case ipv6 = "ipv6"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SecondaryNetworkAclAssociationState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createComplete = "create-complete"
+        case createFailed = "create-failed"
+        case createInProgress = "create-in-progress"
+        case deleteComplete = "delete-complete"
+        case deleteFailed = "delete-failed"
+        case deleteInProgress = "delete-in-progress"
+        case updateComplete = "update-complete"
+        case updateFailed = "update-failed"
+        case updateInProgress = "update-in-progress"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SecondaryNetworkAclEntryAction: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case allow = "allow"
+        case deny = "deny"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SecondaryNetworkAclEntryDirection: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case egress = "egress"
+        case ingress = "ingress"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SecondaryNetworkAclState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createComplete = "create-complete"
+        case createFailed = "create-failed"
+        case createInProgress = "create-in-progress"
+        case deleteComplete = "delete-complete"
+        case deleteFailed = "delete-failed"
+        case deleteInProgress = "delete-in-progress"
+        case updateComplete = "update-complete"
+        case updateFailed = "update-failed"
+        case updateInProgress = "update-in-progress"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SecondaryNetworkCidrBlockAssociationState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case associated = "associated"
         case associating = "associating"
@@ -4438,6 +4617,12 @@ extension EC2 {
 
     public enum SecondaryNetworkType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case rdma = "rdma"
+        case virtualEdge = "virtual-edge"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SecondaryNetworkVlanMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case access = "access"
         public var description: String { return self.rawValue }
     }
 
@@ -4499,6 +4684,8 @@ extension EC2 {
 
     public enum ServiceManaged: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case alb = "alb"
+        case igwFirewall = "igw-firewall"
+        case lambdaNetworkConnector = "lambda-network-connector"
         case nlb = "nlb"
         case rds = "rds"
         case rnat = "rnat"
@@ -4518,6 +4705,15 @@ extension EC2 {
         case gateway = "Gateway"
         case gatewayLoadBalancer = "GatewayLoadBalancer"
         case interface = "Interface"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SeverityLabel: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case critical = "critical"
+        case high = "high"
+        case informational = "informational"
+        case low = "low"
+        case medium = "medium"
         public var description: String { return self.rawValue }
     }
 
@@ -4692,10 +4888,23 @@ extension EC2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum SupportabilityMarketType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case onDemand = "on-demand"
+        case spot = "spot"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SupportabilityScore: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case high = "high"
+        case low = "low"
+        case medium = "medium"
+        case unsupported = "unsupported"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SupportedAdditionalProcessorFeature: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case amdSevSnp = "amd-sev-snp"
         case nestedVirtualization = "nested-virtualization"
-        case metalCompatibility = "metal-compatibility"
         public var description: String { return self.rawValue }
     }
 
@@ -4822,12 +5031,33 @@ extension EC2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum TransitGatewayAttachmentNatGatewaySupportState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "disabled"
+        case disabling = "disabling"
+        case enabled = "enabled"
+        case enabling = "enabling"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TransitGatewayAttachmentNatGatewaySupportValue: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disable = "disable"
+        case enable = "enable"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TransitGatewayAttachmentNatSystemRouteSupportValue: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disable = "disable"
+        case enable = "enable"
+        public var description: String { return self.rawValue }
+    }
+
     public enum TransitGatewayAttachmentResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case clientVpn = "client-vpn"
         case connect = "connect"
         case directConnectGateway = "direct-connect-gateway"
         case networkFunction = "network-function"
         case peering = "peering"
+        case sseConnect = "sse-connect"
         case tgwPeering = "tgw-peering"
         case vpc = "vpc"
         case vpn = "vpn"
@@ -4911,6 +5141,26 @@ extension EC2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum TransitGatewayNatRuleState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case activated = "activated"
+        case deactivated = "deactivated"
+        case deleting = "deleting"
+        case pending = "pending"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TransitGatewayPeeringAttachmentMultipathResilienceMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case alwaysOn = "always-on"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TransitGatewayPeeringAttachmentMultipathResilienceStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "disabled"
+        case enabled = "enabled"
+        case pending = "pending"
+        public var description: String { return self.rawValue }
+    }
+
     public enum TransitGatewayPolicyTableEntryState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "active"
         case deleted = "deleted"
@@ -4977,6 +5227,7 @@ extension EC2 {
     public enum TransitGatewayRouteType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case `static` = "static"
         case propagated = "propagated"
+        case system = "system"
         public var description: String { return self.rawValue }
     }
 
@@ -5013,6 +5264,7 @@ extension EC2 {
         case t3a = "t3a"
         case t4g = "t4g"
         case t8i = "t8i"
+        case t9g = "t9g"
         public var description: String { return self.rawValue }
     }
 
@@ -5075,6 +5327,150 @@ extension EC2 {
     public enum VerifiedAccessLogDeliveryStatusCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case failed = "failed"
         case success = "success"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayAllowedAdvertisementState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createComplete = "create-complete"
+        case createFailed = "create-failed"
+        case createInProgress = "create-in-progress"
+        case deleteComplete = "delete-complete"
+        case deleteFailed = "delete-failed"
+        case deleteInProgress = "delete-in-progress"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayAllowedAdvertisementType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsGlobalNetwork = "aws-global-network"
+        case internet = "internet"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteAnnouncementTarget: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsGlobalNetwork = "aws-global-network"
+        case internet = "internet"
+        case local = "local"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteBorderScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case continental = "continental"
+        case global = "global"
+        case region = "region"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteFilteredReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case anotherRoutePreferred = "another-route-preferred"
+        case bogonOrMartian = "bogon-or-martian"
+        case dampened = "dampened"
+        case internalError = "internal-error"
+        case invalidPrependValue = "invalid-prepend-value"
+        case invalidScopeCommunityValue = "invalid-scope-community-value"
+        case prefixLengthExceeded = "prefix-length-exceeded"
+        case prefixLimitExceeded = "prefix-limit-exceeded"
+        case prefixNotAllowed = "prefix-not-allowed"
+        case privatePrefixRequiresCommunity = "private-prefix-requires-community"
+        case routePropagationDisabled = "route-propagation-disabled"
+        case transitViolation = "transit-violation"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteInternetScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case city = "city"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteOrigin: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createVirtualEdgeNetworkGatewayRoute = "create-virtual-edge-network-gateway-route"
+        case routeServerPeerEndpoint1 = "route-server-peer-endpoint-1"
+        case routeServerPeerEndpoint2 = "route-server-peer-endpoint-2"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteReachabilityScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsGlobalNetwork = "aws-global-network"
+        case internet = "internet"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "active"
+        case mismatch = "mismatch"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteTableAddressType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ipv4 = "ipv4"
+        case ipv6 = "ipv6"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteTableAssociationState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createComplete = "create-complete"
+        case createFailed = "create-failed"
+        case createInProgress = "create-in-progress"
+        case deleteComplete = "delete-complete"
+        case deleteFailed = "delete-failed"
+        case deleteInProgress = "delete-in-progress"
+        case updateComplete = "update-complete"
+        case updateFailed = "update-failed"
+        case updateInProgress = "update-in-progress"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteTableState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createComplete = "create-complete"
+        case createFailed = "create-failed"
+        case createInProgress = "create-in-progress"
+        case deleteComplete = "delete-complete"
+        case deleteFailed = "delete-failed"
+        case deleteInProgress = "delete-in-progress"
+        case updateComplete = "update-complete"
+        case updateFailed = "update-failed"
+        case updateInProgress = "update-in-progress"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayRouteTargetType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case blackhole = "blackhole"
+        case internet = "internet"
+        case subnet = "subnet"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkGatewayState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createComplete = "create-complete"
+        case createFailed = "create-failed"
+        case createInProgress = "create-in-progress"
+        case deleteComplete = "delete-complete"
+        case deleteFailed = "delete-failed"
+        case deleteInProgress = "delete-in-progress"
+        case updateComplete = "update-complete"
+        case updateFailed = "update-failed"
+        case updateInProgress = "update-in-progress"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkRouteServerPeerEndpoint: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case endpoint1 = "endpoint-1"
+        case endpoint2 = "endpoint-2"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkRouteServerPeerLivenessDetection: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case bfd = "bfd"
+        case bgpKeepalive = "bgp-keepalive"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VirtualEdgeNetworkRouteServerPeerState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createComplete = "create-complete"
+        case createFailed = "create-failed"
+        case createInProgress = "create-in-progress"
+        case deleteComplete = "delete-complete"
+        case deleteFailed = "delete-failed"
+        case deleteInProgress = "delete-in-progress"
         public var description: String { return self.rawValue }
     }
 
@@ -5340,7 +5736,7 @@ extension EC2 {
         }
     }
 
-    public struct AcceleratorCountRequest: AWSEncodableShape {
+    public struct AcceleratorCountRequest: AWSEncodableShape & AWSDecodableShape {
         /// The maximum number of accelerators. To specify no maximum limit, omit this parameter. To exclude accelerator-enabled instance types, set Max to 0.
         public let max: Int?
         /// The minimum number of accelerators. To specify no minimum limit, omit this parameter.
@@ -5376,7 +5772,7 @@ extension EC2 {
         }
     }
 
-    public struct AcceleratorTotalMemoryMiBRequest: AWSEncodableShape {
+    public struct AcceleratorTotalMemoryMiBRequest: AWSEncodableShape & AWSDecodableShape {
         /// The maximum amount of accelerator memory, in MiB. To specify no maximum limit, omit this parameter.
         public let max: Int?
         /// The minimum amount of accelerator memory, in MiB. To specify no minimum limit, omit this parameter.
@@ -5613,6 +6009,38 @@ extension EC2 {
         }
     }
 
+    public struct AcceptTransitGatewaySseConnectAttachmentRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the SSE Connect attachment to accept.
+        public let transitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, transitGatewayAttachmentId: String? = nil) {
+            self.dryRun = dryRun
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case transitGatewayAttachmentId = "TransitGatewayAttachmentId"
+        }
+    }
+
+    public struct AcceptTransitGatewaySseConnectAttachmentResult: AWSDecodableShape {
+        /// The SSE Connect attachment that you accepted, including its state.
+        public let transitGatewayAttachment: TransitGatewayAttachment?
+
+        @inlinable
+        public init(transitGatewayAttachment: TransitGatewayAttachment? = nil) {
+            self.transitGatewayAttachment = transitGatewayAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case transitGatewayAttachment = "transitGatewayAttachment"
+        }
+    }
+
     public struct AcceptTransitGatewayVpcAttachmentRequest: AWSEncodableShape {
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
@@ -5646,26 +6074,39 @@ extension EC2 {
     }
 
     public struct AcceptVpcEndpointConnectionsRequest: AWSEncodableShape {
+        public struct _TransitGatewayAttachmentIdsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _VpcEndpointIdsEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
         /// The ID of the VPC endpoint service.
         public let serviceId: String?
-        /// The IDs of the interface VPC endpoints.
+        /// The IDs of the transit gateway attachments to accept. This parameter is supported only for
+        /// 		    Gateway Load Balancer endpoint services. You must specify either VpcEndpointIds or TransitGatewayAttachmentIds,
+        /// 		    but not both.
+        @OptionalCustomCoding<EC2ArrayCoder<_TransitGatewayAttachmentIdsEncoding, String>>
+        public var transitGatewayAttachmentIds: [String]?
+        /// The IDs of the interface VPC endpoints. You must specify either VpcEndpointIds or TransitGatewayAttachmentIds,
+        /// 		    but not both.
         @OptionalCustomCoding<EC2ArrayCoder<_VpcEndpointIdsEncoding, String>>
         public var vpcEndpointIds: [String]?
 
         @inlinable
-        public init(dryRun: Bool? = nil, serviceId: String? = nil, vpcEndpointIds: [String]? = nil) {
+        public init(dryRun: Bool? = nil, serviceId: String? = nil, transitGatewayAttachmentIds: [String]? = nil, vpcEndpointIds: [String]? = nil) {
             self.dryRun = dryRun
             self.serviceId = serviceId
+            self.transitGatewayAttachmentIds = transitGatewayAttachmentIds
             self.vpcEndpointIds = vpcEndpointIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.transitGatewayAttachmentIds, name: "transitGatewayAttachmentIds", parent: name, max: 50)
         }
 
         private enum CodingKeys: String, CodingKey {
             case dryRun = "DryRun"
             case serviceId = "ServiceId"
+            case transitGatewayAttachmentIds = "TransitGatewayAttachmentId"
             case vpcEndpointIds = "VpcEndpointId"
         }
     }
@@ -5865,10 +6306,14 @@ extension EC2 {
     }
 
     public struct AccountVpcEncryptionControlExclusions: AWSDecodableShape {
+        /// The exclusion configuration for Amazon API Gateway V2.
+        public let apiGatewayV2: VpcEncryptionControlExclusionState?
         /// The exclusion configuration for egress-only internet gateway resource.
         public let egressOnlyInternetGateway: VpcEncryptionControlExclusionState?
         /// The exclusion configuration for Elastic File System service.
         public let elasticFileSystem: VpcEncryptionControlExclusionState?
+        /// The exclusion configuration for Amazon Web Services Global Accelerator.
+        public let globalAccelerator: VpcEncryptionControlExclusionState?
         /// The exclusion configuration for internet gateway resource.
         public let internetGateway: VpcEncryptionControlExclusionState?
         /// The exclusion configuration for Lambda service.
@@ -5883,9 +6328,11 @@ extension EC2 {
         public let vpcPeering: VpcEncryptionControlExclusionState?
 
         @inlinable
-        public init(egressOnlyInternetGateway: VpcEncryptionControlExclusionState? = nil, elasticFileSystem: VpcEncryptionControlExclusionState? = nil, internetGateway: VpcEncryptionControlExclusionState? = nil, lambda: VpcEncryptionControlExclusionState? = nil, natGateway: VpcEncryptionControlExclusionState? = nil, virtualPrivateGateway: VpcEncryptionControlExclusionState? = nil, vpcLattice: VpcEncryptionControlExclusionState? = nil, vpcPeering: VpcEncryptionControlExclusionState? = nil) {
+        public init(apiGatewayV2: VpcEncryptionControlExclusionState? = nil, egressOnlyInternetGateway: VpcEncryptionControlExclusionState? = nil, elasticFileSystem: VpcEncryptionControlExclusionState? = nil, globalAccelerator: VpcEncryptionControlExclusionState? = nil, internetGateway: VpcEncryptionControlExclusionState? = nil, lambda: VpcEncryptionControlExclusionState? = nil, natGateway: VpcEncryptionControlExclusionState? = nil, virtualPrivateGateway: VpcEncryptionControlExclusionState? = nil, vpcLattice: VpcEncryptionControlExclusionState? = nil, vpcPeering: VpcEncryptionControlExclusionState? = nil) {
+            self.apiGatewayV2 = apiGatewayV2
             self.egressOnlyInternetGateway = egressOnlyInternetGateway
             self.elasticFileSystem = elasticFileSystem
+            self.globalAccelerator = globalAccelerator
             self.internetGateway = internetGateway
             self.lambda = lambda
             self.natGateway = natGateway
@@ -5895,8 +6342,10 @@ extension EC2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case apiGatewayV2 = "apiGatewayV2"
             case egressOnlyInternetGateway = "egressOnlyInternetGateway"
             case elasticFileSystem = "elasticFileSystem"
+            case globalAccelerator = "globalAccelerator"
             case internetGateway = "internetGateway"
             case lambda = "lambda"
             case natGateway = "natGateway"
@@ -5932,15 +6381,42 @@ extension EC2 {
         }
     }
 
+    public struct ActiveVpnTunnelAdditionalKeyExchange: AWSDecodableShape {
+        /// The additional key exchange round number.
+        public let additionalKeyExchangeRound: Int?
+        /// The key exchange method number negotiated for this round.
+        public let keyExchangeMethod: Int?
+
+        @inlinable
+        public init(additionalKeyExchangeRound: Int? = nil, keyExchangeMethod: Int? = nil) {
+            self.additionalKeyExchangeRound = additionalKeyExchangeRound
+            self.keyExchangeMethod = keyExchangeMethod
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalKeyExchangeRound = "additionalKeyExchangeRound"
+            case keyExchangeMethod = "keyExchangeMethod"
+        }
+    }
+
     public struct ActiveVpnTunnelStatus: AWSDecodableShape {
+        public struct _Phase1AdditionalKeyExchangesEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _Phase2AdditionalKeyExchangesEncoding: ArrayCoderProperties { public static let member = "item" }
+
         /// The version of the Internet Key Exchange (IKE) protocol being used.
         public let ikeVersion: String?
+        /// The additional key exchanges negotiated in Phase 1 IKE negotiations.
+        @OptionalCustomCoding<EC2ArrayCoder<_Phase1AdditionalKeyExchangesEncoding, ActiveVpnTunnelAdditionalKeyExchange>>
+        public var phase1AdditionalKeyExchanges: [ActiveVpnTunnelAdditionalKeyExchange]?
         /// The Diffie-Hellman group number being used in Phase 1 IKE negotiations.
         public let phase1DHGroup: Int?
         /// The encryption algorithm negotiated in Phase 1 IKE negotiations.
         public let phase1EncryptionAlgorithm: String?
         /// The integrity algorithm negotiated in Phase 1 IKE negotiations.
         public let phase1IntegrityAlgorithm: String?
+        /// The additional key exchanges negotiated in Phase 2 IKE negotiations.
+        @OptionalCustomCoding<EC2ArrayCoder<_Phase2AdditionalKeyExchangesEncoding, ActiveVpnTunnelAdditionalKeyExchange>>
+        public var phase2AdditionalKeyExchanges: [ActiveVpnTunnelAdditionalKeyExchange]?
         /// The Diffie-Hellman group number being used in Phase 2 IKE negotiations.
         public let phase2DHGroup: Int?
         /// The encryption algorithm negotiated in Phase 2 IKE negotiations.
@@ -5953,11 +6429,13 @@ extension EC2 {
         public let provisioningStatusReason: String?
 
         @inlinable
-        public init(ikeVersion: String? = nil, phase1DHGroup: Int? = nil, phase1EncryptionAlgorithm: String? = nil, phase1IntegrityAlgorithm: String? = nil, phase2DHGroup: Int? = nil, phase2EncryptionAlgorithm: String? = nil, phase2IntegrityAlgorithm: String? = nil, provisioningStatus: VpnTunnelProvisioningStatus? = nil, provisioningStatusReason: String? = nil) {
+        public init(ikeVersion: String? = nil, phase1AdditionalKeyExchanges: [ActiveVpnTunnelAdditionalKeyExchange]? = nil, phase1DHGroup: Int? = nil, phase1EncryptionAlgorithm: String? = nil, phase1IntegrityAlgorithm: String? = nil, phase2AdditionalKeyExchanges: [ActiveVpnTunnelAdditionalKeyExchange]? = nil, phase2DHGroup: Int? = nil, phase2EncryptionAlgorithm: String? = nil, phase2IntegrityAlgorithm: String? = nil, provisioningStatus: VpnTunnelProvisioningStatus? = nil, provisioningStatusReason: String? = nil) {
             self.ikeVersion = ikeVersion
+            self.phase1AdditionalKeyExchanges = phase1AdditionalKeyExchanges
             self.phase1DHGroup = phase1DHGroup
             self.phase1EncryptionAlgorithm = phase1EncryptionAlgorithm
             self.phase1IntegrityAlgorithm = phase1IntegrityAlgorithm
+            self.phase2AdditionalKeyExchanges = phase2AdditionalKeyExchanges
             self.phase2DHGroup = phase2DHGroup
             self.phase2EncryptionAlgorithm = phase2EncryptionAlgorithm
             self.phase2IntegrityAlgorithm = phase2IntegrityAlgorithm
@@ -5967,9 +6445,11 @@ extension EC2 {
 
         private enum CodingKeys: String, CodingKey {
             case ikeVersion = "ikeVersion"
+            case phase1AdditionalKeyExchanges = "phase1AdditionalKeyExchangeSet"
             case phase1DHGroup = "phase1DHGroup"
             case phase1EncryptionAlgorithm = "phase1EncryptionAlgorithm"
             case phase1IntegrityAlgorithm = "phase1IntegrityAlgorithm"
+            case phase2AdditionalKeyExchanges = "phase2AdditionalKeyExchangeSet"
             case phase2DHGroup = "phase2DHGroup"
             case phase2EncryptionAlgorithm = "phase2EncryptionAlgorithm"
             case phase2IntegrityAlgorithm = "phase2IntegrityAlgorithm"
@@ -6025,6 +6505,8 @@ extension EC2 {
     }
 
     public struct AddedPrincipal: AWSDecodableShape {
+        /// The type of permission granted to the principal.
+        public let permissionType: PermissionType?
         /// The Amazon Resource Name (ARN) of the principal.
         public let principal: String?
         /// The type of principal.
@@ -6035,7 +6517,8 @@ extension EC2 {
         public let servicePermissionId: String?
 
         @inlinable
-        public init(principal: String? = nil, principalType: PrincipalType? = nil, serviceId: String? = nil, servicePermissionId: String? = nil) {
+        public init(permissionType: PermissionType? = nil, principal: String? = nil, principalType: PrincipalType? = nil, serviceId: String? = nil, servicePermissionId: String? = nil) {
+            self.permissionType = permissionType
             self.principal = principal
             self.principalType = principalType
             self.serviceId = serviceId
@@ -6043,6 +6526,7 @@ extension EC2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case permissionType = "permissionType"
             case principal = "principal"
             case principalType = "principalType"
             case serviceId = "serviceId"
@@ -6101,6 +6585,34 @@ extension EC2 {
         }
     }
 
+    public struct AdditionalKeyExchangeMethodsListValue: AWSDecodableShape {
+        /// The key exchange method number.
+        public let value: Int?
+
+        @inlinable
+        public init(value: Int? = nil) {
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case value = "value"
+        }
+    }
+
+    public struct AdditionalKeyExchangeMethodsRequestListValue: AWSEncodableShape {
+        /// The key exchange method number.
+        public let value: Int?
+
+        @inlinable
+        public init(value: Int? = nil) {
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case value = "Value"
+        }
+    }
+
     public struct Address: AWSDecodableShape {
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
 
@@ -6130,7 +6642,7 @@ extension EC2 {
         public let publicIp: String?
         /// The ID of an address pool.
         public let publicIpv4Pool: String?
-        /// The service that manages the elastic IP address.  The only option supported today is alb.
+        /// The service that manages the elastic IP address.
         public let serviceManaged: ServiceManaged?
         /// The ID of the subnet where the IP address is allocated.
         public let subnetId: String?
@@ -6522,6 +7034,8 @@ extension EC2 {
     public struct AllowedPrincipal: AWSDecodableShape {
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
 
+        /// The type of permission granted to the principal.
+        public let permissionType: PermissionType?
         /// The Amazon Resource Name (ARN) of the principal.
         public let principal: String?
         /// The type of principal.
@@ -6535,7 +7049,8 @@ extension EC2 {
         public var tags: [Tag]?
 
         @inlinable
-        public init(principal: String? = nil, principalType: PrincipalType? = nil, serviceId: String? = nil, servicePermissionId: String? = nil, tags: [Tag]? = nil) {
+        public init(permissionType: PermissionType? = nil, principal: String? = nil, principalType: PrincipalType? = nil, serviceId: String? = nil, servicePermissionId: String? = nil, tags: [Tag]? = nil) {
+            self.permissionType = permissionType
             self.principal = principal
             self.principalType = principalType
             self.serviceId = serviceId
@@ -6544,6 +7059,7 @@ extension EC2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case permissionType = "permissionType"
             case principal = "principal"
             case principalType = "principalType"
             case serviceId = "serviceId"
@@ -6810,6 +7326,44 @@ extension EC2 {
             case prefixListId = "prefixListId"
             case `protocol` = "protocol"
             case securityGroupId = "securityGroupId"
+        }
+    }
+
+    public struct AnalysisTransitGatewayPolicyTableEntry: AWSDecodableShape {
+        /// The destination CIDR block. If this value is not present, the entry matches any destination address.
+        public let destinationCidr: String?
+        /// The destination port range. If this value is not present, the entry matches any destination port.
+        public let destinationPortRange: PortRange?
+        /// The protocol number. A value of -1 means that the entry matches all protocols.
+        public let `protocol`: String?
+        /// The rule number for the policy table entry. Entries are evaluated in ascending order of rule number.
+        public let ruleNumber: Int?
+        /// The source CIDR block. If this value is not present, the entry matches any source address.
+        public let sourceCidr: String?
+        /// The source port range. If this value is not present, the entry matches any source port.
+        public let sourcePortRange: PortRange?
+        /// The ID of the transit gateway route table to which the entry routes matching traffic.
+        public let targetRouteTableId: String?
+
+        @inlinable
+        public init(destinationCidr: String? = nil, destinationPortRange: PortRange? = nil, protocol: String? = nil, ruleNumber: Int? = nil, sourceCidr: String? = nil, sourcePortRange: PortRange? = nil, targetRouteTableId: String? = nil) {
+            self.destinationCidr = destinationCidr
+            self.destinationPortRange = destinationPortRange
+            self.`protocol` = `protocol`
+            self.ruleNumber = ruleNumber
+            self.sourceCidr = sourceCidr
+            self.sourcePortRange = sourcePortRange
+            self.targetRouteTableId = targetRouteTableId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destinationCidr = "destinationCidr"
+            case destinationPortRange = "destinationPortRange"
+            case `protocol` = "protocol"
+            case ruleNumber = "ruleNumber"
+            case sourceCidr = "sourceCidr"
+            case sourcePortRange = "sourcePortRange"
+            case targetRouteTableId = "targetRouteTableId"
         }
     }
 
@@ -7780,6 +8334,42 @@ extension EC2 {
         }
     }
 
+    public struct AssociateKmsKeyIdRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID, alias, or ARN of the KMS key to associate with the snapshot. You can specify a key ID, key alias, key ARN, or alias ARN.
+        public let kmsKeyId: String?
+        /// The ID of the Amazon EBS snapshot.
+        public let snapshotId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, kmsKeyId: String? = nil, snapshotId: String? = nil) {
+            self.dryRun = dryRun
+            self.kmsKeyId = kmsKeyId
+            self.snapshotId = snapshotId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case kmsKeyId = "KmsKeyId"
+            case snapshotId = "SnapshotId"
+        }
+    }
+
+    public struct AssociateKmsKeyIdResult: AWSDecodableShape {
+        /// Returns true if the request succeeds; otherwise, it returns an error.
+        public let `return`: Bool?
+
+        @inlinable
+        public init(return: Bool? = nil) {
+            self.`return` = `return`
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case `return` = "return"
+        }
+    }
+
     public struct AssociateNatGatewayAddressRequest: AWSEncodableShape {
         public struct _AllocationIdsEncoding: ArrayCoderProperties { public static let member = "AllocationId" }
         public struct _PrivateIpAddressesEncoding: ArrayCoderProperties { public static let member = "item" }
@@ -7837,6 +8427,71 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case natGatewayAddresses = "natGatewayAddressSet"
             case natGatewayId = "natGatewayId"
+        }
+    }
+
+    public struct AssociateNetworkingFlexCostAllocationPolicyRequest: AWSEncodableShape {
+        public struct _NetworkResourceIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensuring idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the flex cost allocation policy to associate. This parameter is required.
+        public let fcaPolicyId: String?
+        /// The IDs of the network resources to associate with the policy. You can specify from 1 to 20 resource IDs. You must specify NetworkResourceIds, NetworkResourceScope, or both. A request can include at most 20 distinct resources in total.
+        @OptionalCustomCoding<EC2ArrayCoder<_NetworkResourceIdsEncoding, String>>
+        public var networkResourceIds: [String]?
+        /// The scope of network resources to associate with the policy. Use a scope to associate the policy with the resources in an account, Amazon VPC, or subnet. You must specify NetworkResourceScope, NetworkResourceIds, or both.
+        public let networkResourceScope: FlexCostAllocationNetworkResourceScope?
+
+        @inlinable
+        public init(clientToken: String? = AssociateNetworkingFlexCostAllocationPolicyRequest.idempotencyToken(), dryRun: Bool? = nil, fcaPolicyId: String? = nil, networkResourceIds: [String]? = nil, networkResourceScope: FlexCostAllocationNetworkResourceScope? = nil) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.fcaPolicyId = fcaPolicyId
+            self.networkResourceIds = networkResourceIds
+            self.networkResourceScope = networkResourceScope
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.fcaPolicyId, name: "fcaPolicyId", parent: name, max: 22)
+            try self.validate(self.fcaPolicyId, name: "fcaPolicyId", parent: name, min: 22)
+            try self.validate(self.fcaPolicyId, name: "fcaPolicyId", parent: name, pattern: "^fcap-[a-f0-9]{17}$")
+            try self.validate(self.networkResourceIds, name: "networkResourceIds", parent: name, max: 20)
+            try self.validate(self.networkResourceIds, name: "networkResourceIds", parent: name, min: 1)
+            try self.networkResourceScope?.validate(name: "\(name).networkResourceScope")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case fcaPolicyId = "FcaPolicyId"
+            case networkResourceIds = "NetworkResourceIds"
+            case networkResourceScope = "NetworkResourceScope"
+        }
+    }
+
+    public struct AssociateNetworkingFlexCostAllocationPolicyResult: AWSDecodableShape {
+        public struct _FcaPolicyAssociationFailuresEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _FcaPolicyAssociationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the network resources that could not be associated with the policy.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyAssociationFailuresEncoding, FlexCostAllocationOperationFailure>>
+        public var fcaPolicyAssociationFailures: [FlexCostAllocationOperationFailure]?
+        /// Information about the policy associations that were created.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyAssociationsEncoding, FlexCostAllocationPolicyAssociationDescription>>
+        public var fcaPolicyAssociations: [FlexCostAllocationPolicyAssociationDescription]?
+
+        @inlinable
+        public init(fcaPolicyAssociationFailures: [FlexCostAllocationOperationFailure]? = nil, fcaPolicyAssociations: [FlexCostAllocationPolicyAssociationDescription]? = nil) {
+            self.fcaPolicyAssociationFailures = fcaPolicyAssociationFailures
+            self.fcaPolicyAssociations = fcaPolicyAssociations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fcaPolicyAssociationFailures = "fcaPolicyAssociationFailures"
+            case fcaPolicyAssociations = "fcaPolicyAssociations"
         }
     }
 
@@ -8241,6 +8896,20 @@ extension EC2 {
             case cidrBlockAssociation = "cidrBlockAssociation"
             case ipv6CidrBlockAssociation = "ipv6CidrBlockAssociation"
             case vpcId = "vpcId"
+        }
+    }
+
+    public struct AssociatedKmsKey: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the associated KMS key.
+        public let kmsKeyId: String?
+
+        @inlinable
+        public init(kmsKeyId: String? = nil) {
+            self.kmsKeyId = kmsKeyId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyId = "kmsKeyId"
         }
     }
 
@@ -9124,7 +9793,7 @@ extension EC2 {
         }
     }
 
-    public struct BaselineEbsBandwidthMbpsRequest: AWSEncodableShape {
+    public struct BaselineEbsBandwidthMbpsRequest: AWSEncodableShape & AWSDecodableShape {
         /// The maximum baseline bandwidth, in Mbps. To specify no maximum limit, omit this parameter.
         public let max: Int?
         /// The minimum baseline bandwidth, in Mbps. To specify no minimum limit, omit this parameter.
@@ -9156,7 +9825,7 @@ extension EC2 {
         }
     }
 
-    public struct BaselinePerformanceFactorsRequest: AWSEncodableShape {
+    public struct BaselinePerformanceFactorsRequest: AWSEncodableShape & AWSDecodableShape {
         /// The CPU performance to consider, using an instance family as the baseline reference.
         public let cpu: CpuPerformanceFactorRequest?
 
@@ -10211,7 +10880,23 @@ extension EC2 {
         }
     }
 
+    public struct CapacityBlockInstanceTypePreference: AWSEncodableShape {
+        /// The instance type to consider in the Capacity Block search.
+        public let instanceType: String?
+
+        @inlinable
+        public init(instanceType: String? = nil) {
+            self.instanceType = instanceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case instanceType = "InstanceType"
+        }
+    }
+
     public struct CapacityBlockOffering: AWSDecodableShape {
+        public struct _CapacityBlockOfferingSegmentsEncoding: ArrayCoderProperties { public static let member = "item" }
+
         /// The Availability Zone of the Capacity Block offering.
         public let availabilityZone: String?
         /// The number of hours (in addition to capacityBlockDurationMinutes) for the
@@ -10224,6 +10909,11 @@ extension EC2 {
         public let capacityBlockDurationMinutes: Int?
         /// The ID of the Capacity Block offering.
         public let capacityBlockOfferingId: String?
+        /// The individual segments that compose the Capacity Block offering. Each segment
+        /// 			describes a distinct block of capacity with its own Availability Zone, instance type,
+        /// 			schedule, and pricing.
+        @OptionalCustomCoding<EC2ArrayCoder<_CapacityBlockOfferingSegmentsEncoding, CapacityBlockOfferingSegment>>
+        public var capacityBlockOfferingSegments: [CapacityBlockOfferingSegment]?
         /// The currency of the payment for the Capacity Block.
         public let currencyCode: String?
         /// The end date of the Capacity Block offering.
@@ -10246,11 +10936,12 @@ extension EC2 {
         public let zoneType: String?
 
         @inlinable
-        public init(availabilityZone: String? = nil, capacityBlockDurationHours: Int? = nil, capacityBlockDurationMinutes: Int? = nil, capacityBlockOfferingId: String? = nil, currencyCode: String? = nil, endDate: Date? = nil, instanceCount: Int? = nil, instanceType: String? = nil, startDate: Date? = nil, tenancy: CapacityReservationTenancy? = nil, ultraserverCount: Int? = nil, ultraserverType: String? = nil, upfrontFee: String? = nil, zoneType: String? = nil) {
+        public init(availabilityZone: String? = nil, capacityBlockDurationHours: Int? = nil, capacityBlockDurationMinutes: Int? = nil, capacityBlockOfferingId: String? = nil, capacityBlockOfferingSegments: [CapacityBlockOfferingSegment]? = nil, currencyCode: String? = nil, endDate: Date? = nil, instanceCount: Int? = nil, instanceType: String? = nil, startDate: Date? = nil, tenancy: CapacityReservationTenancy? = nil, ultraserverCount: Int? = nil, ultraserverType: String? = nil, upfrontFee: String? = nil, zoneType: String? = nil) {
             self.availabilityZone = availabilityZone
             self.capacityBlockDurationHours = capacityBlockDurationHours
             self.capacityBlockDurationMinutes = capacityBlockDurationMinutes
             self.capacityBlockOfferingId = capacityBlockOfferingId
+            self.capacityBlockOfferingSegments = capacityBlockOfferingSegments
             self.currencyCode = currencyCode
             self.endDate = endDate
             self.instanceCount = instanceCount
@@ -10268,6 +10959,7 @@ extension EC2 {
             case capacityBlockDurationHours = "capacityBlockDurationHours"
             case capacityBlockDurationMinutes = "capacityBlockDurationMinutes"
             case capacityBlockOfferingId = "capacityBlockOfferingId"
+            case capacityBlockOfferingSegments = "capacityBlockOfferingSegmentSet"
             case currencyCode = "currencyCode"
             case endDate = "endDate"
             case instanceCount = "instanceCount"
@@ -10276,6 +10968,60 @@ extension EC2 {
             case tenancy = "tenancy"
             case ultraserverCount = "ultraserverCount"
             case ultraserverType = "ultraserverType"
+            case upfrontFee = "upfrontFee"
+            case zoneType = "zoneType"
+        }
+    }
+
+    public struct CapacityBlockOfferingSegment: AWSDecodableShape {
+        /// The Availability Zone of the Capacity Block offering segment.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone for the Capacity Block offering segment.
+        public let availabilityZoneId: String?
+        /// The number of hours for the duration of the Capacity Block offering segment.
+        public let capacityBlockDurationHours: Int?
+        /// The number of minutes for the duration of the Capacity Block offering segment.
+        public let capacityBlockDurationMinutes: Int?
+        /// The currency of the payment for the Capacity Block offering segment.
+        public let currencyCode: String?
+        /// The end date of the Capacity Block offering segment.
+        public let endDate: Date?
+        /// The number of instances in the Capacity Block offering segment.
+        public let instanceCount: Int?
+        /// The instance type of the Capacity Block offering segment.
+        public let instanceType: String?
+        /// The start date of the Capacity Block offering segment.
+        public let startDate: Date?
+        /// The total price to be paid up front for the Capacity Block offering segment.
+        public let upfrontFee: String?
+        /// The type of zone where the Capacity Block offering segment is available.
+        public let zoneType: String?
+
+        @inlinable
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, capacityBlockDurationHours: Int? = nil, capacityBlockDurationMinutes: Int? = nil, currencyCode: String? = nil, endDate: Date? = nil, instanceCount: Int? = nil, instanceType: String? = nil, startDate: Date? = nil, upfrontFee: String? = nil, zoneType: String? = nil) {
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.capacityBlockDurationHours = capacityBlockDurationHours
+            self.capacityBlockDurationMinutes = capacityBlockDurationMinutes
+            self.currencyCode = currencyCode
+            self.endDate = endDate
+            self.instanceCount = instanceCount
+            self.instanceType = instanceType
+            self.startDate = startDate
+            self.upfrontFee = upfrontFee
+            self.zoneType = zoneType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZone = "availabilityZone"
+            case availabilityZoneId = "availabilityZoneId"
+            case capacityBlockDurationHours = "capacityBlockDurationHours"
+            case capacityBlockDurationMinutes = "capacityBlockDurationMinutes"
+            case currencyCode = "currencyCode"
+            case endDate = "endDate"
+            case instanceCount = "instanceCount"
+            case instanceType = "instanceType"
+            case startDate = "startDate"
             case upfrontFee = "upfrontFee"
             case zoneType = "zoneType"
         }
@@ -10514,6 +11260,29 @@ extension EC2 {
         }
     }
 
+    public struct CapacityManagerSupportabilityScore: AWSDecodableShape {
+        /// The ID of the Availability Zone.
+        public let availabilityZoneId: String?
+        /// The instance type.
+        public let instanceType: String?
+        /// How well the combination can support the requested capacity right now. high means that the combination holds several times the requested amount.
+        /// medium means that it can cover the request with little to spare. low means that it holds less than the requested amount.
+        public let score: SupportabilityScore?
+
+        @inlinable
+        public init(availabilityZoneId: String? = nil, instanceType: String? = nil, score: SupportabilityScore? = nil) {
+            self.availabilityZoneId = availabilityZoneId
+            self.instanceType = instanceType
+            self.score = score
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZoneId = "availabilityZoneId"
+            case instanceType = "instanceType"
+            case score = "score"
+        }
+    }
+
     public struct CapacityManagerTagDimension: AWSDecodableShape {
         /// The tag key.
         public let key: String?
@@ -10615,6 +11384,11 @@ extension EC2 {
         /// 			Information about the interruption configuration and association with the source reservation for interruptible Capacity Reservations.
         ///
         public let interruptionInfo: InterruptionInfo?
+        ///  Only supported for UltraServers.  Indicates whether you can launch instances into the Capacity Reservation. A Capacity
+        /// 			Reservation can have the following launch statuses:    launchable - You can launch instances into the Capacity
+        /// 					Reservation.    unlaunchable - You can't launch instances into the Capacity
+        /// 					Reservation. For example, the Capacity Reservation is not active.
+        public let launchStatus: CapacityReservationLaunchStatus?
         /// The start date that you originally requested for the Capacity Reservation, in the ISO8601
         /// 			format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ). This value doesn't
         /// 			change when you push out the start date.
@@ -10671,7 +11445,7 @@ extension EC2 {
         public let zeroSizePreference: ZeroSizePreference?
 
         @inlinable
-        public init(adjustmentDetails: CapacityReservationAdjustmentDetails? = nil, adjustmentStatus: CapacityReservationAdjustmentStatus? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, availableInstanceCount: Int? = nil, capacityAllocations: [CapacityAllocation]? = nil, capacityBlockId: String? = nil, capacityReservationArn: String? = nil, capacityReservationFleetId: String? = nil, capacityReservationId: String? = nil, commitmentInfo: CapacityReservationCommitmentInfo? = nil, createDate: Date? = nil, deliveryPreference: CapacityReservationDeliveryPreference? = nil, ebsOptimized: Bool? = nil, endDate: Date? = nil, endDateType: EndDateType? = nil, ephemeralStorage: Bool? = nil, instanceMatchCriteria: InstanceMatchCriteria? = nil, instancePlatform: CapacityReservationInstancePlatform? = nil, instanceType: String? = nil, interruptible: Bool? = nil, interruptibleCapacityAllocation: InterruptibleCapacityAllocation? = nil, interruptionInfo: InterruptionInfo? = nil, originalStartDate: Date? = nil, outpostArn: String? = nil, ownerId: String? = nil, placementGroupArn: String? = nil, reservationType: CapacityReservationType? = nil, startDate: Date? = nil, state: CapacityReservationState? = nil, tags: [Tag]? = nil, tenancy: CapacityReservationTenancy? = nil, totalInstanceCount: Int? = nil, unusedReservationBillingOwnerId: String? = nil, zeroSizePreference: ZeroSizePreference? = nil) {
+        public init(adjustmentDetails: CapacityReservationAdjustmentDetails? = nil, adjustmentStatus: CapacityReservationAdjustmentStatus? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, availableInstanceCount: Int? = nil, capacityAllocations: [CapacityAllocation]? = nil, capacityBlockId: String? = nil, capacityReservationArn: String? = nil, capacityReservationFleetId: String? = nil, capacityReservationId: String? = nil, commitmentInfo: CapacityReservationCommitmentInfo? = nil, createDate: Date? = nil, deliveryPreference: CapacityReservationDeliveryPreference? = nil, ebsOptimized: Bool? = nil, endDate: Date? = nil, endDateType: EndDateType? = nil, ephemeralStorage: Bool? = nil, instanceMatchCriteria: InstanceMatchCriteria? = nil, instancePlatform: CapacityReservationInstancePlatform? = nil, instanceType: String? = nil, interruptible: Bool? = nil, interruptibleCapacityAllocation: InterruptibleCapacityAllocation? = nil, interruptionInfo: InterruptionInfo? = nil, launchStatus: CapacityReservationLaunchStatus? = nil, originalStartDate: Date? = nil, outpostArn: String? = nil, ownerId: String? = nil, placementGroupArn: String? = nil, reservationType: CapacityReservationType? = nil, startDate: Date? = nil, state: CapacityReservationState? = nil, tags: [Tag]? = nil, tenancy: CapacityReservationTenancy? = nil, totalInstanceCount: Int? = nil, unusedReservationBillingOwnerId: String? = nil, zeroSizePreference: ZeroSizePreference? = nil) {
             self.adjustmentDetails = adjustmentDetails
             self.adjustmentStatus = adjustmentStatus
             self.availabilityZone = availabilityZone
@@ -10695,6 +11469,7 @@ extension EC2 {
             self.interruptible = interruptible
             self.interruptibleCapacityAllocation = interruptibleCapacityAllocation
             self.interruptionInfo = interruptionInfo
+            self.launchStatus = launchStatus
             self.originalStartDate = originalStartDate
             self.outpostArn = outpostArn
             self.ownerId = ownerId
@@ -10733,6 +11508,7 @@ extension EC2 {
             case interruptible = "interruptible"
             case interruptibleCapacityAllocation = "interruptibleCapacityAllocation"
             case interruptionInfo = "interruptionInfo"
+            case launchStatus = "launchStatus"
             case originalStartDate = "originalStartDate"
             case outpostArn = "outpostArn"
             case ownerId = "ownerId"
@@ -10925,6 +11701,10 @@ extension EC2 {
         /// 				Allocation
         /// 				strategy in the Amazon EC2 User Guide.
         public let allocationStrategy: String?
+        /// Reserved for internal use.
+        public let availabilityZone: String?
+        /// Reserved for internal use.
+        public let availabilityZoneId: String?
         /// The ARN of the Capacity Reservation Fleet.
         public let capacityReservationFleetArn: String?
         /// The ID of the Capacity Reservation Fleet.
@@ -10940,6 +11720,8 @@ extension EC2 {
         /// 			Instances do not need to explicitly target a Capacity Reservation Fleet to use its
         /// 			reserved capacity.
         public let instanceMatchCriteria: FleetInstanceMatchCriteria?
+        /// Reserved for internal use.
+        public let instanceRequirements: InstanceRequirementsRequest?
         /// Information about the instance types for which to reserve the capacity.
         @OptionalCustomCoding<EC2ArrayCoder<_InstanceTypeSpecificationsEncoding, FleetCapacityReservation>>
         public var instanceTypeSpecifications: [FleetCapacityReservation]?
@@ -10976,13 +11758,16 @@ extension EC2 {
         public let totalTargetCapacity: Int?
 
         @inlinable
-        public init(allocationStrategy: String? = nil, capacityReservationFleetArn: String? = nil, capacityReservationFleetId: String? = nil, createTime: Date? = nil, endDate: Date? = nil, instanceMatchCriteria: FleetInstanceMatchCriteria? = nil, instanceTypeSpecifications: [FleetCapacityReservation]? = nil, state: CapacityReservationFleetState? = nil, tags: [Tag]? = nil, tenancy: FleetCapacityReservationTenancy? = nil, totalFulfilledCapacity: Double? = nil, totalTargetCapacity: Int? = nil) {
+        public init(allocationStrategy: String? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, capacityReservationFleetArn: String? = nil, capacityReservationFleetId: String? = nil, createTime: Date? = nil, endDate: Date? = nil, instanceMatchCriteria: FleetInstanceMatchCriteria? = nil, instanceRequirements: InstanceRequirementsRequest? = nil, instanceTypeSpecifications: [FleetCapacityReservation]? = nil, state: CapacityReservationFleetState? = nil, tags: [Tag]? = nil, tenancy: FleetCapacityReservationTenancy? = nil, totalFulfilledCapacity: Double? = nil, totalTargetCapacity: Int? = nil) {
             self.allocationStrategy = allocationStrategy
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
             self.capacityReservationFleetArn = capacityReservationFleetArn
             self.capacityReservationFleetId = capacityReservationFleetId
             self.createTime = createTime
             self.endDate = endDate
             self.instanceMatchCriteria = instanceMatchCriteria
+            self.instanceRequirements = instanceRequirements
             self.instanceTypeSpecifications = instanceTypeSpecifications
             self.state = state
             self.tags = tags
@@ -10993,11 +11778,14 @@ extension EC2 {
 
         private enum CodingKeys: String, CodingKey {
             case allocationStrategy = "allocationStrategy"
+            case availabilityZone = "availabilityZone"
+            case availabilityZoneId = "availabilityZoneId"
             case capacityReservationFleetArn = "capacityReservationFleetArn"
             case capacityReservationFleetId = "capacityReservationFleetId"
             case createTime = "createTime"
             case endDate = "endDate"
             case instanceMatchCriteria = "instanceMatchCriteria"
+            case instanceRequirements = "instanceRequirements"
             case instanceTypeSpecifications = "instanceTypeSpecificationSet"
             case state = "state"
             case tags = "tagSet"
@@ -12630,7 +13418,7 @@ extension EC2 {
 
         /// Unique, case-sensitive identifier you provide to ensure idempotency of the request. For more information, see Ensuring idempotency in Amazon EC2 API requests in the Amazon EC2 API Reference.
         public let clientToken: String?
-        /// Specifies whether to copy your user-defined AMI tags to the new AMI. The following tags are not be copied:   System tags (prefixed with aws:)   For public and shared AMIs, user-defined tags that are attached by other Amazon Web Services accounts   Default: Your user-defined AMI tags are not copied.
+        /// Specifies whether to copy your user-defined AMI tags to the new AMI. The following tags are not be copied:   System tags (prefixed with aws:)   For public and shared AMIs, user-defined tags that are attached by other Amazon Web Services accounts, except tags with the ec2:SharedTag/ prefix. For more information about tag sharing, see Sharing tags in the Amazon EC2 User Guide.   Default: Your user-defined AMI tags are not copied.
         public let copyImageTags: Bool?
         /// A description for the new AMI.
         public let description: String?
@@ -12728,7 +13516,7 @@ extension EC2 {
         public let destinationAvailabilityZone: String?
         /// The Amazon Resource Name (ARN) of the Outpost to which to copy the snapshot.  Only supported when copying a snapshot to an Outpost.  For more information, see  		Copy snapshots from an Amazon Web Services Region to an Outpost in the  Amazon EBS User Guide.
         public let destinationOutpostArn: String?
-        /// The destination Region to use in the PresignedUrl parameter of a snapshot copy operation. This parameter is only valid for specifying the destination Region in a PresignedUrl parameter, where it is required. The snapshot copy is sent to the regional endpoint that you sent the HTTP 	request to (for example, ec2.us-east-1.amazonaws.com). With the CLI, this is specified using the --region parameter or the default Region in your Amazon Web Services configuration file.
+        /// Deprecated.
         public let destinationRegion: String?
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
@@ -12736,7 +13524,7 @@ extension EC2 {
         public let encrypted: Bool?
         /// The identifier of the KMS key to use for Amazon EBS encryption. If this parameter is not specified, your KMS key for Amazon EBS is used. If KmsKeyId is specified, the encrypted state must be true. You can specify the KMS key using any of the following:   Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.   Key alias. For example, alias/ExampleAlias.   Key ARN. For example, arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.   Alias ARN. For example, arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.   Amazon Web Services authenticates the KMS key asynchronously. Therefore, if you specify an ID, alias, or ARN that is not valid,  the action can appear to complete, but eventually fails.
         public let kmsKeyId: String?
-        /// When you copy an encrypted source snapshot using the Amazon EC2 Query API, you must supply a pre-signed URL. This parameter is optional for unencrypted snapshots. For more information, see Query requests. The PresignedUrl should use the snapshot source endpoint, the CopySnapshot action, and include the SourceRegion, SourceSnapshotId, and DestinationRegion parameters. The PresignedUrl must be signed using Amazon Web Services Signature Version 4. Because EBS snapshots are stored in Amazon S3, the signing algorithm for this parameter uses the same logic that is described in  Authenticating Requests: Using Query Parameters (Amazon Web Services Signature Version 4) in the Amazon S3 API Reference. An invalid or improperly signed PresignedUrl will cause the copy operation to fail asynchronously, and the snapshot will move to an error state.
+        /// Deprecated.
         public let presignedUrl: String?
         /// The ID of the Region that contains the snapshot to be copied.
         public let sourceRegion: String?
@@ -12949,7 +13737,7 @@ extension EC2 {
         }
     }
 
-    public struct CpuPerformanceFactorRequest: AWSEncodableShape {
+    public struct CpuPerformanceFactorRequest: AWSEncodableShape & AWSDecodableShape {
         public struct _ReferencesEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// Specify an instance family to use as the baseline reference for CPU performance. All instance types that match your specified attributes will be compared against the CPU performance of the referenced instance family, regardless of CPU manufacturer or architecture differences.  Currently, only one instance family can be specified in the list.
@@ -13282,6 +14070,10 @@ extension EC2 {
         /// 			strategy is supported. For more information, see  Allocation
         /// 				strategy in the Amazon EC2 User Guide. Valid values: prioritized
         public let allocationStrategy: String?
+        /// Reserved for internal use.
+        public let availabilityZone: String?
+        /// Reserved for internal use.
+        public let availabilityZoneId: String?
         /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
         public let clientToken: String?
         /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
@@ -13300,6 +14092,8 @@ extension EC2 {
         /// 			Instances do not need to explicitly target a Capacity Reservation Fleet to use its
         /// 			reserved capacity.
         public let instanceMatchCriteria: FleetInstanceMatchCriteria?
+        /// Reserved for internal use.
+        public let instanceRequirements: InstanceRequirementsRequest?
         /// Information about the instance types for which to reserve the capacity.
         @OptionalCustomCoding<EC2StandardArrayCoder<ReservationFleetInstanceSpecification>>
         public var instanceTypeSpecifications: [ReservationFleetInstanceSpecification]?
@@ -13322,12 +14116,15 @@ extension EC2 {
         public let totalTargetCapacity: Int?
 
         @inlinable
-        public init(allocationStrategy: String? = nil, clientToken: String? = CreateCapacityReservationFleetRequest.idempotencyToken(), dryRun: Bool? = nil, endDate: Date? = nil, instanceMatchCriteria: FleetInstanceMatchCriteria? = nil, instanceTypeSpecifications: [ReservationFleetInstanceSpecification]? = nil, tagSpecifications: [TagSpecification]? = nil, tenancy: FleetCapacityReservationTenancy? = nil, totalTargetCapacity: Int? = nil) {
+        public init(allocationStrategy: String? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, clientToken: String? = CreateCapacityReservationFleetRequest.idempotencyToken(), dryRun: Bool? = nil, endDate: Date? = nil, instanceMatchCriteria: FleetInstanceMatchCriteria? = nil, instanceRequirements: InstanceRequirementsRequest? = nil, instanceTypeSpecifications: [ReservationFleetInstanceSpecification]? = nil, tagSpecifications: [TagSpecification]? = nil, tenancy: FleetCapacityReservationTenancy? = nil, totalTargetCapacity: Int? = nil) {
             self.allocationStrategy = allocationStrategy
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
             self.clientToken = clientToken
             self.dryRun = dryRun
             self.endDate = endDate
             self.instanceMatchCriteria = instanceMatchCriteria
+            self.instanceRequirements = instanceRequirements
             self.instanceTypeSpecifications = instanceTypeSpecifications
             self.tagSpecifications = tagSpecifications
             self.tenancy = tenancy
@@ -13335,6 +14132,7 @@ extension EC2 {
         }
 
         public func validate(name: String) throws {
+            try self.instanceRequirements?.validate(name: "\(name).instanceRequirements")
             try self.instanceTypeSpecifications?.forEach {
                 try $0.validate(name: "\(name).instanceTypeSpecifications[]")
             }
@@ -13342,10 +14140,13 @@ extension EC2 {
 
         private enum CodingKeys: String, CodingKey {
             case allocationStrategy = "AllocationStrategy"
+            case availabilityZone = "AvailabilityZone"
+            case availabilityZoneId = "AvailabilityZoneId"
             case clientToken = "ClientToken"
             case dryRun = "DryRun"
             case endDate = "EndDate"
             case instanceMatchCriteria = "InstanceMatchCriteria"
+            case instanceRequirements = "InstanceRequirements"
             case instanceTypeSpecifications = "InstanceTypeSpecification"
             case tagSpecifications = "TagSpecification"
             case tenancy = "Tenancy"
@@ -14356,11 +15157,11 @@ extension EC2 {
         public let logDestination: String?
         /// The type of destination for the flow log data. Default: cloud-watch-logs
         public let logDestinationType: LogDestinationType?
-        /// The fields to include in the flow log record. List the fields in the order in which they should appear. If you omit this parameter, the flow log is created using the default format. If you specify this parameter, you must include at least one field. For more information about the available fields, see Flow log records  in the Amazon VPC User Guide or Transit Gateway Flow Log records in the Amazon Web Services Transit Gateway Guide. Specify the fields using the ${field-id} format, separated by spaces.
+        /// The fields to include in the flow log record. List the fields in the order in which they should appear. If you omit this parameter, the flow log is created using the default format. If you specify this parameter, you must include at least one field. For more information about the available fields, see Flow log records  in the Amazon VPC User Guide, Transit Gateway Flow Log records in the Amazon Web Services Transit Gateway Guide, or Cloud WAN Flow Log records in the Amazon Web Services Cloud WAN User Guide. Specify the fields using the ${field-id} format, separated by spaces.
         public let logFormat: String?
         /// The name of a new or existing CloudWatch Logs log group where Amazon EC2 publishes your flow logs. This parameter is valid only if the destination type is cloud-watch-logs.
         public let logGroupName: String?
-        /// The maximum interval of time during which a flow of packets is captured and aggregated into a flow log record.  The possible values are 60 seconds (1 minute) or 600 seconds (10 minutes). This parameter must be 60 seconds for transit gateway resource types. When a network interface is attached to a Nitro-based instance, the aggregation interval is always 60 seconds or less, regardless of the value that you specify. Default: 600
+        /// The maximum interval of time during which a flow of packets is captured and aggregated into a flow log record.  The possible values are 60 seconds (1 minute) or 600 seconds (10 minutes). This parameter must be 60 seconds for transit gateway and Cloud WAN resource types. When a network interface is attached to a Nitro-based instance, the aggregation interval is always 60 seconds or less, regardless of the value that you specify. Default: 600
         public let maxAggregationInterval: Int?
         /// The IDs of the resources to monitor. For example, if the resource type is VPC, specify the IDs of the VPCs. Constraints: Maximum of 25 for transit gateway resource types. Maximum of 300 for the other resource types.
         @OptionalCustomCoding<EC2ArrayCoder<_ResourceIdsEncoding, String>>
@@ -14373,7 +15174,7 @@ extension EC2 {
         /// The tags to apply to the flow logs.
         @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
         public var tagSpecifications: [TagSpecification]?
-        /// The type of traffic to monitor (accepted traffic, rejected traffic, or all traffic). This parameter is not supported for transit gateway resource types. It is required for the other resource types.
+        /// The type of traffic to monitor (accepted traffic, rejected traffic, or all traffic). This parameter is not supported for transit gateway or Cloud WAN resource types. It is required for the other resource types.
         public let trafficType: TrafficType?
 
         @inlinable
@@ -14972,7 +15773,7 @@ extension EC2 {
         public let ipamId: String?
         /// The organization handle at the internet registry (for example, a RIPE NCC organization ID or ARIN Org ID).
         public let organizationHandle: String?
-        /// The Regional Internet Registry to associate with. Possible values:    ripe - RIPE NCC (Europe, the Middle East, and Central Asia).    apnic - APNIC (Asia Pacific).    arin - ARIN (North America).    lacnic - LACNIC (Latin America and the Caribbean).
+        /// The internet registry to associate with. Possible values:    ripe - RIPE NCC (Europe, the Middle East, and Central Asia).    apnic - APNIC (Asia Pacific).    arin - ARIN (North America).    lacnic - LACNIC (Latin America and the Caribbean).    nicbr - NIC.br (Brazil).
         public let rir: Rir?
         /// The tags to assign to the internet registry association.
         @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
@@ -16082,6 +16883,51 @@ extension EC2 {
         }
     }
 
+    public struct CreateMetricCategoryRequest: AWSEncodableShape {
+        public struct _MetricsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The names of the metrics to include in the metric category. Specify each metric by its Amazon CloudWatch metric name or its OpenTelemetry metric name. The two names for a measurement are separate entries, and you can include both. In Regions where Amazon CloudWatch OpenTelemetry metrics aren't available, you can't specify OpenTelemetry metric names.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricsEncoding, String>>
+        public var metrics: [String]?
+        /// The tags to apply to the metric category during creation.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+
+        @inlinable
+        public init(clientToken: String? = CreateMetricCategoryRequest.idempotencyToken(), dryRun: Bool? = nil, metrics: [String]? = nil, tagSpecifications: [TagSpecification]? = nil) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.metrics = metrics
+            self.tagSpecifications = tagSpecifications
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case metrics = "Metric"
+            case tagSpecifications = "TagSpecification"
+        }
+    }
+
+    public struct CreateMetricCategoryResult: AWSDecodableShape {
+        /// Information about the metric category.
+        public let metricCategory: MetricCategory?
+
+        @inlinable
+        public init(metricCategory: MetricCategory? = nil) {
+            self.metricCategory = metricCategory
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metricCategory = "metricCategory"
+        }
+    }
+
     public struct CreateNatGatewayRequest: AWSEncodableShape {
         public struct _AvailabilityZoneAddressesEncoding: ArrayCoderProperties { public static let member = "AvailabilityZoneAddress" }
         public struct _SecondaryAllocationIdsEncoding: ArrayCoderProperties { public static let member = "AllocationId" }
@@ -16576,6 +17422,105 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case clientToken = "clientToken"
             case networkInterface = "networkInterface"
+        }
+    }
+
+    public struct CreateNetworkingFlexCostAllocationPolicyRequest: AWSEncodableShape {
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensuring idempotency.
+        public let clientToken: String?
+        /// A description for the policy. The description can be up to 1024 characters long.
+        public let description: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The policy document that defines cost allocation for EC2 instances. Provide this document when NetworkResourceType is ec2.
+        public let instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument?
+        /// The policy document that defines cost allocation for NAT gateways. Provide this document when NetworkResourceType is natgw.
+        public let natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument?
+        /// The type of network resource that the policy applies to. This parameter is required. Valid values are natgw (NAT gateway), pcx (Amazon VPC peering connection), and ec2 (EC2 instance). Specify the policy document that matches the resource type: NatFcaPolicyDocument for natgw, InstanceFcaPolicyDocument for ec2, or PcxFcaPolicyDocument for pcx. Don't specify a policy document for a different resource type.
+        public let networkResourceType: FlexCostAllocationNetworkResourceType?
+        /// The policy document that defines cost allocation for Amazon VPC peering connections. Provide this document when NetworkResourceType is pcx.
+        public let pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument?
+        /// Specifies whether showback reporting is enabled for the policy. Default: true
+        public let showBackEnabled: Bool?
+        /// The tags to assign to the policy.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+
+        @inlinable
+        public init(clientToken: String? = CreateNetworkingFlexCostAllocationPolicyRequest.idempotencyToken(), description: String? = nil, dryRun: Bool? = nil, instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument? = nil, natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument? = nil, networkResourceType: FlexCostAllocationNetworkResourceType? = nil, pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument? = nil, showBackEnabled: Bool? = nil, tagSpecifications: [TagSpecification]? = nil) {
+            self.clientToken = clientToken
+            self.description = description
+            self.dryRun = dryRun
+            self.instanceFcaPolicyDocument = instanceFcaPolicyDocument
+            self.natFcaPolicyDocument = natFcaPolicyDocument
+            self.networkResourceType = networkResourceType
+            self.pcxFcaPolicyDocument = pcxFcaPolicyDocument
+            self.showBackEnabled = showBackEnabled
+            self.tagSpecifications = tagSpecifications
+        }
+
+        public func validate(name: String) throws {
+            try self.instanceFcaPolicyDocument?.validate(name: "\(name).instanceFcaPolicyDocument")
+            try self.natFcaPolicyDocument?.validate(name: "\(name).natFcaPolicyDocument")
+            try self.pcxFcaPolicyDocument?.validate(name: "\(name).pcxFcaPolicyDocument")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case description = "Description"
+            case dryRun = "DryRun"
+            case instanceFcaPolicyDocument = "InstanceFcaPolicyDocument"
+            case natFcaPolicyDocument = "NatFcaPolicyDocument"
+            case networkResourceType = "NetworkResourceType"
+            case pcxFcaPolicyDocument = "PcxFcaPolicyDocument"
+            case showBackEnabled = "ShowBackEnabled"
+            case tagSpecifications = "TagSpecifications"
+        }
+    }
+
+    public struct CreateNetworkingFlexCostAllocationPolicyResult: AWSDecodableShape {
+        /// The date and time when the policy was created.
+        public let createdAt: Date?
+        /// The date and time when the policy is expected to apply to network traffic.
+        public let expectedEffectiveAt: Date?
+        /// The Amazon Resource Name (ARN) of the flex cost allocation policy.
+        public let fcaPolicyArn: String?
+        /// The ID of the flex cost allocation policy.
+        public let fcaPolicyId: String?
+
+        @inlinable
+        public init(createdAt: Date? = nil, expectedEffectiveAt: Date? = nil, fcaPolicyArn: String? = nil, fcaPolicyId: String? = nil) {
+            self.createdAt = createdAt
+            self.expectedEffectiveAt = expectedEffectiveAt
+            self.fcaPolicyArn = fcaPolicyArn
+            self.fcaPolicyId = fcaPolicyId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case expectedEffectiveAt = "expectedEffectiveAt"
+            case fcaPolicyArn = "fcaPolicyArn"
+            case fcaPolicyId = "fcaPolicyId"
+        }
+    }
+
+    public struct CreatePeeringConnectionOptionsRequest: AWSEncodableShape {
+        /// Specifies whether you allow multipath resilience for the requester VPC. Multipath resilience is supported only for inter-Region VPC peering connections between supported Regions. It takes effect only when both the requester and the accepter allow it. Accepting the VPC peering connection request also allows multipath resilience for the accepter VPC. If you don't specify this parameter, the default is false.
+        public let allowMultipathResilience: Bool?
+        /// The multipath resilience mode. You can specify this parameter only if AllowMultipathResilience is true. The following value is valid:    always-on – Replicates traffic across multiple network paths while multipath resilience is in effect.   If AllowMultipathResilience is true and you don't specify a mode, the default is always-on.
+        public let multipathResilienceMode: MultipathResilienceMode?
+
+        @inlinable
+        public init(allowMultipathResilience: Bool? = nil, multipathResilienceMode: MultipathResilienceMode? = nil) {
+            self.allowMultipathResilience = allowMultipathResilience
+            self.multipathResilienceMode = multipathResilienceMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case allowMultipathResilience = "AllowMultipathResilience"
+            case multipathResilienceMode = "MultipathResilienceMode"
         }
     }
 
@@ -17133,36 +18078,196 @@ extension EC2 {
         }
     }
 
-    public struct CreateSecondaryNetworkRequest: AWSEncodableShape {
+    public struct CreateSecondaryNetworkAclAssociationRequest: AWSEncodableShape {
         public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
         public let clientToken: String?
         /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
-        /// The IPv4 CIDR block for the secondary network. The CIDR block size must be between /12 and /28.
-        public let ipv4CidrBlock: String?
-        /// The type of secondary network.
-        public let networkType: SecondaryNetworkType?
-        /// The tags to assign to the secondary network.
+        /// The ID of the secondary network ACL.
+        public let secondaryNetworkAclId: String?
+        /// The ID of the secondary subnet.
+        public let secondarySubnetId: String?
+        /// The tags to assign to the secondary network ACL association.
         @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
         public var tagSpecifications: [TagSpecification]?
 
         @inlinable
-        public init(clientToken: String? = CreateSecondaryNetworkRequest.idempotencyToken(), dryRun: Bool? = nil, ipv4CidrBlock: String? = nil, networkType: SecondaryNetworkType? = nil, tagSpecifications: [TagSpecification]? = nil) {
+        public init(clientToken: String? = CreateSecondaryNetworkAclAssociationRequest.idempotencyToken(), dryRun: Bool? = nil, secondaryNetworkAclId: String? = nil, secondarySubnetId: String? = nil, tagSpecifications: [TagSpecification]? = nil) {
             self.clientToken = clientToken
             self.dryRun = dryRun
-            self.ipv4CidrBlock = ipv4CidrBlock
-            self.networkType = networkType
+            self.secondaryNetworkAclId = secondaryNetworkAclId
+            self.secondarySubnetId = secondarySubnetId
             self.tagSpecifications = tagSpecifications
         }
 
         private enum CodingKeys: String, CodingKey {
             case clientToken = "ClientToken"
             case dryRun = "DryRun"
+            case secondaryNetworkAclId = "SecondaryNetworkAclId"
+            case secondarySubnetId = "SecondarySubnetId"
+            case tagSpecifications = "TagSpecification"
+        }
+    }
+
+    public struct CreateSecondaryNetworkAclAssociationResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the secondary network ACL association.
+        public let secondaryNetworkAclAssociation: SecondaryNetworkAclAssociation?
+
+        @inlinable
+        public init(clientToken: String? = nil, secondaryNetworkAclAssociation: SecondaryNetworkAclAssociation? = nil) {
+            self.clientToken = clientToken
+            self.secondaryNetworkAclAssociation = secondaryNetworkAclAssociation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case secondaryNetworkAclAssociation = "secondaryNetworkAclAssociation"
+        }
+    }
+
+    public struct CreateSecondaryNetworkAclEntriesRequest: AWSEncodableShape {
+        public struct _EntriesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The entries to create.
+        @OptionalCustomCoding<EC2ArrayCoder<_EntriesEncoding, SecondaryNetworkAclEntryRequest>>
+        public var entries: [SecondaryNetworkAclEntryRequest]?
+        /// The ID of the secondary network ACL.
+        public let secondaryNetworkAclId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, entries: [SecondaryNetworkAclEntryRequest]? = nil, secondaryNetworkAclId: String? = nil) {
+            self.dryRun = dryRun
+            self.entries = entries
+            self.secondaryNetworkAclId = secondaryNetworkAclId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case entries = "Entry"
+            case secondaryNetworkAclId = "SecondaryNetworkAclId"
+        }
+    }
+
+    public struct CreateSecondaryNetworkAclEntriesResult: AWSDecodableShape {
+        public struct _SecondaryNetworkAclEntriesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the entries that were created.
+        @OptionalCustomCoding<EC2ArrayCoder<_SecondaryNetworkAclEntriesEncoding, SecondaryNetworkAclEntry>>
+        public var secondaryNetworkAclEntries: [SecondaryNetworkAclEntry]?
+
+        @inlinable
+        public init(secondaryNetworkAclEntries: [SecondaryNetworkAclEntry]? = nil) {
+            self.secondaryNetworkAclEntries = secondaryNetworkAclEntries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case secondaryNetworkAclEntries = "secondaryNetworkAclEntrySet"
+        }
+    }
+
+    public struct CreateSecondaryNetworkAclRequest: AWSEncodableShape {
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The address family of the secondary network ACL.
+        public let addressType: SecondaryNetworkAclAddressType?
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the secondary network in which to create the secondary network ACL.
+        public let secondaryNetworkId: String?
+        /// The tags to assign to the secondary network ACL.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+
+        @inlinable
+        public init(addressType: SecondaryNetworkAclAddressType? = nil, clientToken: String? = CreateSecondaryNetworkAclRequest.idempotencyToken(), dryRun: Bool? = nil, secondaryNetworkId: String? = nil, tagSpecifications: [TagSpecification]? = nil) {
+            self.addressType = addressType
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.secondaryNetworkId = secondaryNetworkId
+            self.tagSpecifications = tagSpecifications
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case addressType = "AddressType"
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case secondaryNetworkId = "SecondaryNetworkId"
+            case tagSpecifications = "TagSpecification"
+        }
+    }
+
+    public struct CreateSecondaryNetworkAclResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the secondary network ACL.
+        public let secondaryNetworkAcl: SecondaryNetworkAcl?
+
+        @inlinable
+        public init(clientToken: String? = nil, secondaryNetworkAcl: SecondaryNetworkAcl? = nil) {
+            self.clientToken = clientToken
+            self.secondaryNetworkAcl = secondaryNetworkAcl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case secondaryNetworkAcl = "secondaryNetworkAcl"
+        }
+    }
+
+    public struct CreateSecondaryNetworkRequest: AWSEncodableShape {
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The Availability Zone or Local Zone where you run the secondary network. You must specify either AvailabilityZone or AvailabilityZoneId, but not both. Supported only for virtual-edge secondary networks.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone or Local Zone where you run the secondary network. You must specify either AvailabilityZone or AvailabilityZoneId, but not both. This option is preferred over AvailabilityZone because it provides a consistent identifier across Amazon Web Services accounts. Supported only for virtual-edge secondary networks.
+        public let availabilityZoneId: String?
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// The default native VLAN ID for the secondary network. Secondary subnets that you create in the secondary network use this VLAN. Valid values are from 1 to 4094. The default is 1. Supported only for virtual-edge secondary networks.
+        public let defaultNativeVlan: Int?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The IPv4 CIDR block for the secondary network. The allowed size for the CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Required for rdma secondary networks, and not supported for virtual-edge secondary networks.
+        public let ipv4CidrBlock: String?
+        /// The type of secondary network. To create a virtual edge network, specify virtual-edge.
+        public let networkType: SecondaryNetworkType?
+        /// The tags to assign to the secondary network.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+        /// The VLAN mode of the secondary network. Required for virtual-edge secondary networks, and not supported for rdma secondary networks.
+        public let vlanMode: SecondaryNetworkVlanMode?
+
+        @inlinable
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, clientToken: String? = CreateSecondaryNetworkRequest.idempotencyToken(), defaultNativeVlan: Int? = nil, dryRun: Bool? = nil, ipv4CidrBlock: String? = nil, networkType: SecondaryNetworkType? = nil, tagSpecifications: [TagSpecification]? = nil, vlanMode: SecondaryNetworkVlanMode? = nil) {
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.clientToken = clientToken
+            self.defaultNativeVlan = defaultNativeVlan
+            self.dryRun = dryRun
+            self.ipv4CidrBlock = ipv4CidrBlock
+            self.networkType = networkType
+            self.tagSpecifications = tagSpecifications
+            self.vlanMode = vlanMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZone = "AvailabilityZone"
+            case availabilityZoneId = "AvailabilityZoneId"
+            case clientToken = "ClientToken"
+            case defaultNativeVlan = "DefaultNativeVlan"
+            case dryRun = "DryRun"
             case ipv4CidrBlock = "Ipv4CidrBlock"
             case networkType = "NetworkType"
             case tagSpecifications = "TagSpecification"
+            case vlanMode = "VlanMode"
         }
     }
 
@@ -17187,16 +18292,18 @@ extension EC2 {
     public struct CreateSecondarySubnetRequest: AWSEncodableShape {
         public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
 
-        /// The Availability Zone for the secondary subnet. You cannot specify both AvailabilityZone and AvailabilityZoneId in the same request.
+        /// The Availability Zone for the secondary subnet. You must specify either AvailabilityZone or AvailabilityZoneId, but not both. For a secondary subnet in a virtual-edge secondary network, specify the Availability Zone that you specified when you created the secondary network.
         public let availabilityZone: String?
-        /// The ID of the Availability Zone for the secondary subnet. This option is preferred over AvailabilityZone as it provides a consistent identifier across Amazon Web Services accounts. You cannot specify both AvailabilityZone and AvailabilityZoneId in the same request.
+        /// The ID of the Availability Zone for the secondary subnet. You must specify either AvailabilityZone or AvailabilityZoneId, but not both. For a secondary subnet in a virtual-edge secondary network, specify the Availability Zone that you specified when you created the secondary network. This option is preferred over AvailabilityZone because it provides a consistent identifier across Amazon Web Services accounts.
         public let availabilityZoneId: String?
         /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
         public let clientToken: String?
         /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
-        /// The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between /12 and /28.
+        /// The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block is between /28 netmask and /12 netmask.
         public let ipv4CidrBlock: String?
+        /// The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between /44 and /64. Supported only for virtual-edge secondary networks.
+        public let ipv6CidrBlock: String?
         /// The ID of the secondary network in which to create the secondary subnet.
         public let secondaryNetworkId: String?
         /// The tags to assign to the secondary subnet.
@@ -17204,12 +18311,13 @@ extension EC2 {
         public var tagSpecifications: [TagSpecification]?
 
         @inlinable
-        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, clientToken: String? = CreateSecondarySubnetRequest.idempotencyToken(), dryRun: Bool? = nil, ipv4CidrBlock: String? = nil, secondaryNetworkId: String? = nil, tagSpecifications: [TagSpecification]? = nil) {
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, clientToken: String? = CreateSecondarySubnetRequest.idempotencyToken(), dryRun: Bool? = nil, ipv4CidrBlock: String? = nil, ipv6CidrBlock: String? = nil, secondaryNetworkId: String? = nil, tagSpecifications: [TagSpecification]? = nil) {
             self.availabilityZone = availabilityZone
             self.availabilityZoneId = availabilityZoneId
             self.clientToken = clientToken
             self.dryRun = dryRun
             self.ipv4CidrBlock = ipv4CidrBlock
+            self.ipv6CidrBlock = ipv6CidrBlock
             self.secondaryNetworkId = secondaryNetworkId
             self.tagSpecifications = tagSpecifications
         }
@@ -17220,6 +18328,7 @@ extension EC2 {
             case clientToken = "ClientToken"
             case dryRun = "DryRun"
             case ipv4CidrBlock = "Ipv4CidrBlock"
+            case ipv6CidrBlock = "Ipv6CidrBlock"
             case secondaryNetworkId = "SecondaryNetworkId"
             case tagSpecifications = "TagSpecification"
         }
@@ -18192,6 +19301,61 @@ extension EC2 {
         }
     }
 
+    public struct CreateTransitGatewayNetworkFunctionAttachmentRequest: AWSEncodableShape {
+        public struct _AvailabilityZoneIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _AvailabilityZonesEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The IDs of the Availability Zones for the attachment. You must specify at least one Availability Zone, using this parameter, AvailabilityZones, or both. Each Availability Zone must be supported by both the transit gateway and the endpoint service.
+        @OptionalCustomCoding<EC2ArrayCoder<_AvailabilityZoneIdsEncoding, String>>
+        public var availabilityZoneIds: [String]?
+        /// The names of the Availability Zones for the attachment. You must specify at least one Availability Zone, using this parameter, AvailabilityZoneIds, or both. Each Availability Zone must be supported by both the transit gateway and the endpoint service.
+        @OptionalCustomCoding<EC2ArrayCoder<_AvailabilityZonesEncoding, String>>
+        public var availabilityZones: [String]?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The name of the Gateway Load Balancer endpoint service.
+        public let serviceName: String?
+        /// The tags to apply to the network function attachment.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+        /// The ID of the transit gateway. The transit gateway must be in the available state.
+        public let transitGatewayId: String?
+
+        @inlinable
+        public init(availabilityZoneIds: [String]? = nil, availabilityZones: [String]? = nil, dryRun: Bool? = nil, serviceName: String? = nil, tagSpecifications: [TagSpecification]? = nil, transitGatewayId: String? = nil) {
+            self.availabilityZoneIds = availabilityZoneIds
+            self.availabilityZones = availabilityZones
+            self.dryRun = dryRun
+            self.serviceName = serviceName
+            self.tagSpecifications = tagSpecifications
+            self.transitGatewayId = transitGatewayId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZoneIds = "AvailabilityZoneId"
+            case availabilityZones = "AvailabilityZone"
+            case dryRun = "DryRun"
+            case serviceName = "ServiceName"
+            case tagSpecifications = "TagSpecification"
+            case transitGatewayId = "TransitGatewayId"
+        }
+    }
+
+    public struct CreateTransitGatewayNetworkFunctionAttachmentResult: AWSDecodableShape {
+        /// Information about the network function attachment.
+        public let transitGatewayNetworkFunctionAttachment: TransitGatewayNetworkFunctionAttachment?
+
+        @inlinable
+        public init(transitGatewayNetworkFunctionAttachment: TransitGatewayNetworkFunctionAttachment? = nil) {
+            self.transitGatewayNetworkFunctionAttachment = transitGatewayNetworkFunctionAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case transitGatewayNetworkFunctionAttachment = "transitGatewayNetworkFunctionAttachment"
+        }
+    }
+
     public struct CreateTransitGatewayPeeringAttachmentRequest: AWSEncodableShape {
         public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
 
@@ -18234,16 +19398,24 @@ extension EC2 {
     }
 
     public struct CreateTransitGatewayPeeringAttachmentRequestOptions: AWSEncodableShape {
+        /// Specifies whether you allow multipath resilience for the requester side of the transit gateway peering attachment. Multipath resilience is supported only for inter-Region transit gateway peering attachments between supported Regions. It takes effect only when both the requester and the accepter allow it. If you don't specify this parameter, the default is false.
+        public let allowMultipathResilience: Bool?
         /// Indicates whether dynamic routing is enabled or disabled.
         public let dynamicRouting: DynamicRoutingValue?
+        /// The multipath resilience mode. You can specify this parameter only if AllowMultipathResilience is true. The following value is valid:    always-on – Replicates traffic across multiple network paths while multipath resilience is in effect.   If AllowMultipathResilience is true and you don't specify a mode, the default is always-on.
+        public let multipathResilienceMode: TransitGatewayPeeringAttachmentMultipathResilienceMode?
 
         @inlinable
-        public init(dynamicRouting: DynamicRoutingValue? = nil) {
+        public init(allowMultipathResilience: Bool? = nil, dynamicRouting: DynamicRoutingValue? = nil, multipathResilienceMode: TransitGatewayPeeringAttachmentMultipathResilienceMode? = nil) {
+            self.allowMultipathResilience = allowMultipathResilience
             self.dynamicRouting = dynamicRouting
+            self.multipathResilienceMode = multipathResilienceMode
         }
 
         private enum CodingKeys: String, CodingKey {
+            case allowMultipathResilience = "AllowMultipathResilience"
             case dynamicRouting = "DynamicRouting"
+            case multipathResilienceMode = "MultipathResilienceMode"
         }
     }
 
@@ -19207,6 +20379,327 @@ extension EC2 {
         }
     }
 
+    public struct CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest: AWSEncodableShape {
+        public struct _TypesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the IPAM pool that manages the CIDR block to advertise. If you specify IpamPoolId, you must also specify Ipv4CidrBlock or Ipv6CidrBlock.
+        public let ipamPoolId: String?
+        /// The IPv4 CIDR block that the virtual edge network gateway is allowed to advertise. The CIDR block must be within a CIDR provisioned to the IPAM pool that you specify in IpamPoolId, and its prefix length must be /24 or shorter. The CIDR block must not overlap with an existing allowed advertisement from the same IPAM pool in the same Availability Zone.
+        public let ipv4CidrBlock: String?
+        /// The netmask length of the IPv4 CIDR block for Amazon to allocate. Valid values are from 28 to 30. You can't specify Ipv4NetmaskLength with IpamPoolId or a CIDR block. When you specify a netmask length, the only supported type is internet.
+        public let ipv4NetmaskLength: Int?
+        /// The IPv6 CIDR block that the virtual edge network gateway is allowed to advertise. The CIDR block must be within a CIDR provisioned to the IPAM pool that you specify in IpamPoolId, and its prefix length must be /48 or shorter. The CIDR block must not overlap with an existing allowed advertisement from the same IPAM pool in the same Availability Zone.
+        public let ipv6CidrBlock: String?
+        /// The netmask length of the IPv6 CIDR block for Amazon to allocate. Valid values are from 52 to 64. You can't specify Ipv6NetmaskLength with IpamPoolId or a CIDR block. When you specify a netmask length, the only supported type is internet.
+        public let ipv6NetmaskLength: Int?
+        /// The locations where the CIDR block can be advertised. internet also includes aws-global-network, so you can't specify both. If you specify a netmask length instead of an IPAM pool and CIDR block, the only supported type is internet. The type defaults to internet if you omit this parameter. Otherwise, you must specify at least one type.
+        @OptionalCustomCoding<EC2ArrayCoder<_TypesEncoding, VirtualEdgeNetworkGatewayAllowedAdvertisementType>>
+        public var types: [VirtualEdgeNetworkGatewayAllowedAdvertisementType]?
+        /// The ID of the virtual edge network gateway.
+        public let virtualEdgeNetworkGatewayId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, ipamPoolId: String? = nil, ipv4CidrBlock: String? = nil, ipv4NetmaskLength: Int? = nil, ipv6CidrBlock: String? = nil, ipv6NetmaskLength: Int? = nil, types: [VirtualEdgeNetworkGatewayAllowedAdvertisementType]? = nil, virtualEdgeNetworkGatewayId: String? = nil) {
+            self.dryRun = dryRun
+            self.ipamPoolId = ipamPoolId
+            self.ipv4CidrBlock = ipv4CidrBlock
+            self.ipv4NetmaskLength = ipv4NetmaskLength
+            self.ipv6CidrBlock = ipv6CidrBlock
+            self.ipv6NetmaskLength = ipv6NetmaskLength
+            self.types = types
+            self.virtualEdgeNetworkGatewayId = virtualEdgeNetworkGatewayId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case ipamPoolId = "IpamPoolId"
+            case ipv4CidrBlock = "Ipv4CidrBlock"
+            case ipv4NetmaskLength = "Ipv4NetmaskLength"
+            case ipv6CidrBlock = "Ipv6CidrBlock"
+            case ipv6NetmaskLength = "Ipv6NetmaskLength"
+            case types = "Type"
+            case virtualEdgeNetworkGatewayId = "VirtualEdgeNetworkGatewayId"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult: AWSDecodableShape {
+        /// Information about the allowed advertisement.
+        public let virtualEdgeNetworkGatewayAllowedAdvertisement: VirtualEdgeNetworkGatewayAllowedAdvertisement?
+
+        @inlinable
+        public init(virtualEdgeNetworkGatewayAllowedAdvertisement: VirtualEdgeNetworkGatewayAllowedAdvertisement? = nil) {
+            self.virtualEdgeNetworkGatewayAllowedAdvertisement = virtualEdgeNetworkGatewayAllowedAdvertisement
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case virtualEdgeNetworkGatewayAllowedAdvertisement = "virtualEdgeNetworkGatewayAllowedAdvertisement"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkGatewayRequest: AWSEncodableShape {
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the secondary network in which to create the virtual edge network gateway.
+        public let secondaryNetworkId: String?
+        /// The tags to assign to the virtual edge network gateway.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+
+        @inlinable
+        public init(clientToken: String? = CreateVirtualEdgeNetworkGatewayRequest.idempotencyToken(), dryRun: Bool? = nil, secondaryNetworkId: String? = nil, tagSpecifications: [TagSpecification]? = nil) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.secondaryNetworkId = secondaryNetworkId
+            self.tagSpecifications = tagSpecifications
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case secondaryNetworkId = "SecondaryNetworkId"
+            case tagSpecifications = "TagSpecification"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkGatewayResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the virtual edge network gateway.
+        public let virtualEdgeNetworkGateway: VirtualEdgeNetworkGateway?
+
+        @inlinable
+        public init(clientToken: String? = nil, virtualEdgeNetworkGateway: VirtualEdgeNetworkGateway? = nil) {
+            self.clientToken = clientToken
+            self.virtualEdgeNetworkGateway = virtualEdgeNetworkGateway
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case virtualEdgeNetworkGateway = "virtualEdgeNetworkGateway"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest: AWSEncodableShape {
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The BGP options for routes advertised by route server peers in the secondary subnet.
+        public let bgpOptions: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest?
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the secondary subnet.
+        public let secondarySubnetId: String?
+        /// The tags to assign to the virtual edge network gateway route table association.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+        /// The ID of the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTableId: String?
+
+        @inlinable
+        public init(bgpOptions: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest? = nil, clientToken: String? = CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.idempotencyToken(), dryRun: Bool? = nil, secondarySubnetId: String? = nil, tagSpecifications: [TagSpecification]? = nil, virtualEdgeNetworkGatewayRouteTableId: String? = nil) {
+            self.bgpOptions = bgpOptions
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.secondarySubnetId = secondarySubnetId
+            self.tagSpecifications = tagSpecifications
+            self.virtualEdgeNetworkGatewayRouteTableId = virtualEdgeNetworkGatewayRouteTableId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bgpOptions = "BgpOptions"
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case secondarySubnetId = "SecondarySubnetId"
+            case tagSpecifications = "TagSpecification"
+            case virtualEdgeNetworkGatewayRouteTableId = "VirtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the virtual edge network gateway route table association.
+        public let virtualEdgeNetworkGatewayRouteTableAssociation: VirtualEdgeNetworkGatewayRouteTableAssociation?
+
+        @inlinable
+        public init(clientToken: String? = nil, virtualEdgeNetworkGatewayRouteTableAssociation: VirtualEdgeNetworkGatewayRouteTableAssociation? = nil) {
+            self.clientToken = clientToken
+            self.virtualEdgeNetworkGatewayRouteTableAssociation = virtualEdgeNetworkGatewayRouteTableAssociation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case virtualEdgeNetworkGatewayRouteTableAssociation = "virtualEdgeNetworkGatewayRouteTableAssociation"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkGatewayRouteTableRequest: AWSEncodableShape {
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The address family of the route table.
+        public let addressType: VirtualEdgeNetworkGatewayRouteTableAddressType?
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The tags to assign to the virtual edge network gateway route table.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+        /// The ID of the virtual edge network gateway in which to create the route table.
+        public let virtualEdgeNetworkGatewayId: String?
+
+        @inlinable
+        public init(addressType: VirtualEdgeNetworkGatewayRouteTableAddressType? = nil, clientToken: String? = CreateVirtualEdgeNetworkGatewayRouteTableRequest.idempotencyToken(), dryRun: Bool? = nil, tagSpecifications: [TagSpecification]? = nil, virtualEdgeNetworkGatewayId: String? = nil) {
+            self.addressType = addressType
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.tagSpecifications = tagSpecifications
+            self.virtualEdgeNetworkGatewayId = virtualEdgeNetworkGatewayId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case addressType = "AddressType"
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case tagSpecifications = "TagSpecification"
+            case virtualEdgeNetworkGatewayId = "VirtualEdgeNetworkGatewayId"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkGatewayRouteTableResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTable: VirtualEdgeNetworkGatewayRouteTable?
+
+        @inlinable
+        public init(clientToken: String? = nil, virtualEdgeNetworkGatewayRouteTable: VirtualEdgeNetworkGatewayRouteTable? = nil) {
+            self.clientToken = clientToken
+            self.virtualEdgeNetworkGatewayRouteTable = virtualEdgeNetworkGatewayRouteTable
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case virtualEdgeNetworkGatewayRouteTable = "virtualEdgeNetworkGatewayRouteTable"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkGatewayRoutesRequest: AWSEncodableShape {
+        public struct _RoutesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The routes to create.
+        @OptionalCustomCoding<EC2ArrayCoder<_RoutesEncoding, VirtualEdgeNetworkGatewayRouteRequest>>
+        public var routes: [VirtualEdgeNetworkGatewayRouteRequest]?
+        /// The ID of the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTableId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, routes: [VirtualEdgeNetworkGatewayRouteRequest]? = nil, virtualEdgeNetworkGatewayRouteTableId: String? = nil) {
+            self.dryRun = dryRun
+            self.routes = routes
+            self.virtualEdgeNetworkGatewayRouteTableId = virtualEdgeNetworkGatewayRouteTableId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case routes = "Route"
+            case virtualEdgeNetworkGatewayRouteTableId = "VirtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkGatewayRoutesResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkGatewayRoutesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the routes that were created.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayRoutesEncoding, VirtualEdgeNetworkGatewayRoute>>
+        public var virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRoute]?
+
+        @inlinable
+        public init(virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRoute]? = nil) {
+            self.virtualEdgeNetworkGatewayRoutes = virtualEdgeNetworkGatewayRoutes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case virtualEdgeNetworkGatewayRoutes = "virtualEdgeNetworkGatewayRouteSet"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkRouteServerPeerRequest: AWSEncodableShape {
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The autonomous system number (ASN) for the Amazon side of the BGP session. The ASN must be a private ASN in the range 64512-65534 or 4200000000-4294967294.
+        public let amazonSideAsn: Int64?
+        /// The BGP options for the route server peer.
+        public let bgpOptions: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest?
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The IPv4 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint. Specify Ipv4PeerAddressRange for an IPv4 secondary subnet or Ipv6PeerAddressRange for an IPv6 secondary subnet, but not both. The range must be within the CIDR block of the secondary subnet and must not include the subnet's reserved IP addresses. It must not overlap the peer address range of another route server peer on the same route server endpoint. Route server peers on different endpoints can use the same range, which is the expected configuration for a redundant pair.
+        public let ipv4PeerAddressRange: String?
+        /// The IPv6 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint. Specify Ipv4PeerAddressRange for an IPv4 secondary subnet or Ipv6PeerAddressRange for an IPv6 secondary subnet, but not both. The range must be within the CIDR block of the secondary subnet and must not include the subnet's reserved IP addresses. It must not overlap the peer address range of another route server peer on the same route server endpoint. Route server peers on different endpoints can use the same range, which is the expected configuration for a redundant pair.
+        public let ipv6PeerAddressRange: String?
+        /// The route server endpoint in the secondary subnet to peer with. Each route server peer connects to one endpoint, and each endpoint is an independent BGP speaker. For redundancy, create a route server peer for each endpoint, with the same peer address range, ASNs, and BGP options. If you create a peer for only one endpoint, BGP sessions to the other endpoint don't come up and you have no route server redundancy.
+        public let routeServerEndpoint: VirtualEdgeNetworkRouteServerPeerEndpoint?
+        /// The ID of the secondary subnet in which to create the route server peer.
+        public let secondarySubnetId: String?
+        /// The tags to assign to the route server peer.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+
+        @inlinable
+        public init(amazonSideAsn: Int64? = nil, bgpOptions: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest? = nil, clientToken: String? = CreateVirtualEdgeNetworkRouteServerPeerRequest.idempotencyToken(), dryRun: Bool? = nil, ipv4PeerAddressRange: String? = nil, ipv6PeerAddressRange: String? = nil, routeServerEndpoint: VirtualEdgeNetworkRouteServerPeerEndpoint? = nil, secondarySubnetId: String? = nil, tagSpecifications: [TagSpecification]? = nil) {
+            self.amazonSideAsn = amazonSideAsn
+            self.bgpOptions = bgpOptions
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.ipv4PeerAddressRange = ipv4PeerAddressRange
+            self.ipv6PeerAddressRange = ipv6PeerAddressRange
+            self.routeServerEndpoint = routeServerEndpoint
+            self.secondarySubnetId = secondarySubnetId
+            self.tagSpecifications = tagSpecifications
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case amazonSideAsn = "AmazonSideAsn"
+            case bgpOptions = "BgpOptions"
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case ipv4PeerAddressRange = "Ipv4PeerAddressRange"
+            case ipv6PeerAddressRange = "Ipv6PeerAddressRange"
+            case routeServerEndpoint = "RouteServerEndpoint"
+            case secondarySubnetId = "SecondarySubnetId"
+            case tagSpecifications = "TagSpecification"
+        }
+    }
+
+    public struct CreateVirtualEdgeNetworkRouteServerPeerResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the route server peer.
+        public let virtualEdgeNetworkRouteServerPeer: VirtualEdgeNetworkRouteServerPeer?
+
+        @inlinable
+        public init(clientToken: String? = nil, virtualEdgeNetworkRouteServerPeer: VirtualEdgeNetworkRouteServerPeer? = nil) {
+            self.clientToken = clientToken
+            self.virtualEdgeNetworkRouteServerPeer = virtualEdgeNetworkRouteServerPeer
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case virtualEdgeNetworkRouteServerPeer = "virtualEdgeNetworkRouteServerPeer"
+        }
+    }
+
     public struct CreateVolumePermission: AWSEncodableShape & AWSDecodableShape {
         /// The group to be added or removed. The possible value is all.
         public let group: PermissionGroup?
@@ -19667,6 +21160,8 @@ extension EC2 {
         /// The ID of the VPC with which you are creating the VPC peering connection. You must
         /// 			specify this parameter in the request.
         public let peerVpcId: String?
+        /// The VPC peering connection options to apply to the requester VPC.
+        public let requesterPeeringConnectionOptions: CreatePeeringConnectionOptionsRequest?
         /// The tags to assign to the peering connection.
         @OptionalCustomCoding<EC2ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
         public var tagSpecifications: [TagSpecification]?
@@ -19675,11 +21170,12 @@ extension EC2 {
         public let vpcId: String?
 
         @inlinable
-        public init(dryRun: Bool? = nil, peerOwnerId: String? = nil, peerRegion: String? = nil, peerVpcId: String? = nil, tagSpecifications: [TagSpecification]? = nil, vpcId: String? = nil) {
+        public init(dryRun: Bool? = nil, peerOwnerId: String? = nil, peerRegion: String? = nil, peerVpcId: String? = nil, requesterPeeringConnectionOptions: CreatePeeringConnectionOptionsRequest? = nil, tagSpecifications: [TagSpecification]? = nil, vpcId: String? = nil) {
             self.dryRun = dryRun
             self.peerOwnerId = peerOwnerId
             self.peerRegion = peerRegion
             self.peerVpcId = peerVpcId
+            self.requesterPeeringConnectionOptions = requesterPeeringConnectionOptions
             self.tagSpecifications = tagSpecifications
             self.vpcId = vpcId
         }
@@ -19689,6 +21185,7 @@ extension EC2 {
             case peerOwnerId = "peerOwnerId"
             case peerRegion = "PeerRegion"
             case peerVpcId = "peerVpcId"
+            case requesterPeeringConnectionOptions = "RequesterPeeringConnectionOptions"
             case tagSpecifications = "TagSpecification"
             case vpcId = "vpcId"
         }
@@ -19865,6 +21362,10 @@ extension EC2 {
             self.type = type
             self.vpnConcentratorId = vpnConcentratorId
             self.vpnGatewayId = vpnGatewayId
+        }
+
+        public func validate(name: String) throws {
+            try self.options?.validate(name: "\(name).options")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -21642,6 +23143,38 @@ extension EC2 {
         }
     }
 
+    public struct DeleteMetricCategoryRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the metric category.
+        public let metricCategoryId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, metricCategoryId: String? = nil) {
+            self.dryRun = dryRun
+            self.metricCategoryId = metricCategoryId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case metricCategoryId = "MetricCategoryId"
+        }
+    }
+
+    public struct DeleteMetricCategoryResult: AWSDecodableShape {
+        /// The ID of the metric category that was deleted.
+        public let metricCategoryId: String?
+
+        @inlinable
+        public init(metricCategoryId: String? = nil) {
+            self.metricCategoryId = metricCategoryId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metricCategoryId = "metricCategoryId"
+        }
+    }
+
     public struct DeleteNatGatewayRequest: AWSEncodableShape {
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
@@ -21897,6 +23430,60 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case dryRun = "dryRun"
             case networkInterfaceId = "networkInterfaceId"
+        }
+    }
+
+    public struct DeleteNetworkingFlexCostAllocationPoliciesRequest: AWSEncodableShape {
+        public struct _FcaPolicyIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The IDs of the flex cost allocation policies to delete. You can specify up to 50 policy IDs. This parameter is required.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyIdsEncoding, String>>
+        public var fcaPolicyIds: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, fcaPolicyIds: [String]? = nil) {
+            self.dryRun = dryRun
+            self.fcaPolicyIds = fcaPolicyIds
+        }
+
+        public func validate(name: String) throws {
+            try self.fcaPolicyIds?.forEach {
+                try validate($0, name: "fcaPolicyIds[]", parent: name, max: 22)
+                try validate($0, name: "fcaPolicyIds[]", parent: name, min: 22)
+                try validate($0, name: "fcaPolicyIds[]", parent: name, pattern: "^fcap-[a-f0-9]{17}$")
+            }
+            try self.validate(self.fcaPolicyIds, name: "fcaPolicyIds", parent: name, max: 50)
+            try self.validate(self.fcaPolicyIds, name: "fcaPolicyIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case fcaPolicyIds = "FcaPolicyIds"
+        }
+    }
+
+    public struct DeleteNetworkingFlexCostAllocationPoliciesResult: AWSDecodableShape {
+        public struct _FailedEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _SuccessfulEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the policies that could not be deleted.
+        @OptionalCustomCoding<EC2ArrayCoder<_FailedEncoding, FlexCostAllocationOperationFailure>>
+        public var failed: [FlexCostAllocationOperationFailure]?
+        /// The IDs of the policies that were successfully deleted.
+        @OptionalCustomCoding<EC2ArrayCoder<_SuccessfulEncoding, String>>
+        public var successful: [String]?
+
+        @inlinable
+        public init(failed: [FlexCostAllocationOperationFailure]? = nil, successful: [String]? = nil) {
+            self.failed = failed
+            self.successful = successful
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failed = "failed"
+            case successful = "successful"
         }
     }
 
@@ -22162,6 +23749,128 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case dryRun = "dryRun"
             case routeTableId = "routeTableId"
+        }
+    }
+
+    public struct DeleteSecondaryNetworkAclAssociationRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the secondary network ACL association.
+        public let secondaryNetworkAclAssociationId: String?
+
+        @inlinable
+        public init(clientToken: String? = DeleteSecondaryNetworkAclAssociationRequest.idempotencyToken(), dryRun: Bool? = nil, secondaryNetworkAclAssociationId: String? = nil) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.secondaryNetworkAclAssociationId = secondaryNetworkAclAssociationId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case secondaryNetworkAclAssociationId = "SecondaryNetworkAclAssociationId"
+        }
+    }
+
+    public struct DeleteSecondaryNetworkAclAssociationResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the secondary network ACL association.
+        public let secondaryNetworkAclAssociation: SecondaryNetworkAclAssociation?
+
+        @inlinable
+        public init(clientToken: String? = nil, secondaryNetworkAclAssociation: SecondaryNetworkAclAssociation? = nil) {
+            self.clientToken = clientToken
+            self.secondaryNetworkAclAssociation = secondaryNetworkAclAssociation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case secondaryNetworkAclAssociation = "secondaryNetworkAclAssociation"
+        }
+    }
+
+    public struct DeleteSecondaryNetworkAclEntriesRequest: AWSEncodableShape {
+        public struct _EntriesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The entries to delete. Each entry must exist in the secondary network ACL.
+        @OptionalCustomCoding<EC2ArrayCoder<_EntriesEncoding, SecondaryNetworkAclEntryKeyRequest>>
+        public var entries: [SecondaryNetworkAclEntryKeyRequest]?
+        /// The ID of the secondary network ACL.
+        public let secondaryNetworkAclId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, entries: [SecondaryNetworkAclEntryKeyRequest]? = nil, secondaryNetworkAclId: String? = nil) {
+            self.dryRun = dryRun
+            self.entries = entries
+            self.secondaryNetworkAclId = secondaryNetworkAclId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case entries = "Entry"
+            case secondaryNetworkAclId = "SecondaryNetworkAclId"
+        }
+    }
+
+    public struct DeleteSecondaryNetworkAclEntriesResult: AWSDecodableShape {
+        public struct _SecondaryNetworkAclEntriesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the entries that were deleted.
+        @OptionalCustomCoding<EC2ArrayCoder<_SecondaryNetworkAclEntriesEncoding, SecondaryNetworkAclEntry>>
+        public var secondaryNetworkAclEntries: [SecondaryNetworkAclEntry]?
+
+        @inlinable
+        public init(secondaryNetworkAclEntries: [SecondaryNetworkAclEntry]? = nil) {
+            self.secondaryNetworkAclEntries = secondaryNetworkAclEntries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case secondaryNetworkAclEntries = "secondaryNetworkAclEntrySet"
+        }
+    }
+
+    public struct DeleteSecondaryNetworkAclRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the secondary network ACL.
+        public let secondaryNetworkAclId: String?
+
+        @inlinable
+        public init(clientToken: String? = DeleteSecondaryNetworkAclRequest.idempotencyToken(), dryRun: Bool? = nil, secondaryNetworkAclId: String? = nil) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.secondaryNetworkAclId = secondaryNetworkAclId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case secondaryNetworkAclId = "SecondaryNetworkAclId"
+        }
+    }
+
+    public struct DeleteSecondaryNetworkAclResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the secondary network ACL.
+        public let secondaryNetworkAcl: SecondaryNetworkAcl?
+
+        @inlinable
+        public init(clientToken: String? = nil, secondaryNetworkAcl: SecondaryNetworkAcl? = nil) {
+            self.clientToken = clientToken
+            self.secondaryNetworkAcl = secondaryNetworkAcl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case secondaryNetworkAcl = "secondaryNetworkAcl"
         }
     }
 
@@ -22735,6 +24444,38 @@ extension EC2 {
         }
     }
 
+    public struct DeleteTransitGatewayNetworkFunctionAttachmentRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the network function attachment.
+        public let transitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, transitGatewayAttachmentId: String? = nil) {
+            self.dryRun = dryRun
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case transitGatewayAttachmentId = "TransitGatewayAttachmentId"
+        }
+    }
+
+    public struct DeleteTransitGatewayNetworkFunctionAttachmentResult: AWSDecodableShape {
+        /// Information about the deleted network function attachment.
+        public let transitGatewayNetworkFunctionAttachment: TransitGatewayNetworkFunctionAttachment?
+
+        @inlinable
+        public init(transitGatewayNetworkFunctionAttachment: TransitGatewayNetworkFunctionAttachment? = nil) {
+            self.transitGatewayNetworkFunctionAttachment = transitGatewayNetworkFunctionAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case transitGatewayNetworkFunctionAttachment = "transitGatewayNetworkFunctionAttachment"
+        }
+    }
+
     public struct DeleteTransitGatewayPeeringAttachmentRequest: AWSEncodableShape {
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
@@ -23176,6 +24917,254 @@ extension EC2 {
 
         private enum CodingKeys: String, CodingKey {
             case verifiedAccessTrustProvider = "verifiedAccessTrustProvider"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The IPv4 CIDR block of the allowed advertisement. You must specify either Ipv4CidrBlock or Ipv6CidrBlock, but not both.
+        public let ipv4CidrBlock: String?
+        /// The IPv6 CIDR block of the allowed advertisement. You must specify either Ipv4CidrBlock or Ipv6CidrBlock, but not both.
+        public let ipv6CidrBlock: String?
+        /// The ID of the virtual edge network gateway.
+        public let virtualEdgeNetworkGatewayId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, ipv4CidrBlock: String? = nil, ipv6CidrBlock: String? = nil, virtualEdgeNetworkGatewayId: String? = nil) {
+            self.dryRun = dryRun
+            self.ipv4CidrBlock = ipv4CidrBlock
+            self.ipv6CidrBlock = ipv6CidrBlock
+            self.virtualEdgeNetworkGatewayId = virtualEdgeNetworkGatewayId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case ipv4CidrBlock = "Ipv4CidrBlock"
+            case ipv6CidrBlock = "Ipv6CidrBlock"
+            case virtualEdgeNetworkGatewayId = "VirtualEdgeNetworkGatewayId"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult: AWSDecodableShape {
+        /// Information about the allowed advertisement.
+        public let virtualEdgeNetworkGatewayAllowedAdvertisement: VirtualEdgeNetworkGatewayAllowedAdvertisement?
+
+        @inlinable
+        public init(virtualEdgeNetworkGatewayAllowedAdvertisement: VirtualEdgeNetworkGatewayAllowedAdvertisement? = nil) {
+            self.virtualEdgeNetworkGatewayAllowedAdvertisement = virtualEdgeNetworkGatewayAllowedAdvertisement
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case virtualEdgeNetworkGatewayAllowedAdvertisement = "virtualEdgeNetworkGatewayAllowedAdvertisement"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the virtual edge network gateway.
+        public let virtualEdgeNetworkGatewayId: String?
+
+        @inlinable
+        public init(clientToken: String? = DeleteVirtualEdgeNetworkGatewayRequest.idempotencyToken(), dryRun: Bool? = nil, virtualEdgeNetworkGatewayId: String? = nil) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.virtualEdgeNetworkGatewayId = virtualEdgeNetworkGatewayId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case virtualEdgeNetworkGatewayId = "VirtualEdgeNetworkGatewayId"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the virtual edge network gateway.
+        public let virtualEdgeNetworkGateway: VirtualEdgeNetworkGateway?
+
+        @inlinable
+        public init(clientToken: String? = nil, virtualEdgeNetworkGateway: VirtualEdgeNetworkGateway? = nil) {
+            self.clientToken = clientToken
+            self.virtualEdgeNetworkGateway = virtualEdgeNetworkGateway
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case virtualEdgeNetworkGateway = "virtualEdgeNetworkGateway"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the virtual edge network gateway route table association.
+        public let virtualEdgeNetworkGatewayRouteTableAssociationId: String?
+
+        @inlinable
+        public init(clientToken: String? = DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest.idempotencyToken(), dryRun: Bool? = nil, virtualEdgeNetworkGatewayRouteTableAssociationId: String? = nil) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.virtualEdgeNetworkGatewayRouteTableAssociationId = virtualEdgeNetworkGatewayRouteTableAssociationId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case virtualEdgeNetworkGatewayRouteTableAssociationId = "VirtualEdgeNetworkGatewayRouteTableAssociationId"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the virtual edge network gateway route table association.
+        public let virtualEdgeNetworkGatewayRouteTableAssociation: VirtualEdgeNetworkGatewayRouteTableAssociation?
+
+        @inlinable
+        public init(clientToken: String? = nil, virtualEdgeNetworkGatewayRouteTableAssociation: VirtualEdgeNetworkGatewayRouteTableAssociation? = nil) {
+            self.clientToken = clientToken
+            self.virtualEdgeNetworkGatewayRouteTableAssociation = virtualEdgeNetworkGatewayRouteTableAssociation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case virtualEdgeNetworkGatewayRouteTableAssociation = "virtualEdgeNetworkGatewayRouteTableAssociation"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayRouteTableRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTableId: String?
+
+        @inlinable
+        public init(clientToken: String? = DeleteVirtualEdgeNetworkGatewayRouteTableRequest.idempotencyToken(), dryRun: Bool? = nil, virtualEdgeNetworkGatewayRouteTableId: String? = nil) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.virtualEdgeNetworkGatewayRouteTableId = virtualEdgeNetworkGatewayRouteTableId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case virtualEdgeNetworkGatewayRouteTableId = "VirtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayRouteTableResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTable: VirtualEdgeNetworkGatewayRouteTable?
+
+        @inlinable
+        public init(clientToken: String? = nil, virtualEdgeNetworkGatewayRouteTable: VirtualEdgeNetworkGatewayRouteTable? = nil) {
+            self.clientToken = clientToken
+            self.virtualEdgeNetworkGatewayRouteTable = virtualEdgeNetworkGatewayRouteTable
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case virtualEdgeNetworkGatewayRouteTable = "virtualEdgeNetworkGatewayRouteTable"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayRoutesRequest: AWSEncodableShape {
+        public struct _Ipv4DestinationCidrBlocksEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _Ipv6DestinationCidrBlocksEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The IPv4 destination CIDR blocks of the routes to delete. You must specify either Ipv4DestinationCidrBlocks or Ipv6DestinationCidrBlocks, but not both.
+        @OptionalCustomCoding<EC2ArrayCoder<_Ipv4DestinationCidrBlocksEncoding, String>>
+        public var ipv4DestinationCidrBlocks: [String]?
+        /// The IPv6 destination CIDR blocks of the routes to delete. You must specify either Ipv4DestinationCidrBlocks or Ipv6DestinationCidrBlocks, but not both.
+        @OptionalCustomCoding<EC2ArrayCoder<_Ipv6DestinationCidrBlocksEncoding, String>>
+        public var ipv6DestinationCidrBlocks: [String]?
+        /// The ID of the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTableId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, ipv4DestinationCidrBlocks: [String]? = nil, ipv6DestinationCidrBlocks: [String]? = nil, virtualEdgeNetworkGatewayRouteTableId: String? = nil) {
+            self.dryRun = dryRun
+            self.ipv4DestinationCidrBlocks = ipv4DestinationCidrBlocks
+            self.ipv6DestinationCidrBlocks = ipv6DestinationCidrBlocks
+            self.virtualEdgeNetworkGatewayRouteTableId = virtualEdgeNetworkGatewayRouteTableId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case ipv4DestinationCidrBlocks = "Ipv4DestinationCidrBlock"
+            case ipv6DestinationCidrBlocks = "Ipv6DestinationCidrBlock"
+            case virtualEdgeNetworkGatewayRouteTableId = "VirtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkGatewayRoutesResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkGatewayRoutesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the routes that were deleted.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayRoutesEncoding, VirtualEdgeNetworkGatewayRoute>>
+        public var virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRoute]?
+
+        @inlinable
+        public init(virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRoute]? = nil) {
+            self.virtualEdgeNetworkGatewayRoutes = virtualEdgeNetworkGatewayRoutes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case virtualEdgeNetworkGatewayRoutes = "virtualEdgeNetworkGatewayRouteSet"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkRouteServerPeerRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the route server peer.
+        public let virtualEdgeNetworkRouteServerPeerId: String?
+
+        @inlinable
+        public init(clientToken: String? = DeleteVirtualEdgeNetworkRouteServerPeerRequest.idempotencyToken(), dryRun: Bool? = nil, virtualEdgeNetworkRouteServerPeerId: String? = nil) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.virtualEdgeNetworkRouteServerPeerId = virtualEdgeNetworkRouteServerPeerId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case virtualEdgeNetworkRouteServerPeerId = "VirtualEdgeNetworkRouteServerPeerId"
+        }
+    }
+
+    public struct DeleteVirtualEdgeNetworkRouteServerPeerResult: AWSDecodableShape {
+        /// Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.
+        public let clientToken: String?
+        /// Information about the route server peer.
+        public let virtualEdgeNetworkRouteServerPeer: VirtualEdgeNetworkRouteServerPeer?
+
+        @inlinable
+        public init(clientToken: String? = nil, virtualEdgeNetworkRouteServerPeer: VirtualEdgeNetworkRouteServerPeer? = nil) {
+            self.clientToken = clientToken
+            self.virtualEdgeNetworkRouteServerPeer = virtualEdgeNetworkRouteServerPeer
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case virtualEdgeNetworkRouteServerPeer = "virtualEdgeNetworkRouteServerPeer"
         }
     }
 
@@ -24663,6 +26652,8 @@ extension EC2 {
     }
 
     public struct DescribeCapacityBlockOfferingsRequest: AWSEncodableShape {
+        public struct _InstanceTypePreferencesEncoding: ArrayCoderProperties { public static let member = "item" }
+
         /// 			Include all Availability Zones and Local Zones, regardless of your opt-in status.
         /// 			If you do not use this parameter, the results include available offerings from all
         /// 			Availability Zones in the Amazon Web Services Region and Local Zones you are opted into.
@@ -24680,6 +26671,11 @@ extension EC2 {
         public let instanceCount: Int?
         /// The type of instance for which the Capacity Block offering reserves capacity.
         public let instanceType: String?
+        /// List of instance type preferences for the Capacity Block offering search. Accepts one
+        /// 			or more instance type names. Either this or the legacy InstanceType parameter is
+        /// 			required.
+        @OptionalCustomCoding<EC2ArrayCoder<_InstanceTypePreferencesEncoding, CapacityBlockInstanceTypePreference>>
+        public var instanceTypePreferences: [CapacityBlockInstanceTypePreference]?
         /// The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,  see Pagination.
         public let maxResults: Int?
         /// The token to use to retrieve the next page of results.
@@ -24692,13 +26688,14 @@ extension EC2 {
         public let ultraserverType: String?
 
         @inlinable
-        public init(allAvailabilityZones: Bool? = nil, capacityDurationHours: Int? = nil, dryRun: Bool? = nil, endDateRange: Date? = nil, instanceCount: Int? = nil, instanceType: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, startDateRange: Date? = nil, ultraserverCount: Int? = nil, ultraserverType: String? = nil) {
+        public init(allAvailabilityZones: Bool? = nil, capacityDurationHours: Int? = nil, dryRun: Bool? = nil, endDateRange: Date? = nil, instanceCount: Int? = nil, instanceType: String? = nil, instanceTypePreferences: [CapacityBlockInstanceTypePreference]? = nil, maxResults: Int? = nil, nextToken: String? = nil, startDateRange: Date? = nil, ultraserverCount: Int? = nil, ultraserverType: String? = nil) {
             self.allAvailabilityZones = allAvailabilityZones
             self.capacityDurationHours = capacityDurationHours
             self.dryRun = dryRun
             self.endDateRange = endDateRange
             self.instanceCount = instanceCount
             self.instanceType = instanceType
+            self.instanceTypePreferences = instanceTypePreferences
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.startDateRange = startDateRange
@@ -24707,6 +26704,7 @@ extension EC2 {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.instanceTypePreferences, name: "instanceTypePreferences", parent: name, max: 10)
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
@@ -24718,6 +26716,7 @@ extension EC2 {
             case endDateRange = "EndDateRange"
             case instanceCount = "InstanceCount"
             case instanceType = "InstanceType"
+            case instanceTypePreferences = "InstanceTypePreference"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
             case startDateRange = "StartDateRange"
@@ -27301,7 +29300,7 @@ extension EC2 {
         /// 			and provides an error response. If you have the required permissions, the error response is
         /// 			DryRunOperation. Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
-        /// The filters.    account-id - A 12-digit Amazon Web Services account ID.    creation-time - The time when the report was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2025-11-29T11:04:43.305Z. You can use a wildcard (*), for example, 2025-11-29T*, which matches an entire day.    resource-type - The resource type (ec2:Instance | ec2:LaunchTemplate).
+        /// The filters.    account-id - A 12-digit Amazon Web Services account ID.    creation-time - The time when the report was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2025-11-29T11:04:43.305Z. You can use a wildcard (*), for example, 2025-11-29T*, which matches an entire day.    resource-type - The resource type (ec2:Instance | ec2:LaunchTemplate | imagebuilder:ImageRecipe | imagebuilder:ContainerRecipe).
         @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
         public var filters: [Filter]?
         /// The IDs of the images for filtering the report entries. If specified, only report entries containing these images are returned.
@@ -27445,7 +29444,7 @@ extension EC2 {
         /// Scopes the images by users with explicit launch permissions. Specify an Amazon Web Services account ID, self (the sender of the request), or all (public AMIs).   If you specify an Amazon Web Services account ID that is not your own, only AMIs shared with that specific Amazon Web Services account ID are returned. However, AMIs that are shared with the account’s organization or organizational unit (OU) are not returned.   If you specify self or your own Amazon Web Services account ID, AMIs shared with your account are returned. In addition, AMIs that are shared with the organization or OU of which you are member are also returned.    If you specify all, all public AMIs are returned.
         @OptionalCustomCoding<EC2ArrayCoder<_ExecutableUsersEncoding, String>>
         public var executableUsers: [String]?
-        /// The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | gp2 | gp3 | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
+        /// The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | gp2 | gp3 | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    scan-result.critical-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a critical severity finding on the AMI.    scan-result.finding-scan-date - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.    scan-result.high-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a high severity finding on the AMI.    scan-result.highest-finding-severity-label - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels:    informational - CVSS score of 0.    low - CVSS score of 0.1 to 3.9.    medium - CVSS score of 4.0 to 6.9.    high - CVSS score of 7.0 to 8.9.    critical - CVSS score of 9.0 to 10.0.      scan-result.informational-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an informational severity finding on the AMI.    scan-result.low-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a low severity finding on the AMI.    scan-result.medium-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a medium severity finding on the AMI.    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
         @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
         public var filters: [Filter]?
         /// The image IDs. Default: Describes all images available to you.
@@ -28510,7 +30509,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -28571,7 +30570,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -28632,7 +30631,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -28754,7 +30753,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -28818,7 +30817,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -28880,7 +30879,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -28941,7 +30940,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -29002,7 +31001,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -29063,7 +31062,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -29124,7 +31123,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -30050,6 +32049,67 @@ extension EC2 {
         }
     }
 
+    public struct DescribeMetricCategoriesRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+        public struct _MetricCategoryIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters.    metric-name - The name of a metric in the metric category.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see Pagination. Valid range: 5 - 100.
+        public let maxResults: Int?
+        /// The IDs of the metric categories. If you specify IDs, you can't specify MaxResults or NextToken.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricCategoryIdsEncoding, String>>
+        public var metricCategoryIds: [String]?
+        /// The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, metricCategoryIds: [String]? = nil, nextToken: String? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.metricCategoryIds = metricCategoryIds
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case metricCategoryIds = "MetricCategoryId"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct DescribeMetricCategoriesResult: AWSDecodableShape {
+        public struct _MetricCategoriesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the metric categories.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricCategoriesEncoding, MetricCategory>>
+        public var metricCategories: [MetricCategory]?
+        /// The token to include in another request to get the next page of items. This value is null when there are no more items to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(metricCategories: [MetricCategory]? = nil, nextToken: String? = nil) {
+            self.metricCategories = metricCategories
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metricCategories = "metricCategorySet"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct DescribeMovingAddressesRequest: AWSEncodableShape {
         public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
         public struct _PublicIpsEncoding: ArrayCoderProperties { public static let member = "item" }
@@ -30682,6 +32742,142 @@ extension EC2 {
 
         private enum CodingKeys: String, CodingKey {
             case networkInterfaces = "networkInterfaceSet"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct DescribeNetworkingFlexCostAllocationPoliciesRequest: AWSEncodableShape {
+        public struct _FcaPolicyIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The IDs of the flex cost allocation policies to describe.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyIdsEncoding, String>>
+        public var fcaPolicyIds: [String]?
+        /// The filters.    fca-policy-id - The ID of the policy.    managed-by - The entity that manages the policy (account | declarative-policy).    network-resource-type - The type of network resource that the policy applies to (natgw | ec2 | pcx).    showback-enabled - Indicates whether showback reporting is enabled for the policy (true | false).
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return in a single call. The range is 5 to 1000. To retrieve the remaining results, make another call with the returned nextToken value. Default: 100
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, fcaPolicyIds: [String]? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.dryRun = dryRun
+            self.fcaPolicyIds = fcaPolicyIds
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.fcaPolicyIds?.forEach {
+                try validate($0, name: "fcaPolicyIds[]", parent: name, max: 22)
+                try validate($0, name: "fcaPolicyIds[]", parent: name, min: 22)
+                try validate($0, name: "fcaPolicyIds[]", parent: name, pattern: "^fcap-[a-f0-9]{17}$")
+            }
+            try self.validate(self.fcaPolicyIds, name: "fcaPolicyIds", parent: name, max: 1000)
+            try self.validate(self.fcaPolicyIds, name: "fcaPolicyIds", parent: name, min: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case fcaPolicyIds = "FcaPolicyIds"
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct DescribeNetworkingFlexCostAllocationPoliciesResult: AWSDecodableShape {
+        public struct _FlexCostAllocationPoliciesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the flex cost allocation policies.
+        @OptionalCustomCoding<EC2ArrayCoder<_FlexCostAllocationPoliciesEncoding, FlexCostAllocationPolicyDescription>>
+        public var flexCostAllocationPolicies: [FlexCostAllocationPolicyDescription]?
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(flexCostAllocationPolicies: [FlexCostAllocationPolicyDescription]? = nil, nextToken: String? = nil) {
+            self.flexCostAllocationPolicies = flexCostAllocationPolicies
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case flexCostAllocationPolicies = "flexCostAllocationPolicies"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest: AWSEncodableShape {
+        public struct _FcaPolicyAssociationIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The IDs of the policy associations to describe.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyAssociationIdsEncoding, String>>
+        public var fcaPolicyAssociationIds: [String]?
+        /// The filters.    fca-policy-id - The ID of the policy.    managed-by - The entity that manages the association (account | declarative-policy).    resource-id - The ID of the associated network resource.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return in a single call. The range is 5 to 1000. To retrieve the remaining results, make another call with the returned nextToken value. Default: 100
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, fcaPolicyAssociationIds: [String]? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.dryRun = dryRun
+            self.fcaPolicyAssociationIds = fcaPolicyAssociationIds
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.fcaPolicyAssociationIds?.forEach {
+                try validate($0, name: "fcaPolicyAssociationIds[]", parent: name, max: 27)
+                try validate($0, name: "fcaPolicyAssociationIds[]", parent: name, min: 27)
+                try validate($0, name: "fcaPolicyAssociationIds[]", parent: name, pattern: "^fcapassoc-[a-f0-9]{17}$")
+            }
+            try self.validate(self.fcaPolicyAssociationIds, name: "fcaPolicyAssociationIds", parent: name, max: 1000)
+            try self.validate(self.fcaPolicyAssociationIds, name: "fcaPolicyAssociationIds", parent: name, min: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case fcaPolicyAssociationIds = "FcaPolicyAssociationIds"
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct DescribeNetworkingFlexCostAllocationPolicyAssociationsResult: AWSDecodableShape {
+        public struct _FcaPolicyAssociationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the policy associations.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyAssociationsEncoding, FlexCostAllocationPolicyAssociationDescription>>
+        public var fcaPolicyAssociations: [FlexCostAllocationPolicyAssociationDescription]?
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(fcaPolicyAssociations: [FlexCostAllocationPolicyAssociationDescription]? = nil, nextToken: String? = nil) {
+            self.fcaPolicyAssociations = fcaPolicyAssociations
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fcaPolicyAssociations = "fcaPolicyAssociations"
             case nextToken = "nextToken"
         }
     }
@@ -31702,7 +33898,7 @@ extension EC2 {
 
         /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
-        /// The filters.    attachment.attachment-id - The ID of the secondary interface attachment.    attachment.instance-id - The ID of the instance to which the secondary interface is attached.    attachment.instance-owner-id - The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.    attachment.status - The attachment status (attaching | attached | detaching | detached).    private-ipv4-addresses.private-ip-address - The private IPv4 address associated with the secondary interface.    owner-id - The ID of the Amazon Web Services account that owns the secondary interface.    secondary-interface-arn - The ARN of the secondary interface.    secondary-interface-id - The ID of the secondary interface.    secondary-interface-type - The type of secondary interface (secondary).    secondary-network-id - The ID of the secondary network.    secondary-network-type - The type of the secondary network (rdma).    secondary-subnet-id - The ID of the secondary subnet.    status - The status of the secondary interface (available | in-use).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+        /// The filters. The following are the possible values:    attachment.attachment-id – The ID of the secondary interface attachment.    attachment.ena-queue-count – The number of ENA queues for the secondary interface.    attachment.instance-id – The ID of the instance to which the secondary interface is attached.    attachment.instance-owner-id – The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.    attachment.status – The attachment status (attaching | attached | detaching | detached).    ipv6-addresses.ipv6-address – An IPv6 address associated with the secondary interface.    private-ipv4-addresses.private-ip-address – The private IPv4 address associated with the secondary interface.    owner-id – The ID of the Amazon Web Services account that owns the secondary interface.    secondary-interface-arn – The ARN of the secondary interface.    secondary-interface-id – The ID of the secondary interface.    secondary-interface-type – The type of secondary interface (secondary).    secondary-network-id – The ID of the secondary network.    secondary-network-type – The type of the secondary network (rdma | virtual-edge).    secondary-subnet-id – The ID of the secondary subnet.    status – The status of the secondary interface (available | in-use).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    vlan-mode – The VLAN mode of the secondary interface (access).
         @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
         public var filters: [Filter]?
         /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
@@ -31757,13 +33953,190 @@ extension EC2 {
         }
     }
 
+    public struct DescribeSecondaryNetworkAclAssociationsRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+        public struct _SecondaryNetworkAclAssociationIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-network-acl-association-arn – The ARN of the association.    secondary-network-acl-association-id – The ID of the association.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The IDs of the secondary network ACL associations.
+        @OptionalCustomCoding<EC2ArrayCoder<_SecondaryNetworkAclAssociationIdsEncoding, String>>
+        public var secondaryNetworkAclAssociationIds: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, secondaryNetworkAclAssociationIds: [String]? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.secondaryNetworkAclAssociationIds = secondaryNetworkAclAssociationIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case secondaryNetworkAclAssociationIds = "SecondaryNetworkAclAssociationId"
+        }
+    }
+
+    public struct DescribeSecondaryNetworkAclAssociationsResult: AWSDecodableShape {
+        public struct _SecondaryNetworkAclAssociationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the secondary network ACL associations.
+        @OptionalCustomCoding<EC2ArrayCoder<_SecondaryNetworkAclAssociationsEncoding, SecondaryNetworkAclAssociation>>
+        public var secondaryNetworkAclAssociations: [SecondaryNetworkAclAssociation]?
+
+        @inlinable
+        public init(nextToken: String? = nil, secondaryNetworkAclAssociations: [SecondaryNetworkAclAssociation]? = nil) {
+            self.nextToken = nextToken
+            self.secondaryNetworkAclAssociations = secondaryNetworkAclAssociations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case secondaryNetworkAclAssociations = "secondaryNetworkAclAssociationSet"
+        }
+    }
+
+    public struct DescribeSecondaryNetworkAclEntriesRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    action – The action for the entry (allow | deny).    direction – The direction of traffic for the entry (ingress | egress).    ipv4-cidr-block – The IPv4 CIDR block of the entry.    ipv6-cidr-block – The IPv6 CIDR block of the entry.    owner-id – The ID of the Amazon Web Services account that owns the secondary network ACL.    port-range.from – The first port in the port range of the entry.    port-range.to – The last port in the port range of the entry.    protocol – The protocol number of the entry.    rule-number – The rule number of the entry.    secondary-network-acl-id – The ID of the secondary network ACL.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct DescribeSecondaryNetworkAclEntriesResult: AWSDecodableShape {
+        public struct _SecondaryNetworkAclEntriesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the secondary network ACL entries.
+        @OptionalCustomCoding<EC2ArrayCoder<_SecondaryNetworkAclEntriesEncoding, SecondaryNetworkAclEntry>>
+        public var secondaryNetworkAclEntries: [SecondaryNetworkAclEntry]?
+
+        @inlinable
+        public init(nextToken: String? = nil, secondaryNetworkAclEntries: [SecondaryNetworkAclEntry]? = nil) {
+            self.nextToken = nextToken
+            self.secondaryNetworkAclEntries = secondaryNetworkAclEntries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case secondaryNetworkAclEntries = "secondaryNetworkAclEntrySet"
+        }
+    }
+
+    public struct DescribeSecondaryNetworkAclsRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+        public struct _SecondaryNetworkAclIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    address-type – The address family of the secondary network ACL (ipv4 | ipv6).    owner-id – The ID of the Amazon Web Services account that owns the secondary network ACL.    secondary-network-acl-arn – The ARN of the secondary network ACL.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-network-id – The ID of the secondary network.    state – The state of the secondary network ACL (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The IDs of the secondary network ACLs.
+        @OptionalCustomCoding<EC2ArrayCoder<_SecondaryNetworkAclIdsEncoding, String>>
+        public var secondaryNetworkAclIds: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, secondaryNetworkAclIds: [String]? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.secondaryNetworkAclIds = secondaryNetworkAclIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case secondaryNetworkAclIds = "SecondaryNetworkAclId"
+        }
+    }
+
+    public struct DescribeSecondaryNetworkAclsResult: AWSDecodableShape {
+        public struct _SecondaryNetworkAclsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the secondary network ACLs.
+        @OptionalCustomCoding<EC2ArrayCoder<_SecondaryNetworkAclsEncoding, SecondaryNetworkAcl>>
+        public var secondaryNetworkAcls: [SecondaryNetworkAcl]?
+
+        @inlinable
+        public init(nextToken: String? = nil, secondaryNetworkAcls: [SecondaryNetworkAcl]? = nil) {
+            self.nextToken = nextToken
+            self.secondaryNetworkAcls = secondaryNetworkAcls
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case secondaryNetworkAcls = "secondaryNetworkAclSet"
+        }
+    }
+
     public struct DescribeSecondaryNetworksRequest: AWSEncodableShape {
         public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
         public struct _SecondaryNetworkIdsEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
-        /// The filters. The following are the possible values:    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary network.    owner-id - The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id - The ID of the secondary network.    secondary-network-arn - The ARN of the secondary network.    state - The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of the secondary network (rdma).
+        /// The filters. The following are the possible values:    availability-zone – The Availability Zone of the secondary network.    availability-zone-id – The ID of the Availability Zone of the secondary network.    default-native-vlan – The default native VLAN ID of the secondary network.    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary network.    owner-id – The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id – The ID of the secondary network.    secondary-network-arn – The ARN of the secondary network.    state – The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type – The type of the secondary network (rdma | virtual-edge).    vlan-mode – The VLAN mode of the secondary network (access).
         @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
         public var filters: [Filter]?
         /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
@@ -31824,7 +34197,7 @@ extension EC2 {
 
         /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
-        /// The filters.    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary subnet.    owner-id - The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id - The ID of the secondary network.    secondary-network-type - The type of the secondary network (rdma).    secondary-subnet-id - The ID of the secondary subnet.    secondary-subnet-arn - The ARN of the secondary subnet.    state - The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+        /// The filters. The following are the possible values:    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.association-id – The association ID for an IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.ipv6-cidr-block – An IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.state – The state of an IPv6 CIDR block associated with the secondary subnet.    owner-id – The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id – The ID of the secondary network.    secondary-network-type – The type of the secondary network (rdma | virtual-edge).    secondary-subnet-id – The ID of the secondary subnet.    secondary-subnet-arn – The ARN of the secondary subnet.    state – The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
         @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
         public var filters: [Filter]?
         /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
@@ -33470,6 +35843,68 @@ extension EC2 {
         }
     }
 
+    public struct DescribeTransitGatewayNetworkFunctionAttachmentsRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+        public struct _TransitGatewayAttachmentIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// One or more filters. The possible values are:    service-name - The name of the Gateway Load Balancer endpoint service.    state - The state of the attachment. Valid values are available | deleted | deleting | failed | failing | modifying | pendingAcceptance | pending | rollingBack | rejected | rejecting.    transit-gateway-attachment-id - The ID of the attachment.    transit-gateway-id - The ID of the transit gateway.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call.
+        /// 	To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The IDs of the network function attachments.
+        @OptionalCustomCoding<EC2ArrayCoder<_TransitGatewayAttachmentIdsEncoding, String>>
+        public var transitGatewayAttachmentIds: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, transitGatewayAttachmentIds: [String]? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.transitGatewayAttachmentIds = transitGatewayAttachmentIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case transitGatewayAttachmentIds = "TransitGatewayAttachmentId"
+        }
+    }
+
+    public struct DescribeTransitGatewayNetworkFunctionAttachmentsResult: AWSDecodableShape {
+        public struct _TransitGatewayNetworkFunctionAttachmentsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the network function attachments.
+        @OptionalCustomCoding<EC2ArrayCoder<_TransitGatewayNetworkFunctionAttachmentsEncoding, TransitGatewayNetworkFunctionAttachment>>
+        public var transitGatewayNetworkFunctionAttachments: [TransitGatewayNetworkFunctionAttachment]?
+
+        @inlinable
+        public init(nextToken: String? = nil, transitGatewayNetworkFunctionAttachments: [TransitGatewayNetworkFunctionAttachment]? = nil) {
+            self.nextToken = nextToken
+            self.transitGatewayNetworkFunctionAttachments = transitGatewayNetworkFunctionAttachments
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case transitGatewayNetworkFunctionAttachments = "transitGatewayNetworkFunctionAttachmentSet"
+        }
+    }
+
     public struct DescribeTransitGatewayPeeringAttachmentsRequest: AWSEncodableShape {
         public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
 
@@ -34223,6 +36658,478 @@ extension EC2 {
         }
     }
 
+    public struct DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    ipam-pool-id – The ID of the IPAM pool.    ipv4-cidr-block – The IPv4 CIDR block of the allowed advertisement.    ipv6-cidr-block – The IPv6 CIDR block of the allowed advertisement.    owner-id – The ID of the Amazon Web Services account that owns the allowed advertisement.    state – The state of the allowed advertisement (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    types – A location where the CIDR block can be advertised (internet | aws-global-network).    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkGatewayAllowedAdvertisementsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the allowed advertisements.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayAllowedAdvertisementsEncoding, VirtualEdgeNetworkGatewayAllowedAdvertisement>>
+        public var virtualEdgeNetworkGatewayAllowedAdvertisements: [VirtualEdgeNetworkGatewayAllowedAdvertisement]?
+
+        @inlinable
+        public init(nextToken: String? = nil, virtualEdgeNetworkGatewayAllowedAdvertisements: [VirtualEdgeNetworkGatewayAllowedAdvertisement]? = nil) {
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayAllowedAdvertisements = virtualEdgeNetworkGatewayAllowedAdvertisements
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case virtualEdgeNetworkGatewayAllowedAdvertisements = "virtualEdgeNetworkGatewayAllowedAdvertisementSet"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+        public struct _VirtualEdgeNetworkGatewayRouteTableAssociationIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    bgp-options.route-filter.max-prefix-length – The maximum prefix length in the route filter of the association.    bgp-options.route-propagation-enabled – Indicates whether route propagation is enabled for the association (true | false).    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-route-table-association-arn – The ARN of the association.    virtual-edge-network-gateway-route-table-association-id – The ID of the association.    virtual-edge-network-gateway-route-table-id – The ID of the virtual edge network gateway route table.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The IDs of the virtual edge network gateway route table associations.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayRouteTableAssociationIdsEncoding, String>>
+        public var virtualEdgeNetworkGatewayRouteTableAssociationIds: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, virtualEdgeNetworkGatewayRouteTableAssociationIds: [String]? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayRouteTableAssociationIds = virtualEdgeNetworkGatewayRouteTableAssociationIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case virtualEdgeNetworkGatewayRouteTableAssociationIds = "VirtualEdgeNetworkGatewayRouteTableAssociationId"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkGatewayRouteTableAssociationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the virtual edge network gateway route table associations.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayRouteTableAssociationsEncoding, VirtualEdgeNetworkGatewayRouteTableAssociation>>
+        public var virtualEdgeNetworkGatewayRouteTableAssociations: [VirtualEdgeNetworkGatewayRouteTableAssociation]?
+
+        @inlinable
+        public init(nextToken: String? = nil, virtualEdgeNetworkGatewayRouteTableAssociations: [VirtualEdgeNetworkGatewayRouteTableAssociation]? = nil) {
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayRouteTableAssociations = virtualEdgeNetworkGatewayRouteTableAssociations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case virtualEdgeNetworkGatewayRouteTableAssociations = "virtualEdgeNetworkGatewayRouteTableAssociationSet"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    ipv4-destination-cidr-block – The IPv4 destination CIDR block of the route.    ipv6-destination-cidr-block – The IPv6 destination CIDR block of the route.    mtu – The maximum transmission unit (MTU) of the route.    target-type – The target type of the route (blackhole | internet | subnet).    target.ipv4-address – The IPv4 address of a route target.    target.ipv6-address – The IPv6 address of a route target.    target.secondary-interface-id – The ID of the secondary interface of a route target.    target.secondary-subnet-id – The ID of the secondary subnet of a route target.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The ID of the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTableId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, virtualEdgeNetworkGatewayRouteTableId: String? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayRouteTableId = virtualEdgeNetworkGatewayRouteTableId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case virtualEdgeNetworkGatewayRouteTableId = "VirtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRouteTableFibResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkGatewayRoutesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the routes in the FIB.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayRoutesEncoding, VirtualEdgeNetworkGatewayRouteFibEntry>>
+        public var virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRouteFibEntry]?
+
+        @inlinable
+        public init(nextToken: String? = nil, virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRouteFibEntry]? = nil) {
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayRoutes = virtualEdgeNetworkGatewayRoutes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case virtualEdgeNetworkGatewayRoutes = "virtualEdgeNetworkGatewayRouteSet"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    announcement-target – The highest target to which the route is announced (local | aws-global-network | internet).    border-scope – The border scope of the route (region | continental | global).    filtered – Indicates whether the route is filtered out of the FIB (true | false).    filtered-reason – The reason that the route is filtered out of the FIB (another-route-preferred | bogon-or-martian | dampened | internal-error | invalid-prepend-value | invalid-scope-community-value | prefix-length-exceeded | prefix-limit-exceeded | prefix-not-allowed | private-prefix-requires-community | route-propagation-disabled | transit-violation).    internet-scope – The internet scope of the route (city).    ipv4-destination-cidr-block – The IPv4 destination CIDR block of the route.    ipv6-destination-cidr-block – The IPv6 destination CIDR block of the route.    mtu – The maximum transmission unit (MTU) of the route.    origin – The origin of the route (create-virtual-edge-network-gateway-route | route-server-peer-endpoint-1 | route-server-peer-endpoint-2).    prepend-count – The number of AS path prepends for the route.    route-preference – The preference used to choose between routes to the same destination, where a lower value wins.    status – The status of the route (active | mismatch).    target-type – The target type of the route (blackhole | internet | subnet).    target.ipv4-address – The IPv4 address of a route target.    target.ipv6-address – The IPv6 address of a route target.    target.secondary-interface-id – The ID of the secondary interface of a route target.    target.secondary-subnet-id – The ID of the secondary subnet of a route target.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The ID of the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTableId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, virtualEdgeNetworkGatewayRouteTableId: String? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayRouteTableId = virtualEdgeNetworkGatewayRouteTableId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case virtualEdgeNetworkGatewayRouteTableId = "VirtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRouteTableRibResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkGatewayRoutesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the routes in the RIB.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayRoutesEncoding, VirtualEdgeNetworkGatewayRouteRibEntry>>
+        public var virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRouteRibEntry]?
+
+        @inlinable
+        public init(nextToken: String? = nil, virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRouteRibEntry]? = nil) {
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayRoutes = virtualEdgeNetworkGatewayRoutes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case virtualEdgeNetworkGatewayRoutes = "virtualEdgeNetworkGatewayRouteSet"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRouteTablesRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+        public struct _VirtualEdgeNetworkGatewayRouteTableIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the route table.    state – The state of the route table (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.    virtual-edge-network-gateway-route-table-arn – The ARN of the route table.    virtual-edge-network-gateway-route-table-id – The ID of the route table.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The IDs of the virtual edge network gateway route tables.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayRouteTableIdsEncoding, String>>
+        public var virtualEdgeNetworkGatewayRouteTableIds: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, virtualEdgeNetworkGatewayRouteTableIds: [String]? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayRouteTableIds = virtualEdgeNetworkGatewayRouteTableIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case virtualEdgeNetworkGatewayRouteTableIds = "VirtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRouteTablesResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkGatewayRouteTablesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the virtual edge network gateway route tables.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayRouteTablesEncoding, VirtualEdgeNetworkGatewayRouteTable>>
+        public var virtualEdgeNetworkGatewayRouteTables: [VirtualEdgeNetworkGatewayRouteTable]?
+
+        @inlinable
+        public init(nextToken: String? = nil, virtualEdgeNetworkGatewayRouteTables: [VirtualEdgeNetworkGatewayRouteTable]? = nil) {
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayRouteTables = virtualEdgeNetworkGatewayRouteTables
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case virtualEdgeNetworkGatewayRouteTables = "virtualEdgeNetworkGatewayRouteTableSet"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRoutesRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    ipv4-destination-cidr-block – The IPv4 destination CIDR block of the route.    ipv6-destination-cidr-block – The IPv6 destination CIDR block of the route.    mtu – The maximum transmission unit (MTU) of the route (1500 | 8500).    owner-id – The ID of the Amazon Web Services account that owns the route.    reachability-scope – A reachability scope of the route (internet | aws-global-network).    route-preference – The preference used to choose between routes to the same destination, where a lower value wins.    target-type – The target type of the route (blackhole | internet | subnet).    target.ipv4-address – The IPv4 address of a route target.    target.ipv6-address – The IPv6 address of a route target.    target.secondary-interface-id – The ID of the secondary interface of a route target.    target.secondary-subnet-id – The ID of the secondary subnet of a route target.    target.weight – The weight of a route target.    virtual-edge-network-gateway-route-table-id – The ID of the virtual edge network gateway route table.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewayRoutesResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkGatewayRoutesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the routes.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayRoutesEncoding, VirtualEdgeNetworkGatewayRoute>>
+        public var virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRoute]?
+
+        @inlinable
+        public init(nextToken: String? = nil, virtualEdgeNetworkGatewayRoutes: [VirtualEdgeNetworkGatewayRoute]? = nil) {
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayRoutes = virtualEdgeNetworkGatewayRoutes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case virtualEdgeNetworkGatewayRoutes = "virtualEdgeNetworkGatewayRouteSet"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewaysRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+        public struct _VirtualEdgeNetworkGatewayIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the virtual edge network gateway.    secondary-network-id – The ID of the secondary network.    state – The state of the virtual edge network gateway (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-arn – The ARN of the virtual edge network gateway.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The IDs of the virtual edge network gateways.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewayIdsEncoding, String>>
+        public var virtualEdgeNetworkGatewayIds: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, virtualEdgeNetworkGatewayIds: [String]? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGatewayIds = virtualEdgeNetworkGatewayIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case virtualEdgeNetworkGatewayIds = "VirtualEdgeNetworkGatewayId"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkGatewaysResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkGatewaysEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the virtual edge network gateways.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkGatewaysEncoding, VirtualEdgeNetworkGateway>>
+        public var virtualEdgeNetworkGateways: [VirtualEdgeNetworkGateway]?
+
+        @inlinable
+        public init(nextToken: String? = nil, virtualEdgeNetworkGateways: [VirtualEdgeNetworkGateway]? = nil) {
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkGateways = virtualEdgeNetworkGateways
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case virtualEdgeNetworkGateways = "virtualEdgeNetworkGatewaySet"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkRouteServerPeersRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+        public struct _VirtualEdgeNetworkRouteServerPeerIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The filters. The following are the possible values:    amazon-side-asn – The ASN for the Amazon side of the BGP session.    bgp-options.bfd-configuration.duration – The BFD duration, in milliseconds.    bgp-options.bfd-configuration.multiplier – The BFD multiplier.    bgp-options.peer-asn – The ASN of the peer.    bgp-options.peer-liveness-detection – The liveness detection method for the peer (bgp-keepalive | bfd).    owner-id – The ID of the Amazon Web Services account that owns the route server peer.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the route server peer (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-route-server-peer-arn – The ARN of the route server peer.    virtual-edge-network-route-server-peer-id – The ID of the route server peer.
+        @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The IDs of the route server peers.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkRouteServerPeerIdsEncoding, String>>
+        public var virtualEdgeNetworkRouteServerPeerIds: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, filters: [Filter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, virtualEdgeNetworkRouteServerPeerIds: [String]? = nil) {
+            self.dryRun = dryRun
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkRouteServerPeerIds = virtualEdgeNetworkRouteServerPeerIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case filters = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case virtualEdgeNetworkRouteServerPeerIds = "VirtualEdgeNetworkRouteServerPeerId"
+        }
+    }
+
+    public struct DescribeVirtualEdgeNetworkRouteServerPeersResult: AWSDecodableShape {
+        public struct _VirtualEdgeNetworkRouteServerPeersEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// Information about the route server peers.
+        @OptionalCustomCoding<EC2ArrayCoder<_VirtualEdgeNetworkRouteServerPeersEncoding, VirtualEdgeNetworkRouteServerPeer>>
+        public var virtualEdgeNetworkRouteServerPeers: [VirtualEdgeNetworkRouteServerPeer]?
+
+        @inlinable
+        public init(nextToken: String? = nil, virtualEdgeNetworkRouteServerPeers: [VirtualEdgeNetworkRouteServerPeer]? = nil) {
+            self.nextToken = nextToken
+            self.virtualEdgeNetworkRouteServerPeers = virtualEdgeNetworkRouteServerPeers
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case virtualEdgeNetworkRouteServerPeers = "virtualEdgeNetworkRouteServerPeerSet"
+        }
+    }
+
     public struct DescribeVolumeAttributeRequest: AWSEncodableShape {
         /// The attribute of the volume. This parameter is required.
         public let attribute: VolumeAttributeName?
@@ -34276,7 +37183,7 @@ extension EC2 {
 
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
-        /// The filters.    action.code - The action code for the event (for example, enable-volume-io).    action.description - A description of the action.    action.event-id - The event ID associated with the action.    availability-zone - The Availability Zone of the instance.    event.description - A description of the event.    event.event-id - The event ID.    event.event-type - The event type (for io-enabled: passed | failed; for io-performance: io-performance:degraded | io-performance:severely-degraded | io-performance:stalled).    event.not-after - The latest end time for the event.    event.not-before - The earliest start time for the event.    volume-status.details-name - The cause for volume-status.status (io-enabled | io-performance).    volume-status.details-status - The status of volume-status.details-name (for io-enabled: passed | failed; for io-performance: normal | degraded | severely-degraded | stalled).    volume-status.status - The status of the volume (ok | impaired | warning | insufficient-data).
+        /// The filters.    action.code - The action code for the event (for example, enable-volume-io).    action.description - A description of the action.    action.event-id - The event ID associated with the action.    attachment-status.instance-id - The ID of the instance that the volume is attached to.    attachment-status.io-performance - The I/O performance status of the volume's attachment to the instance.    availability-zone - The Availability Zone of the instance.    event.description - A description of the event.    event.event-id - The event ID.    event.event-type - The event type (for io-enabled: passed | failed; for io-performance: io-performance:degraded | io-performance:severely-degraded | io-performance:stalled).    event.not-after - The latest end time for the event.    event.not-before - The earliest start time for the event.    volume-status.details-name - The cause for volume-status.status (io-enabled | io-performance).    volume-status.details-status - The status of volume-status.details-name (for io-enabled: passed | failed; for io-performance: normal | degraded | severely-degraded | stalled).    volume-status.status - The status of the volume (ok | impaired | warning | insufficient-data).
         @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
         public var filters: [Filter]?
         /// Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
@@ -34887,7 +37794,8 @@ extension EC2 {
 
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
-        /// The filters.    ip-address-type - The IP address type (ipv4 | ipv6).    service-id - The ID of the service.    vpc-endpoint-owner - The ID of the Amazon Web Services account ID
+        /// The filters.    ip-address-type - The IP address type (ipv4 | ipv6).    service-id - The ID of the service.    transit-gateway-attachment-id - The ID of the transit gateway
+        /// 		            attachment.    vpc-endpoint-owner - The ID of the Amazon Web Services account ID
         /// 		            that owns the endpoint.    vpc-endpoint-region - The Region of the endpoint or cross-region
         /// 		            to find endpoints for other Regions.    vpc-endpoint-state - The state of the endpoint
         /// 			        (pendingAcceptance | pending |
@@ -34998,7 +37906,8 @@ extension EC2 {
 
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
-        /// The filters.    principal - The ARN of the principal.    principal-type - The principal type (All |
+        /// The filters.    permission-type - The permission type (vpc-endpoint |
+        /// 					transit-gateway-attachment).    principal - The ARN of the principal.    principal-type - The principal type (All |
         /// 						Service | OrganizationUnit | Account
         /// 					| User | Role).
         @OptionalCustomCoding<EC2ArrayCoder<_FiltersEncoding, Filter>>
@@ -37128,6 +40037,42 @@ extension EC2 {
         }
     }
 
+    public struct DisassociateKmsKeyIdRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID, alias, or ARN of the associated KMS key to remove from the snapshot.
+        public let kmsKeyId: String?
+        /// The ID of the Amazon EBS snapshot.
+        public let snapshotId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, kmsKeyId: String? = nil, snapshotId: String? = nil) {
+            self.dryRun = dryRun
+            self.kmsKeyId = kmsKeyId
+            self.snapshotId = snapshotId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case kmsKeyId = "KmsKeyId"
+            case snapshotId = "SnapshotId"
+        }
+    }
+
+    public struct DisassociateKmsKeyIdResult: AWSDecodableShape {
+        /// Returns true if the request succeeds; otherwise, it returns an error.
+        public let `return`: Bool?
+
+        @inlinable
+        public init(return: Bool? = nil) {
+            self.`return` = `return`
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case `return` = "return"
+        }
+    }
+
     public struct DisassociateNatGatewayAddressRequest: AWSEncodableShape {
         public struct _AssociationIdsEncoding: ArrayCoderProperties { public static let member = "item" }
 
@@ -37180,6 +40125,60 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case natGatewayAddresses = "natGatewayAddressSet"
             case natGatewayId = "natGatewayId"
+        }
+    }
+
+    public struct DisassociateNetworkingFlexCostAllocationPolicyRequest: AWSEncodableShape {
+        public struct _FcaPolicyAssociationIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The IDs of the policy associations to remove. You can specify up to 100 association IDs. This parameter is required.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyAssociationIdsEncoding, String>>
+        public var fcaPolicyAssociationIds: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, fcaPolicyAssociationIds: [String]? = nil) {
+            self.dryRun = dryRun
+            self.fcaPolicyAssociationIds = fcaPolicyAssociationIds
+        }
+
+        public func validate(name: String) throws {
+            try self.fcaPolicyAssociationIds?.forEach {
+                try validate($0, name: "fcaPolicyAssociationIds[]", parent: name, max: 27)
+                try validate($0, name: "fcaPolicyAssociationIds[]", parent: name, min: 27)
+                try validate($0, name: "fcaPolicyAssociationIds[]", parent: name, pattern: "^fcapassoc-[a-f0-9]{17}$")
+            }
+            try self.validate(self.fcaPolicyAssociationIds, name: "fcaPolicyAssociationIds", parent: name, max: 100)
+            try self.validate(self.fcaPolicyAssociationIds, name: "fcaPolicyAssociationIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case fcaPolicyAssociationIds = "FcaPolicyAssociationIds"
+        }
+    }
+
+    public struct DisassociateNetworkingFlexCostAllocationPolicyResult: AWSDecodableShape {
+        public struct _FcaPolicyDisassociationFailuresEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _FcaPolicyDisassociationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the policy associations that could not be removed.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyDisassociationFailuresEncoding, FlexCostAllocationOperationFailure>>
+        public var fcaPolicyDisassociationFailures: [FlexCostAllocationOperationFailure]?
+        /// The IDs of the policy associations that were removed.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyDisassociationsEncoding, String>>
+        public var fcaPolicyDisassociations: [String]?
+
+        @inlinable
+        public init(fcaPolicyDisassociationFailures: [FlexCostAllocationOperationFailure]? = nil, fcaPolicyDisassociations: [String]? = nil) {
+            self.fcaPolicyDisassociationFailures = fcaPolicyDisassociationFailures
+            self.fcaPolicyDisassociations = fcaPolicyDisassociations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fcaPolicyDisassociationFailures = "fcaPolicyDisassociationFailures"
+            case fcaPolicyDisassociations = "fcaPolicyDisassociations"
         }
     }
 
@@ -39644,6 +42643,10 @@ extension EC2 {
         public let transitGateway: AnalysisComponent?
         /// The transit gateway attachment.
         public let transitGatewayAttachment: AnalysisComponent?
+        /// The transit gateway policy table.
+        public let transitGatewayPolicyTable: AnalysisComponent?
+        /// The transit gateway policy table entry.
+        public let transitGatewayPolicyTableEntry: AnalysisTransitGatewayPolicyTableEntry?
         /// The transit gateway route table.
         public let transitGatewayRouteTable: AnalysisComponent?
         /// The transit gateway route table route.
@@ -39660,7 +42663,7 @@ extension EC2 {
         public let vpnGateway: AnalysisComponent?
 
         @inlinable
-        public init(acl: AnalysisComponent? = nil, aclRule: AnalysisAclRule? = nil, address: String? = nil, addresses: [String]? = nil, attachedTo: AnalysisComponent? = nil, availabilityZoneIds: [String]? = nil, availabilityZones: [String]? = nil, cidrs: [String]? = nil, classicLoadBalancerListener: AnalysisLoadBalancerListener? = nil, component: AnalysisComponent? = nil, componentAccount: String? = nil, componentRegion: String? = nil, customerGateway: AnalysisComponent? = nil, destination: AnalysisComponent? = nil, destinationVpc: AnalysisComponent? = nil, direction: String? = nil, elasticLoadBalancerListener: AnalysisComponent? = nil, explanationCode: String? = nil, firewallStatefulRule: FirewallStatefulRule? = nil, firewallStatelessRule: FirewallStatelessRule? = nil, ingressRouteTable: AnalysisComponent? = nil, internetGateway: AnalysisComponent? = nil, loadBalancerArn: String? = nil, loadBalancerListenerPort: Int? = nil, loadBalancerTarget: AnalysisLoadBalancerTarget? = nil, loadBalancerTargetGroup: AnalysisComponent? = nil, loadBalancerTargetGroups: [AnalysisComponent]? = nil, loadBalancerTargetPort: Int? = nil, missingComponent: String? = nil, natGateway: AnalysisComponent? = nil, networkInterface: AnalysisComponent? = nil, packetField: String? = nil, port: Int? = nil, portRanges: [PortRange]? = nil, prefixList: AnalysisComponent? = nil, protocols: [String]? = nil, routeTable: AnalysisComponent? = nil, routeTableRoute: AnalysisRouteTableRoute? = nil, securityGroup: AnalysisComponent? = nil, securityGroupRule: AnalysisSecurityGroupRule? = nil, securityGroups: [AnalysisComponent]? = nil, sourceVpc: AnalysisComponent? = nil, state: String? = nil, subnet: AnalysisComponent? = nil, subnetRouteTable: AnalysisComponent? = nil, transitGateway: AnalysisComponent? = nil, transitGatewayAttachment: AnalysisComponent? = nil, transitGatewayRouteTable: AnalysisComponent? = nil, transitGatewayRouteTableRoute: TransitGatewayRouteTableRoute? = nil, vpc: AnalysisComponent? = nil, vpcEndpoint: AnalysisComponent? = nil, vpcPeeringConnection: AnalysisComponent? = nil, vpnConnection: AnalysisComponent? = nil, vpnGateway: AnalysisComponent? = nil) {
+        public init(acl: AnalysisComponent? = nil, aclRule: AnalysisAclRule? = nil, address: String? = nil, addresses: [String]? = nil, attachedTo: AnalysisComponent? = nil, availabilityZoneIds: [String]? = nil, availabilityZones: [String]? = nil, cidrs: [String]? = nil, classicLoadBalancerListener: AnalysisLoadBalancerListener? = nil, component: AnalysisComponent? = nil, componentAccount: String? = nil, componentRegion: String? = nil, customerGateway: AnalysisComponent? = nil, destination: AnalysisComponent? = nil, destinationVpc: AnalysisComponent? = nil, direction: String? = nil, elasticLoadBalancerListener: AnalysisComponent? = nil, explanationCode: String? = nil, firewallStatefulRule: FirewallStatefulRule? = nil, firewallStatelessRule: FirewallStatelessRule? = nil, ingressRouteTable: AnalysisComponent? = nil, internetGateway: AnalysisComponent? = nil, loadBalancerArn: String? = nil, loadBalancerListenerPort: Int? = nil, loadBalancerTarget: AnalysisLoadBalancerTarget? = nil, loadBalancerTargetGroup: AnalysisComponent? = nil, loadBalancerTargetGroups: [AnalysisComponent]? = nil, loadBalancerTargetPort: Int? = nil, missingComponent: String? = nil, natGateway: AnalysisComponent? = nil, networkInterface: AnalysisComponent? = nil, packetField: String? = nil, port: Int? = nil, portRanges: [PortRange]? = nil, prefixList: AnalysisComponent? = nil, protocols: [String]? = nil, routeTable: AnalysisComponent? = nil, routeTableRoute: AnalysisRouteTableRoute? = nil, securityGroup: AnalysisComponent? = nil, securityGroupRule: AnalysisSecurityGroupRule? = nil, securityGroups: [AnalysisComponent]? = nil, sourceVpc: AnalysisComponent? = nil, state: String? = nil, subnet: AnalysisComponent? = nil, subnetRouteTable: AnalysisComponent? = nil, transitGateway: AnalysisComponent? = nil, transitGatewayAttachment: AnalysisComponent? = nil, transitGatewayPolicyTable: AnalysisComponent? = nil, transitGatewayPolicyTableEntry: AnalysisTransitGatewayPolicyTableEntry? = nil, transitGatewayRouteTable: AnalysisComponent? = nil, transitGatewayRouteTableRoute: TransitGatewayRouteTableRoute? = nil, vpc: AnalysisComponent? = nil, vpcEndpoint: AnalysisComponent? = nil, vpcPeeringConnection: AnalysisComponent? = nil, vpnConnection: AnalysisComponent? = nil, vpnGateway: AnalysisComponent? = nil) {
             self.acl = acl
             self.aclRule = aclRule
             self.address = address
@@ -39708,6 +42711,8 @@ extension EC2 {
             self.subnetRouteTable = subnetRouteTable
             self.transitGateway = transitGateway
             self.transitGatewayAttachment = transitGatewayAttachment
+            self.transitGatewayPolicyTable = transitGatewayPolicyTable
+            self.transitGatewayPolicyTableEntry = transitGatewayPolicyTableEntry
             self.transitGatewayRouteTable = transitGatewayRouteTable
             self.transitGatewayRouteTableRoute = transitGatewayRouteTableRoute
             self.vpc = vpc
@@ -39765,6 +42770,8 @@ extension EC2 {
             case subnetRouteTable = "subnetRouteTable"
             case transitGateway = "transitGateway"
             case transitGatewayAttachment = "transitGatewayAttachment"
+            case transitGatewayPolicyTable = "transitGatewayPolicyTable"
+            case transitGatewayPolicyTableEntry = "transitGatewayPolicyTableEntry"
             case transitGatewayRouteTable = "transitGatewayRouteTable"
             case transitGatewayRouteTableRoute = "transitGatewayRouteTableRoute"
             case vpc = "vpc"
@@ -41127,6 +44134,276 @@ extension EC2 {
         }
     }
 
+    public struct FlexCostAllocationCidrMapping: AWSEncodableShape & AWSDecodableShape {
+        /// The label to assign to the CIDR range. The label can be up to 64 characters long. It can contain letters, numbers, hyphens (-), and underscores (_), and must start with a letter or a number. This parameter is required.
+        public let cidrLabel: String?
+        /// The CIDR range. This parameter is required.
+        public let cidrRange: String?
+
+        @inlinable
+        public init(cidrLabel: String? = nil, cidrRange: String? = nil) {
+            self.cidrLabel = cidrLabel
+            self.cidrRange = cidrRange
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.cidrLabel, name: "cidrLabel", parent: name, max: 64)
+            try self.validate(self.cidrLabel, name: "cidrLabel", parent: name, min: 1)
+            try self.validate(self.cidrLabel, name: "cidrLabel", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_\\-]{0,63}$")
+            try self.validate(self.cidrRange, name: "cidrRange", parent: name, max: 43)
+            try self.validate(self.cidrRange, name: "cidrRange", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cidrLabel = "CidrLabel"
+            case cidrRange = "CidrRange"
+        }
+    }
+
+    public struct FlexCostAllocationCidrRangeSpecifications: AWSEncodableShape & AWSDecodableShape {
+        public struct _PrefixesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The CIDR range to label mappings. You can specify from 1 to 100 mappings. This parameter is required.
+        @OptionalCustomCoding<EC2ArrayCoder<_PrefixesEncoding, FlexCostAllocationCidrMapping>>
+        public var prefixes: [FlexCostAllocationCidrMapping]?
+        /// The type of prefixes to use. This parameter is required. Valid values are source-prefixes and destination-prefixes.
+        public let prefixesType: String?
+
+        @inlinable
+        public init(prefixes: [FlexCostAllocationCidrMapping]? = nil, prefixesType: String? = nil) {
+            self.prefixes = prefixes
+            self.prefixesType = prefixesType
+        }
+
+        public func validate(name: String) throws {
+            try self.prefixes?.forEach {
+                try $0.validate(name: "\(name).prefixes[]")
+            }
+            try self.validate(self.prefixes, name: "prefixes", parent: name, max: 100)
+            try self.validate(self.prefixes, name: "prefixes", parent: name, min: 1)
+            try self.validate(self.prefixesType, name: "prefixesType", parent: name, max: 64)
+            try self.validate(self.prefixesType, name: "prefixesType", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case prefixes = "Prefixes"
+            case prefixesType = "PrefixesType"
+        }
+    }
+
+    public struct FlexCostAllocationNetworkResourceScope: AWSEncodableShape {
+        public struct _ResourceIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The IDs of the resources owned by you that define the scope. You can specify from 1 to 20 IDs. This parameter is required.
+        @OptionalCustomCoding<EC2ArrayCoder<_ResourceIdsEncoding, String>>
+        public var resourceIds: [String]?
+        /// The type of scope. This parameter is required. Valid values are account, vpc, and subnet.
+        public let resourceType: FlexCostAllocationNetworkResourceScopeType?
+
+        @inlinable
+        public init(resourceIds: [String]? = nil, resourceType: FlexCostAllocationNetworkResourceScopeType? = nil) {
+            self.resourceIds = resourceIds
+            self.resourceType = resourceType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceIds, name: "resourceIds", parent: name, max: 20)
+            try self.validate(self.resourceIds, name: "resourceIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceIds = "ResourceIds"
+            case resourceType = "ResourceType"
+        }
+    }
+
+    public struct FlexCostAllocationOperationFailure: AWSDecodableShape {
+        /// The code that identifies the type of failure. Possible values are:    ResourceNotFound - (DeleteNetworkingFlexCostAllocationPolicies) The policy doesn't exist or isn't owned by your account.    InvalidResourceState - (DeleteNetworkingFlexCostAllocationPolicies) The policy has active associations.    InvalidResource - (AssociateNetworkingFlexCostAllocationPolicy) The resource ID is malformed, the resource type doesn't match the policy, or the scope is an account other than yours. (DisassociateNetworkingFlexCostAllocationPolicy) The association doesn't exist or was already removed.    ResourceAlreadyAssociated - (AssociateNetworkingFlexCostAllocationPolicy) The resource already has an active association.    InternalError - An internal error occurred. Retry the request.
+        public let failureCode: String?
+        /// The reason for the failure.
+        public let failureReason: String?
+        /// The ID of the resource that could not be processed.
+        public let resourceId: String?
+
+        @inlinable
+        public init(failureCode: String? = nil, failureReason: String? = nil, resourceId: String? = nil) {
+            self.failureCode = failureCode
+            self.failureReason = failureReason
+            self.resourceId = resourceId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failureCode = "failureCode"
+            case failureReason = "failureReason"
+            case resourceId = "resourceId"
+        }
+    }
+
+    public struct FlexCostAllocationPolicyAssociationDescription: AWSDecodableShape {
+        /// The date and time when the association was created.
+        public let associatedAt: Date?
+        /// The mode of the association. Valid values:    direct - The policy is associated with specific resources by resource ID.    scope - The policy is associated with a scope of resources in an account, Amazon VPC, or subnet.
+        public let associationMode: FlexCostAllocationAssociationMode?
+        /// The date and time when the association is expected to apply to network traffic.
+        public let expectedEffectiveAt: Date?
+        /// The ID of the policy association.
+        public let fcaPolicyAssociationId: String?
+        /// The ID of the policy.
+        public let fcaPolicyId: String?
+        /// The entity that manages the association. Valid values are:    account - The account that owns the association created it.    declarative-policy - An Amazon Web Services Organizations declarative policy created the association. You can't remove the association.
+        public let managedBy: ManagedBy?
+        /// The ID of the associated network resource.
+        public let networkResourceId: String?
+        /// The ID of the account that owns the association.
+        public let ownerAccount: String?
+
+        @inlinable
+        public init(associatedAt: Date? = nil, associationMode: FlexCostAllocationAssociationMode? = nil, expectedEffectiveAt: Date? = nil, fcaPolicyAssociationId: String? = nil, fcaPolicyId: String? = nil, managedBy: ManagedBy? = nil, networkResourceId: String? = nil, ownerAccount: String? = nil) {
+            self.associatedAt = associatedAt
+            self.associationMode = associationMode
+            self.expectedEffectiveAt = expectedEffectiveAt
+            self.fcaPolicyAssociationId = fcaPolicyAssociationId
+            self.fcaPolicyId = fcaPolicyId
+            self.managedBy = managedBy
+            self.networkResourceId = networkResourceId
+            self.ownerAccount = ownerAccount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedAt = "associatedAt"
+            case associationMode = "associationMode"
+            case expectedEffectiveAt = "expectedEffectiveAt"
+            case fcaPolicyAssociationId = "fcaPolicyAssociationId"
+            case fcaPolicyId = "fcaPolicyId"
+            case managedBy = "managedBy"
+            case networkResourceId = "networkResourceId"
+            case ownerAccount = "ownerAccount"
+        }
+    }
+
+    public struct FlexCostAllocationPolicyDescription: AWSDecodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The description of the policy.
+        public let description: String?
+        /// The Amazon Resource Name (ARN) of the policy.
+        public let fcaPolicyArn: String?
+        /// The ID of the policy.
+        public let fcaPolicyId: String?
+        /// The policy document that defines cost allocation for EC2 instances.
+        public let instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument?
+        /// The number of the latest version of the policy.
+        public let latestVersion: Int?
+        /// The entity that manages the policy. Valid values are:    account - The account that owns the policy created it.    declarative-policy - An Amazon Web Services Organizations declarative policy created the policy. You can't modify or delete the policy.
+        public let managedBy: ManagedBy?
+        /// The policy document that defines cost allocation for NAT gateways.
+        public let natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument?
+        /// The type of network resource that the policy applies to.
+        public let networkResourceType: FlexCostAllocationNetworkResourceType?
+        /// The ID of the account that owns the policy.
+        public let ownerAccount: String?
+        /// The policy document that defines cost allocation for Amazon VPC peering connections.
+        public let pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument?
+        /// The date and time when the policy was created.
+        public let policyCreatedAt: Date?
+        /// Indicates whether showback reporting is enabled for the policy.
+        public let showBackEnabled: Bool?
+        /// The tags assigned to the policy.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// The date and time when the policy was last updated.
+        public let updatedAt: Date?
+        /// The date and time when the latest version of the policy is expected to apply to network traffic. The policy configuration in this response is from the latest version.
+        public let versionExpectedEffectiveAt: Date?
+
+        @inlinable
+        public init(description: String? = nil, fcaPolicyArn: String? = nil, fcaPolicyId: String? = nil, instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument? = nil, latestVersion: Int? = nil, managedBy: ManagedBy? = nil, natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument? = nil, networkResourceType: FlexCostAllocationNetworkResourceType? = nil, ownerAccount: String? = nil, pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument? = nil, policyCreatedAt: Date? = nil, showBackEnabled: Bool? = nil, tags: [Tag]? = nil, updatedAt: Date? = nil, versionExpectedEffectiveAt: Date? = nil) {
+            self.description = description
+            self.fcaPolicyArn = fcaPolicyArn
+            self.fcaPolicyId = fcaPolicyId
+            self.instanceFcaPolicyDocument = instanceFcaPolicyDocument
+            self.latestVersion = latestVersion
+            self.managedBy = managedBy
+            self.natFcaPolicyDocument = natFcaPolicyDocument
+            self.networkResourceType = networkResourceType
+            self.ownerAccount = ownerAccount
+            self.pcxFcaPolicyDocument = pcxFcaPolicyDocument
+            self.policyCreatedAt = policyCreatedAt
+            self.showBackEnabled = showBackEnabled
+            self.tags = tags
+            self.updatedAt = updatedAt
+            self.versionExpectedEffectiveAt = versionExpectedEffectiveAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case fcaPolicyArn = "fcaPolicyArn"
+            case fcaPolicyId = "fcaPolicyId"
+            case instanceFcaPolicyDocument = "instanceFcaPolicyDocument"
+            case latestVersion = "latestVersion"
+            case managedBy = "managedBy"
+            case natFcaPolicyDocument = "natFcaPolicyDocument"
+            case networkResourceType = "networkResourceType"
+            case ownerAccount = "ownerAccount"
+            case pcxFcaPolicyDocument = "pcxFcaPolicyDocument"
+            case policyCreatedAt = "policyCreatedAt"
+            case showBackEnabled = "showBackEnabled"
+            case tags = "tags"
+            case updatedAt = "updatedAt"
+            case versionExpectedEffectiveAt = "versionExpectedEffectiveAt"
+        }
+    }
+
+    public struct FlexCostAllocationPolicyVersion: AWSDecodableShape {
+        /// The date and time when this version of the policy was created.
+        public let createdAt: Date?
+        /// The description of this version of the policy.
+        public let description: String?
+        /// The date and time when this version of the policy is expected to apply to network traffic.
+        public let expectedEffectiveAt: Date?
+        /// The ID of the policy.
+        public let fcaPolicyId: String?
+        /// The policy document that defines cost allocation for EC2 instances.
+        public let instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument?
+        /// The policy document that defines cost allocation for NAT gateways.
+        public let natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument?
+        /// The type of network resource that the policy applies to.
+        public let networkResourceType: FlexCostAllocationNetworkResourceType?
+        /// The policy document that defines cost allocation for Amazon VPC peering connections.
+        public let pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument?
+        /// Indicates whether showback reporting is enabled for this version of the policy.
+        public let showBackEnabled: Bool?
+        /// The version number.
+        public let version: Int?
+
+        @inlinable
+        public init(createdAt: Date? = nil, description: String? = nil, expectedEffectiveAt: Date? = nil, fcaPolicyId: String? = nil, instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument? = nil, natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument? = nil, networkResourceType: FlexCostAllocationNetworkResourceType? = nil, pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument? = nil, showBackEnabled: Bool? = nil, version: Int? = nil) {
+            self.createdAt = createdAt
+            self.description = description
+            self.expectedEffectiveAt = expectedEffectiveAt
+            self.fcaPolicyId = fcaPolicyId
+            self.instanceFcaPolicyDocument = instanceFcaPolicyDocument
+            self.natFcaPolicyDocument = natFcaPolicyDocument
+            self.networkResourceType = networkResourceType
+            self.pcxFcaPolicyDocument = pcxFcaPolicyDocument
+            self.showBackEnabled = showBackEnabled
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case description = "description"
+            case expectedEffectiveAt = "expectedEffectiveAt"
+            case fcaPolicyId = "fcaPolicyId"
+            case instanceFcaPolicyDocument = "instanceFcaPolicyDocument"
+            case natFcaPolicyDocument = "natFcaPolicyDocument"
+            case networkResourceType = "networkResourceType"
+            case pcxFcaPolicyDocument = "pcxFcaPolicyDocument"
+            case showBackEnabled = "showBackEnabled"
+            case version = "version"
+        }
+    }
+
     public struct FlowLog: AWSDecodableShape {
         public struct _TagFieldSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
@@ -41896,6 +45173,84 @@ extension EC2 {
         }
     }
 
+    public struct GetCapacityManagerSupportabilityScoresRequest: AWSEncodableShape {
+        public struct _CapacityAvailabilityZoneIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _InstanceTypesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The amount of capacity that you need, in the unit that you specify for CapacityUnit. Each score is relative to this amount.
+        public let capacityAmount: Int?
+        /// The IDs of the Availability Zones to score, such as use1-az1. You can specify Availability Zones in different Regions.
+        /// You can specify up to 10 Availability Zones.
+        @OptionalCustomCoding<EC2ArrayCoder<_CapacityAvailabilityZoneIdsEncoding, String>>
+        public var capacityAvailabilityZoneIds: [String]?
+        /// The unit for CapacityAmount.
+        public let capacityUnit: CapacityUnit?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+        /// If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The attributes that the instance types must have, such as vCPU and memory ranges. Capacity Manager resolves the attributes into matching instance types and scores each one.
+        ///
+        /// Specify either InstanceTypes or InstanceRequirementsWithMetadata, but not both.
+        public let instanceRequirementsWithMetadata: InstanceRequirementsWithMetadataRequest?
+        /// The instance types to score. You can specify up to 50 instance types.
+        ///
+        /// Specify either InstanceTypes or InstanceRequirementsWithMetadata, but not both.
+        @OptionalCustomCoding<EC2ArrayCoder<_InstanceTypesEncoding, String>>
+        public var instanceTypes: [String]?
+        /// The capacity market to score.
+        public let marketType: SupportabilityMarketType?
+
+        @inlinable
+        public init(capacityAmount: Int? = nil, capacityAvailabilityZoneIds: [String]? = nil, capacityUnit: CapacityUnit? = nil, dryRun: Bool? = nil, instanceRequirementsWithMetadata: InstanceRequirementsWithMetadataRequest? = nil, instanceTypes: [String]? = nil, marketType: SupportabilityMarketType? = nil) {
+            self.capacityAmount = capacityAmount
+            self.capacityAvailabilityZoneIds = capacityAvailabilityZoneIds
+            self.capacityUnit = capacityUnit
+            self.dryRun = dryRun
+            self.instanceRequirementsWithMetadata = instanceRequirementsWithMetadata
+            self.instanceTypes = instanceTypes
+            self.marketType = marketType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.capacityAmount, name: "capacityAmount", parent: name, min: 1)
+            try self.validate(self.capacityAvailabilityZoneIds, name: "capacityAvailabilityZoneIds", parent: name, max: 10)
+            try self.instanceRequirementsWithMetadata?.validate(name: "\(name).instanceRequirementsWithMetadata")
+            try self.validate(self.instanceTypes, name: "instanceTypes", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case capacityAmount = "CapacityAmount"
+            case capacityAvailabilityZoneIds = "CapacityAvailabilityZoneId"
+            case capacityUnit = "CapacityUnit"
+            case dryRun = "DryRun"
+            case instanceRequirementsWithMetadata = "InstanceRequirementsWithMetadata"
+            case instanceTypes = "InstanceType"
+            case marketType = "MarketType"
+        }
+    }
+
+    public struct GetCapacityManagerSupportabilityScoresResult: AWSDecodableShape {
+        public struct _CapacityManagerSupportabilityScoresEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The score for all instance type and Availability Zone combinations in the request together.
+        /// A high aggregate score with lower individual scores means that no single combination can support the full request, but the combinations together can.
+        public let aggregateScore: SupportabilityScore?
+        /// The score for each instance type and Availability Zone combination in the request.
+        @OptionalCustomCoding<EC2ArrayCoder<_CapacityManagerSupportabilityScoresEncoding, CapacityManagerSupportabilityScore>>
+        public var capacityManagerSupportabilityScores: [CapacityManagerSupportabilityScore]?
+
+        @inlinable
+        public init(aggregateScore: SupportabilityScore? = nil, capacityManagerSupportabilityScores: [CapacityManagerSupportabilityScore]? = nil) {
+            self.aggregateScore = aggregateScore
+            self.capacityManagerSupportabilityScores = capacityManagerSupportabilityScores
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aggregateScore = "aggregateScore"
+            case capacityManagerSupportabilityScores = "capacityManagerSupportabilityScoreSet"
+        }
+    }
+
     public struct GetCapacityReservationUsageRequest: AWSEncodableShape {
         /// The ID of the Capacity Reservation.
         public let capacityReservationId: String?
@@ -42617,6 +45972,61 @@ extension EC2 {
         }
     }
 
+    public struct GetImageFindingsRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request,
+        /// 			and provides an error response. If you have the required permissions, the error response is
+        /// 			DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the AMI.
+        public let imageId: String?
+        /// The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.
+        /// 	        For more information, see Pagination.
+        public let maxResults: Int?
+        /// The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, imageId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.dryRun = dryRun
+            self.imageId = imageId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case imageId = "ImageId"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct GetImageFindingsResult: AWSDecodableShape {
+        public struct _ImageFindingsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The Amazon Inspector findings for the AMI.
+        @OptionalCustomCoding<EC2ArrayCoder<_ImageFindingsEncoding, ImageFinding>>
+        public var imageFindings: [ImageFinding]?
+        /// The token to include in another request to get the next page of items. This value is null when there are no more items to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(imageFindings: [ImageFinding]? = nil, nextToken: String? = nil) {
+            self.imageFindings = imageFindings
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case imageFindings = "imageFindingSet"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct GetInstanceMetadataDefaultsRequest: AWSEncodableShape {
         /// Checks whether you have the required permissions for the operation, without actually making the  request, and provides an error response. If you have the required permissions, the error response is  DryRunOperation. Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
@@ -42901,7 +46311,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -42964,7 +46374,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43031,7 +46441,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43094,7 +46504,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43154,7 +46564,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43213,7 +46623,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43262,7 +46672,7 @@ extension EC2 {
         public let maxResults: Int?
         /// The token for the next page of results.
         public let nextToken: String?
-        /// The resource type for which to get the allocation rules. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses
+        /// The resource type for which to get the allocation rules. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses   Application Load Balancers   Amazon RDS   NAT gateways in regional availability mode   Lambda Network Connector   Automated Internet Firewall
         public let resourceType: IpamPolicyResourceType?
 
         @inlinable
@@ -43278,7 +46688,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43339,7 +46749,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43461,7 +46871,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43520,7 +46930,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43576,7 +46986,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43640,7 +47050,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43715,7 +47125,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43776,7 +47186,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43835,7 +47245,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43904,7 +47314,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -43963,7 +47373,7 @@ extension EC2 {
 
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
-            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 5)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -44255,6 +47665,60 @@ extension EC2 {
 
         private enum CodingKeys: String, CodingKey {
             case networkInsightsAccessScopeContent = "networkInsightsAccessScopeContent"
+        }
+    }
+
+    public struct GetNetworkingFlexCostAllocationPolicyVersionsRequest: AWSEncodableShape {
+        public struct _VersionsToIncludeEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the flex cost allocation policy. This parameter is required.
+        public let fcaPolicyId: String?
+        /// The policy versions to include in the results.
+        @OptionalCustomCoding<EC2ArrayCoder<_VersionsToIncludeEncoding, Int>>
+        public var versionsToInclude: [Int]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, fcaPolicyId: String? = nil, versionsToInclude: [Int]? = nil) {
+            self.dryRun = dryRun
+            self.fcaPolicyId = fcaPolicyId
+            self.versionsToInclude = versionsToInclude
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.fcaPolicyId, name: "fcaPolicyId", parent: name, max: 22)
+            try self.validate(self.fcaPolicyId, name: "fcaPolicyId", parent: name, min: 22)
+            try self.validate(self.fcaPolicyId, name: "fcaPolicyId", parent: name, pattern: "^fcap-[a-f0-9]{17}$")
+            try self.versionsToInclude?.forEach {
+                try validate($0, name: "versionsToInclude[]", parent: name, max: 2147483647)
+                try validate($0, name: "versionsToInclude[]", parent: name, min: 1)
+            }
+            try self.validate(self.versionsToInclude, name: "versionsToInclude", parent: name, max: 100)
+            try self.validate(self.versionsToInclude, name: "versionsToInclude", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case fcaPolicyId = "FcaPolicyId"
+            case versionsToInclude = "VersionsToInclude"
+        }
+    }
+
+    public struct GetNetworkingFlexCostAllocationPolicyVersionsResult: AWSDecodableShape {
+        public struct _FcaPolicyVersionsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Information about the policy versions.
+        @OptionalCustomCoding<EC2ArrayCoder<_FcaPolicyVersionsEncoding, FlexCostAllocationPolicyVersion>>
+        public var fcaPolicyVersions: [FlexCostAllocationPolicyVersion]?
+
+        @inlinable
+        public init(fcaPolicyVersions: [FlexCostAllocationPolicyVersion]? = nil) {
+            self.fcaPolicyVersions = fcaPolicyVersions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fcaPolicyVersions = "fcaPolicyVersions"
         }
     }
 
@@ -44708,7 +48172,7 @@ extension EC2 {
 
         /// The token to include in another request to get the next page of items. This value is null when there are no more items to return.
         public let nextToken: String?
-        /// The Spot placement score for the top 10 Regions or Availability Zones, scored on a scale from 1 to 10. Each score reflects how likely it is that each Region or Availability Zone will succeed at fulfilling the specified target capacity at the time of the Spot placement score request. A score of 10 means that your Spot capacity request is highly likely to succeed in that Region or Availability Zone.  If you request a Spot placement score for Regions, a high score assumes that your fleet request will be configured to use all Availability Zones and the capacity-optimized allocation strategy. If you request a Spot placement score for Availability Zones, a high score assumes that your fleet request will be configured to use a single Availability Zone and the capacity-optimized allocation strategy. Different Regions or Availability Zones might return the same score.  The Spot placement score serves as a recommendation only. No score guarantees that your Spot request will be fully or partially fulfilled.
+        /// The Spot placement score for the top 10 Regions or Availability Zones, scored on a scale from 1 to 10. Each score  reflects how likely it is that each Region or Availability Zone will succeed at fulfilling the specified target capacity  at the time of the Spot placement score request. A score of 10 means that your Spot capacity request is highly likely to succeed in that Region or Availability Zone.  If you request a Spot placement score for Regions, a high score assumes that your fleet request will be configured to use all Availability Zones and the capacity-optimized allocation strategy. If you request a Spot placement score for Availability Zones, a high score assumes that your fleet request will be configured to use a single Availability Zone and the capacity-optimized allocation strategy. Different  Regions or Availability Zones might return the same score.  The Spot placement score serves as a recommendation only. No score guarantees that your Spot request will be fully or partially fulfilled.
         @OptionalCustomCoding<EC2ArrayCoder<_SpotPlacementScoresEncoding, SpotPlacementScore>>
         public var spotPlacementScores: [SpotPlacementScore]?
 
@@ -44787,6 +48251,53 @@ extension EC2 {
             case nextToken = "nextToken"
             case subnetIpv4CidrReservations = "subnetIpv4CidrReservationSet"
             case subnetIpv6CidrReservations = "subnetIpv6CidrReservationSet"
+        }
+    }
+
+    public struct GetTransitGatewayAttachmentNatConfigurationRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the transit gateway attachment.
+        public let transitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, transitGatewayAttachmentId: String? = nil) {
+            self.dryRun = dryRun
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case transitGatewayAttachmentId = "TransitGatewayAttachmentId"
+        }
+    }
+
+    public struct GetTransitGatewayAttachmentNatConfigurationResult: AWSDecodableShape {
+        public struct _NatGatewayRulesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The NAT gateway rules for the attachment.
+        @OptionalCustomCoding<EC2ArrayCoder<_NatGatewayRulesEncoding, TransitGatewayNatRule>>
+        public var natGatewayRules: [TransitGatewayNatRule]?
+        /// The state of NAT gateway support for the attachment.
+        public let natGatewaySupport: TransitGatewayAttachmentNatGatewaySupportState?
+        /// Specifies whether the transit gateway installs routes for the NAT CIDRs in the route tables to which the attachment propagates.
+        public let natSystemRouteSupport: TransitGatewayAttachmentNatSystemRouteSupportValue?
+        /// The ID of the transit gateway attachment.
+        public let transitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(natGatewayRules: [TransitGatewayNatRule]? = nil, natGatewaySupport: TransitGatewayAttachmentNatGatewaySupportState? = nil, natSystemRouteSupport: TransitGatewayAttachmentNatSystemRouteSupportValue? = nil, transitGatewayAttachmentId: String? = nil) {
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
+            self.natSystemRouteSupport = natSystemRouteSupport
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case natGatewayRules = "natGatewayRuleSet"
+            case natGatewaySupport = "natGatewaySupport"
+            case natSystemRouteSupport = "natSystemRouteSupport"
+            case transitGatewayAttachmentId = "transitGatewayAttachmentId"
         }
     }
 
@@ -46299,6 +49810,24 @@ extension EC2 {
         }
     }
 
+    public struct IgwFirewall: AWSDecodableShape {
+        /// The ARN of the firewall that inspects traffic for this route.
+        public let firewallArn: String?
+        /// The status of the firewall that inspects traffic for this route. Uses the same values as NetworkFirewallAssociation$firewallOnboardingStatus: active, disabling, or pending.
+        public let status: FirewallOnboardingStatus?
+
+        @inlinable
+        public init(firewallArn: String? = nil, status: FirewallOnboardingStatus? = nil) {
+            self.firewallArn = firewallArn
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case firewallArn = "firewallArn"
+            case status = "status"
+        }
+    }
+
     public struct Image: AWSDecodableShape {
         public struct _BlockDeviceMappingsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _ImageWatermarksEncoding: ArrayCoderProperties { public static let member = "item" }
@@ -46368,6 +49897,8 @@ extension EC2 {
         public let rootDeviceName: String?
         /// The type of root device used by the AMI. The AMI can use an Amazon EBS volume or an instance store volume.
         public let rootDeviceType: DeviceType?
+        /// The Amazon Inspector scan results for the AMI. This information is present only for AMIs that Amazon Inspector has scanned. When you share an AMI with other accounts, organizations, or organizational units (OUs), or make it public, its scan results are available to the accounts that can use the AMI.
+        public let scanResults: ScanResults?
         /// The ID of the source AMI from which the AMI was created.
         public let sourceImageId: String?
         /// The Region of the source AMI.
@@ -46391,7 +49922,7 @@ extension EC2 {
         public let virtualizationType: VirtualizationType?
 
         @inlinable
-        public init(architecture: ArchitectureValues? = nil, blockDeviceMappings: [BlockDeviceMapping]? = nil, bootMode: BootModeValues? = nil, creationDate: String? = nil, deprecationTime: String? = nil, deregistrationProtection: String? = nil, description: String? = nil, enaSupport: Bool? = nil, freeTierEligible: Bool? = nil, hypervisor: HypervisorType? = nil, imageAllowed: Bool? = nil, imageId: String? = nil, imageLocation: String? = nil, imageOwnerAlias: String? = nil, imageType: ImageTypeValues? = nil, imageWatermarks: [ImageWatermark]? = nil, imdsSupport: ImdsSupportValues? = nil, instanceTypeSpecification: InstanceTypeSpecification? = nil, kernelId: String? = nil, lastLaunchedTime: String? = nil, name: String? = nil, ownerId: String? = nil, platform: PlatformValues? = nil, platformDetails: String? = nil, productCodes: [ProductCode]? = nil, public: Bool? = nil, publicSsmParameterName: String? = nil, ramdiskId: String? = nil, rootDeviceName: String? = nil, rootDeviceType: DeviceType? = nil, sourceImageId: String? = nil, sourceImageRegion: String? = nil, sourceInstanceId: String? = nil, sriovNetSupport: String? = nil, state: ImageState? = nil, stateReason: StateReason? = nil, tags: [Tag]? = nil, tpmSupport: TpmSupportValues? = nil, usageOperation: String? = nil, virtualizationType: VirtualizationType? = nil) {
+        public init(architecture: ArchitectureValues? = nil, blockDeviceMappings: [BlockDeviceMapping]? = nil, bootMode: BootModeValues? = nil, creationDate: String? = nil, deprecationTime: String? = nil, deregistrationProtection: String? = nil, description: String? = nil, enaSupport: Bool? = nil, freeTierEligible: Bool? = nil, hypervisor: HypervisorType? = nil, imageAllowed: Bool? = nil, imageId: String? = nil, imageLocation: String? = nil, imageOwnerAlias: String? = nil, imageType: ImageTypeValues? = nil, imageWatermarks: [ImageWatermark]? = nil, imdsSupport: ImdsSupportValues? = nil, instanceTypeSpecification: InstanceTypeSpecification? = nil, kernelId: String? = nil, lastLaunchedTime: String? = nil, name: String? = nil, ownerId: String? = nil, platform: PlatformValues? = nil, platformDetails: String? = nil, productCodes: [ProductCode]? = nil, public: Bool? = nil, publicSsmParameterName: String? = nil, ramdiskId: String? = nil, rootDeviceName: String? = nil, rootDeviceType: DeviceType? = nil, scanResults: ScanResults? = nil, sourceImageId: String? = nil, sourceImageRegion: String? = nil, sourceInstanceId: String? = nil, sriovNetSupport: String? = nil, state: ImageState? = nil, stateReason: StateReason? = nil, tags: [Tag]? = nil, tpmSupport: TpmSupportValues? = nil, usageOperation: String? = nil, virtualizationType: VirtualizationType? = nil) {
             self.architecture = architecture
             self.blockDeviceMappings = blockDeviceMappings
             self.bootMode = bootMode
@@ -46422,6 +49953,7 @@ extension EC2 {
             self.ramdiskId = ramdiskId
             self.rootDeviceName = rootDeviceName
             self.rootDeviceType = rootDeviceType
+            self.scanResults = scanResults
             self.sourceImageId = sourceImageId
             self.sourceImageRegion = sourceImageRegion
             self.sourceInstanceId = sourceInstanceId
@@ -46465,6 +49997,7 @@ extension EC2 {
             case ramdiskId = "ramdiskId"
             case rootDeviceName = "rootDeviceName"
             case rootDeviceType = "rootDeviceType"
+            case scanResults = "scanResults"
             case sourceImageId = "sourceImageId"
             case sourceImageRegion = "sourceImageRegion"
             case sourceInstanceId = "sourceInstanceId"
@@ -46603,15 +50136,18 @@ extension EC2 {
         /// The Amazon Web Services Marketplace product codes for allowed images. Length: 1-25 characters Valid characters: Letters (A–Z, a–z) and numbers (0–9) Maximum: 50 values
         @OptionalCustomCoding<EC2ArrayCoder<_MarketplaceProductCodesEncoding, String>>
         public var marketplaceProductCodes: [String]?
+        /// The Amazon Inspector scan-result criteria that an AMI must meet to be allowed. The criteria can limit the highest finding severity, the number of days since Amazon Inspector last scanned the AMI, and the number of days since Amazon Inspector reported a fix as available.
+        public let scanResultCondition: ScanResultCondition?
 
         @inlinable
-        public init(creationDateCondition: CreationDateCondition? = nil, deprecationTimeCondition: DeprecationTimeCondition? = nil, imageNames: [String]? = nil, imageProviders: [String]? = nil, imageWatermarks: [ImageWatermarkFilterResponse]? = nil, marketplaceProductCodes: [String]? = nil) {
+        public init(creationDateCondition: CreationDateCondition? = nil, deprecationTimeCondition: DeprecationTimeCondition? = nil, imageNames: [String]? = nil, imageProviders: [String]? = nil, imageWatermarks: [ImageWatermarkFilterResponse]? = nil, marketplaceProductCodes: [String]? = nil, scanResultCondition: ScanResultCondition? = nil) {
             self.creationDateCondition = creationDateCondition
             self.deprecationTimeCondition = deprecationTimeCondition
             self.imageNames = imageNames
             self.imageProviders = imageProviders
             self.imageWatermarks = imageWatermarks
             self.marketplaceProductCodes = marketplaceProductCodes
+            self.scanResultCondition = scanResultCondition
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -46621,6 +50157,7 @@ extension EC2 {
             case imageProviders = "imageProviderSet"
             case imageWatermarks = "imageWatermarkSet"
             case marketplaceProductCodes = "marketplaceProductCodeSet"
+            case scanResultCondition = "scanResultCondition"
         }
     }
 
@@ -46646,15 +50183,18 @@ extension EC2 {
         /// The Amazon Web Services Marketplace product codes for allowed images. Length: 1-25 characters Valid characters: Letters (A–Z, a–z) and numbers (0–9) Maximum: 50 values
         @OptionalCustomCoding<EC2ArrayCoder<_MarketplaceProductCodesEncoding, String>>
         public var marketplaceProductCodes: [String]?
+        /// The Amazon Inspector scan-result criteria that an AMI must meet to be allowed. The criteria can limit the highest finding severity, the number of days since Amazon Inspector last scanned the AMI, and the number of days since Amazon Inspector reported a fix as available.
+        public let scanResultCondition: ScanResultConditionRequest?
 
         @inlinable
-        public init(creationDateCondition: CreationDateConditionRequest? = nil, deprecationTimeCondition: DeprecationTimeConditionRequest? = nil, imageNames: [String]? = nil, imageProviders: [String]? = nil, imageWatermarks: [ImageWatermarkFilterRequest]? = nil, marketplaceProductCodes: [String]? = nil) {
+        public init(creationDateCondition: CreationDateConditionRequest? = nil, deprecationTimeCondition: DeprecationTimeConditionRequest? = nil, imageNames: [String]? = nil, imageProviders: [String]? = nil, imageWatermarks: [ImageWatermarkFilterRequest]? = nil, marketplaceProductCodes: [String]? = nil, scanResultCondition: ScanResultConditionRequest? = nil) {
             self.creationDateCondition = creationDateCondition
             self.deprecationTimeCondition = deprecationTimeCondition
             self.imageNames = imageNames
             self.imageProviders = imageProviders
             self.imageWatermarks = imageWatermarks
             self.marketplaceProductCodes = marketplaceProductCodes
+            self.scanResultCondition = scanResultCondition
         }
 
         public func validate(name: String) throws {
@@ -46663,6 +50203,7 @@ extension EC2 {
             try self.imageNames?.forEach {
                 try validate($0, name: "imageNames[]", parent: name, max: 128)
             }
+            try self.scanResultCondition?.validate(name: "\(name).scanResultCondition")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -46672,6 +50213,7 @@ extension EC2 {
             case imageProviders = "ImageProvider"
             case imageWatermarks = "ImageWatermark"
             case marketplaceProductCodes = "MarketplaceProductCode"
+            case scanResultCondition = "ScanResultCondition"
         }
     }
 
@@ -46706,6 +50248,51 @@ extension EC2 {
             case snapshotId = "SnapshotId"
             case url = "Url"
             case userBucket = "UserBucket"
+        }
+    }
+
+    public struct ImageFinding: AWSDecodableShape {
+        public struct _PathsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), when Amazon Inspector first observed the finding.
+        public let firstObservedAt: Date?
+        /// Specifies whether a fix is available for the finding. This value is true when Amazon Inspector reports a full or partial fix for the finding.
+        public let fixAvailable: Bool?
+        /// The file paths in the AMI that are affected by the finding. Amazon EC2 returns up to 10 file paths for each finding.
+        @OptionalCustomCoding<EC2ArrayCoder<_PathsEncoding, String>>
+        public var paths: [String]?
+        /// The Amazon Inspector score for the finding.
+        public let score: Double?
+        /// The severity of the finding. The valid values are the following Amazon Inspector severity levels, which correspond to CVSS score ranges:    informational - CVSS score of 0.    low - CVSS score of 0.1 to 3.9.    medium - CVSS score of 4.0 to 6.9.    high - CVSS score of 7.0 to 8.9.    critical - CVSS score of 9.0 to 10.0.   For more information, see Software package vulnerability severity in the Amazon Inspector User Guide.
+        public let severityLabel: SeverityLabel?
+        /// The ID of the Amazon EBS snapshot of the AMI in which the finding was detected.
+        public let snapshotId: String?
+        /// The title of the finding.
+        public let title: String?
+        /// The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), when Amazon Inspector last updated the finding.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(firstObservedAt: Date? = nil, fixAvailable: Bool? = nil, paths: [String]? = nil, score: Double? = nil, severityLabel: SeverityLabel? = nil, snapshotId: String? = nil, title: String? = nil, updatedAt: Date? = nil) {
+            self.firstObservedAt = firstObservedAt
+            self.fixAvailable = fixAvailable
+            self.paths = paths
+            self.score = score
+            self.severityLabel = severityLabel
+            self.snapshotId = snapshotId
+            self.title = title
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case firstObservedAt = "firstObservedAt"
+            case fixAvailable = "fixAvailable"
+            case paths = "pathSet"
+            case score = "score"
+            case severityLabel = "severityLabel"
+            case snapshotId = "snapshotId"
+            case title = "title"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -46876,7 +50463,7 @@ extension EC2 {
         public let reportCreationTime: Date?
         /// The ID of the report.
         public let reportId: String?
-        /// The type of resource (ec2:Instance or ec2:LaunchTemplate).
+        /// The type of resource (ec2:Instance | ec2:LaunchTemplate | imagebuilder:ImageRecipe | imagebuilder:ContainerRecipe).
         public let resourceType: String?
         /// The number of times resources of this type reference this image in the account.
         public let usageCount: Int64?
@@ -46904,7 +50491,7 @@ extension EC2 {
     public struct ImageUsageResourceType: AWSDecodableShape {
         public struct _ResourceTypeOptionsEncoding: ArrayCoderProperties { public static let member = "item" }
 
-        /// The resource type. Valid values: ec2:Instance | ec2:LaunchTemplate
+        /// The resource type. Valid values: ec2:Instance | ec2:LaunchTemplate | imagebuilder:ImageRecipe | imagebuilder:ContainerRecipe
         public let resourceType: String?
         /// The options that affect the scope of the report. Valid only when ResourceType is ec2:LaunchTemplate.
         @OptionalCustomCoding<EC2ArrayCoder<_ResourceTypeOptionsEncoding, ImageUsageResourceTypeOption>>
@@ -46965,7 +50552,7 @@ extension EC2 {
     }
 
     public struct ImageUsageResourceTypeRequest: AWSEncodableShape {
-        /// The resource type. Valid values: ec2:Instance | ec2:LaunchTemplate
+        /// The resource type. Valid values: ec2:Instance | ec2:LaunchTemplate | imagebuilder:ImageRecipe | imagebuilder:ContainerRecipe
         public let resourceType: String?
         /// The options that affect the scope of the report. Valid only when ResourceType is ec2:LaunchTemplate.
         @OptionalCustomCoding<EC2StandardArrayCoder<ImageUsageResourceTypeOptionRequest>>
@@ -48703,6 +52290,41 @@ extension EC2 {
         }
     }
 
+    public struct InstanceFlexCostAllocationPolicyDocument: AWSEncodableShape & AWSDecodableShape {
+        public struct _DimensionsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _ReportingGranularityEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The CIDR range mappings to use for cost allocation. Specify this value when ReportingGranularity is cidr, and omit it otherwise.
+        public let cidrRangeSpecifications: FlexCostAllocationCidrRangeSpecifications?
+        /// The cost dimensions to report. This parameter is required. The only valid value is data-transfer.
+        @OptionalCustomCoding<EC2ArrayCoder<_DimensionsEncoding, FlexCostAllocationCostDimension>>
+        public var dimensions: [FlexCostAllocationCostDimension]?
+        /// The resource granularity level at which networking costs are allocated. This parameter is required. Specify exactly one value. Valid values are eni, ec2, subnet, vpc, account, and cidr.
+        @OptionalCustomCoding<EC2ArrayCoder<_ReportingGranularityEncoding, FlexCostAllocationReportingGranularity>>
+        public var reportingGranularity: [FlexCostAllocationReportingGranularity]?
+
+        @inlinable
+        public init(cidrRangeSpecifications: FlexCostAllocationCidrRangeSpecifications? = nil, dimensions: [FlexCostAllocationCostDimension]? = nil, reportingGranularity: [FlexCostAllocationReportingGranularity]? = nil) {
+            self.cidrRangeSpecifications = cidrRangeSpecifications
+            self.dimensions = dimensions
+            self.reportingGranularity = reportingGranularity
+        }
+
+        public func validate(name: String) throws {
+            try self.cidrRangeSpecifications?.validate(name: "\(name).cidrRangeSpecifications")
+            try self.validate(self.dimensions, name: "dimensions", parent: name, max: 2)
+            try self.validate(self.dimensions, name: "dimensions", parent: name, min: 1)
+            try self.validate(self.reportingGranularity, name: "reportingGranularity", parent: name, max: 1)
+            try self.validate(self.reportingGranularity, name: "reportingGranularity", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cidrRangeSpecifications = "CidrRangeSpecifications"
+            case dimensions = "Dimensions"
+            case reportingGranularity = "ReportingGranularity"
+        }
+    }
+
     public struct InstanceImageMetadata: AWSDecodableShape {
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
 
@@ -49473,7 +53095,7 @@ extension EC2 {
         }
     }
 
-    public struct InstanceRequirementsRequest: AWSEncodableShape {
+    public struct InstanceRequirementsRequest: AWSEncodableShape & AWSDecodableShape {
         public struct _AcceleratorManufacturersEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _AcceleratorNamesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _AcceleratorTypesEncoding: ArrayCoderProperties { public static let member = "item" }
@@ -49653,12 +53275,16 @@ extension EC2 {
     }
 
     public struct InstanceSecondaryInterface: AWSDecodableShape {
+        public struct _Ipv6AddressesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _PrivateIpAddressesEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// The attachment information for the secondary interface.
         public let attachment: InstanceSecondaryInterfaceAttachment?
         /// The type of secondary interface.
         public let interfaceType: SecondaryInterfaceType?
+        /// The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.
+        @OptionalCustomCoding<EC2ArrayCoder<_Ipv6AddressesEncoding, InstanceSecondaryInterfaceIpv6Address>>
+        public var ipv6Addresses: [InstanceSecondaryInterfaceIpv6Address]?
         /// The MAC address of the secondary interface.
         public let macAddress: String?
         /// The Amazon Web Services account ID of the owner of the secondary interface.
@@ -49676,11 +53302,14 @@ extension EC2 {
         public let sourceDestCheck: Bool?
         /// The status of the secondary interface.
         public let status: SecondaryInterfaceStatus?
+        /// The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks.
+        public let vlanMode: SecondaryInterfaceVlanMode?
 
         @inlinable
-        public init(attachment: InstanceSecondaryInterfaceAttachment? = nil, interfaceType: SecondaryInterfaceType? = nil, macAddress: String? = nil, ownerId: String? = nil, privateIpAddresses: [InstanceSecondaryInterfacePrivateIpAddress]? = nil, secondaryInterfaceId: String? = nil, secondaryNetworkId: String? = nil, secondarySubnetId: String? = nil, sourceDestCheck: Bool? = nil, status: SecondaryInterfaceStatus? = nil) {
+        public init(attachment: InstanceSecondaryInterfaceAttachment? = nil, interfaceType: SecondaryInterfaceType? = nil, ipv6Addresses: [InstanceSecondaryInterfaceIpv6Address]? = nil, macAddress: String? = nil, ownerId: String? = nil, privateIpAddresses: [InstanceSecondaryInterfacePrivateIpAddress]? = nil, secondaryInterfaceId: String? = nil, secondaryNetworkId: String? = nil, secondarySubnetId: String? = nil, sourceDestCheck: Bool? = nil, status: SecondaryInterfaceStatus? = nil, vlanMode: SecondaryInterfaceVlanMode? = nil) {
             self.attachment = attachment
             self.interfaceType = interfaceType
+            self.ipv6Addresses = ipv6Addresses
             self.macAddress = macAddress
             self.ownerId = ownerId
             self.privateIpAddresses = privateIpAddresses
@@ -49689,11 +53318,13 @@ extension EC2 {
             self.secondarySubnetId = secondarySubnetId
             self.sourceDestCheck = sourceDestCheck
             self.status = status
+            self.vlanMode = vlanMode
         }
 
         private enum CodingKeys: String, CodingKey {
             case attachment = "attachment"
             case interfaceType = "interfaceType"
+            case ipv6Addresses = "ipv6AddressSet"
             case macAddress = "macAddress"
             case ownerId = "ownerId"
             case privateIpAddresses = "privateIpAddressSet"
@@ -49702,6 +53333,7 @@ extension EC2 {
             case secondarySubnetId = "secondarySubnetId"
             case sourceDestCheck = "sourceDestCheck"
             case status = "status"
+            case vlanMode = "vlanMode"
         }
     }
 
@@ -49714,17 +53346,20 @@ extension EC2 {
         public let deleteOnTermination: Bool?
         /// The device index of the secondary interface.
         public let deviceIndex: Int?
+        /// The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks.
+        public let enaQueueCount: Int?
         /// The index of the network card.
         public let networkCardIndex: Int?
         /// The attachment state.
         public let status: AttachmentStatus?
 
         @inlinable
-        public init(attachmentId: String? = nil, attachTime: Date? = nil, deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, networkCardIndex: Int? = nil, status: AttachmentStatus? = nil) {
+        public init(attachmentId: String? = nil, attachTime: Date? = nil, deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, enaQueueCount: Int? = nil, networkCardIndex: Int? = nil, status: AttachmentStatus? = nil) {
             self.attachmentId = attachmentId
             self.attachTime = attachTime
             self.deleteOnTermination = deleteOnTermination
             self.deviceIndex = deviceIndex
+            self.enaQueueCount = enaQueueCount
             self.networkCardIndex = networkCardIndex
             self.status = status
         }
@@ -49734,8 +53369,37 @@ extension EC2 {
             case attachTime = "attachTime"
             case deleteOnTermination = "deleteOnTermination"
             case deviceIndex = "deviceIndex"
+            case enaQueueCount = "enaQueueCount"
             case networkCardIndex = "networkCardIndex"
             case status = "status"
+        }
+    }
+
+    public struct InstanceSecondaryInterfaceIpv6Address: AWSDecodableShape {
+        /// The IPv6 address.
+        public let ipv6Address: String?
+
+        @inlinable
+        public init(ipv6Address: String? = nil) {
+            self.ipv6Address = ipv6Address
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv6Address = "ipv6Address"
+        }
+    }
+
+    public struct InstanceSecondaryInterfaceIpv6AddressRequest: AWSEncodableShape {
+        /// The IPv6 address.
+        public let ipv6Address: String?
+
+        @inlinable
+        public init(ipv6Address: String? = nil) {
+            self.ipv6Address = ipv6Address
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv6Address = "Ipv6Address"
         }
     }
 
@@ -49768,14 +53432,22 @@ extension EC2 {
     }
 
     public struct InstanceSecondaryInterfaceSpecificationRequest: AWSEncodableShape {
+        public struct _Ipv6AddressesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _PrivateIpAddressesEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// Indicates whether the secondary interface is deleted when the instance is terminated. The only supported value for this field is true.
         public let deleteOnTermination: Bool?
         /// The device index for the secondary interface attachment.
         public let deviceIndex: Int?
+        /// The number of ENA queues to create for the secondary interface. The value must be a power of 2 and can't exceed the maximum for each interface. The total for the interfaces on a network card can't exceed the network card's maximum. If you don't specify a value, Amazon EC2 uses the network card's default. Supported only for virtual-edge secondary networks.
+        public let enaQueueCount: Int?
         /// The type of secondary interface.
         public let interfaceType: SecondaryInterfaceType?
+        /// The number of IPv6 addresses to assign to the secondary interface. The value must be greater than 0. You can specify this parameter only for a secondary interface in an IPv6 secondary subnet. You can't specify both Ipv6Addresses and Ipv6AddressCount. Supported only for virtual-edge secondary networks.
+        public let ipv6AddressCount: Int?
+        /// The IPv6 addresses to assign to the secondary interface. You can specify this parameter only for a secondary interface in an IPv6 secondary subnet. You can't specify both Ipv6Addresses and Ipv6AddressCount. Supported only for virtual-edge secondary networks.
+        @OptionalCustomCoding<EC2ArrayCoder<_Ipv6AddressesEncoding, InstanceSecondaryInterfaceIpv6AddressRequest>>
+        public var ipv6Addresses: [InstanceSecondaryInterfaceIpv6AddressRequest]?
         /// The index of the network card. The network card must support secondary interfaces.
         public let networkCardIndex: Int?
         /// The number of private IPv4 addresses to assign to the secondary interface.
@@ -49785,26 +53457,36 @@ extension EC2 {
         public var privateIpAddresses: [InstanceSecondaryInterfacePrivateIpAddressRequest]?
         /// The ID of the secondary subnet.
         public let secondarySubnetId: String?
+        /// The VLAN mode of the secondary interface. Required for secondary interfaces in virtual-edge secondary networks, and not supported for secondary interfaces in rdma secondary networks.
+        public let vlanMode: SecondaryInterfaceVlanMode?
 
         @inlinable
-        public init(deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, interfaceType: SecondaryInterfaceType? = nil, networkCardIndex: Int? = nil, privateIpAddressCount: Int? = nil, privateIpAddresses: [InstanceSecondaryInterfacePrivateIpAddressRequest]? = nil, secondarySubnetId: String? = nil) {
+        public init(deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, enaQueueCount: Int? = nil, interfaceType: SecondaryInterfaceType? = nil, ipv6AddressCount: Int? = nil, ipv6Addresses: [InstanceSecondaryInterfaceIpv6AddressRequest]? = nil, networkCardIndex: Int? = nil, privateIpAddressCount: Int? = nil, privateIpAddresses: [InstanceSecondaryInterfacePrivateIpAddressRequest]? = nil, secondarySubnetId: String? = nil, vlanMode: SecondaryInterfaceVlanMode? = nil) {
             self.deleteOnTermination = deleteOnTermination
             self.deviceIndex = deviceIndex
+            self.enaQueueCount = enaQueueCount
             self.interfaceType = interfaceType
+            self.ipv6AddressCount = ipv6AddressCount
+            self.ipv6Addresses = ipv6Addresses
             self.networkCardIndex = networkCardIndex
             self.privateIpAddressCount = privateIpAddressCount
             self.privateIpAddresses = privateIpAddresses
             self.secondarySubnetId = secondarySubnetId
+            self.vlanMode = vlanMode
         }
 
         private enum CodingKeys: String, CodingKey {
             case deleteOnTermination = "DeleteOnTermination"
             case deviceIndex = "DeviceIndex"
+            case enaQueueCount = "EnaQueueCount"
             case interfaceType = "InterfaceType"
+            case ipv6AddressCount = "Ipv6AddressCount"
+            case ipv6Addresses = "Ipv6Address"
             case networkCardIndex = "NetworkCardIndex"
             case privateIpAddressCount = "PrivateIpAddressCount"
             case privateIpAddresses = "PrivateIpAddress"
             case secondarySubnetId = "SecondarySubnetId"
+            case vlanMode = "VlanMode"
         }
     }
 
@@ -49897,11 +53579,13 @@ extension EC2 {
         public let `operator`: OperatorResponse?
         /// The Amazon Resource Name (ARN) of the Outpost.
         public let outpostArn: String?
+        /// Reports the performance-related health status for the instance. This information is returned only when performance status checks are enabled for the instance.
+        public let performanceStatus: PerformanceStatusSummary?
         /// Reports impaired functionality that stems from issues related to the systems that support an instance, such as hardware failures and network connectivity problems.
         public let systemStatus: InstanceStatusSummary?
 
         @inlinable
-        public init(applicationStatus: ApplicationStatusSummary? = nil, attachedEbsStatus: EbsStatusSummary? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, events: [InstanceStatusEvent]? = nil, instanceId: String? = nil, instanceState: InstanceState? = nil, instanceStatus: InstanceStatusSummary? = nil, operator: OperatorResponse? = nil, outpostArn: String? = nil, systemStatus: InstanceStatusSummary? = nil) {
+        public init(applicationStatus: ApplicationStatusSummary? = nil, attachedEbsStatus: EbsStatusSummary? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, events: [InstanceStatusEvent]? = nil, instanceId: String? = nil, instanceState: InstanceState? = nil, instanceStatus: InstanceStatusSummary? = nil, operator: OperatorResponse? = nil, outpostArn: String? = nil, performanceStatus: PerformanceStatusSummary? = nil, systemStatus: InstanceStatusSummary? = nil) {
             self.applicationStatus = applicationStatus
             self.attachedEbsStatus = attachedEbsStatus
             self.availabilityZone = availabilityZone
@@ -49912,6 +53596,7 @@ extension EC2 {
             self.instanceStatus = instanceStatus
             self.`operator` = `operator`
             self.outpostArn = outpostArn
+            self.performanceStatus = performanceStatus
             self.systemStatus = systemStatus
         }
 
@@ -49926,6 +53611,7 @@ extension EC2 {
             case instanceStatus = "instanceStatus"
             case `operator` = "operator"
             case outpostArn = "outpostArn"
+            case performanceStatus = "performanceStatus"
             case systemStatus = "systemStatus"
         }
     }
@@ -51069,9 +54755,9 @@ extension EC2 {
         public let organizationHandle: String?
         /// The ID of the Amazon Web Services account that owns the internet registry association.
         public let ownerId: String?
-        /// The Regional Internet Registry. Possible values:    ripe - RIPE NCC (Europe, the Middle East, and Central Asia).    apnic - APNIC (Asia Pacific).    arin - ARIN (North America).    lacnic - LACNIC (Latin America and the Caribbean).
+        /// The internet registry. Possible values:    ripe - RIPE NCC (Europe, the Middle East, and Central Asia).    apnic - APNIC (Asia Pacific).    arin - ARIN (North America).    lacnic - LACNIC (Latin America and the Caribbean).    nicbr - NIC.br (Brazil).
         public let rir: Rir?
-        /// The state of the internet registry association. Valid values: pending-activation | pending-enable | create-in-progress | create-failed | enable-in-progress | enable-complete | enable-failed | delete-in-progress | delete-complete | delete-failed.
+        /// The state of the internet registry association. Valid values: pending-enable | create-in-progress | create-failed | enable-in-progress | enable-complete | enable-failed | disable-in-progress | disable-complete | disable-failed | delete-in-progress | delete-complete | delete-failed.
         public let state: IpamInternetRegistryAssociationState?
         /// A message describing the current state of the internet registry association, including additional details such as the reason for a failure.
         public let stateMessage: String?
@@ -51258,7 +54944,7 @@ extension EC2 {
         public let ipamPolicyId: String?
         /// The locale of the IPAM policy document.
         public let locale: String?
-        /// The resource type of the IPAM policy document. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses
+        /// The resource type of the IPAM policy document. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses   Application Load Balancers   Amazon RDS   NAT gateways in regional availability mode   Lambda Network Connector   Automated Internet Firewall
         public let resourceType: IpamPolicyResourceType?
 
         @inlinable
@@ -52265,7 +55951,7 @@ extension EC2 {
         public let maxLength: Int?
         /// Specifies whether to permit more specific route announcements than the CIDR prefix. When enabled, ASNs can announce sub-prefixes of the authorized CIDR up to the specified maximum length. Default: false.
         public let permitMoreSpecificAnnouncements: Bool?
-        /// The state of the routing policy registration. Valid values: pending-activate | activate-failed | create-in-progress | create-complete | update-in-progress | update-complete | delete-in-progress | delete-complete.
+        /// The state of the routing policy registration. Valid values: pending-activate | activate-failed | create-in-progress | create-complete | update-in-progress | update-complete | delete-in-progress | delete-complete | disable-complete.
         public let state: IpamRoutingPolicyRegistrationState?
 
         @inlinable
@@ -53632,14 +57318,22 @@ extension EC2 {
     }
 
     public struct LaunchTemplateInstanceSecondaryInterfaceSpecification: AWSDecodableShape {
+        public struct _Ipv6AddressesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _PrivateIpAddressesEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// Indicates whether the secondary interface is deleted when the instance is terminated. The only supported value for this field is true.
         public let deleteOnTermination: Bool?
         /// The device index for the secondary interface attachment.
         public let deviceIndex: Int?
+        /// The number of ENA queues to create for the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks.
+        public let enaQueueCount: Int?
         /// The type of secondary interface.
         public let interfaceType: SecondaryInterfaceType?
+        /// The number of IPv6 addresses to assign to the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks.
+        public let ipv6AddressCount: Int?
+        /// The IPv6 addresses to assign to the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks.
+        @OptionalCustomCoding<EC2ArrayCoder<_Ipv6AddressesEncoding, LaunchTemplateSecondaryInterfaceIpv6Address>>
+        public var ipv6Addresses: [LaunchTemplateSecondaryInterfaceIpv6Address]?
         /// The index of the network card.
         public let networkCardIndex: Int?
         /// The number of private IPv4 addresses to assign to the secondary interface. If you specify privateIpAddressCount you cannot specify privateIpAddresses
@@ -53649,38 +57343,56 @@ extension EC2 {
         public var privateIpAddresses: [SecondaryInterfacePrivateIpAddressSpecification]?
         /// The ID of the secondary subnet.
         public let secondarySubnetId: String?
+        /// The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks.
+        public let vlanMode: SecondaryInterfaceVlanMode?
 
         @inlinable
-        public init(deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, interfaceType: SecondaryInterfaceType? = nil, networkCardIndex: Int? = nil, privateIpAddressCount: Int? = nil, privateIpAddresses: [SecondaryInterfacePrivateIpAddressSpecification]? = nil, secondarySubnetId: String? = nil) {
+        public init(deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, enaQueueCount: Int? = nil, interfaceType: SecondaryInterfaceType? = nil, ipv6AddressCount: Int? = nil, ipv6Addresses: [LaunchTemplateSecondaryInterfaceIpv6Address]? = nil, networkCardIndex: Int? = nil, privateIpAddressCount: Int? = nil, privateIpAddresses: [SecondaryInterfacePrivateIpAddressSpecification]? = nil, secondarySubnetId: String? = nil, vlanMode: SecondaryInterfaceVlanMode? = nil) {
             self.deleteOnTermination = deleteOnTermination
             self.deviceIndex = deviceIndex
+            self.enaQueueCount = enaQueueCount
             self.interfaceType = interfaceType
+            self.ipv6AddressCount = ipv6AddressCount
+            self.ipv6Addresses = ipv6Addresses
             self.networkCardIndex = networkCardIndex
             self.privateIpAddressCount = privateIpAddressCount
             self.privateIpAddresses = privateIpAddresses
             self.secondarySubnetId = secondarySubnetId
+            self.vlanMode = vlanMode
         }
 
         private enum CodingKeys: String, CodingKey {
             case deleteOnTermination = "deleteOnTermination"
             case deviceIndex = "deviceIndex"
+            case enaQueueCount = "enaQueueCount"
             case interfaceType = "interfaceType"
+            case ipv6AddressCount = "ipv6AddressCount"
+            case ipv6Addresses = "ipv6AddressSet"
             case networkCardIndex = "networkCardIndex"
             case privateIpAddressCount = "privateIpAddressCount"
             case privateIpAddresses = "privateIpAddressesSet"
             case secondarySubnetId = "secondarySubnetId"
+            case vlanMode = "vlanMode"
         }
     }
 
     public struct LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest: AWSEncodableShape {
+        public struct _Ipv6AddressesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _PrivateIpAddressesEncoding: ArrayCoderProperties { public static let member = "SecondaryInterfacePrivateIpAddressSpecification" }
 
         /// Indicates whether the secondary interface is deleted when the instance is terminated. The only supported value for this field is true.
         public let deleteOnTermination: Bool?
         /// The device index for the secondary interface attachment.
         public let deviceIndex: Int?
+        /// The number of ENA queues to create for the secondary interface. When you launch an instance from the launch template, the same rules apply as for EnaQueueCount in InstanceSecondaryInterfaceSpecificationRequest.
+        public let enaQueueCount: Int?
         /// The type of secondary interface.
         public let interfaceType: SecondaryInterfaceType?
+        /// The number of IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for Ipv6AddressCount in InstanceSecondaryInterfaceSpecificationRequest.
+        public let ipv6AddressCount: Int?
+        /// The IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for Ipv6Addresses in InstanceSecondaryInterfaceSpecificationRequest.
+        @OptionalCustomCoding<EC2ArrayCoder<_Ipv6AddressesEncoding, LaunchTemplateSecondaryInterfaceIpv6AddressRequest>>
+        public var ipv6Addresses: [LaunchTemplateSecondaryInterfaceIpv6AddressRequest]?
         /// The index of the network card.
         public let networkCardIndex: Int?
         /// The number of private IPv4 addresses to assign to the secondary interface.
@@ -53690,26 +57402,36 @@ extension EC2 {
         public var privateIpAddresses: [SecondaryInterfacePrivateIpAddressSpecificationRequest]?
         /// The ID of the secondary subnet.
         public let secondarySubnetId: String?
+        /// The VLAN mode of the secondary interface. When you launch an instance from the launch template, the same rules apply as for VlanMode in InstanceSecondaryInterfaceSpecificationRequest.
+        public let vlanMode: SecondaryInterfaceVlanMode?
 
         @inlinable
-        public init(deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, interfaceType: SecondaryInterfaceType? = nil, networkCardIndex: Int? = nil, privateIpAddressCount: Int? = nil, privateIpAddresses: [SecondaryInterfacePrivateIpAddressSpecificationRequest]? = nil, secondarySubnetId: String? = nil) {
+        public init(deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, enaQueueCount: Int? = nil, interfaceType: SecondaryInterfaceType? = nil, ipv6AddressCount: Int? = nil, ipv6Addresses: [LaunchTemplateSecondaryInterfaceIpv6AddressRequest]? = nil, networkCardIndex: Int? = nil, privateIpAddressCount: Int? = nil, privateIpAddresses: [SecondaryInterfacePrivateIpAddressSpecificationRequest]? = nil, secondarySubnetId: String? = nil, vlanMode: SecondaryInterfaceVlanMode? = nil) {
             self.deleteOnTermination = deleteOnTermination
             self.deviceIndex = deviceIndex
+            self.enaQueueCount = enaQueueCount
             self.interfaceType = interfaceType
+            self.ipv6AddressCount = ipv6AddressCount
+            self.ipv6Addresses = ipv6Addresses
             self.networkCardIndex = networkCardIndex
             self.privateIpAddressCount = privateIpAddressCount
             self.privateIpAddresses = privateIpAddresses
             self.secondarySubnetId = secondarySubnetId
+            self.vlanMode = vlanMode
         }
 
         private enum CodingKeys: String, CodingKey {
             case deleteOnTermination = "DeleteOnTermination"
             case deviceIndex = "DeviceIndex"
+            case enaQueueCount = "EnaQueueCount"
             case interfaceType = "InterfaceType"
+            case ipv6AddressCount = "Ipv6AddressCount"
+            case ipv6Addresses = "Ipv6Address"
             case networkCardIndex = "NetworkCardIndex"
             case privateIpAddressCount = "PrivateIpAddressCount"
             case privateIpAddresses = "PrivateIpAddress"
             case secondarySubnetId = "SecondarySubnetId"
+            case vlanMode = "VlanMode"
         }
     }
 
@@ -53959,6 +57681,34 @@ extension EC2 {
         }
     }
 
+    public struct LaunchTemplateSecondaryInterfaceIpv6Address: AWSDecodableShape {
+        /// The IPv6 address.
+        public let ipv6Address: String?
+
+        @inlinable
+        public init(ipv6Address: String? = nil) {
+            self.ipv6Address = ipv6Address
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv6Address = "ipv6Address"
+        }
+    }
+
+    public struct LaunchTemplateSecondaryInterfaceIpv6AddressRequest: AWSEncodableShape {
+        /// The IPv6 address.
+        public let ipv6Address: String?
+
+        @inlinable
+        public init(ipv6Address: String? = nil) {
+            self.ipv6Address = ipv6Address
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv6Address = "Ipv6Address"
+        }
+    }
+
     public struct LaunchTemplateSpecification: AWSEncodableShape {
         /// The ID of the launch template. You must specify either the launch template ID or the launch template name, but not both.
         public let launchTemplateId: String?
@@ -54130,30 +57880,44 @@ extension EC2 {
     }
 
     public struct LaunchTemplatesMonitoring: AWSDecodableShape {
+        public struct _MetricCategoryIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
         /// Indicates whether detailed monitoring is enabled. Otherwise, basic monitoring is enabled.
         public let enabled: Bool?
+        /// The IDs of the metric categories to associate with the instance.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricCategoryIdsEncoding, String>>
+        public var metricCategoryIds: [String]?
 
         @inlinable
-        public init(enabled: Bool? = nil) {
+        public init(enabled: Bool? = nil, metricCategoryIds: [String]? = nil) {
             self.enabled = enabled
+            self.metricCategoryIds = metricCategoryIds
         }
 
         private enum CodingKeys: String, CodingKey {
             case enabled = "enabled"
+            case metricCategoryIds = "metricCategoryIdSet"
         }
     }
 
     public struct LaunchTemplatesMonitoringRequest: AWSEncodableShape {
+        public struct _MetricCategoryIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
         /// Specify true to enable detailed monitoring. Otherwise, basic monitoring is enabled.
         public let enabled: Bool?
+        /// The IDs of the metric categories to associate with the instance. To specify metric categories, you must also enable detailed monitoring.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricCategoryIdsEncoding, String>>
+        public var metricCategoryIds: [String]?
 
         @inlinable
-        public init(enabled: Bool? = nil) {
+        public init(enabled: Bool? = nil, metricCategoryIds: [String]? = nil) {
             self.enabled = enabled
+            self.metricCategoryIds = metricCategoryIds
         }
 
         private enum CodingKeys: String, CodingKey {
             case enabled = "Enabled"
+            case metricCategoryIds = "MetricCategoryId"
         }
     }
 
@@ -55227,7 +58991,7 @@ extension EC2 {
         }
     }
 
-    public struct MemoryGiBPerVCpuRequest: AWSEncodableShape {
+    public struct MemoryGiBPerVCpuRequest: AWSEncodableShape & AWSDecodableShape {
         /// The maximum amount of memory per vCPU, in GiB. To specify no maximum limit, omit this parameter.
         public let max: Double?
         /// The minimum amount of memory per vCPU, in GiB. To specify no minimum limit, omit this parameter.
@@ -55277,7 +59041,7 @@ extension EC2 {
         }
     }
 
-    public struct MemoryMiBRequest: AWSEncodableShape {
+    public struct MemoryMiBRequest: AWSEncodableShape & AWSDecodableShape {
         /// The maximum amount of memory, in MiB. To specify no maximum limit, omit this parameter.
         public let max: Int?
         /// The minimum amount of memory, in MiB. To specify no minimum limit, specify 0.
@@ -55292,6 +59056,33 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case max = "Max"
             case min = "Min"
+        }
+    }
+
+    public struct MetricCategory: AWSDecodableShape {
+        public struct _MetricsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The ID of the metric category.
+        public let metricCategoryId: String?
+        /// The names of the metrics in the metric category.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricsEncoding, String>>
+        public var metrics: [String]?
+        /// Any tags assigned to the metric category.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+
+        @inlinable
+        public init(metricCategoryId: String? = nil, metrics: [String]? = nil, tags: [Tag]? = nil) {
+            self.metricCategoryId = metricCategoryId
+            self.metrics = metrics
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metricCategoryId = "metricCategoryId"
+            case metrics = "metricSet"
+            case tags = "tagSet"
         }
     }
 
@@ -55433,12 +59224,16 @@ extension EC2 {
     }
 
     public struct ModifyAccountVpcEncryptionControlRequest: AWSEncodableShape {
+        /// Specifies whether to exclude Amazon API Gateway V2 from account-level encryption enforcement.
+        public let apiGatewayV2: VpcEncryptionControlExclusionStateInput?
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
         /// Specifies whether to exclude egress-only internet gateway resource from account-level encryption enforcement.
         public let egressOnlyInternetGateway: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude Elastic File System service from account-level encryption enforcement.
         public let elasticFileSystem: VpcEncryptionControlExclusionStateInput?
+        /// Specifies whether to exclude Amazon Web Services Global Accelerator from account-level encryption enforcement.
+        public let globalAccelerator: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude internet gateway resource from account-level encryption enforcement.
         public let internetGateway: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude Lambda service from account-level encryption enforcement.
@@ -55455,10 +59250,12 @@ extension EC2 {
         public let vpcPeering: VpcEncryptionControlExclusionStateInput?
 
         @inlinable
-        public init(dryRun: Bool? = nil, egressOnlyInternetGateway: VpcEncryptionControlExclusionStateInput? = nil, elasticFileSystem: VpcEncryptionControlExclusionStateInput? = nil, internetGateway: VpcEncryptionControlExclusionStateInput? = nil, lambda: VpcEncryptionControlExclusionStateInput? = nil, mode: AccountVpcEncryptionControlMode? = nil, natGateway: VpcEncryptionControlExclusionStateInput? = nil, virtualPrivateGateway: VpcEncryptionControlExclusionStateInput? = nil, vpcLattice: VpcEncryptionControlExclusionStateInput? = nil, vpcPeering: VpcEncryptionControlExclusionStateInput? = nil) {
+        public init(apiGatewayV2: VpcEncryptionControlExclusionStateInput? = nil, dryRun: Bool? = nil, egressOnlyInternetGateway: VpcEncryptionControlExclusionStateInput? = nil, elasticFileSystem: VpcEncryptionControlExclusionStateInput? = nil, globalAccelerator: VpcEncryptionControlExclusionStateInput? = nil, internetGateway: VpcEncryptionControlExclusionStateInput? = nil, lambda: VpcEncryptionControlExclusionStateInput? = nil, mode: AccountVpcEncryptionControlMode? = nil, natGateway: VpcEncryptionControlExclusionStateInput? = nil, virtualPrivateGateway: VpcEncryptionControlExclusionStateInput? = nil, vpcLattice: VpcEncryptionControlExclusionStateInput? = nil, vpcPeering: VpcEncryptionControlExclusionStateInput? = nil) {
+            self.apiGatewayV2 = apiGatewayV2
             self.dryRun = dryRun
             self.egressOnlyInternetGateway = egressOnlyInternetGateway
             self.elasticFileSystem = elasticFileSystem
+            self.globalAccelerator = globalAccelerator
             self.internetGateway = internetGateway
             self.lambda = lambda
             self.mode = mode
@@ -55469,9 +59266,11 @@ extension EC2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case apiGatewayV2 = "ApiGatewayV2"
             case dryRun = "DryRun"
             case egressOnlyInternetGateway = "EgressOnlyInternetGateway"
             case elasticFileSystem = "ElasticFileSystem"
+            case globalAccelerator = "GlobalAccelerator"
             case internetGateway = "InternetGateway"
             case lambda = "Lambda"
             case mode = "Mode"
@@ -55903,7 +59702,7 @@ extension EC2 {
         public let connectionLogOptions: ConnectionLogOptions?
         /// A brief description of the Client VPN endpoint.
         public let description: String?
-        /// The device posture options for the Client VPN endpoint. Specifying this parameter replaces the entire device posture configuration for the endpoint. To remove all device trust providers, specify an empty list.
+        /// The device posture options for the Client VPN endpoint. Specifying this parameter replaces the entire device posture configuration for the endpoint. To disable device posture and remove all device trust providers, specify false for Enabled.
         public let devicePostureOptions: DevicePostureOptions?
         /// Indicates whether the client VPN session is disconnected after the maximum timeout specified in sessionTimeoutHours is reached. If true, users are prompted to reconnect client VPN. If false, client VPN attempts to reconnect automatically. The default value is true.
         public let disconnectOnSessionTimeout: Bool?
@@ -56993,7 +60792,7 @@ extension EC2 {
         public let ipamPolicyId: String?
         /// The locale for which to modify the allocation rules.
         public let locale: String?
-        /// The resource type for which to modify the allocation rules. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses
+        /// The resource type for which to modify the allocation rules. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses   Application Load Balancers   Amazon RDS   NAT gateways in regional availability mode   Lambda Network Connector   Automated Internet Firewall
         public let resourceType: IpamPolicyResourceType?
 
         @inlinable
@@ -57712,6 +61511,45 @@ extension EC2 {
         }
     }
 
+    public struct ModifyMetricCategoryRequest: AWSEncodableShape {
+        public struct _MetricsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the metric category.
+        public let metricCategoryId: String?
+        /// The names of the metrics for the metric category. These metrics replace the existing metrics, and must differ from the current set. Specify each metric by its Amazon CloudWatch metric name or its OpenTelemetry metric name. The two names for a measurement are separate entries, and you can include both. In Regions where Amazon CloudWatch OpenTelemetry metrics aren't available, you can't specify OpenTelemetry metric names.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricsEncoding, String>>
+        public var metrics: [String]?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, metricCategoryId: String? = nil, metrics: [String]? = nil) {
+            self.dryRun = dryRun
+            self.metricCategoryId = metricCategoryId
+            self.metrics = metrics
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case metricCategoryId = "MetricCategoryId"
+            case metrics = "Metric"
+        }
+    }
+
+    public struct ModifyMetricCategoryResult: AWSDecodableShape {
+        /// Information about the metric category.
+        public let metricCategory: MetricCategory?
+
+        @inlinable
+        public init(metricCategory: MetricCategory? = nil) {
+            self.metricCategory = metricCategory
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metricCategory = "metricCategory"
+        }
+    }
+
     public struct ModifyNetworkInterfaceAttributeRequest: AWSEncodableShape {
         public struct _AssociatedSubnetIdsEncoding: ArrayCoderProperties { public static let member = "AssociatedSubnetId" }
         public struct _GroupsEncoding: ArrayCoderProperties { public static let member = "SecurityGroupId" }
@@ -57768,6 +61606,83 @@ extension EC2 {
             case groups = "SecurityGroupId"
             case networkInterfaceId = "networkInterfaceId"
             case sourceDestCheck = "sourceDestCheck"
+        }
+    }
+
+    public struct ModifyNetworkingFlexCostAllocationPolicyRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensuring idempotency.
+        public let clientToken: String?
+        /// A description for the policy. The description can be up to 1024 characters long.
+        public let description: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the flex cost allocation policy to modify. This parameter is required.
+        public let fcaPolicyId: String?
+        /// The updated policy document that defines cost allocation for EC2 instances.
+        public let instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument?
+        /// The updated policy document that defines cost allocation for NAT gateways.
+        public let natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument?
+        /// The updated policy document that defines cost allocation for Amazon VPC peering connections.
+        public let pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument?
+        /// Specifies whether showback reporting is enabled for the policy. If you omit this parameter, the current setting is unchanged.
+        public let showBackEnabled: Bool?
+
+        @inlinable
+        public init(clientToken: String? = ModifyNetworkingFlexCostAllocationPolicyRequest.idempotencyToken(), description: String? = nil, dryRun: Bool? = nil, fcaPolicyId: String? = nil, instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument? = nil, natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument? = nil, pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument? = nil, showBackEnabled: Bool? = nil) {
+            self.clientToken = clientToken
+            self.description = description
+            self.dryRun = dryRun
+            self.fcaPolicyId = fcaPolicyId
+            self.instanceFcaPolicyDocument = instanceFcaPolicyDocument
+            self.natFcaPolicyDocument = natFcaPolicyDocument
+            self.pcxFcaPolicyDocument = pcxFcaPolicyDocument
+            self.showBackEnabled = showBackEnabled
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.fcaPolicyId, name: "fcaPolicyId", parent: name, max: 22)
+            try self.validate(self.fcaPolicyId, name: "fcaPolicyId", parent: name, min: 22)
+            try self.validate(self.fcaPolicyId, name: "fcaPolicyId", parent: name, pattern: "^fcap-[a-f0-9]{17}$")
+            try self.instanceFcaPolicyDocument?.validate(name: "\(name).instanceFcaPolicyDocument")
+            try self.natFcaPolicyDocument?.validate(name: "\(name).natFcaPolicyDocument")
+            try self.pcxFcaPolicyDocument?.validate(name: "\(name).pcxFcaPolicyDocument")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case description = "Description"
+            case dryRun = "DryRun"
+            case fcaPolicyId = "FcaPolicyId"
+            case instanceFcaPolicyDocument = "InstanceFcaPolicyDocument"
+            case natFcaPolicyDocument = "NatFcaPolicyDocument"
+            case pcxFcaPolicyDocument = "PcxFcaPolicyDocument"
+            case showBackEnabled = "ShowBackEnabled"
+        }
+    }
+
+    public struct ModifyNetworkingFlexCostAllocationPolicyResult: AWSDecodableShape {
+        /// The ID of the flex cost allocation policy.
+        public let fcaPolicyId: String?
+        /// The date and time when the policy was updated.
+        public let updatedAt: Date?
+        /// The version number of the policy that this modification created.
+        public let version: Int?
+        /// The date and time when the new version of the policy is expected to apply to network traffic.
+        public let versionExpectedEffectiveAt: Date?
+
+        @inlinable
+        public init(fcaPolicyId: String? = nil, updatedAt: Date? = nil, version: Int? = nil, versionExpectedEffectiveAt: Date? = nil) {
+            self.fcaPolicyId = fcaPolicyId
+            self.updatedAt = updatedAt
+            self.version = version
+            self.versionExpectedEffectiveAt = versionExpectedEffectiveAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fcaPolicyId = "fcaPolicyId"
+            case updatedAt = "updatedAt"
+            case version = "version"
+            case versionExpectedEffectiveAt = "versionExpectedEffectiveAt"
         }
     }
 
@@ -58349,6 +62264,76 @@ extension EC2 {
         }
     }
 
+    public struct ModifyTransitGatewayAttachmentNatConfigurationRequest: AWSEncodableShape {
+        public struct _NatGatewayRulesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The NAT gateway rules for the attachment. The rules that you specify replace all existing NAT gateway rules for the attachment.  You can specify up to 50 rules for an attachment. If you omit this parameter, the existing rules don't change.  To remove all rules, use ResetNatGatewayRules.
+        @OptionalCustomCoding<EC2ArrayCoder<_NatGatewayRulesEncoding, TransitGatewayNatRuleRequest>>
+        public var natGatewayRules: [TransitGatewayNatRuleRequest]?
+        /// Specifies whether to enable or disable NAT gateway support for the attachment. To enable NAT gateway support, the attachment  must have at least one NAT gateway rule. You can't modify the NAT configuration while NAT gateway support is enabling  or disabling. If you omit this parameter, the current value doesn't change.
+        public let natGatewaySupport: TransitGatewayAttachmentNatGatewaySupportValue?
+        /// Specifies whether the transit gateway installs routes for the NAT CIDRs in the route tables to which the attachment  propagates. For VPC attachments, the transit gateway always installs these routes. You can enable or disable this option only for  Amazon Web Services Direct Connect gateway attachments and Site-to-Site VPN attachments that use dynamic routing. For these  attachments, the default is enable. If you omit this parameter, the current value doesn't change.
+        public let natSystemRouteSupport: TransitGatewayAttachmentNatSystemRouteSupportValue?
+        /// Specifies whether to remove all NAT gateway rules from the attachment. If you omit this parameter, the transit gateway doesn't  remove any rules. You can't specify this parameter together with NatGatewayRules. Because you can't enable  NAT gateway support without rules, also set NatGatewaySupport to disable in the same request  if NAT gateway support is currently enabled.
+        public let resetNatGatewayRules: Bool?
+        /// The ID of the transit gateway attachment.
+        public let transitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, natGatewayRules: [TransitGatewayNatRuleRequest]? = nil, natGatewaySupport: TransitGatewayAttachmentNatGatewaySupportValue? = nil, natSystemRouteSupport: TransitGatewayAttachmentNatSystemRouteSupportValue? = nil, resetNatGatewayRules: Bool? = nil, transitGatewayAttachmentId: String? = nil) {
+            self.dryRun = dryRun
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
+            self.natSystemRouteSupport = natSystemRouteSupport
+            self.resetNatGatewayRules = resetNatGatewayRules
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.natGatewayRules, name: "natGatewayRules", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case natGatewayRules = "NatGatewayRule"
+            case natGatewaySupport = "NatGatewaySupport"
+            case natSystemRouteSupport = "NatSystemRouteSupport"
+            case resetNatGatewayRules = "ResetNatGatewayRules"
+            case transitGatewayAttachmentId = "TransitGatewayAttachmentId"
+        }
+    }
+
+    public struct ModifyTransitGatewayAttachmentNatConfigurationResult: AWSDecodableShape {
+        public struct _NatGatewayRulesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The NAT gateway rules for the attachment.
+        @OptionalCustomCoding<EC2ArrayCoder<_NatGatewayRulesEncoding, TransitGatewayNatRule>>
+        public var natGatewayRules: [TransitGatewayNatRule]?
+        /// The state of NAT gateway support for the attachment.
+        public let natGatewaySupport: TransitGatewayAttachmentNatGatewaySupportState?
+        /// Specifies whether the transit gateway installs routes for the NAT CIDRs in the route tables to which the attachment propagates.
+        public let natSystemRouteSupport: TransitGatewayAttachmentNatSystemRouteSupportValue?
+        /// The ID of the transit gateway attachment.
+        public let transitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(natGatewayRules: [TransitGatewayNatRule]? = nil, natGatewaySupport: TransitGatewayAttachmentNatGatewaySupportState? = nil, natSystemRouteSupport: TransitGatewayAttachmentNatSystemRouteSupportValue? = nil, transitGatewayAttachmentId: String? = nil) {
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
+            self.natSystemRouteSupport = natSystemRouteSupport
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case natGatewayRules = "natGatewayRuleSet"
+            case natGatewaySupport = "natGatewaySupport"
+            case natSystemRouteSupport = "natSystemRouteSupport"
+            case transitGatewayAttachmentId = "transitGatewayAttachmentId"
+        }
+    }
+
     public struct ModifyTransitGatewayMeteringPolicyRequest: AWSEncodableShape {
         /// The IDs of middlebox attachments to add to the metering policy.
         @OptionalCustomCoding<EC2StandardArrayCoder<String>>
@@ -58388,6 +62373,63 @@ extension EC2 {
 
         private enum CodingKeys: String, CodingKey {
             case transitGatewayMeteringPolicy = "transitGatewayMeteringPolicy"
+        }
+    }
+
+    public struct ModifyTransitGatewayNetworkFunctionAttachmentRequest: AWSEncodableShape {
+        public struct _AddAvailabilityZoneIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _AddAvailabilityZonesEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _RemoveAvailabilityZoneIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _RemoveAvailabilityZonesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The IDs of the Availability Zones to add to the attachment. You can't add and remove the same Availability Zone in a single request.
+        @OptionalCustomCoding<EC2ArrayCoder<_AddAvailabilityZoneIdsEncoding, String>>
+        public var addAvailabilityZoneIds: [String]?
+        /// The names of the Availability Zones to add to the attachment. You can't add and remove the same Availability Zone in a single request.
+        @OptionalCustomCoding<EC2ArrayCoder<_AddAvailabilityZonesEncoding, String>>
+        public var addAvailabilityZones: [String]?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The IDs of the Availability Zones to remove from the attachment. Each Availability Zone must be currently in the attachment.
+        @OptionalCustomCoding<EC2ArrayCoder<_RemoveAvailabilityZoneIdsEncoding, String>>
+        public var removeAvailabilityZoneIds: [String]?
+        /// The names of the Availability Zones to remove from the attachment. Each Availability Zone must be currently in the attachment.
+        @OptionalCustomCoding<EC2ArrayCoder<_RemoveAvailabilityZonesEncoding, String>>
+        public var removeAvailabilityZones: [String]?
+        /// The ID of the network function attachment.
+        public let transitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(addAvailabilityZoneIds: [String]? = nil, addAvailabilityZones: [String]? = nil, dryRun: Bool? = nil, removeAvailabilityZoneIds: [String]? = nil, removeAvailabilityZones: [String]? = nil, transitGatewayAttachmentId: String? = nil) {
+            self.addAvailabilityZoneIds = addAvailabilityZoneIds
+            self.addAvailabilityZones = addAvailabilityZones
+            self.dryRun = dryRun
+            self.removeAvailabilityZoneIds = removeAvailabilityZoneIds
+            self.removeAvailabilityZones = removeAvailabilityZones
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case addAvailabilityZoneIds = "AddAvailabilityZoneId"
+            case addAvailabilityZones = "AddAvailabilityZone"
+            case dryRun = "DryRun"
+            case removeAvailabilityZoneIds = "RemoveAvailabilityZoneId"
+            case removeAvailabilityZones = "RemoveAvailabilityZone"
+            case transitGatewayAttachmentId = "TransitGatewayAttachmentId"
+        }
+    }
+
+    public struct ModifyTransitGatewayNetworkFunctionAttachmentResult: AWSDecodableShape {
+        /// Information about the network function attachment.
+        public let transitGatewayNetworkFunctionAttachment: TransitGatewayNetworkFunctionAttachment?
+
+        @inlinable
+        public init(transitGatewayNetworkFunctionAttachment: TransitGatewayNetworkFunctionAttachment? = nil) {
+            self.transitGatewayNetworkFunctionAttachment = transitGatewayNetworkFunctionAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case transitGatewayNetworkFunctionAttachment = "transitGatewayNetworkFunctionAttachment"
         }
     }
 
@@ -58452,6 +62494,60 @@ extension EC2 {
             case removeTransitGatewayCidrBlocks = "RemoveTransitGatewayCidrBlocks"
             case securityGroupReferencingSupport = "SecurityGroupReferencingSupport"
             case vpnEcmpSupport = "VpnEcmpSupport"
+        }
+    }
+
+    public struct ModifyTransitGatewayPeeringAttachmentRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The options to modify for the transit gateway peering attachment.
+        public let options: ModifyTransitGatewayPeeringAttachmentRequestOptions?
+        /// The ID of the transit gateway peering attachment.
+        public let transitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, options: ModifyTransitGatewayPeeringAttachmentRequestOptions? = nil, transitGatewayAttachmentId: String? = nil) {
+            self.dryRun = dryRun
+            self.options = options
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case options = "Options"
+            case transitGatewayAttachmentId = "TransitGatewayAttachmentId"
+        }
+    }
+
+    public struct ModifyTransitGatewayPeeringAttachmentRequestOptions: AWSEncodableShape {
+        /// Specifies whether you allow multipath resilience for your side of the transit gateway peering attachment. Multipath resilience is supported only for inter-Region transit gateway peering attachments between supported Regions. It takes effect only when both the requester and the accepter allow it. If you don't specify this parameter, the current setting doesn't change.
+        public let allowMultipathResilience: Bool?
+        /// The multipath resilience mode. You can specify this parameter only if AllowMultipathResilience is true. The following value is valid:    always-on – Replicates traffic across multiple network paths while multipath resilience is in effect.   If AllowMultipathResilience is true and you don't specify a mode, the default is always-on.
+        public let multipathResilienceMode: TransitGatewayPeeringAttachmentMultipathResilienceMode?
+
+        @inlinable
+        public init(allowMultipathResilience: Bool? = nil, multipathResilienceMode: TransitGatewayPeeringAttachmentMultipathResilienceMode? = nil) {
+            self.allowMultipathResilience = allowMultipathResilience
+            self.multipathResilienceMode = multipathResilienceMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case allowMultipathResilience = "AllowMultipathResilience"
+            case multipathResilienceMode = "MultipathResilienceMode"
+        }
+    }
+
+    public struct ModifyTransitGatewayPeeringAttachmentResult: AWSDecodableShape {
+        /// Information about the transit gateway peering attachment.
+        public let transitGatewayPeeringAttachment: TransitGatewayPeeringAttachment?
+
+        @inlinable
+        public init(transitGatewayPeeringAttachment: TransitGatewayPeeringAttachment? = nil) {
+            self.transitGatewayPeeringAttachment = transitGatewayPeeringAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case transitGatewayPeeringAttachment = "transitGatewayPeeringAttachment"
         }
     }
 
@@ -59446,12 +63542,16 @@ extension EC2 {
     }
 
     public struct ModifyVpcEncryptionControlRequest: AWSEncodableShape {
+        /// Specifies whether to exclude Amazon API Gateway V2 traffic from encryption enforcement.
+        public let apiGatewayV2Exclusion: VpcEncryptionControlExclusionStateInput?
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
         /// Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
         public let egressOnlyInternetGatewayExclusion: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude Elastic File System traffic from encryption enforcement.
         public let elasticFileSystemExclusion: VpcEncryptionControlExclusionStateInput?
+        /// Specifies whether to exclude Amazon Web Services Global Accelerator traffic from encryption enforcement.
+        public let globalAcceleratorExclusion: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude internet gateway traffic from encryption enforcement.
         public let internetGatewayExclusion: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude Lambda function traffic from encryption enforcement.
@@ -59470,10 +63570,12 @@ extension EC2 {
         public let vpcPeeringExclusion: VpcEncryptionControlExclusionStateInput?
 
         @inlinable
-        public init(dryRun: Bool? = nil, egressOnlyInternetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, elasticFileSystemExclusion: VpcEncryptionControlExclusionStateInput? = nil, internetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, lambdaExclusion: VpcEncryptionControlExclusionStateInput? = nil, mode: VpcEncryptionControlMode? = nil, natGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, virtualPrivateGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, vpcEncryptionControlId: String? = nil, vpcLatticeExclusion: VpcEncryptionControlExclusionStateInput? = nil, vpcPeeringExclusion: VpcEncryptionControlExclusionStateInput? = nil) {
+        public init(apiGatewayV2Exclusion: VpcEncryptionControlExclusionStateInput? = nil, dryRun: Bool? = nil, egressOnlyInternetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, elasticFileSystemExclusion: VpcEncryptionControlExclusionStateInput? = nil, globalAcceleratorExclusion: VpcEncryptionControlExclusionStateInput? = nil, internetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, lambdaExclusion: VpcEncryptionControlExclusionStateInput? = nil, mode: VpcEncryptionControlMode? = nil, natGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, virtualPrivateGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, vpcEncryptionControlId: String? = nil, vpcLatticeExclusion: VpcEncryptionControlExclusionStateInput? = nil, vpcPeeringExclusion: VpcEncryptionControlExclusionStateInput? = nil) {
+            self.apiGatewayV2Exclusion = apiGatewayV2Exclusion
             self.dryRun = dryRun
             self.egressOnlyInternetGatewayExclusion = egressOnlyInternetGatewayExclusion
             self.elasticFileSystemExclusion = elasticFileSystemExclusion
+            self.globalAcceleratorExclusion = globalAcceleratorExclusion
             self.internetGatewayExclusion = internetGatewayExclusion
             self.lambdaExclusion = lambdaExclusion
             self.mode = mode
@@ -59485,9 +63587,11 @@ extension EC2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case apiGatewayV2Exclusion = "ApiGatewayV2Exclusion"
             case dryRun = "DryRun"
             case egressOnlyInternetGatewayExclusion = "EgressOnlyInternetGatewayExclusion"
             case elasticFileSystemExclusion = "ElasticFileSystemExclusion"
+            case globalAcceleratorExclusion = "GlobalAcceleratorExclusion"
             case internetGatewayExclusion = "InternetGatewayExclusion"
             case lambdaExclusion = "LambdaExclusion"
             case mode = "Mode"
@@ -59846,6 +63950,14 @@ extension EC2 {
         public var addAllowedPrincipals: [String]?
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
+        /// The type of permission to add or remove. The permission type applies to all principals
+        /// 	        in AddAllowedPrincipals and RemoveAllowedPrincipals.    vpc-endpoint - Principals can create VPC endpoints that connect to
+        /// 	                the endpoint service.    transit-gateway-attachment - Principals can create transit gateway
+        /// 	                attachments that connect to the endpoint service. This permission type is supported only
+        /// 	                for Gateway Load Balancer endpoint services. You can grant it only to Amazon Web Services accounts
+        /// 	                (arn:aws:iam::account-id:root). You can't grant it
+        /// 	                to users, IAM roles, organizations, organizational units, or all principals (*).   Default: vpc-endpoint
+        public let permissionType: PermissionType?
         /// The Amazon Resource Names (ARN) of the principals.
         /// 	        Permissions are revoked for principals in this list.
         @OptionalCustomCoding<EC2ArrayCoder<_RemoveAllowedPrincipalsEncoding, String>>
@@ -59854,9 +63966,10 @@ extension EC2 {
         public let serviceId: String?
 
         @inlinable
-        public init(addAllowedPrincipals: [String]? = nil, dryRun: Bool? = nil, removeAllowedPrincipals: [String]? = nil, serviceId: String? = nil) {
+        public init(addAllowedPrincipals: [String]? = nil, dryRun: Bool? = nil, permissionType: PermissionType? = nil, removeAllowedPrincipals: [String]? = nil, serviceId: String? = nil) {
             self.addAllowedPrincipals = addAllowedPrincipals
             self.dryRun = dryRun
+            self.permissionType = permissionType
             self.removeAllowedPrincipals = removeAllowedPrincipals
             self.serviceId = serviceId
         }
@@ -59864,6 +63977,7 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case addAllowedPrincipals = "AddAllowedPrincipals"
             case dryRun = "DryRun"
+            case permissionType = "PermissionType"
             case removeAllowedPrincipals = "RemoveAllowedPrincipals"
             case serviceId = "ServiceId"
         }
@@ -60126,6 +64240,10 @@ extension EC2 {
             self.vpnTunnelOutsideIpAddress = vpnTunnelOutsideIpAddress
         }
 
+        public func validate(name: String) throws {
+            try self.tunnelOptions?.validate(name: "\(name).tunnelOptions")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case dryRun = "DryRun"
             case preSharedKeyStorage = "PreSharedKeyStorage"
@@ -60152,9 +64270,11 @@ extension EC2 {
 
     public struct ModifyVpnTunnelOptionsSpecification: AWSEncodableShape {
         public struct _IKEVersionsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _Phase1AdditionalKeyExchangesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase1DHGroupNumbersEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase1EncryptionAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase1IntegrityAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _Phase2AdditionalKeyExchangesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase2DHGroupNumbersEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase2EncryptionAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase2IntegrityAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
@@ -60170,7 +64290,10 @@ extension EC2 {
         public var ikeVersions: [IKEVersionsRequestListValue]?
         /// Options for logging VPN tunnel activity.
         public let logOptions: VpnTunnelLogOptionsSpecification?
-        /// One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 1 IKE negotiations. Valid values: 2 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24
+        /// One or more additional key exchange rounds that are permitted for the VPN tunnel for phase 1 IKE negotiations. Additional key exchanges occur after the initial Diffie-Hellman exchange. Each round must have a unique round number. Additional key exchanges are supported only with IKEv2. You can't specify a required round if IKEVersions contains only ikev1.
+        @OptionalCustomCoding<EC2ArrayCoder<_Phase1AdditionalKeyExchangesEncoding, VpnAdditionalKeyExchangeRequest>>
+        public var phase1AdditionalKeyExchanges: [VpnAdditionalKeyExchangeRequest]?
+        /// One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 1 IKE negotiations. Valid values: 2 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 35
         @OptionalCustomCoding<EC2ArrayCoder<_Phase1DHGroupNumbersEncoding, Phase1DHGroupNumbersRequestListValue>>
         public var phase1DHGroupNumbers: [Phase1DHGroupNumbersRequestListValue]?
         /// One or more encryption algorithms that are permitted for the VPN tunnel for phase 1 IKE negotiations. Valid values: AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16
@@ -60181,7 +64304,10 @@ extension EC2 {
         public var phase1IntegrityAlgorithms: [Phase1IntegrityAlgorithmsRequestListValue]?
         /// The lifetime for phase 1 of the IKE negotiation, in seconds. Constraints: A value between 900 and 28,800. Default: 28800
         public let phase1LifetimeSeconds: Int?
-        /// One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 2 IKE negotiations. Valid values: 2 | 5 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24
+        /// One or more additional key exchange rounds that are permitted for the VPN tunnel for phase 2 IKE negotiations. Additional key exchanges occur after the initial Diffie-Hellman exchange. Each round must have a unique round number. Additional key exchanges are supported only with IKEv2. You can't specify a required round if IKEVersions contains only ikev1.
+        @OptionalCustomCoding<EC2ArrayCoder<_Phase2AdditionalKeyExchangesEncoding, VpnAdditionalKeyExchangeRequest>>
+        public var phase2AdditionalKeyExchanges: [VpnAdditionalKeyExchangeRequest]?
+        /// One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 2 IKE negotiations. Valid values: 2 | 5 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 35 | 36 | 37
         @OptionalCustomCoding<EC2ArrayCoder<_Phase2DHGroupNumbersEncoding, Phase2DHGroupNumbersRequestListValue>>
         public var phase2DHGroupNumbers: [Phase2DHGroupNumbersRequestListValue]?
         /// One or more encryption algorithms that are permitted for the VPN tunnel for phase 2 IKE negotiations. Valid values: AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16
@@ -60208,16 +64334,18 @@ extension EC2 {
         public let tunnelInsideIpv6Cidr: String?
 
         @inlinable
-        public init(dpdTimeoutAction: String? = nil, dpdTimeoutSeconds: Int? = nil, enableTunnelLifecycleControl: Bool? = nil, ikeVersions: [IKEVersionsRequestListValue]? = nil, logOptions: VpnTunnelLogOptionsSpecification? = nil, phase1DHGroupNumbers: [Phase1DHGroupNumbersRequestListValue]? = nil, phase1EncryptionAlgorithms: [Phase1EncryptionAlgorithmsRequestListValue]? = nil, phase1IntegrityAlgorithms: [Phase1IntegrityAlgorithmsRequestListValue]? = nil, phase1LifetimeSeconds: Int? = nil, phase2DHGroupNumbers: [Phase2DHGroupNumbersRequestListValue]? = nil, phase2EncryptionAlgorithms: [Phase2EncryptionAlgorithmsRequestListValue]? = nil, phase2IntegrityAlgorithms: [Phase2IntegrityAlgorithmsRequestListValue]? = nil, phase2LifetimeSeconds: Int? = nil, preSharedKey: String? = nil, rekeyFuzzPercentage: Int? = nil, rekeyMarginTimeSeconds: Int? = nil, replayWindowSize: Int? = nil, startupAction: String? = nil, tunnelInsideCidr: String? = nil, tunnelInsideIpv6Cidr: String? = nil) {
+        public init(dpdTimeoutAction: String? = nil, dpdTimeoutSeconds: Int? = nil, enableTunnelLifecycleControl: Bool? = nil, ikeVersions: [IKEVersionsRequestListValue]? = nil, logOptions: VpnTunnelLogOptionsSpecification? = nil, phase1AdditionalKeyExchanges: [VpnAdditionalKeyExchangeRequest]? = nil, phase1DHGroupNumbers: [Phase1DHGroupNumbersRequestListValue]? = nil, phase1EncryptionAlgorithms: [Phase1EncryptionAlgorithmsRequestListValue]? = nil, phase1IntegrityAlgorithms: [Phase1IntegrityAlgorithmsRequestListValue]? = nil, phase1LifetimeSeconds: Int? = nil, phase2AdditionalKeyExchanges: [VpnAdditionalKeyExchangeRequest]? = nil, phase2DHGroupNumbers: [Phase2DHGroupNumbersRequestListValue]? = nil, phase2EncryptionAlgorithms: [Phase2EncryptionAlgorithmsRequestListValue]? = nil, phase2IntegrityAlgorithms: [Phase2IntegrityAlgorithmsRequestListValue]? = nil, phase2LifetimeSeconds: Int? = nil, preSharedKey: String? = nil, rekeyFuzzPercentage: Int? = nil, rekeyMarginTimeSeconds: Int? = nil, replayWindowSize: Int? = nil, startupAction: String? = nil, tunnelInsideCidr: String? = nil, tunnelInsideIpv6Cidr: String? = nil) {
             self.dpdTimeoutAction = dpdTimeoutAction
             self.dpdTimeoutSeconds = dpdTimeoutSeconds
             self.enableTunnelLifecycleControl = enableTunnelLifecycleControl
             self.ikeVersions = ikeVersions
             self.logOptions = logOptions
+            self.phase1AdditionalKeyExchanges = phase1AdditionalKeyExchanges
             self.phase1DHGroupNumbers = phase1DHGroupNumbers
             self.phase1EncryptionAlgorithms = phase1EncryptionAlgorithms
             self.phase1IntegrityAlgorithms = phase1IntegrityAlgorithms
             self.phase1LifetimeSeconds = phase1LifetimeSeconds
+            self.phase2AdditionalKeyExchanges = phase2AdditionalKeyExchanges
             self.phase2DHGroupNumbers = phase2DHGroupNumbers
             self.phase2EncryptionAlgorithms = phase2EncryptionAlgorithms
             self.phase2IntegrityAlgorithms = phase2IntegrityAlgorithms
@@ -60231,16 +64359,27 @@ extension EC2 {
             self.tunnelInsideIpv6Cidr = tunnelInsideIpv6Cidr
         }
 
+        public func validate(name: String) throws {
+            try self.phase1AdditionalKeyExchanges?.forEach {
+                try $0.validate(name: "\(name).phase1AdditionalKeyExchanges[]")
+            }
+            try self.phase2AdditionalKeyExchanges?.forEach {
+                try $0.validate(name: "\(name).phase2AdditionalKeyExchanges[]")
+            }
+        }
+
         private enum CodingKeys: String, CodingKey {
             case dpdTimeoutAction = "DPDTimeoutAction"
             case dpdTimeoutSeconds = "DPDTimeoutSeconds"
             case enableTunnelLifecycleControl = "EnableTunnelLifecycleControl"
             case ikeVersions = "IKEVersion"
             case logOptions = "LogOptions"
+            case phase1AdditionalKeyExchanges = "Phase1AdditionalKeyExchange"
             case phase1DHGroupNumbers = "Phase1DHGroupNumber"
             case phase1EncryptionAlgorithms = "Phase1EncryptionAlgorithm"
             case phase1IntegrityAlgorithms = "Phase1IntegrityAlgorithm"
             case phase1LifetimeSeconds = "Phase1LifetimeSeconds"
+            case phase2AdditionalKeyExchanges = "Phase2AdditionalKeyExchange"
             case phase2DHGroupNumbers = "Phase2DHGroupNumber"
             case phase2EncryptionAlgorithms = "Phase2EncryptionAlgorithm"
             case phase2IntegrityAlgorithms = "Phase2IntegrityAlgorithm"
@@ -60257,22 +64396,28 @@ extension EC2 {
 
     public struct MonitorInstancesRequest: AWSEncodableShape {
         public struct _InstanceIdsEncoding: ArrayCoderProperties { public static let member = "InstanceId" }
+        public struct _MetricCategoryIdsEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// Checks whether you have the required permissions for the operation, without actually making the  request, and provides an error response. If you have the required permissions, the error response is  DryRunOperation. Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
         /// The IDs of the instances.
         @OptionalCustomCoding<EC2ArrayCoder<_InstanceIdsEncoding, String>>
         public var instanceIds: [String]?
+        /// The IDs of the metric categories to associate with the instances. The specified metric categories are added to any metric categories that are already associated with the instances.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricCategoryIdsEncoding, String>>
+        public var metricCategoryIds: [String]?
 
         @inlinable
-        public init(dryRun: Bool? = nil, instanceIds: [String]? = nil) {
+        public init(dryRun: Bool? = nil, instanceIds: [String]? = nil, metricCategoryIds: [String]? = nil) {
             self.dryRun = dryRun
             self.instanceIds = instanceIds
+            self.metricCategoryIds = metricCategoryIds
         }
 
         private enum CodingKeys: String, CodingKey {
             case dryRun = "dryRun"
             case instanceIds = "InstanceId"
+            case metricCategoryIds = "MetricCategoryId"
         }
     }
 
@@ -60294,15 +64439,22 @@ extension EC2 {
     }
 
     public struct Monitoring: AWSDecodableShape {
+        public struct _MetricCategoryIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The IDs of the metric categories that are associated with the instance.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricCategoryIdsEncoding, String>>
+        public var metricCategoryIds: [String]?
         /// Indicates whether detailed monitoring is enabled. Otherwise, basic monitoring is enabled.
         public let state: MonitoringState?
 
         @inlinable
-        public init(state: MonitoringState? = nil) {
+        public init(metricCategoryIds: [String]? = nil, state: MonitoringState? = nil) {
+            self.metricCategoryIds = metricCategoryIds
             self.state = state
         }
 
         private enum CodingKeys: String, CodingKey {
+            case metricCategoryIds = "metricCategoryIdSet"
             case state = "state"
         }
     }
@@ -60452,6 +64604,41 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case moveStatus = "moveStatus"
             case publicIp = "publicIp"
+        }
+    }
+
+    public struct NatFlexCostAllocationPolicyDocument: AWSEncodableShape & AWSDecodableShape {
+        public struct _DimensionsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _ReportingGranularityEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The CIDR range mappings to use for cost allocation. Specify this value when ReportingGranularity is cidr, and omit it otherwise.
+        public let cidrRangeSpecifications: FlexCostAllocationCidrRangeSpecifications?
+        /// The cost dimensions to report. This parameter is required. Valid values are data-transfer and data-processing.
+        @OptionalCustomCoding<EC2ArrayCoder<_DimensionsEncoding, FlexCostAllocationCostDimension>>
+        public var dimensions: [FlexCostAllocationCostDimension]?
+        /// The resource granularity level at which networking costs are allocated. This parameter is required. Specify exactly one value. Valid values are eni, ec2, subnet, vpc, account, and cidr.
+        @OptionalCustomCoding<EC2ArrayCoder<_ReportingGranularityEncoding, FlexCostAllocationReportingGranularity>>
+        public var reportingGranularity: [FlexCostAllocationReportingGranularity]?
+
+        @inlinable
+        public init(cidrRangeSpecifications: FlexCostAllocationCidrRangeSpecifications? = nil, dimensions: [FlexCostAllocationCostDimension]? = nil, reportingGranularity: [FlexCostAllocationReportingGranularity]? = nil) {
+            self.cidrRangeSpecifications = cidrRangeSpecifications
+            self.dimensions = dimensions
+            self.reportingGranularity = reportingGranularity
+        }
+
+        public func validate(name: String) throws {
+            try self.cidrRangeSpecifications?.validate(name: "\(name).cidrRangeSpecifications")
+            try self.validate(self.dimensions, name: "dimensions", parent: name, max: 2)
+            try self.validate(self.dimensions, name: "dimensions", parent: name, min: 1)
+            try self.validate(self.reportingGranularity, name: "reportingGranularity", parent: name, max: 1)
+            try self.validate(self.reportingGranularity, name: "reportingGranularity", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cidrRangeSpecifications = "CidrRangeSpecifications"
+            case dimensions = "Dimensions"
+            case reportingGranularity = "ReportingGranularity"
         }
     }
 
@@ -60793,7 +64980,7 @@ extension EC2 {
         }
     }
 
-    public struct NetworkBandwidthGbpsRequest: AWSEncodableShape {
+    public struct NetworkBandwidthGbpsRequest: AWSEncodableShape & AWSDecodableShape {
         /// The maximum amount of network bandwidth, in Gbps. To specify no maximum limit, omit this parameter.
         public let max: Double?
         /// The minimum amount of network bandwidth, in Gbps. To specify no minimum limit, omit this parameter.
@@ -60861,6 +65048,28 @@ extension EC2 {
             case networkCardIndex = "networkCardIndex"
             case networkPerformance = "networkPerformance"
             case peakBandwidthInGbps = "peakBandwidthInGbps"
+        }
+    }
+
+    public struct NetworkFirewallAssociation: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the firewall.
+        public let firewallArn: String?
+        /// The mode of the firewall. Possible values:    enforce: The firewall applies its policy to traffic.    monitor: The firewall logs traffic that its policy would act on, but doesn't block it.
+        public let firewallMode: FirewallMode?
+        /// The status of the firewall for the VPC. Possible values:    active: The firewall inspects traffic for the VPC.    disabling: Amazon Web Services is removing the firewall from the VPC.    pending: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.
+        public let firewallOnboardingStatus: FirewallOnboardingStatus?
+
+        @inlinable
+        public init(firewallArn: String? = nil, firewallMode: FirewallMode? = nil, firewallOnboardingStatus: FirewallOnboardingStatus? = nil) {
+            self.firewallArn = firewallArn
+            self.firewallMode = firewallMode
+            self.firewallOnboardingStatus = firewallOnboardingStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case firewallArn = "firewallArn"
+            case firewallMode = "firewallMode"
+            case firewallOnboardingStatus = "firewallOnboardingStatus"
         }
     }
 
@@ -61523,7 +65732,7 @@ extension EC2 {
         }
     }
 
-    public struct NetworkInterfaceCountRequest: AWSEncodableShape {
+    public struct NetworkInterfaceCountRequest: AWSEncodableShape & AWSDecodableShape {
         /// The maximum number of network interfaces. To specify no maximum limit, omit this parameter.
         public let max: Int?
         /// The minimum number of network interfaces. To specify no minimum limit, omit this parameter.
@@ -62093,13 +66302,15 @@ extension EC2 {
         public let subnet: AnalysisComponent?
         /// The transit gateway.
         public let transitGateway: AnalysisComponent?
+        /// The entry in a transit gateway policy table.
+        public let transitGatewayPolicyTableEntry: AnalysisTransitGatewayPolicyTableEntry?
         /// The route in a transit gateway route table.
         public let transitGatewayRouteTableRoute: TransitGatewayRouteTableRoute?
         /// The component VPC.
         public let vpc: AnalysisComponent?
 
         @inlinable
-        public init(aclRule: AnalysisAclRule? = nil, additionalDetails: [AdditionalDetail]? = nil, attachedTo: AnalysisComponent? = nil, component: AnalysisComponent? = nil, destinationVpc: AnalysisComponent? = nil, elasticLoadBalancerListener: AnalysisComponent? = nil, explanations: [Explanation]? = nil, firewallStatefulRule: FirewallStatefulRule? = nil, firewallStatelessRule: FirewallStatelessRule? = nil, inboundHeader: AnalysisPacketHeader? = nil, outboundHeader: AnalysisPacketHeader? = nil, routeTableRoute: AnalysisRouteTableRoute? = nil, securityGroupRule: AnalysisSecurityGroupRule? = nil, sequenceNumber: Int? = nil, serviceName: String? = nil, sourceVpc: AnalysisComponent? = nil, subnet: AnalysisComponent? = nil, transitGateway: AnalysisComponent? = nil, transitGatewayRouteTableRoute: TransitGatewayRouteTableRoute? = nil, vpc: AnalysisComponent? = nil) {
+        public init(aclRule: AnalysisAclRule? = nil, additionalDetails: [AdditionalDetail]? = nil, attachedTo: AnalysisComponent? = nil, component: AnalysisComponent? = nil, destinationVpc: AnalysisComponent? = nil, elasticLoadBalancerListener: AnalysisComponent? = nil, explanations: [Explanation]? = nil, firewallStatefulRule: FirewallStatefulRule? = nil, firewallStatelessRule: FirewallStatelessRule? = nil, inboundHeader: AnalysisPacketHeader? = nil, outboundHeader: AnalysisPacketHeader? = nil, routeTableRoute: AnalysisRouteTableRoute? = nil, securityGroupRule: AnalysisSecurityGroupRule? = nil, sequenceNumber: Int? = nil, serviceName: String? = nil, sourceVpc: AnalysisComponent? = nil, subnet: AnalysisComponent? = nil, transitGateway: AnalysisComponent? = nil, transitGatewayPolicyTableEntry: AnalysisTransitGatewayPolicyTableEntry? = nil, transitGatewayRouteTableRoute: TransitGatewayRouteTableRoute? = nil, vpc: AnalysisComponent? = nil) {
             self.aclRule = aclRule
             self.additionalDetails = additionalDetails
             self.attachedTo = attachedTo
@@ -62118,6 +66329,7 @@ extension EC2 {
             self.sourceVpc = sourceVpc
             self.subnet = subnet
             self.transitGateway = transitGateway
+            self.transitGatewayPolicyTableEntry = transitGatewayPolicyTableEntry
             self.transitGatewayRouteTableRoute = transitGatewayRouteTableRoute
             self.vpc = vpc
         }
@@ -62141,6 +66353,7 @@ extension EC2 {
             case sourceVpc = "sourceVpc"
             case subnet = "subnet"
             case transitGateway = "transitGateway"
+            case transitGatewayPolicyTableEntry = "transitGatewayPolicyTableEntry"
             case transitGatewayRouteTableRoute = "transitGatewayRouteTableRoute"
             case vpc = "vpc"
         }
@@ -62287,6 +66500,41 @@ extension EC2 {
         }
     }
 
+    public struct PcxFlexCostAllocationPolicyDocument: AWSEncodableShape & AWSDecodableShape {
+        public struct _DimensionsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _ReportingGranularityEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The CIDR range mappings to use for cost allocation. Specify this value when ReportingGranularity is cidr, and omit it otherwise.
+        public let cidrRangeSpecifications: FlexCostAllocationCidrRangeSpecifications?
+        /// The cost dimensions to report. This parameter is required. The only valid value is data-transfer.
+        @OptionalCustomCoding<EC2ArrayCoder<_DimensionsEncoding, FlexCostAllocationCostDimension>>
+        public var dimensions: [FlexCostAllocationCostDimension]?
+        /// The resource granularity level at which networking costs are allocated. This parameter is required. Specify exactly one value. Valid values are eni, ec2, subnet, vpc, account, peering-id, and cidr.
+        @OptionalCustomCoding<EC2ArrayCoder<_ReportingGranularityEncoding, FlexCostAllocationReportingGranularity>>
+        public var reportingGranularity: [FlexCostAllocationReportingGranularity]?
+
+        @inlinable
+        public init(cidrRangeSpecifications: FlexCostAllocationCidrRangeSpecifications? = nil, dimensions: [FlexCostAllocationCostDimension]? = nil, reportingGranularity: [FlexCostAllocationReportingGranularity]? = nil) {
+            self.cidrRangeSpecifications = cidrRangeSpecifications
+            self.dimensions = dimensions
+            self.reportingGranularity = reportingGranularity
+        }
+
+        public func validate(name: String) throws {
+            try self.cidrRangeSpecifications?.validate(name: "\(name).cidrRangeSpecifications")
+            try self.validate(self.dimensions, name: "dimensions", parent: name, max: 2)
+            try self.validate(self.dimensions, name: "dimensions", parent: name, min: 1)
+            try self.validate(self.reportingGranularity, name: "reportingGranularity", parent: name, max: 1)
+            try self.validate(self.reportingGranularity, name: "reportingGranularity", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cidrRangeSpecifications = "CidrRangeSpecifications"
+            case dimensions = "Dimensions"
+            case reportingGranularity = "ReportingGranularity"
+        }
+    }
+
     public struct PeeringAttachmentStatus: AWSDecodableShape {
         /// The status code.
         public let code: String?
@@ -62312,18 +66560,26 @@ extension EC2 {
         public let allowEgressFromLocalClassicLinkToRemoteVpc: Bool?
         /// Deprecated.
         public let allowEgressFromLocalVpcToRemoteClassicLink: Bool?
+        /// Indicates whether this side of the VPC peering connection allows multipath resilience.
+        public let allowMultipathResilience: Bool?
+        /// The multipath resilience mode for this side of the VPC peering connection. This value is present only when this side allows multipath resilience.
+        public let multipathResilienceMode: MultipathResilienceMode?
 
         @inlinable
-        public init(allowDnsResolutionFromRemoteVpc: Bool? = nil, allowEgressFromLocalClassicLinkToRemoteVpc: Bool? = nil, allowEgressFromLocalVpcToRemoteClassicLink: Bool? = nil) {
+        public init(allowDnsResolutionFromRemoteVpc: Bool? = nil, allowEgressFromLocalClassicLinkToRemoteVpc: Bool? = nil, allowEgressFromLocalVpcToRemoteClassicLink: Bool? = nil, allowMultipathResilience: Bool? = nil, multipathResilienceMode: MultipathResilienceMode? = nil) {
             self.allowDnsResolutionFromRemoteVpc = allowDnsResolutionFromRemoteVpc
             self.allowEgressFromLocalClassicLinkToRemoteVpc = allowEgressFromLocalClassicLinkToRemoteVpc
             self.allowEgressFromLocalVpcToRemoteClassicLink = allowEgressFromLocalVpcToRemoteClassicLink
+            self.allowMultipathResilience = allowMultipathResilience
+            self.multipathResilienceMode = multipathResilienceMode
         }
 
         private enum CodingKeys: String, CodingKey {
             case allowDnsResolutionFromRemoteVpc = "allowDnsResolutionFromRemoteVpc"
             case allowEgressFromLocalClassicLinkToRemoteVpc = "allowEgressFromLocalClassicLinkToRemoteVpc"
             case allowEgressFromLocalVpcToRemoteClassicLink = "allowEgressFromLocalVpcToRemoteClassicLink"
+            case allowMultipathResilience = "allowMultipathResilience"
+            case multipathResilienceMode = "multipathResilienceMode"
         }
     }
 
@@ -62334,18 +66590,26 @@ extension EC2 {
         public let allowEgressFromLocalClassicLinkToRemoteVpc: Bool?
         /// Deprecated.
         public let allowEgressFromLocalVpcToRemoteClassicLink: Bool?
+        /// Specifies whether you allow multipath resilience for this side of the VPC peering connection. Multipath resilience is supported only for inter-Region VPC peering connections between supported Regions. It takes effect only when both the requester and the accepter allow it. If you don't specify this parameter, the current setting doesn't change.
+        public let allowMultipathResilience: Bool?
+        /// The multipath resilience mode. You can specify this parameter only if AllowMultipathResilience is true. The following value is valid:    always-on – Replicates traffic across multiple network paths while multipath resilience is in effect.   If AllowMultipathResilience is true and you don't specify a mode, the default is always-on.
+        public let multipathResilienceMode: MultipathResilienceMode?
 
         @inlinable
-        public init(allowDnsResolutionFromRemoteVpc: Bool? = nil, allowEgressFromLocalClassicLinkToRemoteVpc: Bool? = nil, allowEgressFromLocalVpcToRemoteClassicLink: Bool? = nil) {
+        public init(allowDnsResolutionFromRemoteVpc: Bool? = nil, allowEgressFromLocalClassicLinkToRemoteVpc: Bool? = nil, allowEgressFromLocalVpcToRemoteClassicLink: Bool? = nil, allowMultipathResilience: Bool? = nil, multipathResilienceMode: MultipathResilienceMode? = nil) {
             self.allowDnsResolutionFromRemoteVpc = allowDnsResolutionFromRemoteVpc
             self.allowEgressFromLocalClassicLinkToRemoteVpc = allowEgressFromLocalClassicLinkToRemoteVpc
             self.allowEgressFromLocalVpcToRemoteClassicLink = allowEgressFromLocalVpcToRemoteClassicLink
+            self.allowMultipathResilience = allowMultipathResilience
+            self.multipathResilienceMode = multipathResilienceMode
         }
 
         private enum CodingKeys: String, CodingKey {
             case allowDnsResolutionFromRemoteVpc = "AllowDnsResolutionFromRemoteVpc"
             case allowEgressFromLocalClassicLinkToRemoteVpc = "AllowEgressFromLocalClassicLinkToRemoteVpc"
             case allowEgressFromLocalVpcToRemoteClassicLink = "AllowEgressFromLocalVpcToRemoteClassicLink"
+            case allowMultipathResilience = "AllowMultipathResilience"
+            case multipathResilienceMode = "MultipathResilienceMode"
         }
     }
 
@@ -62389,7 +66653,7 @@ extension EC2 {
         }
     }
 
-    public struct PerformanceFactorReferenceRequest: AWSEncodableShape {
+    public struct PerformanceFactorReferenceRequest: AWSEncodableShape & AWSDecodableShape {
         /// The instance family to use as a baseline reference.  Ensure that you specify the correct value for the instance family. The instance family is everything before the period (.) in the instance type name. For example, in the instance type c6i.large, the instance family is c6i, not c6. For more information, see Amazon EC2 instance type naming conventions in Amazon EC2 Instance Types.  The following instance families are not supported for performance protection:    c1     g3 | g3s     hpc7g     m1 | m2     mac1 | mac2 | mac2-m1ultra | mac2-m2 | mac2-m2pro     p3dn | p4d | p5     t1     u-12tb1 | u-18tb1 | u-24tb1 | u-3tb1 | u-6tb1 | u-9tb1 | u7i-12tb | u7in-16tb | u7in-24tb | u7in-32tb    If you enable performance protection by specifying a supported instance family, the returned instance types will exclude the above unsupported instance families. If you specify an unsupported instance family as a value for baseline performance, the API returns an empty response for GetInstanceTypesFromInstanceRequirements and an exception for CreateFleet, RequestSpotFleet, ModifyFleet, and ModifySpotFleetRequest.
         public let instanceFamily: String?
 
@@ -62400,6 +66664,28 @@ extension EC2 {
 
         private enum CodingKeys: String, CodingKey {
             case instanceFamily = "InstanceFamily"
+        }
+    }
+
+    public struct PerformanceStatusSummary: AWSDecodableShape {
+        /// The date and time when the performance status became impaired.
+        public let impairedSince: Date?
+        /// The recommended action to remediate the impaired instance, if one is available. This value is returned only when the instance is impaired.
+        public let remediation: String?
+        /// The current status.
+        public let status: SummaryStatus?
+
+        @inlinable
+        public init(impairedSince: Date? = nil, remediation: String? = nil, status: SummaryStatus? = nil) {
+            self.impairedSince = impairedSince
+            self.remediation = remediation
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case impairedSince = "impairedSince"
+            case remediation = "remediation"
+            case status = "status"
         }
     }
 
@@ -63559,22 +67845,30 @@ extension EC2 {
 
     public struct PurchaseCapacityBlockResult: AWSDecodableShape {
         public struct _CapacityBlocksEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _CapacityReservationsEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// The Capacity Block.
         @OptionalCustomCoding<EC2ArrayCoder<_CapacityBlocksEncoding, CapacityBlock>>
         public var capacityBlocks: [CapacityBlock]?
         /// The Capacity Reservation.
         public let capacityReservation: CapacityReservation?
+        /// The Capacity Reservations created as a result of the Capacity Block purchase. When a
+        /// 			Capacity Block offering contains multiple segments, a separate Capacity Reservation is
+        /// 			created for each segment.
+        @OptionalCustomCoding<EC2ArrayCoder<_CapacityReservationsEncoding, CapacityReservation>>
+        public var capacityReservations: [CapacityReservation]?
 
         @inlinable
-        public init(capacityBlocks: [CapacityBlock]? = nil, capacityReservation: CapacityReservation? = nil) {
+        public init(capacityBlocks: [CapacityBlock]? = nil, capacityReservation: CapacityReservation? = nil, capacityReservations: [CapacityReservation]? = nil) {
             self.capacityBlocks = capacityBlocks
             self.capacityReservation = capacityReservation
+            self.capacityReservations = capacityReservations
         }
 
         private enum CodingKeys: String, CodingKey {
             case capacityBlocks = "capacityBlockSet"
             case capacityReservation = "capacityReservation"
+            case capacityReservations = "capacityReservationSet"
         }
     }
 
@@ -64323,6 +68617,38 @@ extension EC2 {
         }
     }
 
+    public struct RejectTransitGatewaySseConnectAttachmentRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+        public let dryRun: Bool?
+        /// The ID of the SSE Connect attachment to reject.
+        public let transitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(dryRun: Bool? = nil, transitGatewayAttachmentId: String? = nil) {
+            self.dryRun = dryRun
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dryRun = "DryRun"
+            case transitGatewayAttachmentId = "TransitGatewayAttachmentId"
+        }
+    }
+
+    public struct RejectTransitGatewaySseConnectAttachmentResult: AWSDecodableShape {
+        /// The SSE Connect attachment that you rejected, including its state.
+        public let transitGatewayAttachment: TransitGatewayAttachment?
+
+        @inlinable
+        public init(transitGatewayAttachment: TransitGatewayAttachment? = nil) {
+            self.transitGatewayAttachment = transitGatewayAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case transitGatewayAttachment = "transitGatewayAttachment"
+        }
+    }
+
     public struct RejectTransitGatewayVpcAttachmentRequest: AWSEncodableShape {
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
@@ -64356,26 +68682,39 @@ extension EC2 {
     }
 
     public struct RejectVpcEndpointConnectionsRequest: AWSEncodableShape {
+        public struct _TransitGatewayAttachmentIdsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _VpcEndpointIdsEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
         /// The ID of the service.
         public let serviceId: String?
-        /// The IDs of the VPC endpoints.
+        /// The IDs of the transit gateway attachments to reject. This parameter is supported only for
+        /// 		    Gateway Load Balancer endpoint services. You must specify either VpcEndpointIds or TransitGatewayAttachmentIds,
+        /// 		    but not both.
+        @OptionalCustomCoding<EC2ArrayCoder<_TransitGatewayAttachmentIdsEncoding, String>>
+        public var transitGatewayAttachmentIds: [String]?
+        /// The IDs of the VPC endpoints. You must specify either VpcEndpointIds or TransitGatewayAttachmentIds,
+        /// 		    but not both.
         @OptionalCustomCoding<EC2ArrayCoder<_VpcEndpointIdsEncoding, String>>
         public var vpcEndpointIds: [String]?
 
         @inlinable
-        public init(dryRun: Bool? = nil, serviceId: String? = nil, vpcEndpointIds: [String]? = nil) {
+        public init(dryRun: Bool? = nil, serviceId: String? = nil, transitGatewayAttachmentIds: [String]? = nil, vpcEndpointIds: [String]? = nil) {
             self.dryRun = dryRun
             self.serviceId = serviceId
+            self.transitGatewayAttachmentIds = transitGatewayAttachmentIds
             self.vpcEndpointIds = vpcEndpointIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.transitGatewayAttachmentIds, name: "transitGatewayAttachmentIds", parent: name, max: 50)
         }
 
         private enum CodingKeys: String, CodingKey {
             case dryRun = "DryRun"
             case serviceId = "ServiceId"
+            case transitGatewayAttachmentIds = "TransitGatewayAttachmentId"
             case vpcEndpointIds = "VpcEndpointId"
         }
     }
@@ -67141,6 +71480,8 @@ extension EC2 {
         public let egressOnlyInternetGatewayId: String?
         /// The ID of a gateway attached to your VPC.
         public let gatewayId: String?
+        /// Information about the Automated Internet Firewall that inspects traffic for this route. The response includes this value only for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target remains the internet gateway or egress-only internet gateway.
+        public let igwFirewall: IgwFirewall?
         /// The ID of a NAT instance in your VPC.
         public let instanceId: String?
         /// The ID of Amazon Web Services account that owns the instance.
@@ -67167,7 +71508,7 @@ extension EC2 {
         public let vpcPeeringConnectionId: String?
 
         @inlinable
-        public init(carrierGatewayId: String? = nil, coreNetworkArn: String? = nil, destinationCidrBlock: String? = nil, destinationIpv6CidrBlock: String? = nil, destinationPrefixListId: String? = nil, egressOnlyInternetGatewayId: String? = nil, gatewayId: String? = nil, instanceId: String? = nil, instanceOwnerId: String? = nil, ipAddress: String? = nil, localGatewayId: String? = nil, natGatewayId: String? = nil, networkInterfaceId: String? = nil, odbNetworkArn: String? = nil, origin: RouteOrigin? = nil, state: RouteState? = nil, transitGatewayId: String? = nil, vpcPeeringConnectionId: String? = nil) {
+        public init(carrierGatewayId: String? = nil, coreNetworkArn: String? = nil, destinationCidrBlock: String? = nil, destinationIpv6CidrBlock: String? = nil, destinationPrefixListId: String? = nil, egressOnlyInternetGatewayId: String? = nil, gatewayId: String? = nil, igwFirewall: IgwFirewall? = nil, instanceId: String? = nil, instanceOwnerId: String? = nil, ipAddress: String? = nil, localGatewayId: String? = nil, natGatewayId: String? = nil, networkInterfaceId: String? = nil, odbNetworkArn: String? = nil, origin: RouteOrigin? = nil, state: RouteState? = nil, transitGatewayId: String? = nil, vpcPeeringConnectionId: String? = nil) {
             self.carrierGatewayId = carrierGatewayId
             self.coreNetworkArn = coreNetworkArn
             self.destinationCidrBlock = destinationCidrBlock
@@ -67175,6 +71516,7 @@ extension EC2 {
             self.destinationPrefixListId = destinationPrefixListId
             self.egressOnlyInternetGatewayId = egressOnlyInternetGatewayId
             self.gatewayId = gatewayId
+            self.igwFirewall = igwFirewall
             self.instanceId = instanceId
             self.instanceOwnerId = instanceOwnerId
             self.ipAddress = ipAddress
@@ -67196,6 +71538,7 @@ extension EC2 {
             case destinationPrefixListId = "destinationPrefixListId"
             case egressOnlyInternetGatewayId = "egressOnlyInternetGatewayId"
             case gatewayId = "gatewayId"
+            case igwFirewall = "igwFirewall"
             case instanceId = "instanceId"
             case instanceOwnerId = "instanceOwnerId"
             case ipAddress = "ipAddress"
@@ -67714,16 +72057,23 @@ extension EC2 {
     }
 
     public struct RunInstancesMonitoringEnabled: AWSEncodableShape & AWSDecodableShape {
+        public struct _MetricCategoryIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+
         /// Indicates whether detailed monitoring is enabled. Otherwise, basic monitoring is enabled.
         public let enabled: Bool?
+        /// The IDs of the metric categories to associate with the instance. To specify metric categories, you must also enable detailed monitoring.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricCategoryIdsEncoding, String>>
+        public var metricCategoryIds: [String]?
 
         @inlinable
-        public init(enabled: Bool? = nil) {
+        public init(enabled: Bool? = nil, metricCategoryIds: [String]? = nil) {
             self.enabled = enabled
+            self.metricCategoryIds = metricCategoryIds
         }
 
         private enum CodingKeys: String, CodingKey {
             case enabled = "enabled"
+            case metricCategoryIds = "MetricCategoryId"
         }
     }
 
@@ -68081,6 +72431,135 @@ extension EC2 {
             case prefix = "prefix"
             case uploadPolicy = "uploadPolicy"
             case uploadPolicySignature = "uploadPolicySignature"
+        }
+    }
+
+    public struct ScanResultCondition: AWSDecodableShape {
+        /// The maximum number of days since Amazon Inspector reported a fix as available for a critical severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no critical severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceCriticalFixAvailable: Int?
+        /// The maximum number of days since Amazon Inspector reported a fix as available for a high severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no high severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceHighFixAvailable: Int?
+        /// The maximum number of days since Amazon Inspector reported a fix as available for an informational severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no informational severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceInformationalFixAvailable: Int?
+        /// The maximum number of days that have elapsed since Amazon Inspector last scanned the AMI. For example, a value of 7 allows AMIs that were scanned within the last 7 days. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceLastFindingScan: Int?
+        /// The maximum number of days since Amazon Inspector reported a fix as available for a low severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no low severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceLowFixAvailable: Int?
+        /// The maximum number of days since Amazon Inspector reported a fix as available for a medium severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no medium severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceMediumFixAvailable: Int?
+        /// The maximum severity that an AMI's Amazon Inspector findings can have for the AMI to be allowed. Findings count whether or not a fix is available. For example, a value of medium allows AMIs whose highest severity is informational, low, or medium. The valid values are the following Amazon Inspector severity levels, which correspond to CVSS score ranges:    informational - CVSS score of 0.    low - CVSS score of 0.1 to 3.9.    medium - CVSS score of 4.0 to 6.9.    high - CVSS score of 7.0 to 8.9.    critical - CVSS score of 9.0 to 10.0.   For more information, see Software package vulnerability severity in the Amazon Inspector User Guide. A scanned AMI that has no findings meets this limit. AMIs that Amazon Inspector has not scanned are not allowed when you specify this condition.
+        public let maximumSeverityLabel: SeverityLabel?
+
+        @inlinable
+        public init(maxDaysSinceCriticalFixAvailable: Int? = nil, maxDaysSinceHighFixAvailable: Int? = nil, maxDaysSinceInformationalFixAvailable: Int? = nil, maxDaysSinceLastFindingScan: Int? = nil, maxDaysSinceLowFixAvailable: Int? = nil, maxDaysSinceMediumFixAvailable: Int? = nil, maximumSeverityLabel: SeverityLabel? = nil) {
+            self.maxDaysSinceCriticalFixAvailable = maxDaysSinceCriticalFixAvailable
+            self.maxDaysSinceHighFixAvailable = maxDaysSinceHighFixAvailable
+            self.maxDaysSinceInformationalFixAvailable = maxDaysSinceInformationalFixAvailable
+            self.maxDaysSinceLastFindingScan = maxDaysSinceLastFindingScan
+            self.maxDaysSinceLowFixAvailable = maxDaysSinceLowFixAvailable
+            self.maxDaysSinceMediumFixAvailable = maxDaysSinceMediumFixAvailable
+            self.maximumSeverityLabel = maximumSeverityLabel
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxDaysSinceCriticalFixAvailable = "maxDaysSinceCriticalFixAvailable"
+            case maxDaysSinceHighFixAvailable = "maxDaysSinceHighFixAvailable"
+            case maxDaysSinceInformationalFixAvailable = "maxDaysSinceInformationalFixAvailable"
+            case maxDaysSinceLastFindingScan = "maxDaysSinceLastFindingScan"
+            case maxDaysSinceLowFixAvailable = "maxDaysSinceLowFixAvailable"
+            case maxDaysSinceMediumFixAvailable = "maxDaysSinceMediumFixAvailable"
+            case maximumSeverityLabel = "maximumSeverityLabel"
+        }
+    }
+
+    public struct ScanResultConditionRequest: AWSEncodableShape {
+        /// The maximum number of days since Amazon Inspector reported a fix as available for a critical severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no critical severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceCriticalFixAvailable: Int?
+        /// The maximum number of days since Amazon Inspector reported a fix as available for a high severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no high severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceHighFixAvailable: Int?
+        /// The maximum number of days since Amazon Inspector reported a fix as available for an informational severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no informational severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceInformationalFixAvailable: Int?
+        /// The maximum number of days that have elapsed since Amazon Inspector last scanned the AMI. For example, a value of 7 allows AMIs that were scanned within the last 7 days. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceLastFindingScan: Int?
+        /// The maximum number of days since Amazon Inspector reported a fix as available for a low severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no low severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceLowFixAvailable: Int?
+        /// The maximum number of days since Amazon Inspector reported a fix as available for a medium severity finding on the AMI. For example, a value of 7 does not allow an AMI if Amazon Inspector reported such a fix more than 7 days ago. A scanned AMI that has no medium severity finding with a fix available meets this limit. AMIs that Amazon Inspector has not scanned are not allowed. Constraints: Minimum value of 0. Maximum value of 2147483647.
+        public let maxDaysSinceMediumFixAvailable: Int?
+        /// The maximum severity that an AMI's Amazon Inspector findings can have for the AMI to be allowed. Findings count whether or not a fix is available. For example, a value of medium allows AMIs whose highest severity is informational, low, or medium. The valid values are the following Amazon Inspector severity levels, which correspond to CVSS score ranges:    informational - CVSS score of 0.    low - CVSS score of 0.1 to 3.9.    medium - CVSS score of 4.0 to 6.9.    high - CVSS score of 7.0 to 8.9.    critical - CVSS score of 9.0 to 10.0.   For more information, see Software package vulnerability severity in the Amazon Inspector User Guide. A scanned AMI that has no findings meets this limit. AMIs that Amazon Inspector has not scanned are not allowed when you specify this condition.
+        public let maximumSeverityLabel: SeverityLabel?
+
+        @inlinable
+        public init(maxDaysSinceCriticalFixAvailable: Int? = nil, maxDaysSinceHighFixAvailable: Int? = nil, maxDaysSinceInformationalFixAvailable: Int? = nil, maxDaysSinceLastFindingScan: Int? = nil, maxDaysSinceLowFixAvailable: Int? = nil, maxDaysSinceMediumFixAvailable: Int? = nil, maximumSeverityLabel: SeverityLabel? = nil) {
+            self.maxDaysSinceCriticalFixAvailable = maxDaysSinceCriticalFixAvailable
+            self.maxDaysSinceHighFixAvailable = maxDaysSinceHighFixAvailable
+            self.maxDaysSinceInformationalFixAvailable = maxDaysSinceInformationalFixAvailable
+            self.maxDaysSinceLastFindingScan = maxDaysSinceLastFindingScan
+            self.maxDaysSinceLowFixAvailable = maxDaysSinceLowFixAvailable
+            self.maxDaysSinceMediumFixAvailable = maxDaysSinceMediumFixAvailable
+            self.maximumSeverityLabel = maximumSeverityLabel
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxDaysSinceCriticalFixAvailable, name: "maxDaysSinceCriticalFixAvailable", parent: name, max: 2147483647)
+            try self.validate(self.maxDaysSinceCriticalFixAvailable, name: "maxDaysSinceCriticalFixAvailable", parent: name, min: 0)
+            try self.validate(self.maxDaysSinceHighFixAvailable, name: "maxDaysSinceHighFixAvailable", parent: name, max: 2147483647)
+            try self.validate(self.maxDaysSinceHighFixAvailable, name: "maxDaysSinceHighFixAvailable", parent: name, min: 0)
+            try self.validate(self.maxDaysSinceInformationalFixAvailable, name: "maxDaysSinceInformationalFixAvailable", parent: name, max: 2147483647)
+            try self.validate(self.maxDaysSinceInformationalFixAvailable, name: "maxDaysSinceInformationalFixAvailable", parent: name, min: 0)
+            try self.validate(self.maxDaysSinceLastFindingScan, name: "maxDaysSinceLastFindingScan", parent: name, max: 2147483647)
+            try self.validate(self.maxDaysSinceLastFindingScan, name: "maxDaysSinceLastFindingScan", parent: name, min: 0)
+            try self.validate(self.maxDaysSinceLowFixAvailable, name: "maxDaysSinceLowFixAvailable", parent: name, max: 2147483647)
+            try self.validate(self.maxDaysSinceLowFixAvailable, name: "maxDaysSinceLowFixAvailable", parent: name, min: 0)
+            try self.validate(self.maxDaysSinceMediumFixAvailable, name: "maxDaysSinceMediumFixAvailable", parent: name, max: 2147483647)
+            try self.validate(self.maxDaysSinceMediumFixAvailable, name: "maxDaysSinceMediumFixAvailable", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxDaysSinceCriticalFixAvailable = "MaxDaysSinceCriticalFixAvailable"
+            case maxDaysSinceHighFixAvailable = "MaxDaysSinceHighFixAvailable"
+            case maxDaysSinceInformationalFixAvailable = "MaxDaysSinceInformationalFixAvailable"
+            case maxDaysSinceLastFindingScan = "MaxDaysSinceLastFindingScan"
+            case maxDaysSinceLowFixAvailable = "MaxDaysSinceLowFixAvailable"
+            case maxDaysSinceMediumFixAvailable = "MaxDaysSinceMediumFixAvailable"
+            case maximumSeverityLabel = "MaximumSeverityLabel"
+        }
+    }
+
+    public struct ScanResults: AWSDecodableShape {
+        /// The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a critical severity finding on the AMI. This value is present only if the AMI has at least one critical severity finding with a fix available. Amazon Inspector recomputes this value on each scan.
+        public let criticalFixAvailableSince: Date?
+        /// The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.
+        public let findingScanDate: Date?
+        /// The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels, which correspond to CVSS score ranges:    informational - CVSS score of 0.    low - CVSS score of 0.1 to 3.9.    medium - CVSS score of 4.0 to 6.9.    high - CVSS score of 7.0 to 8.9.    critical - CVSS score of 9.0 to 10.0.   For more information, see Software package vulnerability severity in the Amazon Inspector User Guide. This value is present only if the AMI has at least one finding.
+        public let highestFindingSeverityLabel: SeverityLabel?
+        /// The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a high severity finding on the AMI. This value is present only if the AMI has at least one high severity finding with a fix available. Amazon Inspector recomputes this value on each scan.
+        public let highFixAvailableSince: Date?
+        /// The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an informational severity finding on the AMI. This value is present only if the AMI has at least one informational severity finding with a fix available. Amazon Inspector recomputes this value on each scan.
+        public let informationalFixAvailableSince: Date?
+        /// The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a low severity finding on the AMI. This value is present only if the AMI has at least one low severity finding with a fix available. Amazon Inspector recomputes this value on each scan.
+        public let lowFixAvailableSince: Date?
+        /// The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a medium severity finding on the AMI. This value is present only if the AMI has at least one medium severity finding with a fix available. Amazon Inspector recomputes this value on each scan.
+        public let mediumFixAvailableSince: Date?
+
+        @inlinable
+        public init(criticalFixAvailableSince: Date? = nil, findingScanDate: Date? = nil, highestFindingSeverityLabel: SeverityLabel? = nil, highFixAvailableSince: Date? = nil, informationalFixAvailableSince: Date? = nil, lowFixAvailableSince: Date? = nil, mediumFixAvailableSince: Date? = nil) {
+            self.criticalFixAvailableSince = criticalFixAvailableSince
+            self.findingScanDate = findingScanDate
+            self.highestFindingSeverityLabel = highestFindingSeverityLabel
+            self.highFixAvailableSince = highFixAvailableSince
+            self.informationalFixAvailableSince = informationalFixAvailableSince
+            self.lowFixAvailableSince = lowFixAvailableSince
+            self.mediumFixAvailableSince = mediumFixAvailableSince
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case criticalFixAvailableSince = "criticalFixAvailableSince"
+            case findingScanDate = "findingScanDate"
+            case highestFindingSeverityLabel = "highestFindingSeverityLabel"
+            case highFixAvailableSince = "highFixAvailableSince"
+            case informationalFixAvailableSince = "informationalFixAvailableSince"
+            case lowFixAvailableSince = "lowFixAvailableSince"
+            case mediumFixAvailableSince = "mediumFixAvailableSince"
         }
     }
 
@@ -68742,6 +73221,7 @@ extension EC2 {
     }
 
     public struct SecondaryInterface: AWSDecodableShape {
+        public struct _Ipv6AddressesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _PrivateIpv4AddressesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
 
@@ -68751,6 +73231,9 @@ extension EC2 {
         public let availabilityZone: String?
         /// The ID of the Availability Zone of the secondary interface.
         public let availabilityZoneId: String?
+        /// The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.
+        @OptionalCustomCoding<EC2ArrayCoder<_Ipv6AddressesEncoding, SecondaryInterfaceIpv6Address>>
+        public var ipv6Addresses: [SecondaryInterfaceIpv6Address]?
         /// The MAC address of the secondary interface.
         public let macAddress: String?
         /// The ID of the Amazon Web Services account that owns the secondary interface.
@@ -68777,12 +73260,15 @@ extension EC2 {
         /// The tags assigned to the secondary interface.
         @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
         public var tags: [Tag]?
+        /// The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks.
+        public let vlanMode: SecondaryInterfaceVlanMode?
 
         @inlinable
-        public init(attachment: SecondaryInterfaceAttachment? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, macAddress: String? = nil, ownerId: String? = nil, privateIpv4Addresses: [SecondaryInterfaceIpv4Address]? = nil, secondaryInterfaceArn: String? = nil, secondaryInterfaceId: String? = nil, secondaryInterfaceType: SecondaryInterfaceType? = nil, secondaryNetworkId: String? = nil, secondaryNetworkType: SecondaryNetworkType? = nil, secondarySubnetId: String? = nil, sourceDestCheck: Bool? = nil, status: SecondaryInterfaceStatus? = nil, tags: [Tag]? = nil) {
+        public init(attachment: SecondaryInterfaceAttachment? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, ipv6Addresses: [SecondaryInterfaceIpv6Address]? = nil, macAddress: String? = nil, ownerId: String? = nil, privateIpv4Addresses: [SecondaryInterfaceIpv4Address]? = nil, secondaryInterfaceArn: String? = nil, secondaryInterfaceId: String? = nil, secondaryInterfaceType: SecondaryInterfaceType? = nil, secondaryNetworkId: String? = nil, secondaryNetworkType: SecondaryNetworkType? = nil, secondarySubnetId: String? = nil, sourceDestCheck: Bool? = nil, status: SecondaryInterfaceStatus? = nil, tags: [Tag]? = nil, vlanMode: SecondaryInterfaceVlanMode? = nil) {
             self.attachment = attachment
             self.availabilityZone = availabilityZone
             self.availabilityZoneId = availabilityZoneId
+            self.ipv6Addresses = ipv6Addresses
             self.macAddress = macAddress
             self.ownerId = ownerId
             self.privateIpv4Addresses = privateIpv4Addresses
@@ -68795,12 +73281,14 @@ extension EC2 {
             self.sourceDestCheck = sourceDestCheck
             self.status = status
             self.tags = tags
+            self.vlanMode = vlanMode
         }
 
         private enum CodingKeys: String, CodingKey {
             case attachment = "attachment"
             case availabilityZone = "availabilityZone"
             case availabilityZoneId = "availabilityZoneId"
+            case ipv6Addresses = "ipv6AddressSet"
             case macAddress = "macAddress"
             case ownerId = "ownerId"
             case privateIpv4Addresses = "privateIpv4AddressSet"
@@ -68813,6 +73301,7 @@ extension EC2 {
             case sourceDestCheck = "sourceDestCheck"
             case status = "status"
             case tags = "tagSet"
+            case vlanMode = "vlanMode"
         }
     }
 
@@ -68825,6 +73314,8 @@ extension EC2 {
         public let deleteOnTermination: Bool?
         /// The device index of the secondary interface.
         public let deviceIndex: Int?
+        /// The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in virtual-edge secondary networks.
+        public let enaQueueCount: Int?
         /// The ID of the instance to which the secondary interface is attached.
         public let instanceId: String?
         /// The Amazon Web Services account ID of the owner of the instance.
@@ -68835,11 +73326,12 @@ extension EC2 {
         public let status: AttachmentStatus?
 
         @inlinable
-        public init(attachmentId: String? = nil, attachTime: Date? = nil, deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, instanceId: String? = nil, instanceOwnerId: String? = nil, networkCardIndex: Int? = nil, status: AttachmentStatus? = nil) {
+        public init(attachmentId: String? = nil, attachTime: Date? = nil, deleteOnTermination: Bool? = nil, deviceIndex: Int? = nil, enaQueueCount: Int? = nil, instanceId: String? = nil, instanceOwnerId: String? = nil, networkCardIndex: Int? = nil, status: AttachmentStatus? = nil) {
             self.attachmentId = attachmentId
             self.attachTime = attachTime
             self.deleteOnTermination = deleteOnTermination
             self.deviceIndex = deviceIndex
+            self.enaQueueCount = enaQueueCount
             self.instanceId = instanceId
             self.instanceOwnerId = instanceOwnerId
             self.networkCardIndex = networkCardIndex
@@ -68851,6 +73343,7 @@ extension EC2 {
             case attachTime = "attachTime"
             case deleteOnTermination = "deleteOnTermination"
             case deviceIndex = "deviceIndex"
+            case enaQueueCount = "enaQueueCount"
             case instanceId = "instanceId"
             case instanceOwnerId = "instanceOwnerId"
             case networkCardIndex = "networkCardIndex"
@@ -68869,6 +73362,20 @@ extension EC2 {
 
         private enum CodingKeys: String, CodingKey {
             case privateIpAddress = "privateIpAddress"
+        }
+    }
+
+    public struct SecondaryInterfaceIpv6Address: AWSDecodableShape {
+        /// The IPv6 address.
+        public let ipv6Address: String?
+
+        @inlinable
+        public init(ipv6Address: String? = nil) {
+            self.ipv6Address = ipv6Address
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv6Address = "ipv6Address"
         }
     }
 
@@ -68904,7 +73411,13 @@ extension EC2 {
         public struct _Ipv4CidrBlockAssociationsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
 
-        /// Information about the IPv4 CIDR blocks associated with the secondary network.
+        /// The Availability Zone of the secondary network. This value is returned only for virtual-edge secondary networks.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone of the secondary network. This value is returned only for virtual-edge secondary networks.
+        public let availabilityZoneId: String?
+        /// The default native VLAN ID for the secondary network. This value is returned only for virtual-edge secondary networks.
+        public let defaultNativeVlan: Int?
+        /// Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for rdma secondary networks.
         @OptionalCustomCoding<EC2ArrayCoder<_Ipv4CidrBlockAssociationsEncoding, SecondaryNetworkIpv4CidrBlockAssociation>>
         public var ipv4CidrBlockAssociations: [SecondaryNetworkIpv4CidrBlockAssociation]?
         /// The ID of the Amazon Web Services account that owns the secondary network.
@@ -68922,9 +73435,14 @@ extension EC2 {
         public var tags: [Tag]?
         /// The type of the secondary network.
         public let type: SecondaryNetworkType?
+        /// The VLAN mode of the secondary network. This value is returned only for virtual-edge secondary networks.
+        public let vlanMode: SecondaryNetworkVlanMode?
 
         @inlinable
-        public init(ipv4CidrBlockAssociations: [SecondaryNetworkIpv4CidrBlockAssociation]? = nil, ownerId: String? = nil, secondaryNetworkArn: String? = nil, secondaryNetworkId: String? = nil, state: SecondaryNetworkState? = nil, stateReason: String? = nil, tags: [Tag]? = nil, type: SecondaryNetworkType? = nil) {
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, defaultNativeVlan: Int? = nil, ipv4CidrBlockAssociations: [SecondaryNetworkIpv4CidrBlockAssociation]? = nil, ownerId: String? = nil, secondaryNetworkArn: String? = nil, secondaryNetworkId: String? = nil, state: SecondaryNetworkState? = nil, stateReason: String? = nil, tags: [Tag]? = nil, type: SecondaryNetworkType? = nil, vlanMode: SecondaryNetworkVlanMode? = nil) {
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.defaultNativeVlan = defaultNativeVlan
             self.ipv4CidrBlockAssociations = ipv4CidrBlockAssociations
             self.ownerId = ownerId
             self.secondaryNetworkArn = secondaryNetworkArn
@@ -68933,9 +73451,13 @@ extension EC2 {
             self.stateReason = stateReason
             self.tags = tags
             self.type = type
+            self.vlanMode = vlanMode
         }
 
         private enum CodingKeys: String, CodingKey {
+            case availabilityZone = "availabilityZone"
+            case availabilityZoneId = "availabilityZoneId"
+            case defaultNativeVlan = "defaultNativeVlan"
             case ipv4CidrBlockAssociations = "ipv4CidrBlockAssociationSet"
             case ownerId = "ownerId"
             case secondaryNetworkArn = "secondaryNetworkArn"
@@ -68944,6 +73466,295 @@ extension EC2 {
             case stateReason = "stateReason"
             case tags = "tagSet"
             case type = "type"
+            case vlanMode = "vlanMode"
+        }
+    }
+
+    public struct SecondaryNetworkAcl: AWSDecodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The address family of the secondary network ACL.
+        public let addressType: SecondaryNetworkAclAddressType?
+        /// The Availability Zone of the secondary network ACL.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone of the secondary network ACL.
+        public let availabilityZoneId: String?
+        /// The ID of the Amazon Web Services account that owns the secondary network ACL.
+        public let ownerId: String?
+        /// The Amazon Resource Name (ARN) of the secondary network ACL.
+        public let secondaryNetworkAclArn: String?
+        /// The ID of the secondary network ACL.
+        public let secondaryNetworkAclId: String?
+        /// The ID of the secondary network that contains the secondary network ACL.
+        public let secondaryNetworkId: String?
+        /// The state of the secondary network ACL.
+        public let state: SecondaryNetworkAclState?
+        /// The reason for the current state of the secondary network ACL.
+        public let stateReason: String?
+        /// The tags assigned to the secondary network ACL.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+
+        @inlinable
+        public init(addressType: SecondaryNetworkAclAddressType? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, ownerId: String? = nil, secondaryNetworkAclArn: String? = nil, secondaryNetworkAclId: String? = nil, secondaryNetworkId: String? = nil, state: SecondaryNetworkAclState? = nil, stateReason: String? = nil, tags: [Tag]? = nil) {
+            self.addressType = addressType
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.ownerId = ownerId
+            self.secondaryNetworkAclArn = secondaryNetworkAclArn
+            self.secondaryNetworkAclId = secondaryNetworkAclId
+            self.secondaryNetworkId = secondaryNetworkId
+            self.state = state
+            self.stateReason = stateReason
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case addressType = "addressType"
+            case availabilityZone = "availabilityZone"
+            case availabilityZoneId = "availabilityZoneId"
+            case ownerId = "ownerId"
+            case secondaryNetworkAclArn = "secondaryNetworkAclArn"
+            case secondaryNetworkAclId = "secondaryNetworkAclId"
+            case secondaryNetworkId = "secondaryNetworkId"
+            case state = "state"
+            case stateReason = "stateReason"
+            case tags = "tagSet"
+        }
+    }
+
+    public struct SecondaryNetworkAclAssociation: AWSDecodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The Availability Zone of the association.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone of the association.
+        public let availabilityZoneId: String?
+        /// The ID of the Amazon Web Services account that owns the association.
+        public let ownerId: String?
+        /// The Amazon Resource Name (ARN) of the association.
+        public let secondaryNetworkAclAssociationArn: String?
+        /// The ID of the association.
+        public let secondaryNetworkAclAssociationId: String?
+        /// The ID of the secondary network ACL.
+        public let secondaryNetworkAclId: String?
+        /// The ID of the secondary subnet.
+        public let secondarySubnetId: String?
+        /// The state of the association.
+        public let state: SecondaryNetworkAclAssociationState?
+        /// The reason for the current state of the association.
+        public let stateReason: String?
+        /// The tags assigned to the association.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+
+        @inlinable
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, ownerId: String? = nil, secondaryNetworkAclAssociationArn: String? = nil, secondaryNetworkAclAssociationId: String? = nil, secondaryNetworkAclId: String? = nil, secondarySubnetId: String? = nil, state: SecondaryNetworkAclAssociationState? = nil, stateReason: String? = nil, tags: [Tag]? = nil) {
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.ownerId = ownerId
+            self.secondaryNetworkAclAssociationArn = secondaryNetworkAclAssociationArn
+            self.secondaryNetworkAclAssociationId = secondaryNetworkAclAssociationId
+            self.secondaryNetworkAclId = secondaryNetworkAclId
+            self.secondarySubnetId = secondarySubnetId
+            self.state = state
+            self.stateReason = stateReason
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZone = "availabilityZone"
+            case availabilityZoneId = "availabilityZoneId"
+            case ownerId = "ownerId"
+            case secondaryNetworkAclAssociationArn = "secondaryNetworkAclAssociationArn"
+            case secondaryNetworkAclAssociationId = "secondaryNetworkAclAssociationId"
+            case secondaryNetworkAclId = "secondaryNetworkAclId"
+            case secondarySubnetId = "secondarySubnetId"
+            case state = "state"
+            case stateReason = "stateReason"
+            case tags = "tagSet"
+        }
+    }
+
+    public struct SecondaryNetworkAclEntry: AWSDecodableShape {
+        /// The action to take on traffic that matches the entry.
+        public let action: SecondaryNetworkAclEntryAction?
+        /// The direction of traffic that the entry applies to.
+        public let direction: SecondaryNetworkAclEntryDirection?
+        /// The ICMP type and code that the entry applies to. Returned only for entries that specify the ICMP (protocol 1) or ICMPv6 (protocol 58) protocol.
+        public let icmpTypeCode: SecondaryNetworkAclEntryIcmpTypeCode?
+        /// The IPv4 CIDR block that the entry matches.
+        public let ipv4CidrBlock: String?
+        /// The IPv6 CIDR block that the entry matches.
+        public let ipv6CidrBlock: String?
+        /// The ID of the Amazon Web Services account that owns the secondary network ACL.
+        public let ownerId: String?
+        /// The range of ports that the entry applies to. For a protocol other than TCP (protocol 6) or UDP (protocol 17), from and to are both -1.
+        public let portRange: SecondaryNetworkAclEntryPortRange?
+        /// The protocol number that the entry applies to.
+        public let `protocol`: Int?
+        /// The rule number of the entry. Entries are evaluated in order, starting with the lowest rule number.
+        public let ruleNumber: Int?
+        /// The ID of the secondary network ACL.
+        public let secondaryNetworkAclId: String?
+
+        @inlinable
+        public init(action: SecondaryNetworkAclEntryAction? = nil, direction: SecondaryNetworkAclEntryDirection? = nil, icmpTypeCode: SecondaryNetworkAclEntryIcmpTypeCode? = nil, ipv4CidrBlock: String? = nil, ipv6CidrBlock: String? = nil, ownerId: String? = nil, portRange: SecondaryNetworkAclEntryPortRange? = nil, protocol: Int? = nil, ruleNumber: Int? = nil, secondaryNetworkAclId: String? = nil) {
+            self.action = action
+            self.direction = direction
+            self.icmpTypeCode = icmpTypeCode
+            self.ipv4CidrBlock = ipv4CidrBlock
+            self.ipv6CidrBlock = ipv6CidrBlock
+            self.ownerId = ownerId
+            self.portRange = portRange
+            self.`protocol` = `protocol`
+            self.ruleNumber = ruleNumber
+            self.secondaryNetworkAclId = secondaryNetworkAclId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "action"
+            case direction = "direction"
+            case icmpTypeCode = "icmpTypeCode"
+            case ipv4CidrBlock = "ipv4CidrBlock"
+            case ipv6CidrBlock = "ipv6CidrBlock"
+            case ownerId = "ownerId"
+            case portRange = "portRange"
+            case `protocol` = "protocol"
+            case ruleNumber = "ruleNumber"
+            case secondaryNetworkAclId = "secondaryNetworkAclId"
+        }
+    }
+
+    public struct SecondaryNetworkAclEntryIcmpTypeCode: AWSDecodableShape {
+        /// The ICMP code. -1 indicates all codes for the ICMP type.
+        public let code: Int?
+        /// The ICMP type. -1 indicates all types.
+        public let type: Int?
+
+        @inlinable
+        public init(code: Int? = nil, type: Int? = nil) {
+            self.code = code
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "code"
+            case type = "type"
+        }
+    }
+
+    public struct SecondaryNetworkAclEntryIcmpTypeCodeRequest: AWSEncodableShape {
+        /// The ICMP code. Specify -1 for all codes for the ICMP type, or a code from 0 to 255. Code is required when you specify IcmpTypeCode.
+        public let code: Int?
+        /// The ICMP type. Specify -1 for all types, or a type from 0 to 255. Type is required when you specify IcmpTypeCode.
+        public let type: Int?
+
+        @inlinable
+        public init(code: Int? = nil, type: Int? = nil) {
+            self.code = code
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case type = "Type"
+        }
+    }
+
+    public struct SecondaryNetworkAclEntryKeyRequest: AWSEncodableShape {
+        /// The direction of traffic that the entry applies to.
+        public let direction: SecondaryNetworkAclEntryDirection?
+        /// The rule number of the entry. Constraints: Positive integer from 1 to 32766.
+        public let ruleNumber: Int?
+
+        @inlinable
+        public init(direction: SecondaryNetworkAclEntryDirection? = nil, ruleNumber: Int? = nil) {
+            self.direction = direction
+            self.ruleNumber = ruleNumber
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case direction = "Direction"
+            case ruleNumber = "RuleNumber"
+        }
+    }
+
+    public struct SecondaryNetworkAclEntryPortRange: AWSDecodableShape {
+        /// The first port in the range, or -1 (all ports) for a protocol other than TCP (protocol 6) or UDP (protocol 17).
+        public let from: Int?
+        /// The last port in the range, or -1 (all ports) for a protocol other than TCP (protocol 6) or UDP (protocol 17).
+        public let to: Int?
+
+        @inlinable
+        public init(from: Int? = nil, to: Int? = nil) {
+            self.from = from
+            self.to = to
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case from = "from"
+            case to = "to"
+        }
+    }
+
+    public struct SecondaryNetworkAclEntryPortRangeRequest: AWSEncodableShape {
+        /// The first port in the range. Valid values are from 0 to 65535. The value must be less than or equal to To.
+        public let from: Int?
+        /// The last port in the range. Valid values are from 0 to 65535.
+        public let to: Int?
+
+        @inlinable
+        public init(from: Int? = nil, to: Int? = nil) {
+            self.from = from
+            self.to = to
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case from = "From"
+            case to = "To"
+        }
+    }
+
+    public struct SecondaryNetworkAclEntryRequest: AWSEncodableShape {
+        /// The action to take on traffic that matches the entry.
+        public let action: SecondaryNetworkAclEntryAction?
+        /// The direction of traffic that the entry applies to.
+        public let direction: SecondaryNetworkAclEntryDirection?
+        /// The ICMP type and code that the entry applies to. An ICMP type and code is required for ICMP (protocol 1) and ICMPv6 (protocol 58), and isn't accepted for any other protocol.
+        public let icmpTypeCode: SecondaryNetworkAclEntryIcmpTypeCodeRequest?
+        /// The IPv4 CIDR block that the entry matches. You must specify either Ipv4CidrBlock or Ipv6CidrBlock, but not both, and it must match the address family of the secondary network ACL.
+        public let ipv4CidrBlock: String?
+        /// The IPv6 CIDR block that the entry matches. You must specify either Ipv4CidrBlock or Ipv6CidrBlock, but not both, and it must match the address family of the secondary network ACL.
+        public let ipv6CidrBlock: String?
+        /// The range of ports that the entry applies to. A port range is required for TCP (protocol 6) and UDP (protocol 17), and isn't accepted for any other protocol.
+        public let portRange: SecondaryNetworkAclEntryPortRangeRequest?
+        /// The protocol number that the entry applies to. Specify -1 for all protocols, or a protocol number from 0 to 255.
+        public let `protocol`: Int?
+        /// The rule number of the entry. Entries are evaluated in order, starting with the lowest rule number. Constraints: Positive integer from 1 to 32766.
+        public let ruleNumber: Int?
+
+        @inlinable
+        public init(action: SecondaryNetworkAclEntryAction? = nil, direction: SecondaryNetworkAclEntryDirection? = nil, icmpTypeCode: SecondaryNetworkAclEntryIcmpTypeCodeRequest? = nil, ipv4CidrBlock: String? = nil, ipv6CidrBlock: String? = nil, portRange: SecondaryNetworkAclEntryPortRangeRequest? = nil, protocol: Int? = nil, ruleNumber: Int? = nil) {
+            self.action = action
+            self.direction = direction
+            self.icmpTypeCode = icmpTypeCode
+            self.ipv4CidrBlock = ipv4CidrBlock
+            self.ipv6CidrBlock = ipv6CidrBlock
+            self.portRange = portRange
+            self.`protocol` = `protocol`
+            self.ruleNumber = ruleNumber
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case direction = "Direction"
+            case icmpTypeCode = "IcmpTypeCode"
+            case ipv4CidrBlock = "Ipv4CidrBlock"
+            case ipv6CidrBlock = "Ipv6CidrBlock"
+            case portRange = "PortRange"
+            case `protocol` = "Protocol"
+            case ruleNumber = "RuleNumber"
         }
     }
 
@@ -68975,6 +73786,7 @@ extension EC2 {
 
     public struct SecondarySubnet: AWSDecodableShape {
         public struct _Ipv4CidrBlockAssociationsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _Ipv6CidrBlockAssociationsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// The Availability Zone of the secondary subnet.
@@ -68984,6 +73796,9 @@ extension EC2 {
         /// Information about the IPv4 CIDR blocks associated with the secondary subnet.
         @OptionalCustomCoding<EC2ArrayCoder<_Ipv4CidrBlockAssociationsEncoding, SecondarySubnetIpv4CidrBlockAssociation>>
         public var ipv4CidrBlockAssociations: [SecondarySubnetIpv4CidrBlockAssociation]?
+        /// Information about the IPv6 CIDR blocks associated with the secondary subnet. This value is returned only for secondary subnets in virtual-edge secondary networks.
+        @OptionalCustomCoding<EC2ArrayCoder<_Ipv6CidrBlockAssociationsEncoding, SecondarySubnetIpv6CidrBlockAssociation>>
+        public var ipv6CidrBlockAssociations: [SecondarySubnetIpv6CidrBlockAssociation]?
         /// The ID of the Amazon Web Services account that owns the secondary subnet.
         public let ownerId: String?
         /// The ID of the secondary network.
@@ -69003,10 +73818,11 @@ extension EC2 {
         public var tags: [Tag]?
 
         @inlinable
-        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, ipv4CidrBlockAssociations: [SecondarySubnetIpv4CidrBlockAssociation]? = nil, ownerId: String? = nil, secondaryNetworkId: String? = nil, secondaryNetworkType: SecondaryNetworkType? = nil, secondarySubnetArn: String? = nil, secondarySubnetId: String? = nil, state: SecondarySubnetState? = nil, stateReason: String? = nil, tags: [Tag]? = nil) {
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, ipv4CidrBlockAssociations: [SecondarySubnetIpv4CidrBlockAssociation]? = nil, ipv6CidrBlockAssociations: [SecondarySubnetIpv6CidrBlockAssociation]? = nil, ownerId: String? = nil, secondaryNetworkId: String? = nil, secondaryNetworkType: SecondaryNetworkType? = nil, secondarySubnetArn: String? = nil, secondarySubnetId: String? = nil, state: SecondarySubnetState? = nil, stateReason: String? = nil, tags: [Tag]? = nil) {
             self.availabilityZone = availabilityZone
             self.availabilityZoneId = availabilityZoneId
             self.ipv4CidrBlockAssociations = ipv4CidrBlockAssociations
+            self.ipv6CidrBlockAssociations = ipv6CidrBlockAssociations
             self.ownerId = ownerId
             self.secondaryNetworkId = secondaryNetworkId
             self.secondaryNetworkType = secondaryNetworkType
@@ -69021,6 +73837,7 @@ extension EC2 {
             case availabilityZone = "availabilityZone"
             case availabilityZoneId = "availabilityZoneId"
             case ipv4CidrBlockAssociations = "ipv4CidrBlockAssociationSet"
+            case ipv6CidrBlockAssociations = "ipv6CidrBlockAssociationSet"
             case ownerId = "ownerId"
             case secondaryNetworkId = "secondaryNetworkId"
             case secondaryNetworkType = "secondaryNetworkType"
@@ -69053,6 +73870,32 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case associationId = "associationId"
             case cidrBlock = "cidrBlock"
+            case state = "state"
+            case stateReason = "stateReason"
+        }
+    }
+
+    public struct SecondarySubnetIpv6CidrBlockAssociation: AWSDecodableShape {
+        /// The association ID for the IPv6 CIDR block.
+        public let associationId: String?
+        /// The IPv6 CIDR block.
+        public let ipv6CidrBlock: String?
+        /// The state of the CIDR block association.
+        public let state: SecondarySubnetCidrBlockAssociationState?
+        /// The reason for the current state of the CIDR block association.
+        public let stateReason: String?
+
+        @inlinable
+        public init(associationId: String? = nil, ipv6CidrBlock: String? = nil, state: SecondarySubnetCidrBlockAssociationState? = nil, stateReason: String? = nil) {
+            self.associationId = associationId
+            self.ipv6CidrBlock = ipv6CidrBlock
+            self.state = state
+            self.stateReason = stateReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associationId = "associationId"
+            case ipv6CidrBlock = "ipv6CidrBlock"
             case state = "state"
             case stateReason = "stateReason"
         }
@@ -69711,8 +74554,12 @@ extension EC2 {
     }
 
     public struct Snapshot: AWSDecodableShape {
+        public struct _AssociatedKmsKeysEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
 
+        /// The additional KMS keys that are associated with the snapshot.
+        @OptionalCustomCoding<EC2ArrayCoder<_AssociatedKmsKeysEncoding, AssociatedKmsKey>>
+        public var associatedKmsKeys: [AssociatedKmsKey]?
         /// The Availability Zone or Local Zone of the snapshot. For example, us-west-1a  (Availability Zone) or us-west-2-lax-1a (Local Zone).
         public let availabilityZone: String?
         ///  Only for snapshot copies created with time-based snapshot copy operations.  The completion duration requested for the time-based snapshot copy operation.
@@ -69762,7 +74609,8 @@ extension EC2 {
         public let volumeSize: Int?
 
         @inlinable
-        public init(availabilityZone: String? = nil, completionDurationMinutes: Int? = nil, completionTime: Date? = nil, dataEncryptionKeyId: String? = nil, description: String? = nil, encrypted: Bool? = nil, fullSnapshotSizeInBytes: Int64? = nil, kmsKeyId: String? = nil, outpostArn: String? = nil, ownerAlias: String? = nil, ownerId: String? = nil, progress: String? = nil, restoreExpiryTime: Date? = nil, snapshotId: String? = nil, sseType: SSEType? = nil, startTime: Date? = nil, state: SnapshotState? = nil, stateMessage: String? = nil, storageTier: StorageTier? = nil, tags: [Tag]? = nil, transferType: TransferType? = nil, volumeId: String? = nil, volumeSize: Int? = nil) {
+        public init(associatedKmsKeys: [AssociatedKmsKey]? = nil, availabilityZone: String? = nil, completionDurationMinutes: Int? = nil, completionTime: Date? = nil, dataEncryptionKeyId: String? = nil, description: String? = nil, encrypted: Bool? = nil, fullSnapshotSizeInBytes: Int64? = nil, kmsKeyId: String? = nil, outpostArn: String? = nil, ownerAlias: String? = nil, ownerId: String? = nil, progress: String? = nil, restoreExpiryTime: Date? = nil, snapshotId: String? = nil, sseType: SSEType? = nil, startTime: Date? = nil, state: SnapshotState? = nil, stateMessage: String? = nil, storageTier: StorageTier? = nil, tags: [Tag]? = nil, transferType: TransferType? = nil, volumeId: String? = nil, volumeSize: Int? = nil) {
+            self.associatedKmsKeys = associatedKmsKeys
             self.availabilityZone = availabilityZone
             self.completionDurationMinutes = completionDurationMinutes
             self.completionTime = completionTime
@@ -69789,6 +74637,7 @@ extension EC2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case associatedKmsKeys = "associatedKmsKeySet"
             case availabilityZone = "availabilityZone"
             case completionDurationMinutes = "completionDurationMinutes"
             case completionTime = "completionTime"
@@ -71283,6 +76132,8 @@ extension EC2 {
         /// Indicates whether instances launched in this subnet receive a public IPv4 address. Amazon Web Services charges for all public IPv4 addresses, including public IPv4 addresses
         /// associated with running instances and Elastic IP addresses. For more information, see the Public IPv4 Address tab on the Amazon VPC pricing page.
         public let mapPublicIpOnLaunch: Bool?
+        /// The internet connectivity treatment that the Automated Internet Firewall applies to the subnet. The response includes this value only if the subnet is in a VPC that has a firewall. Possible values:    az-unsupported: The firewall doesn't support the subnet's Availability Zone, so it doesn't inspect traffic for the subnet.    bidirectional: Provides bidirectional internet connectivity to every network interface that has a public IP association. Any network interface without a public IP cannot communicate with the internet unless a NAT device is explicitly inserted in the path. All inbound and outbound traffic is inspected against your firewall rules.    exclude: The firewall doesn't inspect traffic for the subnet. The subnet bypasses the firewall, and its traffic passes directly through the internet gateway.    flexible: Sets the connectivity for each network interface in the subnet based on whether it is associated with a public IP address. A network interface with a public IP address gets bidirectional internet connectivity. A network interface without a public IP address gets outbound-only connectivity. All traffic is inspected against your firewall rules.    outbound-only: Provides egress-only connectivity for all network interfaces in the subnet. All outbound traffic and inbound responses are inspected against your firewall rules. Unsolicited inbound connections are dropped. For IPv4 traffic, the firewall performs NAT.
+        public let networkFirewallConnectivityType: NetworkFirewallConnectivityType?
         /// The Amazon Resource Name (ARN) of the Outpost.
         public let outpostArn: String?
         /// The ID of the Amazon Web Services account that owns the subnet.
@@ -71304,7 +76155,7 @@ extension EC2 {
         public let vpcId: String?
 
         @inlinable
-        public init(assignIpv6AddressOnCreation: Bool? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, availableIpAddressCount: Int? = nil, blockPublicAccessStates: BlockPublicAccessStates? = nil, cidrBlock: String? = nil, customerOwnedIpv4Pool: String? = nil, defaultForAz: Bool? = nil, enableDns64: Bool? = nil, enableLniAtDeviceIndex: Int? = nil, ipv6CidrBlockAssociationSet: [SubnetIpv6CidrBlockAssociation]? = nil, ipv6Native: Bool? = nil, mapCustomerOwnedIpOnLaunch: Bool? = nil, mapPublicIpOnLaunch: Bool? = nil, outpostArn: String? = nil, ownerId: String? = nil, privateDnsNameOptionsOnLaunch: PrivateDnsNameOptionsOnLaunch? = nil, state: SubnetState? = nil, subnetArn: String? = nil, subnetId: String? = nil, tags: [Tag]? = nil, type: String? = nil, vpcId: String? = nil) {
+        public init(assignIpv6AddressOnCreation: Bool? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, availableIpAddressCount: Int? = nil, blockPublicAccessStates: BlockPublicAccessStates? = nil, cidrBlock: String? = nil, customerOwnedIpv4Pool: String? = nil, defaultForAz: Bool? = nil, enableDns64: Bool? = nil, enableLniAtDeviceIndex: Int? = nil, ipv6CidrBlockAssociationSet: [SubnetIpv6CidrBlockAssociation]? = nil, ipv6Native: Bool? = nil, mapCustomerOwnedIpOnLaunch: Bool? = nil, mapPublicIpOnLaunch: Bool? = nil, networkFirewallConnectivityType: NetworkFirewallConnectivityType? = nil, outpostArn: String? = nil, ownerId: String? = nil, privateDnsNameOptionsOnLaunch: PrivateDnsNameOptionsOnLaunch? = nil, state: SubnetState? = nil, subnetArn: String? = nil, subnetId: String? = nil, tags: [Tag]? = nil, type: String? = nil, vpcId: String? = nil) {
             self.assignIpv6AddressOnCreation = assignIpv6AddressOnCreation
             self.availabilityZone = availabilityZone
             self.availabilityZoneId = availabilityZoneId
@@ -71319,6 +76170,7 @@ extension EC2 {
             self.ipv6Native = ipv6Native
             self.mapCustomerOwnedIpOnLaunch = mapCustomerOwnedIpOnLaunch
             self.mapPublicIpOnLaunch = mapPublicIpOnLaunch
+            self.networkFirewallConnectivityType = networkFirewallConnectivityType
             self.outpostArn = outpostArn
             self.ownerId = ownerId
             self.privateDnsNameOptionsOnLaunch = privateDnsNameOptionsOnLaunch
@@ -71345,6 +76197,7 @@ extension EC2 {
             case ipv6Native = "ipv6Native"
             case mapCustomerOwnedIpOnLaunch = "mapCustomerOwnedIpOnLaunch"
             case mapPublicIpOnLaunch = "mapPublicIpOnLaunch"
+            case networkFirewallConnectivityType = "networkFirewallConnectivityType"
             case outpostArn = "outpostArn"
             case ownerId = "ownerId"
             case privateDnsNameOptionsOnLaunch = "privateDnsNameOptionsOnLaunch"
@@ -72108,7 +76961,7 @@ extension EC2 {
         }
     }
 
-    public struct TotalLocalStorageGBRequest: AWSEncodableShape {
+    public struct TotalLocalStorageGBRequest: AWSEncodableShape & AWSDecodableShape {
         /// The maximum amount of total local storage, in GB. To specify no maximum limit, omit this parameter.
         public let max: Double?
         /// The minimum amount of total local storage, in GB. To specify no minimum limit, omit this parameter.
@@ -72446,6 +77299,8 @@ extension EC2 {
         public let association: TransitGatewayAttachmentAssociation?
         /// The creation time.
         public let creationTime: Date?
+        /// The state of NAT gateway support for the attachment. Only the owner of the transit gateway receives this parameter.
+        public let natGatewaySupport: TransitGatewayAttachmentNatGatewaySupportState?
         /// The ID of the resource.
         public let resourceId: String?
         /// The ID of the Amazon Web Services account that owns the resource.
@@ -72465,9 +77320,10 @@ extension EC2 {
         public let transitGatewayOwnerId: String?
 
         @inlinable
-        public init(association: TransitGatewayAttachmentAssociation? = nil, creationTime: Date? = nil, resourceId: String? = nil, resourceOwnerId: String? = nil, resourceType: TransitGatewayAttachmentResourceType? = nil, state: TransitGatewayAttachmentState? = nil, tags: [Tag]? = nil, transitGatewayAttachmentId: String? = nil, transitGatewayId: String? = nil, transitGatewayOwnerId: String? = nil) {
+        public init(association: TransitGatewayAttachmentAssociation? = nil, creationTime: Date? = nil, natGatewaySupport: TransitGatewayAttachmentNatGatewaySupportState? = nil, resourceId: String? = nil, resourceOwnerId: String? = nil, resourceType: TransitGatewayAttachmentResourceType? = nil, state: TransitGatewayAttachmentState? = nil, tags: [Tag]? = nil, transitGatewayAttachmentId: String? = nil, transitGatewayId: String? = nil, transitGatewayOwnerId: String? = nil) {
             self.association = association
             self.creationTime = creationTime
+            self.natGatewaySupport = natGatewaySupport
             self.resourceId = resourceId
             self.resourceOwnerId = resourceOwnerId
             self.resourceType = resourceType
@@ -72481,6 +77337,7 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case association = "association"
             case creationTime = "creationTime"
+            case natGatewaySupport = "natGatewaySupport"
             case resourceId = "resourceId"
             case resourceOwnerId = "resourceOwnerId"
             case resourceType = "resourceType"
@@ -73202,6 +78059,111 @@ extension EC2 {
         }
     }
 
+    public struct TransitGatewayNatRule: AWSDecodableShape {
+        /// The IPv4 CIDR block of the source addresses to translate.
+        public let matchSourceCidr: String?
+        /// The IPv4 CIDR block that the transit gateway translates the source addresses to.
+        public let natCidr: String?
+        /// The rule number.
+        public let ruleNumber: Int?
+        /// The state of the NAT gateway rule. The possible values are:    pending - The transit gateway is applying a change to the rule.    activated - The rule is in effect because NAT gateway support is enabled for the attachment.    deactivated - The rule isn't in effect because NAT gateway support is disabled for the attachment.
+        public let state: TransitGatewayNatRuleState?
+
+        @inlinable
+        public init(matchSourceCidr: String? = nil, natCidr: String? = nil, ruleNumber: Int? = nil, state: TransitGatewayNatRuleState? = nil) {
+            self.matchSourceCidr = matchSourceCidr
+            self.natCidr = natCidr
+            self.ruleNumber = ruleNumber
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case matchSourceCidr = "matchSourceCidr"
+            case natCidr = "natCidr"
+            case ruleNumber = "ruleNumber"
+            case state = "state"
+        }
+    }
+
+    public struct TransitGatewayNatRuleRequest: AWSEncodableShape {
+        /// The IPv4 CIDR block of the source addresses to translate. The CIDR block can't overlap the multicast  range (224.0.0.0/4) or the link-local range (169.254.0.0/16).
+        public let matchSourceCidr: String?
+        /// The IPv4 CIDR block to translate the source addresses to. The CIDR block must be in a private (RFC 1918)  or shared address space (RFC 6598) range, and must have the same prefix length as MatchSourceCidr.  The CIDR blocks in the rules for an attachment can't overlap each other.
+        public let natCidr: String?
+        /// The rule number. Valid values are 1 to 32766. Each rule number must be unique within the request.
+        public let ruleNumber: Int?
+
+        @inlinable
+        public init(matchSourceCidr: String? = nil, natCidr: String? = nil, ruleNumber: Int? = nil) {
+            self.matchSourceCidr = matchSourceCidr
+            self.natCidr = natCidr
+            self.ruleNumber = ruleNumber
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case matchSourceCidr = "MatchSourceCidr"
+            case natCidr = "NatCidr"
+            case ruleNumber = "RuleNumber"
+        }
+    }
+
+    public struct TransitGatewayNetworkFunctionAttachment: AWSDecodableShape {
+        public struct _AvailabilityZoneIdsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _AvailabilityZonesEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The IDs of the Availability Zones for the attachment.
+        @OptionalCustomCoding<EC2ArrayCoder<_AvailabilityZoneIdsEncoding, String>>
+        public var availabilityZoneIds: [String]?
+        /// The names of the Availability Zones for the attachment.
+        @OptionalCustomCoding<EC2ArrayCoder<_AvailabilityZonesEncoding, String>>
+        public var availabilityZones: [String]?
+        /// The date and time the attachment was created.
+        public let creationTime: Date?
+        /// The name of the Gateway Load Balancer endpoint service.
+        public let resourceId: String?
+        /// The ID of the Amazon Web Services account that owns the attachment.
+        public let resourceOwnerId: String?
+        /// The state of the attachment.
+        public let state: TransitGatewayAttachmentState?
+        /// The tags for the attachment.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// The ID of the attachment.
+        public let transitGatewayAttachmentId: String?
+        /// The ID of the transit gateway.
+        public let transitGatewayId: String?
+        /// The ID of the Amazon Web Services account that owns the transit gateway.
+        public let transitGatewayOwnerId: String?
+
+        @inlinable
+        public init(availabilityZoneIds: [String]? = nil, availabilityZones: [String]? = nil, creationTime: Date? = nil, resourceId: String? = nil, resourceOwnerId: String? = nil, state: TransitGatewayAttachmentState? = nil, tags: [Tag]? = nil, transitGatewayAttachmentId: String? = nil, transitGatewayId: String? = nil, transitGatewayOwnerId: String? = nil) {
+            self.availabilityZoneIds = availabilityZoneIds
+            self.availabilityZones = availabilityZones
+            self.creationTime = creationTime
+            self.resourceId = resourceId
+            self.resourceOwnerId = resourceOwnerId
+            self.state = state
+            self.tags = tags
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+            self.transitGatewayId = transitGatewayId
+            self.transitGatewayOwnerId = transitGatewayOwnerId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZoneIds = "availabilityZoneIdSet"
+            case availabilityZones = "availabilityZoneSet"
+            case creationTime = "creationTime"
+            case resourceId = "resourceId"
+            case resourceOwnerId = "resourceOwnerId"
+            case state = "state"
+            case tags = "tagSet"
+            case transitGatewayAttachmentId = "transitGatewayAttachmentId"
+            case transitGatewayId = "transitGatewayId"
+            case transitGatewayOwnerId = "transitGatewayOwnerId"
+        }
+    }
+
     public struct TransitGatewayOptions: AWSDecodableShape {
         public struct _TransitGatewayCidrBlocksEncoding: ArrayCoderProperties { public static let member = "item" }
 
@@ -73314,16 +78276,36 @@ extension EC2 {
     }
 
     public struct TransitGatewayPeeringAttachmentOptions: AWSDecodableShape {
+        /// Indicates whether the accepter allows multipath resilience for the transit gateway peering attachment.
+        public let accepterAllowMultipathResilience: Bool?
+        /// The multipath resilience mode for the accepter. This value is present only when the accepter allows multipath resilience.
+        public let accepterMultipathResilienceMode: TransitGatewayPeeringAttachmentMultipathResilienceMode?
         /// Describes whether dynamic routing is enabled or disabled for the transit gateway peering attachment.
         public let dynamicRouting: DynamicRoutingValue?
+        /// The multipath resilience status of the transit gateway peering attachment. The possible values are:    enabled – Both the requester and the accepter allow multipath resilience.    pending – Either the requester or the accepter allows multipath resilience, but not both.    disabled – Neither the requester nor the accepter allows multipath resilience.
+        public let multipathResilienceStatus: TransitGatewayPeeringAttachmentMultipathResilienceStatus?
+        /// Indicates whether the requester allows multipath resilience for the transit gateway peering attachment.
+        public let requesterAllowMultipathResilience: Bool?
+        /// The multipath resilience mode for the requester. This value is present only when the requester allows multipath resilience.
+        public let requesterMultipathResilienceMode: TransitGatewayPeeringAttachmentMultipathResilienceMode?
 
         @inlinable
-        public init(dynamicRouting: DynamicRoutingValue? = nil) {
+        public init(accepterAllowMultipathResilience: Bool? = nil, accepterMultipathResilienceMode: TransitGatewayPeeringAttachmentMultipathResilienceMode? = nil, dynamicRouting: DynamicRoutingValue? = nil, multipathResilienceStatus: TransitGatewayPeeringAttachmentMultipathResilienceStatus? = nil, requesterAllowMultipathResilience: Bool? = nil, requesterMultipathResilienceMode: TransitGatewayPeeringAttachmentMultipathResilienceMode? = nil) {
+            self.accepterAllowMultipathResilience = accepterAllowMultipathResilience
+            self.accepterMultipathResilienceMode = accepterMultipathResilienceMode
             self.dynamicRouting = dynamicRouting
+            self.multipathResilienceStatus = multipathResilienceStatus
+            self.requesterAllowMultipathResilience = requesterAllowMultipathResilience
+            self.requesterMultipathResilienceMode = requesterMultipathResilienceMode
         }
 
         private enum CodingKeys: String, CodingKey {
+            case accepterAllowMultipathResilience = "accepterAllowMultipathResilience"
+            case accepterMultipathResilienceMode = "accepterMultipathResilienceMode"
             case dynamicRouting = "dynamicRouting"
+            case multipathResilienceStatus = "multipathResilienceStatus"
+            case requesterAllowMultipathResilience = "requesterAllowMultipathResilience"
+            case requesterMultipathResilienceMode = "requesterMultipathResilienceMode"
         }
     }
 
@@ -74031,9 +79013,11 @@ extension EC2 {
 
     public struct TunnelOption: AWSDecodableShape {
         public struct _IkeVersionsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _Phase1AdditionalKeyExchangesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase1DHGroupNumbersEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase1EncryptionAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase1IntegrityAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _Phase2AdditionalKeyExchangesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase2DHGroupNumbersEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase2EncryptionAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase2IntegrityAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
@@ -74051,6 +79035,9 @@ extension EC2 {
         public let logOptions: VpnTunnelLogOptions?
         /// The external IP address of the VPN tunnel.
         public let outsideIpAddress: String?
+        /// The permitted additional key exchange rounds for the VPN tunnel for phase 1 IKE negotiations.
+        @OptionalCustomCoding<EC2ArrayCoder<_Phase1AdditionalKeyExchangesEncoding, VpnAdditionalKeyExchange>>
+        public var phase1AdditionalKeyExchanges: [VpnAdditionalKeyExchange]?
         /// The permitted Diffie-Hellman group numbers for the VPN tunnel for phase 1 IKE negotiations.
         @OptionalCustomCoding<EC2ArrayCoder<_Phase1DHGroupNumbersEncoding, Phase1DHGroupNumbersListValue>>
         public var phase1DHGroupNumbers: [Phase1DHGroupNumbersListValue]?
@@ -74062,6 +79049,9 @@ extension EC2 {
         public var phase1IntegrityAlgorithms: [Phase1IntegrityAlgorithmsListValue]?
         /// The lifetime for phase 1 of the IKE negotiation, in seconds.
         public let phase1LifetimeSeconds: Int?
+        /// The permitted additional key exchange rounds for the VPN tunnel for phase 2 IKE negotiations.
+        @OptionalCustomCoding<EC2ArrayCoder<_Phase2AdditionalKeyExchangesEncoding, VpnAdditionalKeyExchange>>
+        public var phase2AdditionalKeyExchanges: [VpnAdditionalKeyExchange]?
         /// The permitted Diffie-Hellman group numbers for the VPN tunnel for phase 2 IKE negotiations.
         @OptionalCustomCoding<EC2ArrayCoder<_Phase2DHGroupNumbersEncoding, Phase2DHGroupNumbersListValue>>
         public var phase2DHGroupNumbers: [Phase2DHGroupNumbersListValue]?
@@ -74089,17 +79079,19 @@ extension EC2 {
         public let tunnelInsideIpv6Cidr: String?
 
         @inlinable
-        public init(dpdTimeoutAction: String? = nil, dpdTimeoutSeconds: Int? = nil, enableTunnelLifecycleControl: Bool? = nil, ikeVersions: [IKEVersionsListValue]? = nil, logOptions: VpnTunnelLogOptions? = nil, outsideIpAddress: String? = nil, phase1DHGroupNumbers: [Phase1DHGroupNumbersListValue]? = nil, phase1EncryptionAlgorithms: [Phase1EncryptionAlgorithmsListValue]? = nil, phase1IntegrityAlgorithms: [Phase1IntegrityAlgorithmsListValue]? = nil, phase1LifetimeSeconds: Int? = nil, phase2DHGroupNumbers: [Phase2DHGroupNumbersListValue]? = nil, phase2EncryptionAlgorithms: [Phase2EncryptionAlgorithmsListValue]? = nil, phase2IntegrityAlgorithms: [Phase2IntegrityAlgorithmsListValue]? = nil, phase2LifetimeSeconds: Int? = nil, preSharedKey: String? = nil, rekeyFuzzPercentage: Int? = nil, rekeyMarginTimeSeconds: Int? = nil, replayWindowSize: Int? = nil, startupAction: String? = nil, tunnelInsideCidr: String? = nil, tunnelInsideIpv6Cidr: String? = nil) {
+        public init(dpdTimeoutAction: String? = nil, dpdTimeoutSeconds: Int? = nil, enableTunnelLifecycleControl: Bool? = nil, ikeVersions: [IKEVersionsListValue]? = nil, logOptions: VpnTunnelLogOptions? = nil, outsideIpAddress: String? = nil, phase1AdditionalKeyExchanges: [VpnAdditionalKeyExchange]? = nil, phase1DHGroupNumbers: [Phase1DHGroupNumbersListValue]? = nil, phase1EncryptionAlgorithms: [Phase1EncryptionAlgorithmsListValue]? = nil, phase1IntegrityAlgorithms: [Phase1IntegrityAlgorithmsListValue]? = nil, phase1LifetimeSeconds: Int? = nil, phase2AdditionalKeyExchanges: [VpnAdditionalKeyExchange]? = nil, phase2DHGroupNumbers: [Phase2DHGroupNumbersListValue]? = nil, phase2EncryptionAlgorithms: [Phase2EncryptionAlgorithmsListValue]? = nil, phase2IntegrityAlgorithms: [Phase2IntegrityAlgorithmsListValue]? = nil, phase2LifetimeSeconds: Int? = nil, preSharedKey: String? = nil, rekeyFuzzPercentage: Int? = nil, rekeyMarginTimeSeconds: Int? = nil, replayWindowSize: Int? = nil, startupAction: String? = nil, tunnelInsideCidr: String? = nil, tunnelInsideIpv6Cidr: String? = nil) {
             self.dpdTimeoutAction = dpdTimeoutAction
             self.dpdTimeoutSeconds = dpdTimeoutSeconds
             self.enableTunnelLifecycleControl = enableTunnelLifecycleControl
             self.ikeVersions = ikeVersions
             self.logOptions = logOptions
             self.outsideIpAddress = outsideIpAddress
+            self.phase1AdditionalKeyExchanges = phase1AdditionalKeyExchanges
             self.phase1DHGroupNumbers = phase1DHGroupNumbers
             self.phase1EncryptionAlgorithms = phase1EncryptionAlgorithms
             self.phase1IntegrityAlgorithms = phase1IntegrityAlgorithms
             self.phase1LifetimeSeconds = phase1LifetimeSeconds
+            self.phase2AdditionalKeyExchanges = phase2AdditionalKeyExchanges
             self.phase2DHGroupNumbers = phase2DHGroupNumbers
             self.phase2EncryptionAlgorithms = phase2EncryptionAlgorithms
             self.phase2IntegrityAlgorithms = phase2IntegrityAlgorithms
@@ -74120,10 +79112,12 @@ extension EC2 {
             case ikeVersions = "ikeVersionSet"
             case logOptions = "logOptions"
             case outsideIpAddress = "outsideIpAddress"
+            case phase1AdditionalKeyExchanges = "phase1AdditionalKeyExchangeSet"
             case phase1DHGroupNumbers = "phase1DHGroupNumberSet"
             case phase1EncryptionAlgorithms = "phase1EncryptionAlgorithmSet"
             case phase1IntegrityAlgorithms = "phase1IntegrityAlgorithmSet"
             case phase1LifetimeSeconds = "phase1LifetimeSeconds"
+            case phase2AdditionalKeyExchanges = "phase2AdditionalKeyExchangeSet"
             case phase2DHGroupNumbers = "phase2DHGroupNumberSet"
             case phase2EncryptionAlgorithms = "phase2EncryptionAlgorithmSet"
             case phase2IntegrityAlgorithms = "phase2IntegrityAlgorithmSet"
@@ -74308,22 +79302,28 @@ extension EC2 {
 
     public struct UnmonitorInstancesRequest: AWSEncodableShape {
         public struct _InstanceIdsEncoding: ArrayCoderProperties { public static let member = "InstanceId" }
+        public struct _MetricCategoryIdsEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// Checks whether you have the required permissions for the operation, without actually making the  request, and provides an error response. If you have the required permissions, the error response is  DryRunOperation. Otherwise, it is UnauthorizedOperation.
         public let dryRun: Bool?
         /// The IDs of the instances.
         @OptionalCustomCoding<EC2ArrayCoder<_InstanceIdsEncoding, String>>
         public var instanceIds: [String]?
+        /// The IDs of the metric categories to remove from the instances. If you specify metric categories, only those metric categories are removed and detailed monitoring remains enabled. If you don't specify metric categories, detailed monitoring and all metric categories are turned off.
+        @OptionalCustomCoding<EC2ArrayCoder<_MetricCategoryIdsEncoding, String>>
+        public var metricCategoryIds: [String]?
 
         @inlinable
-        public init(dryRun: Bool? = nil, instanceIds: [String]? = nil) {
+        public init(dryRun: Bool? = nil, instanceIds: [String]? = nil, metricCategoryIds: [String]? = nil) {
             self.dryRun = dryRun
             self.instanceIds = instanceIds
+            self.metricCategoryIds = metricCategoryIds
         }
 
         private enum CodingKeys: String, CodingKey {
             case dryRun = "dryRun"
             case instanceIds = "InstanceId"
+            case metricCategoryIds = "MetricCategoryId"
         }
     }
 
@@ -74840,7 +79840,7 @@ extension EC2 {
         }
     }
 
-    public struct VCpuCountRangeRequest: AWSEncodableShape {
+    public struct VCpuCountRangeRequest: AWSEncodableShape & AWSDecodableShape {
         /// The maximum number of vCPUs. To specify no maximum limit, omit this parameter.
         public let max: Int?
         /// The minimum number of vCPUs. To specify no minimum limit, specify 0.
@@ -75859,6 +80859,687 @@ extension EC2 {
         }
     }
 
+    public struct VirtualEdgeNetworkGateway: AWSDecodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The Availability Zone of the virtual edge network gateway.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone of the virtual edge network gateway.
+        public let availabilityZoneId: String?
+        /// The ID of the Amazon Web Services account that owns the virtual edge network gateway.
+        public let ownerId: String?
+        /// The ID of the secondary network that contains the virtual edge network gateway.
+        public let secondaryNetworkId: String?
+        /// The state of the virtual edge network gateway.
+        public let state: VirtualEdgeNetworkGatewayState?
+        /// The reason for the current state of the virtual edge network gateway.
+        public let stateReason: String?
+        /// The tags assigned to the virtual edge network gateway.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// The Amazon Resource Name (ARN) of the virtual edge network gateway.
+        public let virtualEdgeNetworkGatewayArn: String?
+        /// The ID of the virtual edge network gateway.
+        public let virtualEdgeNetworkGatewayId: String?
+
+        @inlinable
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, ownerId: String? = nil, secondaryNetworkId: String? = nil, state: VirtualEdgeNetworkGatewayState? = nil, stateReason: String? = nil, tags: [Tag]? = nil, virtualEdgeNetworkGatewayArn: String? = nil, virtualEdgeNetworkGatewayId: String? = nil) {
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.ownerId = ownerId
+            self.secondaryNetworkId = secondaryNetworkId
+            self.state = state
+            self.stateReason = stateReason
+            self.tags = tags
+            self.virtualEdgeNetworkGatewayArn = virtualEdgeNetworkGatewayArn
+            self.virtualEdgeNetworkGatewayId = virtualEdgeNetworkGatewayId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZone = "availabilityZone"
+            case availabilityZoneId = "availabilityZoneId"
+            case ownerId = "ownerId"
+            case secondaryNetworkId = "secondaryNetworkId"
+            case state = "state"
+            case stateReason = "stateReason"
+            case tags = "tagSet"
+            case virtualEdgeNetworkGatewayArn = "virtualEdgeNetworkGatewayArn"
+            case virtualEdgeNetworkGatewayId = "virtualEdgeNetworkGatewayId"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayAllowedAdvertisement: AWSDecodableShape {
+        public struct _TypesEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The ID of the IPAM pool that manages the CIDR block.
+        public let ipamPoolId: String?
+        /// The IPv4 CIDR block that the virtual edge network gateway is allowed to advertise.
+        public let ipv4CidrBlock: String?
+        /// The IPv6 CIDR block that the virtual edge network gateway is allowed to advertise.
+        public let ipv6CidrBlock: String?
+        /// The ID of the Amazon Web Services account that owns the allowed advertisement.
+        public let ownerId: String?
+        /// The state of the allowed advertisement.
+        public let state: VirtualEdgeNetworkGatewayAllowedAdvertisementState?
+        /// The reason for the current state of the allowed advertisement.
+        public let stateReason: String?
+        /// The locations where the CIDR block can be advertised.
+        @OptionalCustomCoding<EC2ArrayCoder<_TypesEncoding, VirtualEdgeNetworkGatewayAllowedAdvertisementType>>
+        public var types: [VirtualEdgeNetworkGatewayAllowedAdvertisementType]?
+        /// The ID of the virtual edge network gateway.
+        public let virtualEdgeNetworkGatewayId: String?
+
+        @inlinable
+        public init(ipamPoolId: String? = nil, ipv4CidrBlock: String? = nil, ipv6CidrBlock: String? = nil, ownerId: String? = nil, state: VirtualEdgeNetworkGatewayAllowedAdvertisementState? = nil, stateReason: String? = nil, types: [VirtualEdgeNetworkGatewayAllowedAdvertisementType]? = nil, virtualEdgeNetworkGatewayId: String? = nil) {
+            self.ipamPoolId = ipamPoolId
+            self.ipv4CidrBlock = ipv4CidrBlock
+            self.ipv6CidrBlock = ipv6CidrBlock
+            self.ownerId = ownerId
+            self.state = state
+            self.stateReason = stateReason
+            self.types = types
+            self.virtualEdgeNetworkGatewayId = virtualEdgeNetworkGatewayId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipamPoolId = "ipamPoolId"
+            case ipv4CidrBlock = "ipv4CidrBlock"
+            case ipv6CidrBlock = "ipv6CidrBlock"
+            case ownerId = "ownerId"
+            case state = "state"
+            case stateReason = "stateReason"
+            case types = "typeSet"
+            case virtualEdgeNetworkGatewayId = "virtualEdgeNetworkGatewayId"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRoute: AWSDecodableShape {
+        public struct _ReachabilityScopesEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _TargetsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The IPv4 CIDR block used for the destination match.
+        public let ipv4DestinationCidrBlock: String?
+        /// The IPv6 CIDR block used for the destination match.
+        public let ipv6DestinationCidrBlock: String?
+        /// The maximum transmission unit (MTU), in bytes, for the route. The MTU is 1500 for routes with the target type internet, and 8500 for other routes.
+        public let mtu: Int?
+        /// The ID of the Amazon Web Services account that owns the route.
+        public let ownerId: String?
+        /// The reachability scopes of the route, which determine where the route is advertised.
+        @OptionalCustomCoding<EC2ArrayCoder<_ReachabilityScopesEncoding, VirtualEdgeNetworkGatewayRouteReachabilityScope>>
+        public var reachabilityScopes: [VirtualEdgeNetworkGatewayRouteReachabilityScope]?
+        /// The route preference. The gateway uses the most specific route that matches a destination. When routes for the same destination conflict, the route with the lowest route preference takes precedence. The default is 1 for static routes and 100 for routes learned from route server peers.
+        public let routePreference: Int?
+        /// The targets that the route forwards traffic to. A target is one of the following:   A blackhole, which drops the traffic.   An IP address.   A secondary subnet.   The internet.
+        @OptionalCustomCoding<EC2ArrayCoder<_TargetsEncoding, VirtualEdgeNetworkGatewayRouteTarget>>
+        public var targets: [VirtualEdgeNetworkGatewayRouteTarget]?
+        /// The type of target for the route, which determines where the gateway forwards matching traffic. Valid values:    blackhole – Drops matching traffic.    internet – Forwards matching traffic to the internet.    subnet – Forwards matching traffic to a secondary subnet.
+        public let targetType: VirtualEdgeNetworkGatewayRouteTargetType?
+        /// The ID of the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTableId: String?
+
+        @inlinable
+        public init(ipv4DestinationCidrBlock: String? = nil, ipv6DestinationCidrBlock: String? = nil, mtu: Int? = nil, ownerId: String? = nil, reachabilityScopes: [VirtualEdgeNetworkGatewayRouteReachabilityScope]? = nil, routePreference: Int? = nil, targets: [VirtualEdgeNetworkGatewayRouteTarget]? = nil, targetType: VirtualEdgeNetworkGatewayRouteTargetType? = nil, virtualEdgeNetworkGatewayRouteTableId: String? = nil) {
+            self.ipv4DestinationCidrBlock = ipv4DestinationCidrBlock
+            self.ipv6DestinationCidrBlock = ipv6DestinationCidrBlock
+            self.mtu = mtu
+            self.ownerId = ownerId
+            self.reachabilityScopes = reachabilityScopes
+            self.routePreference = routePreference
+            self.targets = targets
+            self.targetType = targetType
+            self.virtualEdgeNetworkGatewayRouteTableId = virtualEdgeNetworkGatewayRouteTableId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv4DestinationCidrBlock = "ipv4DestinationCidrBlock"
+            case ipv6DestinationCidrBlock = "ipv6DestinationCidrBlock"
+            case mtu = "mtu"
+            case ownerId = "ownerId"
+            case reachabilityScopes = "reachabilityScopeSet"
+            case routePreference = "routePreference"
+            case targets = "targetSet"
+            case targetType = "targetType"
+            case virtualEdgeNetworkGatewayRouteTableId = "virtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteFibEntry: AWSDecodableShape {
+        public struct _TargetsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The IPv4 CIDR block used for the destination match.
+        public let ipv4DestinationCidrBlock: String?
+        /// The IPv6 CIDR block used for the destination match.
+        public let ipv6DestinationCidrBlock: String?
+        /// The maximum transmission unit (MTU), in bytes, for the route.
+        public let mtu: Int?
+        /// The targets that the route forwards traffic to. A target is one of the following:   A blackhole, which drops the traffic.   An IP address.   A secondary subnet.   The internet.
+        @OptionalCustomCoding<EC2ArrayCoder<_TargetsEncoding, VirtualEdgeNetworkGatewayRouteTarget>>
+        public var targets: [VirtualEdgeNetworkGatewayRouteTarget]?
+        /// The type of target for the route, which determines where the gateway forwards matching traffic. Valid values:    blackhole – Drops matching traffic.    internet – Forwards matching traffic to the internet.    subnet – Forwards matching traffic to a secondary subnet.
+        public let targetType: VirtualEdgeNetworkGatewayRouteTargetType?
+
+        @inlinable
+        public init(ipv4DestinationCidrBlock: String? = nil, ipv6DestinationCidrBlock: String? = nil, mtu: Int? = nil, targets: [VirtualEdgeNetworkGatewayRouteTarget]? = nil, targetType: VirtualEdgeNetworkGatewayRouteTargetType? = nil) {
+            self.ipv4DestinationCidrBlock = ipv4DestinationCidrBlock
+            self.ipv6DestinationCidrBlock = ipv6DestinationCidrBlock
+            self.mtu = mtu
+            self.targets = targets
+            self.targetType = targetType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv4DestinationCidrBlock = "ipv4DestinationCidrBlock"
+            case ipv6DestinationCidrBlock = "ipv6DestinationCidrBlock"
+            case mtu = "mtu"
+            case targets = "targetSet"
+            case targetType = "targetType"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteRequest: AWSEncodableShape {
+        public struct _ReachabilityScopesEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _TargetsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The IPv4 CIDR block used for the destination match. You must specify either Ipv4DestinationCidrBlock or Ipv6DestinationCidrBlock, but not both, and it must match the address family of the route table.
+        public let ipv4DestinationCidrBlock: String?
+        /// The IPv6 CIDR block used for the destination match. You must specify either Ipv4DestinationCidrBlock or Ipv6DestinationCidrBlock, but not both, and it must match the address family of the route table.
+        public let ipv6DestinationCidrBlock: String?
+        /// The reachability scopes of the route, which determine where the route is advertised. You can specify reachability scopes only for routes with the target type subnet. If you don't specify a reachability scope, the route isn't advertised.
+        @OptionalCustomCoding<EC2ArrayCoder<_ReachabilityScopesEncoding, VirtualEdgeNetworkGatewayRouteReachabilityScope>>
+        public var reachabilityScopes: [VirtualEdgeNetworkGatewayRouteReachabilityScope]?
+        /// The route preference. The gateway uses the most specific route that matches a destination. When routes for the same destination conflict, the route with the lowest route preference takes precedence. Valid values are from 0 to 255. The default is 1.
+        public let routePreference: Int?
+        /// The targets of the route. For the target type subnet, you must specify at least one target. For the target types blackhole and internet, you can't specify targets.
+        @OptionalCustomCoding<EC2ArrayCoder<_TargetsEncoding, VirtualEdgeNetworkGatewayRouteTargetRequest>>
+        public var targets: [VirtualEdgeNetworkGatewayRouteTargetRequest]?
+        /// The type of target for the route, which determines where the gateway forwards matching traffic. Valid values:    blackhole – Drops matching traffic.    internet – Forwards matching traffic to the internet.    subnet – Forwards matching traffic to a secondary subnet.
+        public let targetType: VirtualEdgeNetworkGatewayRouteTargetType?
+
+        @inlinable
+        public init(ipv4DestinationCidrBlock: String? = nil, ipv6DestinationCidrBlock: String? = nil, reachabilityScopes: [VirtualEdgeNetworkGatewayRouteReachabilityScope]? = nil, routePreference: Int? = nil, targets: [VirtualEdgeNetworkGatewayRouteTargetRequest]? = nil, targetType: VirtualEdgeNetworkGatewayRouteTargetType? = nil) {
+            self.ipv4DestinationCidrBlock = ipv4DestinationCidrBlock
+            self.ipv6DestinationCidrBlock = ipv6DestinationCidrBlock
+            self.reachabilityScopes = reachabilityScopes
+            self.routePreference = routePreference
+            self.targets = targets
+            self.targetType = targetType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv4DestinationCidrBlock = "Ipv4DestinationCidrBlock"
+            case ipv6DestinationCidrBlock = "Ipv6DestinationCidrBlock"
+            case reachabilityScopes = "ReachabilityScope"
+            case routePreference = "RoutePreference"
+            case targets = "Target"
+            case targetType = "TargetType"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteRibEntry: AWSDecodableShape {
+        public struct _TargetsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The highest target to which the route is announced. local announces the route within the virtual edge network only. aws-global-network also announces it to the Amazon Web Services global network. internet also announces it to the internet.
+        public let announcementTarget: VirtualEdgeNetworkGatewayRouteAnnouncementTarget?
+        /// The length of the BGP AS path of the route.
+        public let asPathLength: Int?
+        /// The scope of the route announcement on the Amazon Web Services network. region announces it within the edge location's Amazon Web Services Region. continental announces it within the edge location's continent. global announces it worldwide.
+        public let borderScope: VirtualEdgeNetworkGatewayRouteBorderScope?
+        /// Indicates whether the route is filtered out of the forwarding information base (FIB).
+        public let filtered: Bool?
+        /// The reason that the route is filtered out of the FIB.    another-route-preferred – BGP best-path selection prefers another route for the same prefix (higher local preference, shorter AS path, or lower MED).    bogon-or-martian – The route is for a bogon or martian prefix (an address range that shouldn't appear on the public internet) and is announced beyond the virtual edge network. Bogon prefixes include 0.0.0.0/0, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 240.0.0.0/4, ::/0, 2001:db8::/32, and fc00::/7.    dampened – The route is suppressed because it was repeatedly announced and withdrawn.    internal-error – The route is filtered because of an internal error.    invalid-prepend-value – The AS path prepend value is invalid. The prepend value must be between 1 and 3.    invalid-scope-community-value – The route carries a community with ASN 16509 and an unsupported function or value, or a public prefix doesn't carry an announcement community. The supported announcement communities are 16509:1:1000000, 16509:1:2100000, 16509:1:2200000, 16509:1:2300000, 16509:1:3110000, 16509:1:3210000, and 16509:1:3310000.    prefix-length-exceeded – The route is more specific than the maximum prefix length of the route filter or the maximum prefix length for its announcement target. The maximum prefix length for IPv4 is /32 for local, /28 for aws-global-network, and /24 for internet. For IPv6, the maximum prefix length is /128 for local, /64 for aws-global-network, and /48 for internet.    prefix-limit-exceeded – The secondary network has reached the maximum number of routes learned from route server peers for the announcement target.    prefix-not-allowed – The route is for a public prefix that isn't covered by an allowed advertisement of the virtual edge network gateway.    private-prefix-requires-community – The route is for a private prefix and isn't limited to the virtual edge network. Private prefixes are 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, and 100.64.0.0/10 for IPv4, and unique local address prefixes in fd00::/8 outside fd00::/16 for IPv6. A private prefix must carry the NO_EXPORT community, the blackhole community 65535:666, or the community 16509:1:1000000.    route-propagation-disabled – Route propagation is disabled for the route table association.    transit-violation – A prefix learned from Direct Connect is re-advertised beyond the virtual edge network.
+        public let filteredReason: VirtualEdgeNetworkGatewayRouteFilteredReason?
+        /// The scope of the route announcement on the internet. city announces it to the internet from the edge location's metro only.
+        public let internetScope: VirtualEdgeNetworkGatewayRouteInternetScope?
+        /// The IPv4 CIDR block used for the destination match.
+        public let ipv4DestinationCidrBlock: String?
+        /// The IPv6 CIDR block used for the destination match.
+        public let ipv6DestinationCidrBlock: String?
+        /// The BGP local preference of the route.
+        public let localPref: Int?
+        /// The BGP multi-exit discriminator (MED) of the route.
+        public let med: Int?
+        /// The maximum transmission unit (MTU), in bytes, for the route.
+        public let mtu: Int?
+        /// The origin of the route. Valid values:    create-virtual-edge-network-gateway-route – A static route.    route-server-peer-endpoint-1 – A route learned from a route server peer on route server endpoint 1.    route-server-peer-endpoint-2 – A route learned from a route server peer on route server endpoint 2.
+        public let origin: VirtualEdgeNetworkGatewayRouteOrigin?
+        /// The number of times the AS path is prepended for the route, from 1 to 3. The value is 0 for blackhole routes.
+        public let prependCount: Int?
+        /// The route preference of the route.
+        public let routePreference: Int?
+        /// The status of a route learned from a route server peer. Valid values:    active – Both route server endpoints report the same route.    mismatch – Only one route server endpoint reports the route, or the endpoints report different versions of it.   Static routes don't have a status.
+        public let status: VirtualEdgeNetworkGatewayRouteStatus?
+        /// The targets that the route forwards traffic to. A target is one of the following:   A blackhole, which drops the traffic.   An IP address.   A secondary subnet.   The internet.
+        @OptionalCustomCoding<EC2ArrayCoder<_TargetsEncoding, VirtualEdgeNetworkGatewayRouteTarget>>
+        public var targets: [VirtualEdgeNetworkGatewayRouteTarget]?
+        /// The type of target for the route, which determines where the gateway forwards matching traffic. Valid values:    blackhole – Drops matching traffic.    internet – Forwards matching traffic to the internet.    subnet – Forwards matching traffic to a secondary subnet.
+        public let targetType: VirtualEdgeNetworkGatewayRouteTargetType?
+
+        @inlinable
+        public init(announcementTarget: VirtualEdgeNetworkGatewayRouteAnnouncementTarget? = nil, asPathLength: Int? = nil, borderScope: VirtualEdgeNetworkGatewayRouteBorderScope? = nil, filtered: Bool? = nil, filteredReason: VirtualEdgeNetworkGatewayRouteFilteredReason? = nil, internetScope: VirtualEdgeNetworkGatewayRouteInternetScope? = nil, ipv4DestinationCidrBlock: String? = nil, ipv6DestinationCidrBlock: String? = nil, localPref: Int? = nil, med: Int? = nil, mtu: Int? = nil, origin: VirtualEdgeNetworkGatewayRouteOrigin? = nil, prependCount: Int? = nil, routePreference: Int? = nil, status: VirtualEdgeNetworkGatewayRouteStatus? = nil, targets: [VirtualEdgeNetworkGatewayRouteTarget]? = nil, targetType: VirtualEdgeNetworkGatewayRouteTargetType? = nil) {
+            self.announcementTarget = announcementTarget
+            self.asPathLength = asPathLength
+            self.borderScope = borderScope
+            self.filtered = filtered
+            self.filteredReason = filteredReason
+            self.internetScope = internetScope
+            self.ipv4DestinationCidrBlock = ipv4DestinationCidrBlock
+            self.ipv6DestinationCidrBlock = ipv6DestinationCidrBlock
+            self.localPref = localPref
+            self.med = med
+            self.mtu = mtu
+            self.origin = origin
+            self.prependCount = prependCount
+            self.routePreference = routePreference
+            self.status = status
+            self.targets = targets
+            self.targetType = targetType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case announcementTarget = "announcementTarget"
+            case asPathLength = "asPathLength"
+            case borderScope = "borderScope"
+            case filtered = "filtered"
+            case filteredReason = "filteredReason"
+            case internetScope = "internetScope"
+            case ipv4DestinationCidrBlock = "ipv4DestinationCidrBlock"
+            case ipv6DestinationCidrBlock = "ipv6DestinationCidrBlock"
+            case localPref = "localPref"
+            case med = "med"
+            case mtu = "mtu"
+            case origin = "origin"
+            case prependCount = "prependCount"
+            case routePreference = "routePreference"
+            case status = "status"
+            case targets = "targetSet"
+            case targetType = "targetType"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteTable: AWSDecodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The address family of the route table.
+        public let addressType: VirtualEdgeNetworkGatewayRouteTableAddressType?
+        /// The Availability Zone of the route table.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone of the route table.
+        public let availabilityZoneId: String?
+        /// The ID of the Amazon Web Services account that owns the route table.
+        public let ownerId: String?
+        /// The state of the route table.
+        public let state: VirtualEdgeNetworkGatewayRouteTableState?
+        /// The reason for the current state of the route table.
+        public let stateReason: String?
+        /// The tags assigned to the route table.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// The ID of the virtual edge network gateway that contains the route table.
+        public let virtualEdgeNetworkGatewayId: String?
+        /// The Amazon Resource Name (ARN) of the route table.
+        public let virtualEdgeNetworkGatewayRouteTableArn: String?
+        /// The ID of the route table.
+        public let virtualEdgeNetworkGatewayRouteTableId: String?
+
+        @inlinable
+        public init(addressType: VirtualEdgeNetworkGatewayRouteTableAddressType? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, ownerId: String? = nil, state: VirtualEdgeNetworkGatewayRouteTableState? = nil, stateReason: String? = nil, tags: [Tag]? = nil, virtualEdgeNetworkGatewayId: String? = nil, virtualEdgeNetworkGatewayRouteTableArn: String? = nil, virtualEdgeNetworkGatewayRouteTableId: String? = nil) {
+            self.addressType = addressType
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.ownerId = ownerId
+            self.state = state
+            self.stateReason = stateReason
+            self.tags = tags
+            self.virtualEdgeNetworkGatewayId = virtualEdgeNetworkGatewayId
+            self.virtualEdgeNetworkGatewayRouteTableArn = virtualEdgeNetworkGatewayRouteTableArn
+            self.virtualEdgeNetworkGatewayRouteTableId = virtualEdgeNetworkGatewayRouteTableId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case addressType = "addressType"
+            case availabilityZone = "availabilityZone"
+            case availabilityZoneId = "availabilityZoneId"
+            case ownerId = "ownerId"
+            case state = "state"
+            case stateReason = "stateReason"
+            case tags = "tagSet"
+            case virtualEdgeNetworkGatewayId = "virtualEdgeNetworkGatewayId"
+            case virtualEdgeNetworkGatewayRouteTableArn = "virtualEdgeNetworkGatewayRouteTableArn"
+            case virtualEdgeNetworkGatewayRouteTableId = "virtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteTableAssociation: AWSDecodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The Availability Zone of the association.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone of the association.
+        public let availabilityZoneId: String?
+        /// The BGP options for routes advertised by route server peers in the secondary subnet.
+        public let bgpOptions: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions?
+        /// The ID of the Amazon Web Services account that owns the association.
+        public let ownerId: String?
+        /// The ID of the secondary subnet.
+        public let secondarySubnetId: String?
+        /// The state of the association.
+        public let state: VirtualEdgeNetworkGatewayRouteTableAssociationState?
+        /// The reason for the current state of the association.
+        public let stateReason: String?
+        /// The tags assigned to the association.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// The Amazon Resource Name (ARN) of the association.
+        public let virtualEdgeNetworkGatewayRouteTableAssociationArn: String?
+        /// The ID of the association.
+        public let virtualEdgeNetworkGatewayRouteTableAssociationId: String?
+        /// The ID of the virtual edge network gateway route table.
+        public let virtualEdgeNetworkGatewayRouteTableId: String?
+
+        @inlinable
+        public init(availabilityZone: String? = nil, availabilityZoneId: String? = nil, bgpOptions: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions? = nil, ownerId: String? = nil, secondarySubnetId: String? = nil, state: VirtualEdgeNetworkGatewayRouteTableAssociationState? = nil, stateReason: String? = nil, tags: [Tag]? = nil, virtualEdgeNetworkGatewayRouteTableAssociationArn: String? = nil, virtualEdgeNetworkGatewayRouteTableAssociationId: String? = nil, virtualEdgeNetworkGatewayRouteTableId: String? = nil) {
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.bgpOptions = bgpOptions
+            self.ownerId = ownerId
+            self.secondarySubnetId = secondarySubnetId
+            self.state = state
+            self.stateReason = stateReason
+            self.tags = tags
+            self.virtualEdgeNetworkGatewayRouteTableAssociationArn = virtualEdgeNetworkGatewayRouteTableAssociationArn
+            self.virtualEdgeNetworkGatewayRouteTableAssociationId = virtualEdgeNetworkGatewayRouteTableAssociationId
+            self.virtualEdgeNetworkGatewayRouteTableId = virtualEdgeNetworkGatewayRouteTableId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZone = "availabilityZone"
+            case availabilityZoneId = "availabilityZoneId"
+            case bgpOptions = "bgpOptions"
+            case ownerId = "ownerId"
+            case secondarySubnetId = "secondarySubnetId"
+            case state = "state"
+            case stateReason = "stateReason"
+            case tags = "tagSet"
+            case virtualEdgeNetworkGatewayRouteTableAssociationArn = "virtualEdgeNetworkGatewayRouteTableAssociationArn"
+            case virtualEdgeNetworkGatewayRouteTableAssociationId = "virtualEdgeNetworkGatewayRouteTableAssociationId"
+            case virtualEdgeNetworkGatewayRouteTableId = "virtualEdgeNetworkGatewayRouteTableId"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions: AWSDecodableShape {
+        /// The route filter for routes that route server peers advertise.
+        public let routeFilter: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter?
+        /// Indicates whether routes that route server peers advertise are propagated to the forwarding information base (FIB).
+        public let routePropagationEnabled: Bool?
+
+        @inlinable
+        public init(routeFilter: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter? = nil, routePropagationEnabled: Bool? = nil) {
+            self.routeFilter = routeFilter
+            self.routePropagationEnabled = routePropagationEnabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case routeFilter = "routeFilter"
+            case routePropagationEnabled = "routePropagationEnabled"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest: AWSEncodableShape {
+        /// The route filter for routes that route server peers advertise.
+        public let routeFilter: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest?
+        /// Indicates whether to propagate routes that route server peers advertise to the forwarding information base (FIB). If false, route server peers can establish BGP sessions and their routes are added to the routing information base (RIB), but the routes are filtered out of the FIB. The default is true.
+        public let routePropagationEnabled: Bool?
+
+        @inlinable
+        public init(routeFilter: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest? = nil, routePropagationEnabled: Bool? = nil) {
+            self.routeFilter = routeFilter
+            self.routePropagationEnabled = routePropagationEnabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case routeFilter = "RouteFilter"
+            case routePropagationEnabled = "RoutePropagationEnabled"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter: AWSDecodableShape {
+        /// The maximum prefix length of routes that route server peers can advertise. Routes that are more specific are filtered out of the forwarding information base (FIB).
+        public let maxPrefixLength: Int?
+
+        @inlinable
+        public init(maxPrefixLength: Int? = nil) {
+            self.maxPrefixLength = maxPrefixLength
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxPrefixLength = "maxPrefixLength"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest: AWSEncodableShape {
+        /// The maximum prefix length of routes that route server peers can advertise. Routes that are more specific are filtered out of the forwarding information base (FIB). For IPv4 route tables, the value must be between 12 and 28. For IPv6 route tables, the value must be between 44 and 64. If you don't specify a value, no maximum prefix length applies.
+        public let maxPrefixLength: Int?
+
+        @inlinable
+        public init(maxPrefixLength: Int? = nil) {
+            self.maxPrefixLength = maxPrefixLength
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxPrefixLength = "MaxPrefixLength"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteTarget: AWSDecodableShape {
+        /// The IPv4 address of the target.
+        public let ipv4Address: String?
+        /// The IPv6 address of the target.
+        public let ipv6Address: String?
+        /// The ID of the secondary interface.
+        public let secondaryInterfaceId: String?
+        /// The ID of the secondary subnet.
+        public let secondarySubnetId: String?
+        /// The weight of the target.
+        public let weight: Int?
+
+        @inlinable
+        public init(ipv4Address: String? = nil, ipv6Address: String? = nil, secondaryInterfaceId: String? = nil, secondarySubnetId: String? = nil, weight: Int? = nil) {
+            self.ipv4Address = ipv4Address
+            self.ipv6Address = ipv6Address
+            self.secondaryInterfaceId = secondaryInterfaceId
+            self.secondarySubnetId = secondarySubnetId
+            self.weight = weight
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv4Address = "ipv4Address"
+            case ipv6Address = "ipv6Address"
+            case secondaryInterfaceId = "secondaryInterfaceId"
+            case secondarySubnetId = "secondarySubnetId"
+            case weight = "weight"
+        }
+    }
+
+    public struct VirtualEdgeNetworkGatewayRouteTargetRequest: AWSEncodableShape {
+        /// The IPv4 address of the target.
+        public let ipv4Address: String?
+        /// The IPv6 address of the target.
+        public let ipv6Address: String?
+        /// The ID of the secondary interface.
+        public let secondaryInterfaceId: String?
+        /// The ID of the secondary subnet.
+        public let secondarySubnetId: String?
+        /// The weight of the target. A weight of 1 sends traffic to the target. A weight of 0 stops sending traffic to the target. The default is 1.
+        public let weight: Int?
+
+        @inlinable
+        public init(ipv4Address: String? = nil, ipv6Address: String? = nil, secondaryInterfaceId: String? = nil, secondarySubnetId: String? = nil, weight: Int? = nil) {
+            self.ipv4Address = ipv4Address
+            self.ipv6Address = ipv6Address
+            self.secondaryInterfaceId = secondaryInterfaceId
+            self.secondarySubnetId = secondarySubnetId
+            self.weight = weight
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipv4Address = "Ipv4Address"
+            case ipv6Address = "Ipv6Address"
+            case secondaryInterfaceId = "SecondaryInterfaceId"
+            case secondarySubnetId = "SecondarySubnetId"
+            case weight = "Weight"
+        }
+    }
+
+    public struct VirtualEdgeNetworkRouteServerPeer: AWSDecodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The autonomous system number (ASN) for the Amazon side of the BGP session.
+        public let amazonSideAsn: Int64?
+        /// The Availability Zone of the route server peer.
+        public let availabilityZone: String?
+        /// The ID of the Availability Zone of the route server peer.
+        public let availabilityZoneId: String?
+        /// The BGP options for the route server peer.
+        public let bgpOptions: VirtualEdgeNetworkRouteServerPeerBgpOptions?
+        /// The IPv4 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint.
+        public let ipv4PeerAddressRange: String?
+        /// The IPv6 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint.
+        public let ipv6PeerAddressRange: String?
+        /// The ID of the Amazon Web Services account that owns the route server peer.
+        public let ownerId: String?
+        /// The route server endpoint that the route server peer connects to.
+        public let routeServerEndpoint: VirtualEdgeNetworkRouteServerPeerEndpoint?
+        /// The ID of the secondary subnet.
+        public let secondarySubnetId: String?
+        /// The state of the route server peer.
+        public let state: VirtualEdgeNetworkRouteServerPeerState?
+        /// The reason for the current state of the route server peer.
+        public let stateReason: String?
+        /// The tags assigned to the route server peer.
+        @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// The Amazon Resource Name (ARN) of the route server peer.
+        public let virtualEdgeNetworkRouteServerPeerArn: String?
+        /// The ID of the route server peer.
+        public let virtualEdgeNetworkRouteServerPeerId: String?
+
+        @inlinable
+        public init(amazonSideAsn: Int64? = nil, availabilityZone: String? = nil, availabilityZoneId: String? = nil, bgpOptions: VirtualEdgeNetworkRouteServerPeerBgpOptions? = nil, ipv4PeerAddressRange: String? = nil, ipv6PeerAddressRange: String? = nil, ownerId: String? = nil, routeServerEndpoint: VirtualEdgeNetworkRouteServerPeerEndpoint? = nil, secondarySubnetId: String? = nil, state: VirtualEdgeNetworkRouteServerPeerState? = nil, stateReason: String? = nil, tags: [Tag]? = nil, virtualEdgeNetworkRouteServerPeerArn: String? = nil, virtualEdgeNetworkRouteServerPeerId: String? = nil) {
+            self.amazonSideAsn = amazonSideAsn
+            self.availabilityZone = availabilityZone
+            self.availabilityZoneId = availabilityZoneId
+            self.bgpOptions = bgpOptions
+            self.ipv4PeerAddressRange = ipv4PeerAddressRange
+            self.ipv6PeerAddressRange = ipv6PeerAddressRange
+            self.ownerId = ownerId
+            self.routeServerEndpoint = routeServerEndpoint
+            self.secondarySubnetId = secondarySubnetId
+            self.state = state
+            self.stateReason = stateReason
+            self.tags = tags
+            self.virtualEdgeNetworkRouteServerPeerArn = virtualEdgeNetworkRouteServerPeerArn
+            self.virtualEdgeNetworkRouteServerPeerId = virtualEdgeNetworkRouteServerPeerId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case amazonSideAsn = "amazonSideAsn"
+            case availabilityZone = "availabilityZone"
+            case availabilityZoneId = "availabilityZoneId"
+            case bgpOptions = "bgpOptions"
+            case ipv4PeerAddressRange = "ipv4PeerAddressRange"
+            case ipv6PeerAddressRange = "ipv6PeerAddressRange"
+            case ownerId = "ownerId"
+            case routeServerEndpoint = "routeServerEndpoint"
+            case secondarySubnetId = "secondarySubnetId"
+            case state = "state"
+            case stateReason = "stateReason"
+            case tags = "tagSet"
+            case virtualEdgeNetworkRouteServerPeerArn = "virtualEdgeNetworkRouteServerPeerArn"
+            case virtualEdgeNetworkRouteServerPeerId = "virtualEdgeNetworkRouteServerPeerId"
+        }
+    }
+
+    public struct VirtualEdgeNetworkRouteServerPeerBfdConfiguration: AWSDecodableShape {
+        /// The minimum interval, in milliseconds, between BFD control packets.
+        public let duration: Int?
+        /// The number of consecutive BFD control packets that can be missed before the peer is considered unavailable.
+        public let multiplier: Int?
+
+        @inlinable
+        public init(duration: Int? = nil, multiplier: Int? = nil) {
+            self.duration = duration
+            self.multiplier = multiplier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case duration = "duration"
+            case multiplier = "multiplier"
+        }
+    }
+
+    public struct VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest: AWSEncodableShape {
+        /// The minimum interval, in milliseconds, between BFD control packets. Valid values are from 100 to 30000. The default is 100.
+        public let duration: Int?
+        /// The number of consecutive BFD control packets that can be missed before the peer is considered unavailable. Valid values are from 3 to 10. The default is 3.
+        public let multiplier: Int?
+
+        @inlinable
+        public init(duration: Int? = nil, multiplier: Int? = nil) {
+            self.duration = duration
+            self.multiplier = multiplier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case duration = "Duration"
+            case multiplier = "Multiplier"
+        }
+    }
+
+    public struct VirtualEdgeNetworkRouteServerPeerBgpOptions: AWSDecodableShape {
+        /// The BFD configuration for the peer.
+        public let bfdConfiguration: VirtualEdgeNetworkRouteServerPeerBfdConfiguration?
+        /// The autonomous system number (ASN) of the peer.
+        public let peerAsn: Int64?
+        /// The method used to detect whether the peer is available.
+        public let peerLivenessDetection: VirtualEdgeNetworkRouteServerPeerLivenessDetection?
+
+        @inlinable
+        public init(bfdConfiguration: VirtualEdgeNetworkRouteServerPeerBfdConfiguration? = nil, peerAsn: Int64? = nil, peerLivenessDetection: VirtualEdgeNetworkRouteServerPeerLivenessDetection? = nil) {
+            self.bfdConfiguration = bfdConfiguration
+            self.peerAsn = peerAsn
+            self.peerLivenessDetection = peerLivenessDetection
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bfdConfiguration = "bfdConfiguration"
+            case peerAsn = "peerAsn"
+            case peerLivenessDetection = "peerLivenessDetection"
+        }
+    }
+
+    public struct VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest: AWSEncodableShape {
+        /// The BFD configuration for the peer. You can specify this only when PeerLivenessDetection is bfd.
+        public let bfdConfiguration: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest?
+        /// The autonomous system number (ASN) of the peer. The ASN must be a private ASN in the range 64512-65534 or 4200000000-4294967294.
+        public let peerAsn: Int64?
+        /// The method used to detect whether the peer is available. The default is bgp-keepalive.
+        public let peerLivenessDetection: VirtualEdgeNetworkRouteServerPeerLivenessDetection?
+
+        @inlinable
+        public init(bfdConfiguration: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest? = nil, peerAsn: Int64? = nil, peerLivenessDetection: VirtualEdgeNetworkRouteServerPeerLivenessDetection? = nil) {
+            self.bfdConfiguration = bfdConfiguration
+            self.peerAsn = peerAsn
+            self.peerLivenessDetection = peerLivenessDetection
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bfdConfiguration = "BfdConfiguration"
+            case peerAsn = "PeerAsn"
+            case peerLivenessDetection = "PeerLivenessDetection"
+        }
+    }
+
     public struct Volume: AWSDecodableShape {
         public struct _AttachmentsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
@@ -76351,6 +82032,7 @@ extension EC2 {
     public struct Vpc: AWSDecodableShape {
         public struct _CidrBlockAssociationSetEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Ipv6CidrBlockAssociationSetEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _NetworkFirewallAssociationsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "item" }
 
         /// The state of VPC Block Public Access (BPA).
@@ -76370,6 +82052,9 @@ extension EC2 {
         public var ipv6CidrBlockAssociationSet: [VpcIpv6CidrBlockAssociation]?
         /// Indicates whether the VPC is the default VPC.
         public let isDefault: Bool?
+        /// Information about the firewall associations for the VPC. Automated Internet Firewall, a feature of Amazon Virtual Private Cloud (Amazon VPC), inspects traffic between the VPC and its internet gateway or egress-only internet gateway. This list is empty if the VPC doesn't have a firewall.
+        @OptionalCustomCoding<EC2ArrayCoder<_NetworkFirewallAssociationsEncoding, NetworkFirewallAssociation>>
+        public var networkFirewallAssociations: [NetworkFirewallAssociation]?
         /// The ID of the Amazon Web Services account that owns the VPC.
         public let ownerId: String?
         /// The current state of the VPC.
@@ -76381,7 +82066,7 @@ extension EC2 {
         public let vpcId: String?
 
         @inlinable
-        public init(blockPublicAccessStates: BlockPublicAccessStates? = nil, cidrBlock: String? = nil, cidrBlockAssociationSet: [VpcCidrBlockAssociation]? = nil, dhcpOptionsId: String? = nil, encryptionControl: VpcEncryptionControl? = nil, instanceTenancy: Tenancy? = nil, ipv6CidrBlockAssociationSet: [VpcIpv6CidrBlockAssociation]? = nil, isDefault: Bool? = nil, ownerId: String? = nil, state: VpcState? = nil, tags: [Tag]? = nil, vpcId: String? = nil) {
+        public init(blockPublicAccessStates: BlockPublicAccessStates? = nil, cidrBlock: String? = nil, cidrBlockAssociationSet: [VpcCidrBlockAssociation]? = nil, dhcpOptionsId: String? = nil, encryptionControl: VpcEncryptionControl? = nil, instanceTenancy: Tenancy? = nil, ipv6CidrBlockAssociationSet: [VpcIpv6CidrBlockAssociation]? = nil, isDefault: Bool? = nil, networkFirewallAssociations: [NetworkFirewallAssociation]? = nil, ownerId: String? = nil, state: VpcState? = nil, tags: [Tag]? = nil, vpcId: String? = nil) {
             self.blockPublicAccessStates = blockPublicAccessStates
             self.cidrBlock = cidrBlock
             self.cidrBlockAssociationSet = cidrBlockAssociationSet
@@ -76390,6 +82075,7 @@ extension EC2 {
             self.instanceTenancy = instanceTenancy
             self.ipv6CidrBlockAssociationSet = ipv6CidrBlockAssociationSet
             self.isDefault = isDefault
+            self.networkFirewallAssociations = networkFirewallAssociations
             self.ownerId = ownerId
             self.state = state
             self.tags = tags
@@ -76405,6 +82091,7 @@ extension EC2 {
             case instanceTenancy = "instanceTenancy"
             case ipv6CidrBlockAssociationSet = "ipv6CidrBlockAssociationSet"
             case isDefault = "isDefault"
+            case networkFirewallAssociations = "networkFirewallAssociationSet"
             case ownerId = "ownerId"
             case state = "state"
             case tags = "tagSet"
@@ -76628,10 +82315,14 @@ extension EC2 {
     }
 
     public struct VpcEncryptionControlConfiguration: AWSEncodableShape {
+        /// Specifies whether to exclude Amazon API Gateway V2 traffic from encryption enforcement.
+        public let apiGatewayV2Exclusion: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
         public let egressOnlyInternetGatewayExclusion: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude Elastic File System traffic from encryption enforcement.
         public let elasticFileSystemExclusion: VpcEncryptionControlExclusionStateInput?
+        /// Specifies whether to exclude Amazon Web Services Global Accelerator traffic from encryption enforcement.
+        public let globalAcceleratorExclusion: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude internet gateway traffic from encryption enforcement.
         public let internetGatewayExclusion: VpcEncryptionControlExclusionStateInput?
         /// Specifies whether to exclude Lambda function traffic from encryption enforcement.
@@ -76648,9 +82339,11 @@ extension EC2 {
         public let vpcPeeringExclusion: VpcEncryptionControlExclusionStateInput?
 
         @inlinable
-        public init(egressOnlyInternetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, elasticFileSystemExclusion: VpcEncryptionControlExclusionStateInput? = nil, internetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, lambdaExclusion: VpcEncryptionControlExclusionStateInput? = nil, mode: VpcEncryptionControlMode? = nil, natGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, virtualPrivateGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, vpcLatticeExclusion: VpcEncryptionControlExclusionStateInput? = nil, vpcPeeringExclusion: VpcEncryptionControlExclusionStateInput? = nil) {
+        public init(apiGatewayV2Exclusion: VpcEncryptionControlExclusionStateInput? = nil, egressOnlyInternetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, elasticFileSystemExclusion: VpcEncryptionControlExclusionStateInput? = nil, globalAcceleratorExclusion: VpcEncryptionControlExclusionStateInput? = nil, internetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, lambdaExclusion: VpcEncryptionControlExclusionStateInput? = nil, mode: VpcEncryptionControlMode? = nil, natGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, virtualPrivateGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil, vpcLatticeExclusion: VpcEncryptionControlExclusionStateInput? = nil, vpcPeeringExclusion: VpcEncryptionControlExclusionStateInput? = nil) {
+            self.apiGatewayV2Exclusion = apiGatewayV2Exclusion
             self.egressOnlyInternetGatewayExclusion = egressOnlyInternetGatewayExclusion
             self.elasticFileSystemExclusion = elasticFileSystemExclusion
+            self.globalAcceleratorExclusion = globalAcceleratorExclusion
             self.internetGatewayExclusion = internetGatewayExclusion
             self.lambdaExclusion = lambdaExclusion
             self.mode = mode
@@ -76661,8 +82354,10 @@ extension EC2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case apiGatewayV2Exclusion = "ApiGatewayV2Exclusion"
             case egressOnlyInternetGatewayExclusion = "EgressOnlyInternetGatewayExclusion"
             case elasticFileSystemExclusion = "ElasticFileSystemExclusion"
+            case globalAcceleratorExclusion = "GlobalAcceleratorExclusion"
             case internetGatewayExclusion = "InternetGatewayExclusion"
             case lambdaExclusion = "LambdaExclusion"
             case mode = "Mode"
@@ -76692,10 +82387,14 @@ extension EC2 {
     }
 
     public struct VpcEncryptionControlExclusions: AWSDecodableShape {
+        /// The exclusion configuration for Amazon API Gateway V2 traffic.
+        public let apiGatewayV2: VpcEncryptionControlExclusion?
         /// The exclusion configuration for egress-only internet gateway traffic.
         public let egressOnlyInternetGateway: VpcEncryptionControlExclusion?
         /// The exclusion configuration for Elastic File System traffic.
         public let elasticFileSystem: VpcEncryptionControlExclusion?
+        /// The exclusion configuration for Amazon Web Services Global Accelerator traffic.
+        public let globalAccelerator: VpcEncryptionControlExclusion?
         /// The exclusion configuration for internet gateway traffic.
         public let internetGateway: VpcEncryptionControlExclusion?
         /// The exclusion configuration for Lambda function traffic.
@@ -76710,9 +82409,11 @@ extension EC2 {
         public let vpcPeering: VpcEncryptionControlExclusion?
 
         @inlinable
-        public init(egressOnlyInternetGateway: VpcEncryptionControlExclusion? = nil, elasticFileSystem: VpcEncryptionControlExclusion? = nil, internetGateway: VpcEncryptionControlExclusion? = nil, lambda: VpcEncryptionControlExclusion? = nil, natGateway: VpcEncryptionControlExclusion? = nil, virtualPrivateGateway: VpcEncryptionControlExclusion? = nil, vpcLattice: VpcEncryptionControlExclusion? = nil, vpcPeering: VpcEncryptionControlExclusion? = nil) {
+        public init(apiGatewayV2: VpcEncryptionControlExclusion? = nil, egressOnlyInternetGateway: VpcEncryptionControlExclusion? = nil, elasticFileSystem: VpcEncryptionControlExclusion? = nil, globalAccelerator: VpcEncryptionControlExclusion? = nil, internetGateway: VpcEncryptionControlExclusion? = nil, lambda: VpcEncryptionControlExclusion? = nil, natGateway: VpcEncryptionControlExclusion? = nil, virtualPrivateGateway: VpcEncryptionControlExclusion? = nil, vpcLattice: VpcEncryptionControlExclusion? = nil, vpcPeering: VpcEncryptionControlExclusion? = nil) {
+            self.apiGatewayV2 = apiGatewayV2
             self.egressOnlyInternetGateway = egressOnlyInternetGateway
             self.elasticFileSystem = elasticFileSystem
+            self.globalAccelerator = globalAccelerator
             self.internetGateway = internetGateway
             self.lambda = lambda
             self.natGateway = natGateway
@@ -76722,8 +82423,10 @@ extension EC2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case apiGatewayV2 = "apiGatewayV2"
             case egressOnlyInternetGateway = "egressOnlyInternetGateway"
             case elasticFileSystem = "elasticFileSystem"
+            case globalAccelerator = "globalAccelerator"
             case internetGateway = "internetGateway"
             case lambda = "lambda"
             case natGateway = "natGateway"
@@ -76981,6 +82684,10 @@ extension EC2 {
         /// The tags.
         @OptionalCustomCoding<EC2ArrayCoder<_TagsEncoding, Tag>>
         public var tags: [Tag]?
+        /// The ID of the transit gateway attachment, if the connection is for a transit gateway attachment.
+        public let transitGatewayAttachmentId: String?
+        /// The ID of the Amazon Web Services account that owns the transit gateway attachment, if the connection is for a transit gateway attachment.
+        public let transitGatewayAttachmentOwner: String?
         /// The ID of the VPC endpoint connection.
         public let vpcEndpointConnectionId: String?
         /// The ID of the VPC endpoint.
@@ -76993,7 +82700,7 @@ extension EC2 {
         public let vpcEndpointState: State?
 
         @inlinable
-        public init(creationTimestamp: Date? = nil, dnsEntries: [DnsEntry]? = nil, gatewayLoadBalancerArns: [String]? = nil, ipAddressType: IpAddressType? = nil, networkLoadBalancerArns: [String]? = nil, payerResponsibilities: [PayerResponsibilityEntry]? = nil, serviceId: String? = nil, tags: [Tag]? = nil, vpcEndpointConnectionId: String? = nil, vpcEndpointId: String? = nil, vpcEndpointOwner: String? = nil, vpcEndpointRegion: String? = nil, vpcEndpointState: State? = nil) {
+        public init(creationTimestamp: Date? = nil, dnsEntries: [DnsEntry]? = nil, gatewayLoadBalancerArns: [String]? = nil, ipAddressType: IpAddressType? = nil, networkLoadBalancerArns: [String]? = nil, payerResponsibilities: [PayerResponsibilityEntry]? = nil, serviceId: String? = nil, tags: [Tag]? = nil, transitGatewayAttachmentId: String? = nil, transitGatewayAttachmentOwner: String? = nil, vpcEndpointConnectionId: String? = nil, vpcEndpointId: String? = nil, vpcEndpointOwner: String? = nil, vpcEndpointRegion: String? = nil, vpcEndpointState: State? = nil) {
             self.creationTimestamp = creationTimestamp
             self.dnsEntries = dnsEntries
             self.gatewayLoadBalancerArns = gatewayLoadBalancerArns
@@ -77002,6 +82709,8 @@ extension EC2 {
             self.payerResponsibilities = payerResponsibilities
             self.serviceId = serviceId
             self.tags = tags
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+            self.transitGatewayAttachmentOwner = transitGatewayAttachmentOwner
             self.vpcEndpointConnectionId = vpcEndpointConnectionId
             self.vpcEndpointId = vpcEndpointId
             self.vpcEndpointOwner = vpcEndpointOwner
@@ -77018,6 +82727,8 @@ extension EC2 {
             case payerResponsibilities = "payerResponsibilitySet"
             case serviceId = "serviceId"
             case tags = "tagSet"
+            case transitGatewayAttachmentId = "transitGatewayAttachmentId"
+            case transitGatewayAttachmentOwner = "transitGatewayAttachmentOwner"
             case vpcEndpointConnectionId = "vpcEndpointConnectionId"
             case vpcEndpointId = "vpcEndpointId"
             case vpcEndpointOwner = "vpcEndpointOwner"
@@ -77071,6 +82782,8 @@ extension EC2 {
         public let accepterVpcInfo: VpcPeeringConnectionVpcInfo?
         /// The time that an unaccepted VPC peering connection will expire.
         public let expirationTime: Date?
+        /// The multipath resilience status of the VPC peering connection. The possible values are:    enabled – Both the requester and the accepter allow multipath resilience.    pending – Either the requester or the accepter allows multipath resilience, but not both.    disabled – Neither the requester nor the accepter allows multipath resilience.
+        public let multipathResilienceStatus: MultipathResilienceStatus?
         /// Information about the requester VPC. CIDR block information is only returned when describing an active VPC peering connection.
         public let requesterVpcInfo: VpcPeeringConnectionVpcInfo?
         /// The status of the VPC peering connection.
@@ -77082,9 +82795,10 @@ extension EC2 {
         public let vpcPeeringConnectionId: String?
 
         @inlinable
-        public init(accepterVpcInfo: VpcPeeringConnectionVpcInfo? = nil, expirationTime: Date? = nil, requesterVpcInfo: VpcPeeringConnectionVpcInfo? = nil, status: VpcPeeringConnectionStateReason? = nil, tags: [Tag]? = nil, vpcPeeringConnectionId: String? = nil) {
+        public init(accepterVpcInfo: VpcPeeringConnectionVpcInfo? = nil, expirationTime: Date? = nil, multipathResilienceStatus: MultipathResilienceStatus? = nil, requesterVpcInfo: VpcPeeringConnectionVpcInfo? = nil, status: VpcPeeringConnectionStateReason? = nil, tags: [Tag]? = nil, vpcPeeringConnectionId: String? = nil) {
             self.accepterVpcInfo = accepterVpcInfo
             self.expirationTime = expirationTime
+            self.multipathResilienceStatus = multipathResilienceStatus
             self.requesterVpcInfo = requesterVpcInfo
             self.status = status
             self.tags = tags
@@ -77094,6 +82808,7 @@ extension EC2 {
         private enum CodingKeys: String, CodingKey {
             case accepterVpcInfo = "accepterVpcInfo"
             case expirationTime = "expirationTime"
+            case multipathResilienceStatus = "multipathResilienceStatus"
             case requesterVpcInfo = "requesterVpcInfo"
             case status = "status"
             case tags = "tagSet"
@@ -77108,18 +82823,26 @@ extension EC2 {
         public let allowEgressFromLocalClassicLinkToRemoteVpc: Bool?
         /// Deprecated.
         public let allowEgressFromLocalVpcToRemoteClassicLink: Bool?
+        /// Indicates whether this side of the VPC peering connection allows multipath resilience.
+        public let allowMultipathResilience: Bool?
+        /// The multipath resilience mode for this side of the VPC peering connection. This value is present only when this side allows multipath resilience.
+        public let multipathResilienceMode: MultipathResilienceMode?
 
         @inlinable
-        public init(allowDnsResolutionFromRemoteVpc: Bool? = nil, allowEgressFromLocalClassicLinkToRemoteVpc: Bool? = nil, allowEgressFromLocalVpcToRemoteClassicLink: Bool? = nil) {
+        public init(allowDnsResolutionFromRemoteVpc: Bool? = nil, allowEgressFromLocalClassicLinkToRemoteVpc: Bool? = nil, allowEgressFromLocalVpcToRemoteClassicLink: Bool? = nil, allowMultipathResilience: Bool? = nil, multipathResilienceMode: MultipathResilienceMode? = nil) {
             self.allowDnsResolutionFromRemoteVpc = allowDnsResolutionFromRemoteVpc
             self.allowEgressFromLocalClassicLinkToRemoteVpc = allowEgressFromLocalClassicLinkToRemoteVpc
             self.allowEgressFromLocalVpcToRemoteClassicLink = allowEgressFromLocalVpcToRemoteClassicLink
+            self.allowMultipathResilience = allowMultipathResilience
+            self.multipathResilienceMode = multipathResilienceMode
         }
 
         private enum CodingKeys: String, CodingKey {
             case allowDnsResolutionFromRemoteVpc = "allowDnsResolutionFromRemoteVpc"
             case allowEgressFromLocalClassicLinkToRemoteVpc = "allowEgressFromLocalClassicLinkToRemoteVpc"
             case allowEgressFromLocalVpcToRemoteClassicLink = "allowEgressFromLocalVpcToRemoteClassicLink"
+            case allowMultipathResilience = "allowMultipathResilience"
+            case multipathResilienceMode = "multipathResilienceMode"
         }
     }
 
@@ -77181,6 +82904,61 @@ extension EC2 {
             case peeringOptions = "peeringOptions"
             case region = "region"
             case vpcId = "vpcId"
+        }
+    }
+
+    public struct VpnAdditionalKeyExchange: AWSDecodableShape {
+        public struct _KeyExchangeMethodsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The additional key exchange round number.
+        public let additionalKeyExchangeRound: Int?
+        /// The key exchange method numbers permitted for this round.
+        @OptionalCustomCoding<EC2ArrayCoder<_KeyExchangeMethodsEncoding, AdditionalKeyExchangeMethodsListValue>>
+        public var keyExchangeMethods: [AdditionalKeyExchangeMethodsListValue]?
+        /// Indicates whether this round is mandatory.
+        public let requirement: AdditionalKeyExchangeRequirement?
+
+        @inlinable
+        public init(additionalKeyExchangeRound: Int? = nil, keyExchangeMethods: [AdditionalKeyExchangeMethodsListValue]? = nil, requirement: AdditionalKeyExchangeRequirement? = nil) {
+            self.additionalKeyExchangeRound = additionalKeyExchangeRound
+            self.keyExchangeMethods = keyExchangeMethods
+            self.requirement = requirement
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalKeyExchangeRound = "additionalKeyExchangeRound"
+            case keyExchangeMethods = "keyExchangeMethodSet"
+            case requirement = "requirement"
+        }
+    }
+
+    public struct VpnAdditionalKeyExchangeRequest: AWSEncodableShape {
+        public struct _KeyExchangeMethodsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The additional key exchange round number. Valid range: Minimum value of 1. Maximum value of 7.
+        public let additionalKeyExchangeRound: Int?
+        /// The key exchange method numbers that are permitted for this round. The method numbers are the IANA IKEv2 key exchange method transform IDs. A required round must specify at least one method. An optional round can omit this parameter or specify an empty list. If omitted or empty for an optional round, the round is disabled. IKEv2 requires that the initial Diffie-Hellman exchange and each required round use a different key exchange method. The permitted methods must allow a distinct method to be selected for each of them. Valid values: 2 | 5 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 35 | 36 | 37
+        @OptionalCustomCoding<EC2ArrayCoder<_KeyExchangeMethodsEncoding, AdditionalKeyExchangeMethodsRequestListValue>>
+        public var keyExchangeMethods: [AdditionalKeyExchangeMethodsRequestListValue]?
+        /// Indicates whether this round is mandatory. If required, the tunnel isn't established unless the customer gateway device negotiates this round. If optional, the round is negotiated only if the customer gateway device supports it. Valid values: required | optional  Default: required
+        public let requirement: AdditionalKeyExchangeRequirement?
+
+        @inlinable
+        public init(additionalKeyExchangeRound: Int? = nil, keyExchangeMethods: [AdditionalKeyExchangeMethodsRequestListValue]? = nil, requirement: AdditionalKeyExchangeRequirement? = nil) {
+            self.additionalKeyExchangeRound = additionalKeyExchangeRound
+            self.keyExchangeMethods = keyExchangeMethods
+            self.requirement = requirement
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.additionalKeyExchangeRound, name: "additionalKeyExchangeRound", parent: name, max: 7)
+            try self.validate(self.additionalKeyExchangeRound, name: "additionalKeyExchangeRound", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalKeyExchangeRound = "AdditionalKeyExchangeRound"
+            case keyExchangeMethods = "KeyExchangeMethod"
+            case requirement = "Requirement"
         }
     }
 
@@ -77434,6 +83212,12 @@ extension EC2 {
             self.tunnelOptions = tunnelOptions
         }
 
+        public func validate(name: String) throws {
+            try self.tunnelOptions?.forEach {
+                try $0.validate(name: "\(name).tunnelOptions[]")
+            }
+        }
+
         private enum CodingKeys: String, CodingKey {
             case enableAcceleration = "EnableAcceleration"
             case localIpv4NetworkCidr = "LocalIpv4NetworkCidr"
@@ -77544,9 +83328,11 @@ extension EC2 {
 
     public struct VpnTunnelOptionsSpecification: AWSEncodableShape {
         public struct _IKEVersionsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _Phase1AdditionalKeyExchangesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase1DHGroupNumbersEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase1EncryptionAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase1IntegrityAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
+        public struct _Phase2AdditionalKeyExchangesEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase2DHGroupNumbersEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase2EncryptionAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _Phase2IntegrityAlgorithmsEncoding: ArrayCoderProperties { public static let member = "item" }
@@ -77562,7 +83348,10 @@ extension EC2 {
         public var ikeVersions: [IKEVersionsRequestListValue]?
         /// Options for logging VPN tunnel activity.
         public let logOptions: VpnTunnelLogOptionsSpecification?
-        /// One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 1 IKE negotiations. Valid values: 2 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24
+        /// One or more additional key exchange rounds that are permitted for the VPN tunnel for phase 1 IKE negotiations. Additional key exchanges occur after the initial Diffie-Hellman exchange. Each round must have a unique round number. Additional key exchanges are supported only with IKEv2. You can't specify a required round if IKEVersions contains only ikev1.
+        @OptionalCustomCoding<EC2ArrayCoder<_Phase1AdditionalKeyExchangesEncoding, VpnAdditionalKeyExchangeRequest>>
+        public var phase1AdditionalKeyExchanges: [VpnAdditionalKeyExchangeRequest]?
+        /// One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 1 IKE negotiations. Valid values: 2 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 35
         @OptionalCustomCoding<EC2ArrayCoder<_Phase1DHGroupNumbersEncoding, Phase1DHGroupNumbersRequestListValue>>
         public var phase1DHGroupNumbers: [Phase1DHGroupNumbersRequestListValue]?
         /// One or more encryption algorithms that are permitted for the VPN tunnel for phase 1 IKE negotiations. Valid values: AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16
@@ -77573,7 +83362,10 @@ extension EC2 {
         public var phase1IntegrityAlgorithms: [Phase1IntegrityAlgorithmsRequestListValue]?
         /// The lifetime for phase 1 of the IKE negotiation, in seconds. Constraints: A value between 900 and 28,800. Default: 28800
         public let phase1LifetimeSeconds: Int?
-        /// One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 2 IKE negotiations. Valid values: 2 | 5 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24
+        /// One or more additional key exchange rounds that are permitted for the VPN tunnel for phase 2 IKE negotiations. Additional key exchanges occur after the initial Diffie-Hellman exchange. Each round must have a unique round number. Additional key exchanges are supported only with IKEv2. You can't specify a required round if IKEVersions contains only ikev1.
+        @OptionalCustomCoding<EC2ArrayCoder<_Phase2AdditionalKeyExchangesEncoding, VpnAdditionalKeyExchangeRequest>>
+        public var phase2AdditionalKeyExchanges: [VpnAdditionalKeyExchangeRequest]?
+        /// One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 2 IKE negotiations. Valid values: 2 | 5 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 35 | 36 | 37
         @OptionalCustomCoding<EC2ArrayCoder<_Phase2DHGroupNumbersEncoding, Phase2DHGroupNumbersRequestListValue>>
         public var phase2DHGroupNumbers: [Phase2DHGroupNumbersRequestListValue]?
         /// One or more encryption algorithms that are permitted for the VPN tunnel for phase 2 IKE negotiations. Valid values: AES128 | AES256 | AES128-GCM-16 | AES256-GCM-16
@@ -77600,16 +83392,18 @@ extension EC2 {
         public let tunnelInsideIpv6Cidr: String?
 
         @inlinable
-        public init(dpdTimeoutAction: String? = nil, dpdTimeoutSeconds: Int? = nil, enableTunnelLifecycleControl: Bool? = nil, ikeVersions: [IKEVersionsRequestListValue]? = nil, logOptions: VpnTunnelLogOptionsSpecification? = nil, phase1DHGroupNumbers: [Phase1DHGroupNumbersRequestListValue]? = nil, phase1EncryptionAlgorithms: [Phase1EncryptionAlgorithmsRequestListValue]? = nil, phase1IntegrityAlgorithms: [Phase1IntegrityAlgorithmsRequestListValue]? = nil, phase1LifetimeSeconds: Int? = nil, phase2DHGroupNumbers: [Phase2DHGroupNumbersRequestListValue]? = nil, phase2EncryptionAlgorithms: [Phase2EncryptionAlgorithmsRequestListValue]? = nil, phase2IntegrityAlgorithms: [Phase2IntegrityAlgorithmsRequestListValue]? = nil, phase2LifetimeSeconds: Int? = nil, preSharedKey: String? = nil, rekeyFuzzPercentage: Int? = nil, rekeyMarginTimeSeconds: Int? = nil, replayWindowSize: Int? = nil, startupAction: String? = nil, tunnelInsideCidr: String? = nil, tunnelInsideIpv6Cidr: String? = nil) {
+        public init(dpdTimeoutAction: String? = nil, dpdTimeoutSeconds: Int? = nil, enableTunnelLifecycleControl: Bool? = nil, ikeVersions: [IKEVersionsRequestListValue]? = nil, logOptions: VpnTunnelLogOptionsSpecification? = nil, phase1AdditionalKeyExchanges: [VpnAdditionalKeyExchangeRequest]? = nil, phase1DHGroupNumbers: [Phase1DHGroupNumbersRequestListValue]? = nil, phase1EncryptionAlgorithms: [Phase1EncryptionAlgorithmsRequestListValue]? = nil, phase1IntegrityAlgorithms: [Phase1IntegrityAlgorithmsRequestListValue]? = nil, phase1LifetimeSeconds: Int? = nil, phase2AdditionalKeyExchanges: [VpnAdditionalKeyExchangeRequest]? = nil, phase2DHGroupNumbers: [Phase2DHGroupNumbersRequestListValue]? = nil, phase2EncryptionAlgorithms: [Phase2EncryptionAlgorithmsRequestListValue]? = nil, phase2IntegrityAlgorithms: [Phase2IntegrityAlgorithmsRequestListValue]? = nil, phase2LifetimeSeconds: Int? = nil, preSharedKey: String? = nil, rekeyFuzzPercentage: Int? = nil, rekeyMarginTimeSeconds: Int? = nil, replayWindowSize: Int? = nil, startupAction: String? = nil, tunnelInsideCidr: String? = nil, tunnelInsideIpv6Cidr: String? = nil) {
             self.dpdTimeoutAction = dpdTimeoutAction
             self.dpdTimeoutSeconds = dpdTimeoutSeconds
             self.enableTunnelLifecycleControl = enableTunnelLifecycleControl
             self.ikeVersions = ikeVersions
             self.logOptions = logOptions
+            self.phase1AdditionalKeyExchanges = phase1AdditionalKeyExchanges
             self.phase1DHGroupNumbers = phase1DHGroupNumbers
             self.phase1EncryptionAlgorithms = phase1EncryptionAlgorithms
             self.phase1IntegrityAlgorithms = phase1IntegrityAlgorithms
             self.phase1LifetimeSeconds = phase1LifetimeSeconds
+            self.phase2AdditionalKeyExchanges = phase2AdditionalKeyExchanges
             self.phase2DHGroupNumbers = phase2DHGroupNumbers
             self.phase2EncryptionAlgorithms = phase2EncryptionAlgorithms
             self.phase2IntegrityAlgorithms = phase2IntegrityAlgorithms
@@ -77623,16 +83417,27 @@ extension EC2 {
             self.tunnelInsideIpv6Cidr = tunnelInsideIpv6Cidr
         }
 
+        public func validate(name: String) throws {
+            try self.phase1AdditionalKeyExchanges?.forEach {
+                try $0.validate(name: "\(name).phase1AdditionalKeyExchanges[]")
+            }
+            try self.phase2AdditionalKeyExchanges?.forEach {
+                try $0.validate(name: "\(name).phase2AdditionalKeyExchanges[]")
+            }
+        }
+
         private enum CodingKeys: String, CodingKey {
             case dpdTimeoutAction = "DPDTimeoutAction"
             case dpdTimeoutSeconds = "DPDTimeoutSeconds"
             case enableTunnelLifecycleControl = "EnableTunnelLifecycleControl"
             case ikeVersions = "IKEVersion"
             case logOptions = "LogOptions"
+            case phase1AdditionalKeyExchanges = "Phase1AdditionalKeyExchange"
             case phase1DHGroupNumbers = "Phase1DHGroupNumber"
             case phase1EncryptionAlgorithms = "Phase1EncryptionAlgorithm"
             case phase1IntegrityAlgorithms = "Phase1IntegrityAlgorithm"
             case phase1LifetimeSeconds = "Phase1LifetimeSeconds"
+            case phase2AdditionalKeyExchanges = "Phase2AdditionalKeyExchange"
             case phase2DHGroupNumbers = "Phase2DHGroupNumber"
             case phase2EncryptionAlgorithms = "Phase2EncryptionAlgorithm"
             case phase2IntegrityAlgorithms = "Phase2IntegrityAlgorithm"

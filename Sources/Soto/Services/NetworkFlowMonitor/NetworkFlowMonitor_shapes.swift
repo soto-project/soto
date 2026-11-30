@@ -28,11 +28,23 @@ extension NetworkFlowMonitor {
     public enum DestinationCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case amazonDynamodb = "AMAZON_DYNAMODB"
         case amazonS3 = "AMAZON_S3"
+        case awsService = "AWS_SERVICE"
         case interAz = "INTER_AZ"
         case interRegion = "INTER_REGION"
         case interVpc = "INTER_VPC"
+        case internet = "INTERNET"
         case intraAz = "INTRA_AZ"
+        case localZone = "LOCAL_ZONE"
+        case transitGateway = "TRANSIT_GATEWAY"
         case unclassified = "UNCLASSIFIED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FilterOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `in` = "IN"
+        case contains = "CONTAINS"
+        case equals = "EQUALS"
+        case notEquals = "NOT_EQUALS"
         public var description: String { return self.rawValue }
     }
 
@@ -102,12 +114,42 @@ extension NetworkFlowMonitor {
         public var description: String { return self.rawValue }
     }
 
+    public enum OrgMembershipStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case inOrg = "IN_ORG"
+        case notInOrg = "NOT_IN_ORG"
+        case unknown = "UNKNOWN"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PerformanceMonitorQueryType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case topPaths = "TOP_PATHS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PerformanceMonitorTargetType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsVpc = "AWS::EC2::VPC"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PerformanceMonitorType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case vpc = "VPC"
+        public var description: String { return self.rawValue }
+    }
+
     public enum QueryStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case canceled = "CANCELED"
         case failed = "FAILED"
         case queued = "QUEUED"
         case running = "RUNNING"
         case succeeded = "SUCCEEDED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ScopeCoverageStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case complete = "COMPLETE"
+        case incomplete = "INCOMPLETE"
+        case pending = "PENDING"
+        case stale = "STALE"
         public var description: String { return self.rawValue }
     }
 
@@ -133,6 +175,68 @@ extension NetworkFlowMonitor {
     }
 
     // MARK: Shapes
+
+    public struct AccountToAdd: AWSDecodableShape {
+        /// The ID of the account that you can add to the monitoring scope.
+        public let accountId: String
+        /// Whether the account is a member of the same organization as the account that owns the monitor. The membership status can be one of the following    IN_ORG: The account is a member of the same organization.    NOT_IN_ORG: The account isn't a member of the same organization.    UNKNOWN: Network Flow Monitor can't determine the organization membership of the account.
+        public let membership: OrgMembershipStatus
+        /// The Amazon Web Services Region of the traffic that Network Flow Monitor identified for the account.
+        public let region: String
+
+        @inlinable
+        public init(accountId: String, membership: OrgMembershipStatus, region: String) {
+            self.accountId = accountId
+            self.membership = membership
+            self.region = region
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case membership = "membership"
+            case region = "region"
+        }
+    }
+
+    public struct AdditionalFlowInfo: AWSDecodableShape {
+        /// The location of the client for the network flow.
+        public let clientLocation: ClientLocation?
+        /// The network that the remote address of the network flow belongs to.
+        public let network: Network?
+
+        @inlinable
+        public init(clientLocation: ClientLocation? = nil, network: Network? = nil) {
+            self.clientLocation = clientLocation
+            self.network = network
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientLocation = "clientLocation"
+            case network = "network"
+        }
+    }
+
+    public struct ClientLocation: AWSDecodableShape {
+        /// The city where the client is located.
+        public let city: String?
+        /// The country where the client is located.
+        public let country: String?
+        /// The subdivision, such as a state or province, where the client is located.
+        public let subdivision: String?
+
+        @inlinable
+        public init(city: String? = nil, country: String? = nil, subdivision: String? = nil) {
+            self.city = city
+            self.country = country
+            self.subdivision = subdivision
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case city = "city"
+            case country = "country"
+            case subdivision = "subdivision"
+        }
+    }
 
     public struct CreateMonitorInput: AWSEncodableShape {
         /// A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. Don't reuse the same client token for other API requests.
@@ -228,6 +332,96 @@ extension NetworkFlowMonitor {
         }
     }
 
+    public struct CreatePerformanceMonitorInput: AWSEncodableShape {
+        /// A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.
+        public let clientToken: String?
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The Amazon Resource Name (ARN) of the scope for the performance monitor.
+        public let scopeArn: String?
+        /// The tags for a performance monitor. You can add a maximum of 200 tags.
+        public let tags: [String: String]?
+        /// The resources to monitor. Each target identifies a resource, currently a VPC, for which you can track network performance. For a VPC, specify the VPC ARN.
+        public let targets: [PerformanceMonitorTarget]
+
+        @inlinable
+        public init(clientToken: String? = CreatePerformanceMonitorInput.idempotencyToken(), monitorName: String, scopeArn: String? = nil, tags: [String: String]? = nil, targets: [PerformanceMonitorTarget]) {
+            self.clientToken = clientToken
+            self.monitorName = monitorName
+            self.scopeArn = scopeArn
+            self.tags = tags
+            self.targets = targets
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 36)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 36)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.validate(self.monitorName, name: "monitorName", parent: name, max: 255)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+            try self.validate(self.scopeArn, name: "scopeArn", parent: name, max: 2048)
+            try self.validate(self.scopeArn, name: "scopeArn", parent: name, min: 20)
+            try self.validate(self.scopeArn, name: "scopeArn", parent: name, pattern: "^arn:.*$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case monitorName = "monitorName"
+            case scopeArn = "scopeArn"
+            case tags = "tags"
+            case targets = "targets"
+        }
+    }
+
+    public struct CreatePerformanceMonitorOutput: AWSDecodableShape {
+        /// The date and time when the performance monitor was created.
+        public let createdAt: Date
+        /// The date and time when the performance monitor was last modified.
+        public let modifiedAt: Date
+        /// The Amazon Resource Name (ARN) of the performance monitor.
+        public let monitorArn: String
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The status of a performance monitor. The status can be one of the following    PENDING: The performance monitor is in the process of being created.    ACTIVE: The performance monitor is active.    INACTIVE: The performance monitor is inactive.    ERROR: The performance monitor can't be created or updated.    DELETING: The performance monitor is in the process of being deleted.
+        public let monitorStatus: MonitorStatus
+        /// The type of resource that you monitor determines the type of the performance monitor.
+        public let monitorType: PerformanceMonitorType
+        /// The tags for a performance monitor.
+        public let tags: [String: String]?
+        /// The resources that the performance monitor tracks network performance for.
+        public let targets: [PerformanceMonitorTarget]
+
+        @inlinable
+        public init(createdAt: Date, modifiedAt: Date, monitorArn: String, monitorName: String, monitorStatus: MonitorStatus, monitorType: PerformanceMonitorType, tags: [String: String]? = nil, targets: [PerformanceMonitorTarget]) {
+            self.createdAt = createdAt
+            self.modifiedAt = modifiedAt
+            self.monitorArn = monitorArn
+            self.monitorName = monitorName
+            self.monitorStatus = monitorStatus
+            self.monitorType = monitorType
+            self.tags = tags
+            self.targets = targets
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case modifiedAt = "modifiedAt"
+            case monitorArn = "monitorArn"
+            case monitorName = "monitorName"
+            case monitorStatus = "monitorStatus"
+            case monitorType = "monitorType"
+            case tags = "tags"
+            case targets = "targets"
+        }
+    }
+
     public struct CreateScopeInput: AWSEncodableShape {
         /// A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. Don't reuse the same client token for other API requests.
         public let clientToken: String?
@@ -319,6 +513,34 @@ extension NetworkFlowMonitor {
         public init() {}
     }
 
+    public struct DeletePerformanceMonitorInput: AWSEncodableShape {
+        /// The name of the performance monitor.
+        public let monitorName: String
+
+        @inlinable
+        public init(monitorName: String) {
+            self.monitorName = monitorName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.monitorName, key: "monitorName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.monitorName, name: "monitorName", parent: name, max: 255)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeletePerformanceMonitorOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteScopeInput: AWSEncodableShape {
         /// The identifier for the scope that includes the resources you want to get data results for. A scope ID is an internally-generated identifier that includes all the resources for a specific root account.
         public let scopeId: String
@@ -339,6 +561,28 @@ extension NetworkFlowMonitor {
 
     public struct DeleteScopeOutput: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct FilterParameter: AWSEncodableShape {
+        /// The name of the field that you want to filter on. The fields that you can specify depend on the type of query.
+        public let field: String
+        /// The operator to use to compare the field with the values that you specify. The operator can be one of the following    EQUALS: The field matches a single value.    NOT_EQUALS: The field doesn't match a single value.    IN: The field matches any one of several values.    CONTAINS: The field contains a value.
+        public let `operator`: FilterOperator
+        /// The values to compare the field with.
+        public let values: [String]
+
+        @inlinable
+        public init(field: String, operator: FilterOperator, values: [String]) {
+            self.field = field
+            self.`operator` = `operator`
+            self.values = values
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case field = "field"
+            case `operator` = "operator"
+            case values = "values"
+        }
     }
 
     public struct GetMonitorInput: AWSEncodableShape {
@@ -407,6 +651,132 @@ extension NetworkFlowMonitor {
         }
     }
 
+    public struct GetMonitorScopeSuggestionsInput: AWSEncodableShape {
+        /// The number of query results that you want to return with this call.
+        public let maxResults: Int?
+        /// The Amazon Resource Name (ARN) of the monitor that you want to return scope suggestions for.
+        public let monitorArn: String
+        /// The token for the next set of results. You receive this token from a previous call.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, monitorArn: String, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.monitorArn = monitorArn
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.monitorArn, key: "monitorArn")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 25)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.monitorArn, name: "monitorArn", parent: name, max: 512)
+            try self.validate(self.monitorArn, name: "monitorArn", parent: name, min: 20)
+            try self.validate(self.monitorArn, name: "monitorArn", parent: name, pattern: "^arn:.*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetMonitorScopeSuggestionsOutput: AWSDecodableShape {
+        /// The accounts that you can add to the monitoring scope, so that Network Flow Monitor can resolve the network paths for traffic to and from resources in those accounts.
+        public let accountsToAdd: [AccountToAdd]
+        /// The token for the next set of results. You receive this token from a previous call.
+        public let nextToken: String?
+        /// The coverage status of the monitoring scope for the monitor. The status can be one of the following    COMPLETE: The scope includes every account that sends traffic to, or receives traffic from, resources in the monitor.    INCOMPLETE: There are accounts that you can add to the scope.    PENDING: Network Flow Monitor is determining the coverage of the scope.    STALE: The coverage of the scope was last determined too long ago to be current.
+        public let status: ScopeCoverageStatus
+        /// The date and time when Network Flow Monitor last determined the coverage of the monitoring scope.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(accountsToAdd: [AccountToAdd], nextToken: String? = nil, status: ScopeCoverageStatus, updatedAt: Date? = nil) {
+            self.accountsToAdd = accountsToAdd
+            self.nextToken = nextToken
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountsToAdd = "accountsToAdd"
+            case nextToken = "nextToken"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetPerformanceMonitorInput: AWSEncodableShape {
+        /// The name of the performance monitor.
+        public let monitorName: String
+
+        @inlinable
+        public init(monitorName: String) {
+            self.monitorName = monitorName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.monitorName, key: "monitorName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.monitorName, name: "monitorName", parent: name, max: 255)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetPerformanceMonitorOutput: AWSDecodableShape {
+        /// The date and time when the performance monitor was created.
+        public let createdAt: Date
+        /// The date and time when the performance monitor was last modified.
+        public let modifiedAt: Date
+        /// The Amazon Resource Name (ARN) of the performance monitor.
+        public let monitorArn: String
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The status of a performance monitor. The status can be one of the following    PENDING: The performance monitor is in the process of being created.    ACTIVE: The performance monitor is active.    INACTIVE: The performance monitor is inactive.    ERROR: The performance monitor can't be created or updated.    DELETING: The performance monitor is in the process of being deleted.
+        public let monitorStatus: MonitorStatus
+        /// The type of resource that you monitor determines the type of the performance monitor.
+        public let monitorType: PerformanceMonitorType
+        /// The tags for a performance monitor.
+        public let tags: [String: String]?
+        /// The resources that the performance monitor tracks network performance for.
+        public let targets: [PerformanceMonitorTarget]
+
+        @inlinable
+        public init(createdAt: Date, modifiedAt: Date, monitorArn: String, monitorName: String, monitorStatus: MonitorStatus, monitorType: PerformanceMonitorType, tags: [String: String]? = nil, targets: [PerformanceMonitorTarget]) {
+            self.createdAt = createdAt
+            self.modifiedAt = modifiedAt
+            self.monitorArn = monitorArn
+            self.monitorName = monitorName
+            self.monitorStatus = monitorStatus
+            self.monitorType = monitorType
+            self.tags = tags
+            self.targets = targets
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case modifiedAt = "modifiedAt"
+            case monitorArn = "monitorArn"
+            case monitorName = "monitorName"
+            case monitorStatus = "monitorStatus"
+            case monitorType = "monitorType"
+            case tags = "tags"
+            case targets = "targets"
+        }
+    }
+
     public struct GetQueryResultsMonitorTopContributorsInput: AWSEncodableShape {
         /// The number of query results that you want to return with this call.
         public let maxResults: Int?
@@ -462,6 +832,66 @@ extension NetworkFlowMonitor {
             case nextToken = "nextToken"
             case topContributors = "topContributors"
             case unit = "unit"
+        }
+    }
+
+    public struct GetQueryResultsPerformanceMonitorInput: AWSEncodableShape {
+        /// The number of query results that you want to return with this call.
+        public let maxResults: Int?
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The token for the next set of results. You receive this token from a previous call.
+        public let nextToken: String?
+        /// The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.
+        public let queryId: String
+
+        @inlinable
+        public init(maxResults: Int? = nil, monitorName: String, nextToken: String? = nil, queryId: String) {
+            self.maxResults = maxResults
+            self.monitorName = monitorName
+            self.nextToken = nextToken
+            self.queryId = queryId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodePath(self.monitorName, key: "monitorName")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodePath(self.queryId, key: "queryId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, max: 255)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetQueryResultsPerformanceMonitorOutput: AWSDecodableShape {
+        /// The results of the query. Each row contains the values for the columns that fields describes, in the same order.
+        public let data: [[String]]
+        /// The columns that the query returns, in the order that the values for each row appear in data.
+        public let fields: [QueryField]
+        /// The token for the next set of results. You receive this token from a previous call.
+        public let nextToken: String?
+
+        @inlinable
+        public init(data: [[String]], fields: [QueryField], nextToken: String? = nil) {
+            self.data = data
+            self.fields = fields
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case data = "data"
+            case fields = "fields"
+            case nextToken = "nextToken"
         }
     }
 
@@ -595,6 +1025,48 @@ extension NetworkFlowMonitor {
 
     public struct GetQueryStatusMonitorTopContributorsOutput: AWSDecodableShape {
         /// When you run a query, use this call to check the status of the query to make sure that the query has SUCCEEDED before you review the results.    QUEUED: The query is scheduled to run.    RUNNING: The query is in progress but not complete.    SUCCEEDED: The query completed sucessfully.    FAILED: The query failed due to an error.    CANCELED: The query was canceled.
+        public let status: QueryStatus
+
+        @inlinable
+        public init(status: QueryStatus) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
+        }
+    }
+
+    public struct GetQueryStatusPerformanceMonitorInput: AWSEncodableShape {
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.
+        public let queryId: String
+
+        @inlinable
+        public init(monitorName: String, queryId: String) {
+            self.monitorName = monitorName
+            self.queryId = queryId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.monitorName, key: "monitorName")
+            request.encodePath(self.queryId, key: "queryId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.monitorName, name: "monitorName", parent: name, max: 255)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetQueryStatusPerformanceMonitorOutput: AWSDecodableShape {
+        /// When you run a query, use this call to check the status of the query to make sure that the query has SUCCEEDED before you review the results.    QUEUED: The query is scheduled to run.    RUNNING: The query is in progress but not complete.    SUCCEEDED: The query completed successfully.    FAILED: The query failed due to an error.    CANCELED: The query was canceled.
         public let status: QueryStatus
 
         @inlinable
@@ -810,6 +1282,59 @@ extension NetworkFlowMonitor {
         }
     }
 
+    public struct ListPerformanceMonitorsInput: AWSEncodableShape {
+        /// The number of performance monitors that you want to return with this call. If you don't specify a value, the default is 25.
+        public let maxResults: Int?
+        /// The status of the performance monitors that you want to return. If you don't specify a status, Network Flow Monitor returns performance monitors with any status.
+        public let monitorStatus: MonitorStatus?
+        /// The type of the performance monitors that you want to return. If you don't specify a type, Network Flow Monitor returns performance monitors of any type.
+        public let monitorType: PerformanceMonitorType?
+        /// The token for the next set of results. You receive this token from a previous call.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, monitorStatus: MonitorStatus? = nil, monitorType: PerformanceMonitorType? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.monitorStatus = monitorStatus
+            self.monitorType = monitorType
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.monitorStatus, key: "monitorStatus")
+            request.encodeQuery(self.monitorType, key: "monitorType")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 25)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListPerformanceMonitorsOutput: AWSDecodableShape {
+        /// The performance monitors in the account.
+        public let monitors: [PerformanceMonitorSummary]
+        /// The token for the next set of results. You receive this token from a previous call.
+        public let nextToken: String?
+
+        @inlinable
+        public init(monitors: [PerformanceMonitorSummary], nextToken: String? = nil) {
+            self.monitors = monitors
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case monitors = "monitors"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListScopesInput: AWSEncodableShape {
         /// The number of query results that you want to return with this call.
         public let maxResults: Int?
@@ -952,6 +1477,8 @@ extension NetworkFlowMonitor {
     }
 
     public struct MonitorTopContributorsRow: AWSDecodableShape {
+        /// Additional information about the network flow, such as the network that the remote address belongs to and the location of the client.
+        public let additionalFlowInfo: AdditionalFlowInfo?
         /// The destination category for a top contributors row. Destination categories can be one of the following:     INTRA_AZ: Top contributor network flows within a single Availability Zone    INTER_AZ: Top contributor network flows between Availability Zones    INTER_REGION: Top contributor network flows between Regions (to the edge of another Region)    INTER_VPC: Top contributor network flows between VPCs    AWS_SERVICES: Top contributor network flows to or from Amazon Web Services services    UNCLASSIFIED: Top contributor network flows that do not have a bucket classification
         public let destinationCategory: DestinationCategory?
         /// The destination network address translation (DNAT) IP address for a top contributor network flow.
@@ -1004,7 +1531,8 @@ extension NetworkFlowMonitor {
         public let value: Int64?
 
         @inlinable
-        public init(destinationCategory: DestinationCategory? = nil, dnatIp: String? = nil, kubernetesMetadata: KubernetesMetadata? = nil, localAz: String? = nil, localInstanceArn: String? = nil, localInstanceId: String? = nil, localIp: String? = nil, localRegion: String? = nil, localSubnetArn: String? = nil, localSubnetId: String? = nil, localVpcArn: String? = nil, localVpcId: String? = nil, remoteAz: String? = nil, remoteInstanceArn: String? = nil, remoteInstanceId: String? = nil, remoteIp: String? = nil, remoteRegion: String? = nil, remoteSubnetArn: String? = nil, remoteSubnetId: String? = nil, remoteVpcArn: String? = nil, remoteVpcId: String? = nil, snatIp: String? = nil, targetPort: Int? = nil, traversedConstructs: [TraversedComponent]? = nil, value: Int64? = nil) {
+        public init(additionalFlowInfo: AdditionalFlowInfo? = nil, destinationCategory: DestinationCategory? = nil, dnatIp: String? = nil, kubernetesMetadata: KubernetesMetadata? = nil, localAz: String? = nil, localInstanceArn: String? = nil, localInstanceId: String? = nil, localIp: String? = nil, localRegion: String? = nil, localSubnetArn: String? = nil, localSubnetId: String? = nil, localVpcArn: String? = nil, localVpcId: String? = nil, remoteAz: String? = nil, remoteInstanceArn: String? = nil, remoteInstanceId: String? = nil, remoteIp: String? = nil, remoteRegion: String? = nil, remoteSubnetArn: String? = nil, remoteSubnetId: String? = nil, remoteVpcArn: String? = nil, remoteVpcId: String? = nil, snatIp: String? = nil, targetPort: Int? = nil, traversedConstructs: [TraversedComponent]? = nil, value: Int64? = nil) {
+            self.additionalFlowInfo = additionalFlowInfo
             self.destinationCategory = destinationCategory
             self.dnatIp = dnatIp
             self.kubernetesMetadata = kubernetesMetadata
@@ -1033,6 +1561,7 @@ extension NetworkFlowMonitor {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case additionalFlowInfo = "additionalFlowInfo"
             case destinationCategory = "destinationCategory"
             case dnatIp = "dnatIp"
             case kubernetesMetadata = "kubernetesMetadata"
@@ -1058,6 +1587,90 @@ extension NetworkFlowMonitor {
             case targetPort = "targetPort"
             case traversedConstructs = "traversedConstructs"
             case value = "value"
+        }
+    }
+
+    public struct Network: AWSDecodableShape {
+        /// The name of the autonomous system that the network belongs to.
+        public let asName: String?
+        /// The autonomous system number (ASN) of the autonomous system that the network belongs to.
+        public let asNumber: Int64?
+
+        @inlinable
+        public init(asName: String? = nil, asNumber: Int64? = nil) {
+            self.asName = asName
+            self.asNumber = asNumber
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case asName = "asName"
+            case asNumber = "asNumber"
+        }
+    }
+
+    public struct PerformanceMonitorSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the performance monitor.
+        public let monitorArn: String
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The status of a performance monitor. The status can be one of the following    PENDING: The performance monitor is in the process of being created.    ACTIVE: The performance monitor is active.    INACTIVE: The performance monitor is inactive.    ERROR: The performance monitor can't be created or updated.    DELETING: The performance monitor is in the process of being deleted.
+        public let monitorStatus: MonitorStatus
+        /// The type of resource that you monitor determines the type of the performance monitor.
+        public let monitorType: PerformanceMonitorType
+        /// The resources that the performance monitor tracks network performance for.
+        public let targets: [PerformanceMonitorTarget]?
+
+        @inlinable
+        public init(monitorArn: String, monitorName: String, monitorStatus: MonitorStatus, monitorType: PerformanceMonitorType, targets: [PerformanceMonitorTarget]? = nil) {
+            self.monitorArn = monitorArn
+            self.monitorName = monitorName
+            self.monitorStatus = monitorStatus
+            self.monitorType = monitorType
+            self.targets = targets
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case monitorArn = "monitorArn"
+            case monitorName = "monitorName"
+            case monitorStatus = "monitorStatus"
+            case monitorType = "monitorType"
+            case targets = "targets"
+        }
+    }
+
+    public struct PerformanceMonitorTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the resource that you want Network Flow Monitor to track network performance for.
+        public let identifier: String
+        /// The type of the resource that you want Network Flow Monitor to track network performance for. Specify AWS::EC2::VPC.
+        public let type: PerformanceMonitorTargetType
+
+        @inlinable
+        public init(identifier: String, type: PerformanceMonitorTargetType) {
+            self.identifier = identifier
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identifier = "identifier"
+            case type = "type"
+        }
+    }
+
+    public struct QueryField: AWSDecodableShape {
+        /// The name of the column.
+        public let name: String
+        /// The data type of the values in the column.
+        public let type: String
+
+        @inlinable
+        public init(name: String, type: String) {
+            self.name = name
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case type = "type"
         }
     }
 
@@ -1136,6 +1749,73 @@ extension NetworkFlowMonitor {
     }
 
     public struct StartQueryMonitorTopContributorsOutput: AWSDecodableShape {
+        /// The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.
+        public let queryId: String
+
+        @inlinable
+        public init(queryId: String) {
+            self.queryId = queryId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queryId = "queryId"
+        }
+    }
+
+    public struct StartQueryPerformanceMonitorInput: AWSEncodableShape {
+        /// The timestamp that is the date and time end of the period that you want to retrieve results for with your query.
+        public let endTime: Date
+        /// The filters for the query, to return a subset of the top paths. For a TOP_PATHS query, you can filter on the following fields:    local_az_id: The Availability Zone ID of the local end of a path    remote_az_id: The Availability Zone ID of the remote end of a path    impact_level: The impact level of a path   When you filter on impact_level, Network Flow Monitor compares the filter with the most severe impact level for the path over the time period of the query, and the traffic and round-trip time that Network Flow Monitor returns for each path still cover the full time period. Paths that have no impact data don't match an impact_level filter, including a NOT_EQUALS filter. Network Flow Monitor doesn't filter the subnet pairs within a path by impact level.
+        public let filterParameters: [FilterParameter]?
+        /// The maximum number of top paths that you want the query to return.
+        public let limit: Int?
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The type of query that you want to create. Specify TOP_PATHS to return the top paths for the performance monitor.
+        public let queryType: PerformanceMonitorQueryType
+        /// The timestamp that is the date and time that is the beginning of the period that you want to retrieve results for with your query.
+        public let startTime: Date
+
+        @inlinable
+        public init(endTime: Date, filterParameters: [FilterParameter]? = nil, limit: Int? = nil, monitorName: String, queryType: PerformanceMonitorQueryType, startTime: Date) {
+            self.endTime = endTime
+            self.filterParameters = filterParameters
+            self.limit = limit
+            self.monitorName = monitorName
+            self.queryType = queryType
+            self.startTime = startTime
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.endTime, forKey: .endTime)
+            try container.encodeIfPresent(self.filterParameters, forKey: .filterParameters)
+            try container.encodeIfPresent(self.limit, forKey: .limit)
+            request.encodePath(self.monitorName, key: "monitorName")
+            try container.encode(self.queryType, forKey: .queryType)
+            try container.encode(self.startTime, forKey: .startTime)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.filterParameters, name: "filterParameters", parent: name, max: 10)
+            try self.validate(self.limit, name: "limit", parent: name, max: 500)
+            try self.validate(self.limit, name: "limit", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, max: 255)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endTime = "endTime"
+            case filterParameters = "filterParameters"
+            case limit = "limit"
+            case queryType = "queryType"
+            case startTime = "startTime"
+        }
+    }
+
+    public struct StartQueryPerformanceMonitorOutput: AWSDecodableShape {
         /// The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.
         public let queryId: String
 
@@ -1294,6 +1974,38 @@ extension NetworkFlowMonitor {
     }
 
     public struct StopQueryMonitorTopContributorsOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct StopQueryPerformanceMonitorInput: AWSEncodableShape {
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The identifier for the query. A query ID is an internally-generated identifier for a specific query returned from an API call to start a query.
+        public let queryId: String
+
+        @inlinable
+        public init(monitorName: String, queryId: String) {
+            self.monitorName = monitorName
+            self.queryId = queryId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.monitorName, key: "monitorName")
+            request.encodePath(self.queryId, key: "queryId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.monitorName, name: "monitorName", parent: name, max: 255)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct StopQueryPerformanceMonitorOutput: AWSDecodableShape {
         public init() {}
     }
 
@@ -1588,6 +2300,91 @@ extension NetworkFlowMonitor {
             case monitorStatus = "monitorStatus"
             case remoteResources = "remoteResources"
             case tags = "tags"
+        }
+    }
+
+    public struct UpdatePerformanceMonitorInput: AWSEncodableShape {
+        /// A unique, case-sensitive string of up to 64 ASCII characters that you specify to make an idempotent API request. If the token matches a previous request, the service ignores the request without returning an error. Don't reuse the same client token for other API requests.
+        public let clientToken: String?
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The resources to add to the performance monitor.
+        public let targetsToAdd: [PerformanceMonitorTarget]?
+        /// The resources to remove from the performance monitor.
+        public let targetsToRemove: [PerformanceMonitorTarget]?
+
+        @inlinable
+        public init(clientToken: String? = UpdatePerformanceMonitorInput.idempotencyToken(), monitorName: String, targetsToAdd: [PerformanceMonitorTarget]? = nil, targetsToRemove: [PerformanceMonitorTarget]? = nil) {
+            self.clientToken = clientToken
+            self.monitorName = monitorName
+            self.targetsToAdd = targetsToAdd
+            self.targetsToRemove = targetsToRemove
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            request.encodePath(self.monitorName, key: "monitorName")
+            try container.encodeIfPresent(self.targetsToAdd, forKey: .targetsToAdd)
+            try container.encodeIfPresent(self.targetsToRemove, forKey: .targetsToRemove)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 36)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 36)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+            try self.validate(self.monitorName, name: "monitorName", parent: name, max: 255)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, min: 1)
+            try self.validate(self.monitorName, name: "monitorName", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case targetsToAdd = "targetsToAdd"
+            case targetsToRemove = "targetsToRemove"
+        }
+    }
+
+    public struct UpdatePerformanceMonitorOutput: AWSDecodableShape {
+        /// The date and time when the performance monitor was created.
+        public let createdAt: Date
+        /// The date and time when the performance monitor was last modified.
+        public let modifiedAt: Date
+        /// The Amazon Resource Name (ARN) of the performance monitor.
+        public let monitorArn: String
+        /// The name of the performance monitor.
+        public let monitorName: String
+        /// The status of a performance monitor. The status can be one of the following    PENDING: The performance monitor is in the process of being created.    ACTIVE: The performance monitor is active.    INACTIVE: The performance monitor is inactive.    ERROR: The performance monitor can't be created or updated.    DELETING: The performance monitor is in the process of being deleted.
+        public let monitorStatus: MonitorStatus
+        /// The type of resource that you monitor determines the type of the performance monitor.
+        public let monitorType: PerformanceMonitorType
+        /// The tags for a performance monitor.
+        public let tags: [String: String]?
+        /// The resources that the performance monitor tracks network performance for.
+        public let targets: [PerformanceMonitorTarget]
+
+        @inlinable
+        public init(createdAt: Date, modifiedAt: Date, monitorArn: String, monitorName: String, monitorStatus: MonitorStatus, monitorType: PerformanceMonitorType, tags: [String: String]? = nil, targets: [PerformanceMonitorTarget]) {
+            self.createdAt = createdAt
+            self.modifiedAt = modifiedAt
+            self.monitorArn = monitorArn
+            self.monitorName = monitorName
+            self.monitorStatus = monitorStatus
+            self.monitorType = monitorType
+            self.tags = tags
+            self.targets = targets
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case modifiedAt = "modifiedAt"
+            case monitorArn = "monitorArn"
+            case monitorName = "monitorName"
+            case monitorStatus = "monitorStatus"
+            case monitorType = "monitorType"
+            case tags = "tags"
+            case targets = "targets"
         }
     }
 

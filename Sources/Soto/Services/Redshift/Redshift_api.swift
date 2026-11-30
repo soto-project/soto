@@ -577,6 +577,7 @@ public struct Redshift: AWSService {
     ///   - hsmClientCertificateIdentifier: Specifies the name of the HSM client certificate the Amazon Redshift cluster uses to retrieve the data encryption keys stored in an HSM.
     ///   - hsmConfigurationIdentifier: Specifies the name of the HSM configuration that contains the information the Amazon Redshift cluster can use to retrieve and store keys in an HSM.
     ///   - iamRoles: A list of Identity and Access Management (IAM) roles that can be used by the cluster to access other Amazon Web Services services. You must supply the IAM roles in their Amazon Resource Name (ARN) format.  The maximum number of IAM roles that you can associate is subject to a quota. For more information, go to Quotas and limits in the Amazon Redshift Cluster Management Guide.
+    ///   - identityConfiguration: The identity configuration for the cluster.
     ///   - ipAddressType: The IP address types that the cluster supports. Possible values are ipv4 and dualstack.
     ///   - kmsKeyId: The Key Management Service (KMS) key ID of the encryption key that you want to use to encrypt data in the cluster.
     ///   - loadSampleData: A flag that specifies whether to load sample data once the cluster is created.
@@ -621,6 +622,7 @@ public struct Redshift: AWSService {
         hsmClientCertificateIdentifier: String? = nil,
         hsmConfigurationIdentifier: String? = nil,
         iamRoles: [String]? = nil,
+        identityConfiguration: IdentityConfiguration? = nil,
         ipAddressType: String? = nil,
         kmsKeyId: String? = nil,
         loadSampleData: String? = nil,
@@ -665,6 +667,7 @@ public struct Redshift: AWSService {
             hsmClientCertificateIdentifier: hsmClientCertificateIdentifier, 
             hsmConfigurationIdentifier: hsmConfigurationIdentifier, 
             iamRoles: iamRoles, 
+            identityConfiguration: identityConfiguration, 
             ipAddressType: ipAddressType, 
             kmsKeyId: kmsKeyId, 
             loadSampleData: loadSampleData, 
@@ -2139,7 +2142,7 @@ public struct Redshift: AWSService {
         return try await self.deregisterNamespace(input, logger: logger)
     }
 
-    /// Returns a list of attributes attached to an account
+    /// Returns the attributes and account-level settings of your Amazon Redshift account, grouped by functional area.
     @Sendable
     @inlinable
     public func describeAccountAttributes(_ input: DescribeAccountAttributesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> AccountAttributeList {
@@ -2152,7 +2155,7 @@ public struct Redshift: AWSService {
             logger: logger
         )
     }
-    /// Returns a list of attributes attached to an account
+    /// Returns the attributes and account-level settings of your Amazon Redshift account, grouped by functional area.
     ///
     /// Parameters:
     ///   - attributeNames: A list of attribute names.
@@ -4285,6 +4288,35 @@ public struct Redshift: AWSService {
         return try await self.listRecommendations(input, logger: logger)
     }
 
+    /// Modifies the account-level settings for Amazon Redshift in the current Amazon Web Services Region. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.
+    @Sendable
+    @inlinable
+    public func modifyAccountAttributes(_ input: ModifyAccountAttributesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyAccountAttributesResult {
+        try await self.client.execute(
+            operation: "ModifyAccountAttributes", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Modifies the account-level settings for Amazon Redshift in the current Amazon Web Services Region. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.
+    ///
+    /// Parameters:
+    ///   - identityConfiguration: The identity configuration to apply to the account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func modifyAccountAttributes(
+        identityConfiguration: AccountIdentityConfiguration? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ModifyAccountAttributesResult {
+        let input = ModifyAccountAttributesMessage(
+            identityConfiguration: identityConfiguration
+        )
+        return try await self.modifyAccountAttributes(input, logger: logger)
+    }
+
     /// This operation is retired. Calling this operation does not change AQUA configuration. Amazon Redshift automatically determines whether to use AQUA (Advanced Query Accelerator).
     @Sendable
     @inlinable
@@ -4386,13 +4418,14 @@ public struct Redshift: AWSService {
     ///   - extraComputeForAutomaticOptimization: If true, allocates additional compute resources for running automatic optimization operations. Default: false
     ///   - hsmClientCertificateIdentifier: Specifies the name of the HSM client certificate the Amazon Redshift cluster uses to retrieve the data encryption keys stored in an HSM.
     ///   - hsmConfigurationIdentifier: Specifies the name of the HSM configuration that contains the information the Amazon Redshift cluster can use to retrieve and store keys in an HSM.
+    ///   - identityConfiguration: The identity configuration for the cluster.
     ///   - ipAddressType: The IP address types that the cluster supports. Possible values are ipv4 and dualstack.
     ///   - kmsKeyId: The Key Management Service (KMS) key ID of the encryption key that you want to use to encrypt data in the cluster.
     ///   - maintenanceTrackName: The name for the maintenance track that you want to assign for the cluster. This name change is asynchronous. The new track name stays in the PendingModifiedValues for the cluster until the next maintenance window. When the maintenance track changes, the cluster is switched to the latest cluster release available for the maintenance track. At this point, the maintenance track name is applied.
     ///   - manageMasterPassword: If true, Amazon Redshift uses Secrets Manager to manage this cluster's admin credentials.  You can't use MasterUserPassword if ManageMasterPassword is true.  If ManageMasterPassword is false or not set, Amazon Redshift uses  MasterUserPassword for the admin user account's password.
     ///   - manualSnapshotRetentionPeriod: The default for number of days that a newly created manual snapshot is retained. If the value is -1, the manual snapshot is retained indefinitely. This value doesn't retroactively change the retention periods of existing manual snapshots. The value must be either -1 or an integer between 1 and 3,653. The default value is -1.
     ///   - masterPasswordSecretKmsKeyId: The ID of the Key Management Service (KMS) key used to encrypt and store the cluster's admin credentials secret.  You can only use this parameter if ManageMasterPassword is true.
-    ///   - masterUserPassword: The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the MasterUserPassword element exists in the PendingModifiedValues element of the operation response.  You can't use MasterUserPassword if ManageMasterPassword is true.  Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.  Default: Uses existing setting. Constraints:   Must be between 8 and 64 characters in length.   Must contain at least one uppercase letter.   Must contain at least one lowercase letter.   Must contain one number.   Can be any printable ASCII character (ASCII code 33-126) except ' (single quote), " (double quote), \, /, or @.
+    ///   - masterUserPassword: The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the MasterUserPassword element exists in the PendingModifiedValues element of the operation response.  You can't use MasterUserPassword if ManageMasterPassword is true. If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.  Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.  Default: Uses existing setting. Constraints:   Must be between 8 and 64 characters in length.   Must contain at least one uppercase letter.   Must contain at least one lowercase letter.   Must contain one number.   Can be any printable ASCII character (ASCII code 33-126) except ' (single quote), " (double quote), \, /, or @.
     ///   - multiAZ: If true and the cluster is currently only deployed in a single Availability Zone, the cluster will be modified to be deployed in two Availability Zones.
     ///   - newClusterIdentifier: The new identifier for the cluster. Constraints:   Must contain from 1 to 63 alphanumeric characters or hyphens.   Alphabetic characters must be lowercase.   First character must be a letter.   Cannot end with a hyphen or contain two consecutive hyphens.   Must be unique for all clusters within an Amazon Web Services account.   Example: examplecluster
     ///   - nodeType: The new node type of the cluster. If you specify a new node type, you must also specify the number of nodes parameter.
@@ -4419,6 +4452,7 @@ public struct Redshift: AWSService {
         extraComputeForAutomaticOptimization: Bool? = nil,
         hsmClientCertificateIdentifier: String? = nil,
         hsmConfigurationIdentifier: String? = nil,
+        identityConfiguration: IdentityConfiguration? = nil,
         ipAddressType: String? = nil,
         kmsKeyId: String? = nil,
         maintenanceTrackName: String? = nil,
@@ -4452,6 +4486,7 @@ public struct Redshift: AWSService {
             extraComputeForAutomaticOptimization: extraComputeForAutomaticOptimization, 
             hsmClientCertificateIdentifier: hsmClientCertificateIdentifier, 
             hsmConfigurationIdentifier: hsmConfigurationIdentifier, 
+            identityConfiguration: identityConfiguration, 
             ipAddressType: ipAddressType, 
             kmsKeyId: kmsKeyId, 
             maintenanceTrackName: maintenanceTrackName, 
@@ -5466,6 +5501,7 @@ public struct Redshift: AWSService {
     ///   - hsmClientCertificateIdentifier: Specifies the name of the HSM client certificate the Amazon Redshift cluster uses to retrieve the data encryption keys stored in an HSM.
     ///   - hsmConfigurationIdentifier: Specifies the name of the HSM configuration that contains the information the Amazon Redshift cluster can use to retrieve and store keys in an HSM.
     ///   - iamRoles: A list of Identity and Access Management (IAM) roles that can be used by the cluster to access other Amazon Web Services services. You must supply the IAM roles in their Amazon Resource Name (ARN) format.  The maximum number of IAM roles that you can associate is subject to a quota. For more information, go to Quotas and limits in the Amazon Redshift Cluster Management Guide.
+    ///   - identityConfiguration: The identity configuration for the restored cluster.
     ///   - ipAddressType: The IP address type for the cluster. Possible values are ipv4 and dualstack.
     ///   - kmsKeyId: The Key Management Service (KMS) key ID of the encryption key that encrypts data in the cluster  restored from a shared snapshot. You can also provide  the key ID when you restore from an unencrypted snapshot to an encrypted cluster in  the same account. Additionally, you can specify a new KMS key ID when you restore from an encrypted  snapshot in the same account in order to change it. In that case, the restored cluster is encrypted  with the new KMS key ID.
     ///   - maintenanceTrackName: The name of the maintenance track for the restored cluster. When you take a snapshot, the snapshot inherits the MaintenanceTrack value from the cluster. The snapshot might be on a different track than the cluster that was the source for the snapshot. For example, suppose that you take a snapshot of a cluster that is on the current track and then change the cluster to be on the trailing track. In this case, the snapshot and the source cluster are on different tracks.
@@ -5508,6 +5544,7 @@ public struct Redshift: AWSService {
         hsmClientCertificateIdentifier: String? = nil,
         hsmConfigurationIdentifier: String? = nil,
         iamRoles: [String]? = nil,
+        identityConfiguration: IdentityConfiguration? = nil,
         ipAddressType: String? = nil,
         kmsKeyId: String? = nil,
         maintenanceTrackName: String? = nil,
@@ -5550,6 +5587,7 @@ public struct Redshift: AWSService {
             hsmClientCertificateIdentifier: hsmClientCertificateIdentifier, 
             hsmConfigurationIdentifier: hsmConfigurationIdentifier, 
             iamRoles: iamRoles, 
+            identityConfiguration: identityConfiguration, 
             ipAddressType: ipAddressType, 
             kmsKeyId: kmsKeyId, 
             maintenanceTrackName: maintenanceTrackName, 
@@ -5860,7 +5898,7 @@ public struct Redshift: AWSService {
 extension Redshift {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Redshift, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

@@ -35,6 +35,19 @@ extension ObservabilityAdmin {
         public var description: String { return self.rawValue }
     }
 
+    public enum AzureEventHubTier: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case premium = "Premium"
+        case standard = "Standard"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AzureTelemetryType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case flowLogs = "FlowLogs"
+        case metrics = "Metrics"
+        case resourceLogs = "ResourceLogs"
+        public var description: String { return self.rawValue }
+    }
+
     public enum CentralizationFailureReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case destinationAccountNotInOrganization = "DESTINATION_ACCOUNT_NOT_IN_ORGANIZATION"
         case internalServerError = "INTERNAL_SERVER_ERROR"
@@ -42,10 +55,26 @@ extension ObservabilityAdmin {
         public var description: String { return self.rawValue }
     }
 
+    public enum CentralizeWithDataProtection: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ConnectorProvider: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case azure = "AZURE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ContextGraphStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case healthy = "Healthy"
         case provisioning = "Provisioning"
         case unhealthy = "Unhealthy"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DeletionProtection: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case enabled = "ENABLED"
         public var description: String { return self.rawValue }
     }
 
@@ -103,10 +132,13 @@ extension ObservabilityAdmin {
         case albAccess = "ALB_ACCESS_LOGS"
         case albConnection = "ALB_CONNECTION_LOGS"
         case albHealthCheck = "ALB_HEALTH_CHECK_LOGS"
+        case alert = "ALERT_LOGS"
         case application = "APPLICATION_LOGS"
         case connection = "CONNECTION_LOGS"
+        case flow = "FLOW_LOGS"
         case s3ServerAccess = "S3_SERVER_ACCESS_LOGS"
         case securityFinding = "SECURITY_FINDING_LOGS"
+        case tls = "TLS_LOGS"
         case usage = "USAGE_LOGS"
         public var description: String { return self.rawValue }
     }
@@ -136,23 +168,27 @@ extension ObservabilityAdmin {
         case awsBedrockAgentcoreCodeInterpreter = "AWS::BedrockAgentCore::CodeInterpreter"
         case awsBedrockAgentcoreGateway = "AWS::BedrockAgentCore::Gateway"
         case awsBedrockAgentcoreMemory = "AWS::BedrockAgentCore::Memory"
+        case awsBedrockAgentcorePaymentManager = "AWS::BedrockAgentCore::PaymentManager"
         case awsBedrockAgentcoreRuntime = "AWS::BedrockAgentCore::Runtime"
         case awsBedrockAgentcoreWorkloadIdentity = "AWS::BedrockAgentCore::WorkloadIdentity"
         case awsBedrockKnowledgebase = "AWS::Bedrock::KnowledgeBase"
         case awsCloudfrontDistribution = "AWS::CloudFront::Distribution"
         case awsCloudtrail = "AWS::CloudTrail"
+        case awsCloudwatchOmni = "AWS::CloudWatchOmni"
         case awsEc2Instance = "AWS::EC2::Instance"
         case awsEc2Vpc = "AWS::EC2::VPC"
         case awsEksCluster = "AWS::EKS::Cluster"
         case awsElbLoadbalancer = "AWS::ElasticLoadBalancingV2::LoadBalancer"
         case awsLamdbaFunction = "AWS::Lambda::Function"
         case awsMskCluster = "AWS::MSK::Cluster"
+        case awsNetworkFirewallFirewall = "AWS::NetworkFirewall::Firewall"
         case awsOtelEnrichment = "AWS::CloudWatch::OTelEnrichment"
         case awsRoute53ResolverResolverEndpoint = "AWS::Route53Resolver::ResolverEndpoint"
         case awsS3Bucket = "AWS::S3::Bucket"
         case awsSecurityHub = "AWS::SecurityHub::Hub"
         case awsSecurityHubHubv2 = "AWS::SecurityHub::HubV2"
         case awsWafV2WebAcl = "AWS::WAFv2::WebACL"
+        case awsXrayTransactionSearchConfig = "AWS::XRay::TransactionSearchConfig"
         public var description: String { return self.rawValue }
     }
 
@@ -166,6 +202,11 @@ extension ObservabilityAdmin {
     public enum SSEAlgorithm: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case sseKms = "aws:kms"
         case sseS3 = "AES256"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SetupFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case bicep = "BICEP"
         public var description: String { return self.rawValue }
     }
 
@@ -243,15 +284,252 @@ extension ObservabilityAdmin {
     }
 
     public enum TelemetryType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case insights = "Insights"
         case logs = "Logs"
         case metrics = "Metrics"
         case traces = "Traces"
         public var description: String { return self.rawValue }
     }
 
+    public enum ThirdPartyTelemetryEnrichmentStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The enrichment has a problem that prevents it from working as expected. StatusReason describes the problem.
+        case impaired = "Impaired"
+        /// CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.
+        case initializing = "Initializing"
+        /// The enrichment is active. CloudWatch adds resource metadata from the telemetry source to your telemetry.
+        case running = "Running"
+        /// The enrichment is stopped. CloudWatch no longer adds resource metadata from the telemetry source to your telemetry.
+        case stopped = "Stopped"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ThirdPartyTelemetrySource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        ///  AZURE - Microsoft Azure.
+        case azure = "Azure"
+        public var description: String { return self.rawValue }
+    }
+
     public enum WAFLogType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case wafLogs = "WAF_LOGS"
         public var description: String { return self.rawValue }
+    }
+
+    public enum AzureConnectorQuery: AWSEncodableShape, Sendable {
+        /// Lists Azure Event Hubs.
+        case eventHubs(AzureEventHubsQuery)
+        /// Lists Azure management groups.
+        case managementGroups(AzureManagementGroupsQuery)
+        /// Lists the Azure Regions that have resources in scope.
+        case regions(AzureRegionsQuery)
+        /// Lists Azure resources.
+        case resourceIds(AzureResourceIdsQuery)
+        /// Lists the Azure resource types that have resources in scope.
+        case resourceTypes(AzureResourceTypesQuery)
+        /// Lists Azure subscriptions.
+        case subscriptions(AzureSubscriptionsQuery)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .eventHubs(let value):
+                try container.encode(value, forKey: .eventHubs)
+            case .managementGroups(let value):
+                try container.encode(value, forKey: .managementGroups)
+            case .regions(let value):
+                try container.encode(value, forKey: .regions)
+            case .resourceIds(let value):
+                try container.encode(value, forKey: .resourceIds)
+            case .resourceTypes(let value):
+                try container.encode(value, forKey: .resourceTypes)
+            case .subscriptions(let value):
+                try container.encode(value, forKey: .subscriptions)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .eventHubs(let value):
+                try value.validate(name: "\(name).eventHubs")
+            case .managementGroups(let value):
+                try value.validate(name: "\(name).managementGroups")
+            case .regions(let value):
+                try value.validate(name: "\(name).regions")
+            case .resourceIds(let value):
+                try value.validate(name: "\(name).resourceIds")
+            case .resourceTypes(let value):
+                try value.validate(name: "\(name).resourceTypes")
+            case .subscriptions(let value):
+                try value.validate(name: "\(name).subscriptions")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case eventHubs = "EventHubs"
+            case managementGroups = "ManagementGroups"
+            case regions = "Regions"
+            case resourceIds = "ResourceIds"
+            case resourceTypes = "ResourceTypes"
+            case subscriptions = "Subscriptions"
+        }
+    }
+
+    public enum AzureConnectorQueryResults: AWSDecodableShape, Sendable {
+        /// The Azure Event Hubs.
+        case eventHubs([AzureEventHubSummary])
+        /// The Azure management groups.
+        case managementGroups([AzureManagementGroupSummary])
+        /// The Azure Regions.
+        case regions([String])
+        /// The Azure resources.
+        case resourceIds([AzureResourceIdentifierSummary])
+        /// The Azure resource types.
+        case resourceTypes([String])
+        /// The Azure subscriptions.
+        case subscriptions([AzureSubscriptionSummary])
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .eventHubs:
+                let value = try container.decode([AzureEventHubSummary].self, forKey: .eventHubs)
+                self = .eventHubs(value)
+            case .managementGroups:
+                let value = try container.decode([AzureManagementGroupSummary].self, forKey: .managementGroups)
+                self = .managementGroups(value)
+            case .regions:
+                let value = try container.decode([String].self, forKey: .regions)
+                self = .regions(value)
+            case .resourceIds:
+                let value = try container.decode([AzureResourceIdentifierSummary].self, forKey: .resourceIds)
+                self = .resourceIds(value)
+            case .resourceTypes:
+                let value = try container.decode([String].self, forKey: .resourceTypes)
+                self = .resourceTypes(value)
+            case .subscriptions:
+                let value = try container.decode([AzureSubscriptionSummary].self, forKey: .subscriptions)
+                self = .subscriptions(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case eventHubs = "EventHubs"
+            case managementGroups = "ManagementGroups"
+            case regions = "Regions"
+            case resourceIds = "ResourceIds"
+            case resourceTypes = "ResourceTypes"
+            case subscriptions = "Subscriptions"
+        }
+    }
+
+    public enum AzureFlowLogsInfrastructure: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Create one Storage Account in each Azure Region that ingests Flow Logs, in the subscription specified by SubscriptionId.
+        case awsManaged(AzureAwsManagedFlowLogs)
+        /// Use your existing Storage Accounts that already store Flow Logs.
+        case customerManaged(AzureCustomerManagedFlowLogs)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .awsManaged:
+                let value = try container.decode(AzureAwsManagedFlowLogs.self, forKey: .awsManaged)
+                self = .awsManaged(value)
+            case .customerManaged:
+                let value = try container.decode(AzureCustomerManagedFlowLogs.self, forKey: .customerManaged)
+                self = .customerManaged(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .awsManaged(let value):
+                try container.encode(value, forKey: .awsManaged)
+            case .customerManaged(let value):
+                try container.encode(value, forKey: .customerManaged)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .awsManaged(let value):
+                try value.validate(name: "\(name).awsManaged")
+            case .customerManaged(let value):
+                try value.validate(name: "\(name).customerManaged")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsManaged = "AwsManaged"
+            case customerManaged = "CustomerManaged"
+        }
+    }
+
+    public enum AzureSubscriptionScope: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// All subscriptions that Azure role-based access control (Azure RBAC) allows the connector to read. Subscriptions that the connector can read later are included automatically.
+        case all(AllSubscriptions)
+        /// A list of 1–1000 subscription IDs.
+        case ids([String])
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .all:
+                let value = try container.decode(AllSubscriptions.self, forKey: .all)
+                self = .all(value)
+            case .ids:
+                let value = try container.decode([String].self, forKey: .ids)
+                self = .ids(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .all(let value):
+                try container.encode(value, forKey: .all)
+            case .ids(let value):
+                try container.encode(value, forKey: .ids)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .ids(let value):
+                try value.forEach {
+                    try validate($0, name: "ids[]", parent: name, max: 36)
+                    try validate($0, name: "ids[]", parent: name, min: 36)
+                    try validate($0, name: "ids[]", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+                }
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case all = "All"
+            case ids = "Ids"
+        }
     }
 
     // MARK: Shapes
@@ -349,6 +627,587 @@ extension ObservabilityAdmin {
         }
     }
 
+    public struct AllSubscriptions: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct AzureAwsManagedFlowLogs: AWSEncodableShape & AWSDecodableShape {
+        /// The number of days that the created Storage Accounts keep Flow Logs.
+        public let retentionDays: Int
+
+        @inlinable
+        public init(retentionDays: Int) {
+            self.retentionDays = retentionDays
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.retentionDays, name: "retentionDays", parent: name, max: 365)
+            try self.validate(self.retentionDays, name: "retentionDays", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case retentionDays = "RetentionDays"
+        }
+    }
+
+    public struct AzureConnectorConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The application (client) ID of the Azure app registration. The app registration must have a federated identity credential that trusts the Amazon Web Services OpenID Connect (OIDC) issuer for your account.
+        public let clientIdentifier: String
+        /// The ID of the Microsoft Entra ID tenant.
+        public let tenantIdentifier: String
+
+        @inlinable
+        public init(clientIdentifier: String, tenantIdentifier: String) {
+            self.clientIdentifier = clientIdentifier
+            self.tenantIdentifier = tenantIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientIdentifier, name: "clientIdentifier", parent: name, max: 36)
+            try self.validate(self.clientIdentifier, name: "clientIdentifier", parent: name, min: 36)
+            try self.validate(self.clientIdentifier, name: "clientIdentifier", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+            try self.validate(self.tenantIdentifier, name: "tenantIdentifier", parent: name, max: 36)
+            try self.validate(self.tenantIdentifier, name: "tenantIdentifier", parent: name, min: 36)
+            try self.validate(self.tenantIdentifier, name: "tenantIdentifier", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientIdentifier = "ClientIdentifier"
+            case tenantIdentifier = "TenantIdentifier"
+        }
+    }
+
+    public struct AzureCustomerManagedFlowLogs: AWSEncodableShape & AWSDecodableShape {
+        /// The Storage Accounts that store your Flow Logs, listed by Azure Region. Each Region can appear only once, and each Storage Account can appear only once across all Regions.
+        public let storageAccounts: [AzureFlowLogStorageAccountScope]
+
+        @inlinable
+        public init(storageAccounts: [AzureFlowLogStorageAccountScope]) {
+            self.storageAccounts = storageAccounts
+        }
+
+        public func validate(name: String) throws {
+            try self.storageAccounts.forEach {
+                try $0.validate(name: "\(name).storageAccounts[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case storageAccounts = "StorageAccounts"
+        }
+    }
+
+    public struct AzureEventHubConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The number of partitions in each Event Hub. The Standard tier allows 1–32 partitions and the Premium tier allows 1–100. On the Standard tier, you can't change this value after the setup creates the Event Hub.
+        public let partitionCount: Int
+        /// The Event Hubs namespace tier.
+        public let tier: AzureEventHubTier
+
+        @inlinable
+        public init(partitionCount: Int, tier: AzureEventHubTier) {
+            self.partitionCount = partitionCount
+            self.tier = tier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.partitionCount, name: "partitionCount", parent: name, max: 100)
+            try self.validate(self.partitionCount, name: "partitionCount", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case partitionCount = "PartitionCount"
+            case tier = "Tier"
+        }
+    }
+
+    public struct AzureEventHubSummary: AWSDecodableShape {
+        /// The name of the Event Hub.
+        public let eventHubName: String
+        /// The fully qualified host name of the Event Hubs namespace, for example &lt;namespace&gt;.servicebus.windows.net. The suffix differs in sovereign clouds.
+        public let fullyQualifiedNamespace: String
+        /// The name of the Event Hubs namespace that contains the Event Hub.
+        public let namespaceName: String
+        /// The Azure Region of the Event Hub, for example eastus.
+        public let region: String?
+        /// The Azure Resource Manager ID of the Event Hub.
+        public let resourceId: String
+        /// The Azure subscription that contains the Event Hub.
+        public let subscriptionId: String?
+
+        @inlinable
+        public init(eventHubName: String, fullyQualifiedNamespace: String, namespaceName: String, region: String? = nil, resourceId: String, subscriptionId: String? = nil) {
+            self.eventHubName = eventHubName
+            self.fullyQualifiedNamespace = fullyQualifiedNamespace
+            self.namespaceName = namespaceName
+            self.region = region
+            self.resourceId = resourceId
+            self.subscriptionId = subscriptionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case eventHubName = "EventHubName"
+            case fullyQualifiedNamespace = "FullyQualifiedNamespace"
+            case namespaceName = "NamespaceName"
+            case region = "Region"
+            case resourceId = "ResourceId"
+            case subscriptionId = "SubscriptionId"
+        }
+    }
+
+    public struct AzureEventHubsQuery: AWSEncodableShape {
+        /// Limits the results to Event Hubs in this namespace.
+        public let namespaceName: String?
+        /// Limits the results to one Azure Region, for example eastus.
+        public let region: String?
+        /// Limits the query to a management group or to specific subscriptions.
+        public let scope: AzureQueryScope?
+
+        @inlinable
+        public init(namespaceName: String? = nil, region: String? = nil, scope: AzureQueryScope? = nil) {
+            self.namespaceName = namespaceName
+            self.region = region
+            self.scope = scope
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.namespaceName, name: "namespaceName", parent: name, max: 50)
+            try self.validate(self.namespaceName, name: "namespaceName", parent: name, min: 6)
+            try self.validate(self.namespaceName, name: "namespaceName", parent: name, pattern: "^[A-Za-z][A-Za-z0-9-]{4,48}[A-Za-z0-9]$")
+            try self.validate(self.region, name: "region", parent: name, max: 64)
+            try self.validate(self.region, name: "region", parent: name, min: 1)
+            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z0-9]+$")
+            try self.scope?.validate(name: "\(name).scope")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case namespaceName = "NamespaceName"
+            case region = "Region"
+            case scope = "Scope"
+        }
+    }
+
+    public struct AzureFlowLogStorageAccountScope: AWSEncodableShape & AWSDecodableShape {
+        /// The Azure Region of the Storage Accounts, for example eastus.
+        public let region: String
+        /// The Azure Resource Manager IDs of the Storage Accounts.
+        public let storageAccountIds: [String]
+
+        @inlinable
+        public init(region: String, storageAccountIds: [String]) {
+            self.region = region
+            self.storageAccountIds = storageAccountIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.region, name: "region", parent: name, max: 64)
+            try self.validate(self.region, name: "region", parent: name, min: 1)
+            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z0-9]+$")
+            try self.storageAccountIds.forEach {
+                try validate($0, name: "storageAccountIds[]", parent: name, max: 1024)
+                try validate($0, name: "storageAccountIds[]", parent: name, min: 1)
+                try validate($0, name: "storageAccountIds[]", parent: name, pattern: "^/[sS][uU][bB][sS][cC][rR][iI][pP][tT][iI][oO][nN][sS]/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/[rR][eE][sS][oO][uU][rR][cC][eE][gG][rR][oO][uU][pP][sS]/[^/${}'\"`\\\\<>%&?#\\s\\u0000-\\u001F\\u007F]+/[pP][rR][oO][vV][iI][dD][eE][rR][sS]/[mM][iI][cC][rR][oO][sS][oO][fF][tT]\\.[sS][tT][oO][rR][aA][gG][eE]/[sS][tT][oO][rR][aA][gG][eE][aA][cC][cC][oO][uU][nN][tT][sS]/[a-z0-9]{3,24}$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case region = "Region"
+            case storageAccountIds = "StorageAccountIds"
+        }
+    }
+
+    public struct AzureInfrastructure: AWSEncodableShape & AWSDecodableShape {
+        /// The Event Hubs configuration. Specify exactly one entry, which applies to the Event Hubs in every Azure Region. This value applies only if an AzureScopeItem collects ResourceLogs. If you omit it, the setup uses default settings.
+        public let eventHubs: [AzureEventHubConfiguration]?
+        /// The location of your Flow Logs. You must specify this value if an AzureScopeItem collects FlowLogs, and you can specify it only in that case.
+        public let flowLogs: AzureFlowLogsInfrastructure?
+        /// The Azure subscription in which the setup creates the Event Hubs namespaces and, for AwsManaged Flow Logs, the Storage Accounts. You must specify this value if an AzureScopeItem collects ResourceLogs, or if you specify EventHubs or AwsManaged Flow Logs.
+        public let subscriptionId: String?
+
+        @inlinable
+        public init(eventHubs: [AzureEventHubConfiguration]? = nil, flowLogs: AzureFlowLogsInfrastructure? = nil, subscriptionId: String? = nil) {
+            self.eventHubs = eventHubs
+            self.flowLogs = flowLogs
+            self.subscriptionId = subscriptionId
+        }
+
+        public func validate(name: String) throws {
+            try self.eventHubs?.forEach {
+                try $0.validate(name: "\(name).eventHubs[]")
+            }
+            try self.flowLogs?.validate(name: "\(name).flowLogs")
+            try self.validate(self.subscriptionId, name: "subscriptionId", parent: name, max: 36)
+            try self.validate(self.subscriptionId, name: "subscriptionId", parent: name, min: 36)
+            try self.validate(self.subscriptionId, name: "subscriptionId", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case eventHubs = "EventHubs"
+            case flowLogs = "FlowLogs"
+            case subscriptionId = "SubscriptionId"
+        }
+    }
+
+    public struct AzureManagementGroupSummary: AWSDecodableShape {
+        /// The display name of the management group.
+        public let displayName: String?
+        /// The ID of the management group.
+        public let id: String
+        /// The name of the management group.
+        public let name: String?
+
+        @inlinable
+        public init(displayName: String? = nil, id: String, name: String? = nil) {
+            self.displayName = displayName
+            self.id = id
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case displayName = "DisplayName"
+            case id = "Id"
+            case name = "Name"
+        }
+    }
+
+    public struct AzureManagementGroupsQuery: AWSEncodableShape {
+        /// Lists the management groups under this management group. If you omit this value, the query starts at the tenant root group.
+        public let parentManagementGroupId: String?
+
+        @inlinable
+        public init(parentManagementGroupId: String? = nil) {
+            self.parentManagementGroupId = parentManagementGroupId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.parentManagementGroupId, name: "parentManagementGroupId", parent: name, max: 90)
+            try self.validate(self.parentManagementGroupId, name: "parentManagementGroupId", parent: name, min: 1)
+            try self.validate(self.parentManagementGroupId, name: "parentManagementGroupId", parent: name, pattern: "^[-\\w._()]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case parentManagementGroupId = "ParentManagementGroupId"
+        }
+    }
+
+    public struct AzureQueryScope: AWSEncodableShape {
+        /// Limits the query to resources under this management group.
+        public let managementGroupId: String?
+        /// Limits the query to these subscriptions. You can specify 1–1000 subscriptions.
+        public let subscriptionIds: [String]?
+
+        @inlinable
+        public init(managementGroupId: String? = nil, subscriptionIds: [String]? = nil) {
+            self.managementGroupId = managementGroupId
+            self.subscriptionIds = subscriptionIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.managementGroupId, name: "managementGroupId", parent: name, max: 90)
+            try self.validate(self.managementGroupId, name: "managementGroupId", parent: name, min: 1)
+            try self.validate(self.managementGroupId, name: "managementGroupId", parent: name, pattern: "^[-\\w._()]+$")
+            try self.subscriptionIds?.forEach {
+                try validate($0, name: "subscriptionIds[]", parent: name, max: 36)
+                try validate($0, name: "subscriptionIds[]", parent: name, min: 36)
+                try validate($0, name: "subscriptionIds[]", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managementGroupId = "ManagementGroupId"
+            case subscriptionIds = "SubscriptionIds"
+        }
+    }
+
+    public struct AzureRegionsQuery: AWSEncodableShape {
+        /// Limits the query to a management group or to specific subscriptions.
+        public let scope: AzureQueryScope?
+
+        @inlinable
+        public init(scope: AzureQueryScope? = nil) {
+            self.scope = scope
+        }
+
+        public func validate(name: String) throws {
+            try self.scope?.validate(name: "\(name).scope")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scope = "Scope"
+        }
+    }
+
+    public struct AzureResourceIdScope: AWSEncodableShape & AWSDecodableShape {
+        /// The Azure Region of the resources, for example eastus. Required because an Azure resource ID doesn't include the Region.
+        public let region: String
+        /// The Azure Resource Manager IDs of the resources.
+        public let resourceIds: [String]
+
+        @inlinable
+        public init(region: String, resourceIds: [String]) {
+            self.region = region
+            self.resourceIds = resourceIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.region, name: "region", parent: name, max: 64)
+            try self.validate(self.region, name: "region", parent: name, min: 1)
+            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z0-9]+$")
+            try self.resourceIds.forEach {
+                try validate($0, name: "resourceIds[]", parent: name, max: 1024)
+                try validate($0, name: "resourceIds[]", parent: name, min: 1)
+                try validate($0, name: "resourceIds[]", parent: name, pattern: "^/[sS][uU][bB][sS][cC][rR][iI][pP][tT][iI][oO][nN][sS]/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(/[rR][eE][sS][oO][uU][rR][cC][eE][gG][rR][oO][uU][pP][sS]/[^/${}'\"`\\\\<>%&?#\\s\\u0000-\\u001F\\u007F]+)?/[pP][rR][oO][vV][iI][dD][eE][rR][sS]/[A-Za-z0-9.]+/[^/${}'\"`\\\\<>%&?#\\s\\u0000-\\u001F\\u007F]+(/[^/${}'\"`\\\\<>%&?#\\s\\u0000-\\u001F\\u007F]+)*$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case region = "Region"
+            case resourceIds = "ResourceIds"
+        }
+    }
+
+    public struct AzureResourceIdentifierSummary: AWSDecodableShape {
+        /// The Azure Region of the resource, for example eastus.
+        public let region: String?
+        /// The Azure Resource Manager ID of the resource.
+        public let resourceId: String
+        /// The Azure resource type, for example Microsoft.Compute/virtualMachines.
+        public let resourceType: String?
+        /// The Azure subscription that contains the resource.
+        public let subscriptionId: String?
+        /// The tags on the resource. Absent if the resource has no tags.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(region: String? = nil, resourceId: String, resourceType: String? = nil, subscriptionId: String? = nil, tags: [String: String]? = nil) {
+            self.region = region
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+            self.subscriptionId = subscriptionId
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case region = "Region"
+            case resourceId = "ResourceId"
+            case resourceType = "ResourceType"
+            case subscriptionId = "SubscriptionId"
+            case tags = "Tags"
+        }
+    }
+
+    public struct AzureResourceIdsQuery: AWSEncodableShape {
+        /// Limits the results to one Azure Region, for example eastus.
+        public let region: String?
+        /// Limits the results to one Azure resource type, for example Microsoft.Compute/virtualMachines.
+        public let resourceType: String?
+        /// Limits the query to a management group or to specific subscriptions.
+        public let scope: AzureQueryScope?
+        /// Limits the results to resources that have these tags. A resource must match the filters for all tag keys, and any of the values for each key. The service matches tag keys and values case-insensitively, as Azure does.
+        public let tagFilters: [TagFilter]?
+
+        @inlinable
+        public init(region: String? = nil, resourceType: String? = nil, scope: AzureQueryScope? = nil, tagFilters: [TagFilter]? = nil) {
+            self.region = region
+            self.resourceType = resourceType
+            self.scope = scope
+            self.tagFilters = tagFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.region, name: "region", parent: name, max: 64)
+            try self.validate(self.region, name: "region", parent: name, min: 1)
+            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.resourceType, name: "resourceType", parent: name, max: 256)
+            try self.validate(self.resourceType, name: "resourceType", parent: name, min: 1)
+            try self.validate(self.resourceType, name: "resourceType", parent: name, pattern: "^[A-Za-z0-9]+\\.[A-Za-z0-9]+/[A-Za-z0-9/]+$")
+            try self.scope?.validate(name: "\(name).scope")
+            try self.tagFilters?.forEach {
+                try $0.validate(name: "\(name).tagFilters[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case region = "Region"
+            case resourceType = "ResourceType"
+            case scope = "Scope"
+            case tagFilters = "TagFilters"
+        }
+    }
+
+    public struct AzureResourceTypesQuery: AWSEncodableShape {
+        /// Limits the query to a management group or to specific subscriptions.
+        public let scope: AzureQueryScope?
+
+        @inlinable
+        public init(scope: AzureQueryScope? = nil) {
+            self.scope = scope
+        }
+
+        public func validate(name: String) throws {
+            try self.scope?.validate(name: "\(name).scope")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scope = "Scope"
+        }
+    }
+
+    public struct AzureScope: AWSEncodableShape & AWSDecodableShape {
+        /// The Azure Regions to find resources in. Required when you use Subscriptions and ResourceTypes.
+        public let regions: [String]?
+        /// Specific Azure resources, listed by Azure Region.
+        public let resources: [AzureResourceIdScope]?
+        /// The Azure resource types to find. Required when you use Subscriptions and Regions.
+        public let resourceTypes: [String]?
+        /// The subscriptions to find resources in: all subscriptions that the connector can read, or a list of subscriptions. Required when you use Regions and ResourceTypes.
+        public let subscriptions: AzureSubscriptionScope?
+        /// Limits the resources found by Subscriptions, Regions, and ResourceTypes to those that have these tags. You can specify up to 50 filters.
+        public let tagFilters: [TagFilter]?
+
+        @inlinable
+        public init(regions: [String]? = nil, resources: [AzureResourceIdScope]? = nil, resourceTypes: [String]? = nil, subscriptions: AzureSubscriptionScope? = nil, tagFilters: [TagFilter]? = nil) {
+            self.regions = regions
+            self.resources = resources
+            self.resourceTypes = resourceTypes
+            self.subscriptions = subscriptions
+            self.tagFilters = tagFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.regions?.forEach {
+                try validate($0, name: "regions[]", parent: name, max: 64)
+                try validate($0, name: "regions[]", parent: name, min: 1)
+                try validate($0, name: "regions[]", parent: name, pattern: "^[a-z0-9]+$")
+            }
+            try self.resources?.forEach {
+                try $0.validate(name: "\(name).resources[]")
+            }
+            try self.resourceTypes?.forEach {
+                try validate($0, name: "resourceTypes[]", parent: name, max: 256)
+                try validate($0, name: "resourceTypes[]", parent: name, min: 1)
+                try validate($0, name: "resourceTypes[]", parent: name, pattern: "^[A-Za-z0-9]+\\.[A-Za-z0-9]+/[A-Za-z0-9/]+$")
+            }
+            try self.subscriptions?.validate(name: "\(name).subscriptions")
+            try self.tagFilters?.forEach {
+                try $0.validate(name: "\(name).tagFilters[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case regions = "Regions"
+            case resources = "Resources"
+            case resourceTypes = "ResourceTypes"
+            case subscriptions = "Subscriptions"
+            case tagFilters = "TagFilters"
+        }
+    }
+
+    public struct AzureScopeItem: AWSEncodableShape & AWSDecodableShape {
+        /// The Azure resources to collect telemetry from.
+        public let scope: AzureScope
+        /// The telemetry types to collect.
+        public let telemetryTypes: [AzureTelemetryType]
+
+        @inlinable
+        public init(scope: AzureScope, telemetryTypes: [AzureTelemetryType]) {
+            self.scope = scope
+            self.telemetryTypes = telemetryTypes
+        }
+
+        public func validate(name: String) throws {
+            try self.scope.validate(name: "\(name).scope")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scope = "Scope"
+            case telemetryTypes = "TelemetryTypes"
+        }
+    }
+
+    public struct AzureSubscriptionSummary: AWSDecodableShape {
+        /// The display name of the subscription.
+        public let displayName: String?
+        /// The ID of the management group that contains the subscription.
+        public let managementGroupId: String?
+        /// The state of the subscription in Azure, for example Enabled.
+        public let state: String?
+        /// The ID of the subscription.
+        public let subscriptionId: String
+
+        @inlinable
+        public init(displayName: String? = nil, managementGroupId: String? = nil, state: String? = nil, subscriptionId: String) {
+            self.displayName = displayName
+            self.managementGroupId = managementGroupId
+            self.state = state
+            self.subscriptionId = subscriptionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case displayName = "DisplayName"
+            case managementGroupId = "ManagementGroupId"
+            case state = "State"
+            case subscriptionId = "SubscriptionId"
+        }
+    }
+
+    public struct AzureSubscriptionsQuery: AWSEncodableShape {
+        /// Limits the results to subscriptions under this management group.
+        public let managementGroupId: String?
+
+        @inlinable
+        public init(managementGroupId: String? = nil) {
+            self.managementGroupId = managementGroupId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.managementGroupId, name: "managementGroupId", parent: name, max: 90)
+            try self.validate(self.managementGroupId, name: "managementGroupId", parent: name, min: 1)
+            try self.validate(self.managementGroupId, name: "managementGroupId", parent: name, pattern: "^[-\\w._()]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managementGroupId = "ManagementGroupId"
+        }
+    }
+
+    public struct AzureTelemetrySourceConfigurationInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Config connector for the Microsoft Azure tenant to collect resource metadata from.
+        public let awsConfigConnectorArn: String
+
+        @inlinable
+        public init(awsConfigConnectorArn: String) {
+            self.awsConfigConnectorArn = awsConfigConnectorArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsConfigConnectorArn, name: "awsConfigConnectorArn", parent: name, max: 2048)
+            try self.validate(self.awsConfigConnectorArn, name: "awsConfigConnectorArn", parent: name, min: 20)
+            try self.validate(self.awsConfigConnectorArn, name: "awsConfigConnectorArn", parent: name, pattern: "^arn:aws(-[a-z]+)*:config:[a-z0-9\\-]+:[0-9]{12}:connector/[^\\r\\n]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsConfigConnectorArn = "AwsConfigConnectorArn"
+        }
+    }
+
+    public struct AzureTelemetrySourceConfigurationOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Config connector that the enrichment uses.
+        public let awsConfigConnectorArn: String?
+        /// The Amazon Resource Name (ARN) of the service-linked configuration recorder that CloudWatch created in your account for the enrichment.
+        public let serviceLinkedRecorderArn: String?
+
+        @inlinable
+        public init(awsConfigConnectorArn: String? = nil, serviceLinkedRecorderArn: String? = nil) {
+            self.awsConfigConnectorArn = awsConfigConnectorArn
+            self.serviceLinkedRecorderArn = serviceLinkedRecorderArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsConfigConnectorArn = "AwsConfigConnectorArn"
+            case serviceLinkedRecorderArn = "ServiceLinkedRecorderArn"
+        }
+    }
+
     public struct CentralizationRule: AWSEncodableShape & AWSDecodableShape {
         /// Configuration determining where the telemetry data should be centralized, backed up, as well as encryption configuration for the primary and backup destinations.
         public let destination: CentralizationRuleDestination
@@ -379,14 +1238,17 @@ extension ObservabilityAdmin {
         public let destinationLogsConfiguration: DestinationLogsConfiguration?
         /// Metric specific configuration for centralization destination metrics.
         public let destinationMetricsConfiguration: DestinationMetricsConfiguration?
+        /// Profile-specific configuration for centralization destination profiles.
+        public let destinationProfilesConfiguration: DestinationProfilesConfiguration?
         /// The primary destination region to which telemetry data should be centralized.
         public let region: String
 
         @inlinable
-        public init(account: String? = nil, destinationLogsConfiguration: DestinationLogsConfiguration? = nil, destinationMetricsConfiguration: DestinationMetricsConfiguration? = nil, region: String) {
+        public init(account: String? = nil, destinationLogsConfiguration: DestinationLogsConfiguration? = nil, destinationMetricsConfiguration: DestinationMetricsConfiguration? = nil, destinationProfilesConfiguration: DestinationProfilesConfiguration? = nil, region: String) {
             self.account = account
             self.destinationLogsConfiguration = destinationLogsConfiguration
             self.destinationMetricsConfiguration = destinationMetricsConfiguration
+            self.destinationProfilesConfiguration = destinationProfilesConfiguration
             self.region = region
         }
 
@@ -396,6 +1258,7 @@ extension ObservabilityAdmin {
             try self.validate(self.account, name: "account", parent: name, pattern: "^[0-9]{12}$")
             try self.destinationLogsConfiguration?.validate(name: "\(name).destinationLogsConfiguration")
             try self.destinationMetricsConfiguration?.validate(name: "\(name).destinationMetricsConfiguration")
+            try self.destinationProfilesConfiguration?.validate(name: "\(name).destinationProfilesConfiguration")
             try self.validate(self.region, name: "region", parent: name, min: 1)
         }
 
@@ -403,6 +1266,7 @@ extension ObservabilityAdmin {
             case account = "Account"
             case destinationLogsConfiguration = "DestinationLogsConfiguration"
             case destinationMetricsConfiguration = "DestinationMetricsConfiguration"
+            case destinationProfilesConfiguration = "DestinationProfilesConfiguration"
             case region = "Region"
         }
     }
@@ -418,14 +1282,17 @@ extension ObservabilityAdmin {
         public let sourceLogsConfiguration: SourceLogsConfiguration?
         /// Metric specific configuration for centralization source metrics.
         public let sourceMetricsConfiguration: SourceMetricsConfiguration?
+        /// Profile-specific configuration for centralization source profiles.
+        public let sourceProfilesConfiguration: SourceProfilesConfiguration?
 
         @inlinable
-        public init(regions: [String], scope: String? = nil, sourceContextGraphConfiguration: SourceContextGraphConfiguration? = nil, sourceLogsConfiguration: SourceLogsConfiguration? = nil, sourceMetricsConfiguration: SourceMetricsConfiguration? = nil) {
+        public init(regions: [String], scope: String? = nil, sourceContextGraphConfiguration: SourceContextGraphConfiguration? = nil, sourceLogsConfiguration: SourceLogsConfiguration? = nil, sourceMetricsConfiguration: SourceMetricsConfiguration? = nil, sourceProfilesConfiguration: SourceProfilesConfiguration? = nil) {
             self.regions = regions
             self.scope = scope
             self.sourceContextGraphConfiguration = sourceContextGraphConfiguration
             self.sourceLogsConfiguration = sourceLogsConfiguration
             self.sourceMetricsConfiguration = sourceMetricsConfiguration
+            self.sourceProfilesConfiguration = sourceProfilesConfiguration
         }
 
         public func validate(name: String) throws {
@@ -437,6 +1304,7 @@ extension ObservabilityAdmin {
             try self.validate(self.scope, name: "scope", parent: name, min: 1)
             try self.sourceLogsConfiguration?.validate(name: "\(name).sourceLogsConfiguration")
             try self.sourceMetricsConfiguration?.validate(name: "\(name).sourceMetricsConfiguration")
+            try self.sourceProfilesConfiguration?.validate(name: "\(name).sourceProfilesConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -445,6 +1313,7 @@ extension ObservabilityAdmin {
             case sourceContextGraphConfiguration = "SourceContextGraphConfiguration"
             case sourceLogsConfiguration = "SourceLogsConfiguration"
             case sourceMetricsConfiguration = "SourceMetricsConfiguration"
+            case sourceProfilesConfiguration = "SourceProfilesConfiguration"
         }
     }
 
@@ -593,6 +1462,66 @@ extension ObservabilityAdmin {
         }
     }
 
+    public struct Connector: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the connector.
+        public let arn: String
+        /// The configuration for connecting to the third-party cloud provider.
+        public let connectorConfiguration: ConnectorConfiguration
+        /// The time when the connector was created, in milliseconds since the Unix epoch.
+        public let createdTimeStamp: Int64?
+        /// The name of the connector.
+        public let name: String?
+        /// The cloud provider that the connector connects to.
+        public let provider: ConnectorProvider
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that CloudWatch assumes to obtain credentials for the third-party cloud provider.
+        public let roleArn: String
+
+        @inlinable
+        public init(arn: String, connectorConfiguration: ConnectorConfiguration, createdTimeStamp: Int64? = nil, name: String? = nil, provider: ConnectorProvider, roleArn: String) {
+            self.arn = arn
+            self.connectorConfiguration = connectorConfiguration
+            self.createdTimeStamp = createdTimeStamp
+            self.name = name
+            self.provider = provider
+            self.roleArn = roleArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case connectorConfiguration = "ConnectorConfiguration"
+            case createdTimeStamp = "CreatedTimeStamp"
+            case name = "Name"
+            case provider = "Provider"
+            case roleArn = "RoleArn"
+        }
+    }
+
+    public struct ConnectorSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the connector.
+        public let arn: String
+        /// The time when the connector was created, in milliseconds since the Unix epoch.
+        public let createdTimeStamp: Int64?
+        /// The name of the connector.
+        public let name: String?
+        /// The cloud provider that the connector connects to.
+        public let provider: ConnectorProvider
+
+        @inlinable
+        public init(arn: String, createdTimeStamp: Int64? = nil, name: String? = nil, provider: ConnectorProvider) {
+            self.arn = arn
+            self.createdTimeStamp = createdTimeStamp
+            self.name = name
+            self.provider = provider
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createdTimeStamp = "CreatedTimeStamp"
+            case name = "Name"
+            case provider = "Provider"
+        }
+    }
+
     public struct CreateCentralizationRuleForOrganizationInput: AWSEncodableShape {
         /// The configuration details for the organization-wide centralization rule, including the source configuration and the destination configuration to centralize telemetry data across the organization.
         public let rule: CentralizationRule
@@ -642,6 +1571,72 @@ extension ObservabilityAdmin {
 
         private enum CodingKeys: String, CodingKey {
             case ruleArn = "RuleArn"
+        }
+    }
+
+    public struct CreateConnectorInput: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same parameters, the service returns the connector from the first request without an error. If you use the same token with different parameters, including different tags, the service returns a ValidationException. This operation is idempotent when you use the same token and parameters.
+        public let clientToken: String?
+        /// The configuration for connecting to the third-party cloud provider.
+        public let connectorConfiguration: ConnectorConfiguration
+        /// The name of the connector. The name must be unique in the account and Region (case-sensitive). If another connector already uses the name, the request fails with a ConflictException. The name can contain letters, digits, hyphens (-), underscores (_) and periods (.), and must start with a letter.
+        public let name: String
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that CloudWatch assumes to get credentials for the third-party cloud provider. The role must trust the Amazon CloudWatch Observability Admin service principal, observabilityadmin.amazonaws.com. The role must also allow sts:GetWebIdentityToken for the provider's token exchange audience.
+        public let roleArn: String
+        /// The tags that you want to apply to the connector.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(clientToken: String? = nil, connectorConfiguration: ConnectorConfiguration, name: String, roleArn: String, tags: [String: String]? = nil) {
+            self.clientToken = clientToken
+            self.connectorConfiguration = connectorConfiguration
+            self.name = name
+            self.roleArn = roleArn
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.connectorConfiguration.validate(name: "\(name).connectorConfiguration")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9\\-_.]*$")
+            try self.validate(self.roleArn, name: "roleArn", parent: name, max: 1011)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case connectorConfiguration = "ConnectorConfiguration"
+            case name = "Name"
+            case roleArn = "RoleArn"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateConnectorOutput: AWSDecodableShape {
+        /// The connector that this request created.
+        public let connector: Connector
+
+        @inlinable
+        public init(connector: Connector) {
+            self.connector = connector
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connector = "Connector"
         }
     }
 
@@ -975,6 +1970,30 @@ extension ObservabilityAdmin {
         }
     }
 
+    public struct DeleteConnectorInput: AWSEncodableShape {
+        /// The connector to delete. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+        public let connectorIdentifier: String
+
+        @inlinable
+        public init(connectorIdentifier: String) {
+            self.connectorIdentifier = connectorIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, max: 1011)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, min: 1)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, pattern: "^([a-z0-9]+|arn:aws[a-z0-9\\-]*:observabilityadmin:[a-z0-9-]+:[0-9]{12}:connector/(azure/)?[a-z0-9]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectorIdentifier = "ConnectorIdentifier"
+        }
+    }
+
+    public struct DeleteConnectorOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteDatasetIntegrationInput: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the dataset integration to delete.
         public let arn: String
@@ -1079,6 +2098,8 @@ extension ObservabilityAdmin {
     public struct DestinationLogsConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// Configuration defining the backup region and an optional KMS key for the backup destination.
         public let backupConfiguration: LogsBackupConfiguration?
+        /// Specifies whether this centralization rule enables deletion protection on the destination log groups that it creates. If you don't specify this setting, the rule doesn't enable deletion protection on the log groups that it creates. If you specify a backup Region in BackupConfiguration, the setting also applies to the log groups that the rule creates in the backup Region. When you set this to ENABLED, the rule enables deletion protection only on log groups that it creates after you enable the setting. It does not add deletion protection to log groups the rule created before you enabled the setting. If you remove this setting from the rule or delete the rule, deletion protection stays enabled on log groups that already have it. To delete one of these log groups, first disable deletion protection on the log group in the destination account.
+        public let logGroupDeletionProtection: DeletionProtection?
         /// Configuration that specifies a naming pattern for destination log groups created during centralization. The pattern supports static text and dynamic variables that are replaced with source attributes when log groups are created.
         public let logGroupNameConfiguration: LogGroupNameConfiguration?
         /// The encryption configuration for centralization destination log groups.
@@ -1087,8 +2108,9 @@ extension ObservabilityAdmin {
         public let tagPropagationConfiguration: TagPropagationConfiguration?
 
         @inlinable
-        public init(backupConfiguration: LogsBackupConfiguration? = nil, logGroupNameConfiguration: LogGroupNameConfiguration? = nil, logsEncryptionConfiguration: LogsEncryptionConfiguration? = nil, tagPropagationConfiguration: TagPropagationConfiguration? = nil) {
+        public init(backupConfiguration: LogsBackupConfiguration? = nil, logGroupDeletionProtection: DeletionProtection? = nil, logGroupNameConfiguration: LogGroupNameConfiguration? = nil, logsEncryptionConfiguration: LogsEncryptionConfiguration? = nil, tagPropagationConfiguration: TagPropagationConfiguration? = nil) {
             self.backupConfiguration = backupConfiguration
+            self.logGroupDeletionProtection = logGroupDeletionProtection
             self.logGroupNameConfiguration = logGroupNameConfiguration
             self.logsEncryptionConfiguration = logsEncryptionConfiguration
             self.tagPropagationConfiguration = tagPropagationConfiguration
@@ -1103,6 +2125,7 @@ extension ObservabilityAdmin {
 
         private enum CodingKeys: String, CodingKey {
             case backupConfiguration = "BackupConfiguration"
+            case logGroupDeletionProtection = "LogGroupDeletionProtection"
             case logGroupNameConfiguration = "LogGroupNameConfiguration"
             case logsEncryptionConfiguration = "LogsEncryptionConfiguration"
             case tagPropagationConfiguration = "TagPropagationConfiguration"
@@ -1115,6 +2138,24 @@ extension ObservabilityAdmin {
 
         @inlinable
         public init(backupConfiguration: MetricsBackupConfiguration? = nil) {
+            self.backupConfiguration = backupConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.backupConfiguration?.validate(name: "\(name).backupConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case backupConfiguration = "BackupConfiguration"
+        }
+    }
+
+    public struct DestinationProfilesConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Configuration that defines the backup Region for the profiles backup destination.
+        public let backupConfiguration: ProfilesBackupConfiguration?
+
+        @inlinable
+        public init(backupConfiguration: ProfilesBackupConfiguration? = nil) {
             self.backupConfiguration = backupConfiguration
         }
 
@@ -1295,6 +2336,136 @@ extension ObservabilityAdmin {
             case ruleName = "RuleName"
             case tagPropagationFailureReason = "TagPropagationFailureReason"
             case tagPropagationStatus = "TagPropagationStatus"
+        }
+    }
+
+    public struct GetConnectorInput: AWSEncodableShape {
+        /// The connector. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+        public let connectorIdentifier: String
+
+        @inlinable
+        public init(connectorIdentifier: String) {
+            self.connectorIdentifier = connectorIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, max: 1011)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, min: 1)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, pattern: "^([a-z0-9]+|arn:aws[a-z0-9\\-]*:observabilityadmin:[a-z0-9-]+:[0-9]{12}:connector/(azure/)?[a-z0-9]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectorIdentifier = "ConnectorIdentifier"
+        }
+    }
+
+    public struct GetConnectorOutput: AWSDecodableShape {
+        /// The connector.
+        public let connector: Connector
+
+        @inlinable
+        public init(connector: Connector) {
+            self.connector = connector
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connector = "Connector"
+        }
+    }
+
+    public struct GetConnectorTelemetryManifestInput: AWSEncodableShape {
+        /// The connector. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+        public let connectorIdentifier: String
+
+        @inlinable
+        public init(connectorIdentifier: String) {
+            self.connectorIdentifier = connectorIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, max: 1011)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, min: 1)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, pattern: "^([a-z0-9]+|arn:aws[a-z0-9\\-]*:observabilityadmin:[a-z0-9-]+:[0-9]{12}:connector/(azure/)?[a-z0-9]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectorIdentifier = "ConnectorIdentifier"
+        }
+    }
+
+    public struct GetConnectorTelemetryManifestOutput: AWSDecodableShape {
+        /// The time when the telemetry manifest was last updated, in milliseconds since the Unix epoch.
+        public let lastUpdateTimeStamp: Int64?
+        /// The telemetry manifest.
+        public let manifest: TelemetryManifest
+        /// The current version of the telemetry manifest. Pass this value as ExpectedVersion when you next call PutConnectorTelemetryManifest.
+        public let version: Int64
+
+        @inlinable
+        public init(lastUpdateTimeStamp: Int64? = nil, manifest: TelemetryManifest, version: Int64) {
+            self.lastUpdateTimeStamp = lastUpdateTimeStamp
+            self.manifest = manifest
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lastUpdateTimeStamp = "LastUpdateTimeStamp"
+            case manifest = "Manifest"
+            case version = "Version"
+        }
+    }
+
+    public struct GetConnectorTelemetrySetupInput: AWSEncodableShape {
+        /// The connector whose telemetry manifest you want to generate the setup from. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+        public let connectorIdentifier: String
+        /// The format of the setup artifacts. If you omit this value, the service uses the default format for the connector's provider (BICEP for an Azure connector). If the provider doesn't support the format, the service returns a ValidationException.
+        public let format: SetupFormat?
+
+        @inlinable
+        public init(connectorIdentifier: String, format: SetupFormat? = nil) {
+            self.connectorIdentifier = connectorIdentifier
+            self.format = format
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, max: 1011)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, min: 1)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, pattern: "^([a-z0-9]+|arn:aws[a-z0-9\\-]*:observabilityadmin:[a-z0-9-]+:[0-9]{12}:connector/(azure/)?[a-z0-9]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectorIdentifier = "ConnectorIdentifier"
+            case format = "Format"
+        }
+    }
+
+    public struct GetConnectorTelemetrySetupOutput: AWSDecodableShape {
+        /// The setup artifacts to apply in your cloud provider.
+        public let artifacts: [SetupArtifact]
+        /// The format of the setup artifacts.
+        public let format: SetupFormat
+        /// The version of the telemetry manifest that the service generated the setup artifacts from.
+        public let manifestVersion: Int64?
+        /// The cloud provider that the setup artifacts are for.
+        public let provider: ConnectorProvider?
+        /// The permissions or roles in your cloud provider that you need to apply the artifacts, for example Azure Contributor and User Access Administrator.
+        public let requiredPermissionsToApply: [String]?
+
+        @inlinable
+        public init(artifacts: [SetupArtifact], format: SetupFormat, manifestVersion: Int64? = nil, provider: ConnectorProvider? = nil, requiredPermissionsToApply: [String]? = nil) {
+            self.artifacts = artifacts
+            self.format = format
+            self.manifestVersion = manifestVersion
+            self.provider = provider
+            self.requiredPermissionsToApply = requiredPermissionsToApply
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case artifacts = "Artifacts"
+            case format = "Format"
+            case manifestVersion = "ManifestVersion"
+            case provider = "Provider"
+            case requiredPermissionsToApply = "RequiredPermissionsToApply"
         }
     }
 
@@ -1623,6 +2794,59 @@ extension ObservabilityAdmin {
         }
     }
 
+    public struct GetThirdPartyTelemetryEnrichmentInput: AWSEncodableShape {
+        /// The identifier of the enrichment to return. You can specify one of the following:   The name of the enrichment.   The Amazon Resource Name (ARN) of the enrichment.
+        public let telemetryEnrichmentIdentifier: String
+
+        @inlinable
+        public init(telemetryEnrichmentIdentifier: String) {
+            self.telemetryEnrichmentIdentifier = telemetryEnrichmentIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.telemetryEnrichmentIdentifier, name: "telemetryEnrichmentIdentifier", parent: name, max: 2048)
+            try self.validate(self.telemetryEnrichmentIdentifier, name: "telemetryEnrichmentIdentifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case telemetryEnrichmentIdentifier = "TelemetryEnrichmentIdentifier"
+        }
+    }
+
+    public struct GetThirdPartyTelemetryEnrichmentOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the enrichment.
+        public let arn: String?
+        /// The name of the enrichment.
+        public let name: String
+        /// The current status of the enrichment. Valid values:    Initializing - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.    Running - The enrichment is active.    Stopped - The enrichment is stopped.    Impaired - The enrichment has a problem. StatusReason describes the problem.
+        public let status: ThirdPartyTelemetryEnrichmentStatus
+        /// The reason for the current status. This field is present when the status is Impaired.
+        public let statusReason: String?
+        /// The tags associated with the enrichment.
+        public let tags: [String: String]?
+        /// The source configuration of the enrichment.
+        public let telemetrySourceConfiguration: TelemetrySourceConfigurationOutput
+
+        @inlinable
+        public init(arn: String? = nil, name: String, status: ThirdPartyTelemetryEnrichmentStatus, statusReason: String? = nil, tags: [String: String]? = nil, telemetrySourceConfiguration: TelemetrySourceConfigurationOutput) {
+            self.arn = arn
+            self.name = name
+            self.status = status
+            self.statusReason = statusReason
+            self.tags = tags
+            self.telemetrySourceConfiguration = telemetrySourceConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case name = "Name"
+            case status = "Status"
+            case statusReason = "StatusReason"
+            case tags = "Tags"
+            case telemetrySourceConfiguration = "TelemetrySourceConfiguration"
+        }
+    }
+
     public struct IntegrationSummary: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the S3 Table integration.
         public let arn: String?
@@ -1669,7 +2893,7 @@ extension ObservabilityAdmin {
     }
 
     public struct LabelNameCondition: AWSEncodableShape & AWSDecodableShape {
-        ///  The label name to match, supporting alphanumeric characters, underscores, hyphens, and colons.
+        ///  The label name to match, supporting alphanumeric characters, underscores, hyphens, colons, and periods.
         public let labelName: String?
 
         @inlinable
@@ -1727,6 +2951,50 @@ extension ObservabilityAdmin {
 
         private enum CodingKeys: String, CodingKey {
             case centralizationRuleSummaries = "CentralizationRuleSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListConnectorsInput: AWSEncodableShape {
+        /// The maximum number of connectors to return in one call. The default is 100.
+        public let maxResults: Int?
+        /// The token for the next page of results, returned by a previous call.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListConnectorsOutput: AWSDecodableShape {
+        /// The connectors in the account and Region.
+        public let connectorSummaries: [ConnectorSummary]
+        /// The token to use in the next call to get the next page of results. Absent when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(connectorSummaries: [ConnectorSummary], nextToken: String? = nil) {
+            self.connectorSummaries = connectorSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectorSummaries = "ConnectorSummaries"
             case nextToken = "NextToken"
         }
     }
@@ -1920,6 +3188,62 @@ extension ObservabilityAdmin {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case telemetryConfigurations = "TelemetryConfigurations"
+        }
+    }
+
+    public struct ListResourcesByConnectorInput: AWSEncodableShape {
+        /// The connector to use for the query. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+        public let connectorIdentifier: String
+        /// The maximum number of results to return in one call. For an EventHubs query, a page can contain more results than this value.
+        public let maxResults: Int?
+        /// The token for the next page of results, returned by a previous call.
+        public let nextToken: String?
+        /// What to list: one cloud provider, and one type of resource in that provider.
+        public let selector: ConnectorQuery
+
+        @inlinable
+        public init(connectorIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, selector: ConnectorQuery) {
+            self.connectorIdentifier = connectorIdentifier
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.selector = selector
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, max: 1011)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, min: 1)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, pattern: "^([a-z0-9]+|arn:aws[a-z0-9\\-]*:observabilityadmin:[a-z0-9-]+:[0-9]{12}:connector/(azure/)?[a-z0-9]+)$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=_-]+$")
+            try self.selector.validate(name: "\(name).selector")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectorIdentifier = "ConnectorIdentifier"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case selector = "Selector"
+        }
+    }
+
+    public struct ListResourcesByConnectorOutput: AWSDecodableShape {
+        /// The token to use in the next call to get the next page of results. Absent when there are no more results.
+        public let nextToken: String?
+        /// The results, in the same shape as the Selector that you specified.
+        public let results: ConnectorQueryResults
+
+        @inlinable
+        public init(nextToken: String? = nil, results: ConnectorQueryResults) {
+            self.nextToken = nextToken
+            self.results = results
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case results = "Results"
         }
     }
 
@@ -2148,6 +3472,55 @@ extension ObservabilityAdmin {
         }
     }
 
+    public struct ListThirdPartyTelemetryEnrichmentsInput: AWSEncodableShape {
+        /// The maximum number of results to return in a single call. If you omit this parameter, the operation returns up to 100 results.
+        public let maxResults: Int?
+        /// The token for the next set of results. A previous call generates this token. If you omit this parameter, the operation returns the first page of results.
+        public let nextToken: String?
+        /// Returns only the enrichments that have this status. Valid values:    Initializing - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.    Running - The enrichment is active.    Stopped - The enrichment is stopped.    Impaired - The enrichment has a problem. StatusReason describes the problem.
+        public let status: ThirdPartyTelemetryEnrichmentStatus?
+        /// Returns only the enrichments for this third-party telemetry source.
+        public let telemetrySource: ThirdPartyTelemetrySource?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, status: ThirdPartyTelemetryEnrichmentStatus? = nil, telemetrySource: ThirdPartyTelemetrySource? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.status = status
+            self.telemetrySource = telemetrySource
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case status = "Status"
+            case telemetrySource = "TelemetrySource"
+        }
+    }
+
+    public struct ListThirdPartyTelemetryEnrichmentsOutput: AWSDecodableShape {
+        /// A token to resume pagination of results.
+        public let nextToken: String?
+        /// The enrichments in your account and Region.
+        public let telemetryEnrichments: [ThirdPartyTelemetryEnrichmentSummary]?
+
+        @inlinable
+        public init(nextToken: String? = nil, telemetryEnrichments: [ThirdPartyTelemetryEnrichmentSummary]? = nil) {
+            self.nextToken = nextToken
+            self.telemetryEnrichments = telemetryEnrichments
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case telemetryEnrichments = "TelemetryEnrichments"
+        }
+    }
+
     public struct LogDeliveryParameters: AWSEncodableShape & AWSDecodableShape {
         /// The types of logs to collect from the resource.
         public let logTypes: [LogType]?
@@ -2328,6 +3701,74 @@ extension ObservabilityAdmin {
         }
     }
 
+    public struct ProfilesBackupConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The backup Region for profiles, within the primary destination account, to which the service centralizes profiles data.
+        public let region: String
+
+        @inlinable
+        public init(region: String) {
+            self.region = region
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.region, name: "region", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case region = "Region"
+        }
+    }
+
+    public struct PutConnectorTelemetryManifestInput: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same telemetry manifest, the service returns the stored version without an error. If you use the same token with a different telemetry manifest, the service returns a ValidationException. This operation is idempotent when you use the same token and parameters.
+        public let clientToken: String?
+        /// The connector. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+        public let connectorIdentifier: String
+        /// The version of the telemetry manifest that you expect to replace, as returned by GetConnectorTelemetryManifest. Omit this value when you create the first telemetry manifest. If the value doesn't match the current version, the request fails with a ConflictException.
+        public let expectedVersion: Int64?
+        /// The telemetry manifest.
+        public let manifest: TelemetryManifest
+
+        @inlinable
+        public init(clientToken: String? = nil, connectorIdentifier: String, expectedVersion: Int64? = nil, manifest: TelemetryManifest) {
+            self.clientToken = clientToken
+            self.connectorIdentifier = connectorIdentifier
+            self.expectedVersion = expectedVersion
+            self.manifest = manifest
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, max: 1011)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, min: 1)
+            try self.validate(self.connectorIdentifier, name: "connectorIdentifier", parent: name, pattern: "^([a-z0-9]+|arn:aws[a-z0-9\\-]*:observabilityadmin:[a-z0-9-]+:[0-9]{12}:connector/(azure/)?[a-z0-9]+)$")
+            try self.manifest.validate(name: "\(name).manifest")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case connectorIdentifier = "ConnectorIdentifier"
+            case expectedVersion = "ExpectedVersion"
+            case manifest = "Manifest"
+        }
+    }
+
+    public struct PutConnectorTelemetryManifestOutput: AWSDecodableShape {
+        /// The version of the telemetry manifest after this update.
+        public let version: Int64
+
+        @inlinable
+        public init(version: Int64) {
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case version = "Version"
+        }
+    }
+
     public struct Record: AWSEncodableShape & AWSDecodableShape {
         /// The data content of the test record used for pipeline validation.
         public let data: String?
@@ -2436,6 +3877,32 @@ extension ObservabilityAdmin {
         }
     }
 
+    public struct SetupArtifact: AWSDecodableShape {
+        /// The content of the artifact.
+        public let content: String
+        /// The content type of the artifact, for example text/plain.
+        public let contentType: String?
+        /// The suggested file name, for example main.bicep.
+        public let fileName: String
+        /// The format of the artifact.
+        public let format: SetupFormat
+
+        @inlinable
+        public init(content: String, contentType: String? = nil, fileName: String, format: SetupFormat) {
+            self.content = content
+            self.contentType = contentType
+            self.fileName = fileName
+            self.format = format
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case content = "Content"
+            case contentType = "ContentType"
+            case fileName = "FileName"
+            case format = "Format"
+        }
+    }
+
     public struct SingleHeader: AWSEncodableShape & AWSDecodableShape {
         ///  The name value, limited to 64 characters.
         public let name: String?
@@ -2469,6 +3936,8 @@ extension ObservabilityAdmin {
     }
 
     public struct SourceLogsConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether this centralization rule centralizes log events with data protection applied. If you don't specify this setting, or you set it to DISABLED, the rule centralizes the original log events, including any sensitive data that a data protection policy on the source log group masks. When you set this to ENABLED, the rule centralizes the same masked data that anyone in the source account without the logs:Unmask permission sees. The rule doesn't copy the original values to the destination, so you can't unmask them in the destination account. The rule centralizes log events from source log groups that don't have a data protection policy without changes. The setting applies only to log events that the rule centralizes after you enable it. It doesn't change log events that the rule already centralized.
+        public let centralizeWithDataProtection: CentralizeWithDataProtection?
         /// The selection criteria that specifies which data sources to centralize. The selection criteria uses the same filter expression format as LogGroupSelectionCriteria, but operates on DataSourceName and DataSourceType operands. When both LogGroupSelectionCriteria and DataSourceSelectionCriteria are specified, a log event must match both criteria to be centralized.
         public let dataSourceSelectionCriteria: String?
         /// A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
@@ -2477,7 +3946,8 @@ extension ObservabilityAdmin {
         public let logGroupSelectionCriteria: String?
 
         @inlinable
-        public init(dataSourceSelectionCriteria: String? = nil, encryptedLogGroupStrategy: EncryptedLogGroupStrategy, logGroupSelectionCriteria: String? = nil) {
+        public init(centralizeWithDataProtection: CentralizeWithDataProtection? = nil, dataSourceSelectionCriteria: String? = nil, encryptedLogGroupStrategy: EncryptedLogGroupStrategy, logGroupSelectionCriteria: String? = nil) {
+            self.centralizeWithDataProtection = centralizeWithDataProtection
             self.dataSourceSelectionCriteria = dataSourceSelectionCriteria
             self.encryptedLogGroupStrategy = encryptedLogGroupStrategy
             self.logGroupSelectionCriteria = logGroupSelectionCriteria
@@ -2491,6 +3961,7 @@ extension ObservabilityAdmin {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case centralizeWithDataProtection = "CentralizeWithDataProtection"
             case dataSourceSelectionCriteria = "DataSourceSelectionCriteria"
             case encryptedLogGroupStrategy = "EncryptedLogGroupStrategy"
             case logGroupSelectionCriteria = "LogGroupSelectionCriteria"
@@ -2513,6 +3984,43 @@ extension ObservabilityAdmin {
 
         private enum CodingKeys: String, CodingKey {
             case metricsSelectionCriteria = "MetricsSelectionCriteria"
+        }
+    }
+
+    public struct SourceProfilesConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The filter expression that selects which source profiles to centralize.
+        public let profilesSelectionCriteria: String?
+
+        @inlinable
+        public init(profilesSelectionCriteria: String? = nil) {
+            self.profilesSelectionCriteria = profilesSelectionCriteria
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.profilesSelectionCriteria, name: "profilesSelectionCriteria", parent: name, max: 2000)
+            try self.validate(self.profilesSelectionCriteria, name: "profilesSelectionCriteria", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case profilesSelectionCriteria = "ProfilesSelectionCriteria"
+        }
+    }
+
+    public struct SourceProgress: AWSDecodableShape {
+        /// The number of discovered sources that are active and sending telemetry to the pipeline.
+        public let active: Int?
+        /// The total number of sources discovered for the pipeline.
+        public let total: Int?
+
+        @inlinable
+        public init(active: Int? = nil, total: Int? = nil) {
+            self.active = active
+            self.total = total
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case active = "Active"
+            case total = "Total"
         }
     }
 
@@ -2584,6 +4092,101 @@ extension ObservabilityAdmin {
         }
     }
 
+    public struct StartTelemetryPipelineRefreshInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the telemetry pipeline to refresh.
+        public let pipelineIdentifier: String
+
+        @inlinable
+        public init(pipelineIdentifier: String) {
+            self.pipelineIdentifier = pipelineIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.pipelineIdentifier, name: "pipelineIdentifier", parent: name, max: 512)
+            try self.validate(self.pipelineIdentifier, name: "pipelineIdentifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case pipelineIdentifier = "PipelineIdentifier"
+        }
+    }
+
+    public struct StartTelemetryPipelineRefreshOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct StartThirdPartyTelemetryEnrichmentInput: AWSEncodableShape {
+        /// A name for the enrichment. The name must be unique in your account and Region. You can use the name instead of the ARN to identify the enrichment in other operations.
+        public let name: String
+        /// The tags to associate with the enrichment resource.
+        public let tags: [String: String]?
+        /// The third-party telemetry source to collect resource metadata from. Specify exactly one telemetry source.
+        public let telemetrySourceConfiguration: TelemetrySourceConfigurationInput
+
+        @inlinable
+        public init(name: String, tags: [String: String]? = nil, telemetrySourceConfiguration: TelemetrySourceConfigurationInput) {
+            self.name = name
+            self.tags = tags
+            self.telemetrySourceConfiguration = telemetrySourceConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9\\-]*$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+            try self.telemetrySourceConfiguration.validate(name: "\(name).telemetrySourceConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case tags = "Tags"
+            case telemetrySourceConfiguration = "TelemetrySourceConfiguration"
+        }
+    }
+
+    public struct StartThirdPartyTelemetryEnrichmentOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the enrichment.
+        public let arn: String
+        /// The name of the enrichment.
+        public let name: String
+        /// The status of the enrichment after the start operation. Valid values:    Initializing - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.    Running - The enrichment is active.    Stopped - The enrichment is stopped.    Impaired - The enrichment has a problem. StatusReason describes the problem.
+        public let status: ThirdPartyTelemetryEnrichmentStatus
+        /// The reason for the current status. This field is present when the status is Impaired.
+        public let statusReason: String?
+        /// The tags associated with the enrichment.
+        public let tags: [String: String]?
+        /// The source configuration of the enrichment.
+        public let telemetrySourceConfiguration: TelemetrySourceConfigurationOutput
+
+        @inlinable
+        public init(arn: String, name: String, status: ThirdPartyTelemetryEnrichmentStatus, statusReason: String? = nil, tags: [String: String]? = nil, telemetrySourceConfiguration: TelemetrySourceConfigurationOutput) {
+            self.arn = arn
+            self.name = name
+            self.status = status
+            self.statusReason = statusReason
+            self.tags = tags
+            self.telemetrySourceConfiguration = telemetrySourceConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case name = "Name"
+            case status = "Status"
+            case statusReason = "StatusReason"
+            case tags = "Tags"
+            case telemetrySourceConfiguration = "TelemetrySourceConfiguration"
+        }
+    }
+
     public struct StopTelemetryEnrichmentOutput: AWSDecodableShape {
         ///  The status of the resource tags for telemetry feature after the stop operation (Running, Stopped, or Impaired).
         public let status: TelemetryEnrichmentStatus?
@@ -2595,6 +4198,79 @@ extension ObservabilityAdmin {
 
         private enum CodingKeys: String, CodingKey {
             case status = "Status"
+        }
+    }
+
+    public struct StopThirdPartyTelemetryEnrichmentInput: AWSEncodableShape {
+        /// The identifier of the enrichment to stop. You can specify one of the following:   The name of the enrichment.   The Amazon Resource Name (ARN) of the enrichment.
+        public let telemetryEnrichmentIdentifier: String
+
+        @inlinable
+        public init(telemetryEnrichmentIdentifier: String) {
+            self.telemetryEnrichmentIdentifier = telemetryEnrichmentIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.telemetryEnrichmentIdentifier, name: "telemetryEnrichmentIdentifier", parent: name, max: 2048)
+            try self.validate(self.telemetryEnrichmentIdentifier, name: "telemetryEnrichmentIdentifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case telemetryEnrichmentIdentifier = "TelemetryEnrichmentIdentifier"
+        }
+    }
+
+    public struct StopThirdPartyTelemetryEnrichmentOutput: AWSDecodableShape {
+        /// The name of the enrichment.
+        public let name: String
+        /// The status of the enrichment after the stop operation. Valid values:    Initializing - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.    Running - The enrichment is active.    Stopped - The enrichment is stopped.    Impaired - The enrichment has a problem. StatusReason describes the problem.
+        public let status: ThirdPartyTelemetryEnrichmentStatus
+        /// The reason for the current status. This field is present when the status is Impaired.
+        public let statusReason: String?
+        /// The third-party telemetry source of the enrichment.
+        public let telemetrySource: ThirdPartyTelemetrySource
+
+        @inlinable
+        public init(name: String, status: ThirdPartyTelemetryEnrichmentStatus, statusReason: String? = nil, telemetrySource: ThirdPartyTelemetrySource) {
+            self.name = name
+            self.status = status
+            self.statusReason = statusReason
+            self.telemetrySource = telemetrySource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case status = "Status"
+            case statusReason = "StatusReason"
+            case telemetrySource = "TelemetrySource"
+        }
+    }
+
+    public struct TagFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The tag key. Up to 512 characters. The characters &lt; &gt; % &amp; \ ? / $ { } ' " ` and control characters aren't allowed.
+        public let key: String
+        /// The tag values to match. A resource matches if it has any of these values for the tag key.
+        public let values: [String]
+
+        @inlinable
+        public init(key: String, values: [String]) {
+            self.key = key
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 512)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+            try self.validate(self.key, name: "key", parent: name, pattern: "^[^<>%&\\\\?/${}'\"`\\u0000-\\u001F\\u007F]+$")
+            try self.values.forEach {
+                try validate($0, name: "values[]", parent: name, max: 256)
+                try validate($0, name: "values[]", parent: name, pattern: "^[^${}'\"`\\\\<>\\u0000-\\u001F\\u007F]*$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case values = "Values"
         }
     }
 
@@ -2666,7 +4342,7 @@ extension ObservabilityAdmin {
         public let resourceTags: [String: String]?
         ///  The type of resource, for example Amazon Web Services::EC2::Instance, or Amazon Web Services::EKS::Cluster, etc.
         public let resourceType: ResourceType?
-        ///  The configuration state for the resource, for example { Logs: NotApplicable; Metrics: Enabled; Traces: NotApplicable; }.
+        ///  The configuration state for the resource, for example { Logs: NotApplicable; Metrics: Enabled; Traces: NotApplicable; Insights: NotApplicable; }.
         public let telemetryConfigurationState: [TelemetryType: TelemetryState]?
         public let telemetrySourceType: TelemetrySourceType?
 
@@ -2703,7 +4379,7 @@ extension ObservabilityAdmin {
         public let elbLoadBalancerLoggingParameters: ELBLoadBalancerLoggingParameters?
         ///  The Amazon Resource Name (ARN) of the customer-managed Amazon Web Services KMS key used to encrypt the log groups created during telemetry rule remediation.
         public let kmsKeyArn: String?
-        /// The configuration parameters for log delivery when the resource type supports configurable log types, such as Amazon Bedrock Knowledge Bases or Elastic Load Balancing Application Load Balancers.
+        /// The configuration parameters for log delivery when the resource type supports configurable log types, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, or Elastic Load Balancing Application Load Balancers.
         public let logDeliveryParameters: LogDeliveryParameters?
         ///  Configuration parameters specific to MSK monitoring when MSK is the resource type.
         public let mskMonitoringParameters: MskMonitoringParameters?
@@ -2751,17 +4427,46 @@ extension ObservabilityAdmin {
         }
     }
 
+    public struct TelemetryManifest: AWSEncodableShape & AWSDecodableShape {
+        /// The choices for the infrastructure that the setup creates in your cloud provider, such as the subscription that contains the Event Hubs and their size. If you omit this value, the setup uses default settings. If an AzureScopeItem collects ResourceLogs, you must specify at least the Azure SubscriptionId.
+        public let infrastructure: TelemetryManifestInfrastructure?
+        /// The resources to collect telemetry from and the telemetry types to collect.
+        public let source: TelemetryManifestSource
+
+        @inlinable
+        public init(infrastructure: TelemetryManifestInfrastructure? = nil, source: TelemetryManifestSource) {
+            self.infrastructure = infrastructure
+            self.source = source
+        }
+
+        public func validate(name: String) throws {
+            try self.infrastructure?.validate(name: "\(name).infrastructure")
+            try self.source.validate(name: "\(name).source")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case infrastructure = "Infrastructure"
+            case source = "Source"
+        }
+    }
+
     public struct TelemetryPipeline: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the telemetry pipeline.
         public let arn: String?
         /// The configuration that defines how the telemetry pipeline processes data.
         public let configuration: TelemetryPipelineConfiguration?
+        /// A summary of the pipeline configuration components.
+        public let configurationSummary: ConfigurationSummary?
         /// The timestamp when the telemetry pipeline was created.
         public let createdTimeStamp: Int64?
+        /// The timestamp when the most recent refresh of the telemetry pipeline started. This field is only present for external-cloud pipelines that you have refreshed.
+        public let lastRefreshTimeStamp: Int64?
         /// The timestamp when the telemetry pipeline was last updated.
         public let lastUpdateTimeStamp: Int64?
         /// The name of the telemetry pipeline.
         public let name: String?
+        /// The progress of source activation for the telemetry pipeline. This field is only present for external-cloud pipelines.
+        public let sourceProgress: SourceProgress?
         /// The current status of the telemetry pipeline.
         public let status: TelemetryPipelineStatus?
         /// Additional information about the pipeline status, including reasons for failure states.
@@ -2770,12 +4475,15 @@ extension ObservabilityAdmin {
         public let tags: [String: String]?
 
         @inlinable
-        public init(arn: String? = nil, configuration: TelemetryPipelineConfiguration? = nil, createdTimeStamp: Int64? = nil, lastUpdateTimeStamp: Int64? = nil, name: String? = nil, status: TelemetryPipelineStatus? = nil, statusReason: TelemetryPipelineStatusReason? = nil, tags: [String: String]? = nil) {
+        public init(arn: String? = nil, configuration: TelemetryPipelineConfiguration? = nil, configurationSummary: ConfigurationSummary? = nil, createdTimeStamp: Int64? = nil, lastRefreshTimeStamp: Int64? = nil, lastUpdateTimeStamp: Int64? = nil, name: String? = nil, sourceProgress: SourceProgress? = nil, status: TelemetryPipelineStatus? = nil, statusReason: TelemetryPipelineStatusReason? = nil, tags: [String: String]? = nil) {
             self.arn = arn
             self.configuration = configuration
+            self.configurationSummary = configurationSummary
             self.createdTimeStamp = createdTimeStamp
+            self.lastRefreshTimeStamp = lastRefreshTimeStamp
             self.lastUpdateTimeStamp = lastUpdateTimeStamp
             self.name = name
+            self.sourceProgress = sourceProgress
             self.status = status
             self.statusReason = statusReason
             self.tags = tags
@@ -2784,9 +4492,12 @@ extension ObservabilityAdmin {
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
             case configuration = "Configuration"
+            case configurationSummary = "ConfigurationSummary"
             case createdTimeStamp = "CreatedTimeStamp"
+            case lastRefreshTimeStamp = "LastRefreshTimeStamp"
             case lastUpdateTimeStamp = "LastUpdateTimeStamp"
             case name = "Name"
+            case sourceProgress = "SourceProgress"
             case status = "Status"
             case statusReason = "StatusReason"
             case tags = "Tags"
@@ -2873,7 +4584,7 @@ extension ObservabilityAdmin {
         public let destinationConfiguration: TelemetryDestinationConfiguration?
         ///  An optional list of Amazon Web Services Regions where this telemetry rule should be replicated. When specified, the rule is created in the home region and automatically replicated to all listed regions. Mutually exclusive with AllRegions.
         public let regions: [String]?
-        ///  The type of Amazon Web Services resource to configure telemetry for (for example, AWS::EC2::VPC, AWS::EKS::Cluster, AWS::ElasticLoadBalancingV2::LoadBalancer, or AWS::Bedrock::KnowledgeBase).
+        ///  The type of Amazon Web Services resource to configure telemetry for (for example, AWS::EC2::VPC, AWS::EKS::Cluster, AWS::ElasticLoadBalancingV2::LoadBalancer, AWS::Bedrock::KnowledgeBase, AWS::BedrockAgentCore::PaymentManager, AWS::XRay::TransactionSearchConfig, AWS::CloudWatchOmni, or AWS::NetworkFirewall::Firewall).
         public let resourceType: ResourceType?
         ///  The organizational scope to which the rule applies, specified using accounts or organizational units.
         public let scope: String?
@@ -2881,7 +4592,7 @@ extension ObservabilityAdmin {
         public let selectionCriteria: String?
         ///  The specific telemetry source types to configure for the resource, such as VPC_FLOW_LOGS or EKS_AUDIT_LOGS. TelemetrySourceTypes must be correlated with the specific resource type.
         public let telemetrySourceTypes: [TelemetrySourceType]?
-        ///  The type of telemetry to collect (Logs, Metrics, or Traces).
+        ///  The type of telemetry to collect (Logs, Metrics, Traces, or Insights).
         public let telemetryType: TelemetryType
 
         @inlinable
@@ -2931,7 +4642,7 @@ extension ObservabilityAdmin {
         public let ruleName: String?
         ///  The types of telemetry sources configured for this rule, such as VPC Flow Logs or EKS audit logs. TelemetrySourceTypes must be correlated with the specific resource type.
         public let telemetrySourceTypes: [TelemetrySourceType]?
-        ///  The type of telemetry (Logs, Metrics, or Traces) the rule configures.
+        ///  The type of telemetry (Logs, Metrics, Traces, or Insights) the rule configures.
         public let telemetryType: TelemetryType?
 
         @inlinable
@@ -2993,6 +4704,28 @@ extension ObservabilityAdmin {
 
         private enum CodingKeys: String, CodingKey {
             case results = "Results"
+        }
+    }
+
+    public struct ThirdPartyTelemetryEnrichmentSummary: AWSDecodableShape {
+        /// The name of the enrichment.
+        public let name: String?
+        /// The current status of the enrichment. Valid values:    Initializing - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.    Running - The enrichment is active.    Stopped - The enrichment is stopped.    Impaired - The enrichment has a problem. StatusReason describes the problem.
+        public let status: ThirdPartyTelemetryEnrichmentStatus?
+        /// The third-party telemetry source of the enrichment.
+        public let telemetrySource: ThirdPartyTelemetrySource?
+
+        @inlinable
+        public init(name: String? = nil, status: ThirdPartyTelemetryEnrichmentStatus? = nil, telemetrySource: ThirdPartyTelemetrySource? = nil) {
+            self.name = name
+            self.status = status
+            self.telemetrySource = telemetrySource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case status = "Status"
+            case telemetrySource = "TelemetrySource"
         }
     }
 
@@ -3339,6 +5072,126 @@ extension ObservabilityAdmin {
             case loggingFilter = "LoggingFilter"
             case logType = "LogType"
             case redactedFields = "RedactedFields"
+        }
+    }
+
+    public struct ConnectorConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The configuration of a connector to Microsoft Azure.
+        public let azure: AzureConnectorConfiguration?
+
+        @inlinable
+        public init(azure: AzureConnectorConfiguration? = nil) {
+            self.azure = azure
+        }
+
+        public func validate(name: String) throws {
+            try self.azure?.validate(name: "\(name).azure")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
+        }
+    }
+
+    public struct ConnectorQuery: AWSEncodableShape {
+        /// The type of Azure resource to list.
+        public let azure: AzureConnectorQuery?
+
+        @inlinable
+        public init(azure: AzureConnectorQuery? = nil) {
+            self.azure = azure
+        }
+
+        public func validate(name: String) throws {
+            try self.azure?.validate(name: "\(name).azure")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
+        }
+    }
+
+    public struct ConnectorQueryResults: AWSDecodableShape {
+        /// The results of an Azure discovery query.
+        public let azure: AzureConnectorQueryResults?
+
+        @inlinable
+        public init(azure: AzureConnectorQueryResults? = nil) {
+            self.azure = azure
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
+        }
+    }
+
+    public struct TelemetryManifestInfrastructure: AWSEncodableShape & AWSDecodableShape {
+        /// The choices for the Azure infrastructure that the setup creates.
+        public let azure: AzureInfrastructure?
+
+        @inlinable
+        public init(azure: AzureInfrastructure? = nil) {
+            self.azure = azure
+        }
+
+        public func validate(name: String) throws {
+            try self.azure?.validate(name: "\(name).azure")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
+        }
+    }
+
+    public struct TelemetryManifestSource: AWSEncodableShape & AWSDecodableShape {
+        /// The Azure scope items. Each AzureScopeItem specifies a set of Azure resources and the telemetry types to collect from them. You can specify up to 100 scope items.
+        public let azure: [AzureScopeItem]?
+
+        @inlinable
+        public init(azure: [AzureScopeItem]? = nil) {
+            self.azure = azure
+        }
+
+        public func validate(name: String) throws {
+            try self.azure?.forEach {
+                try $0.validate(name: "\(name).azure[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
+        }
+    }
+
+    public struct TelemetrySourceConfigurationInput: AWSEncodableShape {
+        /// The configuration for a Microsoft Azure source.
+        public let azure: AzureTelemetrySourceConfigurationInput?
+
+        @inlinable
+        public init(azure: AzureTelemetrySourceConfigurationInput? = nil) {
+            self.azure = azure
+        }
+
+        public func validate(name: String) throws {
+            try self.azure?.validate(name: "\(name).azure")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
+        }
+    }
+
+    public struct TelemetrySourceConfigurationOutput: AWSDecodableShape {
+        /// The configuration of the Microsoft Azure source.
+        public let azure: AzureTelemetrySourceConfigurationOutput?
+
+        @inlinable
+        public init(azure: AzureTelemetrySourceConfigurationOutput? = nil) {
+            self.azure = azure
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "Azure"
         }
     }
 }

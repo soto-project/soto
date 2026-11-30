@@ -307,6 +307,135 @@ public struct Textract: AWSService {
         return try await self.createAdapterVersion(input, logger: logger)
     }
 
+    /// Creates a blueprint that defines the schema Amazon Textract uses to extract structured data from a document during a document insights job. A blueprint describes the fields to extract and how to normalize them.
+    @Sendable
+    @inlinable
+    public func createBlueprint(_ input: CreateBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBlueprintResponse {
+        try await self.client.execute(
+            operation: "CreateBlueprint", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a blueprint that defines the schema Amazon Textract uses to extract structured data from a document during a document insights job. A blueprint describes the fields to extract and how to normalize them.
+    ///
+    /// Parameters:
+    ///   - blueprintName: A unique name for the blueprint.
+    ///   - clientRequestToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.
+    ///   - encryptionConfiguration: The AWS KMS encryption configuration used to encrypt the blueprint at rest.
+    ///   - schema: The schema of the blueprint, which defines the fields to extract and their expected structure.
+    ///   - tags: A set of tags (key-value pairs) to assign to the blueprint.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createBlueprint(
+        blueprintName: String,
+        clientRequestToken: String? = CreateBlueprintRequest.idempotencyToken(),
+        encryptionConfiguration: EncryptionConfiguration? = nil,
+        schema: String,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateBlueprintResponse {
+        let input = CreateBlueprintRequest(
+            blueprintName: blueprintName, 
+            clientRequestToken: clientRequestToken, 
+            encryptionConfiguration: encryptionConfiguration, 
+            schema: schema, 
+            tags: tags
+        )
+        return try await self.createBlueprint(input, logger: logger)
+    }
+
+    /// Creates a new, immutable version of an existing blueprint so that projects can pin to a specific version.
+    @Sendable
+    @inlinable
+    public func createBlueprintVersion(_ input: CreateBlueprintVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBlueprintVersionResponse {
+        try await self.client.execute(
+            operation: "CreateBlueprintVersion", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a new, immutable version of an existing blueprint so that projects can pin to a specific version.
+    ///
+    /// Parameters:
+    ///   - blueprintArn: The Amazon Resource Name (ARN) of the blueprint to create a new version of.
+    ///   - clientRequestToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createBlueprintVersion(
+        blueprintArn: String,
+        clientRequestToken: String? = CreateBlueprintVersionRequest.idempotencyToken(),
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateBlueprintVersionResponse {
+        let input = CreateBlueprintVersionRequest(
+            blueprintArn: blueprintArn, 
+            clientRequestToken: clientRequestToken
+        )
+        return try await self.createBlueprintVersion(input, logger: logger)
+    }
+
+    /// Creates a project that groups the configuration used to run document insights jobs.
+    @Sendable
+    @inlinable
+    public func createProject(_ input: CreateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectResponse {
+        try await self.client.execute(
+            operation: "CreateProject", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a project that groups the configuration used to run document insights jobs.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.
+    ///   - customConfiguration: The configuration that associates blueprints with the project for custom output extraction.
+    ///   - encryptionConfiguration: The AWS KMS encryption configuration used to encrypt the project at rest. If you don't specify a value, Amazon Textract encrypts the project using an AWS owned key.
+    ///   - extractionConfiguration: The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format.
+    ///   - generativeConfiguration: The configuration that controls generative capabilities such as summarization and figure captioning.
+    ///   - projectDescription: A description of the project.
+    ///   - projectName: A unique name for the project.
+    ///   - sensitiveDataConfiguration: The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII).
+    ///   - splitterConfiguration: The configuration that controls whether multi-document packets are split into individual documents.
+    ///   - tags: A set of tags (key-value pairs) to assign to the project.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createProject(
+        clientRequestToken: String? = CreateProjectRequest.idempotencyToken(),
+        customConfiguration: CustomConfiguration? = nil,
+        encryptionConfiguration: EncryptionConfiguration? = nil,
+        extractionConfiguration: ExtractionConfiguration,
+        generativeConfiguration: GenerativeConfiguration? = nil,
+        projectDescription: String? = nil,
+        projectName: String,
+        sensitiveDataConfiguration: SensitiveDataConfiguration? = nil,
+        splitterConfiguration: SplitterConfiguration? = nil,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateProjectResponse {
+        let input = CreateProjectRequest(
+            clientRequestToken: clientRequestToken, 
+            customConfiguration: customConfiguration, 
+            encryptionConfiguration: encryptionConfiguration, 
+            extractionConfiguration: extractionConfiguration, 
+            generativeConfiguration: generativeConfiguration, 
+            projectDescription: projectDescription, 
+            projectName: projectName, 
+            sensitiveDataConfiguration: sensitiveDataConfiguration, 
+            splitterConfiguration: splitterConfiguration, 
+            tags: tags
+        )
+        return try await self.createProject(input, logger: logger)
+    }
+
     /// Deletes an Amazon Textract adapter. Takes an AdapterId and deletes the adapter specified by the ID.
     @Sendable
     @inlinable
@@ -366,6 +495,67 @@ public struct Textract: AWSService {
             adapterVersion: adapterVersion
         )
         return try await self.deleteAdapterVersion(input, logger: logger)
+    }
+
+    /// Deletes a blueprint, or a specific version of a blueprint.
+    @Sendable
+    @inlinable
+    public func deleteBlueprint(_ input: DeleteBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBlueprintResponse {
+        try await self.client.execute(
+            operation: "DeleteBlueprint", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a blueprint, or a specific version of a blueprint.
+    ///
+    /// Parameters:
+    ///   - blueprintArn: The Amazon Resource Name (ARN) of the blueprint to delete.
+    ///   - blueprintVersion: The version of the blueprint to delete. If omitted, the entire blueprint and all of its versions are deleted.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteBlueprint(
+        blueprintArn: String,
+        blueprintVersion: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteBlueprintResponse {
+        let input = DeleteBlueprintRequest(
+            blueprintArn: blueprintArn, 
+            blueprintVersion: blueprintVersion
+        )
+        return try await self.deleteBlueprint(input, logger: logger)
+    }
+
+    /// Deletes a project.
+    @Sendable
+    @inlinable
+    public func deleteProject(_ input: DeleteProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectResponse {
+        try await self.client.execute(
+            operation: "DeleteProject", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a project.
+    ///
+    /// Parameters:
+    ///   - projectArn: The Amazon Resource Name (ARN) of the project to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteProject(
+        projectArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteProjectResponse {
+        let input = DeleteProjectRequest(
+            projectArn: projectArn
+        )
+        return try await self.deleteProject(input, logger: logger)
     }
 
     /// Detects text in the input document. Amazon Textract can detect lines of text and the words that make up a line of text. The input document must be in one of the following image formats:  JPEG, PNG, PDF, or TIFF. DetectDocumentText returns the detected text in an array of Block objects.  Each document page has as an associated Block of type PAGE. Each PAGE Block object is the parent of LINE Block objects that represent the lines of detected text on a page. A LINE Block object is a parent for each word that makes up the line. Words are represented by Block objects of type WORD.  DetectDocumentText is a synchronous operation. To analyze documents  asynchronously, use StartDocumentTextDetection. For more information, see Document Text Detection.
@@ -458,6 +648,38 @@ public struct Textract: AWSService {
         return try await self.getAdapterVersion(input, logger: logger)
     }
 
+    /// Gets the details of a blueprint, including its schema, encryption settings, and timestamps.
+    @Sendable
+    @inlinable
+    public func getBlueprint(_ input: GetBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBlueprintResponse {
+        try await self.client.execute(
+            operation: "GetBlueprint", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the details of a blueprint, including its schema, encryption settings, and timestamps.
+    ///
+    /// Parameters:
+    ///   - blueprintArn: The Amazon Resource Name (ARN) of the blueprint to retrieve.
+    ///   - blueprintVersion: The version of the blueprint to retrieve. If omitted, the latest version is returned.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getBlueprint(
+        blueprintArn: String,
+        blueprintVersion: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetBlueprintResponse {
+        let input = GetBlueprintRequest(
+            blueprintArn: blueprintArn, 
+            blueprintVersion: blueprintVersion
+        )
+        return try await self.getBlueprint(input, logger: logger)
+    }
+
     /// Gets the results for an Amazon Textract asynchronous operation that analyzes text in a document. You start asynchronous text analysis by calling StartDocumentAnalysis, which returns a job identifier (JobId). When the text analysis operation finishes, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that's registered in the initial call to StartDocumentAnalysis. To get the results of the text-detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call GetDocumentAnalysis, and pass the job identifier (JobId) from the initial call to StartDocumentAnalysis.  GetDocumentAnalysis returns an array of Block objects. The following types of information are returned:    Form data (key-value pairs). The related information is returned in two Block objects, each of type KEY_VALUE_SET: a KEY Block object and a VALUE Block object. For example, Name: Ana Silva Carolina contains a key and value. Name: is the key. Ana Silva Carolina is the value.   Table and table cell data. A TABLE Block object contains information about a detected table. A CELL Block object is returned for each cell in a table.   Lines and words of text. A LINE Block object contains one or more WORD Block objects. All lines and words that are detected in the document are returned (including text that doesn't have a relationship with the value of the StartDocumentAnalysis FeatureTypes input parameter).    Query. A QUERY Block object contains the query text, alias and link to the associated Query results block object.   Query Results. A QUERY_RESULT Block object contains the answer to the query and an ID that connects it to the query asked. This Block also contains a confidence score.    While processing a document with queries, look out for INVALID_REQUEST_PARAMETERS output. This indicates that either the per page query limit has been exceeded or that the operation is trying to query a page in the document which doesn’t exist.   Selection elements such as check boxes and option buttons (radio buttons) can be detected in form data and in tables. A SELECTION_ELEMENT Block object contains information about a selection element, including the selection status. Use the MaxResults parameter to limit the number of blocks that are returned. If there are more results than specified in MaxResults, the value of NextToken in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call GetDocumentAnalysis, and populate the NextToken request parameter with the token value that's returned from the previous call to GetDocumentAnalysis. For more information, see Document Text Analysis.
     @Sendable
     @inlinable
@@ -491,6 +713,35 @@ public struct Textract: AWSService {
             nextToken: nextToken
         )
         return try await self.getDocumentAnalysis(input, logger: logger)
+    }
+
+    /// Gets the status and results of a document insights job that was started by StartDocumentInsights.
+    @Sendable
+    @inlinable
+    public func getDocumentInsights(_ input: GetDocumentInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDocumentInsightsResponse {
+        try await self.client.execute(
+            operation: "GetDocumentInsights", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the status and results of a document insights job that was started by StartDocumentInsights.
+    ///
+    /// Parameters:
+    ///   - jobArn: The Amazon Resource Name (ARN) of the document insights job to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getDocumentInsights(
+        jobArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetDocumentInsightsResponse {
+        let input = GetDocumentInsightsRequest(
+            jobArn: jobArn
+        )
+        return try await self.getDocumentInsights(input, logger: logger)
     }
 
     /// Gets the results for an Amazon Textract asynchronous operation that detects text in a document.  Amazon Textract can detect lines of text and the words that make up a line of text. You start asynchronous text detection by calling StartDocumentTextDetection, which returns a job identifier (JobId). When the text detection operation finishes, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that's registered in the initial call to StartDocumentTextDetection. To get the results of the text-detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call GetDocumentTextDetection, and pass the job identifier (JobId) from the initial call to StartDocumentTextDetection.  GetDocumentTextDetection returns an array of Block objects.  Each document page has as an associated Block of type PAGE. Each PAGE Block object is the parent of LINE Block objects that represent the lines of detected text on a page. A LINE Block object is a parent for each word that makes up the line. Words are represented by Block objects of type WORD. Use the MaxResults parameter to limit the number of blocks that are returned. If there are more results than specified in MaxResults, the value of NextToken in the operation response contains a pagination token for getting the next set of results. To get the next page of results, call GetDocumentTextDetection, and populate the NextToken request parameter with the token value that's returned from the previous call to GetDocumentTextDetection. For more information, see Document Text Detection.
@@ -627,6 +878,35 @@ public struct Textract: AWSService {
         return try await self.getLendingAnalysisSummary(input, logger: logger)
     }
 
+    /// Gets the details of a project, including its configuration, status, and timestamps.
+    @Sendable
+    @inlinable
+    public func getProject(_ input: GetProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProjectResponse {
+        try await self.client.execute(
+            operation: "GetProject", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the details of a project, including its configuration, status, and timestamps.
+    ///
+    /// Parameters:
+    ///   - projectArn: The Amazon Resource Name (ARN) of the project to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getProject(
+        projectArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetProjectResponse {
+        let input = GetProjectRequest(
+            projectArn: projectArn
+        )
+        return try await self.getProject(input, logger: logger)
+    }
+
     /// List all version of an adapter that meet the specified filtration criteria.
     @Sendable
     @inlinable
@@ -704,6 +984,82 @@ public struct Textract: AWSService {
             nextToken: nextToken
         )
         return try await self.listAdapters(input, logger: logger)
+    }
+
+    /// Lists the blueprints that are available to the caller, with optional filtering by project and resource owner. The results are paginated. If the response includes a NextToken value, pass it in a subsequent call to retrieve the next page of results.
+    @Sendable
+    @inlinable
+    public func listBlueprints(_ input: ListBlueprintsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListBlueprintsResponse {
+        try await self.client.execute(
+            operation: "ListBlueprints", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the blueprints that are available to the caller, with optional filtering by project and resource owner. The results are paginated. If the response includes a NextToken value, pass it in a subsequent call to retrieve the next page of results.
+    ///
+    /// Parameters:
+    ///   - blueprintArn: The Amazon Resource Name (ARN) of a blueprint to filter the results by.
+    ///   - maxResults: The maximum number of blueprints to return in each page of results. If you don't specify a value, the service selects a default page size. Use the NextToken value in the response to retrieve any remaining results.
+    ///   - nextToken: A pagination token returned from a previous call to ListBlueprints. Use it to retrieve the next page of results.
+    ///   - projectFilter: A filter that limits the results to blueprints associated with the specified project.
+    ///   - resourceOwner: A filter that limits the results to blueprints owned by your account or to blueprints provided by Amazon Textract.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listBlueprints(
+        blueprintArn: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        projectFilter: ProjectFilter? = nil,
+        resourceOwner: ResourceOwner? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListBlueprintsResponse {
+        let input = ListBlueprintsRequest(
+            blueprintArn: blueprintArn, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            projectFilter: projectFilter, 
+            resourceOwner: resourceOwner
+        )
+        return try await self.listBlueprints(input, logger: logger)
+    }
+
+    /// Lists the projects that are available to the caller, with optional filtering by blueprint. The results are paginated. If the response includes a NextToken value, pass it in a subsequent call to retrieve the next page of results.
+    @Sendable
+    @inlinable
+    public func listProjects(_ input: ListProjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectsResponse {
+        try await self.client.execute(
+            operation: "ListProjects", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the projects that are available to the caller, with optional filtering by blueprint. The results are paginated. If the response includes a NextToken value, pass it in a subsequent call to retrieve the next page of results.
+    ///
+    /// Parameters:
+    ///   - blueprintFilter: A filter that limits the results to projects associated with the specified blueprint.
+    ///   - maxResults: The maximum number of projects to return in each page of results. If you don't specify a value, the service selects a default page size. Use the NextToken value in the response to retrieve any remaining results.
+    ///   - nextToken: A pagination token returned from a previous call to ListProjects. Use it to retrieve the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listProjects(
+        blueprintFilter: BlueprintFilter? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListProjectsResponse {
+        let input = ListProjectsRequest(
+            blueprintFilter: blueprintFilter, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listProjects(input, logger: logger)
     }
 
     /// Lists all tags for an Amazon Textract resource.
@@ -786,6 +1142,53 @@ public struct Textract: AWSService {
             queriesConfig: queriesConfig
         )
         return try await self.startDocumentAnalysis(input, logger: logger)
+    }
+
+    /// Starts an asynchronous job that analyzes a document using the configuration defined by a project or a set of blueprints. Use GetDocumentInsights to retrieve the results of the job.
+    @Sendable
+    @inlinable
+    public func startDocumentInsights(_ input: StartDocumentInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDocumentInsightsResponse {
+        try await self.client.execute(
+            operation: "StartDocumentInsights", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts an asynchronous job that analyzes a document using the configuration defined by a project or a set of blueprints. Use GetDocumentInsights to retrieve the results of the job.
+    ///
+    /// Parameters:
+    ///   - blueprints: The blueprints used to extract custom structured output from the document.
+    ///   - encryptionConfiguration: The AWS KMS encryption configuration used to encrypt the analysis output. If you don't specify a value, Amazon Textract encrypts the output using an AWS owned key.
+    ///   - inputConfiguration: The Amazon S3 location of the input document to analyze.
+    ///   - notificationConfiguration: Notification settings for the job.
+    ///   - outputConfiguration: The Amazon S3 location where the analysis results are written.
+    ///   - projectArn: The Amazon Resource Name (ARN) of the project whose configuration is used to analyze the document.
+    ///   - tags: A set of tags (key-value pairs) to assign to the document insights job.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startDocumentInsights(
+        blueprints: [BlueprintItem]? = nil,
+        encryptionConfiguration: EncryptionConfiguration? = nil,
+        inputConfiguration: InputConfiguration,
+        notificationConfiguration: NotificationConfiguration? = nil,
+        outputConfiguration: OutputConfiguration,
+        projectArn: String? = nil,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartDocumentInsightsResponse {
+        let input = StartDocumentInsightsRequest(
+            blueprints: blueprints, 
+            encryptionConfiguration: encryptionConfiguration, 
+            inputConfiguration: inputConfiguration, 
+            notificationConfiguration: notificationConfiguration, 
+            outputConfiguration: outputConfiguration, 
+            projectArn: projectArn, 
+            tags: tags
+        )
+        return try await self.startDocumentInsights(input, logger: logger)
     }
 
     /// Starts the asynchronous detection of text in a document. Amazon Textract can detect lines of text and the words that make up a line of text.  StartDocumentTextDetection can analyze text in documents that are in JPEG, PNG, TIFF, and PDF format. The documents are stored in an Amazon S3 bucket. Use DocumentLocation to specify the bucket name and file name of the document.   StartDocumentTextDetection returns a job identifier (JobId) that you use to get the results of the operation. When text detection is finished, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that you specify in NotificationChannel. To get the results of the text detection operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call GetDocumentTextDetection, and pass the job identifier (JobId) from the initial call to StartDocumentTextDetection. For more information, see Document Text Detection.
@@ -1021,12 +1424,97 @@ public struct Textract: AWSService {
         )
         return try await self.updateAdapter(input, logger: logger)
     }
+
+    /// Updates an existing blueprint, replacing its schema and, optionally, its encryption configuration.
+    @Sendable
+    @inlinable
+    public func updateBlueprint(_ input: UpdateBlueprintRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBlueprintResponse {
+        try await self.client.execute(
+            operation: "UpdateBlueprint", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an existing blueprint, replacing its schema and, optionally, its encryption configuration.
+    ///
+    /// Parameters:
+    ///   - blueprintArn: The Amazon Resource Name (ARN) of the blueprint to update.
+    ///   - encryptionConfiguration: The AWS KMS encryption configuration used to encrypt the blueprint at rest.
+    ///   - schema: The updated schema of the blueprint, which defines the fields to extract and their expected structure.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateBlueprint(
+        blueprintArn: String,
+        encryptionConfiguration: EncryptionConfiguration? = nil,
+        schema: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateBlueprintResponse {
+        let input = UpdateBlueprintRequest(
+            blueprintArn: blueprintArn, 
+            encryptionConfiguration: encryptionConfiguration, 
+            schema: schema
+        )
+        return try await self.updateBlueprint(input, logger: logger)
+    }
+
+    /// Updates the configuration of an existing project. If you omit a configuration, UpdateProject leaves it unchanged. A configuration that you supply replaces the stored one, so include every setting that you want to keep.
+    @Sendable
+    @inlinable
+    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectResponse {
+        try await self.client.execute(
+            operation: "UpdateProject", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the configuration of an existing project. If you omit a configuration, UpdateProject leaves it unchanged. A configuration that you supply replaces the stored one, so include every setting that you want to keep.
+    ///
+    /// Parameters:
+    ///   - customConfiguration: The configuration that associates blueprints with the project for custom output extraction. Replaces the stored custom configuration. To disable custom  configuration, specify an empty Blueprints list.
+    ///   - encryptionConfiguration: The AWS KMS encryption configuration used to encrypt the project at rest.
+    ///   - extractionConfiguration: The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format. Replaces the stored extraction configuration.
+    ///   - generativeConfiguration: The configuration that controls generative capabilities such as summarization and figure captioning. Replaces the stored generative configuration, so a capability that you omit is turned off.
+    ///   - projectArn: The Amazon Resource Name (ARN) of the project to update.
+    ///   - projectDescription: The updated description of the project.
+    ///   - sensitiveDataConfiguration: The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII). Replaces the stored sensitive data configuration. To turn off detection, set DetectionMode to DISABLED.
+    ///   - splitterConfiguration: The configuration that controls whether multi-document packets are split into individual documents. Replaces the stored splitter configuration.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateProject(
+        customConfiguration: CustomConfiguration? = nil,
+        encryptionConfiguration: EncryptionConfiguration? = nil,
+        extractionConfiguration: ExtractionConfiguration? = nil,
+        generativeConfiguration: GenerativeConfiguration? = nil,
+        projectArn: String,
+        projectDescription: String? = nil,
+        sensitiveDataConfiguration: SensitiveDataConfiguration? = nil,
+        splitterConfiguration: SplitterConfiguration? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateProjectResponse {
+        let input = UpdateProjectRequest(
+            customConfiguration: customConfiguration, 
+            encryptionConfiguration: encryptionConfiguration, 
+            extractionConfiguration: extractionConfiguration, 
+            generativeConfiguration: generativeConfiguration, 
+            projectArn: projectArn, 
+            projectDescription: projectDescription, 
+            sensitiveDataConfiguration: sensitiveDataConfiguration, 
+            splitterConfiguration: splitterConfiguration
+        )
+        return try await self.updateProject(input, logger: logger)
+    }
 }
 
 extension Textract {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Textract, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1118,6 +1606,86 @@ extension Textract {
         )
         return self.listAdaptersPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``listBlueprints(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBlueprintsPaginator(
+        _ input: ListBlueprintsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListBlueprintsRequest, ListBlueprintsResponse> {
+        return .init(
+            input: input,
+            command: self.listBlueprints,
+            inputKey: \ListBlueprintsRequest.nextToken,
+            outputKey: \ListBlueprintsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listBlueprints(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - blueprintArn: The Amazon Resource Name (ARN) of a blueprint to filter the results by.
+    ///   - maxResults: The maximum number of blueprints to return in each page of results. If you don't specify a value, the service selects a default page size. Use the NextToken value in the response to retrieve any remaining results.
+    ///   - projectFilter: A filter that limits the results to blueprints associated with the specified project.
+    ///   - resourceOwner: A filter that limits the results to blueprints owned by your account or to blueprints provided by Amazon Textract.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listBlueprintsPaginator(
+        blueprintArn: String? = nil,
+        maxResults: Int? = nil,
+        projectFilter: ProjectFilter? = nil,
+        resourceOwner: ResourceOwner? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListBlueprintsRequest, ListBlueprintsResponse> {
+        let input = ListBlueprintsRequest(
+            blueprintArn: blueprintArn, 
+            maxResults: maxResults, 
+            projectFilter: projectFilter, 
+            resourceOwner: resourceOwner
+        )
+        return self.listBlueprintsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listProjects(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listProjectsPaginator(
+        _ input: ListProjectsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
+        return .init(
+            input: input,
+            command: self.listProjects,
+            inputKey: \ListProjectsRequest.nextToken,
+            outputKey: \ListProjectsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listProjects(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - blueprintFilter: A filter that limits the results to projects associated with the specified blueprint.
+    ///   - maxResults: The maximum number of projects to return in each page of results. If you don't specify a value, the service selects a default page size. Use the NextToken value in the response to retrieve any remaining results.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listProjectsPaginator(
+        blueprintFilter: BlueprintFilter? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
+        let input = ListProjectsRequest(
+            blueprintFilter: blueprintFilter, 
+            maxResults: maxResults
+        )
+        return self.listProjectsPaginator(input, logger: logger)
+    }
 }
 
 extension Textract.ListAdapterVersionsRequest: AWSPaginateToken {
@@ -1139,6 +1707,30 @@ extension Textract.ListAdaptersRequest: AWSPaginateToken {
         return .init(
             afterCreationTime: self.afterCreationTime,
             beforeCreationTime: self.beforeCreationTime,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Textract.ListBlueprintsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Textract.ListBlueprintsRequest {
+        return .init(
+            blueprintArn: self.blueprintArn,
+            maxResults: self.maxResults,
+            nextToken: token,
+            projectFilter: self.projectFilter,
+            resourceOwner: self.resourceOwner
+        )
+    }
+}
+
+extension Textract.ListProjectsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Textract.ListProjectsRequest {
+        return .init(
+            blueprintFilter: self.blueprintFilter,
             maxResults: self.maxResults,
             nextToken: token
         )
