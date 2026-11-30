@@ -25,6 +25,15 @@ import Foundation
 extension Route53 {
     // MARK: Enums
 
+    public enum AZAffinityLocationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case availabilityZone = "AvailabilityZone"
+        case availabilityZoneGroup = "AvailabilityZoneGroup"
+        case global = "Global"
+        case partition = "Partition"
+        case region = "Region"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AcceleratedRecoveryStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disableFailed = "DISABLE_FAILED"
         case disabled = "DISABLED"
@@ -38,6 +47,7 @@ extension Route53 {
     }
 
     public enum AccountLimitType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case maxHealthCheckSourcesByOwner = "MAX_HEALTH_CHECK_SOURCES_BY_OWNER"
         case maxHealthChecksByOwner = "MAX_HEALTH_CHECKS_BY_OWNER"
         case maxHostedZonesByOwner = "MAX_HOSTED_ZONES_BY_OWNER"
         case maxReusableDelegationSetsByOwner = "MAX_REUSABLE_DELEGATION_SETS_BY_OWNER"
@@ -50,6 +60,35 @@ extension Route53 {
         case create = "CREATE"
         case delete = "DELETE"
         case upsert = "UPSERT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ChangeGuardrailName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case activeDelegationCheck = "ACTIVE_DELEGATION_CHECK"
+        case activeRecordCheck = "ACTIVE_RECORD_CHECK"
+        case aliasTargetCheck = "ALIAS_TARGET_CHECK"
+        case nsDelegationAuthorityCheck = "NS_DELEGATION_AUTHORITY_CHECK"
+        case nsFormatCheck = "NS_FORMAT_CHECK"
+        case nsOcclusionCheck = "NS_OCCLUSION_CHECK"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ChangeGuardrailStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ChangeHistoryOperation: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case changeResourceRecordSets = "ChangeResourceRecordSets"
+        case createHostedZone = "CreateHostedZone"
+        case deleteHostedZone = "DeleteHostedZone"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ChangeHistorySortOrder: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ascending = "ASCENDING"
+        case descending = "DESCENDING"
         public var description: String { return self.rawValue }
     }
 
@@ -123,6 +162,26 @@ extension Route53 {
         public var description: String { return self.rawValue }
     }
 
+    public enum EndpointType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `private` = "PRIVATE"
+        case `public` = "PUBLIC"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FeatureEnablement: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FeatureStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case disabling = "DISABLING"
+        case enabled = "ENABLED"
+        case enabling = "ENABLING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum HealthCheckRegion: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case apNortheast1 = "ap-northeast-1"
         case apSoutheast1 = "ap-southeast-1"
@@ -132,6 +191,29 @@ extension Route53 {
         case usEast1 = "us-east-1"
         case usWest1 = "us-west-1"
         case usWest2 = "us-west-2"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum HealthCheckSourceStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createCompleted = "CREATE_COMPLETED"
+        case createFailed = "CREATE_FAILED"
+        case createInProgress = "CREATE_IN_PROGRESS"
+        case createPending = "CREATE_PENDING"
+        case deleteCompleted = "DELETE_COMPLETED"
+        case deleteFailed = "DELETE_FAILED"
+        case deleteInProgress = "DELETE_IN_PROGRESS"
+        case deletePending = "DELETE_PENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum HealthCheckSourceStatusReasonCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ec2LimitExceeded = "EC2_LIMIT_EXCEEDED"
+        case insufficientSubnetIps = "INSUFFICIENT_SUBNET_IPS"
+        case internalError = "INTERNAL_ERROR"
+        case invalidConfiguration = "INVALID_CONFIGURATION"
+        case invalidSecurityGroup = "INVALID_SECURITY_GROUP"
+        case invalidSubnet = "INVALID_SUBNET"
+        case slrMissingOrNotAssumable = "SLR_MISSING_OR_NOT_ASSUMABLE"
         public var description: String { return self.rawValue }
     }
 
@@ -150,6 +232,12 @@ extension Route53 {
     public enum HostedZoneLimitType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case maxRrsetsByZone = "MAX_RRSETS_BY_ZONE"
         case maxVpcsAssociatedByZone = "MAX_VPCS_ASSOCIATED_BY_ZONE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum HostedZoneTier: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case advanced = "ADVANCED"
+        case standard = "STANDARD"
         public var description: String { return self.rawValue }
     }
 
@@ -259,6 +347,7 @@ extension Route53 {
 
     public enum TagResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case healthcheck = "healthcheck"
+        case healthchecksource = "healthchecksource"
         case hostedzone = "hostedzone"
         public var description: String { return self.rawValue }
     }
@@ -315,9 +404,33 @@ extension Route53 {
 
     // MARK: Shapes
 
+    public struct AZAffinity: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the location. You can specify only generally available Availability Zones and Zone Groups. Zone Group, Region, and partition IDs must belong to a partition that you can use. Specify the ID in lowercase, in the format that corresponds to LocationType:   For AvailabilityZone, the Availability Zone ID (not the Availability Zone name or a Local Zone ID), such as use1-az1.   For AvailabilityZoneGroup, the Zone Group that an Availability Zone belongs to (not a Local Zone group), such as us-east-1-zg-1.   For Region, the Region code, such as us-east-1.   For Partition, the partition name, such as aws.   For Global, the value global.
+        public let locationId: String?
+        /// The level of the location that LocationId identifies. Valid values, from most to least specific:    AvailabilityZone: A single Availability Zone.    AvailabilityZoneGroup: A Zone Group, which is a group of Availability Zones in an Amazon Web Services Region.    Region: An entire Amazon Web Services Region.    Partition: An entire Amazon Web Services partition.    Global: All locations.   We recommend that you create a record for the Global location type so that every query gets an answer. Route 53 responds with it when a query matches no more specific record, or when it's the only healthy record that matches. Without a Global record, Route 53 returns a "no answer" response to queries that don't match any other record.
+        public let locationType: AZAffinityLocationType?
+
+        @inlinable
+        public init(locationId: String? = nil, locationType: AZAffinityLocationType? = nil) {
+            self.locationId = locationId
+            self.locationType = locationType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.locationId, name: "locationId", parent: name, max: 64)
+            try self.validate(self.locationId, name: "locationId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case locationId = "LocationId"
+            case locationType = "LocationType"
+        }
+    }
+
     public struct AccountLimit: AWSDecodableShape {
         /// The limit that you requested. Valid values include the following:    MAX_HEALTH_CHECKS_BY_OWNER: The maximum
-        /// 					number of health checks that you can create using the current account.    MAX_HOSTED_ZONES_BY_OWNER: The maximum number
+        /// 					number of health checks that you can create using the current account.    MAX_HEALTH_CHECK_SOURCES_BY_OWNER: The maximum
+        /// 					number of health check sources that you can create using the current account.    MAX_HOSTED_ZONES_BY_OWNER: The maximum number
         /// 					of hosted zones that you can create using the current account.    MAX_REUSABLE_DELEGATION_SETS_BY_OWNER: The
         /// 					maximum number of reusable delegation sets that you can create using the current
         /// 					account.    MAX_TRAFFIC_POLICIES_BY_OWNER: The maximum
@@ -491,8 +604,8 @@ extension Route53 {
         /// 							CNAME record for the zone apex isn't supported even for an alias
         /// 							record.
         public let dnsName: String
-        ///  Applies only to alias, failover alias, geolocation alias, latency alias, and
-        /// 				weighted alias resource record sets: When
+        ///  Applies only to alias, az-affinity alias, failover alias, geolocation
+        /// 				alias, latency alias, and weighted alias resource record sets: When
         /// 				EvaluateTargetHealth is true, an alias resource record set
         /// 			inherits the health of the referenced Amazon Web Services resource, such as an ELB load
         /// 			balancer or another resource record set in the hosted zone. Note the following:  CloudFront distributions  You can't set EvaluateTargetHealth to true when
@@ -663,7 +776,7 @@ extension Route53 {
         }
     }
 
-    public struct Change: AWSEncodableShape {
+    public struct Change: AWSEncodableShape & AWSDecodableShape {
         /// The action to perform:    CREATE: Creates a resource record set that has the specified
         /// 					values.    DELETE: Deletes a existing resource record set.  To delete the resource record set that is associated with a traffic policy
         /// 						instance, use DeleteTrafficPolicyInstance. Amazon Route 53 will delete the
@@ -693,7 +806,7 @@ extension Route53 {
         }
     }
 
-    public struct ChangeBatch: AWSEncodableShape {
+    public struct ChangeBatch: AWSEncodableShape & AWSDecodableShape {
         public struct _ChangesEncoding: ArrayCoderProperties { public static let member = "Change" }
 
         /// Information about the changes to make to the record sets.
@@ -720,6 +833,44 @@ extension Route53 {
         private enum CodingKeys: String, CodingKey {
             case changes = "Changes"
             case comment = "Comment"
+        }
+    }
+
+    public struct ChangeBatchSummary: AWSDecodableShape {
+        /// The number of changes in the change batch. For CreateHostedZone, the value is 0.
+        public let changeCount: Int64
+        /// The ID of the change batch. This is the same ID that ChangeResourceRecordSets returns in ChangeInfo/Id and that you pass to GetChange.
+        public let changeId: String
+        /// The comment that was submitted with the change batch, if any.
+        public let comment: String?
+        /// The Route 53 API operation that submitted the change batch: ChangeResourceRecordSets or CreateHostedZone. New values might be added, so ignore values that your code doesn't recognize.
+        public let operation: ChangeHistoryOperation
+        /// The request ID of the call that submitted the change batch. CloudTrail records the same value in requestID, so you can use it to find the CloudTrail event for the change. This element is absent when there was no request.
+        public let requestId: String?
+        /// The date and time, in UTC, when the change batch was submitted.
+        public let submittedAt: Date
+        /// The Amazon Resource Name of the principal that submitted the request, for example, arn:aws:sts::111122223333:assumed-role/Admin/my-session. This element is absent when Route 53 has no principal to record for the change.
+        public let submittedBy: String?
+
+        @inlinable
+        public init(changeCount: Int64, changeId: String, comment: String? = nil, operation: ChangeHistoryOperation, requestId: String? = nil, submittedAt: Date, submittedBy: String? = nil) {
+            self.changeCount = changeCount
+            self.changeId = changeId
+            self.comment = comment
+            self.operation = operation
+            self.requestId = requestId
+            self.submittedAt = submittedAt
+            self.submittedBy = submittedBy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case changeCount = "ChangeCount"
+            case changeId = "ChangeId"
+            case comment = "Comment"
+            case operation = "Operation"
+            case requestId = "RequestId"
+            case submittedAt = "SubmittedAt"
+            case submittedBy = "SubmittedBy"
         }
     }
 
@@ -785,6 +936,42 @@ extension Route53 {
 
         private enum CodingKeys: String, CodingKey {
             case id = "Id"
+        }
+    }
+
+    public struct ChangeGuardrail: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the guardrail. Valid values are the following:  NS_FORMAT_CHECK  This guardrail rejects an NS record whose value looks like a Route 53 name server but isn't one.  NS_DELEGATION_AUTHORITY_CHECK  This guardrail rejects an NS record that delegates a subdomain to Route 53 name servers that don't host it. This guardrail applies only to public hosted zones.  NS_OCCLUSION_CHECK  This guardrail rejects a change that leaves records under a delegated subdomain, where resolvers never use them.  ALIAS_TARGET_CHECK  This guardrail rejects deleting a record that an alias record in the same hosted zone points to.  ACTIVE_RECORD_CHECK  This guardrail rejects deleting a record that still receives DNS queries, if no other record with the same name and type remains to answer them.  ACTIVE_DELEGATION_CHECK  This guardrail rejects deleting the NS record for a subdomain while resolvers are still referred to it.   The tier of the hosted zone determines which guardrails it includes and which ones you can turn on.
+        public let name: ChangeGuardrailName
+        /// The status of the guardrail. Valid values are the following:  ENABLED   ENABLED means that the guardrail is turned on.  DISABLED   DISABLED means that the guardrail is turned off.
+        public let status: ChangeGuardrailStatus
+
+        @inlinable
+        public init(name: ChangeGuardrailName, status: ChangeGuardrailStatus) {
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case status = "Status"
+        }
+    }
+
+    public struct ChangeHistoryFeature: AWSDecodableShape {
+        /// The earliest date and time from which you can read the change history of the hosted zone. Route 53 returns this value only when Status is ENABLED.
+        public let retentionStartsAt: Date?
+        /// Indicates whether Change History is turned on for the hosted zone. Valid values are the following:    ENABLED: Change History is turned on for the hosted zone.    DISABLED: Change History is turned off for the hosted zone.   Route 53 turns Change History on or off when the hosted zone moves to or from a tier that includes it.
+        public let status: FeatureEnablement?
+
+        @inlinable
+        public init(retentionStartsAt: Date? = nil, status: FeatureEnablement? = nil) {
+            self.retentionStartsAt = retentionStartsAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case retentionStartsAt = "RetentionStartsAt"
+            case status = "Status"
         }
     }
 
@@ -870,8 +1057,8 @@ extension Route53 {
         public struct _RemoveTagKeysEncoding: ArrayCoderProperties { public static let member = "Key" }
 
         /// A complex type that contains a list of the tags that you want to add to the specified
-        /// 			health check or hosted zone and/or the tags that you want to edit Value
-        /// 			for. You can add a maximum of 10 tags to a health check or a hosted zone.
+        /// 			health check, health check source, or hosted zone and/or the tags that you want to edit Value
+        /// 			for. You can add a maximum of 10 tags to a health check, a health check source, or a hosted zone.
         @OptionalCustomCoding<ArrayCoder<_AddTagsEncoding, Tag>>
         public var addTags: [Tag]?
         /// A complex type that contains a list of the tags that you want to delete from the
@@ -880,7 +1067,7 @@ extension Route53 {
         public var removeTagKeys: [String]?
         /// The ID of the resource for which you want to add, change, or delete tags.
         public let resourceId: String
-        /// The type of the resource.   The resource type for health checks is healthcheck.   The resource type for hosted zones is hostedzone.
+        /// The type of the resource.   The resource type for health checks is healthcheck.   The resource type for health check sources is healthchecksource.   The resource type for hosted zones is hostedzone.
         public let resourceType: TagResourceType
 
         @inlinable
@@ -1263,13 +1450,83 @@ extension Route53 {
         }
     }
 
+    public struct CreateHealthCheckSourceRequest: AWSEncodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// A unique, case-sensitive identifier that ensures that the operation completes no more than one time. If you retry a CreateHealthCheckSource request with the same CallerReference and the same settings as a previous request, Route 53 returns the existing health check source without creating a duplicate. If that health check source has a status of CREATE_FAILED, Route 53 tries to create it again. To create a new health check source after a failure, specify a new value for CallerReference. If a health check source with the same CallerReference already exists and the settings differ, Route 53 returns a HealthCheckSourceAlreadyExists error.
+        public let callerReference: String?
+        /// A complex type that contains the virtual private cloud (VPC), subnets, and security groups for the health check source.
+        public let healthCheckSourceConfig: HealthCheckSourceConfig
+        /// A complex type that contains a list of the tags that you want to apply to the health check source when you create it.
+        @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+
+        @inlinable
+        public init(callerReference: String? = CreateHealthCheckSourceRequest.idempotencyToken(), healthCheckSourceConfig: HealthCheckSourceConfig, tags: [Tag]? = nil) {
+            self.callerReference = callerReference
+            self.healthCheckSourceConfig = healthCheckSourceConfig
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.callerReference, name: "callerReference", parent: name, max: 64)
+            try self.validate(self.callerReference, name: "callerReference", parent: name, min: 1)
+            try self.healthCheckSourceConfig.validate(name: "\(name).healthCheckSourceConfig")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 10)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case callerReference = "CallerReference"
+            case healthCheckSourceConfig = "HealthCheckSourceConfig"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateHealthCheckSourceResponse: AWSDecodableShape {
+        /// The ID of the new health check source. Route 53 assigns this ID when it creates the source.
+        public let healthCheckSourceId: String
+        /// The current status of the health check source. Immediately after you create a health check source, the status is CREATE_PENDING. If the request is a retry with the same CallerReference, the status is the current status of the existing health check source.
+        public let healthCheckSourceStatus: HealthCheckSourceStatus
+        /// The unique URL representing the new health check source.
+        public let location: String
+
+        @inlinable
+        public init(healthCheckSourceId: String, healthCheckSourceStatus: HealthCheckSourceStatus, location: String) {
+            self.healthCheckSourceId = healthCheckSourceId
+            self.healthCheckSourceStatus = healthCheckSourceStatus
+            self.location = location
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.healthCheckSourceId = try container.decode(String.self, forKey: .healthCheckSourceId)
+            self.healthCheckSourceStatus = try container.decode(HealthCheckSourceStatus.self, forKey: .healthCheckSourceStatus)
+            self.location = try response.decodeHeader(String.self, key: "Location")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case healthCheckSourceId = "HealthCheckSourceId"
+            case healthCheckSourceStatus = "HealthCheckSourceStatus"
+        }
+    }
+
     public struct CreateHostedZoneRequest: AWSEncodableShape {
+        public struct _ChangeGuardrailsEncoding: ArrayCoderProperties { public static let member = "ChangeGuardrail" }
+
         /// A unique string that identifies the request and that allows failed
         /// 				CreateHostedZone requests to be retried without the risk of executing
         /// 			the operation twice. You must use a unique CallerReference string every
         /// 			time you submit a CreateHostedZone request. CallerReference
         /// 			can be any unique string, for example, a date/time stamp.
         public let callerReference: String
+        /// Specify the optional Change Guardrails to turn on for the hosted zone. Each entry specifies the name and status of a guardrail. For the guardrail names and statuses, see ChangeGuardrail. Route 53 turns on the guardrails that the tier of the hosted zone includes, so you don't need to specify them. If you turn on a guardrail that the tier doesn't offer, Route 53 returns an InvalidInput error.
+        @OptionalCustomCoding<ArrayCoder<_ChangeGuardrailsEncoding, ChangeGuardrail>>
+        public var changeGuardrails: [ChangeGuardrail]?
         /// If you want to associate a reusable delegation set with this hosted zone, the ID that
         /// 				Amazon Route 53 assigned to the reusable delegation set when you created it.
         /// 			For more information about reusable delegation sets, see CreateReusableDelegationSet. If you are using a reusable delegation set to create a public hosted zone for a subdomain,
@@ -1277,6 +1534,8 @@ extension Route53 {
         /// 			If you have overlapping nameservers, the operation will cause a
         /// 				ConflictingDomainsExist error.
         public let delegationSetId: String?
+        /// Specifies whether to enable public DNS fallback for the hosted zone. When public DNS fallback is enabled and a query for a domain name in the private hosted zone matches no existing name (NXDOMAIN), Route 53 retries the query against public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type. Set to true to enable public DNS fallback, or false to disable it. The default is false. Public DNS fallback is supported only for private hosted zones. If you specify true for a public hosted zone, the request fails with an InvalidInput error.
+        public let enablePublicDNSFallback: Bool?
         /// (Optional) A complex type that contains the following optional values:   For public and private hosted zones, an optional comment   For private hosted zones, an optional PrivateZone element   If you don't specify a comment or the PrivateZone element, omit
         /// 				HostedZoneConfig and the other elements.
         public let hostedZoneConfig: HostedZoneConfig?
@@ -1297,9 +1556,11 @@ extension Route53 {
         public let vpc: VPC?
 
         @inlinable
-        public init(callerReference: String, delegationSetId: String? = nil, hostedZoneConfig: HostedZoneConfig? = nil, name: String, vpc: VPC? = nil) {
+        public init(callerReference: String, changeGuardrails: [ChangeGuardrail]? = nil, delegationSetId: String? = nil, enablePublicDNSFallback: Bool? = nil, hostedZoneConfig: HostedZoneConfig? = nil, name: String, vpc: VPC? = nil) {
             self.callerReference = callerReference
+            self.changeGuardrails = changeGuardrails
             self.delegationSetId = delegationSetId
+            self.enablePublicDNSFallback = enablePublicDNSFallback
             self.hostedZoneConfig = hostedZoneConfig
             self.name = name
             self.vpc = vpc
@@ -1308,6 +1569,7 @@ extension Route53 {
         public func validate(name: String) throws {
             try self.validate(self.callerReference, name: "callerReference", parent: name, max: 128)
             try self.validate(self.callerReference, name: "callerReference", parent: name, min: 1)
+            try self.validate(self.changeGuardrails, name: "changeGuardrails", parent: name, min: 1)
             try self.validate(self.delegationSetId, name: "delegationSetId", parent: name, max: 32)
             try self.hostedZoneConfig?.validate(name: "\(name).hostedZoneConfig")
             try self.validate(self.name, name: "name", parent: name, max: 1024)
@@ -1316,7 +1578,9 @@ extension Route53 {
 
         private enum CodingKeys: String, CodingKey {
             case callerReference = "CallerReference"
+            case changeGuardrails = "ChangeGuardrails"
             case delegationSetId = "DelegationSetId"
+            case enablePublicDNSFallback = "EnablePublicDNSFallback"
             case hostedZoneConfig = "HostedZoneConfig"
             case name = "Name"
             case vpc = "VPC"
@@ -1489,6 +1753,45 @@ extension Route53 {
         private enum CodingKeys: String, CodingKey {
             case queryLoggingConfig = "QueryLoggingConfig"
         }
+    }
+
+    public struct CreateResourceRecordSetProtectionsRequest: AWSEncodableShape {
+        public struct _ProtectionsEncoding: ArrayCoderProperties { public static let member = "ResourceRecordSetProtectionConfig" }
+
+        /// The ID of the hosted zone that contains the resource record sets that you want to protect.
+        public let hostedZoneId: String
+        /// The protections to create. Each entry specifies a resource record set name and type, and an optional comment. The list must contain at least one entry and can contain up to 100 entries. Each name and type can appear only once in the list.
+        @CustomCoding<ArrayCoder<_ProtectionsEncoding, ResourceRecordSetProtectionConfig>>
+        public var protections: [ResourceRecordSetProtectionConfig]
+
+        @inlinable
+        public init(hostedZoneId: String, protections: [ResourceRecordSetProtectionConfig]) {
+            self.hostedZoneId = hostedZoneId
+            self.protections = protections
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.hostedZoneId, key: "HostedZoneId")
+            try container.encode(self.protections, forKey: .protections)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.hostedZoneId, name: "hostedZoneId", parent: name, max: 32)
+            try self.protections.forEach {
+                try $0.validate(name: "\(name).protections[]")
+            }
+            try self.validate(self.protections, name: "protections", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case protections = "Protections"
+        }
+    }
+
+    public struct CreateResourceRecordSetProtectionsResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct CreateReusableDelegationSetRequest: AWSEncodableShape {
@@ -1927,6 +2230,47 @@ extension Route53 {
         public init() {}
     }
 
+    public struct DeleteHealthCheckSourceRequest: AWSEncodableShape {
+        /// The ID of the health check source that you want to delete.
+        public let healthCheckSourceId: String
+
+        @inlinable
+        public init(healthCheckSourceId: String) {
+            self.healthCheckSourceId = healthCheckSourceId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.healthCheckSourceId, key: "HealthCheckSourceId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, max: 64)
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteHealthCheckSourceResponse: AWSDecodableShape {
+        /// The ID of the health check source that is being deleted.
+        public let healthCheckSourceId: String
+        /// The status of the health check source after Route 53 accepts the delete request. The value is DELETE_PENDING, or the current status if deletion of the health check source was already in progress.
+        public let healthCheckSourceStatus: HealthCheckSourceStatus
+
+        @inlinable
+        public init(healthCheckSourceId: String, healthCheckSourceStatus: HealthCheckSourceStatus) {
+            self.healthCheckSourceId = healthCheckSourceId
+            self.healthCheckSourceStatus = healthCheckSourceStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case healthCheckSourceId = "HealthCheckSourceId"
+            case healthCheckSourceStatus = "HealthCheckSourceStatus"
+        }
+    }
+
     public struct DeleteHostedZoneRequest: AWSEncodableShape {
         /// The ID of the hosted zone you want to delete.
         public let id: String
@@ -2029,6 +2373,45 @@ extension Route53 {
     }
 
     public struct DeleteQueryLoggingConfigResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteResourceRecordSetProtectionsRequest: AWSEncodableShape {
+        public struct _ProtectionsEncoding: ArrayCoderProperties { public static let member = "ResourceRecordSetProtectionKey" }
+
+        /// The ID of the hosted zone that contains the protections that you want to delete.
+        public let hostedZoneId: String
+        /// The name and type of each protection to delete. The list must contain at least one entry and can contain up to 100 entries. Each name and type can appear only once in the list.
+        @CustomCoding<ArrayCoder<_ProtectionsEncoding, ResourceRecordSetProtectionKey>>
+        public var protections: [ResourceRecordSetProtectionKey]
+
+        @inlinable
+        public init(hostedZoneId: String, protections: [ResourceRecordSetProtectionKey]) {
+            self.hostedZoneId = hostedZoneId
+            self.protections = protections
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.hostedZoneId, key: "HostedZoneId")
+            try container.encode(self.protections, forKey: .protections)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.hostedZoneId, name: "hostedZoneId", parent: name, max: 32)
+            try self.protections.forEach {
+                try $0.validate(name: "\(name).protections[]")
+            }
+            try self.validate(self.protections, name: "protections", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case protections = "Protections"
+        }
+    }
+
+    public struct DeleteResourceRecordSetProtectionsResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -2416,7 +2799,8 @@ extension Route53 {
 
     public struct GetAccountLimitRequest: AWSEncodableShape {
         /// The limit that you want to get. Valid values include the following:    MAX_HEALTH_CHECKS_BY_OWNER: The maximum
-        /// 					number of health checks that you can create using the current account.    MAX_HOSTED_ZONES_BY_OWNER: The maximum number
+        /// 					number of health checks that you can create using the current account.    MAX_HEALTH_CHECK_SOURCES_BY_OWNER: The maximum
+        /// 					number of health check sources that you can create using the current account.    MAX_HOSTED_ZONES_BY_OWNER: The maximum number
         /// 					of hosted zones that you can create using the current account.    MAX_REUSABLE_DELEGATION_SETS_BY_OWNER: The
         /// 					maximum number of reusable delegation sets that you can create using the current
         /// 					account.    MAX_TRAFFIC_POLICIES_BY_OWNER: The maximum
@@ -2723,6 +3107,43 @@ extension Route53 {
         }
     }
 
+    public struct GetHealthCheckSourceRequest: AWSEncodableShape {
+        /// The ID of the health check source that you want to get information about.
+        public let healthCheckSourceId: String
+
+        @inlinable
+        public init(healthCheckSourceId: String) {
+            self.healthCheckSourceId = healthCheckSourceId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.healthCheckSourceId, key: "HealthCheckSourceId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, max: 64)
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetHealthCheckSourceResponse: AWSDecodableShape {
+        /// A complex type that contains information about the specified health check source.
+        public let healthCheckSource: HealthCheckSource
+
+        @inlinable
+        public init(healthCheckSource: HealthCheckSource) {
+            self.healthCheckSource = healthCheckSource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case healthCheckSource = "HealthCheckSource"
+        }
+    }
+
     public struct GetHealthCheckStatusRequest: AWSEncodableShape {
         /// The ID for the health check that you want the current status for. When you created the
         /// 			health check, CreateHealthCheck returned the ID in the response, in the
@@ -2766,6 +3187,51 @@ extension Route53 {
 
         private enum CodingKeys: String, CodingKey {
             case healthCheckObservations = "HealthCheckObservations"
+        }
+    }
+
+    public struct GetHostedZoneChangeBatchRequest: AWSEncodableShape {
+        /// The ID of the change batch that you want to get. This is the ID that ChangeResourceRecordSets returns in ChangeInfo/Id. You can specify the ID with or without the /change/ prefix.
+        public let changeId: String
+        /// The ID of the hosted zone that contains the change batch.
+        public let hostedZoneId: String
+
+        @inlinable
+        public init(changeId: String, hostedZoneId: String) {
+            self.changeId = changeId
+            self.hostedZoneId = hostedZoneId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.changeId, key: "ChangeId")
+            request.encodePath(self.hostedZoneId, key: "HostedZoneId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.changeId, name: "changeId", parent: name, max: 32)
+            try self.validate(self.hostedZoneId, name: "hostedZoneId", parent: name, max: 32)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetHostedZoneChangeBatchResponse: AWSDecodableShape {
+        /// The changes in the change batch. Each resource record set is in the same form that ListResourceRecordSets returns. For example, the name is in lowercase and ends with a dot.
+        public let changeBatch: ChangeBatch
+        /// A summary of the change batch, including who submitted it and when.
+        public let changeBatchSummary: ChangeBatchSummary
+
+        @inlinable
+        public init(changeBatch: ChangeBatch, changeBatchSummary: ChangeBatchSummary) {
+            self.changeBatch = changeBatch
+            self.changeBatchSummary = changeBatchSummary
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case changeBatch = "ChangeBatch"
+            case changeBatchSummary = "ChangeBatchSummary"
         }
     }
 
@@ -3198,6 +3664,13 @@ extension Route53 {
         /// 			omit FullyQualifiedDomainName from the client_hello
         /// 			message.
         public let enableSNI: Bool?
+        /// Specifies whether the health check targets a public endpoint or a private endpoint in a
+        /// 			virtual private cloud (VPC). Valid values:    PUBLIC: The health check targets an endpoint that is reachable over the
+        /// 					internet. This is the default.    PRIVATE: The health check targets a private endpoint in your virtual private cloud. You must also
+        /// 					specify HealthCheckSourceId. PRIVATE isn't supported for health
+        /// 					checks with a Type of CALCULATED, CLOUDWATCH_METRIC, or RECOVERY_CONTROL.    You can't change the value of EndpointType after you create a health
+        /// 				check.
+        public let endpointType: EndpointType?
         /// The number of consecutive health checks that an endpoint must pass or fail for Amazon
         /// 			Route 53 to change the current status of the endpoint from unhealthy to healthy or vice
         /// 			versa. For more information, see How Amazon Route 53 Determines Whether an Endpoint Is Healthy in the
@@ -3244,6 +3717,10 @@ extension Route53 {
         /// 				IPAddress. If the value of Type is TCP, Route
         /// 			53 doesn't pass a Host header.
         public let fullyQualifiedDomainName: String?
+        /// The ID of the health check source that Route 53 uses to send health checks to a private
+        /// 			endpoint. Required when EndpointType is PRIVATE. You can change HealthCheckSourceId on an existing private health check. You can't add it to a public
+        /// 			health check. Each health check source supports a limited number of active health checks. If you reach that limit, specify a different health check source.
+        public let healthCheckSourceId: String?
         /// The number of child health checks that are associated with a CALCULATED
         /// 			health check that Amazon Route 53 must consider healthy for the CALCULATED
         /// 			health check to be considered healthy. To specify the child health checks that you want
@@ -3273,15 +3750,18 @@ extension Route53 {
         /// 					hexadecimal values, separated by colons (:), for example,
         /// 						2001:0db8:85a3:0000:0000:abcd:0001:2345. You can also shorten
         /// 					IPv6 addresses as described in RFC 5952, for example,
-        /// 						2001:db8:85a3::abcd:1:2345.   If the endpoint is an EC2 instance, we recommend that you create an Elastic IP
+        /// 						2001:db8:85a3::abcd:1:2345.   For a public health check, if the endpoint is an EC2 instance, we recommend that you create an Elastic IP
         /// 			address, associate it with your EC2 instance, and specify the Elastic IP address for
         /// 				IPAddress. This ensures that the IP address of your instance will never
-        /// 			change. For more information, see FullyQualifiedDomainName.  Constraints: Route 53 can't check the health of endpoints for which the IP address is
+        /// 			change. For more information, see FullyQualifiedDomainName.  Constraints: For a public health check (EndpointType of PUBLIC, the
+        /// 			default), Route 53 can't check the health of endpoints for which the IP address is
         /// 			in local, private, non-routable, or multicast ranges. For more information about IP
-        /// 			addresses for which you can't create health checks, see the following documents:    RFC 5735, Special Use IPv4
+        /// 			addresses for which you can't create public health checks, see the following documents:    RFC 5735, Special Use IPv4
         /// 						Addresses     RFC 6598, IANA-Reserved IPv4
         /// 						Prefix for Shared Address Space     RFC 5156, Special-Use IPv6
-        /// 						Addresses    When the value of Type is CALCULATED or
+        /// 						Addresses    For a private endpoint health check (EndpointType of PRIVATE),
+        /// 			if you specify IPAddress, it must be a private IPv4 or IPv6 address. Route 53 sends health checks to it from
+        /// 			the health check source that you specify in HealthCheckSourceId. When the value of Type is CALCULATED or
         /// 				CLOUDWATCH_METRIC, omit IPAddress.
         public let ipAddress: String?
         /// Specify whether you want Amazon Route 53 to measure the latency between health
@@ -3359,13 +3839,15 @@ extension Route53 {
         public let type: HealthCheckType
 
         @inlinable
-        public init(alarmIdentifier: AlarmIdentifier? = nil, childHealthChecks: [String]? = nil, disabled: Bool? = nil, enableSNI: Bool? = nil, failureThreshold: Int? = nil, fullyQualifiedDomainName: String? = nil, healthThreshold: Int? = nil, insufficientDataHealthStatus: InsufficientDataHealthStatus? = nil, inverted: Bool? = nil, ipAddress: String? = nil, measureLatency: Bool? = nil, port: Int? = nil, regions: [HealthCheckRegion]? = nil, requestInterval: Int? = nil, resourcePath: String? = nil, routingControlArn: String? = nil, searchString: String? = nil, type: HealthCheckType) {
+        public init(alarmIdentifier: AlarmIdentifier? = nil, childHealthChecks: [String]? = nil, disabled: Bool? = nil, enableSNI: Bool? = nil, endpointType: EndpointType? = nil, failureThreshold: Int? = nil, fullyQualifiedDomainName: String? = nil, healthCheckSourceId: String? = nil, healthThreshold: Int? = nil, insufficientDataHealthStatus: InsufficientDataHealthStatus? = nil, inverted: Bool? = nil, ipAddress: String? = nil, measureLatency: Bool? = nil, port: Int? = nil, regions: [HealthCheckRegion]? = nil, requestInterval: Int? = nil, resourcePath: String? = nil, routingControlArn: String? = nil, searchString: String? = nil, type: HealthCheckType) {
             self.alarmIdentifier = alarmIdentifier
             self.childHealthChecks = childHealthChecks
             self.disabled = disabled
             self.enableSNI = enableSNI
+            self.endpointType = endpointType
             self.failureThreshold = failureThreshold
             self.fullyQualifiedDomainName = fullyQualifiedDomainName
+            self.healthCheckSourceId = healthCheckSourceId
             self.healthThreshold = healthThreshold
             self.insufficientDataHealthStatus = insufficientDataHealthStatus
             self.inverted = inverted
@@ -3389,6 +3871,8 @@ extension Route53 {
             try self.validate(self.failureThreshold, name: "failureThreshold", parent: name, max: 10)
             try self.validate(self.failureThreshold, name: "failureThreshold", parent: name, min: 1)
             try self.validate(self.fullyQualifiedDomainName, name: "fullyQualifiedDomainName", parent: name, max: 255)
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, max: 64)
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, min: 1)
             try self.validate(self.healthThreshold, name: "healthThreshold", parent: name, max: 256)
             try self.validate(self.healthThreshold, name: "healthThreshold", parent: name, min: 0)
             try self.validate(self.ipAddress, name: "ipAddress", parent: name, max: 45)
@@ -3410,8 +3894,10 @@ extension Route53 {
             case childHealthChecks = "ChildHealthChecks"
             case disabled = "Disabled"
             case enableSNI = "EnableSNI"
+            case endpointType = "EndpointType"
             case failureThreshold = "FailureThreshold"
             case fullyQualifiedDomainName = "FullyQualifiedDomainName"
+            case healthCheckSourceId = "HealthCheckSourceId"
             case healthThreshold = "HealthThreshold"
             case insufficientDataHealthStatus = "InsufficientDataHealthStatus"
             case inverted = "Inverted"
@@ -3449,6 +3935,66 @@ extension Route53 {
             case ipAddress = "IPAddress"
             case region = "Region"
             case statusReport = "StatusReport"
+        }
+    }
+
+    public struct HealthCheckSource: AWSDecodableShape {
+        /// The virtual private cloud (VPC), subnets, and security groups for the health check source.
+        public let healthCheckSourceConfig: HealthCheckSourceConfig
+        /// The ID of the health check source. Route 53 assigns this ID when it creates the source.
+        public let healthCheckSourceId: String
+        /// The current status of the health check source. The health check source status can have one of the following values:    CREATE_PENDING - Route 53 accepted the request to create the source and hasn't started creating it. You can't use the source in a health check until its status is CREATE_COMPLETED.    CREATE_IN_PROGRESS - Route 53 is creating the source. You can't use the source in a health check until its status is CREATE_COMPLETED.    CREATE_COMPLETED - The source is ready to use.    CREATE_FAILED - Route 53 couldn't create the source. StatusReasonCode and StatusReason explain why.    DELETE_PENDING - Route 53 accepted the request to delete the source and hasn't started deleting it.    DELETE_IN_PROGRESS - Route 53 is deleting the source.    DELETE_COMPLETED - Route 53 has deleted the source. You can't retrieve a health check source in this status: GetHealthCheckSource returns NoSuchHealthCheckSource.    DELETE_FAILED - Route 53 couldn't delete the source. StatusReasonCode and StatusReason explain why.   If the status is CREATE_FAILED, fix the cause that StatusReasonCode indicates, and then either retry CreateHealthCheckSource with the same CallerReference and settings, or delete the source and create a new one. If the status is DELETE_FAILED, retry the DeleteHealthCheckSource request.
+        public let healthCheckSourceStatus: HealthCheckSourceStatus
+        /// A description of why the health check source has a status of CREATE_FAILED or DELETE_FAILED, and what you can do about it. The text corresponds to the value of StatusReasonCode. Route 53 returns this member only when StatusReasonCode is present.
+        public let statusReason: String?
+        /// A code that indicates why the health check source has a status of CREATE_FAILED or DELETE_FAILED. Route 53 returns this member only when the status is one of those values. The code can have one of the following values:    INSUFFICIENT_SUBNET_IPS - One of the specified subnets doesn't have enough free private IP addresses. Check the available IP addresses in each subnet, and delete network interfaces that you don't need.    EC2_LIMIT_EXCEEDED - Your account reached an Amazon virtual private cloud (VPC) quota for network interfaces or security groups. Delete network interfaces that you don't need, specify fewer security groups, or request a quota increase.    INVALID_SUBNET - One of the specified subnets doesn't exist or isn't valid, or an AvailabilityZoneId doesn't match the Availability Zone of its subnet. Check that each subnet ID is correct, that the subnet exists, and that each AvailabilityZoneId matches its subnet.    INVALID_SECURITY_GROUP - One of the specified security groups doesn't exist or isn't valid. Check that each security group ID is correct and that the security group exists.    INVALID_CONFIGURATION - The combination of VPC, subnets, and security groups isn't valid. Check that VpcId is correct and exists, that each subnet is in that VPC, and that the security groups for each subnet are in the same VPC as that subnet.    SLR_MISSING_OR_NOT_ASSUMABLE - Route 53 couldn't assume its service-linked role in your account. In IAM, check that the service-linked role for Route 53 private endpoint health checks exists and that no deletion task for it is in progress.    INTERNAL_ERROR - Route 53 encountered an internal error. Contact Amazon Web Services Support and provide the health check source ID.
+        public let statusReasonCode: HealthCheckSourceStatusReasonCode?
+
+        @inlinable
+        public init(healthCheckSourceConfig: HealthCheckSourceConfig, healthCheckSourceId: String, healthCheckSourceStatus: HealthCheckSourceStatus, statusReason: String? = nil, statusReasonCode: HealthCheckSourceStatusReasonCode? = nil) {
+            self.healthCheckSourceConfig = healthCheckSourceConfig
+            self.healthCheckSourceId = healthCheckSourceId
+            self.healthCheckSourceStatus = healthCheckSourceStatus
+            self.statusReason = statusReason
+            self.statusReasonCode = statusReasonCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case healthCheckSourceConfig = "HealthCheckSourceConfig"
+            case healthCheckSourceId = "HealthCheckSourceId"
+            case healthCheckSourceStatus = "HealthCheckSourceStatus"
+            case statusReason = "StatusReason"
+            case statusReasonCode = "StatusReasonCode"
+        }
+    }
+
+    public struct HealthCheckSourceConfig: AWSEncodableShape & AWSDecodableShape {
+        public struct _SubnetConfigurationListEncoding: ArrayCoderProperties { public static let member = "SubnetConfiguration" }
+
+        /// A complex type that contains two or three SubnetConfiguration elements, one in each Availability Zone that Route 53 uses for private endpoint health checks in the Amazon Web Services Region. The Availability Zones must be distinct. Route 53 creates network interfaces in each subnet and sends health check requests from all of them.
+        @CustomCoding<ArrayCoder<_SubnetConfigurationListEncoding, SubnetConfiguration>>
+        public var subnetConfigurationList: [SubnetConfiguration]
+        /// The ID of the virtual private cloud (VPC) that contains the subnets for the health check source. All subnets in SubnetConfigurationList must belong to this VPC.
+        public let vpcId: String
+
+        @inlinable
+        public init(subnetConfigurationList: [SubnetConfiguration], vpcId: String) {
+            self.subnetConfigurationList = subnetConfigurationList
+            self.vpcId = vpcId
+        }
+
+        public func validate(name: String) throws {
+            try self.subnetConfigurationList.forEach {
+                try $0.validate(name: "\(name).subnetConfigurationList[]")
+            }
+            try self.validate(self.subnetConfigurationList, name: "subnetConfigurationList", parent: name, max: 3)
+            try self.validate(self.subnetConfigurationList, name: "subnetConfigurationList", parent: name, min: 2)
+            try self.validate(self.vpcId, name: "vpcId", parent: name, max: 1024)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case subnetConfigurationList = "SubnetConfigurationList"
+            case vpcId = "VpcId"
         }
     }
 
@@ -3502,12 +4048,15 @@ extension Route53 {
     public struct HostedZoneConfig: AWSEncodableShape & AWSDecodableShape {
         /// Any comments that you want to include about the hosted zone.
         public let comment: String?
+        /// The tier of the hosted zone. The tier controls which features you get and which optional features you can turn on. Valid values are the following:  STANDARD   STANDARD is the default tier for new hosted zones.  ADVANCED   ADVANCED is a tier that includes Change History and offers more optional features.   If you don't specify a tier when you create a hosted zone, Route 53 uses STANDARD. Route 53 always returns this value. For pricing information, see Amazon Route 53 pricing on the AWS website.
+        public let hostedZoneTier: HostedZoneTier?
         /// A value that indicates whether this is a private hosted zone.
         public let privateZone: Bool?
 
         @inlinable
-        public init(comment: String? = nil, privateZone: Bool? = nil) {
+        public init(comment: String? = nil, hostedZoneTier: HostedZoneTier? = nil, privateZone: Bool? = nil) {
             self.comment = comment
+            self.hostedZoneTier = hostedZoneTier
             self.privateZone = privateZone
         }
 
@@ -3517,6 +4066,7 @@ extension Route53 {
 
         private enum CodingKeys: String, CodingKey {
             case comment = "Comment"
+            case hostedZoneTier = "HostedZoneTier"
             case privateZone = "PrivateZone"
         }
     }
@@ -3536,20 +4086,35 @@ extension Route53 {
     }
 
     public struct HostedZoneFeatures: AWSDecodableShape {
+        public struct _ChangeGuardrailsEncoding: ArrayCoderProperties { public static let member = "ChangeGuardrail" }
+
         /// The current status of accelerated recovery for the hosted zone.
         public let acceleratedRecoveryStatus: AcceleratedRecoveryStatus?
+        /// The name and status of each Change Guardrail for the hosted zone. For the guardrail names and statuses, see ChangeGuardrail.
+        @OptionalCustomCoding<ArrayCoder<_ChangeGuardrailsEncoding, ChangeGuardrail>>
+        public var changeGuardrails: [ChangeGuardrail]?
+        /// The status of Change History for the hosted zone, and the earliest time from which you can read its change history.
+        public let changeHistory: ChangeHistoryFeature?
         /// Information about any failures that occurred when attempting to enable or configure features for the hosted zone.
         public let failureReasons: HostedZoneFailureReasons?
+        /// The current status of public DNS fallback for the hosted zone. Valid values:    ENABLED: Public DNS fallback is enabled.    DISABLED: Public DNS fallback is disabled.    ENABLING: A request to enable public DNS fallback is still propagating.    DISABLING: A request to disable public DNS fallback is still propagating.
+        public let publicDNSFallbackStatus: FeatureStatus?
 
         @inlinable
-        public init(acceleratedRecoveryStatus: AcceleratedRecoveryStatus? = nil, failureReasons: HostedZoneFailureReasons? = nil) {
+        public init(acceleratedRecoveryStatus: AcceleratedRecoveryStatus? = nil, changeGuardrails: [ChangeGuardrail]? = nil, changeHistory: ChangeHistoryFeature? = nil, failureReasons: HostedZoneFailureReasons? = nil, publicDNSFallbackStatus: FeatureStatus? = nil) {
             self.acceleratedRecoveryStatus = acceleratedRecoveryStatus
+            self.changeGuardrails = changeGuardrails
+            self.changeHistory = changeHistory
             self.failureReasons = failureReasons
+            self.publicDNSFallbackStatus = publicDNSFallbackStatus
         }
 
         private enum CodingKeys: String, CodingKey {
             case acceleratedRecoveryStatus = "AcceleratedRecoveryStatus"
+            case changeGuardrails = "ChangeGuardrails"
+            case changeHistory = "ChangeHistory"
             case failureReasons = "FailureReasons"
+            case publicDNSFallbackStatus = "PublicDNSFallbackStatus"
         }
     }
 
@@ -3641,6 +4206,27 @@ extension Route53 {
         private enum CodingKeys: String, CodingKey {
             case message = "message"
             case messages = "messages"
+        }
+    }
+
+    public struct InvalidResourceRecordSetProtectionBatch: AWSErrorShape {
+        public struct _ErrorsEncoding: ArrayCoderProperties { public static let member = "ProtectionError" }
+
+        /// The entries that failed, with the reason that each one failed.
+        @CustomCoding<ArrayCoder<_ErrorsEncoding, ProtectionError>>
+        public var errors: [ProtectionError]
+        /// A message that explains why Route 53 couldn't process the CreateResourceRecordSetProtections or DeleteResourceRecordSetProtections request.
+        public let message: String?
+
+        @inlinable
+        public init(errors: [ProtectionError], message: String? = nil) {
+            self.errors = errors
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case message = "Message"
         }
     }
 
@@ -4033,6 +4619,118 @@ extension Route53 {
         }
     }
 
+    public struct ListHealthCheckSourcesRequest: AWSEncodableShape {
+        /// The maximum number of health check sources that you want ListHealthCheckSources to return. Route 53 returns a maximum of 100 health check sources. If you specify a value greater than 100, Route 53 returns only the first 100.
+        public let maxResults: Int?
+        /// The NextToken value from the previous response, if it included one. Specify it to get the next group of health check sources.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxresults")
+            request.encodeQuery(self.nextToken, key: "nexttoken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 64)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListHealthCheckSourcesResponse: AWSDecodableShape {
+        public struct _HealthCheckSourcesEncoding: ArrayCoderProperties { public static let member = "HealthCheckSource" }
+
+        /// A complex type that contains one HealthCheckSource element for each health check source that is associated with the current Amazon Web Services account.
+        @CustomCoding<ArrayCoder<_HealthCheckSourcesEncoding, HealthCheckSource>>
+        public var healthCheckSources: [HealthCheckSource]
+        /// A pagination token. If there are more health check sources to list, specify this value for NextToken in the next request.
+        public let nextToken: String?
+
+        @inlinable
+        public init(healthCheckSources: [HealthCheckSource], nextToken: String? = nil) {
+            self.healthCheckSources = healthCheckSources
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case healthCheckSources = "HealthCheckSources"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListHealthChecksBySourceRequest: AWSEncodableShape {
+        /// The ID of the health check source whose health checks you want to list.
+        public let healthCheckSourceId: String
+        /// The NextMarker value from the previous response, if the value of IsTruncated was true. Specify it to get the next group of health checks. If IsTruncated was false, there are no more health checks to get.
+        public let marker: String?
+        /// The maximum number of health checks that you want ListHealthChecksBySource to return. Route 53 returns a maximum of 1000 health checks. If you specify a value greater than 1000, Route 53 returns only the first 1000.
+        public let maxItems: Int?
+
+        @inlinable
+        public init(healthCheckSourceId: String, marker: String? = nil, maxItems: Int? = nil) {
+            self.healthCheckSourceId = healthCheckSourceId
+            self.marker = marker
+            self.maxItems = maxItems
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.healthCheckSourceId, key: "HealthCheckSourceId")
+            request.encodeQuery(self.marker, key: "marker")
+            request.encodeQuery(self.maxItems, key: "maxitems")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, max: 64)
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, min: 1)
+            try self.validate(self.marker, name: "marker", parent: name, max: 64)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListHealthChecksBySourceResponse: AWSDecodableShape {
+        public struct _HealthChecksEncoding: ArrayCoderProperties { public static let member = "HealthCheck" }
+
+        /// A complex type that contains one HealthCheck element for each health check that uses the specified health check source.
+        @CustomCoding<ArrayCoder<_HealthChecksEncoding, HealthCheck>>
+        public var healthChecks: [HealthCheck]
+        /// Specifies whether there are more health checks to list. If the value is true, specify the NextMarker value for marker to get the next group of health checks.
+        public let isTruncated: Bool
+        /// The value that you specified for the marker parameter in the call to ListHealthChecksBySource that produced the current response. This value is present for the second and subsequent calls to ListHealthChecksBySource.
+        public let marker: String?
+        /// The value that you specified for the maxitems parameter in the call to ListHealthChecksBySource that produced the current response.
+        public let maxItems: Int
+        /// The identifier of the first health check in the next group of health checks. If IsTruncated is true, specify this value in the marker parameter of another ListHealthChecksBySource request.
+        public let nextMarker: String?
+
+        @inlinable
+        public init(healthChecks: [HealthCheck], isTruncated: Bool, marker: String? = nil, maxItems: Int, nextMarker: String? = nil) {
+            self.healthChecks = healthChecks
+            self.isTruncated = isTruncated
+            self.marker = marker
+            self.maxItems = maxItems
+            self.nextMarker = nextMarker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case healthChecks = "HealthChecks"
+            case isTruncated = "IsTruncated"
+            case marker = "Marker"
+            case maxItems = "MaxItems"
+            case nextMarker = "NextMarker"
+        }
+    }
+
     public struct ListHealthChecksRequest: AWSEncodableShape {
         /// If the value of IsTruncated in the previous response was
         /// 				true, you have more health checks. To get another group, submit another
@@ -4107,6 +4805,79 @@ extension Route53 {
             case marker = "Marker"
             case maxItems = "MaxItems"
             case nextMarker = "NextMarker"
+        }
+    }
+
+    public struct ListHostedZoneChangeBatchesRequest: AWSEncodableShape {
+        /// The ID of the hosted zone that you want to list change batches for.
+        public let hostedZoneId: String
+        /// The maximum number of change batches that you want Route 53 to return in this response. Specify a value from 1 to 1,000. If you don't specify a value, Route 53 returns up to 100 change batches.
+        public let maxResults: Int?
+        /// If the response to a previous ListHostedZoneChangeBatches request included a NextToken element, specify that value here to get the next page of results. If the previous request included any of the following parameters, include them with exactly the same values: SubmittedAfter, SubmittedBefore, SortOrder, and StartAfterChangeId. If you don't, Route 53 returns an InvalidInput error. If you don't specify NextToken, Route 53 returns the first page of results. A NextToken expires 24 hours after Route 53 returns it, and you can use it only with the hosted zone that it was returned for.
+        public let nextToken: String?
+        /// The order in which you want Route 53 to return change batches. Valid values:    DESCENDING – Newest first. This is the default.    ASCENDING – Oldest first.
+        public let sortOrder: ChangeHistorySortOrder?
+        /// Returns the change batches after the specified change batch, not including it. Use this to read new change batches since the last change batch that you processed. If you specify StartAfterChangeId, you must also specify SortOrder ASCENDING, and you can't specify SubmittedAfter or SubmittedBefore. If the change batch has expired, is from before RetentionStartsAt, or isn't in the hosted zone, Route 53 returns an InvalidInput error.
+        public let startAfterChangeId: String?
+        /// The start of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-01T00:00:00Z or 2026-12-01T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range includes SubmittedAfter. If you don't specify a value, the range starts at RetentionStartsAt. If you specify a value that's earlier than RetentionStartsAt, Route 53 returns an InvalidInput error that includes the earliest time that you can specify. Because submit times can be slightly out of order, a returned SubmittedAt can fall just outside the range that you requested.
+        public let submittedAfter: String?
+        /// The end of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-02T00:00:00Z or 2026-12-02T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range excludes SubmittedBefore. The value must be at least one millisecond later than SubmittedAfter, or later than RetentionStartsAt if you omit SubmittedAfter. If the range ends within a few seconds of the current time, a later request for the same range might return more change batches.
+        public let submittedBefore: String?
+
+        @inlinable
+        public init(hostedZoneId: String, maxResults: Int? = nil, nextToken: String? = nil, sortOrder: ChangeHistorySortOrder? = nil, startAfterChangeId: String? = nil, submittedAfter: String? = nil, submittedBefore: String? = nil) {
+            self.hostedZoneId = hostedZoneId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sortOrder = sortOrder
+            self.startAfterChangeId = startAfterChangeId
+            self.submittedAfter = submittedAfter
+            self.submittedBefore = submittedBefore
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.hostedZoneId, key: "HostedZoneId")
+            request.encodeQuery(self.maxResults, key: "maxresults")
+            request.encodeQuery(self.nextToken, key: "nexttoken")
+            request.encodeQuery(self.sortOrder, key: "sortorder")
+            request.encodeQuery(self.startAfterChangeId, key: "startafterchangeid")
+            request.encodeQuery(self.submittedAfter, key: "submittedafter")
+            request.encodeQuery(self.submittedBefore, key: "submittedbefore")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.hostedZoneId, name: "hostedZoneId", parent: name, max: 32)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
+            try self.validate(self.startAfterChangeId, name: "startAfterChangeId", parent: name, max: 32)
+            try self.validate(self.submittedAfter, name: "submittedAfter", parent: name, max: 35)
+            try self.validate(self.submittedAfter, name: "submittedAfter", parent: name, pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$")
+            try self.validate(self.submittedBefore, name: "submittedBefore", parent: name, max: 35)
+            try self.validate(self.submittedBefore, name: "submittedBefore", parent: name, pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListHostedZoneChangeBatchesResponse: AWSDecodableShape {
+        public struct _ChangeBatchSummariesEncoding: ArrayCoderProperties { public static let member = "ChangeBatchSummary" }
+
+        /// A summary of each change batch on this page of results. The list is empty if there are no change batches in the range that you specified.
+        @CustomCoding<ArrayCoder<_ChangeBatchSummariesEncoding, ChangeBatchSummary>>
+        public var changeBatchSummaries: [ChangeBatchSummary]
+        /// If there might be more change batches to list, a token that you can specify in the NextToken parameter of another request to get the next page of results. If there are no more change batches to list, the response doesn't include NextToken.
+        public let nextToken: String?
+
+        @inlinable
+        public init(changeBatchSummaries: [ChangeBatchSummary], nextToken: String? = nil) {
+            self.changeBatchSummaries = changeBatchSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case changeBatchSummaries = "ChangeBatchSummaries"
+            case nextToken = "NextToken"
         }
     }
 
@@ -4445,6 +5216,144 @@ extension Route53 {
         }
     }
 
+    public struct ListResourceRecordSetChangesRequest: AWSEncodableShape {
+        /// The ID of the hosted zone that you want to list changes for.
+        public let hostedZoneId: String
+        /// The maximum number of changes that you want Route 53 to return in this response. Specify a value from 1 to 100. If you don't specify a value, Route 53 returns up to 100 changes.
+        public let maxResults: Int?
+        /// If the response to a previous ListResourceRecordSetChanges request included a NextToken element, specify that value here to get the next page of results. If the previous request included any of the following parameters, include them with exactly the same values: SubmittedAfter, SubmittedBefore, SortOrder, RecordName, and RecordType. If you don't, Route 53 returns an InvalidInput error. If you don't specify NextToken, Route 53 returns the first page of results. A NextToken expires 24 hours after Route 53 returns it, and you can use it only with the hosted zone that it was returned for.
+        public let nextToken: String?
+        /// The name of the resource record sets that you want to list changes for, for example, www.example.com. The name must be the name of the hosted zone or a subdomain of it. If you specify RecordName, you must also specify RecordType. If you specify neither, the results include every change in the hosted zone.
+        public let recordName: String?
+        /// The DNS record type of the resource record sets that you want to list changes for. If you specify RecordType, you must also specify RecordName.
+        public let recordType: RRType?
+        /// The order in which you want Route 53 to return changes. Valid values:    DESCENDING – Newest first. This is the default.    ASCENDING – Oldest first.
+        public let sortOrder: ChangeHistorySortOrder?
+        /// The start of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-01T00:00:00Z or 2026-12-01T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range includes SubmittedAfter. If you don't specify a value, the range starts at RetentionStartsAt. If you specify a value that's earlier than RetentionStartsAt, Route 53 returns an InvalidInput error that includes the earliest time that you can specify. Because submit times can be slightly out of order, a returned SubmittedAt can fall just outside the range that you requested.
+        public let submittedAfter: String?
+        /// The end of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-02T00:00:00Z or 2026-12-02T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range excludes SubmittedBefore. The value must be at least one millisecond later than SubmittedAfter, or later than RetentionStartsAt if you omit SubmittedAfter. If the range ends within a few seconds of the current time, a later request for the same range might return more changes.
+        public let submittedBefore: String?
+
+        @inlinable
+        public init(hostedZoneId: String, maxResults: Int? = nil, nextToken: String? = nil, recordName: String? = nil, recordType: RRType? = nil, sortOrder: ChangeHistorySortOrder? = nil, submittedAfter: String? = nil, submittedBefore: String? = nil) {
+            self.hostedZoneId = hostedZoneId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.recordName = recordName
+            self.recordType = recordType
+            self.sortOrder = sortOrder
+            self.submittedAfter = submittedAfter
+            self.submittedBefore = submittedBefore
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.hostedZoneId, key: "HostedZoneId")
+            request.encodeQuery(self.maxResults, key: "maxresults")
+            request.encodeQuery(self.nextToken, key: "nexttoken")
+            request.encodeQuery(self.recordName, key: "recordname")
+            request.encodeQuery(self.recordType, key: "recordtype")
+            request.encodeQuery(self.sortOrder, key: "sortorder")
+            request.encodeQuery(self.submittedAfter, key: "submittedafter")
+            request.encodeQuery(self.submittedBefore, key: "submittedbefore")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.hostedZoneId, name: "hostedZoneId", parent: name, max: 32)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
+            try self.validate(self.recordName, name: "recordName", parent: name, max: 1024)
+            try self.validate(self.submittedAfter, name: "submittedAfter", parent: name, max: 35)
+            try self.validate(self.submittedAfter, name: "submittedAfter", parent: name, pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$")
+            try self.validate(self.submittedBefore, name: "submittedBefore", parent: name, max: 35)
+            try self.validate(self.submittedBefore, name: "submittedBefore", parent: name, pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListResourceRecordSetChangesResponse: AWSDecodableShape {
+        public struct _ResourceRecordSetChangesEncoding: ArrayCoderProperties { public static let member = "ResourceRecordSetChange" }
+
+        /// If there might be more changes to list, a token that you can specify in the NextToken parameter of another request to get the next page of results. If there are no more changes to list, the response doesn't include NextToken.
+        public let nextToken: String?
+        /// The changes on this page of results. The list is empty if there are no changes that match the request.
+        @CustomCoding<ArrayCoder<_ResourceRecordSetChangesEncoding, ResourceRecordSetChange>>
+        public var resourceRecordSetChanges: [ResourceRecordSetChange]
+
+        @inlinable
+        public init(nextToken: String? = nil, resourceRecordSetChanges: [ResourceRecordSetChange]) {
+            self.nextToken = nextToken
+            self.resourceRecordSetChanges = resourceRecordSetChanges
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case resourceRecordSetChanges = "ResourceRecordSetChanges"
+        }
+    }
+
+    public struct ListResourceRecordSetProtectionsRequest: AWSEncodableShape {
+        /// The ID of the hosted zone that contains the protections that you want to list.
+        public let hostedZoneId: String
+        /// The maximum number of protections that you want Route 53 to return in this response. If you don't specify a value, or if you specify a value greater than 300, Route 53 returns up to 300 protections.
+        public let maxResults: Int?
+        /// If the response to a previous ListResourceRecordSetProtections request included a NextToken element, specify that value here to get the next page of results.
+        public let nextToken: String?
+        /// The first resource record set name that you want Route 53 to list protections for. If you don't specify a value, the list starts with the first protection in the hosted zone. If you specify NextToken, Route 53 ignores StartRecordName.
+        public let startRecordName: String?
+        /// The first resource record set type, within the name specified by StartRecordName, that you want Route 53 to list protections for. If you specify StartRecordType, you must also specify StartRecordName. If you specify NextToken, Route 53 ignores StartRecordType.
+        public let startRecordType: RRType?
+
+        @inlinable
+        public init(hostedZoneId: String, maxResults: Int? = nil, nextToken: String? = nil, startRecordName: String? = nil, startRecordType: RRType? = nil) {
+            self.hostedZoneId = hostedZoneId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.startRecordName = startRecordName
+            self.startRecordType = startRecordType
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.hostedZoneId, key: "HostedZoneId")
+            request.encodeQuery(self.maxResults, key: "maxresults")
+            request.encodeQuery(self.nextToken, key: "nexttoken")
+            request.encodeQuery(self.startRecordName, key: "name")
+            request.encodeQuery(self.startRecordType, key: "type")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.hostedZoneId, name: "hostedZoneId", parent: name, max: 32)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
+            try self.validate(self.startRecordName, name: "startRecordName", parent: name, max: 1024)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListResourceRecordSetProtectionsResponse: AWSDecodableShape {
+        public struct _ResourceRecordSetProtectionsEncoding: ArrayCoderProperties { public static let member = "ResourceRecordSetProtection" }
+
+        /// If there are more protections to list, a token that you can specify in the NextToken parameter of another request to get the next page of results. If there are no more protections to list, the response doesn't include NextToken.
+        public let nextToken: String?
+        /// The protections in the hosted zone. The list is empty if the hosted zone has no protections.
+        @CustomCoding<ArrayCoder<_ResourceRecordSetProtectionsEncoding, ResourceRecordSetProtection>>
+        public var resourceRecordSetProtections: [ResourceRecordSetProtection]
+
+        @inlinable
+        public init(nextToken: String? = nil, resourceRecordSetProtections: [ResourceRecordSetProtection]) {
+            self.nextToken = nextToken
+            self.resourceRecordSetProtections = resourceRecordSetProtections
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case resourceRecordSetProtections = "ResourceRecordSetProtections"
+        }
+    }
+
     public struct ListResourceRecordSetsRequest: AWSEncodableShape {
         /// The ID of the hosted zone that contains the resource record sets that you want to
         /// 			list.
@@ -4629,7 +5538,7 @@ extension Route53 {
     public struct ListTagsForResourceRequest: AWSEncodableShape {
         /// The ID of the resource for which you want to retrieve tags.
         public let resourceId: String
-        /// The type of the resource.   The resource type for health checks is healthcheck.   The resource type for hosted zones is hostedzone.
+        /// The type of the resource.   The resource type for health checks is healthcheck.   The resource type for health check sources is healthchecksource.   The resource type for hosted zones is hostedzone.
         public let resourceType: TagResourceType
 
         @inlinable
@@ -4674,7 +5583,7 @@ extension Route53 {
         /// 			want to get a list of tags.
         @CustomCoding<ArrayCoder<_ResourceIdsEncoding, String>>
         public var resourceIds: [String]
-        /// The type of the resources.   The resource type for health checks is healthcheck.   The resource type for hosted zones is hostedzone.
+        /// The type of the resources.   The resource type for health checks is healthcheck.   The resource type for health check sources is healthchecksource.   The resource type for hosted zones is hostedzone.
         public let resourceType: TagResourceType
 
         @inlinable
@@ -5307,6 +6216,53 @@ extension Route53 {
         }
     }
 
+    public struct ProtectionAlreadyExists: AWSErrorShape {
+        public struct _ErrorsEncoding: ArrayCoderProperties { public static let member = "ProtectionError" }
+
+        /// The entries that already have a protection.
+        @CustomCoding<ArrayCoder<_ErrorsEncoding, ProtectionError>>
+        public var errors: [ProtectionError]
+        /// A message that explains that a protection already exists for every name and type in the CreateResourceRecordSetProtections request.
+        public let message: String?
+
+        @inlinable
+        public init(errors: [ProtectionError], message: String? = nil) {
+            self.errors = errors
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case message = "Message"
+        }
+    }
+
+    public struct ProtectionError: AWSDecodableShape {
+        /// The reason that the entry failed. Valid values include the following:    InvalidInput means that the entry isn't valid. For example, the name isn't a valid DNS name, the name isn't in the hosted zone, the record type can't be protected, or the same name and type appear more than once in the request.    ProtectionAlreadyExists means that a protection already exists for the name and type.    ProtectionNotFound means that no protection exists for the name and type.
+        public let code: String
+        /// A message that explains why Route 53 couldn't process the entry.
+        public let message: String
+        /// The name in the failing entry.
+        public let recordName: String
+        /// The record type in the failing entry.
+        public let recordType: RRType
+
+        @inlinable
+        public init(code: String, message: String, recordName: String, recordType: RRType) {
+            self.code = code
+            self.message = message
+            self.recordName = recordName
+            self.recordType = recordType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+            case recordName = "RecordName"
+            case recordType = "RecordType"
+        }
+    }
+
     public struct QueryLoggingConfig: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the CloudWatch Logs log group that Amazon Route 53
         /// 			is publishing logs to.
@@ -5364,6 +6320,8 @@ extension Route53 {
         /// 					hosted zone, see Configuring Failover in a Private Hosted Zone in the
         /// 						Amazon Route 53 Developer Guide.
         public let aliasTarget: AliasTarget?
+        ///  AZ-affinity resource record sets only: The location that this resource record set answers DNS queries from, such as an Availability Zone (AZ) or an Amazon Web Services Region. For each query, Route 53 starts with the most specific location that the query matches and falls back to a less specific location when there's no record for that location or the record is unhealthy (its health check fails or, for an alias record that has EvaluateTargetHealth set to true, its target is unhealthy). You must also specify SetIdentifier, and you can't specify another routing policy element, such as Weight, in the same resource record set. For more information, see AZ-affinity routing in the Amazon Route 53 Developer Guide.
+        public let azAffinity: AZAffinity?
         public let cidrRoutingConfig: CidrRoutingConfig?
         ///  Failover resource record sets only: To configure failover, you
         /// 			add the Failover element to two resource record sets. For one resource
@@ -5613,8 +6571,9 @@ extension Route53 {
         public let weight: Int64?
 
         @inlinable
-        public init(aliasTarget: AliasTarget? = nil, cidrRoutingConfig: CidrRoutingConfig? = nil, failover: ResourceRecordSetFailover? = nil, geoLocation: GeoLocation? = nil, geoProximityLocation: GeoProximityLocation? = nil, healthCheckId: String? = nil, multiValueAnswer: Bool? = nil, name: String, region: ResourceRecordSetRegion? = nil, resourceRecords: [ResourceRecord]? = nil, setIdentifier: String? = nil, trafficPolicyInstanceId: String? = nil, ttl: Int64? = nil, type: RRType, weight: Int64? = nil) {
+        public init(aliasTarget: AliasTarget? = nil, azAffinity: AZAffinity? = nil, cidrRoutingConfig: CidrRoutingConfig? = nil, failover: ResourceRecordSetFailover? = nil, geoLocation: GeoLocation? = nil, geoProximityLocation: GeoProximityLocation? = nil, healthCheckId: String? = nil, multiValueAnswer: Bool? = nil, name: String, region: ResourceRecordSetRegion? = nil, resourceRecords: [ResourceRecord]? = nil, setIdentifier: String? = nil, trafficPolicyInstanceId: String? = nil, ttl: Int64? = nil, type: RRType, weight: Int64? = nil) {
             self.aliasTarget = aliasTarget
+            self.azAffinity = azAffinity
             self.cidrRoutingConfig = cidrRoutingConfig
             self.failover = failover
             self.geoLocation = geoLocation
@@ -5633,6 +6592,7 @@ extension Route53 {
 
         public func validate(name: String) throws {
             try self.aliasTarget?.validate(name: "\(name).aliasTarget")
+            try self.azAffinity?.validate(name: "\(name).azAffinity")
             try self.cidrRoutingConfig?.validate(name: "\(name).cidrRoutingConfig")
             try self.geoLocation?.validate(name: "\(name).geoLocation")
             try self.geoProximityLocation?.validate(name: "\(name).geoProximityLocation")
@@ -5654,6 +6614,7 @@ extension Route53 {
 
         private enum CodingKeys: String, CodingKey {
             case aliasTarget = "AliasTarget"
+            case azAffinity = "AZAffinity"
             case cidrRoutingConfig = "CidrRoutingConfig"
             case failover = "Failover"
             case geoLocation = "GeoLocation"
@@ -5671,12 +6632,121 @@ extension Route53 {
         }
     }
 
+    public struct ResourceRecordSetChange: AWSDecodableShape {
+        /// The action in the change: CREATE, DELETE, or UPSERT.
+        public let action: ChangeAction
+        /// The ID of the change batch that contains the change. To get every change in the change batch, specify this ID in GetHostedZoneChangeBatch.
+        public let changeId: String
+        /// The Route 53 API operation that submitted the change. New values might be added, so ignore values that your code doesn't recognize.
+        public let operation: ChangeHistoryOperation
+        /// The request ID of the call that submitted the change. CloudTrail records the same value in requestID. This element is absent when there was no request.
+        public let requestId: String?
+        /// The resource record set that the change wrote or deleted, in the same form that ListResourceRecordSets returns. For example, the name is in lowercase and ends with a dot. For an UPSERT or a DELETE, the response doesn't contain the values that the resource record set had before the change.
+        public let resourceRecordSet: ResourceRecordSet
+        /// The date and time, in UTC, when the change batch that contains the change was submitted.
+        public let submittedAt: Date
+        /// The Amazon Resource Name of the principal that submitted the request. This element is absent when Route 53 has no principal to record for the change.
+        public let submittedBy: String?
+
+        @inlinable
+        public init(action: ChangeAction, changeId: String, operation: ChangeHistoryOperation, requestId: String? = nil, resourceRecordSet: ResourceRecordSet, submittedAt: Date, submittedBy: String? = nil) {
+            self.action = action
+            self.changeId = changeId
+            self.operation = operation
+            self.requestId = requestId
+            self.resourceRecordSet = resourceRecordSet
+            self.submittedAt = submittedAt
+            self.submittedBy = submittedBy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case changeId = "ChangeId"
+            case operation = "Operation"
+            case requestId = "RequestId"
+            case resourceRecordSet = "ResourceRecordSet"
+            case submittedAt = "SubmittedAt"
+            case submittedBy = "SubmittedBy"
+        }
+    }
+
+    public struct ResourceRecordSetProtection: AWSDecodableShape {
+        /// The comment that was specified when the protection was created, if any.
+        public let comment: String?
+        /// The name of the protected resource record sets.
+        public let recordName: String
+        /// The DNS record type of the protected resource record sets.
+        public let recordType: RRType
+
+        @inlinable
+        public init(comment: String? = nil, recordName: String, recordType: RRType) {
+            self.comment = comment
+            self.recordName = recordName
+            self.recordType = recordType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case comment = "Comment"
+            case recordName = "RecordName"
+            case recordType = "RecordType"
+        }
+    }
+
+    public struct ResourceRecordSetProtectionConfig: AWSEncodableShape {
+        /// An optional comment about the protection, for example, the reason that the resource record sets are protected. The comment can be up to 256 characters long. If you don't specify a comment, the protection doesn't have a comment. When Route 53 rejects a ChangeResourceRecordSets request because of this protection, the error message includes the comment, so don't include sensitive information.
+        public let comment: String?
+        /// The name of the resource record sets to protect, for example, www.example.com. The name must be the name of the hosted zone or a subdomain of it.
+        public let recordName: String
+        /// The DNS record type of the resource record sets to protect. You can't protect records of type DNAME or of the DNSSEC record types that Route 53 manages.
+        public let recordType: RRType
+
+        @inlinable
+        public init(comment: String? = nil, recordName: String, recordType: RRType) {
+            self.comment = comment
+            self.recordName = recordName
+            self.recordType = recordType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.comment, name: "comment", parent: name, max: 256)
+            try self.validate(self.recordName, name: "recordName", parent: name, max: 1024)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case comment = "Comment"
+            case recordName = "RecordName"
+            case recordType = "RecordType"
+        }
+    }
+
+    public struct ResourceRecordSetProtectionKey: AWSEncodableShape {
+        /// The name of the protected resource record sets.
+        public let recordName: String
+        /// The DNS record type of the protected resource record sets.
+        public let recordType: RRType
+
+        @inlinable
+        public init(recordName: String, recordType: RRType) {
+            self.recordName = recordName
+            self.recordType = recordType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.recordName, name: "recordName", parent: name, max: 1024)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case recordName = "RecordName"
+            case recordType = "RecordType"
+        }
+    }
+
     public struct ResourceTagSet: AWSDecodableShape {
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
 
         /// The ID for the specified resource.
         public let resourceId: String?
-        /// The type of the resource.   The resource type for health checks is healthcheck.   The resource type for hosted zones is hostedzone.
+        /// The type of the resource.   The resource type for health checks is healthcheck.   The resource type for health check sources is healthchecksource.   The resource type for hosted zones is hostedzone.
         public let resourceType: TagResourceType?
         /// The tags associated with the specified resource.
         @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
@@ -5735,6 +6805,44 @@ extension Route53 {
         private enum CodingKeys: String, CodingKey {
             case checkedTime = "CheckedTime"
             case status = "Status"
+        }
+    }
+
+    public struct SubnetConfiguration: AWSEncodableShape & AWSDecodableShape {
+        public struct _SecurityGroupIdListEncoding: ArrayCoderProperties { public static let member = "SecurityGroupId" }
+
+        /// The ID of the Availability Zone that contains the subnet, for example use1-az1. Specify the Availability Zone ID, not the Availability Zone name.
+        public let availabilityZoneId: String
+        /// The IDs of the security groups in the same virtual private cloud (VPC) to associate with the network interfaces that Route 53 creates in this subnet. The security groups must allow outbound traffic to the endpoints that the health checks monitor.
+        @CustomCoding<ArrayCoder<_SecurityGroupIdListEncoding, String>>
+        public var securityGroupIdList: [String]
+        /// The ID of the subnet that Route 53 uses to send health check requests.
+        public let subnetId: String
+
+        @inlinable
+        public init(availabilityZoneId: String, securityGroupIdList: [String], subnetId: String) {
+            self.availabilityZoneId = availabilityZoneId
+            self.securityGroupIdList = securityGroupIdList
+            self.subnetId = subnetId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.availabilityZoneId, name: "availabilityZoneId", parent: name, max: 64)
+            try self.validate(self.availabilityZoneId, name: "availabilityZoneId", parent: name, min: 1)
+            try self.securityGroupIdList.forEach {
+                try validate($0, name: "securityGroupIdList[]", parent: name, max: 64)
+                try validate($0, name: "securityGroupIdList[]", parent: name, min: 1)
+            }
+            try self.validate(self.securityGroupIdList, name: "securityGroupIdList", parent: name, max: 10)
+            try self.validate(self.securityGroupIdList, name: "securityGroupIdList", parent: name, min: 1)
+            try self.validate(self.subnetId, name: "subnetId", parent: name, max: 64)
+            try self.validate(self.subnetId, name: "subnetId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZoneId = "AvailabilityZoneId"
+            case securityGroupIdList = "SecurityGroupIdList"
+            case subnetId = "SubnetId"
         }
     }
 
@@ -6101,6 +7209,8 @@ extension Route53 {
         /// 			the health check, CreateHealthCheck returned the ID in the response, in the
         /// 				HealthCheckId element.
         public let healthCheckId: String
+        /// The ID of the health check source from which Route 53 sends requests to the endpoint. Applies only to health checks that have an EndpointType of PRIVATE. The health check source must be in the same account and have a status of CREATE_COMPLETED. Each health check source supports a limited number of active health checks. If you reach that limit, specify a different health check source.
+        public let healthCheckSourceId: String?
         /// A sequential counter that Amazon Route 53 sets to 1 when you create a
         /// 			health check and increments by 1 each time you update settings for the health
         /// 			check. We recommend that you use GetHealthCheck or ListHealthChecks
@@ -6144,7 +7254,7 @@ extension Route53 {
         /// 					hexadecimal values, separated by colons (:), for example,
         /// 						2001:0db8:85a3:0000:0000:abcd:0001:2345. You can also shorten
         /// 					IPv6 addresses as described in RFC 5952, for example,
-        /// 						2001:db8:85a3::abcd:1:2345.   If the endpoint is an EC2 instance, we recommend that you create an Elastic IP
+        /// 						2001:db8:85a3::abcd:1:2345.   For a public health check, if the endpoint is an EC2 instance, we recommend that you create an Elastic IP
         /// 			address, associate it with your EC2 instance, and specify the Elastic IP address for
         /// 				IPAddress. This ensures that the IP address of your instance never
         /// 			changes. For more information, see the applicable documentation:   Linux: Elastic IP
@@ -6153,12 +7263,15 @@ extension Route53 {
         /// 						Addresses (EIP) in the Amazon EC2 User Guide for Windows
         /// 						Instances     If a health check already has a value for IPAddress, you can change
         /// 				the value. However, you can't update an existing health check to add or remove the
-        /// 				value of IPAddress.   For more information, see FullyQualifiedDomainName.  Constraints: Route 53 can't check the health of endpoints for which the IP address is
+        /// 				value of IPAddress.   For more information, see FullyQualifiedDomainName.  Constraints: For a public health check (EndpointType of PUBLIC, the
+        /// 			default), Route 53 can't check the health of endpoints for which the IP address is
         /// 			in local, private, non-routable, or multicast ranges. For more information about IP
-        /// 			addresses for which you can't create health checks, see the following documents:    RFC 5735, Special Use IPv4
+        /// 			addresses for which you can't create public health checks, see the following documents:    RFC 5735, Special Use IPv4
         /// 						Addresses     RFC 6598, IANA-Reserved IPv4
         /// 						Prefix for Shared Address Space     RFC 5156, Special-Use IPv6
-        /// 						Addresses
+        /// 						Addresses    For a private endpoint health check (EndpointType of PRIVATE),
+        /// 			if you specify IPAddress, it must be a private IPv4 or IPv6 address. Route 53 sends health checks to it from
+        /// 			the health check source that you specify in HealthCheckSourceId.
         public let ipAddress: String?
         /// The port on the endpoint that you want Amazon Route 53 to perform health checks
         /// 			on.  Don't specify a value for Port when you specify a value for
@@ -6188,7 +7301,7 @@ extension Route53 {
         public let searchString: String?
 
         @inlinable
-        public init(alarmIdentifier: AlarmIdentifier? = nil, childHealthChecks: [String]? = nil, disabled: Bool? = nil, enableSNI: Bool? = nil, failureThreshold: Int? = nil, fullyQualifiedDomainName: String? = nil, healthCheckId: String, healthCheckVersion: Int64? = nil, healthThreshold: Int? = nil, insufficientDataHealthStatus: InsufficientDataHealthStatus? = nil, inverted: Bool? = nil, ipAddress: String? = nil, port: Int? = nil, regions: [HealthCheckRegion]? = nil, resetElements: [ResettableElementName]? = nil, resourcePath: String? = nil, searchString: String? = nil) {
+        public init(alarmIdentifier: AlarmIdentifier? = nil, childHealthChecks: [String]? = nil, disabled: Bool? = nil, enableSNI: Bool? = nil, failureThreshold: Int? = nil, fullyQualifiedDomainName: String? = nil, healthCheckId: String, healthCheckSourceId: String? = nil, healthCheckVersion: Int64? = nil, healthThreshold: Int? = nil, insufficientDataHealthStatus: InsufficientDataHealthStatus? = nil, inverted: Bool? = nil, ipAddress: String? = nil, port: Int? = nil, regions: [HealthCheckRegion]? = nil, resetElements: [ResettableElementName]? = nil, resourcePath: String? = nil, searchString: String? = nil) {
             self.alarmIdentifier = alarmIdentifier
             self.childHealthChecks = childHealthChecks
             self.disabled = disabled
@@ -6196,6 +7309,7 @@ extension Route53 {
             self.failureThreshold = failureThreshold
             self.fullyQualifiedDomainName = fullyQualifiedDomainName
             self.healthCheckId = healthCheckId
+            self.healthCheckSourceId = healthCheckSourceId
             self.healthCheckVersion = healthCheckVersion
             self.healthThreshold = healthThreshold
             self.insufficientDataHealthStatus = insufficientDataHealthStatus
@@ -6218,6 +7332,7 @@ extension Route53 {
             try container.encodeIfPresent(self.failureThreshold, forKey: .failureThreshold)
             try container.encodeIfPresent(self.fullyQualifiedDomainName, forKey: .fullyQualifiedDomainName)
             request.encodePath(self.healthCheckId, key: "HealthCheckId")
+            try container.encodeIfPresent(self.healthCheckSourceId, forKey: .healthCheckSourceId)
             try container.encodeIfPresent(self.healthCheckVersion, forKey: .healthCheckVersion)
             try container.encodeIfPresent(self.healthThreshold, forKey: .healthThreshold)
             try container.encodeIfPresent(self.insufficientDataHealthStatus, forKey: .insufficientDataHealthStatus)
@@ -6240,6 +7355,8 @@ extension Route53 {
             try self.validate(self.failureThreshold, name: "failureThreshold", parent: name, min: 1)
             try self.validate(self.fullyQualifiedDomainName, name: "fullyQualifiedDomainName", parent: name, max: 255)
             try self.validate(self.healthCheckId, name: "healthCheckId", parent: name, max: 64)
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, max: 64)
+            try self.validate(self.healthCheckSourceId, name: "healthCheckSourceId", parent: name, min: 1)
             try self.validate(self.healthCheckVersion, name: "healthCheckVersion", parent: name, min: 1)
             try self.validate(self.healthThreshold, name: "healthThreshold", parent: name, max: 256)
             try self.validate(self.healthThreshold, name: "healthThreshold", parent: name, min: 0)
@@ -6261,6 +7378,7 @@ extension Route53 {
             case enableSNI = "EnableSNI"
             case failureThreshold = "FailureThreshold"
             case fullyQualifiedDomainName = "FullyQualifiedDomainName"
+            case healthCheckSourceId = "HealthCheckSourceId"
             case healthCheckVersion = "HealthCheckVersion"
             case healthThreshold = "HealthThreshold"
             case insufficientDataHealthStatus = "InsufficientDataHealthStatus"
@@ -6336,22 +7454,77 @@ extension Route53 {
     }
 
     public struct UpdateHostedZoneFeaturesRequest: AWSEncodableShape {
+        public struct _ChangeGuardrailsEncoding: ArrayCoderProperties { public static let member = "ChangeGuardrail" }
+
+        /// Specify the Change Guardrails to turn on or off for the hosted zone. Each entry specifies the name of a guardrail and one of the following statuses:    ENABLED: Turns on the guardrail.    DISABLED: Turns off the guardrail.   Guardrails that aren't in the request keep their current status. You can turn on an optional guardrail only if the tier of the hosted zone offers it. You can't turn off a guardrail that the tier includes, such as NS_FORMAT_CHECK. In either case, Route 53 returns an InvalidInput error.
+        @OptionalCustomCoding<ArrayCoder<_ChangeGuardrailsEncoding, ChangeGuardrail>>
+        public var changeGuardrails: [ChangeGuardrail]?
+        /// Specifies whether to validate the request without changing any features. Route 53 returns the same errors as for a real request, but doesn't change the hosted zone. The default is false.
+        public let dryRun: Bool?
         /// Specifies whether to enable accelerated recovery for the hosted zone. Set to true to enable accelerated recovery, or false to disable it.
         public let enableAcceleratedRecovery: Bool?
+        /// Specifies whether to enable public DNS fallback for the hosted zone. Set to true to enable public DNS fallback, or false to disable it. Public DNS fallback applies to the entire hosted zone and to all VPCs that are associated with it. To check whether a change has propagated, call GetHostedZone and review PublicDNSFallbackStatus in the response. Public DNS fallback is supported only for private hosted zones.
+        public let enablePublicDNSFallback: Bool?
         /// The ID of the hosted zone for which you want to update features. This is the unique identifier for your hosted zone.
         public let hostedZoneId: String
 
         @inlinable
-        public init(enableAcceleratedRecovery: Bool? = nil, hostedZoneId: String) {
+        public init(changeGuardrails: [ChangeGuardrail]? = nil, dryRun: Bool? = nil, enableAcceleratedRecovery: Bool? = nil, enablePublicDNSFallback: Bool? = nil, hostedZoneId: String) {
+            self.changeGuardrails = changeGuardrails
+            self.dryRun = dryRun
             self.enableAcceleratedRecovery = enableAcceleratedRecovery
+            self.enablePublicDNSFallback = enablePublicDNSFallback
             self.hostedZoneId = hostedZoneId
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.changeGuardrails, forKey: .changeGuardrails)
+            try container.encodeIfPresent(self.dryRun, forKey: .dryRun)
             try container.encodeIfPresent(self.enableAcceleratedRecovery, forKey: .enableAcceleratedRecovery)
+            try container.encodeIfPresent(self.enablePublicDNSFallback, forKey: .enablePublicDNSFallback)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.changeGuardrails, name: "changeGuardrails", parent: name, min: 1)
+            try self.validate(self.hostedZoneId, name: "hostedZoneId", parent: name, max: 32)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case changeGuardrails = "ChangeGuardrails"
+            case dryRun = "DryRun"
+            case enableAcceleratedRecovery = "EnableAcceleratedRecovery"
+            case enablePublicDNSFallback = "EnablePublicDNSFallback"
+        }
+    }
+
+    public struct UpdateHostedZoneFeaturesResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct UpdateHostedZoneTierRequest: AWSEncodableShape {
+        /// Specifies whether to validate the request without changing the tier. Route 53 returns the same errors as for a real request, but doesn't change the hosted zone. The default is false.
+        public let dryRun: Bool?
+        /// Specify the ID of the hosted zone whose tier you want to change.
+        public let hostedZoneId: String
+        /// Specify the tier to move the hosted zone to. Valid values are the following:    STANDARD: The default tier for new hosted zones.    ADVANCED: A tier that includes Change History and offers more optional features.
+        public let hostedZoneTier: HostedZoneTier
+
+        @inlinable
+        public init(dryRun: Bool? = nil, hostedZoneId: String, hostedZoneTier: HostedZoneTier) {
+            self.dryRun = dryRun
+            self.hostedZoneId = hostedZoneId
+            self.hostedZoneTier = hostedZoneTier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.dryRun, forKey: .dryRun)
+            request.encodePath(self.hostedZoneId, key: "HostedZoneId")
+            try container.encode(self.hostedZoneTier, forKey: .hostedZoneTier)
         }
 
         public func validate(name: String) throws {
@@ -6359,11 +7532,12 @@ extension Route53 {
         }
 
         private enum CodingKeys: String, CodingKey {
-            case enableAcceleratedRecovery = "EnableAcceleratedRecovery"
+            case dryRun = "DryRun"
+            case hostedZoneTier = "HostedZoneTier"
         }
     }
 
-    public struct UpdateHostedZoneFeaturesResponse: AWSDecodableShape {
+    public struct UpdateHostedZoneTierResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -6522,8 +7696,10 @@ public struct Route53ErrorType: AWSErrorType {
         case delegationSetNotAvailable = "DelegationSetNotAvailable"
         case delegationSetNotReusable = "DelegationSetNotReusable"
         case dnssecNotFound = "DNSSECNotFound"
+        case featureNotEnabled = "FeatureNotEnabled"
         case healthCheckAlreadyExists = "HealthCheckAlreadyExists"
         case healthCheckInUse = "HealthCheckInUse"
+        case healthCheckSourceAlreadyExists = "HealthCheckSourceAlreadyExists"
         case healthCheckVersionMismatch = "HealthCheckVersionMismatch"
         case hostedZoneAlreadyExists = "HostedZoneAlreadyExists"
         case hostedZoneNotEmpty = "HostedZoneNotEmpty"
@@ -6540,6 +7716,7 @@ public struct Route53ErrorType: AWSErrorType {
         case invalidKeySigningKeyName = "InvalidKeySigningKeyName"
         case invalidKeySigningKeyStatus = "InvalidKeySigningKeyStatus"
         case invalidPaginationToken = "InvalidPaginationToken"
+        case invalidResourceRecordSetProtectionBatch = "InvalidResourceRecordSetProtectionBatch"
         case invalidSigningStatus = "InvalidSigningStatus"
         case invalidTrafficPolicyDocument = "InvalidTrafficPolicyDocument"
         case invalidVPCId = "InvalidVPCId"
@@ -6556,6 +7733,7 @@ public struct Route53ErrorType: AWSErrorType {
         case noSuchDelegationSet = "NoSuchDelegationSet"
         case noSuchGeoLocation = "NoSuchGeoLocation"
         case noSuchHealthCheck = "NoSuchHealthCheck"
+        case noSuchHealthCheckSource = "NoSuchHealthCheckSource"
         case noSuchHostedZone = "NoSuchHostedZone"
         case noSuchKeySigningKey = "NoSuchKeySigningKey"
         case noSuchQueryLoggingConfig = "NoSuchQueryLoggingConfig"
@@ -6563,9 +7741,11 @@ public struct Route53ErrorType: AWSErrorType {
         case noSuchTrafficPolicyInstance = "NoSuchTrafficPolicyInstance"
         case notAuthorizedException = "NotAuthorizedException"
         case priorRequestNotComplete = "PriorRequestNotComplete"
+        case protectionAlreadyExists = "ProtectionAlreadyExists"
         case publicZoneVPCAssociation = "PublicZoneVPCAssociation"
         case queryLoggingConfigAlreadyExists = "QueryLoggingConfigAlreadyExists"
         case throttlingException = "ThrottlingException"
+        case tooManyHealthCheckSources = "TooManyHealthCheckSources"
         case tooManyHealthChecks = "TooManyHealthChecks"
         case tooManyHostedZones = "TooManyHostedZones"
         case tooManyKeySigningKeys = "TooManyKeySigningKeys"
@@ -6644,6 +7824,8 @@ public struct Route53ErrorType: AWSErrorType {
     public static var delegationSetNotReusable: Self { .init(.delegationSetNotReusable) }
     /// The hosted zone doesn't have any DNSSEC resources.
     public static var dnssecNotFound: Self { .init(.dnssecNotFound) }
+    /// This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.
+    public static var featureNotEnabled: Self { .init(.featureNotEnabled) }
     ///  The health check you're attempting to create already exists. Amazon Route 53 returns
     /// 			this error when you submit a request that has the following values:   The same value for CallerReference as an existing health check,
     /// 					and one or more values that differ from the existing health check that has the
@@ -6653,6 +7835,8 @@ public struct Route53ErrorType: AWSErrorType {
     public static var healthCheckAlreadyExists: Self { .init(.healthCheckAlreadyExists) }
     /// This error code is not in use.
     public static var healthCheckInUse: Self { .init(.healthCheckInUse) }
+    /// The health check source that you're attempting to create already exists. Route 53 returns this error when you submit a request that has the same value for CallerReference as an existing health check source and one or more values that differ from the existing health check source. To create another health check source, specify a new value for CallerReference. To find the existing health check source, call ListHealthCheckSources.
+    public static var healthCheckSourceAlreadyExists: Self { .init(.healthCheckSourceAlreadyExists) }
     /// The value of HealthCheckVersion in the request doesn't match the value of
     /// 				HealthCheckVersion in the health check.
     public static var healthCheckVersionMismatch: Self { .init(.healthCheckVersionMismatch) }
@@ -6684,7 +7868,10 @@ public struct Route53ErrorType: AWSErrorType {
     /// Parameter name is not valid.
     public static var invalidArgument: Self { .init(.invalidArgument) }
     /// This exception contains a list of messages that might contain one or more error
-    /// 			messages. Each error message indicates one error in the change batch.
+    /// 			messages. Each error message indicates one error in the change batch. Route 53 also returns this error when the change batch creates, updates, or deletes a
+    /// 			resource record set whose name and type have a resource record set protection. To make
+    /// 			the change, first delete the protection by using
+    /// 				DeleteResourceRecordSetProtections.
     public static var invalidChangeBatch: Self { .init(.invalidChangeBatch) }
     /// The specified domain name is not valid.
     public static var invalidDomainName: Self { .init(.invalidDomainName) }
@@ -6701,6 +7888,8 @@ public struct Route53ErrorType: AWSErrorType {
     /// The value that you specified to get the second or subsequent page of results is
     /// 			invalid.
     public static var invalidPaginationToken: Self { .init(.invalidPaginationToken) }
+    /// One or more entries in the request couldn't be processed, so Route 53 didn't create or delete any of the protections in the request. The Errors element lists the failing entries and the reason that each one failed.
+    public static var invalidResourceRecordSetProtectionBatch: Self { .init(.invalidResourceRecordSetProtectionBatch) }
     /// Your hosted zone status isn't valid for this operation. In the hosted zone, change the
     /// 			status to enable DNSSEC or disable DNSSEC.
     public static var invalidSigningStatus: Self { .init(.invalidSigningStatus) }
@@ -6744,6 +7933,8 @@ public struct Route53ErrorType: AWSErrorType {
     public static var noSuchGeoLocation: Self { .init(.noSuchGeoLocation) }
     /// No health check exists with the specified ID.
     public static var noSuchHealthCheck: Self { .init(.noSuchHealthCheck) }
+    /// No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.
+    public static var noSuchHealthCheckSource: Self { .init(.noSuchHealthCheckSource) }
     /// No hosted zone exists with the ID that you specified.
     public static var noSuchHostedZone: Self { .init(.noSuchHostedZone) }
     /// The specified key-signing key (KSK) doesn't exist.
@@ -6763,6 +7954,8 @@ public struct Route53ErrorType: AWSErrorType {
     /// 			for the same request, we recommend that you wait, in intervals of increasing duration,
     /// 			before you try the request again.
     public static var priorRequestNotComplete: Self { .init(.priorRequestNotComplete) }
+    /// A protection already exists for every name and type in the request, so Route 53 didn't create any protections. The Errors element lists each entry.
+    public static var protectionAlreadyExists: Self { .init(.protectionAlreadyExists) }
     /// You're trying to associate a VPC with a public hosted zone. Amazon Route 53 doesn't
     /// 			support associating a VPC with a public hosted zone.
     public static var publicZoneVPCAssociation: Self { .init(.publicZoneVPCAssociation) }
@@ -6771,10 +7964,13 @@ public struct Route53ErrorType: AWSErrorType {
     public static var queryLoggingConfigAlreadyExists: Self { .init(.queryLoggingConfigAlreadyExists) }
     /// The limit on the number of requests per second was exceeded.
     public static var throttlingException: Self { .init(.throttlingException) }
+    /// You can't create this health check source because the current account has reached its maximum number of health check sources. The maximum includes every health check source that hasn't reached DELETE_COMPLETED status, including a health check source with a status of CREATE_FAILED. For information about default limits, see Limits in the Amazon Route 53 Developer Guide. For information about how to get the current limit for an account, see GetAccountLimit. To request a higher limit, create a case with the Amazon Web Services Support Center.
+    public static var tooManyHealthCheckSources: Self { .init(.tooManyHealthCheckSources) }
     /// This health check can't be created because the current account has reached the limit
-    /// 			on the number of active health checks. For information about default limits, see Limits in the
+    /// 			on the number of active health checks, or because the health check source for a private
+    /// 			health check has reached its limit on active health checks. In the second case,
+    /// 			specify a different health check source. For information about default limits, see Limits in the
     /// 				Amazon Route 53 Developer Guide. For information about how to get the current limit for an account, see GetAccountLimit. To request a higher limit, create a case with the Amazon Web Services Support
-    /// 			Center. You have reached the maximum number of active health checks for an Amazon Web Services account. To request a higher limit, create a case with the Amazon Web Services Support
     /// 			Center.
     public static var tooManyHealthChecks: Self { .init(.tooManyHealthChecks) }
     /// This operation can't be completed either because the current account has reached the
@@ -6825,7 +8021,9 @@ public struct Route53ErrorType: AWSErrorType {
 
 extension Route53ErrorType: AWSServiceErrorType {
     public static let errorCodeMap: [String: AWSErrorShape.Type] = [
-        "InvalidChangeBatch": Route53.InvalidChangeBatch.self
+        "InvalidChangeBatch": Route53.InvalidChangeBatch.self,
+        "InvalidResourceRecordSetProtectionBatch": Route53.InvalidResourceRecordSetProtectionBatch.self,
+        "ProtectionAlreadyExists": Route53.ProtectionAlreadyExists.self
     ]
 }
 

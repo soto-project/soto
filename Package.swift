@@ -32,11 +32,15 @@ let package = Package(
         .library(name: "SotoACMPCA", targets: ["SotoACMPCA"]),
         .library(name: "SotoAIOps", targets: ["SotoAIOps"]),
         .library(name: "SotoAPIGateway", targets: ["SotoAPIGateway"]),
+        .library(name: "SotoAPIPortal", targets: ["SotoAPIPortal"]),
         .library(name: "SotoARCRegionSwitch", targets: ["SotoARCRegionSwitch"]),
         .library(name: "SotoARCZonalShift", targets: ["SotoARCZonalShift"]),
+        .library(name: "SotoAbuseSignal", targets: ["SotoAbuseSignal"]),
         .library(name: "SotoAccessAnalyzer", targets: ["SotoAccessAnalyzer"]),
         .library(name: "SotoAccount", targets: ["SotoAccount"]),
         .library(name: "SotoAccountAccess", targets: ["SotoAccountAccess"]),
+        .library(name: "SotoAccountAccessRuntime", targets: ["SotoAccountAccessRuntime"]),
+        .library(name: "SotoAgentDiscovery", targets: ["SotoAgentDiscovery"]),
         .library(name: "SotoAgentRegistry", targets: ["SotoAgentRegistry"]),
         .library(name: "SotoAgentRegistryControl", targets: ["SotoAgentRegistryControl"]),
         .library(name: "SotoAmp", targets: ["SotoAmp"]),
@@ -46,10 +50,12 @@ let package = Package(
         .library(name: "SotoApiGatewayManagementApi", targets: ["SotoApiGatewayManagementApi"]),
         .library(name: "SotoApiGatewayV2", targets: ["SotoApiGatewayV2"]),
         .library(name: "SotoAppConfig", targets: ["SotoAppConfig"]),
+        .library(name: "SotoAppConfigCloudExtension", targets: ["SotoAppConfigCloudExtension"]),
         .library(name: "SotoAppConfigData", targets: ["SotoAppConfigData"]),
         .library(name: "SotoAppFabric", targets: ["SotoAppFabric"]),
         .library(name: "SotoAppIntegrations", targets: ["SotoAppIntegrations"]),
         .library(name: "SotoAppMesh", targets: ["SotoAppMesh"]),
+        .library(name: "SotoAppMonetization", targets: ["SotoAppMonetization"]),
         .library(name: "SotoAppRunner", targets: ["SotoAppRunner"]),
         .library(name: "SotoAppStream", targets: ["SotoAppStream"]),
         .library(name: "SotoAppSync", targets: ["SotoAppSync"]),
@@ -70,6 +76,7 @@ let package = Package(
         .library(name: "SotoBCMPricingCalculator", targets: ["SotoBCMPricingCalculator"]),
         .library(name: "SotoBCMRecommendedActions", targets: ["SotoBCMRecommendedActions"]),
         .library(name: "SotoBackup", targets: ["SotoBackup"]),
+        .library(name: "SotoBackupExternal", targets: ["SotoBackupExternal"]),
         .library(name: "SotoBackupGateway", targets: ["SotoBackupGateway"]),
         .library(name: "SotoBackupSearch", targets: ["SotoBackupSearch"]),
         .library(name: "SotoBatch", targets: ["SotoBatch"]),
@@ -97,6 +104,7 @@ let package = Package(
         .library(name: "SotoCloud9", targets: ["SotoCloud9"]),
         .library(name: "SotoCloudControl", targets: ["SotoCloudControl"]),
         .library(name: "SotoCloudDirectory", targets: ["SotoCloudDirectory"]),
+        .library(name: "SotoCloudExtensions", targets: ["SotoCloudExtensions"]),
         .library(name: "SotoCloudFormation", targets: ["SotoCloudFormation"]),
         .library(name: "SotoCloudFront", targets: ["SotoCloudFront"]),
         .library(name: "SotoCloudFrontKeyValueStore", targets: ["SotoCloudFrontKeyValueStore"]),
@@ -136,11 +144,15 @@ let package = Package(
         .library(name: "SotoConnectContactLens", targets: ["SotoConnectContactLens"]),
         .library(name: "SotoConnectHealth", targets: ["SotoConnectHealth"]),
         .library(name: "SotoConnectParticipant", targets: ["SotoConnectParticipant"]),
+        .library(name: "SotoConnectScheduling", targets: ["SotoConnectScheduling"]),
+        .library(name: "SotoContinuum", targets: ["SotoContinuum"]),
         .library(name: "SotoControlCatalog", targets: ["SotoControlCatalog"]),
         .library(name: "SotoControlTower", targets: ["SotoControlTower"]),
         .library(name: "SotoCostAndUsageReportService", targets: ["SotoCostAndUsageReportService"]),
         .library(name: "SotoCostExplorer", targets: ["SotoCostExplorer"]),
         .library(name: "SotoCostOptimizationHub", targets: ["SotoCostOptimizationHub"]),
+        .library(name: "SotoCredentialBroker", targets: ["SotoCredentialBroker"]),
+        .library(name: "SotoCredentialBrokerControl", targets: ["SotoCredentialBrokerControl"]),
         .library(name: "SotoCustomerProfiles", targets: ["SotoCustomerProfiles"]),
         .library(name: "SotoDAX", targets: ["SotoDAX"]),
         .library(name: "SotoDLM", targets: ["SotoDLM"]),
@@ -182,14 +194,13 @@ let package = Package(
         .library(name: "SotoElasticLoadBalancingV2", targets: ["SotoElasticLoadBalancingV2"]),
         .library(name: "SotoElasticsearchService", targets: ["SotoElasticsearchService"]),
         .library(name: "SotoElementalInference", targets: ["SotoElementalInference"]),
+        .library(name: "SotoEndUserMessaging", targets: ["SotoEndUserMessaging"]),
         .library(name: "SotoEntityResolution", targets: ["SotoEntityResolution"]),
         .library(name: "SotoEventBridge", targets: ["SotoEventBridge"]),
         .library(name: "SotoEvs", targets: ["SotoEvs"]),
         .library(name: "SotoFIS", targets: ["SotoFIS"]),
         .library(name: "SotoFMS", targets: ["SotoFMS"]),
         .library(name: "SotoFSx", targets: ["SotoFSx"]),
-        .library(name: "SotoFinspace", targets: ["SotoFinspace"]),
-        .library(name: "SotoFinspaceData", targets: ["SotoFinspaceData"]),
         .library(name: "SotoFirehose", targets: ["SotoFirehose"]),
         .library(name: "SotoForecast", targets: ["SotoForecast"]),
         .library(name: "SotoForecastquery", targets: ["SotoForecastquery"]),
@@ -253,6 +264,7 @@ let package = Package(
         .library(name: "SotoLambda", targets: ["SotoLambda"]),
         .library(name: "SotoLambdaCore", targets: ["SotoLambdaCore"]),
         .library(name: "SotoLambdaMicrovms", targets: ["SotoLambdaMicrovms"]),
+        .library(name: "SotoLambdaWeb", targets: ["SotoLambdaWeb"]),
         .library(name: "SotoLaunchWizard", targets: ["SotoLaunchWizard"]),
         .library(name: "SotoLexModelBuildingService", targets: ["SotoLexModelBuildingService"]),
         .library(name: "SotoLexModelsV2", targets: ["SotoLexModelsV2"]),
@@ -317,6 +329,7 @@ let package = Package(
         .library(name: "SotoOdb", targets: ["SotoOdb"]),
         .library(name: "SotoOmics", targets: ["SotoOmics"]),
         .library(name: "SotoOpenSearch", targets: ["SotoOpenSearch"]),
+        .library(name: "SotoOpenSearchMemory", targets: ["SotoOpenSearchMemory"]),
         .library(name: "SotoOpenSearchServerless", targets: ["SotoOpenSearchServerless"]),
         .library(name: "SotoOrganizations", targets: ["SotoOrganizations"]),
         .library(name: "SotoOutposts", targets: ["SotoOutposts"]),
@@ -328,6 +341,7 @@ let package = Package(
         .library(name: "SotoPartnerCentralSelling", targets: ["SotoPartnerCentralSelling"]),
         .library(name: "SotoPaymentCryptography", targets: ["SotoPaymentCryptography"]),
         .library(name: "SotoPaymentCryptographyData", targets: ["SotoPaymentCryptographyData"]),
+        .library(name: "SotoPayments", targets: ["SotoPayments"]),
         .library(name: "SotoPcaConnectorAd", targets: ["SotoPcaConnectorAd"]),
         .library(name: "SotoPcaConnectorScep", targets: ["SotoPcaConnectorScep"]),
         .library(name: "SotoPersonalize", targets: ["SotoPersonalize"]),
@@ -395,10 +409,13 @@ let package = Package(
         .library(name: "SotoSageMaker", targets: ["SotoSageMaker"]),
         .library(name: "SotoSageMakerA2IRuntime", targets: ["SotoSageMakerA2IRuntime"]),
         .library(name: "SotoSageMakerFeatureStoreRuntime", targets: ["SotoSageMakerFeatureStoreRuntime"]),
+        .library(name: "SotoSageMakerGatewayRuntime", targets: ["SotoSageMakerGatewayRuntime"]),
         .library(name: "SotoSageMakerGeospatial", targets: ["SotoSageMakerGeospatial"]),
+        .library(name: "SotoSageMakerInferenceRouterRuntime", targets: ["SotoSageMakerInferenceRouterRuntime"]),
         .library(name: "SotoSageMakerMetrics", targets: ["SotoSageMakerMetrics"]),
         .library(name: "SotoSageMakerRuntime", targets: ["SotoSageMakerRuntime"]),
         .library(name: "SotoSageMakerRuntimeHTTP2", targets: ["SotoSageMakerRuntimeHTTP2"]),
+        .library(name: "SotoSageMakerTrainingSessionRuntime", targets: ["SotoSageMakerTrainingSessionRuntime"]),
         .library(name: "SotoSagemakerEdge", targets: ["SotoSagemakerEdge"]),
         .library(name: "SotoSagemakerJobRuntime", targets: ["SotoSagemakerJobRuntime"]),
         .library(name: "SotoSavingsPlans", targets: ["SotoSavingsPlans"]),
@@ -435,7 +452,6 @@ let package = Package(
         .library(name: "SotoTimestreamInfluxDB", targets: ["SotoTimestreamInfluxDB"]),
         .library(name: "SotoTimestreamQuery", targets: ["SotoTimestreamQuery"]),
         .library(name: "SotoTimestreamWrite", targets: ["SotoTimestreamWrite"]),
-        .library(name: "SotoTnb", targets: ["SotoTnb"]),
         .library(name: "SotoTranscribe", targets: ["SotoTranscribe"]),
         .library(name: "SotoTranscribeStreaming", targets: ["SotoTranscribeStreaming"]),
         .library(name: "SotoTransfer", targets: ["SotoTransfer"]),
@@ -490,6 +506,12 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .target(
+            name: "SotoAPIPortal",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/APIPortal",
+            swiftSettings: swiftSettings
+        ),
+        .target(
             name: "SotoARCRegionSwitch",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/ARCRegionSwitch",
@@ -499,6 +521,12 @@ let package = Package(
             name: "SotoARCZonalShift",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/ARCZonalShift",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoAbuseSignal",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/AbuseSignal",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -517,6 +545,18 @@ let package = Package(
             name: "SotoAccountAccess",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/AccountAccess",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoAccountAccessRuntime",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/AccountAccessRuntime",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoAgentDiscovery",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/AgentDiscovery",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -574,6 +614,12 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .target(
+            name: "SotoAppConfigCloudExtension",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/AppConfigCloudExtension",
+            swiftSettings: swiftSettings
+        ),
+        .target(
             name: "SotoAppConfigData",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/AppConfigData",
@@ -595,6 +641,12 @@ let package = Package(
             name: "SotoAppMesh",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/AppMesh",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoAppMonetization",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/AppMonetization",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -715,6 +767,12 @@ let package = Package(
             name: "SotoBackup",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/Backup",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoBackupExternal",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/BackupExternal",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -877,6 +935,12 @@ let package = Package(
             name: "SotoCloudDirectory",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/CloudDirectory",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoCloudExtensions",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/CloudExtensions",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -1114,6 +1178,18 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .target(
+            name: "SotoConnectScheduling",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/ConnectScheduling",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoContinuum",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/Continuum",
+            swiftSettings: swiftSettings
+        ),
+        .target(
             name: "SotoControlCatalog",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/ControlCatalog",
@@ -1141,6 +1217,18 @@ let package = Package(
             name: "SotoCostOptimizationHub",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/CostOptimizationHub",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoCredentialBroker",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/CredentialBroker",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoCredentialBrokerControl",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/CredentialBrokerControl",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -1390,6 +1478,12 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .target(
+            name: "SotoEndUserMessaging",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/EndUserMessaging",
+            swiftSettings: swiftSettings
+        ),
+        .target(
             name: "SotoEntityResolution",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/EntityResolution",
@@ -1423,18 +1517,6 @@ let package = Package(
             name: "SotoFSx",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/FSx",
-            swiftSettings: swiftSettings
-        ),
-        .target(
-            name: "SotoFinspace",
-            dependencies: [.product(name: "SotoCore", package: "soto-core")],
-            path: "./Sources/Soto/Services/Finspace",
-            swiftSettings: swiftSettings
-        ),
-        .target(
-            name: "SotoFinspaceData",
-            dependencies: [.product(name: "SotoCore", package: "soto-core")],
-            path: "./Sources/Soto/Services/FinspaceData",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -1813,6 +1895,12 @@ let package = Package(
             name: "SotoLambdaMicrovms",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/LambdaMicrovms",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoLambdaWeb",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/LambdaWeb",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -2200,6 +2288,12 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .target(
+            name: "SotoOpenSearchMemory",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/OpenSearchMemory",
+            swiftSettings: swiftSettings
+        ),
+        .target(
             name: "SotoOpenSearchServerless",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/OpenSearchServerless",
@@ -2263,6 +2357,12 @@ let package = Package(
             name: "SotoPaymentCryptographyData",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/PaymentCryptographyData",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoPayments",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/Payments",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -2668,9 +2768,21 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .target(
+            name: "SotoSageMakerGatewayRuntime",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/SageMakerGatewayRuntime",
+            swiftSettings: swiftSettings
+        ),
+        .target(
             name: "SotoSageMakerGeospatial",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/SageMakerGeospatial",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoSageMakerInferenceRouterRuntime",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/SageMakerInferenceRouterRuntime",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -2689,6 +2801,12 @@ let package = Package(
             name: "SotoSageMakerRuntimeHTTP2",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/SageMakerRuntimeHTTP2",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoSageMakerTrainingSessionRuntime",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/SageMakerTrainingSessionRuntime",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -2905,12 +3023,6 @@ let package = Package(
             name: "SotoTimestreamWrite",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/TimestreamWrite",
-            swiftSettings: swiftSettings
-        ),
-        .target(
-            name: "SotoTnb",
-            dependencies: [.product(name: "SotoCore", package: "soto-core")],
-            path: "./Sources/Soto/Services/Tnb",
             swiftSettings: swiftSettings
         ),
         .target(

@@ -584,7 +584,7 @@ public struct SESv2: AWSService {
         return try await self.createEmailTemplate(input, logger: logger)
     }
 
-    /// Creates an export job for a data source and destination. You can execute this operation no more than once per second.
+    /// Creates an export job for a data source and destination. Export jobs run asynchronously. This operation returns a JobId. Call GetExportJob with that ID until JobStatus is COMPLETED, FAILED, or CANCELLED. When the status is COMPLETED, download the export file from the pre-signed URL in ExportDestination.S3Url. When the status is FAILED, see FailureInfo. To store a copy in your own bucket, upload the downloaded file to your bucket. Do not include S3Url in the request. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
     public func createExportJob(_ input: CreateExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExportJobResponse {
@@ -597,11 +597,11 @@ public struct SESv2: AWSService {
             logger: logger
         )
     }
-    /// Creates an export job for a data source and destination. You can execute this operation no more than once per second.
+    /// Creates an export job for a data source and destination. Export jobs run asynchronously. This operation returns a JobId. Call GetExportJob with that ID until JobStatus is COMPLETED, FAILED, or CANCELLED. When the status is COMPLETED, download the export file from the pre-signed URL in ExportDestination.S3Url. When the status is FAILED, see FailureInfo. To store a copy in your own bucket, upload the downloaded file to your bucket. Do not include S3Url in the request. You can execute this operation no more than once per second.
     ///
     /// Parameters:
     ///   - exportDataSource: The data source for the export job.
-    ///   - exportDestination: The destination for the export job.
+    ///   - exportDestination: The destination for the export job. Specify only DataFormat. Do not include S3Url in this request. SES writes the export file to a location that it manages and returns the download URL in GetExportJob.
     ///   - logger: Logger use during operation
     @inlinable
     public func createExportJob(
@@ -1705,7 +1705,7 @@ public struct SESv2: AWSService {
         return try await self.getEmailTemplate(input, logger: logger)
     }
 
-    /// Provides information about an export job.
+    /// Provides information about an export job. When the job status is COMPLETED, the response includes a pre-signed URL in ExportDestination.S3Url that you use to download the export file.
     @Sendable
     @inlinable
     public func getExportJob(_ input: GetExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportJobResponse {
@@ -1718,7 +1718,7 @@ public struct SESv2: AWSService {
             logger: logger
         )
     }
-    /// Provides information about an export job.
+    /// Provides information about an export job. When the job status is COMPLETED, the response includes a pre-signed URL in ExportDestination.S3Url that you use to download the export file.
     ///
     /// Parameters:
     ///   - jobId: The export job ID.
@@ -1920,8 +1920,8 @@ public struct SESv2: AWSService {
     public func listConfigurationSets(_ input: ListConfigurationSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationSetsResponse {
         try await self.client.execute(
             operation: "ListConfigurationSets", 
-            path: "/v2/email/configuration-sets", 
-            httpMethod: .GET, 
+            path: "/v2/email/list-configuration-sets", 
+            httpMethod: .POST, 
             serviceConfig: self.config, 
             input: input, 
             logger: logger
@@ -1930,16 +1930,19 @@ public struct SESv2: AWSService {
     /// List all of the configuration sets associated with your account in the current region.  Configuration sets are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.
     ///
     /// Parameters:
+    ///   - filter: An object that contains filters to apply when listing configuration sets. You can filter by a substring of the configuration set name.
     ///   - nextToken: A token returned from a previous call to ListConfigurationSets to indicate the position in the list of configuration sets.
     ///   - pageSize: The number of results to show in a single call to ListConfigurationSets. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
     ///   - logger: Logger use during operation
     @inlinable
     public func listConfigurationSets(
+        filter: [ConfigurationSetFilterKey: String]? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListConfigurationSetsResponse {
         let input = ListConfigurationSetsRequest(
+            filter: filter, 
             nextToken: nextToken, 
             pageSize: pageSize
         )
@@ -2159,8 +2162,8 @@ public struct SESv2: AWSService {
     public func listEmailIdentities(_ input: ListEmailIdentitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEmailIdentitiesResponse {
         try await self.client.execute(
             operation: "ListEmailIdentities", 
-            path: "/v2/email/identities", 
-            httpMethod: .GET, 
+            path: "/v2/email/list-identities", 
+            httpMethod: .POST, 
             serviceConfig: self.config, 
             input: input, 
             logger: logger
@@ -2169,16 +2172,19 @@ public struct SESv2: AWSService {
     /// Returns a list of all of the email identities that are associated with your Amazon Web Services account. An identity can be either an email address or a domain. This operation returns identities that are verified as well as those that aren't. This operation returns identities that are associated with Amazon SES and Amazon Pinpoint.
     ///
     /// Parameters:
+    ///   - filter: An object that contains filters to apply when listing email identities. You can filter by a substring of the identity name, by identity type, or by verification status.
     ///   - nextToken: A token returned from a previous call to ListEmailIdentities to indicate the position in the list of identities.
     ///   - pageSize: The number of results to show in a single call to ListEmailIdentities. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results. The value you specify has to be at least 0, and can be no more than 1000.
     ///   - logger: Logger use during operation
     @inlinable
     public func listEmailIdentities(
+        filter: [IdentityFilterKey: String]? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListEmailIdentitiesResponse {
         let input = ListEmailIdentitiesRequest(
+            filter: filter, 
             nextToken: nextToken, 
             pageSize: pageSize
         )
@@ -2589,16 +2595,19 @@ public struct SESv2: AWSService {
     /// List all tenants associated with your account in the current Amazon Web Services Region. This operation returns basic information about each tenant, such as tenant name, ID, ARN, and creation timestamp.
     ///
     /// Parameters:
+    ///   - filter: An object that contains filters to apply when listing tenants. You can filter by a substring of the tenant name or by sending status.
     ///   - nextToken: A token returned from a previous call to ListTenants to indicate the position in the list of tenants.
     ///   - pageSize: The number of results to show in a single call to ListTenants. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTenants(
+        filter: [ListTenantsFilterKey: String]? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListTenantsResponse {
         let input = ListTenantsRequest(
+            filter: filter, 
             nextToken: nextToken, 
             pageSize: pageSize
         )
@@ -2634,6 +2643,35 @@ public struct SESv2: AWSService {
         return try await self.putAccountDedicatedIpWarmupAttributes(input, logger: logger)
     }
 
+    /// Set the shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. The mode controls whether Amazon SES can deliver your email from shared IP addresses in other Amazon Web Services Regions within the same Amazon Web Services partition. A change may take a few minutes to take effect. Messages that are already queued for delivery keep the mode that they were sent with.
+    @Sendable
+    @inlinable
+    public func putAccountDeliveryAttributes(_ input: PutAccountDeliveryAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountDeliveryAttributesResponse {
+        try await self.client.execute(
+            operation: "PutAccountDeliveryAttributes", 
+            path: "/v2/email/account/delivery", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Set the shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. The mode controls whether Amazon SES can deliver your email from shared IP addresses in other Amazon Web Services Regions within the same Amazon Web Services partition. A change may take a few minutes to take effect. Messages that are already queued for delivery keep the mode that they were sent with.
+    ///
+    /// Parameters:
+    ///   - sharedPoolDeliveryMode: The shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. This mode applies to email that you send from shared IP addresses. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putAccountDeliveryAttributes(
+        sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutAccountDeliveryAttributesResponse {
+        let input = PutAccountDeliveryAttributesRequest(
+            sharedPoolDeliveryMode: sharedPoolDeliveryMode
+        )
+        return try await self.putAccountDeliveryAttributes(input, logger: logger)
+    }
+
     /// Update your Amazon SES account details.
     @Sendable
     @inlinable
@@ -2651,7 +2689,7 @@ public struct SESv2: AWSService {
     ///
     /// Parameters:
     ///   - additionalContactEmailAddresses: Additional email addresses that you would like to be notified regarding Amazon SES matters.
-    ///   - contactLanguage: The language you would prefer to be contacted with.
+    ///   - contactLanguage: The language you would prefer to be contacted with. The contact language can be one of EN or JA.
     ///   - mailType: The type of email your account will send.
     ///   - productionAccessEnabled: Indicates whether or not your account should have production access in the current Amazon Web Services Region. If the value is false, then your account is in the sandbox. When your account is in the sandbox, you can only send email to verified identities.  If the value is true, then your account has production access. When your account has production access, you can send email to any address. The sending quota and maximum sending rate for your account vary based on your specific use case.
     ///   - useCaseDescription: A description of the types of email that you plan to send.
@@ -2848,13 +2886,15 @@ public struct SESv2: AWSService {
     ///   - configurationSetName: The name of the configuration set to associate with a dedicated IP pool.
     ///   - maxDeliverySeconds: The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes).
     ///   - sendingPoolName: The name of the dedicated IP pool to associate with the configuration set.
-    ///   - tlsPolicy: Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is Require, messages are only delivered if a TLS connection can be established. If the value is Optional, messages can be delivered in plain text if a TLS connection can't be established.
+    ///   - sharedPoolDeliveryMode: The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.    ACCOUNT – The configuration set uses the shared pool delivery mode of your account.   If you don't specify a value, the current value doesn't change.
+    ///   - tlsPolicy: Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is REQUIRE, messages are only delivered if a TLS connection can be established. If the value is OPTIONAL, messages can be delivered in plain text if a TLS connection can't be established.
     ///   - logger: Logger use during operation
     @inlinable
     public func putConfigurationSetDeliveryOptions(
         configurationSetName: String,
         maxDeliverySeconds: Int64? = nil,
         sendingPoolName: String? = nil,
+        sharedPoolDeliveryMode: SharedPoolDeliveryMode? = nil,
         tlsPolicy: TlsPolicy? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> PutConfigurationSetDeliveryOptionsResponse {
@@ -2862,6 +2902,7 @@ public struct SESv2: AWSService {
             configurationSetName: configurationSetName, 
             maxDeliverySeconds: maxDeliverySeconds, 
             sendingPoolName: sendingPoolName, 
+            sharedPoolDeliveryMode: sharedPoolDeliveryMode, 
             tlsPolicy: tlsPolicy
         )
         return try await self.putConfigurationSetDeliveryOptions(input, logger: logger)
@@ -3309,7 +3350,7 @@ public struct SESv2: AWSService {
     /// Used to enable or disable the custom Mail-From domain configuration for an email identity.
     ///
     /// Parameters:
-    ///   - behaviorOnMxFailure: The action to take if the required MX record isn't found when you send an email. When you set this value to UseDefaultValue, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to RejectMessage, the Amazon SES API v2 returns a MailFromDomainNotVerified error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the Pending, Failed, and TemporaryFailure states.
+    ///   - behaviorOnMxFailure: The action to take if the required MX record isn't found when you send an email. When you set this value to USE_DEFAULT_VALUE, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to REJECT_MESSAGE, the Amazon SES API v2 returns a MailFromDomainNotVerifiedException error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the PENDING, FAILED, and TEMPORARY_FAILURE states.
     ///   - emailIdentity: The verified email identity.
     ///   - mailFromDomain:  The custom MAIL FROM domain that you want the verified identity to use. The MAIL FROM domain must meet the following criteria:   It has to be a subdomain of the verified identity.   It can't be used to receive email.   It can't be used in a "From" address if the MAIL FROM domain is a destination for feedback forwarding emails.
     ///   - logger: Logger use during operation
@@ -3418,7 +3459,7 @@ public struct SESv2: AWSService {
     ///   - configurationOverrides: An object that overrides, for the messages in this request only, settings that would otherwise apply to them. The overrides apply to every message in the request. Each setting that you don't override keeps the value that already applies.
     ///   - configurationSetName: The name of the configuration set to use when sending the email.
     ///   - defaultContent: An object that contains the body of the message. You can specify a template message.
-    ///   - defaultEmailTags: A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
+    ///   - defaultEmailTags: A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendBulkEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
     ///   - endpointId: The ID of the multi-region endpoint (global-endpoint).
     ///   - feedbackForwardingEmailAddress: The address that you want bounce and complaint notifications to be sent to.
     ///   - feedbackForwardingEmailAddressIdentityArn: This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the FeedbackForwardingEmailAddress parameter. For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use feedback@example.com, then you would specify the FeedbackForwardingEmailAddressIdentityArn to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the FeedbackForwardingEmailAddress to be feedback@example.com. For more information about sending authorization, see the Amazon SES Developer Guide.
@@ -3984,7 +4025,7 @@ public struct SESv2: AWSService {
 extension SESv2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: SESv2, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -4052,14 +4093,17 @@ extension SESv2 {
     /// Return PaginatorSequence for operation ``listConfigurationSets(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - filter: An object that contains filters to apply when listing configuration sets. You can filter by a substring of the configuration set name.
     ///   - pageSize: The number of results to show in a single call to ListConfigurationSets. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
     ///   - logger: Logger used for logging
     @inlinable
     public func listConfigurationSetsPaginator(
+        filter: [ConfigurationSetFilterKey: String]? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListConfigurationSetsRequest, ListConfigurationSetsResponse> {
         let input = ListConfigurationSetsRequest(
+            filter: filter, 
             pageSize: pageSize
         )
         return self.listConfigurationSetsPaginator(input, logger: logger)
@@ -4305,14 +4349,17 @@ extension SESv2 {
     /// Return PaginatorSequence for operation ``listEmailIdentities(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - filter: An object that contains filters to apply when listing email identities. You can filter by a substring of the identity name, by identity type, or by verification status.
     ///   - pageSize: The number of results to show in a single call to ListEmailIdentities. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results. The value you specify has to be at least 0, and can be no more than 1000.
     ///   - logger: Logger used for logging
     @inlinable
     public func listEmailIdentitiesPaginator(
+        filter: [IdentityFilterKey: String]? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListEmailIdentitiesRequest, ListEmailIdentitiesResponse> {
         let input = ListEmailIdentitiesRequest(
+            filter: filter, 
             pageSize: pageSize
         )
         return self.listEmailIdentitiesPaginator(input, logger: logger)
@@ -4718,14 +4765,17 @@ extension SESv2 {
     /// Return PaginatorSequence for operation ``listTenants(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - filter: An object that contains filters to apply when listing tenants. You can filter by a substring of the tenant name or by sending status.
     ///   - pageSize: The number of results to show in a single call to ListTenants. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
     ///   - logger: Logger used for logging
     @inlinable
     public func listTenantsPaginator(
+        filter: [ListTenantsFilterKey: String]? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListTenantsRequest, ListTenantsResponse> {
         let input = ListTenantsRequest(
+            filter: filter, 
             pageSize: pageSize
         )
         return self.listTenantsPaginator(input, logger: logger)
@@ -4747,6 +4797,7 @@ extension SESv2.ListConfigurationSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListConfigurationSetsRequest {
         return .init(
+            filter: self.filter,
             nextToken: token,
             pageSize: self.pageSize
         )
@@ -4822,6 +4873,7 @@ extension SESv2.ListEmailIdentitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListEmailIdentitiesRequest {
         return .init(
+            filter: self.filter,
             nextToken: token,
             pageSize: self.pageSize
         )
@@ -4945,6 +4997,7 @@ extension SESv2.ListTenantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListTenantsRequest {
         return .init(
+            filter: self.filter,
             nextToken: token,
             pageSize: self.pageSize
         )

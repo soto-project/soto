@@ -47,6 +47,7 @@ extension CodeConnections {
         case azureDevOps = "AzureDevOps"
         case bitbucket = "Bitbucket"
         case github = "GitHub"
+        case githubEnterpriseCloudDataResidency = "GitHubEnterpriseCloudDataResidency"
         case githubEnterpriseServer = "GitHubEnterpriseServer"
         case gitlab = "GitLab"
         case gitlabSelfManaged = "GitLabSelfManaged"
@@ -106,16 +107,19 @@ extension CodeConnections {
         public let hostArn: String?
         /// The identifier of the external provider where your third-party code repository is configured. For Bitbucket, this is the account ID of the owner of the Bitbucket repository.
         public let ownerAccountId: String?
+        /// The endpoint of the ghe.com tenant where your organization resides. This value is populated only for a connection with a ProviderType of GitHubEnterpriseCloudDataResidency. It is empty for all other provider types.
+        public let providerEndpoint: String?
         /// The name of the external provider where your third-party code repository is configured.
         public let providerType: ProviderType?
 
         @inlinable
-        public init(connectionArn: String? = nil, connectionName: String? = nil, connectionStatus: ConnectionStatus? = nil, hostArn: String? = nil, ownerAccountId: String? = nil, providerType: ProviderType? = nil) {
+        public init(connectionArn: String? = nil, connectionName: String? = nil, connectionStatus: ConnectionStatus? = nil, hostArn: String? = nil, ownerAccountId: String? = nil, providerEndpoint: String? = nil, providerType: ProviderType? = nil) {
             self.connectionArn = connectionArn
             self.connectionName = connectionName
             self.connectionStatus = connectionStatus
             self.hostArn = hostArn
             self.ownerAccountId = ownerAccountId
+            self.providerEndpoint = providerEndpoint
             self.providerType = providerType
         }
 
@@ -125,6 +129,7 @@ extension CodeConnections {
             case connectionStatus = "ConnectionStatus"
             case hostArn = "HostArn"
             case ownerAccountId = "OwnerAccountId"
+            case providerEndpoint = "ProviderEndpoint"
             case providerType = "ProviderType"
         }
     }
@@ -134,15 +139,18 @@ extension CodeConnections {
         public let connectionName: String
         /// The Amazon Resource Name (ARN) of the host associated with the connection to be created.
         public let hostArn: String?
+        /// The endpoint of the ghe.com tenant where your organization resides. Provide this parameter only when ProviderType is GitHubEnterpriseCloudDataResidency. Leave this parameter empty for all other provider types.
+        public let providerEndpoint: String?
         /// The name of the external provider where your third-party code repository is configured.
         public let providerType: ProviderType?
         /// The key-value pair to use when tagging the resource.
         public let tags: [Tag]?
 
         @inlinable
-        public init(connectionName: String, hostArn: String? = nil, providerType: ProviderType? = nil, tags: [Tag]? = nil) {
+        public init(connectionName: String, hostArn: String? = nil, providerEndpoint: String? = nil, providerType: ProviderType? = nil, tags: [Tag]? = nil) {
             self.connectionName = connectionName
             self.hostArn = hostArn
+            self.providerEndpoint = providerEndpoint
             self.providerType = providerType
             self.tags = tags
         }
@@ -153,6 +161,9 @@ extension CodeConnections {
             try self.validate(self.connectionName, name: "connectionName", parent: name, pattern: "^[\\s\\S]*$")
             try self.validate(self.hostArn, name: "hostArn", parent: name, max: 256)
             try self.validate(self.hostArn, name: "hostArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):.+:[0-9]{12}:host\\/.+$")
+            try self.validate(self.providerEndpoint, name: "providerEndpoint", parent: name, max: 512)
+            try self.validate(self.providerEndpoint, name: "providerEndpoint", parent: name, min: 1)
+            try self.validate(self.providerEndpoint, name: "providerEndpoint", parent: name, pattern: ".*")
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -162,6 +173,7 @@ extension CodeConnections {
         private enum CodingKeys: String, CodingKey {
             case connectionName = "ConnectionName"
             case hostArn = "HostArn"
+            case providerEndpoint = "ProviderEndpoint"
             case providerType = "ProviderType"
             case tags = "Tags"
         }
@@ -270,7 +282,7 @@ extension CodeConnections {
 
         public func validate(name: String) throws {
             try self.validate(self.connectionArn, name: "connectionArn", parent: name, max: 256)
-            try self.validate(self.connectionArn, name: "connectionArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+$")
+            try self.validate(self.connectionArn, name: "connectionArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):[a-z0-9\\-]+:[0-9]{12}:connection\\/[\\w\\-]+$")
             try self.validate(self.encryptionKeyArn, name: "encryptionKeyArn", parent: name, max: 1024)
             try self.validate(self.encryptionKeyArn, name: "encryptionKeyArn", parent: name, min: 1)
             try self.validate(self.encryptionKeyArn, name: "encryptionKeyArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:kms:[a-z\\-0-9]+:\\d{12}:key/[a-zA-Z0-9\\-]+$")
@@ -393,7 +405,7 @@ extension CodeConnections {
 
         public func validate(name: String) throws {
             try self.validate(self.connectionArn, name: "connectionArn", parent: name, max: 256)
-            try self.validate(self.connectionArn, name: "connectionArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+$")
+            try self.validate(self.connectionArn, name: "connectionArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):[a-z0-9\\-]+:[0-9]{12}:connection\\/[\\w\\-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -489,7 +501,7 @@ extension CodeConnections {
 
         public func validate(name: String) throws {
             try self.validate(self.connectionArn, name: "connectionArn", parent: name, max: 256)
-            try self.validate(self.connectionArn, name: "connectionArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+$")
+            try self.validate(self.connectionArn, name: "connectionArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):[a-z0-9\\-]+:[0-9]{12}:connection\\/[\\w\\-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -818,7 +830,7 @@ extension CodeConnections {
             try self.validate(self.hostArnFilter, name: "hostArnFilter", parent: name, pattern: "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):.+:[0-9]{12}:host\\/.+$")
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 0)
-            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^.*$")
         }
@@ -864,7 +876,7 @@ extension CodeConnections {
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 0)
-            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^.*$")
         }
@@ -1554,7 +1566,7 @@ extension CodeConnections {
 
         public func validate(name: String) throws {
             try self.validate(self.connectionArn, name: "connectionArn", parent: name, max: 256)
-            try self.validate(self.connectionArn, name: "connectionArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+$")
+            try self.validate(self.connectionArn, name: "connectionArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):[a-z0-9\\-]+:[0-9]{12}:connection\\/[\\w\\-]+$")
             try self.validate(self.encryptionKeyArn, name: "encryptionKeyArn", parent: name, max: 1024)
             try self.validate(self.encryptionKeyArn, name: "encryptionKeyArn", parent: name, min: 1)
             try self.validate(self.encryptionKeyArn, name: "encryptionKeyArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:kms:[a-z\\-0-9]+:\\d{12}:key/[a-zA-Z0-9\\-]+$")

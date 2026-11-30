@@ -361,6 +361,7 @@ public struct Mgn: AWSService {
     ///   - largeVolumeConf: Large volume config.
     ///   - launchDisposition: Launch disposition.
     ///   - licensing: 
+    ///   - mapAutoTaggingKey: Launch configuration template map auto tagging key.
     ///   - mapAutoTaggingMpeID: Launch configuration template map auto tagging MPE ID.
     ///   - parametersEncryptionKey: Parameters encryption key.
     ///   - postLaunchActions: Launch configuration template post launch actions.
@@ -380,6 +381,7 @@ public struct Mgn: AWSService {
         largeVolumeConf: LaunchTemplateDiskConf? = nil,
         launchDisposition: LaunchDisposition? = nil,
         licensing: Licensing? = nil,
+        mapAutoTaggingKey: String? = nil,
         mapAutoTaggingMpeID: String? = nil,
         parametersEncryptionKey: String? = nil,
         postLaunchActions: PostLaunchActions? = nil,
@@ -399,6 +401,7 @@ public struct Mgn: AWSService {
             largeVolumeConf: largeVolumeConf, 
             launchDisposition: launchDisposition, 
             licensing: licensing, 
+            mapAutoTaggingKey: mapAutoTaggingKey, 
             mapAutoTaggingMpeID: mapAutoTaggingMpeID, 
             parametersEncryptionKey: parametersEncryptionKey, 
             postLaunchActions: postLaunchActions, 
@@ -427,6 +430,8 @@ public struct Mgn: AWSService {
     ///
     /// Parameters:
     ///   - cidrMappings: A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when vpcProvisioningStrategy is set to USE_EXISTING.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - definitionType: Specifies the type of the definition. MIGRATION migrates an existing network. NEW_NETWORK designs a new network. If you omit this value, the definition type is MIGRATION.
     ///   - description: A description of the network migration definition.
     ///   - name: The name of the network migration definition.
     ///   - scopeTags: Scope tags for the network migration definition to control access and organization.
@@ -440,6 +445,8 @@ public struct Mgn: AWSService {
     @inlinable
     public func createNetworkMigrationDefinition(
         cidrMappings: [CidrMapping]? = nil,
+        clientToken: String? = CreateNetworkMigrationDefinitionRequest.idempotencyToken(),
+        definitionType: DefinitionType? = nil,
         description: String? = nil,
         name: String,
         scopeTags: [String: String]? = nil,
@@ -453,6 +460,8 @@ public struct Mgn: AWSService {
     ) async throws -> NetworkMigrationDefinition {
         let input = CreateNetworkMigrationDefinitionRequest(
             cidrMappings: cidrMappings, 
+            clientToken: clientToken, 
+            definitionType: definitionType, 
             description: description, 
             name: name, 
             scopeTags: scopeTags, 
@@ -464,6 +473,53 @@ public struct Mgn: AWSService {
             vpcProvisioningStrategy: vpcProvisioningStrategy
         )
         return try await self.createNetworkMigrationDefinition(input, logger: logger)
+    }
+
+    /// Creates a source action, which references a script in AWS Systems Manager Parameter Store that Application Migration Service runs on source environment.
+    @Sendable
+    @inlinable
+    public func createRemoteSourceAction(_ input: CreateRemoteSourceActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRemoteSourceActionResponse {
+        try await self.client.execute(
+            operation: "CreateRemoteSourceAction", 
+            path: "/CreateRemoteSourceAction", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a source action, which references a script in AWS Systems Manager Parameter Store that Application Migration Service runs on source environment.
+    ///
+    /// Parameters:
+    ///   - accountID: Account ID.
+    ///   - description: A description of the source action.
+    ///   - name: The name of the source action.
+    ///   - operatingSystem: The operating system of the source servers that the script runs on. Set to linux or windows to run the script only on source servers with that operating system, or all to run it on both.
+    ///   - ssmParameterName: AWS Systems Manager Parameter Store parameter name.
+    ///   - tags: Tags to assign to the source action.
+    ///   - timeoutSeconds: The maximum time, in seconds, that the script can run on each source server.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createRemoteSourceAction(
+        accountID: String? = nil,
+        description: String? = nil,
+        name: String,
+        operatingSystem: String? = nil,
+        ssmParameterName: String,
+        tags: [String: String]? = nil,
+        timeoutSeconds: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateRemoteSourceActionResponse {
+        let input = CreateRemoteSourceActionRequest(
+            accountID: accountID, 
+            description: description, 
+            name: name, 
+            operatingSystem: operatingSystem, 
+            ssmParameterName: ssmParameterName, 
+            tags: tags, 
+            timeoutSeconds: timeoutSeconds
+        )
+        return try await self.createRemoteSourceAction(input, logger: logger)
     }
 
     /// Creates a new ReplicationConfigurationTemplate.
@@ -490,6 +546,7 @@ public struct Mgn: AWSService {
     ///   - ebsEncryption: Request to configure EBS encryption during Replication Settings template creation.
     ///   - ebsEncryptionKeyArn: Request to configure an EBS encryption key during Replication Settings template creation.
     ///   - internetProtocol: Request to configure the internet protocol to IPv4 or IPv6.
+    ///   - outpostSnapshotLocation: Request to set the location of replication snapshots when the staging area subnet is on an AWS Outpost during Replication Settings template creation. Set to OUTPOST to keep replication snapshots on the Outpost, or REGION to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.
     ///   - replicationServerInstanceType: Request to configure the Replication Server instance type during Replication Settings template creation.
     ///   - replicationServersSecurityGroupsIDs: Request to configure the Replication Server Security group ID during Replication Settings template creation.
     ///   - stagingAreaSubnetId: Request to configure the Staging Area subnet ID during Replication Settings template creation.
@@ -510,6 +567,7 @@ public struct Mgn: AWSService {
         ebsEncryption: ReplicationConfigurationEbsEncryption,
         ebsEncryptionKeyArn: String? = nil,
         internetProtocol: InternetProtocol? = nil,
+        outpostSnapshotLocation: OutpostSnapshotLocation? = nil,
         replicationServerInstanceType: String,
         replicationServersSecurityGroupsIDs: [String],
         stagingAreaSubnetId: String,
@@ -530,6 +588,7 @@ public struct Mgn: AWSService {
             ebsEncryption: ebsEncryption, 
             ebsEncryptionKeyArn: ebsEncryptionKeyArn, 
             internetProtocol: internetProtocol, 
+            outpostSnapshotLocation: outpostSnapshotLocation, 
             replicationServerInstanceType: replicationServerInstanceType, 
             replicationServersSecurityGroupsIDs: replicationServersSecurityGroupsIDs, 
             stagingAreaSubnetId: stagingAreaSubnetId, 
@@ -730,6 +789,38 @@ public struct Mgn: AWSService {
             networkMigrationDefinitionID: networkMigrationDefinitionID
         )
         return try await self.deleteNetworkMigrationDefinition(input, logger: logger)
+    }
+
+    /// Deletes a source action. This operation also deletes the invocation results of the source action.
+    @Sendable
+    @inlinable
+    public func deleteRemoteSourceAction(_ input: DeleteRemoteSourceActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRemoteSourceActionResponse {
+        try await self.client.execute(
+            operation: "DeleteRemoteSourceAction", 
+            path: "/DeleteRemoteSourceAction", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a source action. This operation also deletes the invocation results of the source action.
+    ///
+    /// Parameters:
+    ///   - accountID: Account ID.
+    ///   - remoteSourceActionID: The unique identifier of the source action to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteRemoteSourceAction(
+        accountID: String? = nil,
+        remoteSourceActionID: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteRemoteSourceActionResponse {
+        let input = DeleteRemoteSourceActionRequest(
+            accountID: accountID, 
+            remoteSourceActionID: remoteSourceActionID
+        )
+        return try await self.deleteRemoteSourceAction(input, logger: logger)
     }
 
     /// Deletes a single Replication Configuration Template by ID
@@ -1140,7 +1231,7 @@ public struct Mgn: AWSService {
         return try await self.disassociateSourceServers(input, logger: logger)
     }
 
-    /// Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.
+    /// Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.
     @Sendable
     @inlinable
     public func disconnectFromService(_ input: DisconnectFromServiceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
@@ -1153,7 +1244,7 @@ public struct Mgn: AWSService {
             logger: logger
         )
     }
-    /// Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.
+    /// Disconnects specific Source Servers from Application Migration Service. Data replication is stopped immediately. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. If the agent on the source server has not been prevented from communicating with Application Migration Service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.
     ///
     /// Parameters:
     ///   - accountID: Request to disconnect Source Server from service by Account ID.
@@ -1172,7 +1263,7 @@ public struct Mgn: AWSService {
         return try await self.disconnectFromService(input, logger: logger)
     }
 
-    /// Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.
+    /// Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.
     @Sendable
     @inlinable
     public func finalizeCutover(_ input: FinalizeCutoverRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SourceServer {
@@ -1185,7 +1276,7 @@ public struct Mgn: AWSService {
             logger: logger
         )
     }
-    /// Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.
+    /// Finalizes the cutover immediately for specific Source Servers. All AWS resources created by Application Migration Service for enabling the replication of these source servers will be terminated / deleted within 90 minutes. Launched Test or Cutover instances will NOT be terminated. The AWS Replication Agent will receive a command to uninstall itself (within 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be changed to DISCONNECTED; The SourceServer.lifeCycle.state will be changed to CUTOVER; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.etaDateTime will be nullified.
     ///
     /// Parameters:
     ///   - accountID: Request to finalize Cutover by Source Account ID.
@@ -1234,6 +1325,38 @@ public struct Mgn: AWSService {
             sourceServerID: sourceServerID
         )
         return try await self.getLaunchConfiguration(input, logger: logger)
+    }
+
+    /// Gets the launch configuration defaults of a source server: the Amazon Elastic Block Store (Amazon EBS) volume configuration used for the disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template.
+    @Sendable
+    @inlinable
+    public func getLaunchConfigurationDefaults(_ input: GetLaunchConfigurationDefaultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetLaunchConfigurationDefaultsResponse {
+        try await self.client.execute(
+            operation: "GetLaunchConfigurationDefaults", 
+            path: "/GetLaunchConfigurationDefaults", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the launch configuration defaults of a source server: the Amazon Elastic Block Store (Amazon EBS) volume configuration used for the disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template.
+    ///
+    /// Parameters:
+    ///   - accountID: Request to get the launch configuration defaults by Account ID.
+    ///   - sourceServerID: Request to get the launch configuration defaults by Source Server ID.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getLaunchConfigurationDefaults(
+        accountID: String? = nil,
+        sourceServerID: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetLaunchConfigurationDefaultsResponse {
+        let input = GetLaunchConfigurationDefaultsRequest(
+            accountID: accountID, 
+            sourceServerID: sourceServerID
+        )
+        return try await self.getLaunchConfigurationDefaults(input, logger: logger)
     }
 
     /// Retrieves the details of a network migration definition including source and target configurations.
@@ -1957,6 +2080,56 @@ public struct Mgn: AWSService {
         return try await self.listNetworkMigrationExecutions(input, logger: logger)
     }
 
+    /// Lists network migration insights for a network migration definition.
+    @Sendable
+    @inlinable
+    public func listNetworkMigrationInsights(_ input: ListNetworkMigrationInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkMigrationInsightsResponse {
+        try await self.client.execute(
+            operation: "ListNetworkMigrationInsights", 
+            path: "/network-migration/ListNetworkMigrationInsights", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists network migration insights for a network migration definition.
+    ///
+    /// Parameters:
+    ///   - constructID: The unique identifier of the construct to narrow the results to.
+    ///   - filters: Filters to apply when listing insights.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - networkMigrationDefinitionID: The unique identifier of the network migration definition.
+    ///   - networkMigrationExecutionID: The unique identifier of the network migration execution to narrow the results to.
+    ///   - nextToken: The token for the next page of results.
+    ///   - producerID: The identifier of the job or API request to narrow the results to.
+    ///   - segmentID: The unique identifier of the segment to narrow the results to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listNetworkMigrationInsights(
+        constructID: String? = nil,
+        filters: ListNetworkMigrationInsightsFilters? = nil,
+        maxResults: Int? = nil,
+        networkMigrationDefinitionID: String,
+        networkMigrationExecutionID: String? = nil,
+        nextToken: String? = nil,
+        producerID: String? = nil,
+        segmentID: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListNetworkMigrationInsightsResponse {
+        let input = ListNetworkMigrationInsightsRequest(
+            constructID: constructID, 
+            filters: filters, 
+            maxResults: maxResults, 
+            networkMigrationDefinitionID: networkMigrationDefinitionID, 
+            networkMigrationExecutionID: networkMigrationExecutionID, 
+            nextToken: nextToken, 
+            producerID: producerID, 
+            segmentID: segmentID
+        )
+        return try await self.listNetworkMigrationInsights(input, logger: logger)
+    }
+
     /// Lists constructs within a mapper segment, representing individual infrastructure components like VPCs, subnets, or security groups.
     @Sendable
     @inlinable
@@ -1974,6 +2147,8 @@ public struct Mgn: AWSService {
     ///
     /// Parameters:
     ///   - filters: Filters to apply when listing constructs, such as construct type or ID.
+    ///   - includeConfiguration: Whether to return construct-type-specific behavioral configuration.
+    ///   - includeEnrichedProperties: Whether to return construct properties using their native value types.
     ///   - maxResults: The maximum number of results to return in a single call.
     ///   - networkMigrationDefinitionID: The unique identifier of the network migration definition.
     ///   - networkMigrationExecutionID: The unique identifier of the network migration execution.
@@ -1983,6 +2158,8 @@ public struct Mgn: AWSService {
     @inlinable
     public func listNetworkMigrationMapperSegmentConstructs(
         filters: ListNetworkMigrationMapperSegmentConstructsFilters? = nil,
+        includeConfiguration: Bool? = nil,
+        includeEnrichedProperties: Bool? = nil,
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
@@ -1992,6 +2169,8 @@ public struct Mgn: AWSService {
     ) async throws -> ListNetworkMigrationMapperSegmentConstructsResponse {
         let input = ListNetworkMigrationMapperSegmentConstructsRequest(
             filters: filters, 
+            includeConfiguration: includeConfiguration, 
+            includeEnrichedProperties: includeEnrichedProperties, 
             maxResults: maxResults, 
             networkMigrationDefinitionID: networkMigrationDefinitionID, 
             networkMigrationExecutionID: networkMigrationExecutionID, 
@@ -2122,6 +2301,161 @@ public struct Mgn: AWSService {
             nextToken: nextToken
         )
         return try await self.listNetworkMigrationMappings(input, logger: logger)
+    }
+
+    /// Lists the latest invocation result of each source action that ran on a source server.
+    @Sendable
+    @inlinable
+    public func listRemoteSourceActionInvocationResults(_ input: ListRemoteSourceActionInvocationResultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRemoteSourceActionInvocationResultsResponse {
+        try await self.client.execute(
+            operation: "ListRemoteSourceActionInvocationResults", 
+            path: "/ListRemoteSourceActionInvocationResults", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the latest invocation result of each source action that ran on a source server.
+    ///
+    /// Parameters:
+    ///   - accountID: Account ID.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - nextToken: The token for the next page of results.
+    ///   - sourceServerID: The unique identifier of the source server to list invocation results for.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listRemoteSourceActionInvocationResults(
+        accountID: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sourceServerID: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListRemoteSourceActionInvocationResultsResponse {
+        let input = ListRemoteSourceActionInvocationResultsRequest(
+            accountID: accountID, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sourceServerID: sourceServerID
+        )
+        return try await self.listRemoteSourceActionInvocationResults(input, logger: logger)
+    }
+
+    /// Lists the invocations of a source action job, one for each source server and source action, with optional filtering.
+    @Sendable
+    @inlinable
+    public func listRemoteSourceActionInvocations(_ input: ListRemoteSourceActionInvocationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRemoteSourceActionInvocationsResponse {
+        try await self.client.execute(
+            operation: "ListRemoteSourceActionInvocations", 
+            path: "/ListRemoteSourceActionInvocations", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the invocations of a source action job, one for each source server and source action, with optional filtering.
+    ///
+    /// Parameters:
+    ///   - accountID: Account ID.
+    ///   - filters: Filters to apply when listing invocations, such as source server or status.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - nextToken: The token for the next page of results.
+    ///   - remoteSourceActionJobID: The unique identifier of the job to list invocations for.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listRemoteSourceActionInvocations(
+        accountID: String? = nil,
+        filters: ListRemoteSourceActionInvocationsRequestFilters? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        remoteSourceActionJobID: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListRemoteSourceActionInvocationsResponse {
+        let input = ListRemoteSourceActionInvocationsRequest(
+            accountID: accountID, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            remoteSourceActionJobID: remoteSourceActionJobID
+        )
+        return try await self.listRemoteSourceActionInvocations(input, logger: logger)
+    }
+
+    /// Lists the source action jobs in the account, with optional filtering.
+    @Sendable
+    @inlinable
+    public func listRemoteSourceActionJobs(_ input: ListRemoteSourceActionJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRemoteSourceActionJobsResponse {
+        try await self.client.execute(
+            operation: "ListRemoteSourceActionJobs", 
+            path: "/ListRemoteSourceActionJobs", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the source action jobs in the account, with optional filtering.
+    ///
+    /// Parameters:
+    ///   - accountID: Account ID.
+    ///   - filters: Filters to apply when listing source action jobs.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listRemoteSourceActionJobs(
+        accountID: String? = nil,
+        filters: ListRemoteSourceActionJobsRequestFilters? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListRemoteSourceActionJobsResponse {
+        let input = ListRemoteSourceActionJobsRequest(
+            accountID: accountID, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listRemoteSourceActionJobs(input, logger: logger)
+    }
+
+    /// Lists the source actions in the account, with optional filtering.
+    @Sendable
+    @inlinable
+    public func listRemoteSourceActions(_ input: ListRemoteSourceActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRemoteSourceActionsResponse {
+        try await self.client.execute(
+            operation: "ListRemoteSourceActions", 
+            path: "/ListRemoteSourceActions", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the source actions in the account, with optional filtering.
+    ///
+    /// Parameters:
+    ///   - accountID: Account ID.
+    ///   - filters: Filters to apply when listing source actions.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listRemoteSourceActions(
+        accountID: String? = nil,
+        filters: ListRemoteSourceActionsRequestFilters? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListRemoteSourceActionsResponse {
+        let input = ListRemoteSourceActionsRequest(
+            accountID: accountID, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listRemoteSourceActions(input, logger: logger)
     }
 
     /// List source server post migration custom actions.
@@ -2919,6 +3253,50 @@ public struct Mgn: AWSService {
         return try await self.startNetworkMigrationMappingUpdate(input, logger: logger)
     }
 
+    /// Starts a job that runs a source action on source servers through a connector.
+    @Sendable
+    @inlinable
+    public func startRemoteSourceActionJob(_ input: StartRemoteSourceActionJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartRemoteSourceActionJobResponse {
+        try await self.client.execute(
+            operation: "StartRemoteSourceActionJob", 
+            path: "/StartRemoteSourceActionJob", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts a job that runs a source action on source servers through a connector.
+    ///
+    /// Parameters:
+    ///   - accountID: Account ID.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - connectorArn: The ARN of the connector that runs the source actions.
+    ///   - remoteSourceActionArns: The ARNs of the source actions to run.
+    ///   - sourceServerArns: The ARNs of the source servers to run the source actions on.
+    ///   - tags: Tags to assign to the job.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startRemoteSourceActionJob(
+        accountID: String? = nil,
+        clientToken: String? = StartRemoteSourceActionJobRequest.idempotencyToken(),
+        connectorArn: String,
+        remoteSourceActionArns: [String],
+        sourceServerArns: [String],
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartRemoteSourceActionJobResponse {
+        let input = StartRemoteSourceActionJobRequest(
+            accountID: accountID, 
+            clientToken: clientToken, 
+            connectorArn: connectorArn, 
+            remoteSourceActionArns: remoteSourceActionArns, 
+            sourceServerArns: sourceServerArns, 
+            tags: tags
+        )
+        return try await self.startRemoteSourceActionJob(input, logger: logger)
+    }
+
     /// Start replication for source server irrespective of its replication type.
     @Sendable
     @inlinable
@@ -3277,6 +3655,7 @@ public struct Mgn: AWSService {
     ///   - enableMapAutoTagging: Enable map auto tagging.
     ///   - launchDisposition: Update Launch configuration launch disposition request.
     ///   - licensing: Update Launch configuration licensing request.
+    ///   - mapAutoTaggingKey: Launch configuration map auto tagging key.
     ///   - mapAutoTaggingMpeID: Launch configuration map auto tagging MPE ID.
     ///   - name: Update Launch configuration name request.
     ///   - postLaunchActions: 
@@ -3292,6 +3671,7 @@ public struct Mgn: AWSService {
         enableMapAutoTagging: Bool? = nil,
         launchDisposition: LaunchDisposition? = nil,
         licensing: Licensing? = nil,
+        mapAutoTaggingKey: String? = nil,
         mapAutoTaggingMpeID: String? = nil,
         name: String? = nil,
         postLaunchActions: PostLaunchActions? = nil,
@@ -3307,6 +3687,7 @@ public struct Mgn: AWSService {
             enableMapAutoTagging: enableMapAutoTagging, 
             launchDisposition: launchDisposition, 
             licensing: licensing, 
+            mapAutoTaggingKey: mapAutoTaggingKey, 
             mapAutoTaggingMpeID: mapAutoTaggingMpeID, 
             name: name, 
             postLaunchActions: postLaunchActions, 
@@ -3314,6 +3695,47 @@ public struct Mgn: AWSService {
             targetInstanceTypeRightSizingMethod: targetInstanceTypeRightSizingMethod
         )
         return try await self.updateLaunchConfiguration(input, logger: logger)
+    }
+
+    /// Updates the launch configuration defaults of a source server. They apply only to disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template, and members you omit keep their current values.
+    @Sendable
+    @inlinable
+    public func updateLaunchConfigurationDefaults(_ input: UpdateLaunchConfigurationDefaultsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateLaunchConfigurationDefaultsResponse {
+        try await self.client.execute(
+            operation: "UpdateLaunchConfigurationDefaults", 
+            path: "/UpdateLaunchConfigurationDefaults", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the launch configuration defaults of a source server. They apply only to disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template, and members you omit keep their current values.
+    ///
+    /// Parameters:
+    ///   - accountID: Request to update the launch configuration defaults by Account ID.
+    ///   - largeVolumeConfiguration: Volume configuration for disks larger than smallVolumeMaxSize. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, {}, clears all of them.
+    ///   - smallVolumeConfiguration: Volume configuration for disks up to smallVolumeMaxSize. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, {}, clears all of them.
+    ///   - smallVolumeMaxSize: Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. 0 means every disk uses the large one. If you omit it, the current value is kept.
+    ///   - sourceServerID: Request to update the launch configuration defaults by Source Server ID.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateLaunchConfigurationDefaults(
+        accountID: String? = nil,
+        largeVolumeConfiguration: SourceServerVolumeConfiguration? = nil,
+        smallVolumeConfiguration: SourceServerVolumeConfiguration? = nil,
+        smallVolumeMaxSize: Int64? = nil,
+        sourceServerID: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateLaunchConfigurationDefaultsResponse {
+        let input = UpdateLaunchConfigurationDefaultsRequest(
+            accountID: accountID, 
+            largeVolumeConfiguration: largeVolumeConfiguration, 
+            smallVolumeConfiguration: smallVolumeConfiguration, 
+            smallVolumeMaxSize: smallVolumeMaxSize, 
+            sourceServerID: sourceServerID
+        )
+        return try await self.updateLaunchConfigurationDefaults(input, logger: logger)
     }
 
     /// Updates an existing Launch Configuration Template by ID.
@@ -3342,6 +3764,7 @@ public struct Mgn: AWSService {
     ///   - launchConfigurationTemplateID: Launch Configuration Template ID.
     ///   - launchDisposition: Launch disposition.
     ///   - licensing: 
+    ///   - mapAutoTaggingKey: Launch configuration template map auto tagging key.
     ///   - mapAutoTaggingMpeID: Launch configuration template map auto tagging MPE ID.
     ///   - parametersEncryptionKey: Parameters encryption key.
     ///   - postLaunchActions: Post Launch Action to execute on the Test or Cutover instance.
@@ -3361,6 +3784,7 @@ public struct Mgn: AWSService {
         launchConfigurationTemplateID: String,
         launchDisposition: LaunchDisposition? = nil,
         licensing: Licensing? = nil,
+        mapAutoTaggingKey: String? = nil,
         mapAutoTaggingMpeID: String? = nil,
         parametersEncryptionKey: String? = nil,
         postLaunchActions: PostLaunchActions? = nil,
@@ -3380,6 +3804,7 @@ public struct Mgn: AWSService {
             launchConfigurationTemplateID: launchConfigurationTemplateID, 
             launchDisposition: launchDisposition, 
             licensing: licensing, 
+            mapAutoTaggingKey: mapAutoTaggingKey, 
             mapAutoTaggingMpeID: mapAutoTaggingMpeID, 
             parametersEncryptionKey: parametersEncryptionKey, 
             postLaunchActions: postLaunchActions, 
@@ -3407,6 +3832,7 @@ public struct Mgn: AWSService {
     ///
     /// Parameters:
     ///   - cidrMappings: The updated list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when vpcProvisioningStrategy is set to USE_EXISTING.
+    ///   - definitionType: The updated type of the network migration definition.
     ///   - description: The updated description of the network migration definition.
     ///   - name: The updated name of the network migration definition.
     ///   - networkMigrationDefinitionID: The unique identifier of the network migration definition to update.
@@ -3420,6 +3846,7 @@ public struct Mgn: AWSService {
     @inlinable
     public func updateNetworkMigrationDefinition(
         cidrMappings: [CidrMapping]? = nil,
+        definitionType: DefinitionType? = nil,
         description: String? = nil,
         name: String? = nil,
         networkMigrationDefinitionID: String,
@@ -3433,6 +3860,7 @@ public struct Mgn: AWSService {
     ) async throws -> NetworkMigrationDefinition {
         let input = UpdateNetworkMigrationDefinitionRequest(
             cidrMappings: cidrMappings, 
+            definitionType: definitionType, 
             description: description, 
             name: name, 
             networkMigrationDefinitionID: networkMigrationDefinitionID, 
@@ -3484,6 +3912,53 @@ public struct Mgn: AWSService {
         return try await self.updateNetworkMigrationMapperSegment(input, logger: logger)
     }
 
+    /// Updates a source action.
+    @Sendable
+    @inlinable
+    public func updateRemoteSourceAction(_ input: UpdateRemoteSourceActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRemoteSourceActionResponse {
+        try await self.client.execute(
+            operation: "UpdateRemoteSourceAction", 
+            path: "/UpdateRemoteSourceAction", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates a source action.
+    ///
+    /// Parameters:
+    ///   - accountID: Account ID.
+    ///   - description: The updated description of the source action.
+    ///   - name: The updated name of the source action.
+    ///   - operatingSystem: The updated operating system of the source servers that the script runs on. Set to linux or windows to run the script only on source servers with that operating system, or all to run it on both.
+    ///   - remoteSourceActionID: The unique identifier of the source action to update.
+    ///   - ssmParameterName: AWS Systems Manager Parameter Store parameter name.
+    ///   - timeoutSeconds: The updated maximum time, in seconds, that the script can run on each source server.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateRemoteSourceAction(
+        accountID: String? = nil,
+        description: String? = nil,
+        name: String? = nil,
+        operatingSystem: String? = nil,
+        remoteSourceActionID: String,
+        ssmParameterName: String? = nil,
+        timeoutSeconds: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateRemoteSourceActionResponse {
+        let input = UpdateRemoteSourceActionRequest(
+            accountID: accountID, 
+            description: description, 
+            name: name, 
+            operatingSystem: operatingSystem, 
+            remoteSourceActionID: remoteSourceActionID, 
+            ssmParameterName: ssmParameterName, 
+            timeoutSeconds: timeoutSeconds
+        )
+        return try await self.updateRemoteSourceAction(input, logger: logger)
+    }
+
     /// Allows you to update multiple ReplicationConfigurations by Source Server ID.
     @Sendable
     @inlinable
@@ -3510,6 +3985,7 @@ public struct Mgn: AWSService {
     ///   - ebsEncryptionKeyArn: Update replication configuration EBS encryption key ARN request.
     ///   - internetProtocol: Update replication configuration internet protocol.
     ///   - name: Update replication configuration name request.
+    ///   - outpostSnapshotLocation: Updates the location of replication snapshots when the staging area subnet is on an AWS Outpost. Set to OUTPOST to keep replication snapshots on the Outpost, or REGION to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.
     ///   - replicatedDisks: Update replication configuration replicated disks request.
     ///   - replicationServerInstanceType: Update replication configuration Replication Server instance type request.
     ///   - replicationServersSecurityGroupsIDs: Update replication configuration Replication Server Security Groups IDs request.
@@ -3533,6 +4009,7 @@ public struct Mgn: AWSService {
         ebsEncryptionKeyArn: String? = nil,
         internetProtocol: InternetProtocol? = nil,
         name: String? = nil,
+        outpostSnapshotLocation: OutpostSnapshotLocation? = nil,
         replicatedDisks: [ReplicationConfigurationReplicatedDisk]? = nil,
         replicationServerInstanceType: String? = nil,
         replicationServersSecurityGroupsIDs: [String]? = nil,
@@ -3556,6 +4033,7 @@ public struct Mgn: AWSService {
             ebsEncryptionKeyArn: ebsEncryptionKeyArn, 
             internetProtocol: internetProtocol, 
             name: name, 
+            outpostSnapshotLocation: outpostSnapshotLocation, 
             replicatedDisks: replicatedDisks, 
             replicationServerInstanceType: replicationServerInstanceType, 
             replicationServersSecurityGroupsIDs: replicationServersSecurityGroupsIDs, 
@@ -3595,6 +4073,7 @@ public struct Mgn: AWSService {
     ///   - ebsEncryption: Update replication configuration template EBS encryption request.
     ///   - ebsEncryptionKeyArn: Update replication configuration template EBS encryption key ARN request.
     ///   - internetProtocol: Update replication configuration template internet protocol request.
+    ///   - outpostSnapshotLocation: Updates the location of replication snapshots in the Replication Configuration template when the staging area subnet is on an AWS Outpost. Set to OUTPOST to keep replication snapshots on the Outpost, or REGION to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.
     ///   - replicationConfigurationTemplateID: Update replication configuration template template ID request.
     ///   - replicationServerInstanceType: Update replication configuration template Replication Server instance type request.
     ///   - replicationServersSecurityGroupsIDs: Update replication configuration template Replication Server Security groups IDs request.
@@ -3616,6 +4095,7 @@ public struct Mgn: AWSService {
         ebsEncryption: ReplicationConfigurationEbsEncryption? = nil,
         ebsEncryptionKeyArn: String? = nil,
         internetProtocol: InternetProtocol? = nil,
+        outpostSnapshotLocation: OutpostSnapshotLocation? = nil,
         replicationConfigurationTemplateID: String,
         replicationServerInstanceType: String? = nil,
         replicationServersSecurityGroupsIDs: [String]? = nil,
@@ -3637,6 +4117,7 @@ public struct Mgn: AWSService {
             ebsEncryption: ebsEncryption, 
             ebsEncryptionKeyArn: ebsEncryptionKeyArn, 
             internetProtocol: internetProtocol, 
+            outpostSnapshotLocation: outpostSnapshotLocation, 
             replicationConfigurationTemplateID: replicationConfigurationTemplateID, 
             replicationServerInstanceType: replicationServerInstanceType, 
             replicationServersSecurityGroupsIDs: replicationServersSecurityGroupsIDs, 
@@ -3771,7 +4252,7 @@ public struct Mgn: AWSService {
 extension Mgn {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Mgn, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -4637,6 +5118,58 @@ extension Mgn {
         return self.listNetworkMigrationExecutionsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listNetworkMigrationInsights(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listNetworkMigrationInsightsPaginator(
+        _ input: ListNetworkMigrationInsightsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListNetworkMigrationInsightsRequest, ListNetworkMigrationInsightsResponse> {
+        return .init(
+            input: input,
+            command: self.listNetworkMigrationInsights,
+            inputKey: \ListNetworkMigrationInsightsRequest.nextToken,
+            outputKey: \ListNetworkMigrationInsightsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listNetworkMigrationInsights(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - constructID: The unique identifier of the construct to narrow the results to.
+    ///   - filters: Filters to apply when listing insights.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - networkMigrationDefinitionID: The unique identifier of the network migration definition.
+    ///   - networkMigrationExecutionID: The unique identifier of the network migration execution to narrow the results to.
+    ///   - producerID: The identifier of the job or API request to narrow the results to.
+    ///   - segmentID: The unique identifier of the segment to narrow the results to.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listNetworkMigrationInsightsPaginator(
+        constructID: String? = nil,
+        filters: ListNetworkMigrationInsightsFilters? = nil,
+        maxResults: Int? = nil,
+        networkMigrationDefinitionID: String,
+        networkMigrationExecutionID: String? = nil,
+        producerID: String? = nil,
+        segmentID: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListNetworkMigrationInsightsRequest, ListNetworkMigrationInsightsResponse> {
+        let input = ListNetworkMigrationInsightsRequest(
+            constructID: constructID, 
+            filters: filters, 
+            maxResults: maxResults, 
+            networkMigrationDefinitionID: networkMigrationDefinitionID, 
+            networkMigrationExecutionID: networkMigrationExecutionID, 
+            producerID: producerID, 
+            segmentID: segmentID
+        )
+        return self.listNetworkMigrationInsightsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listNetworkMigrationMapperSegmentConstructs(_:logger:)``.
     ///
     /// - Parameters:
@@ -4659,6 +5192,8 @@ extension Mgn {
     ///
     /// - Parameters:
     ///   - filters: Filters to apply when listing constructs, such as construct type or ID.
+    ///   - includeConfiguration: Whether to return construct-type-specific behavioral configuration.
+    ///   - includeEnrichedProperties: Whether to return construct properties using their native value types.
     ///   - maxResults: The maximum number of results to return in a single call.
     ///   - networkMigrationDefinitionID: The unique identifier of the network migration definition.
     ///   - networkMigrationExecutionID: The unique identifier of the network migration execution.
@@ -4667,6 +5202,8 @@ extension Mgn {
     @inlinable
     public func listNetworkMigrationMapperSegmentConstructsPaginator(
         filters: ListNetworkMigrationMapperSegmentConstructsFilters? = nil,
+        includeConfiguration: Bool? = nil,
+        includeEnrichedProperties: Bool? = nil,
         maxResults: Int? = nil,
         networkMigrationDefinitionID: String,
         networkMigrationExecutionID: String,
@@ -4675,6 +5212,8 @@ extension Mgn {
     ) -> AWSClient.PaginatorSequence<ListNetworkMigrationMapperSegmentConstructsRequest, ListNetworkMigrationMapperSegmentConstructsResponse> {
         let input = ListNetworkMigrationMapperSegmentConstructsRequest(
             filters: filters, 
+            includeConfiguration: includeConfiguration, 
+            includeEnrichedProperties: includeEnrichedProperties, 
             maxResults: maxResults, 
             networkMigrationDefinitionID: networkMigrationDefinitionID, 
             networkMigrationExecutionID: networkMigrationExecutionID, 
@@ -4810,6 +5349,169 @@ extension Mgn {
             networkMigrationExecutionID: networkMigrationExecutionID
         )
         return self.listNetworkMigrationMappingsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listRemoteSourceActionInvocationResults(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRemoteSourceActionInvocationResultsPaginator(
+        _ input: ListRemoteSourceActionInvocationResultsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListRemoteSourceActionInvocationResultsRequest, ListRemoteSourceActionInvocationResultsResponse> {
+        return .init(
+            input: input,
+            command: self.listRemoteSourceActionInvocationResults,
+            inputKey: \ListRemoteSourceActionInvocationResultsRequest.nextToken,
+            outputKey: \ListRemoteSourceActionInvocationResultsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listRemoteSourceActionInvocationResults(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - accountID: Account ID.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - sourceServerID: The unique identifier of the source server to list invocation results for.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRemoteSourceActionInvocationResultsPaginator(
+        accountID: String? = nil,
+        maxResults: Int? = nil,
+        sourceServerID: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListRemoteSourceActionInvocationResultsRequest, ListRemoteSourceActionInvocationResultsResponse> {
+        let input = ListRemoteSourceActionInvocationResultsRequest(
+            accountID: accountID, 
+            maxResults: maxResults, 
+            sourceServerID: sourceServerID
+        )
+        return self.listRemoteSourceActionInvocationResultsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listRemoteSourceActionInvocations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRemoteSourceActionInvocationsPaginator(
+        _ input: ListRemoteSourceActionInvocationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListRemoteSourceActionInvocationsRequest, ListRemoteSourceActionInvocationsResponse> {
+        return .init(
+            input: input,
+            command: self.listRemoteSourceActionInvocations,
+            inputKey: \ListRemoteSourceActionInvocationsRequest.nextToken,
+            outputKey: \ListRemoteSourceActionInvocationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listRemoteSourceActionInvocations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - accountID: Account ID.
+    ///   - filters: Filters to apply when listing invocations, such as source server or status.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - remoteSourceActionJobID: The unique identifier of the job to list invocations for.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRemoteSourceActionInvocationsPaginator(
+        accountID: String? = nil,
+        filters: ListRemoteSourceActionInvocationsRequestFilters? = nil,
+        maxResults: Int? = nil,
+        remoteSourceActionJobID: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListRemoteSourceActionInvocationsRequest, ListRemoteSourceActionInvocationsResponse> {
+        let input = ListRemoteSourceActionInvocationsRequest(
+            accountID: accountID, 
+            filters: filters, 
+            maxResults: maxResults, 
+            remoteSourceActionJobID: remoteSourceActionJobID
+        )
+        return self.listRemoteSourceActionInvocationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listRemoteSourceActionJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRemoteSourceActionJobsPaginator(
+        _ input: ListRemoteSourceActionJobsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListRemoteSourceActionJobsRequest, ListRemoteSourceActionJobsResponse> {
+        return .init(
+            input: input,
+            command: self.listRemoteSourceActionJobs,
+            inputKey: \ListRemoteSourceActionJobsRequest.nextToken,
+            outputKey: \ListRemoteSourceActionJobsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listRemoteSourceActionJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - accountID: Account ID.
+    ///   - filters: Filters to apply when listing source action jobs.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRemoteSourceActionJobsPaginator(
+        accountID: String? = nil,
+        filters: ListRemoteSourceActionJobsRequestFilters? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListRemoteSourceActionJobsRequest, ListRemoteSourceActionJobsResponse> {
+        let input = ListRemoteSourceActionJobsRequest(
+            accountID: accountID, 
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.listRemoteSourceActionJobsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listRemoteSourceActions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRemoteSourceActionsPaginator(
+        _ input: ListRemoteSourceActionsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListRemoteSourceActionsRequest, ListRemoteSourceActionsResponse> {
+        return .init(
+            input: input,
+            command: self.listRemoteSourceActions,
+            inputKey: \ListRemoteSourceActionsRequest.nextToken,
+            outputKey: \ListRemoteSourceActionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listRemoteSourceActions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - accountID: Account ID.
+    ///   - filters: Filters to apply when listing source actions.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRemoteSourceActionsPaginator(
+        accountID: String? = nil,
+        filters: ListRemoteSourceActionsRequestFilters? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListRemoteSourceActionsRequest, ListRemoteSourceActionsResponse> {
+        let input = ListRemoteSourceActionsRequest(
+            accountID: accountID, 
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.listRemoteSourceActionsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listSourceServerActions(_:logger:)``.
@@ -5192,11 +5894,29 @@ extension Mgn.ListNetworkMigrationExecutionsRequest: AWSPaginateToken {
     }
 }
 
+extension Mgn.ListNetworkMigrationInsightsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationInsightsRequest {
+        return .init(
+            constructID: self.constructID,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            networkMigrationDefinitionID: self.networkMigrationDefinitionID,
+            networkMigrationExecutionID: self.networkMigrationExecutionID,
+            nextToken: token,
+            producerID: self.producerID,
+            segmentID: self.segmentID
+        )
+    }
+}
+
 extension Mgn.ListNetworkMigrationMapperSegmentConstructsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Mgn.ListNetworkMigrationMapperSegmentConstructsRequest {
         return .init(
             filters: self.filters,
+            includeConfiguration: self.includeConfiguration,
+            includeEnrichedProperties: self.includeEnrichedProperties,
             maxResults: self.maxResults,
             networkMigrationDefinitionID: self.networkMigrationDefinitionID,
             networkMigrationExecutionID: self.networkMigrationExecutionID,
@@ -5240,6 +5960,55 @@ extension Mgn.ListNetworkMigrationMappingsRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             networkMigrationDefinitionID: self.networkMigrationDefinitionID,
             networkMigrationExecutionID: self.networkMigrationExecutionID,
+            nextToken: token
+        )
+    }
+}
+
+extension Mgn.ListRemoteSourceActionInvocationResultsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Mgn.ListRemoteSourceActionInvocationResultsRequest {
+        return .init(
+            accountID: self.accountID,
+            maxResults: self.maxResults,
+            nextToken: token,
+            sourceServerID: self.sourceServerID
+        )
+    }
+}
+
+extension Mgn.ListRemoteSourceActionInvocationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Mgn.ListRemoteSourceActionInvocationsRequest {
+        return .init(
+            accountID: self.accountID,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            remoteSourceActionJobID: self.remoteSourceActionJobID
+        )
+    }
+}
+
+extension Mgn.ListRemoteSourceActionJobsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Mgn.ListRemoteSourceActionJobsRequest {
+        return .init(
+            accountID: self.accountID,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Mgn.ListRemoteSourceActionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Mgn.ListRemoteSourceActionsRequest {
+        return .init(
+            accountID: self.accountID,
+            filters: self.filters,
+            maxResults: self.maxResults,
             nextToken: token
         )
     }

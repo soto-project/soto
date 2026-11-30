@@ -296,6 +296,7 @@ public struct Resiliencehubv2: AWSService {
     ///   - clientToken: 
     ///   - dependencyDiscovery: 
     ///   - description: 
+    ///   - devOpsAgentConfiguration: The optional DevOps Agent integration configuration to apply to the new service. If you omit this field, the new service has no DevOps Agent integration.
     ///   - kmsKeyId: 
     ///   - name: 
     ///   - permissionModel: The permission model for the service.
@@ -310,6 +311,7 @@ public struct Resiliencehubv2: AWSService {
         clientToken: String? = CreateServiceRequest.idempotencyToken(),
         dependencyDiscovery: DependencyDiscoveryInput? = nil,
         description: String? = nil,
+        devOpsAgentConfiguration: DevOpsAgentConfiguration? = nil,
         kmsKeyId: String? = nil,
         name: String,
         permissionModel: PermissionModel,
@@ -324,6 +326,7 @@ public struct Resiliencehubv2: AWSService {
             clientToken: clientToken, 
             dependencyDiscovery: dependencyDiscovery, 
             description: description, 
+            devOpsAgentConfiguration: devOpsAgentConfiguration, 
             kmsKeyId: kmsKeyId, 
             name: name, 
             permissionModel: permissionModel, 
@@ -2174,12 +2177,18 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.
     ///
     /// Parameters:
+    ///   - maxResults: 
+    ///   - nextToken: 
     ///   - logger: Logger use during operation
     @inlinable
     public func listTestTemplates(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListTestTemplatesResponse {
         let input = ListTestTemplatesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
         )
         return try await self.listTestTemplates(input, logger: logger)
     }
@@ -2658,6 +2667,7 @@ public struct Resiliencehubv2: AWSService {
     ///   - associatedSystems: The updated systems to associate with the service.
     ///   - dependencyDiscovery: 
     ///   - description: 
+    ///   - devOpsAgentConfiguration: The optional DevOps Agent integration configuration to set, replace, or disconnect for the service. If you omit this field, the existing DevOps Agent linkage stays unchanged.
     ///   - permissionModel: The updated permission model for the service.
     ///   - policyArn: 
     ///   - regions: The updated AWS Regions where the service operates.
@@ -2669,6 +2679,7 @@ public struct Resiliencehubv2: AWSService {
         associatedSystems: [AssociatedSystem]? = nil,
         dependencyDiscovery: DependencyDiscoveryInput? = nil,
         description: String? = nil,
+        devOpsAgentConfiguration: DevOpsAgentConfiguration? = nil,
         permissionModel: PermissionModel? = nil,
         policyArn: String? = nil,
         regions: [String]? = nil,
@@ -2680,6 +2691,7 @@ public struct Resiliencehubv2: AWSService {
             associatedSystems: associatedSystems, 
             dependencyDiscovery: dependencyDiscovery, 
             description: description, 
+            devOpsAgentConfiguration: devOpsAgentConfiguration, 
             permissionModel: permissionModel, 
             policyArn: policyArn, 
             regions: regions, 
@@ -2854,7 +2866,7 @@ public struct Resiliencehubv2: AWSService {
 extension Resiliencehubv2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Resiliencehubv2, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -3813,6 +3825,40 @@ extension Resiliencehubv2 {
         return self.listTestSourcesPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listTestTemplates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTestTemplatesPaginator(
+        _ input: ListTestTemplatesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListTestTemplatesRequest, ListTestTemplatesResponse> {
+        return .init(
+            input: input,
+            command: self.listTestTemplates,
+            inputKey: \ListTestTemplatesRequest.nextToken,
+            outputKey: \ListTestTemplatesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listTestTemplates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: 
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTestTemplatesPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListTestTemplatesRequest, ListTestTemplatesResponse> {
+        let input = ListTestTemplatesRequest(
+            maxResults: maxResults
+        )
+        return self.listTestTemplatesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listTests(_:logger:)``.
     ///
     /// - Parameters:
@@ -4171,6 +4217,16 @@ extension Resiliencehubv2.ListTestSourcesRequest: AWSPaginateToken {
             serviceArn: self.serviceArn,
             testId: self.testId,
             type: self.type
+        )
+    }
+}
+
+extension Resiliencehubv2.ListTestTemplatesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestTemplatesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }

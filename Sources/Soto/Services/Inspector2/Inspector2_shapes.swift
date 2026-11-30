@@ -47,6 +47,9 @@ extension Inspector2 {
         case microsoftComputeVirtualmachines = "Microsoft.Compute/virtualMachines"
         case microsoftContainerregistryRegistryContainerimage = "Microsoft.ContainerRegistry/registry/containerImage"
         case microsoftWebSites = "Microsoft.Web/sites"
+        case artifactregistryGoogleapisComDockerimage = "artifactregistry.googleapis.com/DockerImage"
+        case cloudfunctionsGoogleapisComFunction = "cloudfunctions.googleapis.com/Function"
+        case computeGoogleapisComInstance = "compute.googleapis.com/Instance"
         public var description: String { return self.rawValue }
     }
 
@@ -66,6 +69,29 @@ extension Inspector2 {
         case serverlessFunction = "SERVERLESS_FUNCTION"
         case title = "TITLE"
         case vmInstance = "VM_INSTANCE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AmiConfigurationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failed = "FAILED"
+        case pending = "PENDING"
+        case success = "SUCCESS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AmiScanDuration: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case days14 = "DAYS_14"
+        case days180 = "DAYS_180"
+        case days30 = "DAYS_30"
+        case days60 = "DAYS_60"
+        case days7 = "DAYS_7"
+        case days90 = "DAYS_90"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AmiScanMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case scanAll = "SCAN_ALL"
+        case targetScanning = "TARGET_SCANNING"
         public var description: String { return self.rawValue }
     }
 
@@ -243,6 +269,7 @@ extension Inspector2 {
     public enum CloudProvider: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case aws = "AWS"
         case azure = "AZURE"
+        case gcp = "GCP"
         case notApplicable = "NOT_APPLICABLE"
         public var description: String { return self.rawValue }
     }
@@ -289,6 +316,7 @@ extension Inspector2 {
 
     public enum ConnectorCloudProvider: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case azure = "AZURE"
+        case gcp = "GCP"
         public var description: String { return self.rawValue }
     }
 
@@ -360,11 +388,16 @@ extension Inspector2 {
         case awsEcrRepository = "AWS_ECR_REPOSITORY"
         case awsLambdaFunction = "AWS_LAMBDA_FUNCTION"
         case codeRepository = "CODE_REPOSITORY"
+        case machineImage = "MACHINE_IMAGE"
         case microsoftComputeVirtualmachines = "Microsoft.Compute/virtualMachines"
         case microsoftContainerregistryRegistries = "Microsoft.ContainerRegistry/registries"
         case microsoftContainerregistryRegistryContainerimage = "Microsoft.ContainerRegistry/registry/containerImage"
         case microsoftContainerregistryRegistryContainerrepository = "Microsoft.ContainerRegistry/registry/containerRepository"
         case microsoftWebSites = "Microsoft.Web/sites"
+        case artifactregistryGoogleapisComDockerimage = "artifactregistry.googleapis.com/DockerImage"
+        case artifactregistryGoogleapisComRepository = "artifactregistry.googleapis.com/Repository"
+        case cloudfunctionsGoogleapisComFunction = "cloudfunctions.googleapis.com/Function"
+        case computeGoogleapisComInstance = "compute.googleapis.com/Instance"
         public var description: String { return self.rawValue }
     }
 
@@ -583,6 +616,7 @@ extension Inspector2 {
         case ecr = "ECR"
         case lambda = "LAMBDA"
         case lambdaCode = "LAMBDA_CODE"
+        case machineImage = "MACHINE_IMAGE"
         case serverlessFunction = "SERVERLESS_FUNCTION"
         case vm = "VM"
         public var description: String { return self.rawValue }
@@ -615,15 +649,22 @@ extension Inspector2 {
 
     public enum IntegrationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "ACTIVE"
+        case deleteFailed = "DELETE_FAILED"
+        case deleteInProgress = "DELETE_IN_PROGRESS"
         case disabling = "DISABLING"
+        case establishingConnectionCompleted = "ESTABLISHING_CONNECTION_COMPLETED"
+        case establishingConnectionFailed = "ESTABLISHING_CONNECTION_FAILED"
+        case establishingConnectionInProgress = "ESTABLISHING_CONNECTION_IN_PROGRESS"
         case inProgress = "IN_PROGRESS"
         case inactive = "INACTIVE"
         case pending = "PENDING"
+        case pendingManifestCode = "PENDING_MANIFEST_CODE"
         public var description: String { return self.rawValue }
     }
 
     public enum IntegrationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case github = "GITHUB"
+        case githubEnterpriseServer = "GITHUB_ENTERPRISE_SERVER"
         case gitlabSelfManaged = "GITLAB_SELF_MANAGED"
         public var description: String { return self.rawValue }
     }
@@ -656,6 +697,13 @@ extension Inspector2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum MachineImagePlatform: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case linux = "LINUX"
+        case unknown = "UNKNOWN"
+        case windows = "WINDOWS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum MapComparison: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case equals = "EQUALS"
         public var description: String { return self.rawValue }
@@ -664,6 +712,28 @@ extension Inspector2 {
     public enum NetworkProtocol: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case tcp = "TCP"
         case udp = "UDP"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OnDemandResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ami = "AMI"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OnDemandScanStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        case successful = "SUCCESSFUL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OnDemandScanStatusReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accessDenied = "ACCESS_DENIED"
+        case extractionCollectionTimeLimitExceeded = "EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED"
+        case internalError = "INTERNAL_ERROR"
+        case resourceTerminated = "RESOURCE_TERMINATED"
+        case storageLimitExceeded = "STORAGE_LIMIT_EXCEEDED"
+        case unsupportedOs = "UNSUPPORTED_OS"
         public var description: String { return self.rawValue }
     }
 
@@ -725,11 +795,32 @@ extension Inspector2 {
     public enum Provider: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case aws = "AWS"
         case azure = "AZURE"
+        case gcp = "GCP"
         public var description: String { return self.rawValue }
     }
 
     public enum ProviderComparison: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case equals = "EQUALS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PurlQualifierKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case arch = "arch"
+        case collector = "collector"
+        case devDependency = "dev_dependency"
+        case distro = "distro"
+        case epoch = "epoch"
+        case goToolchain = "go_toolchain"
+        case hardened = "hardened"
+        case `private` = "private"
+        case rustToolchain = "rust_toolchain"
+        case scope = "scope"
+        case skipChromiumDownload = "skip_chromium_download"
+        case source = "source"
+        case stream = "stream"
+        case transitiveDependency = "transitive_dependency"
+        case unresolved = "unresolved"
+        case vendor = "vendor"
         public var description: String { return self.rawValue }
     }
 
@@ -799,9 +890,13 @@ extension Inspector2 {
         case awsEcrRepository = "AWS_ECR_REPOSITORY"
         case awsLambdaFunction = "AWS_LAMBDA_FUNCTION"
         case codeRepository = "CODE_REPOSITORY"
+        case machineImage = "MACHINE_IMAGE"
         case microsoftComputeVirtualmachines = "Microsoft.Compute/virtualMachines"
         case microsoftContainerregistryRegistryContainerimage = "Microsoft.ContainerRegistry/registry/containerImage"
         case microsoftWebSites = "Microsoft.Web/sites"
+        case artifactregistryGoogleapisComDockerimage = "artifactregistry.googleapis.com/DockerImage"
+        case cloudfunctionsGoogleapisComFunction = "cloudfunctions.googleapis.com/Function"
+        case computeGoogleapisComInstance = "compute.googleapis.com/Instance"
         public var description: String { return self.rawValue }
     }
 
@@ -817,6 +912,7 @@ extension Inspector2 {
         case dotnet10 = "DOTNET_10"
         case dotnet6 = "DOTNET_6"
         case dotnet7 = "DOTNET_7"
+        case dotnet8 = "DOTNET_8"
         case go1X = "GO_1_X"
         case java11 = "JAVA_11"
         case java17 = "JAVA_17"
@@ -829,16 +925,42 @@ extension Inspector2 {
         case nodejs14X = "NODEJS_14_X"
         case nodejs16X = "NODEJS_16_X"
         case nodejs18X = "NODEJS_18_X"
+        case nodejs20X = "NODEJS_20_X"
         case nodejs22X = "NODEJS_22_X"
         case nodejs24X = "NODEJS_24_X"
         case python310 = "PYTHON_3_10"
         case python311 = "PYTHON_3_11"
+        case python312 = "PYTHON_3_12"
+        case python313 = "PYTHON_3_13"
+        case python314 = "PYTHON_3_14"
         case python37 = "PYTHON_3_7"
         case python38 = "PYTHON_3_8"
         case python39 = "PYTHON_3_9"
         case ruby27 = "RUBY_2_7"
         case ruby32 = "RUBY_3_2"
+        case ruby33 = "RUBY_3_3"
         case unsupported = "UNSUPPORTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RuntimeReachability: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notReachable = "NOT_REACHABLE"
+        case reachable = "REACHABLE"
+        case unknown = "UNKNOWN"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RuntimeReachabilityComparison: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case equals = "EQUALS"
+        case notEquals = "NOT_EQUALS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RuntimeReachabilityReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case packageInDockerfileWorkloadPath = "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"
+        case packageNotInDockerfileWorkloadPath = "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH"
+        case processNotObservedInEc2Runtime = "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME"
+        case processObservedInEc2Runtime = "PROCESS_OBSERVED_IN_EC2_RUNTIME"
         public var description: String { return self.rawValue }
     }
 
@@ -853,6 +975,12 @@ extension Inspector2 {
         case ec2InspectorAgentBased = "EC2_INSPECTOR_AGENT_BASED"
         case ec2SsmAgentBased = "EC2_SSM_AGENT_BASED"
         case vmInspectorAgentBased = "VM_INSPECTOR_AGENT_BASED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ScanSource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case instanceScan = "INSTANCE_SCAN"
+        case machineImageScan = "MACHINE_IMAGE_SCAN"
         public var description: String { return self.rawValue }
     }
 
@@ -873,10 +1001,12 @@ extension Inspector2 {
         case deepInspectionPackageCollectionLimitExceeded = "DEEP_INSPECTION_PACKAGE_COLLECTION_LIMIT_EXCEEDED"
         case ec2InstanceStopped = "EC2_INSTANCE_STOPPED"
         case excludedByTag = "EXCLUDED_BY_TAG"
+        case extractionCollectionTimeLimitExceeded = "EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED"
         case imageArchived = "IMAGE_ARCHIVED"
         case imageSizeExceeded = "IMAGE_SIZE_EXCEEDED"
         case integrationConnectionLost = "INTEGRATION_CONNECTION_LOST"
         case internalError = "INTERNAL_ERROR"
+        case invalidArtifact = "INVALID_ARTIFACT"
         case noInventory = "NO_INVENTORY"
         case noResourcesFound = "NO_RESOURCES_FOUND"
         case noScanConfigurationAssociated = "NO_SCAN_CONFIGURATION_ASSOCIATED"
@@ -891,6 +1021,7 @@ extension Inspector2 {
         case scanFrequencyScanOnPush = "SCAN_FREQUENCY_SCAN_ON_PUSH"
         case scanInProgress = "SCAN_IN_PROGRESS"
         case staleInventory = "STALE_INVENTORY"
+        case storageLimitExceeded = "STORAGE_LIMIT_EXCEEDED"
         case successful = "SUCCESSFUL"
         case unmanagedEc2Instance = "UNMANAGED_EC2_INSTANCE"
         case unsupportedCodeArtifacts = "UNSUPPORTED_CODE_ARTIFACTS"
@@ -918,6 +1049,8 @@ extension Inspector2 {
     }
 
     public enum ScopeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case organization = "ORGANIZATION"
+        case project = "PROJECT"
         case subscription = "SUBSCRIPTION"
         case tenant = "TENANT"
         public var description: String { return self.rawValue }
@@ -1020,9 +1153,15 @@ extension Inspector2 {
         case codeRepositorySast = "CODE_REPOSITORY_SAST"
         case codeRepositorySca = "CODE_REPOSITORY_SCA"
         case ec2AgentlessInstanceHours = "EC2_AGENTLESS_INSTANCE_HOURS"
+        case ec2AmiHours = "EC2_AMI_HOURS"
+        case ec2AmiOneShotScan = "EC2_AMI_ONE_SHOT_SCAN"
         case ec2InstanceHours = "EC2_INSTANCE_HOURS"
         case ecrInitialScan = "ECR_INITIAL_SCAN"
         case ecrRescan = "ECR_RESCAN"
+        case gcpCloudRunHours = "GCP_CLOUD_RUN_HOURS"
+        case gcpContainerImageInitialScan = "GCP_CONTAINER_IMAGE_INITIAL_SCAN"
+        case gcpContainerImageRescan = "GCP_CONTAINER_IMAGE_RESCAN"
+        case gcpVmAgentBasedInstanceHours = "GCP_VM_AGENT_BASED_INSTANCE_HOURS"
         case lambdaFunctionCodeHours = "LAMBDA_FUNCTION_CODE_HOURS"
         case lambdaFunctionHours = "LAMBDA_FUNCTION_HOURS"
         public var description: String { return self.rawValue }
@@ -1322,6 +1461,99 @@ extension Inspector2 {
         }
     }
 
+    public enum CreateIntegrationDetail: AWSEncodableShape, Sendable {
+        /// Details specific to creating an integration with a GitHub Enterprise Server instance.
+        case githubEnterprise(CreateGitHubEnterpriseIntegrationDetail)
+        /// Details specific to creating an integration with a self-managed GitLab instance.
+        case gitlabSelfManaged(CreateGitLabSelfManagedIntegrationDetail)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .githubEnterprise(let value):
+                try container.encode(value, forKey: .githubEnterprise)
+            case .gitlabSelfManaged(let value):
+                try container.encode(value, forKey: .gitlabSelfManaged)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .githubEnterprise(let value):
+                try value.validate(name: "\(name).githubEnterprise")
+            case .gitlabSelfManaged(let value):
+                try value.validate(name: "\(name).gitlabSelfManaged")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case githubEnterprise = "githubEnterprise"
+            case gitlabSelfManaged = "gitlabSelfManaged"
+        }
+    }
+
+    public enum ProviderDetailCreate: AWSEncodableShape, Sendable {
+        /// The Azure-specific details for creating a connector.
+        case azure(AzureProviderDetailCreate)
+        /// The details specific to Google Cloud Platform (GCP) for creating a connector.
+        case gcp(GcpProviderDetailCreate)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .azure(let value):
+                try container.encode(value, forKey: .azure)
+            case .gcp(let value):
+                try container.encode(value, forKey: .gcp)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .azure(let value):
+                try value.validate(name: "\(name).azure")
+            case .gcp(let value):
+                try value.validate(name: "\(name).gcp")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "azure"
+            case gcp = "gcp"
+        }
+    }
+
+    public enum ProviderDetailUpdate: AWSEncodableShape, Sendable {
+        /// The Azure-specific details for updating a connector.
+        case azure(AzureProviderDetailUpdate)
+        /// The details specific to Google Cloud Platform (GCP) for updating a connector.
+        case gcp(GcpProviderDetailUpdate)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .azure(let value):
+                try container.encode(value, forKey: .azure)
+            case .gcp(let value):
+                try container.encode(value, forKey: .gcp)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .azure(let value):
+                try value.validate(name: "\(name).azure")
+            case .gcp(let value):
+                try value.validate(name: "\(name).gcp")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case azure = "azure"
+            case gcp = "gcp"
+        }
+    }
+
     public enum Schedule: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// The schedule's daily.
         case daily(DailySchedule)
@@ -1392,9 +1624,42 @@ extension Inspector2 {
         }
     }
 
+    public enum UpdateGitHubEnterpriseServerIntegrationDetail: AWSEncodableShape, Sendable {
+        /// Details for completing the GitHub App installation step of the GitHub Enterprise Server integration.
+        case appInstallation(UpdateGitHubEnterpriseServerAppInstallationDetail)
+        /// Details for completing the GitHub App manifest registration step of the GitHub Enterprise Server integration.
+        case appRegistration(GitHubEnterpriseServerAppRegistrationDetail)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .appInstallation(let value):
+                try container.encode(value, forKey: .appInstallation)
+            case .appRegistration(let value):
+                try container.encode(value, forKey: .appRegistration)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .appInstallation(let value):
+                try value.validate(name: "\(name).appInstallation")
+            case .appRegistration(let value):
+                try value.validate(name: "\(name).appRegistration")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case appInstallation = "appInstallation"
+            case appRegistration = "appRegistration"
+        }
+    }
+
     public enum UpdateIntegrationDetails: AWSEncodableShape, Sendable {
         /// Details specific to updating an integration with GitHub.
         case github(UpdateGitHubIntegrationDetail)
+        /// Details specific to updating an integration with a GitHub Enterprise Server instance.
+        case githubEnterpriseServer(UpdateGitHubEnterpriseServerIntegrationDetail)
         /// Details specific to updating an integration with a self-managed GitLab instance.
         case gitlabSelfManaged(UpdateGitLabSelfManagedIntegrationDetail)
 
@@ -1403,6 +1668,8 @@ extension Inspector2 {
             switch self {
             case .github(let value):
                 try container.encode(value, forKey: .github)
+            case .githubEnterpriseServer(let value):
+                try container.encode(value, forKey: .githubEnterpriseServer)
             case .gitlabSelfManaged(let value):
                 try container.encode(value, forKey: .gitlabSelfManaged)
             }
@@ -1412,6 +1679,8 @@ extension Inspector2 {
             switch self {
             case .github(let value):
                 try value.validate(name: "\(name).github")
+            case .githubEnterpriseServer(let value):
+                try value.validate(name: "\(name).githubEnterpriseServer")
             case .gitlabSelfManaged(let value):
                 try value.validate(name: "\(name).gitlabSelfManaged")
             }
@@ -1419,6 +1688,7 @@ extension Inspector2 {
 
         private enum CodingKeys: String, CodingKey {
             case github = "github"
+            case githubEnterpriseServer = "githubEnterpriseServer"
             case gitlabSelfManaged = "gitlabSelfManaged"
         }
     }
@@ -1450,7 +1720,7 @@ extension Inspector2 {
     public struct AccountAggregation: AWSEncodableShape {
         /// The type of finding.
         public let findingType: AggregationFindingType?
-        /// The type of resource.
+        /// The type of resource. For Google Cloud Platform (GCP) resources, the resource type is compute.googleapis.com/Instance, cloudfunctions.googleapis.com/Function, or artifactregistry.googleapis.com/DockerImage.
         public let resourceType: AggregationResourceType?
         /// The value to sort by.
         public let sortBy: AccountSortBy?
@@ -1524,14 +1794,17 @@ extension Inspector2 {
     public struct AmiAggregation: AWSEncodableShape {
         /// The IDs of AMIs to aggregate findings for.
         public let amis: [StringFilter]?
+        /// The scan sources to filter the aggregation results by.
+        public let scanSources: [ScanSource]?
         /// The value to sort results by.
         public let sortBy: AmiSortBy?
         /// The order to sort results by.
         public let sortOrder: SortOrder?
 
         @inlinable
-        public init(amis: [StringFilter]? = nil, sortBy: AmiSortBy? = nil, sortOrder: SortOrder? = nil) {
+        public init(amis: [StringFilter]? = nil, scanSources: [ScanSource]? = nil, sortBy: AmiSortBy? = nil, sortOrder: SortOrder? = nil) {
             self.amis = amis
+            self.scanSources = scanSources
             self.sortBy = sortBy
             self.sortOrder = sortOrder
         }
@@ -1542,10 +1815,13 @@ extension Inspector2 {
             }
             try self.validate(self.amis, name: "amis", parent: name, max: 10)
             try self.validate(self.amis, name: "amis", parent: name, min: 1)
+            try self.validate(self.scanSources, name: "scanSources", parent: name, max: 2)
+            try self.validate(self.scanSources, name: "scanSources", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case amis = "amis"
+            case scanSources = "scanSources"
             case sortBy = "sortBy"
             case sortOrder = "sortOrder"
         }
@@ -1564,15 +1840,17 @@ extension Inspector2 {
         public let cloudOrgId: String?
         /// The cloud infrastructure partition associated with this AMI aggregation. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartition: String?
-        /// The cloud service provider associated with this Amazon Machine Image (AMI) aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud service provider associated with this Amazon Machine Image (AMI) aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProvider: Provider?
-        /// The cloud Region associated with this AMI aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud Region associated with this AMI aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegion: String?
+        /// The source of the scan that generated the findings for the Amazon Machine Image (AMI).
+        public let scanSource: ScanSource?
         /// An object that contains the count of matched findings per severity.
         public let severityCounts: SeverityCounts?
 
         @inlinable
-        public init(accountId: String? = nil, affectedInstances: Int64? = nil, ami: String, cloudAccountId: String? = nil, cloudOrgId: String? = nil, cloudPartition: String? = nil, cloudProvider: Provider? = nil, cloudRegion: String? = nil, severityCounts: SeverityCounts? = nil) {
+        public init(accountId: String? = nil, affectedInstances: Int64? = nil, ami: String, cloudAccountId: String? = nil, cloudOrgId: String? = nil, cloudPartition: String? = nil, cloudProvider: Provider? = nil, cloudRegion: String? = nil, scanSource: ScanSource? = nil, severityCounts: SeverityCounts? = nil) {
             self.accountId = accountId
             self.affectedInstances = affectedInstances
             self.ami = ami
@@ -1581,6 +1859,7 @@ extension Inspector2 {
             self.cloudPartition = cloudPartition
             self.cloudProvider = cloudProvider
             self.cloudRegion = cloudRegion
+            self.scanSource = scanSource
             self.severityCounts = severityCounts
         }
 
@@ -1593,7 +1872,121 @@ extension Inspector2 {
             case cloudPartition = "cloudPartition"
             case cloudProvider = "cloudProvider"
             case cloudRegion = "cloudRegion"
+            case scanSource = "scanSource"
             case severityCounts = "severityCounts"
+        }
+    }
+
+    public struct AmiConfiguration: AWSEncodableShape {
+        /// Restricts scanning to AMIs that were created within the specified duration.
+        public let createdWithin: AmiScanDuration?
+        /// Restricts scanning to AMIs that were last launched within the specified duration.
+        public let lastLaunchedWithin: AmiScanDuration?
+        /// The scan mode configuration that determines which AMIs are scanned.
+        public let scanModeConfiguration: AmiScanModeConfiguration
+
+        @inlinable
+        public init(createdWithin: AmiScanDuration? = nil, lastLaunchedWithin: AmiScanDuration? = nil, scanModeConfiguration: AmiScanModeConfiguration) {
+            self.createdWithin = createdWithin
+            self.lastLaunchedWithin = lastLaunchedWithin
+            self.scanModeConfiguration = scanModeConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.scanModeConfiguration.validate(name: "\(name).scanModeConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdWithin = "createdWithin"
+            case lastLaunchedWithin = "lastLaunchedWithin"
+            case scanModeConfiguration = "scanModeConfiguration"
+        }
+    }
+
+    public struct AmiConfigurationState: AWSDecodableShape {
+        /// Restricts scanning to AMIs that were created within the specified duration.
+        public let createdWithin: AmiScanDuration?
+        /// Restricts scanning to AMIs that were last launched within the specified duration.
+        public let lastLaunchedWithin: AmiScanDuration?
+        /// The scan mode configuration that determines which AMIs are scanned.
+        public let scanModeConfiguration: AmiScanModeConfiguration?
+        /// The status of the AMI scan configuration.
+        public let status: AmiConfigurationStatus?
+        /// The date and time when the AMI scan configuration was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(createdWithin: AmiScanDuration? = nil, lastLaunchedWithin: AmiScanDuration? = nil, scanModeConfiguration: AmiScanModeConfiguration? = nil, status: AmiConfigurationStatus? = nil, updatedAt: Date? = nil) {
+            self.createdWithin = createdWithin
+            self.lastLaunchedWithin = lastLaunchedWithin
+            self.scanModeConfiguration = scanModeConfiguration
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdWithin = "createdWithin"
+            case lastLaunchedWithin = "lastLaunchedWithin"
+            case scanModeConfiguration = "scanModeConfiguration"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct AmiScanModeConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Whether to exclude AMIs created by Amazon Data Lifecycle Manager (DLM) backups from scanning.
+        public let excludeBackupDlmAmis: Bool?
+        /// Whether to exclude AMIs that are copies of other AMIs from scanning.
+        public let excludeCopiedAmis: Bool?
+        /// The scan mode that determines whether all AMIs are scanned or only those matching the specified tags.
+        public let scanMode: AmiScanMode
+        /// The tag filters used to select which AMIs are scanned when using targeted scanning.
+        public let tags: [AmiTagFilter]?
+
+        @inlinable
+        public init(excludeBackupDlmAmis: Bool? = nil, excludeCopiedAmis: Bool? = nil, scanMode: AmiScanMode, tags: [AmiTagFilter]? = nil) {
+            self.excludeBackupDlmAmis = excludeBackupDlmAmis
+            self.excludeCopiedAmis = excludeCopiedAmis
+            self.scanMode = scanMode
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case excludeBackupDlmAmis = "excludeBackupDlmAmis"
+            case excludeCopiedAmis = "excludeCopiedAmis"
+            case scanMode = "scanMode"
+            case tags = "tags"
+        }
+    }
+
+    public struct AmiTagFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The tag key to match against an AMI's tags.
+        public let key: String
+        /// The tag value to match against an AMI's tags. If omitted, the filter matches on the tag key alone.
+        public let value: String?
+
+        @inlinable
+        public init(key: String, value: String? = nil) {
+            self.key = key
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 128)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+            try self.validate(self.value, name: "value", parent: name, max: 256)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "key"
+            case value = "value"
         }
     }
 
@@ -1680,6 +2073,8 @@ extension Inspector2 {
     }
 
     public struct AutoEnable: AWSEncodableShape & AWSDecodableShape {
+        /// Represents whether Amazon Machine Image (AMI) scans are automatically enabled for new members of your Amazon Inspector organization.
+        public let ami: Bool?
         /// Represents whether code repository scans are automatically enabled for new members of your Amazon Inspector organization.
         public let codeRepository: Bool?
         /// Represents whether Amazon EC2 scans are automatically enabled for new members of your Amazon Inspector organization.
@@ -1692,7 +2087,8 @@ extension Inspector2 {
         public let lambdaCode: Bool?
 
         @inlinable
-        public init(codeRepository: Bool? = nil, ec2: Bool, ecr: Bool, lambda: Bool? = nil, lambdaCode: Bool? = nil) {
+        public init(ami: Bool? = nil, codeRepository: Bool? = nil, ec2: Bool, ecr: Bool, lambda: Bool? = nil, lambdaCode: Bool? = nil) {
+            self.ami = ami
             self.codeRepository = codeRepository
             self.ec2 = ec2
             self.ecr = ecr
@@ -1701,6 +2097,7 @@ extension Inspector2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case ami = "ami"
             case codeRepository = "codeRepository"
             case ec2 = "ec2"
             case ecr = "ecr"
@@ -3496,6 +3893,57 @@ extension Inspector2 {
         }
     }
 
+    public struct CodeSecurityIntegrationVpcConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the AWS CodeConnections host used for the connection.
+        public let codeConnectionsHostArn: String?
+        /// The IDs of the security groups used for the connection.
+        public let securityGroups: [String]?
+        /// The IDs of the subnets used for the connection.
+        public let subnetIds: [String]?
+        /// The TLS certificate used to establish a trusted connection to the repository provider.
+        public let tlsCertificate: String?
+        /// The ID of the VPC endpoint used for the connection.
+        public let vpcEndpointId: String
+        /// The ID of the VPC that Amazon Inspector connects through to reach the repository provider.
+        public let vpcId: String
+
+        @inlinable
+        public init(codeConnectionsHostArn: String? = nil, securityGroups: [String]? = nil, subnetIds: [String]? = nil, tlsCertificate: String? = nil, vpcEndpointId: String, vpcId: String) {
+            self.codeConnectionsHostArn = codeConnectionsHostArn
+            self.securityGroups = securityGroups
+            self.subnetIds = subnetIds
+            self.tlsCertificate = tlsCertificate
+            self.vpcEndpointId = vpcEndpointId
+            self.vpcId = vpcId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.codeConnectionsHostArn, name: "codeConnectionsHostArn", parent: name, pattern: "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):.+:[0-9]{12}:host\\/.+$")
+            try self.securityGroups?.forEach {
+                try validate($0, name: "securityGroups[]", parent: name, pattern: "^sg-([a-z0-9]{8}|[a-z0-9]{17}|\\*)$")
+            }
+            try self.validate(self.securityGroups, name: "securityGroups", parent: name, max: 5)
+            try self.subnetIds?.forEach {
+                try validate($0, name: "subnetIds[]", parent: name, pattern: "^subnet-([a-z0-9]{8}|[a-z0-9]{17}|\\*)$")
+            }
+            try self.validate(self.subnetIds, name: "subnetIds", parent: name, max: 16)
+            try self.validate(self.tlsCertificate, name: "tlsCertificate", parent: name, max: 16384)
+            try self.validate(self.tlsCertificate, name: "tlsCertificate", parent: name, min: 1)
+            try self.validate(self.tlsCertificate, name: "tlsCertificate", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.vpcEndpointId, name: "vpcEndpointId", parent: name, pattern: "^vpce-[0-9a-f]{8}([0-9a-f]{9})?$")
+            try self.validate(self.vpcId, name: "vpcId", parent: name, pattern: "^vpc-([a-z0-9]{8}|[a-z0-9]{17}|\\*)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case codeConnectionsHostArn = "codeConnectionsHostArn"
+            case securityGroups = "securityGroups"
+            case subnetIds = "subnetIds"
+            case tlsCertificate = "tlsCertificate"
+            case vpcEndpointId = "vpcEndpointId"
+            case vpcId = "vpcId"
+        }
+    }
+
     public struct CodeSecurityScanConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// Configuration settings for continuous integration scans that run automatically when code changes are made.
         public let continuousIntegrationScanConfiguration: ContinuousIntegrationScanConfiguration?
@@ -3740,6 +4188,10 @@ extension Inspector2 {
         public let enablementStatus: EnablementStatus?
         /// Additional information about the current enablement status of the connector.
         public let enablementStatusReason: String?
+        /// The Google Cloud Platform (GCP) locations configured for the connector.
+        public let gcpRegions: [String]?
+        /// The Google Cloud Platform (GCP) scope configuration for the connector.
+        public let gcpScopeConfiguration: GcpScopeConfiguration?
         /// The health of the connector, which indicates whether Amazon Inspector can reach and scan the connected resources.
         public let health: ConnectorHealth?
         /// The name of the connector.
@@ -3754,7 +4206,7 @@ extension Inspector2 {
         public let updatedAt: Date
 
         @inlinable
-        public init(autoInstallVMScanner: Bool? = nil, awsConfigConnectorArn: String? = nil, azureRegions: [String]? = nil, connectorArn: String, createdAt: Date, description: String? = nil, enablementStatus: EnablementStatus? = nil, enablementStatusReason: String? = nil, health: ConnectorHealth? = nil, name: String? = nil, provider: ConnectorCloudProvider, scopeConfiguration: AzureScopeConfiguration? = nil, tags: [String: String]? = nil, updatedAt: Date) {
+        public init(autoInstallVMScanner: Bool? = nil, awsConfigConnectorArn: String? = nil, azureRegions: [String]? = nil, connectorArn: String, createdAt: Date, description: String? = nil, enablementStatus: EnablementStatus? = nil, enablementStatusReason: String? = nil, gcpRegions: [String]? = nil, gcpScopeConfiguration: GcpScopeConfiguration? = nil, health: ConnectorHealth? = nil, name: String? = nil, provider: ConnectorCloudProvider, scopeConfiguration: AzureScopeConfiguration? = nil, tags: [String: String]? = nil, updatedAt: Date) {
             self.autoInstallVMScanner = autoInstallVMScanner
             self.awsConfigConnectorArn = awsConfigConnectorArn
             self.azureRegions = azureRegions
@@ -3763,6 +4215,8 @@ extension Inspector2 {
             self.description = description
             self.enablementStatus = enablementStatus
             self.enablementStatusReason = enablementStatusReason
+            self.gcpRegions = gcpRegions
+            self.gcpScopeConfiguration = gcpScopeConfiguration
             self.health = health
             self.name = name
             self.provider = provider
@@ -3780,6 +4234,8 @@ extension Inspector2 {
             case description = "description"
             case enablementStatus = "enablementStatus"
             case enablementStatusReason = "enablementStatusReason"
+            case gcpRegions = "gcpRegions"
+            case gcpScopeConfiguration = "gcpScopeConfiguration"
             case health = "health"
             case name = "name"
             case provider = "provider"
@@ -3964,9 +4420,9 @@ extension Inspector2 {
         public let cloudOrgIds: [StringFilter]?
         /// The cloud partitions to aggregate findings for. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartitions: [StringFilter]?
-        /// The cloud providers to aggregate findings for. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud providers to aggregate findings for. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProviders: [StringFilter]?
-        /// The cloud regions to aggregate findings for. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud regions to aggregate findings for. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegions: [StringFilter]?
         /// The image digests to aggregate findings for.
         public let imageDigests: [StringFilter]?
@@ -4098,9 +4554,9 @@ extension Inspector2 {
         public let cloudOrgId: String?
         /// The cloud infrastructure partition associated with this container image aggregation. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartition: String?
-        /// The cloud service provider associated with this container image aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud service provider associated with this container image aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProvider: Provider?
-        /// The cloud Region associated with this container image aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud Region associated with this container image aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegion: String?
         /// The number of active findings with an exploit available for the container image.
         public let exploitAvailableActiveFindingsCount: Int64?
@@ -4286,13 +4742,13 @@ extension Inspector2 {
         public let cloudContainerRegistryName: [CoverageStringFilter]?
         /// The cloud container repository name to filter coverage results by.
         public let cloudContainerRepositoryName: [CoverageStringFilter]?
-        /// The cloud provider to filter coverage results by.
+        /// The cloud provider to filter coverage results by. Valid values:    AWS – Amazon Web Services resources.    AZURE – Microsoft Azure resources.    GCP – Google Cloud Platform (GCP) resources.
         public let cloudProvider: [CoverageStringFilter]?
-        /// The cloud provider account ID to filter coverage results by.
+        /// The cloud provider account ID to filter coverage results by. The value format depends on the cloud provider:   An Amazon Web Services account ID.   An Azure subscription ID.   A Google Cloud Platform (GCP) project ID, such as my-project.
         public let cloudProviderAccountId: [CoverageStringFilter]?
-        /// The cloud provider organization ID to filter coverage results by.
+        /// The cloud provider organization ID to filter coverage results by. The value format depends on the cloud provider:   An Amazon Web Services Organizations organization ID.   An Azure tenant ID.   A numeric Google Cloud Platform (GCP) organization ID.
         public let cloudProviderOrgId: [CoverageStringFilter]?
-        /// The cloud provider region to filter coverage results by.
+        /// The cloud provider region to filter coverage results by. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudProviderRegion: [CoverageStringFilter]?
         /// The cloud serverless function name to filter coverage results by.
         public let cloudServerlessFunctionName: [CoverageStringFilter]?
@@ -4330,9 +4786,11 @@ extension Inspector2 {
         public let lastScannedAt: [CoverageDateFilter]?
         /// Filter criteria for code repositories based on the ID of the last scanned commit.
         public let lastScannedCommitId: [CoverageStringFilter]?
+        /// The machine image tags to filter coverage results by.
+        public let machineImageTags: [CoverageMapFilter]?
         /// An array of Amazon Web Services resource IDs to return coverage statistics for.
         public let resourceId: [CoverageStringFilter]?
-        /// An array of Amazon Web Services resource types to return coverage statistics for. The values can be AWS_EC2_INSTANCE, AWS_LAMBDA_FUNCTION, AWS_ECR_CONTAINER_IMAGE, AWS_ECR_REPOSITORY or AWS_ACCOUNT.
+        /// An array of resource types to return coverage statistics for. Valid values:   Amazon Web Services – AWS_EC2_INSTANCE, AWS_LAMBDA_FUNCTION, AWS_ECR_CONTAINER_IMAGE, AWS_ECR_REPOSITORY, MACHINE_IMAGE, CODE_REPOSITORY, or AWS_ACCOUNT.   Microsoft Azure – Microsoft.Compute/virtualMachines, Microsoft.ContainerRegistry/registries, Microsoft.ContainerRegistry/registry/containerRepository, Microsoft.ContainerRegistry/registry/containerImage, or Microsoft.Web/sites.   Google Cloud Platform (GCP) – compute.googleapis.com/Instance, cloudfunctions.googleapis.com/Function, artifactregistry.googleapis.com/Repository, or artifactregistry.googleapis.com/DockerImage.
         public let resourceType: [CoverageStringFilter]?
         /// The filter to search for Amazon EC2 instance coverage by scan mode. Valid values are EC2_SSM_AGENT_BASED, EC2_AGENTLESS, and EC2_INSPECTOR_AGENT_BASED.
         public let scanMode: [CoverageStringFilter]?
@@ -4344,7 +4802,7 @@ extension Inspector2 {
         public let scanType: [CoverageStringFilter]?
 
         @inlinable
-        public init(accountId: [CoverageStringFilter]? = nil, cloudContainerImageTags: [CoverageStringFilter]? = nil, cloudContainerRegistryName: [CoverageStringFilter]? = nil, cloudContainerRepositoryName: [CoverageStringFilter]? = nil, cloudProvider: [CoverageStringFilter]? = nil, cloudProviderAccountId: [CoverageStringFilter]? = nil, cloudProviderOrgId: [CoverageStringFilter]? = nil, cloudProviderRegion: [CoverageStringFilter]? = nil, cloudServerlessFunctionName: [CoverageStringFilter]? = nil, cloudServerlessFunctionRuntime: [CoverageStringFilter]? = nil, cloudServerlessFunctionTags: [CoverageMapFilter]? = nil, cloudVmInstanceTags: [CoverageMapFilter]? = nil, codeRepositoryProjectName: [CoverageStringFilter]? = nil, codeRepositoryProviderType: [CoverageStringFilter]? = nil, codeRepositoryProviderTypeVisibility: [CoverageStringFilter]? = nil, ec2InstanceTags: [CoverageMapFilter]? = nil, ecrImageInUseCount: [CoverageNumberFilter]? = nil, ecrImageLastInUseAt: [CoverageDateFilter]? = nil, ecrImageTags: [CoverageStringFilter]? = nil, ecrRepositoryName: [CoverageStringFilter]? = nil, imagePulledAt: [CoverageDateFilter]? = nil, lambdaFunctionName: [CoverageStringFilter]? = nil, lambdaFunctionRuntime: [CoverageStringFilter]? = nil, lambdaFunctionTags: [CoverageMapFilter]? = nil, lastScannedAt: [CoverageDateFilter]? = nil, lastScannedCommitId: [CoverageStringFilter]? = nil, resourceId: [CoverageStringFilter]? = nil, resourceType: [CoverageStringFilter]? = nil, scanMode: [CoverageStringFilter]? = nil, scanStatusCode: [CoverageStringFilter]? = nil, scanStatusReason: [CoverageStringFilter]? = nil, scanType: [CoverageStringFilter]? = nil) {
+        public init(accountId: [CoverageStringFilter]? = nil, cloudContainerImageTags: [CoverageStringFilter]? = nil, cloudContainerRegistryName: [CoverageStringFilter]? = nil, cloudContainerRepositoryName: [CoverageStringFilter]? = nil, cloudProvider: [CoverageStringFilter]? = nil, cloudProviderAccountId: [CoverageStringFilter]? = nil, cloudProviderOrgId: [CoverageStringFilter]? = nil, cloudProviderRegion: [CoverageStringFilter]? = nil, cloudServerlessFunctionName: [CoverageStringFilter]? = nil, cloudServerlessFunctionRuntime: [CoverageStringFilter]? = nil, cloudServerlessFunctionTags: [CoverageMapFilter]? = nil, cloudVmInstanceTags: [CoverageMapFilter]? = nil, codeRepositoryProjectName: [CoverageStringFilter]? = nil, codeRepositoryProviderType: [CoverageStringFilter]? = nil, codeRepositoryProviderTypeVisibility: [CoverageStringFilter]? = nil, ec2InstanceTags: [CoverageMapFilter]? = nil, ecrImageInUseCount: [CoverageNumberFilter]? = nil, ecrImageLastInUseAt: [CoverageDateFilter]? = nil, ecrImageTags: [CoverageStringFilter]? = nil, ecrRepositoryName: [CoverageStringFilter]? = nil, imagePulledAt: [CoverageDateFilter]? = nil, lambdaFunctionName: [CoverageStringFilter]? = nil, lambdaFunctionRuntime: [CoverageStringFilter]? = nil, lambdaFunctionTags: [CoverageMapFilter]? = nil, lastScannedAt: [CoverageDateFilter]? = nil, lastScannedCommitId: [CoverageStringFilter]? = nil, machineImageTags: [CoverageMapFilter]? = nil, resourceId: [CoverageStringFilter]? = nil, resourceType: [CoverageStringFilter]? = nil, scanMode: [CoverageStringFilter]? = nil, scanStatusCode: [CoverageStringFilter]? = nil, scanStatusReason: [CoverageStringFilter]? = nil, scanType: [CoverageStringFilter]? = nil) {
             self.accountId = accountId
             self.cloudContainerImageTags = cloudContainerImageTags
             self.cloudContainerRegistryName = cloudContainerRegistryName
@@ -4371,6 +4829,7 @@ extension Inspector2 {
             self.lambdaFunctionTags = lambdaFunctionTags
             self.lastScannedAt = lastScannedAt
             self.lastScannedCommitId = lastScannedCommitId
+            self.machineImageTags = machineImageTags
             self.resourceId = resourceId
             self.resourceType = resourceType
             self.scanMode = scanMode
@@ -4498,6 +4957,11 @@ extension Inspector2 {
             }
             try self.validate(self.lastScannedCommitId, name: "lastScannedCommitId", parent: name, max: 10)
             try self.validate(self.lastScannedCommitId, name: "lastScannedCommitId", parent: name, min: 1)
+            try self.machineImageTags?.forEach {
+                try $0.validate(name: "\(name).machineImageTags[]")
+            }
+            try self.validate(self.machineImageTags, name: "machineImageTags", parent: name, max: 10)
+            try self.validate(self.machineImageTags, name: "machineImageTags", parent: name, min: 1)
             try self.resourceId?.forEach {
                 try $0.validate(name: "\(name).resourceId[]")
             }
@@ -4557,6 +5021,7 @@ extension Inspector2 {
             case lambdaFunctionTags = "lambdaFunctionTags"
             case lastScannedAt = "lastScannedAt"
             case lastScannedCommitId = "lastScannedCommitId"
+            case machineImageTags = "machineImageTags"
             case resourceId = "resourceId"
             case resourceType = "resourceType"
             case scanMode = "scanMode"
@@ -4639,21 +5104,21 @@ extension Inspector2 {
         public let accountId: String
         /// The date and time the resource was last checked for vulnerabilities.
         public let lastScannedAt: Date?
-        /// The cloud provider of the covered resource.
+        /// The cloud provider of the covered resource. Valid values:    AWS – Amazon Web Services resources.    AZURE – Microsoft Azure resources.    GCP – Google Cloud Platform (GCP) resources.
         public let provider: Provider?
-        /// The cloud provider account ID of the covered resource.
+        /// The cloud provider account ID of the covered resource. The value format depends on the cloud provider:   An Amazon Web Services account ID.   An Azure subscription ID.   A Google Cloud Platform (GCP) project ID, such as my-project.
         public let providerAccountId: String?
-        /// The cloud provider organization ID of the covered resource.
+        /// The cloud provider organization ID of the covered resource. The value format depends on the cloud provider:   An Amazon Web Services Organizations organization ID.   An Azure tenant ID.   A numeric Google Cloud Platform (GCP) organization ID.
         public let providerOrgId: String?
         /// The cloud provider partition of the covered resource.
         public let providerPartition: String?
-        /// The cloud provider region of the covered resource.
+        /// The cloud provider region of the covered resource. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let providerRegion: String?
         /// The ID of the covered resource.
         public let resourceId: String
         /// An object that contains details about the metadata.
         public let resourceMetadata: ResourceScanMetadata?
-        /// The type of the covered resource.
+        /// The type of the covered resource. Valid values:   Amazon Web Services – AWS_EC2_INSTANCE, AWS_LAMBDA_FUNCTION, AWS_ECR_CONTAINER_IMAGE, AWS_ECR_REPOSITORY, MACHINE_IMAGE, CODE_REPOSITORY, or AWS_ACCOUNT.   Microsoft Azure – Microsoft.Compute/virtualMachines, Microsoft.ContainerRegistry/registries, Microsoft.ContainerRegistry/registry/containerRepository, Microsoft.ContainerRegistry/registry/containerImage, or Microsoft.Web/sites.   Google Cloud Platform (GCP) – compute.googleapis.com/Instance, cloudfunctions.googleapis.com/Function, artifactregistry.googleapis.com/Repository, or artifactregistry.googleapis.com/DockerImage.
         public let resourceType: CoverageResourceType
         /// The scan method that is applied to the instance.
         public let scanMode: ScanMode?
@@ -5047,6 +5512,7 @@ extension Inspector2 {
 
         public func validate(name: String) throws {
             try self.filterCriteria?.validate(name: "\(name).filterCriteria")
+            try self.s3Destination.validate(name: "\(name).s3Destination")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5070,25 +5536,53 @@ extension Inspector2 {
         }
     }
 
+    public struct CreateGitHubEnterpriseIntegrationDetail: AWSEncodableShape {
+        /// The URL of the GitHub Enterprise Server instance.
+        public let instanceUrl: String
+        /// The VPC configuration used to connect to the GitHub Enterprise Server instance in a private network. For publicly accessible instances, omit this field.
+        public let vpcConfiguration: CodeSecurityIntegrationVpcConfiguration?
+
+        @inlinable
+        public init(instanceUrl: String, vpcConfiguration: CodeSecurityIntegrationVpcConfiguration? = nil) {
+            self.instanceUrl = instanceUrl
+            self.vpcConfiguration = vpcConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.instanceUrl, name: "instanceUrl", parent: name, pattern: "^https://[-a-zA-Z0-9()@:%_+.~#?&//=]{1,1024}$")
+            try self.vpcConfiguration?.validate(name: "\(name).vpcConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case instanceUrl = "instanceUrl"
+            case vpcConfiguration = "vpcConfiguration"
+        }
+    }
+
     public struct CreateGitLabSelfManagedIntegrationDetail: AWSEncodableShape {
         /// The personal access token used to authenticate with the self-managed GitLab instance.
         public let accessToken: String
         /// The URL of the self-managed GitLab instance.
         public let instanceUrl: String
+        /// The VPC configuration used to connect to the self-managed GitLab instance in a private network. For publicly accessible instances, omit this field.
+        public let vpcConfiguration: CodeSecurityIntegrationVpcConfiguration?
 
         @inlinable
-        public init(accessToken: String, instanceUrl: String) {
+        public init(accessToken: String, instanceUrl: String, vpcConfiguration: CodeSecurityIntegrationVpcConfiguration? = nil) {
             self.accessToken = accessToken
             self.instanceUrl = instanceUrl
+            self.vpcConfiguration = vpcConfiguration
         }
 
         public func validate(name: String) throws {
             try self.validate(self.instanceUrl, name: "instanceUrl", parent: name, pattern: "^https://[-a-zA-Z0-9()@:%_+.~#?&//=]{1,1024}$")
+            try self.vpcConfiguration?.validate(name: "\(name).vpcConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
             case accessToken = "accessToken"
             case instanceUrl = "instanceUrl"
+            case vpcConfiguration = "vpcConfiguration"
         }
     }
 
@@ -5109,6 +5603,7 @@ extension Inspector2 {
 
         public func validate(name: String) throws {
             try self.resourceFilterCriteria?.validate(name: "\(name).resourceFilterCriteria")
+            try self.s3Destination.validate(name: "\(name).s3Destination")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5514,20 +6009,30 @@ extension Inspector2 {
     public struct Destination: AWSEncodableShape & AWSDecodableShape {
         /// The name of the Amazon S3 bucket to export findings to.
         public let bucketName: String
+        /// The Amazon Web Services account ID of the expected owner of the Amazon S3 bucket. If the actual bucket owner does not match, the export request fails.
+        public let expectedBucketOwner: String?
         /// The prefix that the findings will be written under.
         public let keyPrefix: String?
         /// The ARN of the KMS key used to encrypt data when exporting findings.
         public let kmsKeyArn: String
 
         @inlinable
-        public init(bucketName: String, keyPrefix: String? = nil, kmsKeyArn: String) {
+        public init(bucketName: String, expectedBucketOwner: String? = nil, keyPrefix: String? = nil, kmsKeyArn: String) {
             self.bucketName = bucketName
+            self.expectedBucketOwner = expectedBucketOwner
             self.keyPrefix = keyPrefix
             self.kmsKeyArn = kmsKeyArn
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.expectedBucketOwner, name: "expectedBucketOwner", parent: name, max: 12)
+            try self.validate(self.expectedBucketOwner, name: "expectedBucketOwner", parent: name, min: 12)
+            try self.validate(self.expectedBucketOwner, name: "expectedBucketOwner", parent: name, pattern: "^\\d{12}$")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case bucketName = "bucketName"
+            case expectedBucketOwner = "expectedBucketOwner"
             case keyPrefix = "keyPrefix"
             case kmsKeyArn = "kmsKeyArn"
         }
@@ -5586,7 +6091,7 @@ extension Inspector2 {
                 try validate($0, name: "accountIds[]", parent: name, pattern: "^\\d{12}$")
             }
             try self.validate(self.accountIds, name: "accountIds", parent: name, max: 100)
-            try self.validate(self.resourceTypes, name: "resourceTypes", parent: name, max: 5)
+            try self.validate(self.resourceTypes, name: "resourceTypes", parent: name, max: 6)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -6014,7 +6519,7 @@ extension Inspector2 {
             try self.validate(self.accountIds, name: "accountIds", parent: name, max: 100)
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.resourceTypes, name: "resourceTypes", parent: name, max: 5)
+            try self.validate(self.resourceTypes, name: "resourceTypes", parent: name, max: 6)
             try self.validate(self.resourceTypes, name: "resourceTypes", parent: name, min: 1)
         }
 
@@ -6357,6 +6862,14 @@ extension Inspector2 {
         public let lambdaFunctionRuntime: [StringFilter]?
         /// Details on the date and time a finding was last seen used to filter findings.
         public let lastObservedAt: [DateFilter]?
+        /// The ID of the Amazon Machine Image (AMI) used to filter findings.
+        public let machineImageId: [StringFilter]?
+        /// The name of the Amazon Machine Image (AMI) used to filter findings.
+        public let machineImageName: [StringFilter]?
+        /// The ID of the Amazon Web Services account that owns the Amazon Machine Image (AMI) used to filter findings.
+        public let machineImageOwnerAccountId: [StringFilter]?
+        /// The platform of the Amazon Machine Image (AMI) used to filter findings.
+        public let machineImagePlatform: [StringFilter]?
         /// Details on network protocol used to filter findings.
         public let networkProtocol: [StringFilter]?
         /// Details on the port ranges used to filter findings.
@@ -6367,7 +6880,7 @@ extension Inspector2 {
         public let resourceId: [StringFilter]?
         /// Details on the resource tags used to filter findings.
         public let resourceTags: [MapFilter]?
-        /// Details on the resource types used to filter findings.
+        /// Details on the resource types used to filter findings. For Google Cloud Platform (GCP) resources, the resource type is compute.googleapis.com/Instance, cloudfunctions.googleapis.com/Function, or artifactregistry.googleapis.com/DockerImage.
         public let resourceType: [StringFilter]?
         /// Details on the severity used to filter findings.
         public let severity: [StringFilter]?
@@ -6385,7 +6898,7 @@ extension Inspector2 {
         public let vulnerablePackages: [PackageFilter]?
 
         @inlinable
-        public init(awsAccountId: [StringFilter]? = nil, cloudImageArchitecture: [StringFilter]? = nil, cloudImageDigest: [StringFilter]? = nil, cloudImageInUseCount: [NumberFilter]? = nil, cloudImageLastInUseAt: [DateFilter]? = nil, cloudImagePushedAt: [DateFilter]? = nil, cloudImageRegistry: [StringFilter]? = nil, cloudImageRepositoryName: [StringFilter]? = nil, cloudImageTags: [StringFilter]? = nil, cloudProvider: [StringFilter]? = nil, cloudProviderAccountId: [StringFilter]? = nil, cloudProviderOrgId: [StringFilter]? = nil, cloudProviderRegion: [StringFilter]? = nil, cloudServerlessFunctionExecutionRole: [StringFilter]? = nil, cloudServerlessFunctionLastModifiedAt: [DateFilter]? = nil, cloudServerlessFunctionName: [StringFilter]? = nil, cloudServerlessFunctionRuntime: [StringFilter]? = nil, cloudVmImageReference: [StringFilter]? = nil, cloudVmNetworkId: [StringFilter]? = nil, cloudVmSubnetIds: [StringFilter]? = nil, codeRepositoryProjectName: [StringFilter]? = nil, codeRepositoryProviderType: [StringFilter]? = nil, codeVulnerabilityDetectorName: [StringFilter]? = nil, codeVulnerabilityDetectorTags: [StringFilter]? = nil, codeVulnerabilityFilePath: [StringFilter]? = nil, componentId: [StringFilter]? = nil, componentType: [StringFilter]? = nil, ec2InstanceImageId: [StringFilter]? = nil, ec2InstanceSubnetId: [StringFilter]? = nil, ec2InstanceVpcId: [StringFilter]? = nil, ecrImageArchitecture: [StringFilter]? = nil, ecrImageHash: [StringFilter]? = nil, ecrImageInUseCount: [NumberFilter]? = nil, ecrImageLastInUseAt: [DateFilter]? = nil, ecrImagePushedAt: [DateFilter]? = nil, ecrImageRegistry: [StringFilter]? = nil, ecrImageRepositoryName: [StringFilter]? = nil, ecrImageTags: [StringFilter]? = nil, epssScore: [NumberFilter]? = nil, exploitAvailable: [StringFilter]? = nil, findingArn: [StringFilter]? = nil, findingStatus: [StringFilter]? = nil, findingType: [StringFilter]? = nil, firstObservedAt: [DateFilter]? = nil, fixAvailable: [StringFilter]? = nil, inspectorScore: [NumberFilter]? = nil, lambdaFunctionExecutionRoleArn: [StringFilter]? = nil, lambdaFunctionLastModifiedAt: [DateFilter]? = nil, lambdaFunctionLayers: [StringFilter]? = nil, lambdaFunctionName: [StringFilter]? = nil, lambdaFunctionRuntime: [StringFilter]? = nil, lastObservedAt: [DateFilter]? = nil, networkProtocol: [StringFilter]? = nil, portRange: [PortRangeFilter]? = nil, relatedVulnerabilities: [StringFilter]? = nil, resourceId: [StringFilter]? = nil, resourceTags: [MapFilter]? = nil, resourceType: [StringFilter]? = nil, severity: [StringFilter]? = nil, title: [StringFilter]? = nil, updatedAt: [DateFilter]? = nil, vendorSeverity: [StringFilter]? = nil, vulnerabilityId: [StringFilter]? = nil, vulnerabilitySource: [StringFilter]? = nil, vulnerablePackages: [PackageFilter]? = nil) {
+        public init(awsAccountId: [StringFilter]? = nil, cloudImageArchitecture: [StringFilter]? = nil, cloudImageDigest: [StringFilter]? = nil, cloudImageInUseCount: [NumberFilter]? = nil, cloudImageLastInUseAt: [DateFilter]? = nil, cloudImagePushedAt: [DateFilter]? = nil, cloudImageRegistry: [StringFilter]? = nil, cloudImageRepositoryName: [StringFilter]? = nil, cloudImageTags: [StringFilter]? = nil, cloudProvider: [StringFilter]? = nil, cloudProviderAccountId: [StringFilter]? = nil, cloudProviderOrgId: [StringFilter]? = nil, cloudProviderRegion: [StringFilter]? = nil, cloudServerlessFunctionExecutionRole: [StringFilter]? = nil, cloudServerlessFunctionLastModifiedAt: [DateFilter]? = nil, cloudServerlessFunctionName: [StringFilter]? = nil, cloudServerlessFunctionRuntime: [StringFilter]? = nil, cloudVmImageReference: [StringFilter]? = nil, cloudVmNetworkId: [StringFilter]? = nil, cloudVmSubnetIds: [StringFilter]? = nil, codeRepositoryProjectName: [StringFilter]? = nil, codeRepositoryProviderType: [StringFilter]? = nil, codeVulnerabilityDetectorName: [StringFilter]? = nil, codeVulnerabilityDetectorTags: [StringFilter]? = nil, codeVulnerabilityFilePath: [StringFilter]? = nil, componentId: [StringFilter]? = nil, componentType: [StringFilter]? = nil, ec2InstanceImageId: [StringFilter]? = nil, ec2InstanceSubnetId: [StringFilter]? = nil, ec2InstanceVpcId: [StringFilter]? = nil, ecrImageArchitecture: [StringFilter]? = nil, ecrImageHash: [StringFilter]? = nil, ecrImageInUseCount: [NumberFilter]? = nil, ecrImageLastInUseAt: [DateFilter]? = nil, ecrImagePushedAt: [DateFilter]? = nil, ecrImageRegistry: [StringFilter]? = nil, ecrImageRepositoryName: [StringFilter]? = nil, ecrImageTags: [StringFilter]? = nil, epssScore: [NumberFilter]? = nil, exploitAvailable: [StringFilter]? = nil, findingArn: [StringFilter]? = nil, findingStatus: [StringFilter]? = nil, findingType: [StringFilter]? = nil, firstObservedAt: [DateFilter]? = nil, fixAvailable: [StringFilter]? = nil, inspectorScore: [NumberFilter]? = nil, lambdaFunctionExecutionRoleArn: [StringFilter]? = nil, lambdaFunctionLastModifiedAt: [DateFilter]? = nil, lambdaFunctionLayers: [StringFilter]? = nil, lambdaFunctionName: [StringFilter]? = nil, lambdaFunctionRuntime: [StringFilter]? = nil, lastObservedAt: [DateFilter]? = nil, machineImageId: [StringFilter]? = nil, machineImageName: [StringFilter]? = nil, machineImageOwnerAccountId: [StringFilter]? = nil, machineImagePlatform: [StringFilter]? = nil, networkProtocol: [StringFilter]? = nil, portRange: [PortRangeFilter]? = nil, relatedVulnerabilities: [StringFilter]? = nil, resourceId: [StringFilter]? = nil, resourceTags: [MapFilter]? = nil, resourceType: [StringFilter]? = nil, severity: [StringFilter]? = nil, title: [StringFilter]? = nil, updatedAt: [DateFilter]? = nil, vendorSeverity: [StringFilter]? = nil, vulnerabilityId: [StringFilter]? = nil, vulnerabilitySource: [StringFilter]? = nil, vulnerablePackages: [PackageFilter]? = nil) {
             self.awsAccountId = awsAccountId
             self.cloudImageArchitecture = cloudImageArchitecture
             self.cloudImageDigest = cloudImageDigest
@@ -6438,6 +6951,10 @@ extension Inspector2 {
             self.lambdaFunctionName = lambdaFunctionName
             self.lambdaFunctionRuntime = lambdaFunctionRuntime
             self.lastObservedAt = lastObservedAt
+            self.machineImageId = machineImageId
+            self.machineImageName = machineImageName
+            self.machineImageOwnerAccountId = machineImageOwnerAccountId
+            self.machineImagePlatform = machineImagePlatform
             self.networkProtocol = networkProtocol
             self.portRange = portRange
             self.relatedVulnerabilities = relatedVulnerabilities
@@ -6678,6 +7195,26 @@ extension Inspector2 {
             try self.validate(self.lambdaFunctionRuntime, name: "lambdaFunctionRuntime", parent: name, min: 1)
             try self.validate(self.lastObservedAt, name: "lastObservedAt", parent: name, max: 10)
             try self.validate(self.lastObservedAt, name: "lastObservedAt", parent: name, min: 1)
+            try self.machineImageId?.forEach {
+                try $0.validate(name: "\(name).machineImageId[]")
+            }
+            try self.validate(self.machineImageId, name: "machineImageId", parent: name, max: 10)
+            try self.validate(self.machineImageId, name: "machineImageId", parent: name, min: 1)
+            try self.machineImageName?.forEach {
+                try $0.validate(name: "\(name).machineImageName[]")
+            }
+            try self.validate(self.machineImageName, name: "machineImageName", parent: name, max: 10)
+            try self.validate(self.machineImageName, name: "machineImageName", parent: name, min: 1)
+            try self.machineImageOwnerAccountId?.forEach {
+                try $0.validate(name: "\(name).machineImageOwnerAccountId[]")
+            }
+            try self.validate(self.machineImageOwnerAccountId, name: "machineImageOwnerAccountId", parent: name, max: 10)
+            try self.validate(self.machineImageOwnerAccountId, name: "machineImageOwnerAccountId", parent: name, min: 1)
+            try self.machineImagePlatform?.forEach {
+                try $0.validate(name: "\(name).machineImagePlatform[]")
+            }
+            try self.validate(self.machineImagePlatform, name: "machineImagePlatform", parent: name, max: 10)
+            try self.validate(self.machineImagePlatform, name: "machineImagePlatform", parent: name, min: 1)
             try self.networkProtocol?.forEach {
                 try $0.validate(name: "\(name).networkProtocol[]")
             }
@@ -6795,6 +7332,10 @@ extension Inspector2 {
             case lambdaFunctionName = "lambdaFunctionName"
             case lambdaFunctionRuntime = "lambdaFunctionRuntime"
             case lastObservedAt = "lastObservedAt"
+            case machineImageId = "machineImageId"
+            case machineImageName = "machineImageName"
+            case machineImageOwnerAccountId = "machineImageOwnerAccountId"
+            case machineImagePlatform = "machineImagePlatform"
             case networkProtocol = "networkProtocol"
             case portRange = "portRange"
             case relatedVulnerabilities = "relatedVulnerabilities"
@@ -6980,7 +7521,7 @@ extension Inspector2 {
     public struct FindingTypeAggregation: AWSEncodableShape {
         /// The finding type to aggregate.
         public let findingType: AggregationFindingType?
-        /// The resource type to aggregate.
+        /// The resource type to aggregate. For Google Cloud Platform (GCP) resources, the resource type is compute.googleapis.com/Instance, cloudfunctions.googleapis.com/Function, or artifactregistry.googleapis.com/DockerImage.
         public let resourceType: AggregationResourceType?
         /// The value to sort results by.
         public let sortBy: FindingTypeSortBy?
@@ -7012,9 +7553,9 @@ extension Inspector2 {
         public let cloudOrgId: String?
         /// The cloud infrastructure partition associated with this finding type aggregation. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartition: String?
-        /// The cloud service provider associated with this finding type aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud service provider associated with this finding type aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProvider: String?
-        /// The cloud Region associated with this finding type aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud Region associated with this finding type aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegion: String?
         /// The number of findings that have an exploit available.
         public let exploitAvailableCount: Int64?
@@ -7068,7 +7609,7 @@ extension Inspector2 {
     }
 
     public struct FreeTrialInfo: AWSDecodableShape {
-        /// The cloud provider associated with the free trial information.
+        /// The cloud provider associated with the free trial information. Valid values:    AWS – Amazon Web Services resources.    AZURE – Microsoft Azure resources.    GCP – Google Cloud Platform (GCP) resources.
         public let cloudProvider: CloudProvider?
         /// The date and time that the Amazon Inspector free trail ends for a given account.
         public let end: Date
@@ -7116,6 +7657,182 @@ extension Inspector2 {
             case accountId = "accountId"
             case code = "code"
             case message = "message"
+        }
+    }
+
+    public struct GcpCapabilityScope: AWSDecodableShape {
+        /// The type of scope: ORGANIZATION, which scans all projects in the GCP organization, or PROJECT, which scans only the specified GCP projects.
+        public let scopeType: ScopeType
+        /// The GCP project IDs to scan when scopeType is PROJECT. Not used when scopeType is ORGANIZATION. Amazon Inspector scans the organization of the Amazon Web Services Config connector.
+        public let scopeValues: [String]?
+        /// The current state of the scope configuration.
+        public let state: ScopeState?
+        /// The reason for the current state of the scope configuration.
+        public let stateReason: String?
+
+        @inlinable
+        public init(scopeType: ScopeType, scopeValues: [String]? = nil, state: ScopeState? = nil, stateReason: String? = nil) {
+            self.scopeType = scopeType
+            self.scopeValues = scopeValues
+            self.state = state
+            self.stateReason = stateReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scopeType = "scopeType"
+            case scopeValues = "scopeValues"
+            case state = "state"
+            case stateReason = "stateReason"
+        }
+    }
+
+    public struct GcpCapabilityScopeInput: AWSEncodableShape {
+        /// The type of scope: ORGANIZATION, which scans all projects in the GCP organization, or PROJECT, which scans only the specified GCP projects.
+        public let scopeType: ScopeType
+        /// The GCP project IDs to scan. Required when scopeType is PROJECT. Don't specify scope values when scopeType is ORGANIZATION. Amazon Inspector scans the organization of the Amazon Web Services Config connector.
+        public let scopeValues: [String]?
+
+        @inlinable
+        public init(scopeType: ScopeType, scopeValues: [String]? = nil) {
+            self.scopeType = scopeType
+            self.scopeValues = scopeValues
+        }
+
+        public func validate(name: String) throws {
+            try self.scopeValues?.forEach {
+                try validate($0, name: "scopeValues[]", parent: name, max: 30)
+                try validate($0, name: "scopeValues[]", parent: name, min: 6)
+                try validate($0, name: "scopeValues[]", parent: name, pattern: "^([a-z][a-z0-9-]{4,28}[a-z0-9]|[0-9]{6,30})$")
+            }
+            try self.validate(self.scopeValues, name: "scopeValues", parent: name, max: 100)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scopeType = "scopeType"
+            case scopeValues = "scopeValues"
+        }
+    }
+
+    public struct GcpProviderDetailCreate: AWSEncodableShape {
+        /// Specifies whether to automatically install the VM scanner on connected GCP resources. Defaults to true.
+        public let autoInstallVMScanner: Bool?
+        /// The ARN of the Amazon Web Services Config connector to associate with this connector.
+        public let awsConfigConnectorArn: String
+        /// The GCP locations to scan, such as regions, zones, multi-regions, or dual-regions. Specify ALL to scan all locations.
+        public let gcpRegions: [String]
+        /// The scope configuration that defines which GCP resources to scan.
+        public let scopeConfiguration: GcpScopeConfigurationInput
+
+        @inlinable
+        public init(autoInstallVMScanner: Bool? = nil, awsConfigConnectorArn: String, gcpRegions: [String], scopeConfiguration: GcpScopeConfigurationInput) {
+            self.autoInstallVMScanner = autoInstallVMScanner
+            self.awsConfigConnectorArn = awsConfigConnectorArn
+            self.gcpRegions = gcpRegions
+            self.scopeConfiguration = scopeConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsConfigConnectorArn, name: "awsConfigConnectorArn", parent: name, max: 512)
+            try self.validate(self.awsConfigConnectorArn, name: "awsConfigConnectorArn", parent: name, min: 1)
+            try self.validate(self.awsConfigConnectorArn, name: "awsConfigConnectorArn", parent: name, pattern: "^arn:([^:]+):config:([^:]+):([^:]+):connector/([^/]+)/([^/]+)/([^/:\\s]+)$")
+            try self.gcpRegions.forEach {
+                try validate($0, name: "gcpRegions[]", parent: name, max: 64)
+                try validate($0, name: "gcpRegions[]", parent: name, min: 1)
+                try validate($0, name: "gcpRegions[]", parent: name, pattern: "^(ALL|[a-z][a-z0-9-]*)$")
+            }
+            try self.validate(self.gcpRegions, name: "gcpRegions", parent: name, max: 256)
+            try self.validate(self.gcpRegions, name: "gcpRegions", parent: name, min: 1)
+            try self.scopeConfiguration.validate(name: "\(name).scopeConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case autoInstallVMScanner = "autoInstallVMScanner"
+            case awsConfigConnectorArn = "awsConfigConnectorArn"
+            case gcpRegions = "gcpRegions"
+            case scopeConfiguration = "scopeConfiguration"
+        }
+    }
+
+    public struct GcpProviderDetailUpdate: AWSEncodableShape {
+        /// Specifies whether to automatically install the VM scanner on connected GCP resources.
+        public let autoInstallVMScanner: Bool?
+        /// The updated GCP locations to scan, such as regions, zones, multi-regions, or dual-regions. Specify ALL to scan all locations.
+        public let gcpRegions: [String]?
+        /// The updated scope configuration that defines which GCP resources to scan.
+        public let scopeConfiguration: GcpScopeConfigurationInput?
+
+        @inlinable
+        public init(autoInstallVMScanner: Bool? = nil, gcpRegions: [String]? = nil, scopeConfiguration: GcpScopeConfigurationInput? = nil) {
+            self.autoInstallVMScanner = autoInstallVMScanner
+            self.gcpRegions = gcpRegions
+            self.scopeConfiguration = scopeConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.gcpRegions?.forEach {
+                try validate($0, name: "gcpRegions[]", parent: name, max: 64)
+                try validate($0, name: "gcpRegions[]", parent: name, min: 1)
+                try validate($0, name: "gcpRegions[]", parent: name, pattern: "^(ALL|[a-z][a-z0-9-]*)$")
+            }
+            try self.validate(self.gcpRegions, name: "gcpRegions", parent: name, max: 256)
+            try self.validate(self.gcpRegions, name: "gcpRegions", parent: name, min: 1)
+            try self.scopeConfiguration?.validate(name: "\(name).scopeConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case autoInstallVMScanner = "autoInstallVMScanner"
+            case gcpRegions = "gcpRegions"
+            case scopeConfiguration = "scopeConfiguration"
+        }
+    }
+
+    public struct GcpScopeConfiguration: AWSDecodableShape {
+        /// The scope configuration for container image scanning.
+        public let containerImageScanning: GcpCapabilityScope?
+        /// The scope configuration for serverless scanning.
+        public let serverlessScanning: GcpCapabilityScope?
+        /// The scope configuration for VM scanning.
+        public let vmScanning: GcpCapabilityScope?
+
+        @inlinable
+        public init(containerImageScanning: GcpCapabilityScope? = nil, serverlessScanning: GcpCapabilityScope? = nil, vmScanning: GcpCapabilityScope? = nil) {
+            self.containerImageScanning = containerImageScanning
+            self.serverlessScanning = serverlessScanning
+            self.vmScanning = vmScanning
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case containerImageScanning = "containerImageScanning"
+            case serverlessScanning = "serverlessScanning"
+            case vmScanning = "vmScanning"
+        }
+    }
+
+    public struct GcpScopeConfigurationInput: AWSEncodableShape {
+        /// The scope configuration input for container image scanning.
+        public let containerImageScanning: GcpCapabilityScopeInput?
+        /// The scope configuration input for serverless scanning.
+        public let serverlessScanning: GcpCapabilityScopeInput?
+        /// The scope configuration input for VM scanning.
+        public let vmScanning: GcpCapabilityScopeInput?
+
+        @inlinable
+        public init(containerImageScanning: GcpCapabilityScopeInput? = nil, serverlessScanning: GcpCapabilityScopeInput? = nil, vmScanning: GcpCapabilityScopeInput? = nil) {
+            self.containerImageScanning = containerImageScanning
+            self.serverlessScanning = serverlessScanning
+            self.vmScanning = vmScanning
+        }
+
+        public func validate(name: String) throws {
+            try self.containerImageScanning?.validate(name: "\(name).containerImageScanning")
+            try self.serverlessScanning?.validate(name: "\(name).serverlessScanning")
+            try self.vmScanning?.validate(name: "\(name).vmScanning")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case containerImageScanning = "containerImageScanning"
+            case serverlessScanning = "serverlessScanning"
+            case vmScanning = "vmScanning"
         }
     }
 
@@ -7320,6 +8037,8 @@ extension Inspector2 {
         public let authorizationUrl: String?
         /// The timestamp when the code security integration was created.
         public let createdOn: Date
+        /// The URL of the self-managed GitLab or GitHub Enterprise Server instance associated with the integration.
+        public let instanceUrl: String?
         /// The Amazon Resource Name (ARN) of the code security integration.
         public let integrationArn: String
         /// The timestamp when the code security integration was last updated.
@@ -7334,11 +8053,14 @@ extension Inspector2 {
         public let tags: [String: String]?
         /// The type of repository provider for the integration.
         public let type: IntegrationType
+        /// The VPC configuration associated with the integration, if it connects to a repository provider in a private network.
+        public let vpcConfiguration: CodeSecurityIntegrationVpcConfiguration?
 
         @inlinable
-        public init(authorizationUrl: String? = nil, createdOn: Date, integrationArn: String, lastUpdateOn: Date, name: String, status: IntegrationStatus, statusReason: String, tags: [String: String]? = nil, type: IntegrationType) {
+        public init(authorizationUrl: String? = nil, createdOn: Date, instanceUrl: String? = nil, integrationArn: String, lastUpdateOn: Date, name: String, status: IntegrationStatus, statusReason: String, tags: [String: String]? = nil, type: IntegrationType, vpcConfiguration: CodeSecurityIntegrationVpcConfiguration? = nil) {
             self.authorizationUrl = authorizationUrl
             self.createdOn = createdOn
+            self.instanceUrl = instanceUrl
             self.integrationArn = integrationArn
             self.lastUpdateOn = lastUpdateOn
             self.name = name
@@ -7346,11 +8068,13 @@ extension Inspector2 {
             self.statusReason = statusReason
             self.tags = tags
             self.type = type
+            self.vpcConfiguration = vpcConfiguration
         }
 
         private enum CodingKeys: String, CodingKey {
             case authorizationUrl = "authorizationUrl"
             case createdOn = "createdOn"
+            case instanceUrl = "instanceUrl"
             case integrationArn = "integrationArn"
             case lastUpdateOn = "lastUpdateOn"
             case name = "name"
@@ -7358,6 +8082,7 @@ extension Inspector2 {
             case statusReason = "statusReason"
             case tags = "tags"
             case type = "type"
+            case vpcConfiguration = "vpcConfiguration"
         }
     }
 
@@ -7507,18 +8232,22 @@ extension Inspector2 {
     }
 
     public struct GetConfigurationResponse: AWSDecodableShape {
+        /// The current state of the Amazon Machine Image (AMI) scan configuration for the account.
+        public let amiConfiguration: AmiConfigurationState?
         /// Specifies how the Amazon EC2 automated scan mode is currently configured for your environment.
         public let ec2Configuration: Ec2ConfigurationState?
         /// Specifies how the ECR automated re-scan duration is currently configured for your environment.
         public let ecrConfiguration: EcrConfigurationState?
 
         @inlinable
-        public init(ec2Configuration: Ec2ConfigurationState? = nil, ecrConfiguration: EcrConfigurationState? = nil) {
+        public init(amiConfiguration: AmiConfigurationState? = nil, ec2Configuration: Ec2ConfigurationState? = nil, ecrConfiguration: EcrConfigurationState? = nil) {
+            self.amiConfiguration = amiConfiguration
             self.ec2Configuration = ec2Configuration
             self.ecrConfiguration = ecrConfiguration
         }
 
         private enum CodingKeys: String, CodingKey {
+            case amiConfiguration = "amiConfiguration"
             case ec2Configuration = "ec2Configuration"
             case ecrConfiguration = "ecrConfiguration"
         }
@@ -7694,6 +8423,75 @@ extension Inspector2 {
         }
     }
 
+    public struct GetOnDemandScanStatusRequest: AWSEncodableShape {
+        /// The ID of the resource whose on-demand scan status is being requested.
+        public let resourceId: String
+        /// The type of the resource whose on-demand scan status is being requested.
+        public let resourceType: OnDemandResourceType
+        /// The unique identifier of the on-demand scan whose status is being requested.
+        public let scanId: String
+
+        @inlinable
+        public init(resourceId: String, resourceType: OnDemandResourceType, scanId: String) {
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+            self.scanId = scanId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceId, name: "resourceId", parent: name, max: 1024)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "(^arn:.*:ecr:.*:\\d{12}:repository\\/[a-zA-Z0-9._\\/-]+(\\/sha256:[a-z0-9]{64})?$)|(^i-([a-z0-9]{8}|[a-z0-9]{17}|\\\\*)$|(^arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_\\.]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?$)|(^arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:codesecurity-integration\\/[a-f0-9-]{36}\\/project-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$))|(^\\/subscriptions\\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\\/resourcegroups\\/[a-z0-9_\\-\\.()]+\\/providers\\/(microsoft\\.compute\\/virtualmachines\\/[a-z0-9_\\-]+|microsoft\\.web\\/sites\\/[a-z0-9_\\-]+|microsoft\\.containerregistry\\/registries\\/[a-z0-9_\\-]+(\\/repositories\\/[a-z0-9_\\-\\/]+\\/images?\\/sha256:[a-f0-9]{64})?)$)")
+            try self.validate(self.scanId, name: "scanId", parent: name, max: 64)
+            try self.validate(self.scanId, name: "scanId", parent: name, min: 1)
+            try self.validate(self.scanId, name: "scanId", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceId = "resourceId"
+            case resourceType = "resourceType"
+            case scanId = "scanId"
+        }
+    }
+
+    public struct GetOnDemandScanStatusResponse: AWSDecodableShape {
+        /// The date and time, in ISO 8601 format, when the on-demand scan completed. This field is absent if the scan has not completed.
+        public let completedAt: Date?
+        /// The ID of the resource that was scanned.
+        public let resourceId: String
+        /// The type of the resource that was scanned.
+        public let resourceType: OnDemandResourceType
+        /// The unique identifier of the on-demand scan.
+        public let scanId: String
+        /// The current status of the on-demand scan.
+        public let scanStatus: OnDemandScanStatus
+        /// The reason associated with the current on-demand scan status.
+        public let scanStatusReason: OnDemandScanStatusReason?
+        /// The date and time, in ISO 8601 format, when the on-demand scan started.
+        public let startedAt: Date
+
+        @inlinable
+        public init(completedAt: Date? = nil, resourceId: String, resourceType: OnDemandResourceType, scanId: String, scanStatus: OnDemandScanStatus, scanStatusReason: OnDemandScanStatusReason? = nil, startedAt: Date) {
+            self.completedAt = completedAt
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+            self.scanId = scanId
+            self.scanStatus = scanStatus
+            self.scanStatusReason = scanStatusReason
+            self.startedAt = startedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case completedAt = "completedAt"
+            case resourceId = "resourceId"
+            case resourceType = "resourceType"
+            case scanId = "scanId"
+            case scanStatus = "scanStatus"
+            case scanStatusReason = "scanStatusReason"
+            case startedAt = "startedAt"
+        }
+    }
+
     public struct GetSbomExportRequest: AWSEncodableShape {
         /// The report ID of the SBOM export to get details for.
         public let reportId: String
@@ -7747,6 +8545,26 @@ extension Inspector2 {
             case reportId = "reportId"
             case s3Destination = "s3Destination"
             case status = "status"
+        }
+    }
+
+    public struct GitHubEnterpriseServerAppRegistrationDetail: AWSEncodableShape {
+        /// The manifest code used to register the GitHub App on the GitHub Enterprise Server instance.
+        public let manifestCode: String
+
+        @inlinable
+        public init(manifestCode: String) {
+            self.manifestCode = manifestCode
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.manifestCode, name: "manifestCode", parent: name, max: 1024)
+            try self.validate(self.manifestCode, name: "manifestCode", parent: name, min: 1)
+            try self.validate(self.manifestCode, name: "manifestCode", parent: name, pattern: "^[a-zA-Z0-9._~+/-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case manifestCode = "manifestCode"
         }
     }
 
@@ -7807,9 +8625,9 @@ extension Inspector2 {
         public let cloudOrgIds: [StringFilter]?
         /// The cloud partitions to aggregate findings for. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartitions: [StringFilter]?
-        /// The cloud providers to aggregate findings for. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud providers to aggregate findings for. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProviders: [StringFilter]?
-        /// The cloud regions to aggregate findings for. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud regions to aggregate findings for. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegions: [StringFilter]?
         /// The hashes associated with the layers.
         public let layerHashes: [StringFilter]?
@@ -7902,9 +8720,9 @@ extension Inspector2 {
         public let cloudOrgId: String?
         /// The cloud infrastructure partition associated with this image layer aggregation. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartition: String?
-        /// The cloud service provider associated with this image layer aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud service provider associated with this image layer aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProvider: String?
-        /// The cloud Region associated with this image layer aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud Region associated with this image layer aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegion: String?
         /// The layer hash.
         public let layerHash: String
@@ -8876,7 +9694,7 @@ extension Inspector2 {
     public struct ListCoverageStatisticsRequest: AWSEncodableShape {
         /// An object that contains details on the filters to apply to the coverage data for your environment.
         public let filterCriteria: CoverageFilterCriteria?
-        /// The value to group the results by.
+        /// The value to group the results by. For multi-cloud resources, use PROVIDER, PROVIDER_ACCOUNT_ID (Azure subscription ID or Google Cloud Platform (GCP) project ID), PROVIDER_ORG_ID (Azure tenant ID or Google Cloud Platform (GCP) organization ID), or PROVIDER_REGION.
         public let groupBy: GroupKey?
         /// A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after the first page.
         public let nextToken: String?
@@ -9179,6 +9997,58 @@ extension Inspector2 {
         }
     }
 
+    public struct ListOnDemandScansRequest: AWSEncodableShape {
+        /// The maximum number of results to return in a single page of the response.
+        public let maxResults: Int?
+        /// A pagination token from a previous response used to retrieve the next page of results.
+        public let nextToken: String?
+        /// The ID of the resource whose on-demand scans are being listed.
+        public let resourceId: String
+        /// The type of the resource whose on-demand scans are being listed.
+        public let resourceType: OnDemandResourceType
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, resourceId: String, resourceType: OnDemandResourceType) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1000000)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, max: 1024)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "(^arn:.*:ecr:.*:\\d{12}:repository\\/[a-zA-Z0-9._\\/-]+(\\/sha256:[a-z0-9]{64})?$)|(^i-([a-z0-9]{8}|[a-z0-9]{17}|\\\\*)$|(^arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_\\.]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?$)|(^arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:codesecurity-integration\\/[a-f0-9-]{36}\\/project-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$))|(^\\/subscriptions\\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\\/resourcegroups\\/[a-z0-9_\\-\\.()]+\\/providers\\/(microsoft\\.compute\\/virtualmachines\\/[a-z0-9_\\-]+|microsoft\\.web\\/sites\\/[a-z0-9_\\-]+|microsoft\\.containerregistry\\/registries\\/[a-z0-9_\\-]+(\\/repositories\\/[a-z0-9_\\-\\/]+\\/images?\\/sha256:[a-f0-9]{64})?)$)")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case resourceId = "resourceId"
+            case resourceType = "resourceType"
+        }
+    }
+
+    public struct ListOnDemandScansResponse: AWSDecodableShape {
+        /// The list of on-demand scans that match the request.
+        public let items: [OnDemandScan]
+        /// A pagination token to use in a subsequent request to retrieve the next page of results. This field is absent when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [OnDemandScan], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListTagsForResourceRequest: AWSEncodableShape {
         /// The Amazon resource number (ARN) of the resource to list tags of.
         public let resourceArn: String
@@ -9264,6 +10134,78 @@ extension Inspector2 {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "nextToken"
             case totals = "totals"
+        }
+    }
+
+    public struct MachineImageDetails: AWSDecodableShape {
+        /// The CPU architecture of the machine image, for example x86_64 or arm64.
+        public let architecture: Architecture?
+        /// The date and time that the machine image was created.
+        public let creationDate: Date?
+        /// Indicates whether the machine image is shared publicly.
+        public let isPublic: Bool?
+        /// The ID of the machine image, for example ami-0abcdef1234567890.
+        public let machineImageId: String
+        /// The name of the machine image.
+        public let name: String?
+        /// The ID of the account that owns the machine image.
+        public let ownerAccountId: String?
+        /// The operating system platform of the machine image.
+        public let platform: String?
+        /// The root device type of the machine image, either ebs or instance-store.
+        public let rootDeviceType: String?
+        /// The ID of the Amazon EC2 instance that the machine image was created from, if available.
+        public let sourceResourceId: String?
+        /// The state of the machine image, for example available, pending, or deregistered.
+        public let state: String?
+        /// The virtualization type of the machine image, either hvm or paravirtual.
+        public let virtualizationType: String?
+
+        @inlinable
+        public init(architecture: Architecture? = nil, creationDate: Date? = nil, isPublic: Bool? = nil, machineImageId: String, name: String? = nil, ownerAccountId: String? = nil, platform: String? = nil, rootDeviceType: String? = nil, sourceResourceId: String? = nil, state: String? = nil, virtualizationType: String? = nil) {
+            self.architecture = architecture
+            self.creationDate = creationDate
+            self.isPublic = isPublic
+            self.machineImageId = machineImageId
+            self.name = name
+            self.ownerAccountId = ownerAccountId
+            self.platform = platform
+            self.rootDeviceType = rootDeviceType
+            self.sourceResourceId = sourceResourceId
+            self.state = state
+            self.virtualizationType = virtualizationType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case architecture = "architecture"
+            case creationDate = "creationDate"
+            case isPublic = "isPublic"
+            case machineImageId = "machineImageId"
+            case name = "name"
+            case ownerAccountId = "ownerAccountId"
+            case platform = "platform"
+            case rootDeviceType = "rootDeviceType"
+            case sourceResourceId = "sourceResourceId"
+            case state = "state"
+            case virtualizationType = "virtualizationType"
+        }
+    }
+
+    public struct MachineImageMetadata: AWSDecodableShape {
+        /// The platform of the machine image.
+        public let platform: MachineImagePlatform?
+        /// The tags associated with the machine image.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(platform: MachineImagePlatform? = nil, tags: [String: String]? = nil) {
+            self.platform = platform
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case platform = "platform"
+            case tags = "tags"
         }
     }
 
@@ -9443,6 +10385,44 @@ extension Inspector2 {
         }
     }
 
+    public struct OnDemandScan: AWSDecodableShape {
+        /// The date and time, in ISO 8601 format, when the on-demand scan completed. This field is absent if the scan has not completed.
+        public let completedAt: Date?
+        /// The ID of the resource that was scanned.
+        public let resourceId: String
+        /// The type of the resource that was scanned.
+        public let resourceType: OnDemandResourceType
+        /// The unique identifier of the on-demand scan.
+        public let scanId: String
+        /// The current status of the on-demand scan.
+        public let scanStatus: OnDemandScanStatus
+        /// The reason associated with the current on-demand scan status.
+        public let scanStatusReason: OnDemandScanStatusReason?
+        /// The date and time, in ISO 8601 format, when the on-demand scan started.
+        public let startedAt: Date
+
+        @inlinable
+        public init(completedAt: Date? = nil, resourceId: String, resourceType: OnDemandResourceType, scanId: String, scanStatus: OnDemandScanStatus, scanStatusReason: OnDemandScanStatusReason? = nil, startedAt: Date) {
+            self.completedAt = completedAt
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+            self.scanId = scanId
+            self.scanStatus = scanStatus
+            self.scanStatusReason = scanStatusReason
+            self.startedAt = startedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case completedAt = "completedAt"
+            case resourceId = "resourceId"
+            case resourceType = "resourceType"
+            case scanId = "scanId"
+            case scanStatus = "scanStatus"
+            case scanStatusReason = "scanStatusReason"
+            case startedAt = "startedAt"
+        }
+    }
+
     public struct OneTimeSchedule: AWSEncodableShape & AWSDecodableShape {
         public init() {}
     }
@@ -9508,8 +10488,14 @@ extension Inspector2 {
         public let filePath: StringFilter?
         /// An object that contains details on the name of the package to filter on.
         public let name: StringFilter?
+        /// An object that contains details on the package URL (purl) qualifier to filter on.
+        public let purlQualifier: PurlQualifierFilter?
         /// An object that contains details on the package release to filter on.
         public let release: StringFilter?
+        /// An object that contains details on the runtime reachability status of the package to filter on. For more information, see Understanding runtime reachability in the Amazon Inspector user guide.
+        public let runtimeReachability: RuntimeReachabilityFilter?
+        /// An object that contains details on the runtime reachability reason of the package to filter on. For more information, see Understanding runtime reachability in the Amazon Inspector user guide.
+        public let runtimeReachabilityReason: RuntimeReachabilityReasonFilter?
         /// An object that describes the details of a string filter.
         public let sourceLambdaLayerArn: StringFilter?
         /// An object that contains details on the source layer hash to filter on.
@@ -9518,12 +10504,15 @@ extension Inspector2 {
         public let version: StringFilter?
 
         @inlinable
-        public init(architecture: StringFilter? = nil, epoch: NumberFilter? = nil, filePath: StringFilter? = nil, name: StringFilter? = nil, release: StringFilter? = nil, sourceLambdaLayerArn: StringFilter? = nil, sourceLayerHash: StringFilter? = nil, version: StringFilter? = nil) {
+        public init(architecture: StringFilter? = nil, epoch: NumberFilter? = nil, filePath: StringFilter? = nil, name: StringFilter? = nil, purlQualifier: PurlQualifierFilter? = nil, release: StringFilter? = nil, runtimeReachability: RuntimeReachabilityFilter? = nil, runtimeReachabilityReason: RuntimeReachabilityReasonFilter? = nil, sourceLambdaLayerArn: StringFilter? = nil, sourceLayerHash: StringFilter? = nil, version: StringFilter? = nil) {
             self.architecture = architecture
             self.epoch = epoch
             self.filePath = filePath
             self.name = name
+            self.purlQualifier = purlQualifier
             self.release = release
+            self.runtimeReachability = runtimeReachability
+            self.runtimeReachabilityReason = runtimeReachabilityReason
             self.sourceLambdaLayerArn = sourceLambdaLayerArn
             self.sourceLayerHash = sourceLayerHash
             self.version = version
@@ -9533,6 +10522,7 @@ extension Inspector2 {
             try self.architecture?.validate(name: "\(name).architecture")
             try self.filePath?.validate(name: "\(name).filePath")
             try self.name?.validate(name: "\(name).name")
+            try self.purlQualifier?.validate(name: "\(name).purlQualifier")
             try self.release?.validate(name: "\(name).release")
             try self.sourceLambdaLayerArn?.validate(name: "\(name).sourceLambdaLayerArn")
             try self.sourceLayerHash?.validate(name: "\(name).sourceLayerHash")
@@ -9544,7 +10534,10 @@ extension Inspector2 {
             case epoch = "epoch"
             case filePath = "filePath"
             case name = "name"
+            case purlQualifier = "purlQualifier"
             case release = "release"
+            case runtimeReachability = "runtimeReachability"
+            case runtimeReachabilityReason = "runtimeReachabilityReason"
             case sourceLambdaLayerArn = "sourceLambdaLayerArn"
             case sourceLayerHash = "sourceLayerHash"
             case version = "version"
@@ -9757,6 +10750,32 @@ extension Inspector2 {
         }
     }
 
+    public struct PurlQualifierFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The operator to use when comparing values in the filter.
+        public let comparison: MapComparison
+        /// The package URL (purl) qualifier key to filter on.
+        public let key: PurlQualifierKey
+        /// The package URL (purl) qualifier value to filter on.
+        public let value: String?
+
+        @inlinable
+        public init(comparison: MapComparison, key: PurlQualifierKey, value: String? = nil) {
+            self.comparison = comparison
+            self.key = key
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 256)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case comparison = "comparison"
+            case key = "key"
+            case value = "value"
+        }
+    }
+
     public struct Recommendation: AWSDecodableShape {
         /// The recommended course of action to remediate the finding.
         public let text: String?
@@ -9830,9 +10849,9 @@ extension Inspector2 {
         public let cloudOrgId: String?
         /// The cloud infrastructure partition associated with this repository aggregation. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartition: String?
-        /// The cloud service provider associated with this repository aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud service provider associated with this repository aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProvider: Provider?
-        /// The cloud Region associated with this repository aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud Region associated with this repository aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegion: String?
         /// The name of the repository associated with the findings.
         public let repository: String
@@ -9894,11 +10913,11 @@ extension Inspector2 {
         public let id: String
         /// The partition of the resource.
         public let partition: String?
-        /// The cloud provider of the resource.
+        /// The cloud provider of the resource. Valid values:    AWS – Amazon Web Services resources.    AZURE – Microsoft Azure resources.    GCP – Google Cloud Platform (GCP) resources.
         public let provider: Provider?
-        /// The cloud provider account ID of the resource.
+        /// The cloud provider account ID of the resource. The value format depends on the cloud provider:   An Amazon Web Services account ID.   An Azure subscription ID.   A Google Cloud Platform (GCP) project ID, such as my-project.
         public let providerAccountId: String?
-        /// The cloud provider organization ID of the resource.
+        /// The cloud provider organization ID of the resource. The value format depends on the cloud provider:   An Amazon Web Services Organizations organization ID.   An Azure tenant ID.   A numeric Google Cloud Platform (GCP) organization ID.
         public let providerOrgId: String?
         /// The Amazon Web Services Region the impacted resource is located in.
         public let region: String?
@@ -9944,18 +10963,21 @@ extension Inspector2 {
         public let codeRepository: CodeRepositoryDetails?
         /// An object that contains details about a container image involved in the finding.
         public let image: Image?
+        /// An object that contains details about the Amazon Machine Image (AMI) involved in the finding.
+        public let machineImage: MachineImageDetails?
         /// An object that contains details about a serverless function involved in the finding.
         public let serverlessFunction: ServerlessFunction?
         /// An object that contains details about a VM instance involved in the finding.
         public let vm: Vm?
 
         @inlinable
-        public init(awsEc2Instance: AwsEc2InstanceDetails? = nil, awsEcrContainerImage: AwsEcrContainerImageDetails? = nil, awsLambdaFunction: AwsLambdaFunctionDetails? = nil, codeRepository: CodeRepositoryDetails? = nil, image: Image? = nil, serverlessFunction: ServerlessFunction? = nil, vm: Vm? = nil) {
+        public init(awsEc2Instance: AwsEc2InstanceDetails? = nil, awsEcrContainerImage: AwsEcrContainerImageDetails? = nil, awsLambdaFunction: AwsLambdaFunctionDetails? = nil, codeRepository: CodeRepositoryDetails? = nil, image: Image? = nil, machineImage: MachineImageDetails? = nil, serverlessFunction: ServerlessFunction? = nil, vm: Vm? = nil) {
             self.awsEc2Instance = awsEc2Instance
             self.awsEcrContainerImage = awsEcrContainerImage
             self.awsLambdaFunction = awsLambdaFunction
             self.codeRepository = codeRepository
             self.image = image
+            self.machineImage = machineImage
             self.serverlessFunction = serverlessFunction
             self.vm = vm
         }
@@ -9966,6 +10988,7 @@ extension Inspector2 {
             case awsLambdaFunction = "awsLambdaFunction"
             case codeRepository = "codeRepository"
             case image = "image"
+            case machineImage = "machineImage"
             case serverlessFunction = "serverlessFunction"
             case vm = "vm"
         }
@@ -9980,13 +11003,13 @@ extension Inspector2 {
         public let cloudContainerRegistryName: [ResourceStringFilter]?
         /// The cloud container repository names used as resource filter criteria.
         public let cloudContainerRepositoryName: [ResourceStringFilter]?
-        /// The cloud providers used as resource filter criteria.
+        /// The cloud providers used as resource filter criteria. Valid values:    AWS – Amazon Web Services resources.    AZURE – Microsoft Azure resources.    GCP – Google Cloud Platform (GCP) resources.
         public let cloudProvider: [ResourceStringFilter]?
-        /// The cloud provider account IDs used as resource filter criteria.
+        /// The cloud provider account IDs used as resource filter criteria. The value format depends on the cloud provider:   An Amazon Web Services account ID.   An Azure subscription ID.   A Google Cloud Platform (GCP) project ID.
         public let cloudProviderAccountId: [ResourceStringFilter]?
-        /// The cloud provider organization IDs used as resource filter criteria.
+        /// The cloud provider organization IDs used as resource filter criteria. The value format depends on the cloud provider:   An Amazon Web Services Organizations organization ID.   An Azure tenant ID.   A Google Cloud Platform (GCP) organization ID.
         public let cloudProviderOrgId: [ResourceStringFilter]?
-        /// The cloud provider regions used as resource filter criteria.
+        /// The cloud provider regions used as resource filter criteria. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudProviderRegion: [ResourceStringFilter]?
         /// The cloud serverless function names used as resource filter criteria.
         public let cloudServerlessFunctionName: [ResourceStringFilter]?
@@ -10008,7 +11031,7 @@ extension Inspector2 {
         public let lambdaFunctionTags: [ResourceMapFilter]?
         /// The resource IDs used as resource filter criteria.
         public let resourceId: [ResourceStringFilter]?
-        /// The resource types used as resource filter criteria.
+        /// The resource types used as resource filter criteria. Valid values:   Amazon Web Services – AWS_EC2_INSTANCE, AWS_ECR_CONTAINER_IMAGE, AWS_LAMBDA_FUNCTION, or MACHINE_IMAGE.   Microsoft Azure – Microsoft.Compute/virtualMachines, Microsoft.ContainerRegistry/registry/containerImage, or Microsoft.Web/sites.   Google Cloud Platform (GCP) – compute.googleapis.com/Instance, cloudfunctions.googleapis.com/Function, or artifactregistry.googleapis.com/DockerImage.
         public let resourceType: [ResourceStringFilter]?
 
         @inlinable
@@ -10199,13 +11222,15 @@ extension Inspector2 {
         public let ecrRepository: EcrRepositoryMetadata?
         /// An object that contains metadata details for an Amazon Web Services Lambda function.
         public let lambdaFunction: LambdaFunctionMetadata?
+        /// The machine image metadata associated with a covered resource.
+        public let machineImage: MachineImageMetadata?
         /// The serverless function metadata associated with a covered resource.
         public let serverlessFunction: ServerlessFunctionMetadata?
         /// The VM instance metadata associated with a covered resource.
         public let vmInstance: VmInstanceMetadata?
 
         @inlinable
-        public init(codeRepository: CodeRepositoryMetadata? = nil, containerImage: ContainerImageMetadata? = nil, containerRegistry: ContainerRegistryMetadata? = nil, containerRepository: ContainerRepositoryMetadata? = nil, ec2: Ec2Metadata? = nil, ecrImage: EcrContainerImageMetadata? = nil, ecrRepository: EcrRepositoryMetadata? = nil, lambdaFunction: LambdaFunctionMetadata? = nil, serverlessFunction: ServerlessFunctionMetadata? = nil, vmInstance: VmInstanceMetadata? = nil) {
+        public init(codeRepository: CodeRepositoryMetadata? = nil, containerImage: ContainerImageMetadata? = nil, containerRegistry: ContainerRegistryMetadata? = nil, containerRepository: ContainerRepositoryMetadata? = nil, ec2: Ec2Metadata? = nil, ecrImage: EcrContainerImageMetadata? = nil, ecrRepository: EcrRepositoryMetadata? = nil, lambdaFunction: LambdaFunctionMetadata? = nil, machineImage: MachineImageMetadata? = nil, serverlessFunction: ServerlessFunctionMetadata? = nil, vmInstance: VmInstanceMetadata? = nil) {
             self.codeRepository = codeRepository
             self.containerImage = containerImage
             self.containerRegistry = containerRegistry
@@ -10214,6 +11239,7 @@ extension Inspector2 {
             self.ecrImage = ecrImage
             self.ecrRepository = ecrRepository
             self.lambdaFunction = lambdaFunction
+            self.machineImage = machineImage
             self.serverlessFunction = serverlessFunction
             self.vmInstance = vmInstance
         }
@@ -10227,12 +11253,14 @@ extension Inspector2 {
             case ecrImage = "ecrImage"
             case ecrRepository = "ecrRepository"
             case lambdaFunction = "lambdaFunction"
+            case machineImage = "machineImage"
             case serverlessFunction = "serverlessFunction"
             case vmInstance = "vmInstance"
         }
     }
 
     public struct ResourceState: AWSDecodableShape {
+        public let ami: State?
         public let codeRepository: State?
         /// An object detailing the state of Amazon Inspector scanning for Amazon EC2 resources.
         public let ec2: State
@@ -10244,7 +11272,8 @@ extension Inspector2 {
         public let lambdaCode: State?
 
         @inlinable
-        public init(codeRepository: State? = nil, ec2: State, ecr: State, lambda: State? = nil, lambdaCode: State? = nil) {
+        public init(ami: State? = nil, codeRepository: State? = nil, ec2: State, ecr: State, lambda: State? = nil, lambdaCode: State? = nil) {
+            self.ami = ami
             self.codeRepository = codeRepository
             self.ec2 = ec2
             self.ecr = ecr
@@ -10253,6 +11282,7 @@ extension Inspector2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case ami = "ami"
             case codeRepository = "codeRepository"
             case ec2 = "ec2"
             case ecr = "ecr"
@@ -10262,6 +11292,8 @@ extension Inspector2 {
     }
 
     public struct ResourceStatus: AWSDecodableShape {
+        /// The status of Amazon Machine Image (AMI) scanning for the account.
+        public let ami: Status?
         /// The status of Amazon Inspector scanning for code repositories.
         public let codeRepository: Status?
         /// The status of Amazon Inspector scanning for Amazon EC2 resources.
@@ -10274,7 +11306,8 @@ extension Inspector2 {
         public let lambdaCode: Status?
 
         @inlinable
-        public init(codeRepository: Status? = nil, ec2: Status, ecr: Status, lambda: Status? = nil, lambdaCode: Status? = nil) {
+        public init(ami: Status? = nil, codeRepository: Status? = nil, ec2: Status, ecr: Status, lambda: Status? = nil, lambdaCode: Status? = nil) {
+            self.ami = ami
             self.codeRepository = codeRepository
             self.ec2 = ec2
             self.ecr = ecr
@@ -10283,6 +11316,7 @@ extension Inspector2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case ami = "ami"
             case codeRepository = "codeRepository"
             case ec2 = "ec2"
             case ecr = "ecr"
@@ -10314,8 +11348,44 @@ extension Inspector2 {
         }
     }
 
+    public struct RuntimeReachabilityFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The operator to use when comparing values in the filter.
+        public let comparison: RuntimeReachabilityComparison
+        /// The runtime reachability status to filter on.
+        public let value: RuntimeReachability
+
+        @inlinable
+        public init(comparison: RuntimeReachabilityComparison, value: RuntimeReachability) {
+            self.comparison = comparison
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case comparison = "comparison"
+            case value = "value"
+        }
+    }
+
+    public struct RuntimeReachabilityReasonFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The operator to use when comparing values in the filter.
+        public let comparison: RuntimeReachabilityComparison
+        /// The runtime reachability reason to filter on.
+        public let value: RuntimeReachabilityReason
+
+        @inlinable
+        public init(comparison: RuntimeReachabilityComparison, value: RuntimeReachabilityReason) {
+            self.comparison = comparison
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case comparison = "comparison"
+            case value = "value"
+        }
+    }
+
     public struct ScanStatus: AWSDecodableShape {
-        /// The scan status. Possible return values and descriptions are:   ACCESS_DENIED - Resource access policy restricting Amazon Inspector access. Please update the IAM policy.  ACCESS_DENIED_TO_ENCRYPTION_KEY - The KMS key policy doesn't allow Amazon Inspector access. Update the key policy.  DEEP_INSPECTION_COLLECTION_TIME_LIMIT_EXCEEDED - Amazon Inspector failed to extract the package inventory because the package collection time exceeding the maximum threshold of 15 minutes.  DEEP_INSPECTION_DAILY_SSM_INVENTORY_LIMIT_EXCEEDED - The SSM agent couldn't send inventory to Amazon Inspector because the SSM quota for Inventory data collected per instance per day has already been reached for this instance.  DEEP_INSPECTION_NO_INVENTORY - The Amazon Inspector plugin hasn't yet been able to collect an inventory of packages for this instance. This is usually the result of a pending scan, however, if this status persists after 6 hours, use SSM to ensure that the required Amazon Inspector associations exist and are running for the instance.  DEEP_INSPECTION_PACKAGE_COLLECTION_LIMIT_EXCEEDED - The instance has exceeded the 5000 package limit for Amazon Inspector Deep inspection. To resume Deep inspection for this instance you can try to adjust the custom paths associated with the account.  EC2_INSTANCE_STOPPED - This EC2 instance is in a stopped state, therefore, Amazon Inspector will pause scanning. The existing findings will continue to exist until the instance is terminated. Once the instance is re-started, Inspector will automatically start scanning the instance again. Please note that you will not be charged for this instance while it's in a stopped state.  EXCLUDED_BY_TAG - This resource was not scanned because it has been excluded by a tag.  IMAGE_SIZE_EXCEEDED - Reserved for future use.  INTEGRATION_CONNNECTION_LOST - Amazon Inspector couldn't communicate with the source code management platform.  INTERNAL_ERROR - Amazon Inspector has encountered an internal error for this resource. Amazon Inspector service will automatically resolve the issue and resume the scanning. No action required from the user.  NO_INVENTORY - Amazon Inspector couldn't find software application inventory to scan for vulnerabilities. This might be caused due to required Amazon Inspector associations being deleted or failing to run on your resource. Please verify the status of InspectorInventoryCollection-do-not-delete association in the SSM console for the resource. Additionally, you can verify the instance's inventory in the SSM Fleet Manager console.  NO_RESOURCES_FOUND - Reserved for future use.  NO_SCAN_CONFIGURATION_ASSOCIATED - The code repository resource doesn't have an associated scan configuration.  PENDING_DISABLE - This resource is pending cleanup during disablement. The customer will not be billed while a resource is in the pending disable status.  PENDING_INITIAL_SCAN - This resource has been identified for scanning, results will be available soon.  RESOURCE_TERMINATED - This resource has been terminated. The findings and coverage associated with this resource are in the process of being cleaned up.  SCAN_ELIGIBILITY_EXPIRED - The configured scan duration has lapsed for this image.  SCAN_FREQUENCY_MANUAL - This image will not be covered by Amazon Inspector due to the repository scan frequency configuration.  SCAN_FREQUENCY_SCAN_ON_PUSH - This image will be scanned one time and will not new findings because of the scan frequency configuration.  SCAN_IN_PROGRESS - The resource is currently being scanned.  STALE_INVENTORY - Amazon Inspector wasn't able to collect an updated software application inventory in the last 7 days. Please confirm the required Amazon Inspector associations still exist and you can still see an updated inventory in the SSM console.  SUCCESSFUL - The scan was successful.  UNMANAGED_EC2_INSTANCE - The EC2 instance is not managed by SSM, please use the following SSM automation to remediate the issue: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshoot-managed-instance.html. Once the instance becomes managed by SSM, Inspector will automatically begin scanning this instance.   UNSUPPORTED_CODE_ARTIFACTS  - The function was not scanned because it has an unsupported code artifacts.  UNSUPPORTED_CONFIG_FILE - Reserved for future use.  UNSUPPORTED_LANGUAGE - The scan was unsuccessful because the repository contains files in an unsupported programming language.  UNSUPPORTED_MEDIA_TYPE - The ECR image has an unsupported media type.  UNSUPPORTED_OS - Amazon Inspector does not support this OS, architecture, or image manifest type at this time. To see a complete list of supported operating systems see: https://docs.aws.amazon.com/inspector/latest/user/supported.html.  UNSUPPORTED_RUNTIME - The function was not scanned because it has an unsupported runtime. To see a complete list of supported runtimes see: https://docs.aws.amazon.com/inspector/latest/user/supported.html.  IMAGE_ARCHIVED - This image has been archived in Amazon ECR and is no longer available for scanning in Amazon Inspector.
+        /// The scan status. Possible return values and descriptions are:   ACCESS_DENIED - Resource access policy restricting Amazon Inspector access. Please update the IAM policy.  ACCESS_DENIED_TO_ENCRYPTION_KEY - The KMS key policy doesn't allow Amazon Inspector access. Update the key policy.  DEEP_INSPECTION_COLLECTION_TIME_LIMIT_EXCEEDED - Amazon Inspector failed to extract the package inventory because the package collection time exceeding the maximum threshold of 15 minutes.  DEEP_INSPECTION_DAILY_SSM_INVENTORY_LIMIT_EXCEEDED - The SSM agent couldn't send inventory to Amazon Inspector because the SSM quota for Inventory data collected per instance per day has already been reached for this instance.  DEEP_INSPECTION_NO_INVENTORY - The Amazon Inspector plugin hasn't yet been able to collect an inventory of packages for this instance. This is usually the result of a pending scan, however, if this status persists after 6 hours, use SSM to ensure that the required Amazon Inspector associations exist and are running for the instance.  DEEP_INSPECTION_PACKAGE_COLLECTION_LIMIT_EXCEEDED - The instance has exceeded the 5000 package limit for Amazon Inspector Deep inspection. To resume Deep inspection for this instance you can try to adjust the custom paths associated with the account.  EC2_INSTANCE_STOPPED - This EC2 instance is in a stopped state, therefore, Amazon Inspector will pause scanning. The existing findings will continue to exist until the instance is terminated. Once the instance is re-started, Inspector will automatically start scanning the instance again. Please note that you will not be charged for this instance while it's in a stopped state.  EXCLUDED_BY_TAG - This resource was not scanned because it has been excluded by a tag.  IMAGE_SIZE_EXCEEDED - Reserved for future use.  INTEGRATION_CONNNECTION_LOST - Amazon Inspector couldn't communicate with the source code management platform.  INTERNAL_ERROR - Amazon Inspector has encountered an internal error for this resource. Amazon Inspector service will automatically resolve the issue and resume the scanning. No action required from the user.  INVALID_ARTIFACT - Amazon Inspector couldn't scan this resource because its artifact is malformed and couldn't be safely extracted.  NO_INVENTORY - Amazon Inspector couldn't find software application inventory to scan for vulnerabilities. This might be caused due to required Amazon Inspector associations being deleted or failing to run on your resource. Please verify the status of InspectorInventoryCollection-do-not-delete association in the SSM console for the resource. Additionally, you can verify the instance's inventory in the SSM Fleet Manager console.  NO_RESOURCES_FOUND - Reserved for future use.  NO_SCAN_CONFIGURATION_ASSOCIATED - The code repository resource doesn't have an associated scan configuration.  PENDING_DISABLE - This resource is pending cleanup during disablement. The customer will not be billed while a resource is in the pending disable status.  PENDING_INITIAL_SCAN - This resource has been identified for scanning, results will be available soon.  RESOURCE_TERMINATED - This resource has been terminated. The findings and coverage associated with this resource are in the process of being cleaned up.  SCAN_ELIGIBILITY_EXPIRED - The configured scan duration has lapsed for this image.  SCAN_FREQUENCY_MANUAL - This image will not be covered by Amazon Inspector due to the repository scan frequency configuration.  SCAN_FREQUENCY_SCAN_ON_PUSH - This image will be scanned one time and will not new findings because of the scan frequency configuration.  SCAN_IN_PROGRESS - The resource is currently being scanned.  STALE_INVENTORY - Amazon Inspector wasn't able to collect an updated software application inventory in the last 7 days. Please confirm the required Amazon Inspector associations still exist and you can still see an updated inventory in the SSM console.  SUCCESSFUL - The scan was successful.  UNMANAGED_EC2_INSTANCE - The EC2 instance is not managed by SSM, please use the following SSM automation to remediate the issue: https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshoot-managed-instance.html. Once the instance becomes managed by SSM, Inspector will automatically begin scanning this instance.   UNSUPPORTED_CODE_ARTIFACTS  - The function was not scanned because it has an unsupported code artifacts.  UNSUPPORTED_CONFIG_FILE - Reserved for future use.  UNSUPPORTED_LANGUAGE - The scan was unsuccessful because the repository contains files in an unsupported programming language.  UNSUPPORTED_MEDIA_TYPE - The ECR image has an unsupported media type.  UNSUPPORTED_OS - Amazon Inspector does not support this OS, architecture, or image manifest type at this time. To see a complete list of supported operating systems see: https://docs.aws.amazon.com/inspector/latest/user/supported.html.  UNSUPPORTED_RUNTIME - The function was not scanned because it has an unsupported runtime. To see a complete list of supported runtimes see: https://docs.aws.amazon.com/inspector/latest/user/supported.html.  IMAGE_ARCHIVED - This image has been archived in Amazon ECR and is no longer available for scanning in Amazon Inspector.
         public let reason: ScanStatusReason
         /// The status code of the scan.
         public let statusCode: ScanStatusCode
@@ -10359,7 +11429,7 @@ extension Inspector2 {
     }
 
     public struct ScopeConfigurationInput: AWSEncodableShape {
-        /// The type of scope. Valid values are TENANT, which scans all resources in the Azure tenant, and SUBSCRIPTION, which scans only the resources in the specified Azure subscriptions.
+        /// The type of scope: TENANT, which scans all resources in the Azure tenant, or SUBSCRIPTION, which scans only the resources in the specified Azure subscriptions.
         public let scopeType: ScopeType
         /// The list of scope values. For subscription-level scope, these are Azure subscription IDs.
         public let scopeValues: [String]?
@@ -10590,9 +11660,9 @@ extension Inspector2 {
         public let cloudOrgIds: [StringFilter]?
         /// The cloud partitions to aggregate findings for. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartitions: [StringFilter]?
-        /// The cloud providers to aggregate findings for. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud providers to aggregate findings for. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProviders: [StringFilter]?
-        /// The cloud regions to aggregate findings for. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud regions to aggregate findings for. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegions: [StringFilter]?
         /// The function names to aggregate findings for.
         public let functionNames: [StringFilter]?
@@ -10694,9 +11764,9 @@ extension Inspector2 {
         public let cloudOrgId: String?
         /// The cloud infrastructure partition associated with this serverless function aggregation. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartition: String?
-        /// The cloud service provider associated with this serverless function aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud service provider associated with this serverless function aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProvider: Provider?
-        /// The cloud Region associated with this serverless function aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud Region associated with this serverless function aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegion: String?
         /// The number of active findings with an exploit available for the serverless function.
         public let exploitAvailableActiveFindingsCount: Int64?
@@ -10796,22 +11866,34 @@ extension Inspector2 {
         public let critical: Int64?
         /// The total count of high severity findings.
         public let high: Int64?
+        /// The total count of informational severity findings.
+        public let informational: Int64?
+        /// The total count of low severity findings.
+        public let low: Int64?
         /// The total count of medium severity findings.
         public let medium: Int64?
+        /// The total count of untriaged findings.
+        public let untriaged: Int64?
 
         @inlinable
-        public init(all: Int64? = nil, critical: Int64? = nil, high: Int64? = nil, medium: Int64? = nil) {
+        public init(all: Int64? = nil, critical: Int64? = nil, high: Int64? = nil, informational: Int64? = nil, low: Int64? = nil, medium: Int64? = nil, untriaged: Int64? = nil) {
             self.all = all
             self.critical = critical
             self.high = high
+            self.informational = informational
+            self.low = low
             self.medium = medium
+            self.untriaged = untriaged
         }
 
         private enum CodingKeys: String, CodingKey {
             case all = "all"
             case critical = "critical"
             case high = "high"
+            case informational = "informational"
+            case low = "low"
             case medium = "medium"
+            case untriaged = "untriaged"
         }
     }
 
@@ -10918,6 +12000,48 @@ extension Inspector2 {
         private enum CodingKeys: String, CodingKey {
             case scanId = "scanId"
             case status = "status"
+        }
+    }
+
+    public struct StartOnDemandScanRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        public let clientToken: String?
+        /// The ID of the resource to scan on demand.
+        public let resourceId: String
+        /// The type of the resource to scan on demand.
+        public let resourceType: OnDemandResourceType
+
+        @inlinable
+        public init(clientToken: String? = StartOnDemandScanRequest.idempotencyToken(), resourceId: String, resourceType: OnDemandResourceType) {
+            self.clientToken = clientToken
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceId, name: "resourceId", parent: name, max: 1024)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, min: 10)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "(^arn:.*:ecr:.*:\\d{12}:repository\\/[a-zA-Z0-9._\\/-]+(\\/sha256:[a-z0-9]{64})?$)|(^i-([a-z0-9]{8}|[a-z0-9]{17}|\\\\*)$|(^arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_\\.]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?$)|(^arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:codesecurity-integration\\/[a-f0-9-]{36}\\/project-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$))|(^\\/subscriptions\\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\\/resourcegroups\\/[a-z0-9_\\-\\.()]+\\/providers\\/(microsoft\\.compute\\/virtualmachines\\/[a-z0-9_\\-]+|microsoft\\.web\\/sites\\/[a-z0-9_\\-]+|microsoft\\.containerregistry\\/registries\\/[a-z0-9_\\-]+(\\/repositories\\/[a-z0-9_\\-\\/]+\\/images?\\/sha256:[a-f0-9]{64})?)$)")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case resourceId = "resourceId"
+            case resourceType = "resourceType"
+        }
+    }
+
+    public struct StartOnDemandScanResponse: AWSDecodableShape {
+        /// The unique identifier assigned to the on-demand scan that was started.
+        public let scanId: String
+
+        @inlinable
+        public init(scanId: String) {
+            self.scanId = scanId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scanId = "scanId"
         }
     }
 
@@ -11295,7 +12419,7 @@ extension Inspector2 {
     public struct TitleAggregation: AWSEncodableShape {
         /// The type of finding to aggregate on.
         public let findingType: AggregationFindingType?
-        /// The resource type to aggregate on.
+        /// The resource type to aggregate on. For Google Cloud Platform (GCP) resources, the resource type is compute.googleapis.com/Instance, cloudfunctions.googleapis.com/Function, or artifactregistry.googleapis.com/DockerImage.
         public let resourceType: AggregationResourceType?
         /// The value to sort results by.
         public let sortBy: TitleSortBy?
@@ -11568,18 +12692,21 @@ extension Inspector2 {
     }
 
     public struct UpdateConfigurationInheritance: AWSEncodableShape {
+        public let amiConfiguration: InheritanceMode?
         /// The inheritance mode for Amazon EC2 scan configuration. Set to INHERIT_FROM_ADMIN to reset the member account's Amazon EC2 scan configuration to inherit from the delegated administrator. If omitted, the member account's existing Amazon EC2 scan configuration is not changed.
         public let ec2Configuration: InheritanceMode?
         /// The inheritance mode for Amazon ECR scan configuration. Set to INHERIT_FROM_ADMIN to reset the member account's Amazon ECR scan configuration to inherit from the delegated administrator. If omitted, the member account's existing Amazon ECR scan configuration is not changed.
         public let ecrConfiguration: InheritanceMode?
 
         @inlinable
-        public init(ec2Configuration: InheritanceMode? = nil, ecrConfiguration: InheritanceMode? = nil) {
+        public init(amiConfiguration: InheritanceMode? = nil, ec2Configuration: InheritanceMode? = nil, ecrConfiguration: InheritanceMode? = nil) {
+            self.amiConfiguration = amiConfiguration
             self.ec2Configuration = ec2Configuration
             self.ecrConfiguration = ecrConfiguration
         }
 
         private enum CodingKeys: String, CodingKey {
+            case amiConfiguration = "amiConfiguration"
             case ec2Configuration = "ec2Configuration"
             case ecrConfiguration = "ecrConfiguration"
         }
@@ -11588,6 +12715,8 @@ extension Inspector2 {
     public struct UpdateConfigurationRequest: AWSEncodableShape {
         /// The 12-digit Amazon Web Services account ID of the member account whose scan configuration you want to update. When specified, you must be the delegated administrator for this member account. If not specified, the operation updates your own configuration and propagates changes to any member accounts that have not been individually configured.
         public let accountId: String?
+        /// The Amazon Machine Image (AMI) scan configuration to apply to the account.
+        public let amiConfiguration: AmiConfiguration?
         /// Specifies how the Amazon EC2 automated scan will be updated for your environment.
         public let ec2Configuration: Ec2Configuration?
         /// Specifies how the ECR automated re-scan will be updated for your environment.
@@ -11596,8 +12725,9 @@ extension Inspector2 {
         public let updateConfigurationInheritance: UpdateConfigurationInheritance?
 
         @inlinable
-        public init(accountId: String? = nil, ec2Configuration: Ec2Configuration? = nil, ecrConfiguration: EcrConfiguration? = nil, updateConfigurationInheritance: UpdateConfigurationInheritance? = nil) {
+        public init(accountId: String? = nil, amiConfiguration: AmiConfiguration? = nil, ec2Configuration: Ec2Configuration? = nil, ecrConfiguration: EcrConfiguration? = nil, updateConfigurationInheritance: UpdateConfigurationInheritance? = nil) {
             self.accountId = accountId
+            self.amiConfiguration = amiConfiguration
             self.ec2Configuration = ec2Configuration
             self.ecrConfiguration = ecrConfiguration
             self.updateConfigurationInheritance = updateConfigurationInheritance
@@ -11607,10 +12737,12 @@ extension Inspector2 {
             try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
             try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
+            try self.amiConfiguration?.validate(name: "\(name).amiConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
             case accountId = "accountId"
+            case amiConfiguration = "amiConfiguration"
             case ec2Configuration = "ec2Configuration"
             case ecrConfiguration = "ecrConfiguration"
             case updateConfigurationInheritance = "updateConfigurationInheritance"
@@ -11837,16 +12969,19 @@ extension Inspector2 {
         }
     }
 
-    public struct UpdateGitHubIntegrationDetail: AWSEncodableShape {
-        /// The authorization code received from GitHub to update the integration.
+    public struct UpdateGitHubEnterpriseServerAppInstallationDetail: AWSEncodableShape {
+        /// The authorization code received from GitHub Enterprise Server.
         public let code: String
         /// The installation ID of the GitHub App associated with the integration.
         public let installationId: String
+        /// The PKCE state token used to validate the authorization request.
+        public let stateToken: String?
 
         @inlinable
-        public init(code: String, installationId: String) {
+        public init(code: String, installationId: String, stateToken: String? = nil) {
             self.code = code
             self.installationId = installationId
+            self.stateToken = stateToken
         }
 
         public func validate(name: String) throws {
@@ -11854,30 +12989,73 @@ extension Inspector2 {
             try self.validate(self.code, name: "code", parent: name, min: 1)
             try self.validate(self.installationId, name: "installationId", parent: name, max: 1024)
             try self.validate(self.installationId, name: "installationId", parent: name, min: 1)
+            try self.validate(self.stateToken, name: "stateToken", parent: name, max: 1024)
+            try self.validate(self.stateToken, name: "stateToken", parent: name, min: 1)
+            try self.validate(self.stateToken, name: "stateToken", parent: name, pattern: "^[A-Za-z0-9_-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case code = "code"
             case installationId = "installationId"
+            case stateToken = "stateToken"
+        }
+    }
+
+    public struct UpdateGitHubIntegrationDetail: AWSEncodableShape {
+        /// The authorization code received from GitHub to update the integration.
+        public let code: String
+        /// The installation ID of the GitHub App associated with the integration.
+        public let installationId: String
+        /// The PKCE state token used to validate the authorization request.
+        public let stateToken: String?
+
+        @inlinable
+        public init(code: String, installationId: String, stateToken: String? = nil) {
+            self.code = code
+            self.installationId = installationId
+            self.stateToken = stateToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.code, name: "code", parent: name, max: 1024)
+            try self.validate(self.code, name: "code", parent: name, min: 1)
+            try self.validate(self.installationId, name: "installationId", parent: name, max: 1024)
+            try self.validate(self.installationId, name: "installationId", parent: name, min: 1)
+            try self.validate(self.stateToken, name: "stateToken", parent: name, max: 1024)
+            try self.validate(self.stateToken, name: "stateToken", parent: name, min: 1)
+            try self.validate(self.stateToken, name: "stateToken", parent: name, pattern: "^[A-Za-z0-9_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "code"
+            case installationId = "installationId"
+            case stateToken = "stateToken"
         }
     }
 
     public struct UpdateGitLabSelfManagedIntegrationDetail: AWSEncodableShape {
         /// The authorization code received from the self-managed GitLab instance to update the integration.
         public let authCode: String
+        /// The PKCE state token used to validate the authorization request.
+        public let stateToken: String?
 
         @inlinable
-        public init(authCode: String) {
+        public init(authCode: String, stateToken: String? = nil) {
             self.authCode = authCode
+            self.stateToken = stateToken
         }
 
         public func validate(name: String) throws {
             try self.validate(self.authCode, name: "authCode", parent: name, max: 1024)
             try self.validate(self.authCode, name: "authCode", parent: name, min: 1)
+            try self.validate(self.stateToken, name: "stateToken", parent: name, max: 1024)
+            try self.validate(self.stateToken, name: "stateToken", parent: name, min: 1)
+            try self.validate(self.stateToken, name: "stateToken", parent: name, pattern: "^[A-Za-z0-9_-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case authCode = "authCode"
+            case stateToken = "stateToken"
         }
     }
 
@@ -11937,7 +13115,7 @@ extension Inspector2 {
     }
 
     public struct Usage: AWSDecodableShape {
-        /// The cloud provider associated with the usage information.
+        /// The cloud provider associated with the usage information. Valid values:    AWS – Amazon Web Services resources.    AZURE – Microsoft Azure resources.    GCP – Google Cloud Platform (GCP) resources.
         public let cloudProvider: CloudProvider?
         /// The currency type used when calculating usage data.
         public let currency: Currency?
@@ -11945,7 +13123,7 @@ extension Inspector2 {
         public let estimatedMonthlyCost: Double?
         /// The total of usage.
         public let total: Double?
-        /// The type scan.
+        /// The type of scan. Valid values:   Amazon Web Services – EC2_INSTANCE_HOURS, EC2_AGENTLESS_INSTANCE_HOURS, EC2_AMI_HOURS, EC2_AMI_ONE_SHOT_SCAN, ECR_INITIAL_SCAN, ECR_RESCAN, LAMBDA_FUNCTION_HOURS, LAMBDA_FUNCTION_CODE_HOURS, CODE_REPOSITORY_SAST, CODE_REPOSITORY_IAC, or CODE_REPOSITORY_SCA.   Microsoft Azure – AZURE_VM_AGENT_BASED_INSTANCE_HOURS, AZURE_CONTAINER_IMAGE_INITIAL_SCAN, AZURE_CONTAINER_IMAGE_RESCAN, or AZURE_SERVERLESS_FUNCTION_HOURS.   Google Cloud Platform (GCP) – GCP_VM_AGENT_BASED_INSTANCE_HOURS, GCP_CONTAINER_IMAGE_INITIAL_SCAN, GCP_CONTAINER_IMAGE_RESCAN, or GCP_CLOUD_RUN_HOURS (Cloud Run functions).
         public let type: UsageType?
 
         @inlinable
@@ -12110,9 +13288,9 @@ extension Inspector2 {
         public let cloudOrgIds: [StringFilter]?
         /// The cloud partitions to aggregate findings for. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartitions: [StringFilter]?
-        /// The cloud providers to aggregate findings for. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud providers to aggregate findings for. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProviders: [StringFilter]?
-        /// The cloud regions to aggregate findings for. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud regions to aggregate findings for. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegions: [StringFilter]?
         /// The instance tags to aggregate findings for.
         public let instanceTags: [MapFilter]?
@@ -12214,9 +13392,9 @@ extension Inspector2 {
         public let cloudOrgId: String?
         /// The cloud infrastructure partition associated with this VM instance aggregation. Valid values:    aws – Amazon Web Services commercial Regions.    aws-cn – Amazon Web Services China Regions.    aws-us-gov – Amazon Web Services GovCloud (US) Regions.    AzureCloud – Azure commercial Regions.
         public let cloudPartition: String?
-        /// The cloud service provider associated with this VM instance aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.
+        /// The cloud service provider associated with this VM instance aggregation. Valid values:    AWS – Findings from Amazon Web Services resources.    AZURE – Findings from Microsoft Azure resources.    GCP – Findings from Google Cloud Platform (GCP) resources.
         public let cloudProvider: Provider?
-        /// The cloud Region associated with this VM instance aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.
+        /// The cloud Region associated with this VM instance aggregation. The value format depends on the cloud provider:   An Amazon Web Services Region, such as us-east-1.   An Azure region, such as eastus.   A Google Cloud Platform (GCP) location, such as the region us-central1 or the zone us-central1-a.
         public let cloudRegion: String?
         /// The number of active findings with an exploit available for the VM instance.
         public let exploitAvailableActiveFindingsCount: Int64?
@@ -12391,10 +13569,16 @@ extension Inspector2 {
         public let name: String
         /// The package manager of the vulnerable package.
         public let packageManager: PackageManager?
+        /// The package URL (purl) of the vulnerable package.
+        public let purl: String?
         /// The release of the vulnerable package.
         public let release: String?
         /// The code to run in your environment to update packages with a fix available.
         public let remediation: String?
+        /// The runtime reachability status of the vulnerable package. For more information, see Understanding runtime reachability in the Amazon Inspector user guide.
+        public let runtimeReachability: RuntimeReachability?
+        /// The reason for the runtime reachability status of the vulnerable package. For more information, see Understanding runtime reachability in the Amazon Inspector user guide.
+        public let runtimeReachabilityReason: RuntimeReachabilityReason?
         /// The Amazon Resource Number (ARN) of the Amazon Web Services Lambda function affected by a finding.
         public let sourceLambdaLayerArn: String?
         /// The source layer hash of the vulnerable package.
@@ -12403,15 +13587,18 @@ extension Inspector2 {
         public let version: String
 
         @inlinable
-        public init(arch: String? = nil, epoch: Int? = nil, filePath: String? = nil, fixedInVersion: String? = nil, name: String, packageManager: PackageManager? = nil, release: String? = nil, remediation: String? = nil, sourceLambdaLayerArn: String? = nil, sourceLayerHash: String? = nil, version: String) {
+        public init(arch: String? = nil, epoch: Int? = nil, filePath: String? = nil, fixedInVersion: String? = nil, name: String, packageManager: PackageManager? = nil, purl: String? = nil, release: String? = nil, remediation: String? = nil, runtimeReachability: RuntimeReachability? = nil, runtimeReachabilityReason: RuntimeReachabilityReason? = nil, sourceLambdaLayerArn: String? = nil, sourceLayerHash: String? = nil, version: String) {
             self.arch = arch
             self.epoch = epoch
             self.filePath = filePath
             self.fixedInVersion = fixedInVersion
             self.name = name
             self.packageManager = packageManager
+            self.purl = purl
             self.release = release
             self.remediation = remediation
+            self.runtimeReachability = runtimeReachability
+            self.runtimeReachabilityReason = runtimeReachabilityReason
             self.sourceLambdaLayerArn = sourceLambdaLayerArn
             self.sourceLayerHash = sourceLayerHash
             self.version = version
@@ -12424,8 +13611,11 @@ extension Inspector2 {
             case fixedInVersion = "fixedInVersion"
             case name = "name"
             case packageManager = "packageManager"
+            case purl = "purl"
             case release = "release"
             case remediation = "remediation"
+            case runtimeReachability = "runtimeReachability"
+            case runtimeReachabilityReason = "runtimeReachabilityReason"
             case sourceLambdaLayerArn = "sourceLambdaLayerArn"
             case sourceLayerHash = "sourceLayerHash"
             case version = "version"
@@ -12473,60 +13663,6 @@ extension Inspector2 {
             case projectId = "projectId"
         }
     }
-
-    public struct CreateIntegrationDetail: AWSEncodableShape {
-        /// Details specific to creating an integration with a self-managed GitLab instance.
-        public let gitlabSelfManaged: CreateGitLabSelfManagedIntegrationDetail?
-
-        @inlinable
-        public init(gitlabSelfManaged: CreateGitLabSelfManagedIntegrationDetail? = nil) {
-            self.gitlabSelfManaged = gitlabSelfManaged
-        }
-
-        public func validate(name: String) throws {
-            try self.gitlabSelfManaged?.validate(name: "\(name).gitlabSelfManaged")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case gitlabSelfManaged = "gitlabSelfManaged"
-        }
-    }
-
-    public struct ProviderDetailCreate: AWSEncodableShape {
-        /// The Azure-specific details for creating a connector.
-        public let azure: AzureProviderDetailCreate?
-
-        @inlinable
-        public init(azure: AzureProviderDetailCreate? = nil) {
-            self.azure = azure
-        }
-
-        public func validate(name: String) throws {
-            try self.azure?.validate(name: "\(name).azure")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case azure = "azure"
-        }
-    }
-
-    public struct ProviderDetailUpdate: AWSEncodableShape {
-        /// The Azure-specific details for updating a connector.
-        public let azure: AzureProviderDetailUpdate?
-
-        @inlinable
-        public init(azure: AzureProviderDetailUpdate? = nil) {
-            self.azure = azure
-        }
-
-        public func validate(name: String) throws {
-            try self.azure?.validate(name: "\(name).azure")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case azure = "azure"
-        }
-    }
 }
 
 // MARK: - Errors
@@ -12562,7 +13698,7 @@ public struct Inspector2ErrorType: AWSErrorType {
     /// return error code string
     public var errorCode: String { self.error.rawValue }
 
-    /// You do not have sufficient access to perform this action. For Enable, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region.
+    /// You do not have sufficient access to perform this action.  For Enable, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region.
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
     /// One or more tags submitted as part of the request is not valid.
     public static var badRequestException: Self { .init(.badRequestException) }

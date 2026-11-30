@@ -25,6 +25,25 @@ import Foundation
 extension IAMToolbox {
     // MARK: Enums
 
+    public enum CheckEffect: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case allow = "ALLOW"
+        case explicitDeny = "EXPLICIT_DENY"
+        case implicitDeny = "IMPLICIT_DENY"
+        case noImpact = "NO_IMPACT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum CheckType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case permissionsBoundary = "PERMISSIONS_BOUNDARY"
+        case principal = "PRINCIPAL"
+        case resource = "RESOURCE"
+        case resourceControlPolicy = "RESOURCE_CONTROL_POLICY"
+        case serviceControlPolicy = "SERVICE_CONTROL_POLICY"
+        case session = "SESSION"
+        case vpcEndpoint = "VPC_ENDPOINT"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EvaluatedEffect: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case allow = "ALLOW"
         case explicitDeny = "EXPLICIT_DENY"
@@ -65,21 +84,65 @@ extension IAMToolbox {
         }
     }
 
+    public struct Check: AWSDecodableShape {
+        /// The type of requirement that the check evaluates. Valid values:    SERVICE_CONTROL_POLICY - The service control policies (SCPs) attached to one organization target, such as a root, organizational unit, or account, that apply to the principal.    RESOURCE_CONTROL_POLICY - The resource control policies (RCPs) attached to one organization target that apply to the resource.    VPC_ENDPOINT - The VPC endpoint policy for the endpoint through which the request passes.    RESOURCE - The resource owner's resource-based policies, when the owner must allow the request separately, such as a cross-account request or a request to an AWS KMS key.    PRINCIPAL - The principal's identity-based policies attached to the IAM user or role.    PERMISSIONS_BOUNDARY - The permissions boundary on the IAM user or role.    SESSION - The role session that made the request, decided by its session policies.
+        public let checkType: CheckType
+        /// The result of evaluating this requirement. Valid values:    ALLOW - A statement that applies to this check allows the request.    EXPLICIT_DENY - A deny statement that applies to this check matches.    IMPLICIT_DENY - The check required an allow and nothing that applies to it allows the request.    NO_IMPACT - No statement in this check matched, and no allow was needed because another path allowed the request.
+        public let evaluatedEffect: CheckEffect
+        /// Policies in this list have statements that matched for this check. Each URI corresponds to an entry in the top-level policies list. Only policies in the top-level list are included. The check effect can reflect a matched policy omitted from this list, so this list can be empty even when the effect is ALLOW.
+        public let matchedPolicies: [MatchedPolicy]?
+        /// The policy types used to satisfy this check, plus the type of every policy with a statement that matched in it. matchedPolicies lists matching policies in the top-level policies list.
+        public let relevantPolicyTypes: [PolicyType]?
+        /// The ARN that distinguishes this check from other checks of the same type. This value is absent when the check type alone identifies the check. For SCP and RCP checks, this is the AWS Organizations ARN of the root, organizational unit, or account that the evaluated policies are attached to.
+        public let targetArn: String?
+
+        @inlinable
+        public init(checkType: CheckType, evaluatedEffect: CheckEffect, matchedPolicies: [MatchedPolicy]? = nil, relevantPolicyTypes: [PolicyType]? = nil, targetArn: String? = nil) {
+            self.checkType = checkType
+            self.evaluatedEffect = evaluatedEffect
+            self.matchedPolicies = matchedPolicies
+            self.relevantPolicyTypes = relevantPolicyTypes
+            self.targetArn = targetArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case checkType = "checkType"
+            case evaluatedEffect = "evaluatedEffect"
+            case matchedPolicies = "matchedPolicies"
+            case relevantPolicyTypes = "relevantPolicyTypes"
+            case targetArn = "targetArn"
+        }
+    }
+
     public struct Evaluation: AWSDecodableShape {
         /// The action evaluated for this request (for example, iam:PassRole).
         public let action: String
+        ///  checks contains the authorization checks that explain an evaluation result. Each check is one authorization requirement and reports its result and policies from the top-level policies list with matching statements. The output lists RCP checks from the organization root to the account, then SCP checks from the organization root to the account. It then lists VPC endpoint, resource, principal, permissions boundary, and session checks. When checks is present, an EXPLICIT_DENY evaluation includes an EXPLICIT_DENY check. When checks is present for an IMPLICIT_DENY evaluation, it includes an IMPLICIT_DENY check and no EXPLICIT_DENY check. For more information about how IAM evaluates policies, see Policy evaluation logic.  PRINCIPAL, PERMISSIONS_BOUNDARY, and SESSION checks appear when they apply to the principal that made the request, even if none of their policies matched. A missing allow produces IMPLICIT_DENY, or NO_IMPACT when another path already allowed the request. Returned when the caller is in the request principal's account or organization. The absence of checks does not mean no authorization checks applied.
+        public let checks: [Check]?
         /// The context keys and values specific to this evaluation. These are applied on top of the request context.
         public let context: [String: AWSDocument]?
-        /// The result of the evaluation. Valid values:    ALLOW - The action was allowed.    EXPLICIT_DENY - The action was explicitly denied by a policy.    IMPLICIT_DENY - The action was denied because no policy allowed it.
+        /// The result of the evaluation. Valid values:    ALLOW - The action was allowed.    EXPLICIT_DENY - The action was explicitly denied by a policy.    IMPLICIT_DENY - The action was denied because at least one required authorization check had no matching allow statement.
         public let evaluatedEffect: EvaluatedEffect?
-        /// The policies that matched during evaluation of this action and resource. An implicit denial produces no matched policies.
+        ///  matchedPolicies is deprecated. Use checks instead. This value contains the policies that matched during evaluation of this action and resource.
         public let matchedPolicies: [MatchedPolicy]?
         /// The resource that the action targeted. This is typically a resource ARN, but can be a wildcard ARN that matches multiple resources, or empty for actions that are not resource-specific.
         public let resource: String
 
         @inlinable
-        public init(action: String, context: [String: AWSDocument]? = nil, evaluatedEffect: EvaluatedEffect? = nil, matchedPolicies: [MatchedPolicy]? = nil, resource: String) {
+        public init(action: String, checks: [Check]? = nil, context: [String: AWSDocument]? = nil, evaluatedEffect: EvaluatedEffect? = nil, resource: String) {
             self.action = action
+            self.checks = checks
+            self.context = context
+            self.evaluatedEffect = evaluatedEffect
+            self.matchedPolicies = nil
+            self.resource = resource
+        }
+
+        @available(*, deprecated, message: "Members matchedPolicies have been deprecated")
+        @inlinable
+        public init(action: String, checks: [Check]? = nil, context: [String: AWSDocument]? = nil, evaluatedEffect: EvaluatedEffect? = nil, matchedPolicies: [MatchedPolicy]? = nil, resource: String) {
+            self.action = action
+            self.checks = checks
             self.context = context
             self.evaluatedEffect = evaluatedEffect
             self.matchedPolicies = matchedPolicies
@@ -88,6 +151,7 @@ extension IAMToolbox {
 
         private enum CodingKeys: String, CodingKey {
             case action = "action"
+            case checks = "checks"
             case context = "context"
             case evaluatedEffect = "evaluatedEffect"
             case matchedPolicies = "matchedPolicies"
@@ -112,6 +176,11 @@ extension IAMToolbox {
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.authorizationId, key: "authorizationId")
             request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.authorizationId, name: "authorizationId", parent: name, max: 256)
+            try self.validate(self.authorizationId, name: "authorizationId", parent: name, pattern: "^[0123456789abcdefghijklmnopqrstuvwxyz]+$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -140,6 +209,49 @@ extension IAMToolbox {
             case nextToken = "nextToken"
             case policies = "policies"
             case requestContext = "requestContext"
+        }
+    }
+
+    public struct GetRequestAuthorizationPolicyInput: AWSEncodableShape {
+        /// The authorization ID received in the access denied error message. This ID identifies the request whose evaluated policy you want to retrieve.
+        public let authorizationId: String
+        /// The URI of the policy to retrieve. Use the uri value from the policies list returned by GetRequestAuthorizationDetails for the same authorization ID.
+        public let policyUri: String
+
+        @inlinable
+        public init(authorizationId: String, policyUri: String) {
+            self.authorizationId = authorizationId
+            self.policyUri = policyUri
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.authorizationId, key: "authorizationId")
+            request.encodeQuery(self.policyUri, key: "policyUri")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.authorizationId, name: "authorizationId", parent: name, max: 256)
+            try self.validate(self.authorizationId, name: "authorizationId", parent: name, pattern: "^[0123456789abcdefghijklmnopqrstuvwxyz]+$")
+            try self.validate(self.policyUri, name: "policyUri", parent: name, max: 2048)
+            try self.validate(self.policyUri, name: "policyUri", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetRequestAuthorizationPolicyOutput: AWSDecodableShape {
+        /// The policy document evaluated for the denied request, returned as a JSON object. For some AWS services and policy types, this document includes all actions relevant to the service that processed the denied request, but might omit actions for other services.
+        public let policyDocument: AWSDocument
+
+        @inlinable
+        public init(policyDocument: AWSDocument) {
+            self.policyDocument = policyDocument
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyDocument = "policyDocument"
         }
     }
 
@@ -184,15 +296,18 @@ extension IAMToolbox {
         public let attachedTo: [AttachedTo]?
         /// Specifies whether this is an inline policy (true) or a managed policy (false).
         public let inline: Bool?
-        /// The type of policy. Valid values:    IDENTITY_BASED_POLICY - An identity-based policy attached to an IAM user, group, or role.    PERMISSIONS_BOUNDARY - A permissions boundary for an IAM entity.    RESOURCE_BASED_POLICY - A resource-based policy attached to a resource.    RESOURCE_CONTROL_POLICY - A resource control policy (RCP) in AWS Organizations.    SERVICE_CONTROL_POLICY - A service control policy (SCP) in AWS Organizations.    SESSION_POLICY - A session policy passed during role assumption or federation.    VPC_ENDPOINT_POLICY - A VPC endpoint policy.
+        /// What the policy was built from, such as a KMS key policy or grant. Absent for other policies. The type and typeName keys are always present. type identifies the policy-source kind. typeName is its readable name. Compare type, not typeName. A policy source can include additional keys that depend on its type. For example, a KMS grant includes a grantId key that identifies the grant. A grant has no ARN. Use the grant ID with the KMS key ARN in attachedTo to find the grant with the AWS KMS ListGrants operation. New types and keys can be added, so clients should ignore types and keys they don't recognize.
+        public let policySource: [String: String]?
+        /// The type of policy. Valid values:    IDENTITY_BASED_POLICY - An identity-based policy attached to an IAM user, group, or role.    PERMISSIONS_BOUNDARY - A permissions boundary for an IAM entity.    RESOURCE_BASED_POLICY - A resource-based policy attached to a resource. An AWS service can evaluate and report a policy kind it defines, such as a KMS grant, as RESOURCE_BASED_POLICY. policySource identifies the kind.    RESOURCE_CONTROL_POLICY - A resource control policy (RCP) in AWS Organizations.    SERVICE_CONTROL_POLICY - A service control policy (SCP) in AWS Organizations.    SESSION_POLICY - A session policy passed during role assumption or federation.    VPC_ENDPOINT_POLICY - A VPC endpoint policy.
         public let type: PolicyType?
-        /// A URI that identifies the policy. Use this URI to cross-reference the policy with the matching policies in each evaluation. The value depends on the policy type:   For managed policies, this is the policy ARN.   For inline policies, which have no ARN, this is an opaque identifier.
+        /// A URI that identifies the policy. Use this URI to cross-reference the policy with the matching policies in each evaluation. To retrieve the policy document, pass this URI as the policyUri parameter of GetRequestAuthorizationPolicy, together with the same authorization ID. The value depends on the policy type:   For managed policies, this is the policy ARN.   For inline policies, which have no ARN, this is an opaque identifier.
         public let uri: String?
 
         @inlinable
-        public init(attachedTo: [AttachedTo]? = nil, inline: Bool? = nil, type: PolicyType? = nil, uri: String? = nil) {
+        public init(attachedTo: [AttachedTo]? = nil, inline: Bool? = nil, policySource: [String: String]? = nil, type: PolicyType? = nil, uri: String? = nil) {
             self.attachedTo = attachedTo
             self.inline = inline
+            self.policySource = policySource
             self.type = type
             self.uri = uri
         }
@@ -200,6 +315,7 @@ extension IAMToolbox {
         private enum CodingKeys: String, CodingKey {
             case attachedTo = "attachedTo"
             case inline = "inline"
+            case policySource = "policySource"
             case type = "type"
             case uri = "uri"
         }
@@ -239,7 +355,7 @@ public struct IAMToolboxErrorType: AWSErrorType {
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
     /// An unexpected error occurred while processing the request. Try again.
     public static var internalServerException: Self { .init(.internalServerException) }
-    /// The requested authorization details do not exist in this region or have expired. Verify that the authorization ID from the access denied error message is correct and the call is made in the region where the denial occurred. Ensure that the calling principal belongs to the same account or organization as the original denied request.
+    /// The requested policy or authorization details do not exist in this region or have expired. Verify that the authorization ID from the access denied error message is correct and the call is made in the region where the denial occurred. Ensure that the calling principal belongs to the same account or organization as the original denied request. If you specified a policy URI, verify that it is from the policies list that GetRequestAuthorizationDetails returns for the same authorization ID.
     public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
     /// The request is malformed or is missing one or more required parameters. Check the request parameters and try again.
     public static var validationException: Self { .init(.validationException) }

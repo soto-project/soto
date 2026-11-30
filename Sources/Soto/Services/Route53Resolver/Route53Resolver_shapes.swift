@@ -66,6 +66,7 @@ extension Route53Resolver {
     }
 
     public enum DomainListType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case autoallowlist = "AUTOALLOWLIST"
         case content = "CONTENT"
         case threat = "THREAT"
         public var description: String { return self.rawValue }
@@ -91,8 +92,24 @@ extension Route53Resolver {
         public var description: String { return self.rawValue }
     }
 
+    public enum FirewallDomainStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case allowed = "ALLOWED"
+        case denied = "DENIED"
+        case observed = "OBSERVED"
+        case unknown = "UNKNOWN"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FirewallDomainStatusFilter: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case allowed = "ALLOWED"
+        case denied = "DENIED"
+        case observed = "OBSERVED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum FirewallDomainUpdateOperation: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case add = "ADD"
+        case deny = "DENY"
         case remove = "REMOVE"
         case replace = "REPLACE"
         public var description: String { return self.rawValue }
@@ -102,6 +119,19 @@ extension Route53Resolver {
         case disabled = "DISABLED"
         case enabled = "ENABLED"
         case useLocalResourceSetting = "USE_LOCAL_RESOURCE_SETTING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FirewallRuleDomainSortBy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case dailyTotal = "DAILY_TOTAL"
+        case timeAdded = "TIME_ADDED"
+        case totalRequests = "TOTAL_REQUESTS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FirewallRuleDomainSortOrder: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case asc = "ASC"
+        case desc = "DESC"
         public var description: String { return self.rawValue }
     }
 
@@ -473,6 +503,37 @@ extension Route53Resolver {
         }
     }
 
+    public struct AutoAllowlistConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the managed domain list that DNS Firewall creates and maintains for this AutoAllowlist rule. The list is named AutoAllowlist -  followed by the rule name, cut to 64 characters, and is renamed when you rename the rule. DNS Firewall returns this value in responses. You can't set it.
+        public let autoAllowlistFirewallDomainListId: String?
+        /// The ID of a domain list whose domains DNS Firewall copies into the AutoAllowlist rule's managed domain list after you create the rule. You must own the source list, and it must be in COMPLETE status, in the same Region, and not a managed or AutoAllowlist list. DNS Firewall reads the source list while the copy runs, so don't change or delete it until the managed list's status is no longer IMPORTING. A change made to the source list during the copy can be reflected in the managed list, and deleting the source list fails the copy. The managed list then has status COMPLETE, or COMPLETE_IMPORT_FAILED if the copy failed. DNS Firewall uses this value only when you create the rule.
+        public let importFromFirewallDomainListId: String?
+        /// The look-back window, in hours, of historical DNS traffic that DNS Firewall uses to seed the initial set of observed domains when you create the rule. Valid values are from 1 to 168 (7 days). You can't change this value after you create the rule.
+        public let initialDataTimeframeHours: Int
+
+        @inlinable
+        public init(autoAllowlistFirewallDomainListId: String? = nil, importFromFirewallDomainListId: String? = nil, initialDataTimeframeHours: Int) {
+            self.autoAllowlistFirewallDomainListId = autoAllowlistFirewallDomainListId
+            self.importFromFirewallDomainListId = importFromFirewallDomainListId
+            self.initialDataTimeframeHours = initialDataTimeframeHours
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.autoAllowlistFirewallDomainListId, name: "autoAllowlistFirewallDomainListId", parent: name, max: 64)
+            try self.validate(self.autoAllowlistFirewallDomainListId, name: "autoAllowlistFirewallDomainListId", parent: name, min: 1)
+            try self.validate(self.importFromFirewallDomainListId, name: "importFromFirewallDomainListId", parent: name, max: 64)
+            try self.validate(self.importFromFirewallDomainListId, name: "importFromFirewallDomainListId", parent: name, min: 1)
+            try self.validate(self.initialDataTimeframeHours, name: "initialDataTimeframeHours", parent: name, max: 168)
+            try self.validate(self.initialDataTimeframeHours, name: "initialDataTimeframeHours", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case autoAllowlistFirewallDomainListId = "AutoAllowlistFirewallDomainListId"
+            case importFromFirewallDomainListId = "ImportFromFirewallDomainListId"
+            case initialDataTimeframeHours = "InitialDataTimeframeHours"
+        }
+    }
+
     public struct BatchCreateFirewallRuleError: AWSDecodableShape {
         /// The error code for the failure.
         public let code: String?
@@ -725,7 +786,7 @@ extension Route53Resolver {
         public let firewallDomainRedirectionAction: FirewallDomainRedirectionAction?
         /// The unique identifier of the firewall rule group where you want to create the rule.
         public let firewallRuleGroupId: String
-        /// The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.   To enumerate the values supported in your account, call ListFirewallRuleTypes.
+        /// The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.    AutoAllowlist — automatically observe the domains that the VPCs associated with the rule group resolve, and allow the ones that you approve. See AutoAllowlistConfig.   To enumerate the values supported in your account, call ListFirewallRuleTypes. It doesn't return AutoAllowlist.
         public let firewallRuleType: FirewallRuleType?
         /// A name that lets you identify the rule in the rule group.
         public let name: String
@@ -867,11 +928,11 @@ extension Route53Resolver {
         /// 			How you want the the rule to evaluate DNS redirection in the DNS redirection chain, such as CNAME or DNAME.
         /// 		  INSPECT_REDIRECTION_DOMAIN: (Default) inspects all domains in the redirection chain. The individual domains in the redirection chain must be
         /// 			added to the domain list.  TRUST_REDIRECTION_DOMAIN: Inspects only the first domain in the redirection chain. You don't need to add the subsequent domains in the domain in the redirection list to
-        /// 			the domain list.
+        /// 			the domain list. You can't set this value on an AutoAllowlist rule, which always inspects the redirection chain.
         public let firewallDomainRedirectionAction: FirewallDomainRedirectionAction?
         /// The unique identifier of the firewall rule group where you want to create the rule.
         public let firewallRuleGroupId: String
-        /// The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.   To enumerate the values supported in your account, call ListFirewallRuleTypes.
+        /// The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.    AutoAllowlist — automatically observe the domains that the VPCs associated with the rule group resolve, and allow the ones that you approve. See AutoAllowlistConfig.   To enumerate the values supported in your account, call ListFirewallRuleTypes. It doesn't return AutoAllowlist.
         public let firewallRuleType: FirewallRuleType?
         /// A name that lets you identify the rule in the rule group.
         public let name: String
@@ -883,7 +944,7 @@ extension Route53Resolver {
         /// 				defined as TYPENUMBER, where the
         /// 				NUMBER can be 1-65534, for
         /// 				example, TYPE28. For more information, see
-        /// 				List of DNS record types.
+        /// 				List of DNS record types.   You can't set Qtype on an AutoAllowlist rule, because the rule applies to all query types.
         public let qtype: String?
 
         @inlinable
@@ -1979,6 +2040,10 @@ extension Route53Resolver {
         /// 			requests without the risk of running the operation twice. This can be any unique string,
         /// 			for example, a timestamp.
         public let creatorRequestId: String?
+        /// For an AutoAllowlist domain list, the ID of the firewall rule group that contains the auto-allowlist rule that owns this domain list. Use it to navigate to the rule group and its VPC associations. Present only when ManagedListType is AUTOALLOWLIST.
+        public let firewallRuleGroupId: String?
+        /// For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to ListFirewallRuleDomains to review the observed, allowed, and denied domains. Present only when ManagedListType is AUTOALLOWLIST.
+        public let firewallThreatProtectionId: String?
         /// The ID of the domain list.
         public let id: String?
         /// The type of the managed domain list, for example THREAT.
@@ -1987,26 +2052,34 @@ extension Route53Resolver {
         public let managedOwnerName: String?
         /// The name of the domain list.
         public let name: String?
+        /// For an AutoAllowlist domain list, the status of the list: IMPORTING while domains are being copied from the source domain list specified at rule creation, COMPLETE_IMPORT_FAILED if that copy failed, UPDATING while a change made with UpdateFirewallDomains is being applied, COMPLETE otherwise, and DELETING while the owning rule is being deleted. The first change that you make after a failed copy replaces COMPLETE_IMPORT_FAILED with UPDATING and then COMPLETE. Present only when ManagedListType is AUTOALLOWLIST. Use GetFirewallDomainList for the status of other domain lists.
+        public let status: FirewallDomainListStatus?
 
         @inlinable
-        public init(arn: String? = nil, category: String? = nil, creatorRequestId: String? = nil, id: String? = nil, managedListType: DomainListType? = nil, managedOwnerName: String? = nil, name: String? = nil) {
+        public init(arn: String? = nil, category: String? = nil, creatorRequestId: String? = nil, firewallRuleGroupId: String? = nil, firewallThreatProtectionId: String? = nil, id: String? = nil, managedListType: DomainListType? = nil, managedOwnerName: String? = nil, name: String? = nil, status: FirewallDomainListStatus? = nil) {
             self.arn = arn
             self.category = category
             self.creatorRequestId = creatorRequestId
+            self.firewallRuleGroupId = firewallRuleGroupId
+            self.firewallThreatProtectionId = firewallThreatProtectionId
             self.id = id
             self.managedListType = managedListType
             self.managedOwnerName = managedOwnerName
             self.name = name
+            self.status = status
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
             case category = "Category"
             case creatorRequestId = "CreatorRequestId"
+            case firewallRuleGroupId = "FirewallRuleGroupId"
+            case firewallThreatProtectionId = "FirewallThreatProtectionId"
             case id = "Id"
             case managedListType = "ManagedListType"
             case managedOwnerName = "ManagedOwnerName"
             case name = "Name"
+            case status = "Status"
         }
     }
 
@@ -2043,7 +2116,7 @@ extension Route53Resolver {
         public let firewallDomainRedirectionAction: FirewallDomainRedirectionAction?
         /// The unique identifier of the Firewall rule group of the rule.
         public let firewallRuleGroupId: String?
-        /// The rule type configuration for the firewall rule. This is a tagged union — exactly one of its members will be populated. Possible members are:    FirewallAdvancedContentCategory — an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — a third-party threat feed delivered through Amazon Web Services Marketplace.   To enumerate the values supported in your account, call ListFirewallRuleTypes.
+        /// The rule type configuration for the firewall rule. This is a tagged union — exactly one of its members will be populated. Possible members are:    FirewallAdvancedContentCategory — an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — a third-party threat feed delivered through Amazon Web Services Marketplace.    AutoAllowlist — an AutoAllowlist rule, which allows the domains on its managed domain list. See AutoAllowlistConfig.   To enumerate the values supported in your account, call ListFirewallRuleTypes. It doesn't return AutoAllowlist.
         public let firewallRuleType: FirewallRuleType?
         /// 			ID of the DNS Firewall Advanced rule.
         ///
@@ -2062,7 +2135,7 @@ extension Route53Resolver {
         /// 				example, TYPE28. For more information, see
         /// 				List of DNS record types.
         public let qtype: String?
-        /// The lifecycle state of the firewall rule. Possible values:    CREATING — DNS Firewall is provisioning the rule. Rules created with the PartnerThreatProtection rule type begin in this state while DNS Firewall verifies the calling account's Amazon Web Services Marketplace entitlement.    COMPLETE — The rule is provisioned and enforcing matches.    CREATION_FAILED — Provisioning failed. StatusMessage contains a human-readable reason. A rule in this state is immutable: UpdateFirewallRule rejects the request, and the rule must be removed with DeleteFirewallRule.   For rules that do not require asynchronous provisioning, this field may be absent.
+        /// The lifecycle state of the firewall rule. Possible values:    CREATING — DNS Firewall is provisioning the rule. Rules created with the PartnerThreatProtection rule type begin in this state while DNS Firewall verifies the calling account's Amazon Web Services Marketplace entitlement. Rules created with the AutoAllowlist rule type begin in this state while DNS Firewall reads the look-back window of each VPC that uses the rule group.    COMPLETE — The rule is provisioned and enforcing matches.    CREATION_FAILED — Provisioning failed. StatusMessage contains a human-readable reason. A rule in this state is immutable: UpdateFirewallRule rejects the request, and the rule must be removed with DeleteFirewallRule.   For rules that do not require asynchronous provisioning, this field may be absent.
         public let status: String?
         /// An additional message about the rule's lifecycle state. Populated when Status is CREATION_FAILED to describe why provisioning failed.
         public let statusMessage: String?
@@ -2112,6 +2185,36 @@ extension Route53Resolver {
             case qtype = "Qtype"
             case status = "Status"
             case statusMessage = "StatusMessage"
+        }
+    }
+
+    public struct FirewallRuleDomain: AWSDecodableShape {
+        /// The date and time when the domain was first observed and added, in RFC 3339 format.
+        public let addedTime: String?
+        /// The domain name.
+        public let domainName: String?
+        /// The review status of the domain:    OBSERVED - DNS Firewall saw the domain in the VPCs' DNS traffic and you haven't allowed or denied it. The look-back window seeds the initial observed domains. After that, a domain becomes observed when any DNS Firewall rule blocks a query for it from a VPC that uses the rule group, including rules in other rule groups, or when you remove it from the managed domain list with REMOVE. To keep observing new domains, place a rule that blocks the domains you haven't approved after the AutoAllowlist rule. Domains from the look-back period that keep being queried and aren't blocked move to ALLOWED within about a day after the rule is created. Observed domains aren't evaluated for safety, so review them before you allow them.    ALLOWED - DNS Firewall allowed queries for the domain, whether or not the domain is in the rule's managed domain list. To get the domains in the managed domain list (the allowlist that the rule enforces), call ListFirewallRuleDomains with FirewallDomainListId.    DENIED - The domain was denied with the DENY operation of UpdateFirewallDomains, which also removes it from the managed domain list if it was there. A denied domain that is still queried and not blocked can move to ALLOWED.
+        public let domainStatus: FirewallDomainStatus?
+        /// The number of DNS requests observed for this domain in the last 24 hours.
+        public let last24HourRequests: Int64?
+        /// The total number of DNS requests observed for this domain since it was first added, including the requests in the look-back window that seeded the rule.
+        public let totalRequests: Int64?
+
+        @inlinable
+        public init(addedTime: String? = nil, domainName: String? = nil, domainStatus: FirewallDomainStatus? = nil, last24HourRequests: Int64? = nil, totalRequests: Int64? = nil) {
+            self.addedTime = addedTime
+            self.domainName = domainName
+            self.domainStatus = domainStatus
+            self.last24HourRequests = last24HourRequests
+            self.totalRequests = totalRequests
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case addedTime = "AddedTime"
+            case domainName = "DomainName"
+            case domainStatus = "DomainStatus"
+            case last24HourRequests = "Last24HourRequests"
+            case totalRequests = "TotalRequests"
         }
     }
 
@@ -2272,6 +2375,8 @@ extension Route53Resolver {
     }
 
     public struct FirewallRuleType: AWSEncodableShape & AWSDecodableShape {
+        /// Configures the rule as an AutoAllowlist rule, which observes the DNS traffic of the VPCs that use the rule group, through a rule group association or a Route 53 Profile, so that you can review the domains and allow them. See AutoAllowlistConfig.
+        public let autoAllowlist: AutoAllowlistConfig?
         /// Configures the rule to match a built-in DNS Firewall Advanced threat detector — DGA, DNS_TUNNELING, or DICTIONARY_DGA. See DnsThreatProtectionRuleTypeConfig.
         public let dnsThreatProtection: DnsThreatProtectionRuleTypeConfig?
         /// Configures the rule to match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH). See FirewallAdvancedContentCategoryConfig.
@@ -2282,7 +2387,8 @@ extension Route53Resolver {
         public let partnerThreatProtection: PartnerThreatProtectionConfig?
 
         @inlinable
-        public init(dnsThreatProtection: DnsThreatProtectionRuleTypeConfig? = nil, firewallAdvancedContentCategory: FirewallAdvancedContentCategoryConfig? = nil, firewallAdvancedThreatCategory: FirewallAdvancedThreatCategoryConfig? = nil, partnerThreatProtection: PartnerThreatProtectionConfig? = nil) {
+        public init(autoAllowlist: AutoAllowlistConfig? = nil, dnsThreatProtection: DnsThreatProtectionRuleTypeConfig? = nil, firewallAdvancedContentCategory: FirewallAdvancedContentCategoryConfig? = nil, firewallAdvancedThreatCategory: FirewallAdvancedThreatCategoryConfig? = nil, partnerThreatProtection: PartnerThreatProtectionConfig? = nil) {
+            self.autoAllowlist = autoAllowlist
             self.dnsThreatProtection = dnsThreatProtection
             self.firewallAdvancedContentCategory = firewallAdvancedContentCategory
             self.firewallAdvancedThreatCategory = firewallAdvancedThreatCategory
@@ -2290,6 +2396,7 @@ extension Route53Resolver {
         }
 
         public func validate(name: String) throws {
+            try self.autoAllowlist?.validate(name: "\(name).autoAllowlist")
             try self.dnsThreatProtection?.validate(name: "\(name).dnsThreatProtection")
             try self.firewallAdvancedContentCategory?.validate(name: "\(name).firewallAdvancedContentCategory")
             try self.firewallAdvancedThreatCategory?.validate(name: "\(name).firewallAdvancedThreatCategory")
@@ -2297,6 +2404,7 @@ extension Route53Resolver {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case autoAllowlist = "AutoAllowlist"
             case dnsThreatProtection = "DnsThreatProtection"
             case firewallAdvancedContentCategory = "FirewallAdvancedContentCategory"
             case firewallAdvancedThreatCategory = "FirewallAdvancedThreatCategory"
@@ -2390,14 +2498,22 @@ extension Route53Resolver {
     public struct GetFirewallDomainListResponse: AWSDecodableShape {
         /// The domain list that you requested.
         public let firewallDomainList: FirewallDomainList?
+        /// For an AutoAllowlist domain list, the ID of the firewall rule group that contains the AutoAllowlist rule that owns this domain list. Present only when ManagedListType is AUTOALLOWLIST.
+        public let firewallRuleGroupId: String?
+        /// For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to ListFirewallRuleDomains to review the observed, allowed, and denied domains. Present only when ManagedListType is AUTOALLOWLIST.
+        public let firewallThreatProtectionId: String?
 
         @inlinable
-        public init(firewallDomainList: FirewallDomainList? = nil) {
+        public init(firewallDomainList: FirewallDomainList? = nil, firewallRuleGroupId: String? = nil, firewallThreatProtectionId: String? = nil) {
             self.firewallDomainList = firewallDomainList
+            self.firewallRuleGroupId = firewallRuleGroupId
+            self.firewallThreatProtectionId = firewallThreatProtectionId
         }
 
         private enum CodingKeys: String, CodingKey {
             case firewallDomainList = "FirewallDomainList"
+            case firewallRuleGroupId = "FirewallRuleGroupId"
+            case firewallThreatProtectionId = "FirewallThreatProtectionId"
         }
     }
 
@@ -3163,6 +3279,101 @@ extension Route53Resolver {
 
         @inlinable
         public init(domains: [String]? = nil, nextToken: String? = nil) {
+            self.domains = domains
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domains = "Domains"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListFirewallRuleDomainsQueryOptions: AWSEncodableShape {
+        /// Returns only the domains whose name contains this substring.
+        public let domainNameFilter: String?
+        /// Filters the returned domains by review status. Valid values:    OBSERVED - Domains that DNS Firewall saw in the VPCs' DNS traffic and that you haven't allowed or denied. After the look-back window, a domain is observed when any DNS Firewall rule blocks a query for it from a VPC that uses the rule group, including rules in other rule groups, or when you remove it from the managed domain list. Domains from the look-back period that keep being queried and aren't blocked move to ALLOWED within about a day after the rule is created.    ALLOWED - Domains that DNS Firewall allowed queries for, whether or not they're in the rule's managed domain list.    DENIED - Domains that were denied with the DENY operation. A denied domain that is still queried and not blocked can move to ALLOWED.   If you don't specify a value, the operation returns OBSERVED domains.
+        public let domainStatus: FirewallDomainStatusFilter?
+        /// The attribute to sort the returned domains by. Valid values:    TIME_ADDED - The AddedTime of the domain.    DAILY_TOTAL - The Last24HourRequests count.    TOTAL_REQUESTS - The TotalRequests count.   If you don't specify a value, the operation sorts by TIME_ADDED.
+        public let sortBy: FirewallRuleDomainSortBy?
+        /// The sort direction: ASC for ascending or DESC for descending. If you don't specify a value, the operation sorts in descending order.
+        public let sortOrder: FirewallRuleDomainSortOrder?
+
+        @inlinable
+        public init(domainNameFilter: String? = nil, domainStatus: FirewallDomainStatusFilter? = nil, sortBy: FirewallRuleDomainSortBy? = nil, sortOrder: FirewallRuleDomainSortOrder? = nil) {
+            self.domainNameFilter = domainNameFilter
+            self.domainStatus = domainStatus
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainNameFilter, name: "domainNameFilter", parent: name, max: 255)
+            try self.validate(self.domainNameFilter, name: "domainNameFilter", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainNameFilter = "DomainNameFilter"
+            case domainStatus = "DomainStatus"
+            case sortBy = "SortBy"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct ListFirewallRuleDomainsRequest: AWSEncodableShape {
+        /// The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows.
+        public let firewallDomainListId: String?
+        /// The unique identifier of the firewall rule group that contains the rule.
+        public let firewallRuleGroupId: String
+        /// The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains.
+        public let firewallThreatProtectionId: String?
+        /// The maximum number of domains that you want to return in a single call. If more domains remain than can be returned, the response includes a NextToken value that you can use in a subsequent call to get the next batch. The default is 100.
+        public let maxResults: Int?
+        /// For the first call to this operation, omit this value. If more domains remain than can be returned in a single call, the response includes a NextToken value. In your next call, specify that value to get the next batch of domains.
+        public let nextToken: String?
+        /// Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the OBSERVED domains sorted by TIME_ADDED in descending order. See ListFirewallRuleDomainsQueryOptions.
+        public let queryOptions: ListFirewallRuleDomainsQueryOptions?
+
+        @inlinable
+        public init(firewallDomainListId: String? = nil, firewallRuleGroupId: String, firewallThreatProtectionId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, queryOptions: ListFirewallRuleDomainsQueryOptions? = nil) {
+            self.firewallDomainListId = firewallDomainListId
+            self.firewallRuleGroupId = firewallRuleGroupId
+            self.firewallThreatProtectionId = firewallThreatProtectionId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.queryOptions = queryOptions
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.firewallDomainListId, name: "firewallDomainListId", parent: name, max: 64)
+            try self.validate(self.firewallDomainListId, name: "firewallDomainListId", parent: name, min: 1)
+            try self.validate(self.firewallRuleGroupId, name: "firewallRuleGroupId", parent: name, max: 64)
+            try self.validate(self.firewallRuleGroupId, name: "firewallRuleGroupId", parent: name, min: 1)
+            try self.validate(self.firewallThreatProtectionId, name: "firewallThreatProtectionId", parent: name, max: 64)
+            try self.validate(self.firewallThreatProtectionId, name: "firewallThreatProtectionId", parent: name, min: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.queryOptions?.validate(name: "\(name).queryOptions")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case firewallDomainListId = "FirewallDomainListId"
+            case firewallRuleGroupId = "FirewallRuleGroupId"
+            case firewallThreatProtectionId = "FirewallThreatProtectionId"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case queryOptions = "QueryOptions"
+        }
+    }
+
+    public struct ListFirewallRuleDomainsResponse: AWSDecodableShape {
+        /// The domains for the rule. See FirewallRuleDomain.
+        public let domains: [FirewallRuleDomain]?
+        /// If more domains remain than were returned in this response, DNS Firewall provides a NextToken value that you can use in a subsequent call to get the next batch of domains.
+        public let nextToken: String?
+
+        @inlinable
+        public init(domains: [FirewallRuleDomain]? = nil, nextToken: String? = nil) {
             self.domains = domains
             self.nextToken = nextToken
         }
@@ -4856,7 +5067,7 @@ extension Route53Resolver {
         public let domains: [String]
         /// The ID of the domain list whose domains you want to update.
         public let firewallDomainListId: String
-        /// What you want DNS Firewall to do with the domains that you are providing:     ADD - Add the domains to the ones that are already in the domain list.     REMOVE - Search the domain list for the domains and remove them from the list.    REPLACE - Update the domain list to exactly match the list that you are providing.
+        /// What you want DNS Firewall to do with the domains that you are providing:     ADD - Add the domains to the ones that are already in the domain list. For an AutoAllowlist rule's managed domain list, this also marks the observed domains as allowed.    REMOVE - Search the domain list for the domains and remove them from the list. For an AutoAllowlist rule's managed domain list, the rule no longer allows the removed domains, unless a wildcard entry that's still on the list matches them.    REPLACE - Update the domain list to exactly match the list that you are providing. Not supported for an AutoAllowlist rule's managed domain list.    DENY - For an AutoAllowlist rule's managed domain list only, mark the specified observed domains as denied so that they're no longer listed for review. If a domain is on the managed domain list, DENY also removes it from the list. Specify fully qualified domain names. Wildcards aren't accepted.
         public let operation: FirewallDomainUpdateOperation
 
         @inlinable
@@ -4929,7 +5140,7 @@ extension Route53Resolver {
         public let firewallDomainRedirectionAction: FirewallDomainRedirectionAction?
         /// The unique identifier of the firewall rule group for the rule.
         public let firewallRuleGroupId: String
-        /// The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.   To enumerate the values supported in your account, call ListFirewallRuleTypes.
+        /// The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.   To enumerate the values supported in your account, call ListFirewallRuleTypes. It doesn't return AutoAllowlist. You can't specify FirewallRuleType when you update an AutoAllowlist rule, even with its current values. InitialDataTimeframeHours and ImportFromFirewallDomainListId can't be changed. To change them, delete the rule and create a new one. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed.
         public let firewallRuleType: FirewallRuleType?
         /// The ID of the DNS Firewall Advanced rule.
         public let firewallThreatProtectionId: String?
@@ -5070,11 +5281,11 @@ extension Route53Resolver {
         /// 			How you want the the rule to evaluate DNS redirection in the DNS redirection chain, such as CNAME or DNAME.
         /// 		  INSPECT_REDIRECTION_DOMAIN: (Default) inspects all domains in the redirection chain. The individual domains in the redirection chain must be
         /// 			added to the domain list.  TRUST_REDIRECTION_DOMAIN: Inspects only the first domain in the redirection chain. You don't need to add the subsequent domains in the domain in the redirection list to
-        /// 			the domain list.
+        /// 			the domain list. You can't set this value on an AutoAllowlist rule, which always inspects the redirection chain.
         public let firewallDomainRedirectionAction: FirewallDomainRedirectionAction?
         /// The unique identifier of the firewall rule group for the rule.
         public let firewallRuleGroupId: String
-        /// The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.   To enumerate the values supported in your account, call ListFirewallRuleTypes.
+        /// The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.   To enumerate the values supported in your account, call ListFirewallRuleTypes. It doesn't return AutoAllowlist. You can't specify FirewallRuleType when you update an AutoAllowlist rule, even with its current values. InitialDataTimeframeHours and ImportFromFirewallDomainListId can't be changed. To change them, delete the rule and create a new one. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed.
         public let firewallRuleType: FirewallRuleType?
         /// 			The DNS Firewall Advanced rule ID.
         ///
@@ -5090,7 +5301,7 @@ extension Route53Resolver {
         /// 				NUMBER can be 1-65534, for
         /// 				example, TYPE28. For more information, see
         /// 				List of DNS record types.  If you set up a firewall BLOCK rule with action NXDOMAIN on query type equals AAAA,
-        /// 					this action will not be applied to synthetic IPv6 addresses generated when DNS64 is enabled.
+        /// 					this action will not be applied to synthetic IPv6 addresses generated when DNS64 is enabled.     You can't set Qtype on an AutoAllowlist rule, because the rule applies to all query types.
         public let qtype: String?
 
         @inlinable

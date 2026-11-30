@@ -185,7 +185,7 @@ public struct BCMPricingCalculator: AWSService {
         return try await self.batchCreateWorkloadEstimateUsage(input, logger: logger)
     }
 
-    ///  Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and cannot model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate  BillScenarioCommitmentModificationAction of  BatchCreateBillScenarioCommitmentModification operation.   The BatchDeleteBillScenarioCommitmentModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioCommitmentModification in your policies.
+    ///  Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and can't model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate  BillScenarioCommitmentModificationAction of  BatchCreateBillScenarioCommitmentModification operation.   The BatchDeleteBillScenarioCommitmentModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioCommitmentModification in your policies.
     @Sendable
     @inlinable
     public func batchDeleteBillScenarioCommitmentModification(_ input: BatchDeleteBillScenarioCommitmentModificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteBillScenarioCommitmentModificationResponse {
@@ -198,7 +198,7 @@ public struct BCMPricingCalculator: AWSService {
             logger: logger
         )
     }
-    ///  Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and cannot model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate  BillScenarioCommitmentModificationAction of  BatchCreateBillScenarioCommitmentModification operation.   The BatchDeleteBillScenarioCommitmentModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioCommitmentModification in your policies.
+    ///  Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and can't model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate  BillScenarioCommitmentModificationAction of  BatchCreateBillScenarioCommitmentModification operation.   The BatchDeleteBillScenarioCommitmentModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioCommitmentModification in your policies.
     ///
     /// Parameters:
     ///   - billScenarioId:  The ID of the Bill Scenario for which you want to delete the modeled commitment.
@@ -217,7 +217,7 @@ public struct BCMPricingCalculator: AWSService {
         return try await self.batchDeleteBillScenarioCommitmentModification(input, logger: logger)
     }
 
-    ///  Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateBillScenarioUsageModification.   The BatchDeleteBillScenarioUsageModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioUsageModification in your policies.
+    ///  Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateBillScenarioUsageModification.   The BatchDeleteBillScenarioUsageModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioUsageModification in your policies.
     @Sendable
     @inlinable
     public func batchDeleteBillScenarioUsageModification(_ input: BatchDeleteBillScenarioUsageModificationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteBillScenarioUsageModificationResponse {
@@ -230,7 +230,7 @@ public struct BCMPricingCalculator: AWSService {
             logger: logger
         )
     }
-    ///  Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateBillScenarioUsageModification.   The BatchDeleteBillScenarioUsageModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioUsageModification in your policies.
+    ///  Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateBillScenarioUsageModification.   The BatchDeleteBillScenarioUsageModification operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteBillScenarioUsageModification in your policies.
     ///
     /// Parameters:
     ///   - billScenarioId:  The ID of the Bill Scenario for which you want to delete the modeled usage.
@@ -249,7 +249,7 @@ public struct BCMPricingCalculator: AWSService {
         return try await self.batchDeleteBillScenarioUsageModification(input, logger: logger)
     }
 
-    ///  Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateWorkloadEstimateUsage.   The BatchDeleteWorkloadEstimateUsage operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteWorkloadEstimateUsage in your policies.
+    ///  Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateWorkloadEstimateUsage.   The BatchDeleteWorkloadEstimateUsage operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteWorkloadEstimateUsage in your policies.
     @Sendable
     @inlinable
     public func batchDeleteWorkloadEstimateUsage(_ input: BatchDeleteWorkloadEstimateUsageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeleteWorkloadEstimateUsageResponse {
@@ -262,7 +262,7 @@ public struct BCMPricingCalculator: AWSService {
             logger: logger
         )
     }
-    ///  Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateWorkloadEstimateUsage.   The BatchDeleteWorkloadEstimateUsage operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteWorkloadEstimateUsage in your policies.
+    ///  Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see  BatchUpdateWorkloadEstimateUsage.   The BatchDeleteWorkloadEstimateUsage operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission bcm-pricing-calculator:DeleteWorkloadEstimateUsage in your policies.
     ///
     /// Parameters:
     ///   - ids:  List of usage that you want to delete from the Workload estimate.
@@ -433,7 +433,7 @@ public struct BCMPricingCalculator: AWSService {
     /// Parameters:
     ///   - clientToken:  A unique, case-sensitive identifier to ensure idempotency of the request.
     ///   - costCategoryGroupSharingPreferenceArn: The arn of the cost category used in the reserved and prioritized group sharing.
-    ///   - groupSharingPreference: The setting for the reserved instance and savings plan group sharing used in this estimate.
+    ///   - groupSharingPreference: The setting for the reserved instance and savings plans group sharing used in this estimate.
     ///   - name:  A descriptive name for the bill scenario.
     ///   - tags:  The tags to apply to the bill scenario.
     ///   - logger: Logger use during operation
@@ -474,7 +474,7 @@ public struct BCMPricingCalculator: AWSService {
     /// Parameters:
     ///   - clientToken:  A unique, case-sensitive identifier to ensure idempotency of the request.
     ///   - name:  A descriptive name for the workload estimate.
-    ///   - rateType:  The type of pricing rates to use for the estimate.
+    ///   - rateType:  The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS.
     ///   - tags:  The tags to apply to the workload estimate.
     ///   - logger: Logger use during operation
     @inlinable
@@ -663,6 +663,38 @@ public struct BCMPricingCalculator: AWSService {
         let input = GetPreferencesRequest(
         )
         return try await self.getPreferences(input, logger: logger)
+    }
+
+    ///  Retrieves the estimated cost of a list of usage lines. Each usage line identifies a billing line by its service code, usage type, and operation, and includes the usage amount to price. The estimate is based on Amazon Web Services pricing data and the rate type you choose. It doesn't include taxes, and your actual charges depend on your usage.   The response includes the estimated cost of each usage line that was priced. It also includes each usage line that couldn't be priced, and the reason it couldn't be priced.
+    @Sendable
+    @inlinable
+    public func getUsageLinesEstimatedCost(_ input: GetUsageLinesEstimatedCostRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetUsageLinesEstimatedCostResponse {
+        try await self.client.execute(
+            operation: "GetUsageLinesEstimatedCost", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    ///  Retrieves the estimated cost of a list of usage lines. Each usage line identifies a billing line by its service code, usage type, and operation, and includes the usage amount to price. The estimate is based on Amazon Web Services pricing data and the rate type you choose. It doesn't include taxes, and your actual charges depend on your usage.   The response includes the estimated cost of each usage line that was priced. It also includes each usage line that couldn't be priced, and the reason it couldn't be priced.
+    ///
+    /// Parameters:
+    ///   - rateType:  The type of pricing rates to use to estimate the cost of the usage lines. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS
+    ///   - usage:  The usage lines that you want to estimate. You can include up to 500 usage lines in a request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getUsageLinesEstimatedCost(
+        rateType: RateType,
+        usage: [GetUsageLinesEstimatedCostInput],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetUsageLinesEstimatedCostResponse {
+        let input = GetUsageLinesEstimatedCostRequest(
+            rateType: rateType, 
+            usage: usage
+        )
+        return try await self.getUsageLinesEstimatedCost(input, logger: logger)
     }
 
     ///  Retrieves details of a specific workload estimate.
@@ -1220,7 +1252,7 @@ public struct BCMPricingCalculator: AWSService {
     /// Parameters:
     ///   - costCategoryGroupSharingPreferenceArn: The arn of the cost category used in the reserved and prioritized group sharing.
     ///   - expiresAt:  The new expiration date for the bill scenario.
-    ///   - groupSharingPreference: The setting for the reserved instance and savings plan group sharing used in this estimate.
+    ///   - groupSharingPreference: The setting for the reserved instance and savings plans group sharing used in this estimate.
     ///   - identifier:  The unique identifier of the bill scenario to update.
     ///   - name:  The new name for the bill scenario.
     ///   - logger: Logger use during operation
@@ -1317,7 +1349,7 @@ public struct BCMPricingCalculator: AWSService {
 extension BCMPricingCalculator {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: BCMPricingCalculator, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

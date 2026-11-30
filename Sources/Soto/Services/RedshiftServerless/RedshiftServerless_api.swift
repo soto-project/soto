@@ -229,6 +229,7 @@ public struct RedshiftServerless: AWSService {
     ///   - dbName: The name of the first database created in the namespace.
     ///   - defaultIamRoleArn: The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.
     ///   - iamRoles: A list of IAM roles to associate with the namespace.
+    ///   - identityConfiguration: The identity configuration for the namespace.
     ///   - kmsKeyId: The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
     ///   - logExports: The types of logs the namespace can export. Available export types are userlog, connectionlog, and useractivitylog.
     ///   - manageAdminPassword: If true, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use adminUserPassword if manageAdminPassword is true. If manageAdminPassword is false or not set, Amazon Redshift uses adminUserPassword for the admin user account's password.
@@ -244,6 +245,7 @@ public struct RedshiftServerless: AWSService {
         dbName: String? = nil,
         defaultIamRoleArn: String? = nil,
         iamRoles: [String]? = nil,
+        identityConfiguration: IdentityConfiguration? = nil,
         kmsKeyId: String? = nil,
         logExports: [LogExport]? = nil,
         manageAdminPassword: Bool? = nil,
@@ -259,6 +261,7 @@ public struct RedshiftServerless: AWSService {
             dbName: dbName, 
             defaultIamRoleArn: defaultIamRoleArn, 
             iamRoles: iamRoles, 
+            identityConfiguration: identityConfiguration, 
             kmsKeyId: kmsKeyId, 
             logExports: logExports, 
             manageAdminPassword: manageAdminPassword, 
@@ -491,7 +494,7 @@ public struct RedshiftServerless: AWSService {
     ///
     /// Parameters:
     ///   - baseCapacity: The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).
-    ///   - configParameters: An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
+    ///   - configParameters: An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
     ///   - enhancedVpcRouting: The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet.
     ///   - extraComputeForAutomaticOptimization: If true, allocates additional compute resources for running automatic optimization operations. Default: false
     ///   - ipAddressType: The IP address type that the workgroup supports. Possible values are ipv4 and dualstack.
@@ -2239,6 +2242,7 @@ public struct RedshiftServerless: AWSService {
     ///   - adminUserPassword: The password of the administrator for the first database created in the namespace. This parameter must be updated together with adminUsername. You can't use adminUserPassword if manageAdminPassword is true.  If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the namespace.
     ///   - defaultIamRoleArn: The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace. This parameter must be updated together with iamRoles.
     ///   - iamRoles: A list of IAM roles to associate with the namespace. This parameter must be updated together with defaultIamRoleArn.
+    ///   - identityConfiguration: The identity configuration for the namespace.
     ///   - kmsKeyId: The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
     ///   - logDestinationType: The destination for the log data. Valid values are s3table and cloudwatch. Set this to s3table to manage Amazon S3 Tables system-table publishing for the namespace.
     ///   - logExports: The types of logs the namespace can export. The export types are userlog, connectionlog, and useractivitylog.
@@ -2256,6 +2260,7 @@ public struct RedshiftServerless: AWSService {
         adminUserPassword: String? = nil,
         defaultIamRoleArn: String? = nil,
         iamRoles: [String]? = nil,
+        identityConfiguration: IdentityConfiguration? = nil,
         kmsKeyId: String? = nil,
         logDestinationType: LogDestinationType? = nil,
         logExports: [LogExport]? = nil,
@@ -2273,6 +2278,7 @@ public struct RedshiftServerless: AWSService {
             adminUserPassword: adminUserPassword, 
             defaultIamRoleArn: defaultIamRoleArn, 
             iamRoles: iamRoles, 
+            identityConfiguration: identityConfiguration, 
             kmsKeyId: kmsKeyId, 
             logDestinationType: logDestinationType, 
             logExports: logExports, 
@@ -2452,7 +2458,7 @@ public struct RedshiftServerless: AWSService {
     ///
     /// Parameters:
     ///   - baseCapacity: The new base data warehouse capacity in Redshift Processing Units (RPUs).
-    ///   - configParameters: An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
+    ///   - configParameters: An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
     ///   - enhancedVpcRouting: The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.
     ///   - extraComputeForAutomaticOptimization: If true, allocates additional compute resources for running automatic optimization operations. Default: false
     ///   - ipAddressType: The IP address type that the workgroup supports. Possible values are ipv4 and dualstack.
@@ -2504,7 +2510,7 @@ public struct RedshiftServerless: AWSService {
 extension RedshiftServerless {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: RedshiftServerless, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

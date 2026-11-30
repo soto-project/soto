@@ -38,6 +38,25 @@ extension AgentRegistryControl {
         public var description: String { return self.rawValue }
     }
 
+    public enum AgentSkillsRepositoryProvider: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case github = "GITHUB"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AssociationApprovalStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case approved = "APPROVED"
+        case rejected = "REJECTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AssociationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case approved = "APPROVED"
+        case pendingApproval = "PENDING_APPROVAL"
+        case rejected = "REJECTED"
+        case suspended = "SUSPENDED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AutoApprovalRule: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case approveAll = "APPROVE_ALL"
         public var description: String { return self.rawValue }
@@ -51,6 +70,28 @@ extension AgentRegistryControl {
     public enum AutoDetectionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "ACTIVE"
         case inactive = "INACTIVE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BotCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case advertising = "advertising"
+        case aiAssistant = "ai_assistant"
+        case aiContentOptimization = "ai_content_optimization"
+        case aiSearch = "ai_search"
+        case aiTraining = "ai_training"
+        case archiver = "archiver"
+        case contentFetcher = "content_fetcher"
+        case emailClient = "email_client"
+        case httpLibrary = "http_library"
+        case linkChecker = "link_checker"
+        case miscellaneous = "miscellaneous"
+        case monitoring = "monitoring"
+        case pagePreview = "page_preview"
+        case scrapingFramework = "scraping_framework"
+        case searchEngine = "search_engine"
+        case security = "security"
+        case seo = "seo"
+        case socialMedia = "social_media"
         public var description: String { return self.rawValue }
     }
 
@@ -73,6 +114,11 @@ extension AgentRegistryControl {
         public var description: String { return self.rawValue }
     }
 
+    public enum IdentifierType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case domain = "DOMAIN"
+        public var description: String { return self.rawValue }
+    }
+
     public enum InboundTokenClaimValueType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case string = "STRING"
         case stringArray = "STRING_ARRAY"
@@ -90,6 +136,7 @@ extension AgentRegistryControl {
         case gateway = "GATEWAY"
         case mcp = "MCP"
         case skill = "SKILL"
+        case webBot = "WEB_BOT"
         public var description: String { return self.rawValue }
     }
 
@@ -119,6 +166,7 @@ extension AgentRegistryControl {
     }
 
     public enum RegistryRecordOAuthGrantType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case authorizationCode = "AUTHORIZATION_CODE"
         case clientCredentials = "CLIENT_CREDENTIALS"
         public var description: String { return self.rawValue }
     }
@@ -126,12 +174,14 @@ extension AgentRegistryControl {
     public enum RegistryRecordStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case approved = "APPROVED"
         case createFailed = "CREATE_FAILED"
+        case createPendingAuth = "CREATE_PENDING_AUTH"
         case creating = "CREATING"
         case deprecated = "DEPRECATED"
         case draft = "DRAFT"
         case pendingApproval = "PENDING_APPROVAL"
         case rejected = "REJECTED"
         case updateFailed = "UPDATE_FAILED"
+        case updatePendingAuth = "UPDATE_PENDING_AUTH"
         case updating = "UPDATING"
         public var description: String { return self.rawValue }
     }
@@ -159,6 +209,17 @@ extension AgentRegistryControl {
         case idempotentParameterMismatchException = "IdempotentParameterMismatchException"
         case resourceConflict = "ResourceConflict"
         case rootEventInOtherSession = "EventInOtherSession"
+        case unsupportedInRegion = "UnsupportedInRegion"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VerificationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case actionRequired = "ACTION_REQUIRED"
+        case active = "ACTIVE"
+        /// A delete is in progress.
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        case suspended = "SUSPENDED"
         public var description: String { return self.rawValue }
     }
 
@@ -316,6 +377,37 @@ extension AgentRegistryControl {
         private enum CodingKeys: String, CodingKey {
             case iamCredentialProvider = "iamCredentialProvider"
             case oauthCredentialProvider = "oauthCredentialProvider"
+        }
+    }
+
+    public enum RegistryRecordSynchronizedSource: AWSDecodableShape, Sendable {
+        /// The GitHub source that the registry read.
+        case gitHub(GitHubSynchronizedSource)
+        /// The Amazon S3 source that the registry read.
+        case s3(S3SynchronizedSource)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .gitHub:
+                let value = try container.decode(GitHubSynchronizedSource.self, forKey: .gitHub)
+                self = .gitHub(value)
+            case .s3:
+                let value = try container.decode(S3SynchronizedSource.self, forKey: .s3)
+                self = .s3(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case gitHub = "gitHub"
+            case s3 = "s3"
         }
     }
 
@@ -487,20 +579,34 @@ extension AgentRegistryControl {
     }
 
     public struct AgentSkillsAdditionalData: AWSEncodableShape & AWSDecodableShape {
+        /// The repository provider of the record's skill source. Set it to GITHUB when skillMd.source or skillPackage.source is a GitHub folder URL. The registry treats an https:// source as a GitHub source only when this member is set. Don't set it for an Amazon S3 source.
+        public let repositoryProvider: AgentSkillsRepositoryProvider?
         /// The markdown skill content associated with an agent skills definition.
         public let skillMd: AgentSkillsMdDescriptor?
+        /// The source that the registry synchronizes the full skill package from. The registry validates and stores the package, sets skillMd.data from its SKILL.md, and returns the package in the artifact member of GetRegistryRecord. You can't set both this source and skillMd.source.
+        public let skillPackage: AgentSkillsPackageDescriptor?
+        /// The provider-specific settings of the record's skill source. For an Amazon S3 source, s3.bucketOwnerAccountId specifies the account that owns the source bucket.
+        public let sourceConfiguration: AgentSkillsSourceConfiguration?
 
         @inlinable
-        public init(skillMd: AgentSkillsMdDescriptor? = nil) {
+        public init(repositoryProvider: AgentSkillsRepositoryProvider? = nil, skillMd: AgentSkillsMdDescriptor? = nil, skillPackage: AgentSkillsPackageDescriptor? = nil, sourceConfiguration: AgentSkillsSourceConfiguration? = nil) {
+            self.repositoryProvider = repositoryProvider
             self.skillMd = skillMd
+            self.skillPackage = skillPackage
+            self.sourceConfiguration = sourceConfiguration
         }
 
         public func validate(name: String) throws {
             try self.skillMd?.validate(name: "\(name).skillMd")
+            try self.skillPackage?.validate(name: "\(name).skillPackage")
+            try self.sourceConfiguration?.validate(name: "\(name).sourceConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case repositoryProvider = "repositoryProvider"
             case skillMd = "skillMd"
+            case skillPackage = "skillPackage"
+            case sourceConfiguration = "sourceConfiguration"
         }
     }
 
@@ -539,7 +645,7 @@ extension AgentRegistryControl {
         public let data: String?
         /// The schema version of the descriptor payload.
         public let dataSchemaVersion: String?
-        /// The optional source configuration used to synchronize the agent skills markdown content.
+        /// The optional source of the skill's SKILL.md only. The registry synchronizes the SKILL.md from this source into data. Specify an s3:// URL of a SKILL.md object, or a GitHub folder URL together with repositoryProvider set to GITHUB. The registry rejects a new https:// URL without repositoryProvider, and you can't set both this source and skillPackage.source.
         public let source: DescriptorSource?
 
         @inlinable
@@ -564,6 +670,24 @@ extension AgentRegistryControl {
         }
     }
 
+    public struct AgentSkillsPackageDescriptor: AWSEncodableShape & AWSDecodableShape {
+        /// The source of the skill package. Specify an s3:// URL of a ZIP object, or a GitHub folder URL together with repositoryProvider set to GITHUB. For a GitHub folder, the registry builds the package from every file in the folder.
+        public let source: DescriptorSource?
+
+        @inlinable
+        public init(source: DescriptorSource? = nil) {
+            self.source = source
+        }
+
+        public func validate(name: String) throws {
+            try self.source?.validate(name: "\(name).source")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case source = "source"
+        }
+    }
+
     public struct ApprovalConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The rules that determine which registry records are automatically approved on submission. When omitted or empty, submitted records require manual review.
         public let autoApprovalRules: [AutoApprovalRule]?
@@ -579,6 +703,86 @@ extension AgentRegistryControl {
 
         private enum CodingKeys: String, CodingKey {
             case autoApprovalRules = "autoApprovalRules"
+        }
+    }
+
+    public struct AssociatePublisherRequest: AWSEncodableShape {
+        /// Optional categorization/hierarchy applied to the public identifier.
+        public let categories: [String]?
+        /// Optional client-provided idempotency token. Retries carrying the same token return the
+        /// originally-created association instead of creating a duplicate.
+        public let clientToken: String?
+        /// The Publisher to associate the Record with.
+        public let publisherArn: String
+        /// The Record being associated.
+        public let recordArn: String
+        /// Optional single DNS label placed in front of the publisher domain (e.g. "agents" ->
+        /// agents.acme.com). Absent means the Record sits directly on the publisher domain.
+        public let subdomain: String?
+
+        @inlinable
+        public init(categories: [String]? = nil, clientToken: String? = AssociatePublisherRequest.idempotencyToken(), publisherArn: String, recordArn: String, subdomain: String? = nil) {
+            self.categories = categories
+            self.clientToken = clientToken
+            self.publisherArn = publisherArn
+            self.recordArn = recordArn
+            self.subdomain = subdomain
+        }
+
+        public func validate(name: String) throws {
+            try self.categories?.forEach {
+                try validate($0, name: "categories[]", parent: name, max: 64)
+                try validate($0, name: "categories[]", parent: name, min: 1)
+                try validate($0, name: "categories[]", parent: name, pattern: "^[a-z0-9._-]+$")
+            }
+            try self.validate(self.categories, name: "categories", parent: name, max: 8)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, max: 2048)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, min: 1)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$")
+            try self.validate(self.recordArn, name: "recordArn", parent: name, max: 2048)
+            try self.validate(self.recordArn, name: "recordArn", parent: name, min: 1)
+            try self.validate(self.recordArn, name: "recordArn", parent: name, pattern: "^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}$")
+            try self.validate(self.subdomain, name: "subdomain", parent: name, max: 63)
+            try self.validate(self.subdomain, name: "subdomain", parent: name, min: 1)
+            try self.validate(self.subdomain, name: "subdomain", parent: name, pattern: "^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case categories = "categories"
+            case clientToken = "clientToken"
+            case publisherArn = "publisherArn"
+            case recordArn = "recordArn"
+            case subdomain = "subdomain"
+        }
+    }
+
+    public struct AssociatePublisherResponse: AWSDecodableShape {
+        public let publicIdentifier: String
+        public let publisher: String
+        public let recordArn: String
+        public let status: AssociationStatus
+        /// The reason for the association's current status, such as why it is suspended. Present only
+        /// when a reason is available.
+        public let statusReason: String?
+
+        @inlinable
+        public init(publicIdentifier: String, publisher: String, recordArn: String, status: AssociationStatus, statusReason: String? = nil) {
+            self.publicIdentifier = publicIdentifier
+            self.publisher = publisher
+            self.recordArn = recordArn
+            self.status = status
+            self.statusReason = statusReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case publicIdentifier = "publicIdentifier"
+            case publisher = "publisher"
+            case recordArn = "recordArn"
+            case status = "status"
+            case statusReason = "statusReason"
         }
     }
 
@@ -644,10 +848,100 @@ extension AgentRegistryControl {
         }
     }
 
+    public struct CreatePublisherRequest: AWSEncodableShape {
+        /// Optional client-provided idempotency token. Retries of the same Create request carrying the
+        /// same token return the originally-created resource instead of creating a duplicate. Forwarded
+        /// to BelfryGlobalCP. Optional and backward-compatible.
+        public let clientToken: String?
+        /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to
+        /// 50 tags.
+        public let tags: [String: String]?
+        public let value: Identifier
+
+        @inlinable
+        public init(clientToken: String? = CreatePublisherRequest.idempotencyToken(), tags: [String: String]? = nil, value: Identifier) {
+            self.clientToken = clientToken
+            self.tags = tags
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9\\s._:/=+@-]*$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9\\s._:/=+@-]*$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.value.validate(name: "\(name).value")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case tags = "tags"
+            case value = "value"
+        }
+    }
+
+    public struct CreatePublisherResponse: AWSDecodableShape {
+        /// The date and time that the publisher was created.
+        public let createdAt: Date
+        public let domainChallenge: DomainChallenge?
+        /// The identifier type. `DOMAIN` is the only supported value.
+        public let identifierType: IdentifierType?
+        public let publisherArn: String
+        /// The domain verification status of the publisher:
+        /// - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by `domainChallenge`.
+        /// - `ACTIVE`: The domain is verified. You can associate registry records with the publisher.
+        /// - `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing.
+        /// - `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call `ValidatePublisher` to try again.
+        /// - `DELETING`: A delete is in progress.
+        public let status: VerificationStatus
+        /// The reason for the publisher's current status, such as why verification failed. Present
+        /// only when a reason is available.
+        public let statusReason: String?
+        /// The tags attached to the publisher.
+        public let tags: [String: String]?
+        /// The date and time that the publisher was last updated.
+        public let updatedAt: Date
+        public let value: Identifier
+
+        @inlinable
+        public init(createdAt: Date, domainChallenge: DomainChallenge? = nil, identifierType: IdentifierType? = nil, publisherArn: String, status: VerificationStatus, statusReason: String? = nil, tags: [String: String]? = nil, updatedAt: Date, value: Identifier) {
+            self.createdAt = createdAt
+            self.domainChallenge = domainChallenge
+            self.identifierType = identifierType
+            self.publisherArn = publisherArn
+            self.status = status
+            self.statusReason = statusReason
+            self.tags = tags
+            self.updatedAt = updatedAt
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case domainChallenge = "domainChallenge"
+            case identifierType = "identifierType"
+            case publisherArn = "publisherArn"
+            case status = "status"
+            case statusReason = "statusReason"
+            case tags = "tags"
+            case updatedAt = "updatedAt"
+            case value = "value"
+        }
+    }
+
     public struct CreateRegistryRecordRequest: AWSEncodableShape {
+        /// The skill package to store with the record, for a record of type SKILL with an agentSkillsDefinition descriptor. The registry validates the package after the operation returns and sets skillMd.data from the package's SKILL.md. A request that uploads a package can't also set a skill source or send new skillMd.data.
+        public let artifact: RegistryRecordArtifactUpload?
         /// Client token for idempotency
         public let clientToken: String?
-        /// The custom metadata to attach to the registry record. Each key must match a property defined in the registry's custom metadata schema. Values can be strings (maximum 128 characters) or native JSON booleans (true or false). Values are validated against the schema at creation time.
+        /// The custom metadata for the record. Values are strings or JSON booleans.
         public let customMetadata: AWSDocument?
         /// The description of the registry record
         public let description: String?
@@ -669,7 +963,8 @@ extension AgentRegistryControl {
         public let tags: [String: String]?
 
         @inlinable
-        public init(clientToken: String? = CreateRegistryRecordRequest.idempotencyToken(), customMetadata: AWSDocument? = nil, description: String? = nil, descriptors: Descriptors, displayName: String? = nil, name: String, provenance: [Provenance]? = nil, recordType: RecordType, recordVersion: String? = nil, registryId: String, tags: [String: String]? = nil) {
+        public init(artifact: RegistryRecordArtifactUpload? = nil, clientToken: String? = CreateRegistryRecordRequest.idempotencyToken(), customMetadata: AWSDocument? = nil, description: String? = nil, descriptors: Descriptors, displayName: String? = nil, name: String, provenance: [Provenance]? = nil, recordType: RecordType, recordVersion: String? = nil, registryId: String, tags: [String: String]? = nil) {
+            self.artifact = artifact
             self.clientToken = clientToken
             self.customMetadata = customMetadata
             self.description = description
@@ -686,6 +981,7 @@ extension AgentRegistryControl {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.artifact, forKey: .artifact)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.customMetadata, forKey: .customMetadata)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -700,6 +996,7 @@ extension AgentRegistryControl {
         }
 
         public func validate(name: String) throws {
+            try self.artifact?.validate(name: "\(name).artifact")
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
@@ -733,6 +1030,7 @@ extension AgentRegistryControl {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifact = "artifact"
             case clientToken = "clientToken"
             case customMetadata = "customMetadata"
             case description = "description"
@@ -747,18 +1045,22 @@ extension AgentRegistryControl {
     }
 
     public struct CreateRegistryRecordResponse: AWSDecodableShape {
+        /// The authorization that a GitHub user must complete before the record's synchronization starts. Present only in this response, and only while the status is CREATE_PENDING_AUTH. If the status is CREATE_PENDING_AUTH but this member is absent, call UpdateRegistryRecord with triggerSynchronization to get a new authorization link.
+        public let authorizationData: AuthorizationData?
         /// The ARN of the created registry record
         public let recordArn: String
-        /// The status of the registry record, set to CREATING while the asynchronous workflow is in progress
+        /// The status of the registry record. CREATING means that the asynchronous workflow is in progress. CREATE_PENDING_AUTH means that the record waits for a GitHub user to authorize access before it synchronizes from its GitHub source. For the authorization link, see authorizationData.
         public let status: RegistryRecordStatus
 
         @inlinable
-        public init(recordArn: String, status: RegistryRecordStatus) {
+        public init(authorizationData: AuthorizationData? = nil, recordArn: String, status: RegistryRecordStatus) {
+            self.authorizationData = authorizationData
             self.recordArn = recordArn
             self.status = status
         }
 
         private enum CodingKeys: String, CodingKey {
+            case authorizationData = "authorizationData"
             case recordArn = "recordArn"
             case status = "status"
         }
@@ -905,7 +1207,7 @@ extension AgentRegistryControl {
         public let allowedScopes: [String]?
         /// Additional custom claim validations applied to the inbound JWT.
         public let customClaims: [CustomClaimValidationType]?
-        /// The OpenID Connect discovery URL used to retrieve the identity provider's metadata and signing keys.
+        /// The OpenID Connect discovery or OAuth 2.0 authorization server metadata URL used to retrieve the identity provider's metadata and signing keys.
         public let discoveryUrl: String
         /// The private endpoint used to reach the identity provider's discovery URL over a private network path.
         public let privateEndpoint: PrivateEndpoint?
@@ -946,7 +1248,7 @@ extension AgentRegistryControl {
             try self.validate(self.customClaims, name: "customClaims", parent: name, min: 1)
             try self.validate(self.discoveryUrl, name: "discoveryUrl", parent: name, max: 2048)
             try self.validate(self.discoveryUrl, name: "discoveryUrl", parent: name, min: 1)
-            try self.validate(self.discoveryUrl, name: "discoveryUrl", parent: name, pattern: "^.+/\\.well-known/openid-configuration$")
+            try self.validate(self.discoveryUrl, name: "discoveryUrl", parent: name, pattern: "^[^\\s?#]+/\\.well-known/(openid-configuration|oauth-authorization-server)(/[^\\s?#]+)?$")
             try self.privateEndpoint?.validate(name: "\(name).privateEndpoint")
             try self.privateEndpointOverrides?.forEach {
                 try $0.validate(name: "\(name).privateEndpointOverrides[]")
@@ -966,9 +1268,9 @@ extension AgentRegistryControl {
     }
 
     public struct CustomMetadataSchemaConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// The default JSON Schema that applies to record types without a specific override. Supported property types are string, string with an enum constraint, string with a uri format, and boolean.
+        /// A JSON Schema with the common attributes: fields that records of every record type can carry.
         public let defaultSchema: String?
-        /// A list of per-record-type schema overrides. When a record's type matches an override, that override's schema is used instead of the default schema for validation. If you don't specify an override for a record type, the default schema applies. If no default schema exists, custom metadata on records of that type is rejected.
+        /// The fields for individual record types. Records of a record type can carry the common attributes defined in defaultSchema plus that record type's fields.
         public let recordTypeSchemaOverrides: [RecordTypeSchemaOverride]?
 
         @inlinable
@@ -978,18 +1280,41 @@ extension AgentRegistryControl {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.defaultSchema, name: "defaultSchema", parent: name, max: 10240)
+            try self.validate(self.defaultSchema, name: "defaultSchema", parent: name, max: 16384)
             try self.validate(self.defaultSchema, name: "defaultSchema", parent: name, min: 1)
             try self.recordTypeSchemaOverrides?.forEach {
                 try $0.validate(name: "\(name).recordTypeSchemaOverrides[]")
             }
-            try self.validate(self.recordTypeSchemaOverrides, name: "recordTypeSchemaOverrides", parent: name, max: 5)
+            try self.validate(self.recordTypeSchemaOverrides, name: "recordTypeSchemaOverrides", parent: name, max: 10)
         }
 
         private enum CodingKeys: String, CodingKey {
             case defaultSchema = "defaultSchema"
             case recordTypeSchemaOverrides = "recordTypeSchemaOverrides"
         }
+    }
+
+    public struct DeletePublisherRequest: AWSEncodableShape {
+        public let publisherArn: String
+
+        @inlinable
+        public init(publisherArn: String) {
+            self.publisherArn = publisherArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.publisherArn, key: "publisherArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, max: 2048)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, min: 1)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct DeleteRegistryRecordRequest: AWSEncodableShape {
@@ -1086,7 +1411,7 @@ extension AgentRegistryControl {
     public struct DescriptorSourceFromUrl: AWSEncodableShape & AWSDecodableShape {
         /// The credential providers used to authenticate when fetching descriptor content from the source URL.
         public let credentialProviderConfigurations: [RegistryRecordCredentialProviderConfiguration]?
-        /// The URL from which the descriptor content is retrieved.
+        /// The URL from which the descriptor content is retrieved. For an agent skill source, specify an s3:// URL of an object in a bucket in the same Amazon Web Services Region as the registry. For a GitHub skill source, specify a GitHub folder URL in the form https://host/owner/repo/tree/branch-or-tag/path. Other descriptor sources use https:// URLs.
         public let url: String
 
         @inlinable
@@ -1102,7 +1427,7 @@ extension AgentRegistryControl {
             try self.validate(self.credentialProviderConfigurations, name: "credentialProviderConfigurations", parent: name, max: 1)
             try self.validate(self.url, name: "url", parent: name, max: 2048)
             try self.validate(self.url, name: "url", parent: name, min: 1)
-            try self.validate(self.url, name: "url", parent: name, pattern: "^https://.*$")
+            try self.validate(self.url, name: "url", parent: name, pattern: "^(https|s3)://.*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1124,15 +1449,18 @@ extension AgentRegistryControl {
         public let http: HttpDescriptor?
         /// The MCP server descriptor, populated when the record type is MCP.
         public let mcpServer: McpServerDescriptor?
+        /// The signature agent card descriptor, populated when the record type is WEB_BOT.
+        public let signatureAgentCard: SignatureAgentCardDescriptor?
 
         @inlinable
-        public init(a2aAgentCard: A2aAgentCardDescriptor? = nil, agentSkillsDefinition: AgentSkillsDefinitionDescriptor? = nil, agui: AgUiDescriptor? = nil, custom: CustomDescriptor? = nil, http: HttpDescriptor? = nil, mcpServer: McpServerDescriptor? = nil) {
+        public init(a2aAgentCard: A2aAgentCardDescriptor? = nil, agentSkillsDefinition: AgentSkillsDefinitionDescriptor? = nil, agui: AgUiDescriptor? = nil, custom: CustomDescriptor? = nil, http: HttpDescriptor? = nil, mcpServer: McpServerDescriptor? = nil, signatureAgentCard: SignatureAgentCardDescriptor? = nil) {
             self.a2aAgentCard = a2aAgentCard
             self.agentSkillsDefinition = agentSkillsDefinition
             self.agui = agui
             self.custom = custom
             self.http = http
             self.mcpServer = mcpServer
+            self.signatureAgentCard = signatureAgentCard
         }
 
         public func validate(name: String) throws {
@@ -1142,6 +1470,7 @@ extension AgentRegistryControl {
             try self.custom?.validate(name: "\(name).custom")
             try self.http?.validate(name: "\(name).http")
             try self.mcpServer?.validate(name: "\(name).mcpServer")
+            try self.signatureAgentCard?.validate(name: "\(name).signatureAgentCard")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1151,7 +1480,31 @@ extension AgentRegistryControl {
             case custom = "custom"
             case http = "http"
             case mcpServer = "mcpServer"
+            case signatureAgentCard = "signatureAgentCard"
         }
+    }
+
+    public struct DisassociatePublisherRequest: AWSEncodableShape {
+        public let recordArn: String
+
+        @inlinable
+        public init(recordArn: String) {
+            self.recordArn = recordArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.recordArn, key: "recordArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.recordArn, name: "recordArn", parent: name, max: 2048)
+            try self.validate(self.recordArn, name: "recordArn", parent: name, min: 1)
+            try self.validate(self.recordArn, name: "recordArn", parent: name, pattern: "^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct DiscoveryConfiguration: AWSEncodableShape & AWSDecodableShape {
@@ -1176,6 +1529,25 @@ extension AgentRegistryControl {
         }
     }
 
+    public struct DomainChallenge: AWSDecodableShape {
+        /// The name of the DNS TXT record to create, such as `_acme-challenge.example.com`.
+        public let recordName: String
+        /// The value to publish in the DNS TXT record. A new value is issued each time verification
+        /// restarts, and earlier values no longer verify the domain.
+        public let recordValue: String
+
+        @inlinable
+        public init(recordName: String, recordValue: String) {
+            self.recordName = recordName
+            self.recordValue = recordValue
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case recordName = "recordName"
+            case recordValue = "recordValue"
+        }
+    }
+
     public struct EncryptionConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the customer-managed Amazon Web Services KMS key used to encrypt the registry's content. The key must be a symmetric encryption key in the same Amazon Web Services account and Region as the registry.
         public let kmsKeyArn: String
@@ -1194,6 +1566,29 @@ extension AgentRegistryControl {
         private enum CodingKeys: String, CodingKey {
             case kmsKeyArn = "kmsKeyArn"
         }
+    }
+
+    public struct GetPublisherRequest: AWSEncodableShape {
+        public let publisherArn: String
+
+        @inlinable
+        public init(publisherArn: String) {
+            self.publisherArn = publisherArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.publisherArn, key: "publisherArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, max: 2048)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, min: 1)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct GetRegistryRecordRequest: AWSEncodableShape {
@@ -1228,6 +1623,8 @@ extension AgentRegistryControl {
     }
 
     public struct GetRegistryRecordResponse: AWSDecodableShape {
+        /// The skill package of the record's latest revision, including a revision in DRAFT or PENDING_APPROVAL status, as a download URL and a SHA-256 checksum. While an update of the record is in progress or after it fails, this is the last package that passed validation, unless the update switches between an uploaded package and a synchronized one: then it is absent until the update succeeds. Absent while the record is being created or after its creation fails, and when the record has no package, for example when its content is inline or it synchronizes only SKILL.md.
+        public let artifact: RegistryRecordArtifactDownload?
         /// The timestamp when the registry record was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -1241,7 +1638,7 @@ extension AgentRegistryControl {
         public let customMetadataSchemaComplianceStatus: CustomMetadataSchemaComplianceStatus?
         /// A description of the registry record.
         public let description: String?
-        /// The typed descriptors that define the content of the registry record.
+        /// The typed descriptors that define the content of the registry record. For a skill record with a skill package or a synchronized source, skillMd.data contains the SKILL.md that the registry took from the package or the source.
         public let descriptors: Descriptors?
         /// The human-readable display name of the registry record.
         public let displayName: String?
@@ -1263,12 +1660,15 @@ extension AgentRegistryControl {
         public let status: RegistryRecordStatus
         /// The reason for the current status. Typically populated when the status indicates a failure state.
         public let statusReason: String?
+        /// The source that the registry last synchronized the record's skill content from, including when the registry read the source and which version it read. Absent until the first successful synchronization, and after an update replaces the synchronized content, for example with an uploaded package. A failed synchronization leaves this member unchanged. After you change the source, this member shows the previous source until the registry successfully synchronizes from the new source.
+        public let synchronizedSource: RegistryRecordSynchronizedSource?
         /// The timestamp when the registry record was last updated.
         @CustomCoding<ISO8601DateCoder>
         public var updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, createdBy: String? = nil, createdByAutoDetection: Bool? = nil, customMetadata: AWSDocument? = nil, customMetadataSchemaComplianceStatus: CustomMetadataSchemaComplianceStatus? = nil, description: String? = nil, descriptors: Descriptors? = nil, displayName: String? = nil, name: String, provenance: [Provenance]? = nil, recordArn: String, recordId: String, recordType: RecordType, recordVersion: String? = nil, registryArn: String, status: RegistryRecordStatus, statusReason: String? = nil, updatedAt: Date) {
+        public init(artifact: RegistryRecordArtifactDownload? = nil, createdAt: Date, createdBy: String? = nil, createdByAutoDetection: Bool? = nil, customMetadata: AWSDocument? = nil, customMetadataSchemaComplianceStatus: CustomMetadataSchemaComplianceStatus? = nil, description: String? = nil, descriptors: Descriptors? = nil, displayName: String? = nil, name: String, provenance: [Provenance]? = nil, recordArn: String, recordId: String, recordType: RecordType, recordVersion: String? = nil, registryArn: String, status: RegistryRecordStatus, statusReason: String? = nil, synchronizedSource: RegistryRecordSynchronizedSource? = nil, updatedAt: Date) {
+            self.artifact = artifact
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.createdByAutoDetection = createdByAutoDetection
@@ -1286,10 +1686,12 @@ extension AgentRegistryControl {
             self.registryArn = registryArn
             self.status = status
             self.statusReason = statusReason
+            self.synchronizedSource = synchronizedSource
             self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifact = "artifact"
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case createdByAutoDetection = "createdByAutoDetection"
@@ -1307,6 +1709,7 @@ extension AgentRegistryControl {
             case registryArn = "registryArn"
             case status = "status"
             case statusReason = "statusReason"
+            case synchronizedSource = "synchronizedSource"
             case updatedAt = "updatedAt"
         }
     }
@@ -1399,6 +1802,29 @@ extension AgentRegistryControl {
         }
     }
 
+    public struct GitHubSynchronizedSource: AWSDecodableShape {
+        /// The commit that the source's branch or tag pointed to when the registry read it.
+        public let commitId: String
+        /// The timestamp when the registry read the source.
+        @CustomCoding<ISO8601DateCoder>
+        public var synchronizedAt: Date
+        /// The source URL that the registry read.
+        public let url: String
+
+        @inlinable
+        public init(commitId: String, synchronizedAt: Date, url: String) {
+            self.commitId = commitId
+            self.synchronizedAt = synchronizedAt
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case commitId = "commitId"
+            case synchronizedAt = "synchronizedAt"
+            case url = "url"
+        }
+    }
+
     public struct HttpDescriptor: AWSEncodableShape & AWSDecodableShape {
         public let source: DescriptorSource?
 
@@ -1413,6 +1839,102 @@ extension AgentRegistryControl {
 
         private enum CodingKeys: String, CodingKey {
             case source = "source"
+        }
+    }
+
+    public struct ListPublisherAssociationsRequest: AWSEncodableShape {
+        public let maxResults: Int?
+        public let nextToken: String?
+        public let publisherArn: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, publisherArn: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.publisherArn = publisherArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.publisherArn, key: "publisherArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S*$")
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, max: 2048)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, min: 1)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListPublisherAssociationsResponse: AWSDecodableShape {
+        /// The publisher associations on this page of results.
+        public let items: [PublisherAssociation]
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [PublisherAssociation], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListPublishersRequest: AWSEncodableShape {
+        public let maxResults: Int?
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListPublishersResponse: AWSDecodableShape {
+        /// Summaries of the publishers on this page of results.
+        public let items: [PublisherSummary]
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [PublisherSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
         }
     }
 
@@ -1712,6 +2234,33 @@ extension AgentRegistryControl {
         }
     }
 
+    public struct OAuth2AuthorizationData: AWSDecodableShape {
+        /// The identifier of this authorization attempt.
+        public let authorizationAttemptId: String?
+        /// The URL that the user opens to approve access. The link is valid for up to 10 minutes. Treat it as sensitive and give it only to the user who approves access.
+        public let authorizationUrl: String
+        /// The timestamp when the authorization link expires, 10 minutes after the authorization started. A request that joins an authorization in progress gets less time, and the link might stop working shortly before this time.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var expiresAt: Date?
+        /// The AgentCore Identity user ID that the authorization is for. Store it with your signed-in user and pass it as userIdentifier.userId when your application calls CompleteResourceTokenAuth.
+        public let userId: String?
+
+        @inlinable
+        public init(authorizationAttemptId: String? = nil, authorizationUrl: String, expiresAt: Date? = nil, userId: String? = nil) {
+            self.authorizationAttemptId = authorizationAttemptId
+            self.authorizationUrl = authorizationUrl
+            self.expiresAt = expiresAt
+            self.userId = userId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case authorizationAttemptId = "authorizationAttemptId"
+            case authorizationUrl = "authorizationUrl"
+            case expiresAt = "expiresAt"
+            case userId = "userId"
+        }
+    }
+
     public struct PrivateEndpointOverride: AWSEncodableShape & AWSDecodableShape {
         /// The domain name to which this private endpoint override applies.
         public let domain: String
@@ -1791,10 +2340,125 @@ extension AgentRegistryControl {
         }
     }
 
+    public struct Publisher: AWSDecodableShape {
+        /// The date and time that the publisher was created.
+        public let createdAt: Date
+        public let domainChallenge: DomainChallenge?
+        /// The identifier type. `DOMAIN` is the only supported value.
+        public let identifierType: IdentifierType?
+        public let publisherArn: String
+        /// The domain verification status of the publisher:
+        /// - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by `domainChallenge`.
+        /// - `ACTIVE`: The domain is verified. You can associate registry records with the publisher.
+        /// - `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing.
+        /// - `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call `ValidatePublisher` to try again.
+        /// - `DELETING`: A delete is in progress.
+        public let status: VerificationStatus
+        /// The reason for the publisher's current status, such as why verification failed. Present
+        /// only when a reason is available.
+        public let statusReason: String?
+        /// The tags attached to the publisher.
+        public let tags: [String: String]?
+        /// The date and time that the publisher was last updated.
+        public let updatedAt: Date
+        public let value: Identifier
+
+        @inlinable
+        public init(createdAt: Date, domainChallenge: DomainChallenge? = nil, identifierType: IdentifierType? = nil, publisherArn: String, status: VerificationStatus, statusReason: String? = nil, tags: [String: String]? = nil, updatedAt: Date, value: Identifier) {
+            self.createdAt = createdAt
+            self.domainChallenge = domainChallenge
+            self.identifierType = identifierType
+            self.publisherArn = publisherArn
+            self.status = status
+            self.statusReason = statusReason
+            self.tags = tags
+            self.updatedAt = updatedAt
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case domainChallenge = "domainChallenge"
+            case identifierType = "identifierType"
+            case publisherArn = "publisherArn"
+            case status = "status"
+            case statusReason = "statusReason"
+            case tags = "tags"
+            case updatedAt = "updatedAt"
+            case value = "value"
+        }
+    }
+
+    public struct PublisherAssociation: AWSDecodableShape {
+        public let publicIdentifier: String
+        public let publisher: String
+        public let recordArn: String
+        public let status: AssociationStatus
+        /// The reason for the association's current status, such as why it is suspended. Present only
+        /// when a reason is available.
+        public let statusReason: String?
+
+        @inlinable
+        public init(publicIdentifier: String, publisher: String, recordArn: String, status: AssociationStatus, statusReason: String? = nil) {
+            self.publicIdentifier = publicIdentifier
+            self.publisher = publisher
+            self.recordArn = recordArn
+            self.status = status
+            self.statusReason = statusReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case publicIdentifier = "publicIdentifier"
+            case publisher = "publisher"
+            case recordArn = "recordArn"
+            case status = "status"
+            case statusReason = "statusReason"
+        }
+    }
+
+    public struct PublisherSummary: AWSDecodableShape {
+        /// The number of registry records associated with the publisher, in any association status.
+        /// Omitted when the count isn't available.
+        public let associationCount: Int?
+        /// The date and time that the publisher was created.
+        public let createdAt: Date
+        /// The identifier type. `DOMAIN` is the only supported value.
+        public let identifierType: IdentifierType?
+        /// The number of the publisher's associations that are in PENDING_APPROVAL. Omitted when the
+        /// count isn't available.
+        public let pendingAssociationApprovalCount: Int?
+        public let publisherArn: String
+        /// The domain verification status of the publisher: `ACTION_REQUIRED`, `ACTIVE`, `SUSPENDED`,
+        /// `FAILED`, or `DELETING`. Only an `ACTIVE` publisher accepts new registry record associations.
+        public let status: VerificationStatus
+        public let value: Identifier
+
+        @inlinable
+        public init(associationCount: Int? = nil, createdAt: Date, identifierType: IdentifierType? = nil, pendingAssociationApprovalCount: Int? = nil, publisherArn: String, status: VerificationStatus, value: Identifier) {
+            self.associationCount = associationCount
+            self.createdAt = createdAt
+            self.identifierType = identifierType
+            self.pendingAssociationApprovalCount = pendingAssociationApprovalCount
+            self.publisherArn = publisherArn
+            self.status = status
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associationCount = "associationCount"
+            case createdAt = "createdAt"
+            case identifierType = "identifierType"
+            case pendingAssociationApprovalCount = "pendingAssociationApprovalCount"
+            case publisherArn = "publisherArn"
+            case status = "status"
+            case value = "value"
+        }
+    }
+
     public struct RecordTypeSchemaOverride: AWSEncodableShape & AWSDecodableShape {
-        /// The record type that this schema override applies to.
+        /// The record type these fields apply to.
         public let recordType: RecordType
-        /// The JSON Schema for the specified record type. Must follow the same structural rules as the default schema.
+        /// A JSON Schema with the fields for this record type.
         public let schema: String
 
         @inlinable
@@ -1804,7 +2468,7 @@ extension AgentRegistryControl {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.schema, name: "schema", parent: name, max: 10240)
+            try self.validate(self.schema, name: "schema", parent: name, max: 16384)
             try self.validate(self.schema, name: "schema", parent: name, min: 1)
         }
 
@@ -1838,6 +2502,48 @@ extension AgentRegistryControl {
         private enum CodingKeys: String, CodingKey {
             case name = "name"
             case values = "values"
+        }
+    }
+
+    public struct RegistryRecordArtifactDownload: AWSDecodableShape {
+        /// A presigned Amazon S3 URL that downloads the package. The URL is valid for up to 5 minutes, and the response doesn't include its expiry time. To get a new URL, call the operation again. Anyone who has the URL can download the package until it expires, so don't log, store, or share it.
+        public let downloadUrl: String?
+        /// The SHA-256 checksum of the package, as 64 lowercase hexadecimal characters. The download response carries no signature that you can check, so compare the checksum of the file that you download with this value before you use the package.
+        public let sha256: String?
+
+        @inlinable
+        public init(downloadUrl: String? = nil, sha256: String? = nil) {
+            self.downloadUrl = downloadUrl
+            self.sha256 = sha256
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case downloadUrl = "downloadUrl"
+            case sha256 = "sha256"
+        }
+    }
+
+    public struct RegistryRecordArtifactUpload: AWSEncodableShape {
+        /// The ZIP archive of the skill package, up to 5 MiB (5,242,880 bytes). In a JSON request, the content is base64-encoded. The Amazon Web Services SDKs encode it for you.
+        public let content: AWSBase64Data
+        /// The optional SHA-256 checksum of the ZIP archive, as 64 lowercase hexadecimal characters, computed over the archive's bytes rather than its base64 text. If it doesn't match the content, the request fails with a ValidationException.
+        public let sha256: String?
+
+        @inlinable
+        public init(content: AWSBase64Data, sha256: String? = nil) {
+            self.content = content
+            self.sha256 = sha256
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sha256, name: "sha256", parent: name, max: 64)
+            try self.validate(self.sha256, name: "sha256", parent: name, min: 64)
+            try self.validate(self.sha256, name: "sha256", parent: name, pattern: "^[0-9a-f]{64}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case content = "content"
+            case sha256 = "sha256"
         }
     }
 
@@ -1891,11 +2597,11 @@ extension AgentRegistryControl {
     }
 
     public struct RegistryRecordIamCredentialProvider: AWSEncodableShape & AWSDecodableShape {
-        /// The Amazon Web Services Region to use for request signing. If not specified, the Region is derived from the source URL hostname, falling back to the Region of the registry.
+        /// The Amazon Web Services Region to use for request signing. If not specified, the Region is derived from the source URL hostname, falling back to the Region of the registry. For an Amazon S3 skill source, omit it or set it to the Region of the registry.
         public let region: String?
         /// The Amazon Resource Name (ARN) of the IAM role to assume for request signing.
         public let roleArn: String?
-        /// The service name to use for request signing, such as execute-api.
+        /// The service name to use for request signing, such as execute-api. For an Amazon S3 skill source, omit it or set it to s3.
         public let service: String?
 
         @inlinable
@@ -1927,18 +2633,21 @@ extension AgentRegistryControl {
     public struct RegistryRecordOAuthCredentialProvider: AWSEncodableShape & AWSDecodableShape {
         /// Additional parameters to include in the OAuth 2.0 token request.
         public let customParameters: [String: String]?
-        /// The OAuth 2.0 grant type used to obtain access tokens.
+        /// The OAuth 2.0 grant type used to obtain access tokens. A GitHub skill source requires AUTHORIZATION_CODE. Other sources, such as MCP server and A2A agent card sources, use CLIENT_CREDENTIALS. A GitHub source takes exactly one OAuth credential provider, in the registry's Amazon Web Services account and Region. Only an IAM role or IAM user in the account that owns the registry can set, synchronize, or reauthorize it, and the caller needs bedrock-agentcore:GetWorkloadAccessTokenForUserId and bedrock-agentcore:GetResourceOauth2Token on the registry's workload identity, registry- followed by the registry ID.
         public let grantType: RegistryRecordOAuthGrantType?
         /// The Amazon Resource Name (ARN) of the OAuth 2.0 credential provider resource in Amazon Bedrock AgentCore Identity.
         public let providerArn: String
+        /// The URL that the user's browser returns to after the user approves access on GitHub, for the AUTHORIZATION_CODE grant. There, your application completes the authorization by calling the Amazon Bedrock AgentCore Identity CompleteResourceTokenAuth operation with the userId from authorizationData. If you omit it, the user returns to the Amazon Web Services Agent Registry console, which completes the authorization when the user is signed in as the IAM principal that made the request. A request that joins an authorization already in progress uses the return URL of the request that started it.
+        public let returnUrl: String?
         /// The OAuth 2.0 scopes to request when obtaining access tokens.
         public let scopes: [String]?
 
         @inlinable
-        public init(customParameters: [String: String]? = nil, grantType: RegistryRecordOAuthGrantType? = nil, providerArn: String, scopes: [String]? = nil) {
+        public init(customParameters: [String: String]? = nil, grantType: RegistryRecordOAuthGrantType? = nil, providerArn: String, returnUrl: String? = nil, scopes: [String]? = nil) {
             self.customParameters = customParameters
             self.grantType = grantType
             self.providerArn = providerArn
+            self.returnUrl = returnUrl
             self.scopes = scopes
         }
 
@@ -1946,12 +2655,16 @@ extension AgentRegistryControl {
             try self.validate(self.providerArn, name: "providerArn", parent: name, max: 2048)
             try self.validate(self.providerArn, name: "providerArn", parent: name, min: 1)
             try self.validate(self.providerArn, name: "providerArn", parent: name, pattern: "^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:.*$")
+            try self.validate(self.returnUrl, name: "returnUrl", parent: name, max: 2048)
+            try self.validate(self.returnUrl, name: "returnUrl", parent: name, min: 1)
+            try self.validate(self.returnUrl, name: "returnUrl", parent: name, pattern: "^\\w+:(\\/?\\/?)[^\\s]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case customParameters = "customParameters"
             case grantType = "grantType"
             case providerArn = "providerArn"
+            case returnUrl = "returnUrl"
             case scopes = "scopes"
         }
     }
@@ -2077,6 +2790,101 @@ extension AgentRegistryControl {
             case status = "status"
             case statusReason = "statusReason"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct S3SourceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the Amazon Web Services account that owns the source bucket. The registry checks that the bucket belongs to this account each time it reads the source. If you omit it for a source that uses an IAM role, the registry expects the bucket to be in the role's account. If you omit it for a source that has no credential provider, which the registry reads as a public object, the request fails with a ValidationException.
+        public let bucketOwnerAccountId: String?
+
+        @inlinable
+        public init(bucketOwnerAccountId: String? = nil) {
+            self.bucketOwnerAccountId = bucketOwnerAccountId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, max: 12)
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, min: 12)
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, pattern: "^[0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucketOwnerAccountId = "bucketOwnerAccountId"
+        }
+    }
+
+    public struct S3SynchronizedSource: AWSDecodableShape {
+        /// The entity tag (ETag) of the object that the registry read, without quotes, when the object has no version ID. Not recorded for a SKILL.md source on a registry that is encrypted with a customer managed key.
+        public let eTag: String?
+        /// The timestamp when the registry read the source.
+        @CustomCoding<ISO8601DateCoder>
+        public var synchronizedAt: Date
+        /// The source URL that the registry read.
+        public let url: String
+        /// The version ID of the object that the registry read. Absent when the bucket isn't versioned.
+        public let versionId: String?
+
+        @inlinable
+        public init(eTag: String? = nil, synchronizedAt: Date, url: String, versionId: String? = nil) {
+            self.eTag = eTag
+            self.synchronizedAt = synchronizedAt
+            self.url = url
+            self.versionId = versionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case eTag = "eTag"
+            case synchronizedAt = "synchronizedAt"
+            case url = "url"
+            case versionId = "versionId"
+        }
+    }
+
+    public struct SignatureAgentCardAdditionalData: AWSEncodableShape & AWSDecodableShape {
+        /// The bot category that describes the purpose of the web bot identified by the signature agent card descriptor.
+        public let category: BotCategory?
+
+        @inlinable
+        public init(category: BotCategory? = nil) {
+            self.category = category
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case category = "category"
+        }
+    }
+
+    public struct SignatureAgentCardDescriptor: AWSEncodableShape & AWSDecodableShape {
+        /// Additional data associated with the signature agent card descriptor, such as the bot category.
+        public let additionalData: SignatureAgentCardAdditionalData?
+        /// The signature agent card content, serialized as descriptor payload data.
+        public let data: String?
+        /// The schema version of the descriptor payload.
+        public let dataSchemaVersion: String?
+        /// The optional source configuration used to synchronize the signature agent card descriptor content.
+        public let source: DescriptorSource?
+
+        @inlinable
+        public init(additionalData: SignatureAgentCardAdditionalData? = nil, data: String? = nil, dataSchemaVersion: String? = nil, source: DescriptorSource? = nil) {
+            self.additionalData = additionalData
+            self.data = data
+            self.dataSchemaVersion = dataSchemaVersion
+            self.source = source
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.data, name: "data", parent: name, max: 102400)
+            try self.validate(self.data, name: "data", parent: name, min: 1)
+            try self.validate(self.dataSchemaVersion, name: "dataSchemaVersion", parent: name, max: 255)
+            try self.validate(self.dataSchemaVersion, name: "dataSchemaVersion", parent: name, min: 1)
+            try self.source?.validate(name: "\(name).source")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalData = "additionalData"
+            case data = "data"
+            case dataSchemaVersion = "dataSchemaVersion"
+            case source = "source"
         }
     }
 
@@ -2222,7 +3030,47 @@ extension AgentRegistryControl {
         public init() {}
     }
 
+    public struct UpdatePublisherAssociationApprovalStatusRequest: AWSEncodableShape {
+        public let approvalStatus: AssociationApprovalStatus
+        /// The curator's reason for the decision; may be empty.
+        public let approvalStatusReason: String
+        public let recordArn: String
+
+        @inlinable
+        public init(approvalStatus: AssociationApprovalStatus, approvalStatusReason: String, recordArn: String) {
+            self.approvalStatus = approvalStatus
+            self.approvalStatusReason = approvalStatusReason
+            self.recordArn = recordArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.approvalStatus, forKey: .approvalStatus)
+            try container.encode(self.approvalStatusReason, forKey: .approvalStatusReason)
+            request.encodePath(self.recordArn, key: "recordArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.approvalStatusReason, name: "approvalStatusReason", parent: name, max: 255)
+            try self.validate(self.recordArn, name: "recordArn", parent: name, max: 2048)
+            try self.validate(self.recordArn, name: "recordArn", parent: name, min: 1)
+            try self.validate(self.recordArn, name: "recordArn", parent: name, pattern: "^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approvalStatus = "approvalStatus"
+            case approvalStatusReason = "approvalStatusReason"
+        }
+    }
+
+    public struct UpdatePublisherAssociationApprovalStatusResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct UpdateRegistryRecordRequest: AWSEncodableShape {
+        /// The change to the record's uploaded skill package. Omit it to keep the current package, specify an empty object to remove an uploaded package, or specify optionalValue to upload a new package. An empty object doesn't remove a package that the record synchronizes from a source. To stop that synchronization, remove skillPackage. A request that changes skillMd.data replaces the record's package with that text, even if you omit this member.
+        public let artifact: UpdatedRegistryRecordArtifact?
         /// The updated custom metadata for the registry record. Values can be strings (maximum 128 characters) or native JSON booleans (true or false). Omit to leave the existing metadata unchanged. Supply the wrapper with a full replacement set to update, or with a null value to clear all metadata.
         public let customMetadata: UpdatedCustomMetadataMap?
         /// The updated description of the registry record. Omit to leave the description unchanged; provide an empty wrapper to unset it.
@@ -2231,6 +3079,8 @@ extension AgentRegistryControl {
         public let descriptors: UpdatedDescriptors?
         /// The updated display name of the registry record. Omit to leave the display name unchanged; provide an empty wrapper to unset it.
         public let displayName: UpdatedDisplayName?
+        /// Specifies whether to ask a GitHub user to authorize access again, even when the current authorization still works, for example to use a different GitHub account. You can use it only together with triggerSynchronization, for a GitHub source whose credential provider uses the AUTHORIZATION_CODE grant. The new authorization also replaces the one that the same IAM principal's other records in the registry use for the same host, credential provider, scopes, and custom parameters.
+        public let forceAuthentication: Bool?
         /// The updated name of the registry record. Omit to leave the name unchanged.
         public let name: String?
         /// The provenance lineage re-assertion for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected. The source identity of an existing lineage is immutable; a re-assertion may only refresh the source details.
@@ -2243,15 +3093,17 @@ extension AgentRegistryControl {
         public let recordVersion: String?
         /// The identifier of the registry containing the record (ARN or ID)
         public let registryId: String
-        /// Whether to trigger synchronization of the record's descriptor content from its source
+        /// Specifies whether to synchronize the record's descriptor content from its source. For a skill record, the registry reads the stored skillMd.source or skillPackage.source again, because it doesn't watch the source for changes. For a GitHub source, the operation also returns a new authorization link when one is needed. An update that sets a different skill source starts a synchronization even if you omit this member.
         public let triggerSynchronization: Bool?
 
         @inlinable
-        public init(customMetadata: UpdatedCustomMetadataMap? = nil, description: UpdatedDescription? = nil, descriptors: UpdatedDescriptors? = nil, displayName: UpdatedDisplayName? = nil, name: String? = nil, provenance: [Provenance]? = nil, recordId: String, recordType: RecordType? = nil, recordVersion: String? = nil, registryId: String, triggerSynchronization: Bool? = nil) {
+        public init(artifact: UpdatedRegistryRecordArtifact? = nil, customMetadata: UpdatedCustomMetadataMap? = nil, description: UpdatedDescription? = nil, descriptors: UpdatedDescriptors? = nil, displayName: UpdatedDisplayName? = nil, forceAuthentication: Bool? = nil, name: String? = nil, provenance: [Provenance]? = nil, recordId: String, recordType: RecordType? = nil, recordVersion: String? = nil, registryId: String, triggerSynchronization: Bool? = nil) {
+            self.artifact = artifact
             self.customMetadata = customMetadata
             self.description = description
             self.descriptors = descriptors
             self.displayName = displayName
+            self.forceAuthentication = forceAuthentication
             self.name = name
             self.provenance = provenance
             self.recordId = recordId
@@ -2264,10 +3116,12 @@ extension AgentRegistryControl {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.artifact, forKey: .artifact)
             try container.encodeIfPresent(self.customMetadata, forKey: .customMetadata)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.descriptors, forKey: .descriptors)
             try container.encodeIfPresent(self.displayName, forKey: .displayName)
+            try container.encodeIfPresent(self.forceAuthentication, forKey: .forceAuthentication)
             try container.encodeIfPresent(self.name, forKey: .name)
             try container.encodeIfPresent(self.provenance, forKey: .provenance)
             request.encodePath(self.recordId, key: "recordId")
@@ -2278,6 +3132,7 @@ extension AgentRegistryControl {
         }
 
         public func validate(name: String) throws {
+            try self.artifact?.validate(name: "\(name).artifact")
             try self.description?.validate(name: "\(name).description")
             try self.descriptors?.validate(name: "\(name).descriptors")
             try self.displayName?.validate(name: "\(name).displayName")
@@ -2300,10 +3155,12 @@ extension AgentRegistryControl {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifact = "artifact"
             case customMetadata = "customMetadata"
             case description = "description"
             case descriptors = "descriptors"
             case displayName = "displayName"
+            case forceAuthentication = "forceAuthentication"
             case name = "name"
             case provenance = "provenance"
             case recordType = "recordType"
@@ -2313,6 +3170,8 @@ extension AgentRegistryControl {
     }
 
     public struct UpdateRegistryRecordResponse: AWSDecodableShape {
+        /// The authorization that a GitHub user must complete before the record's synchronization starts. Present only in this response, and only while the status is UPDATE_PENDING_AUTH. If the status is UPDATE_PENDING_AUTH but this member is absent, call UpdateRegistryRecord again with triggerSynchronization to get a new authorization link.
+        public let authorizationData: AuthorizationData?
         /// The timestamp when the registry record was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -2344,7 +3203,7 @@ extension AgentRegistryControl {
         public let recordVersion: String?
         /// The Amazon Resource Name (ARN) of the parent registry that owns the record.
         public let registryArn: String
-        /// The lifecycle status of the registry record.
+        /// The lifecycle status of the registry record. UPDATE_PENDING_AUTH means that the update waits for a GitHub user to authorize access before the record synchronizes from its GitHub source. For the authorization link, see authorizationData.
         public let status: RegistryRecordStatus
         /// The reason for the current status. Typically populated when the status indicates a failure state.
         public let statusReason: String?
@@ -2353,7 +3212,8 @@ extension AgentRegistryControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, createdBy: String? = nil, createdByAutoDetection: Bool? = nil, customMetadata: AWSDocument? = nil, customMetadataSchemaComplianceStatus: CustomMetadataSchemaComplianceStatus? = nil, description: String? = nil, descriptors: Descriptors? = nil, displayName: String? = nil, name: String, provenance: [Provenance]? = nil, recordArn: String, recordId: String, recordType: RecordType, recordVersion: String? = nil, registryArn: String, status: RegistryRecordStatus, statusReason: String? = nil, updatedAt: Date) {
+        public init(authorizationData: AuthorizationData? = nil, createdAt: Date, createdBy: String? = nil, createdByAutoDetection: Bool? = nil, customMetadata: AWSDocument? = nil, customMetadataSchemaComplianceStatus: CustomMetadataSchemaComplianceStatus? = nil, description: String? = nil, descriptors: Descriptors? = nil, displayName: String? = nil, name: String, provenance: [Provenance]? = nil, recordArn: String, recordId: String, recordType: RecordType, recordVersion: String? = nil, registryArn: String, status: RegistryRecordStatus, statusReason: String? = nil, updatedAt: Date) {
+            self.authorizationData = authorizationData
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.createdByAutoDetection = createdByAutoDetection
@@ -2375,6 +3235,7 @@ extension AgentRegistryControl {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case authorizationData = "authorizationData"
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case createdByAutoDetection = "createdByAutoDetection"
@@ -2478,7 +3339,7 @@ extension AgentRegistryControl {
         public let approvalConfiguration: UpdatedApprovalConfiguration?
         /// The updated auto-detection configuration for the registry, with PATCH semantics. Omit this field to leave the current configuration unchanged. Supply an empty wrapper to unset it. Supply optionalValue to replace it.
         public let autoDetectionConfiguration: UpdatedAutoDetectionConfiguration?
-        /// Updated custom metadata schema configuration for the registry. Omit to leave the existing schema unchanged. Schema evolution is additive only: you can add properties and enum values, but you cannot remove properties, change property types or formats, add or remove enum constraints, or remove record type overrides.
+        /// The new custom metadata schema configuration, which replaces the current one. You can add fields and allowed values, but you can't remove a field or an allowed value, or change a field's type.
         public let customMetadataSchemaConfiguration: UpdatedCustomMetadataSchemaConfiguration?
         /// The updated description of the registry
         public let description: UpdatedDescription?
@@ -2700,20 +3561,34 @@ extension AgentRegistryControl {
     }
 
     public struct UpdatedAgentSkillsAdditionalDataFields: AWSEncodableShape {
+        /// The patch for the repository provider field.
+        public let repositoryProvider: UpdatedAgentSkillsRepositoryProvider?
         /// The patch for the agent skills markdown descriptor field.
         public let skillMd: UpdatedAgentSkillsMdDescriptor?
+        /// The patch for the skill package source field.
+        public let skillPackage: UpdatedAgentSkillsPackageDescriptor?
+        /// The patch for the source configuration field.
+        public let sourceConfiguration: UpdatedAgentSkillsSourceConfiguration?
 
         @inlinable
-        public init(skillMd: UpdatedAgentSkillsMdDescriptor? = nil) {
+        public init(repositoryProvider: UpdatedAgentSkillsRepositoryProvider? = nil, skillMd: UpdatedAgentSkillsMdDescriptor? = nil, skillPackage: UpdatedAgentSkillsPackageDescriptor? = nil, sourceConfiguration: UpdatedAgentSkillsSourceConfiguration? = nil) {
+            self.repositoryProvider = repositoryProvider
             self.skillMd = skillMd
+            self.skillPackage = skillPackage
+            self.sourceConfiguration = sourceConfiguration
         }
 
         public func validate(name: String) throws {
             try self.skillMd?.validate(name: "\(name).skillMd")
+            try self.skillPackage?.validate(name: "\(name).skillPackage")
+            try self.sourceConfiguration?.validate(name: "\(name).sourceConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case repositoryProvider = "repositoryProvider"
             case skillMd = "skillMd"
+            case skillPackage = "skillPackage"
+            case sourceConfiguration = "sourceConfiguration"
         }
     }
 
@@ -2809,6 +3684,56 @@ extension AgentRegistryControl {
         }
     }
 
+    public struct UpdatedAgentSkillsPackageDescriptor: AWSEncodableShape {
+        /// The value to set for this field. Omit the wrapper to leave the field unchanged.
+        public let optionalValue: AgentSkillsPackageDescriptor?
+
+        @inlinable
+        public init(optionalValue: AgentSkillsPackageDescriptor? = nil) {
+            self.optionalValue = optionalValue
+        }
+
+        public func validate(name: String) throws {
+            try self.optionalValue?.validate(name: "\(name).optionalValue")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optionalValue = "optionalValue"
+        }
+    }
+
+    public struct UpdatedAgentSkillsRepositoryProvider: AWSEncodableShape {
+        /// The value to set for this field. Omit the wrapper to leave the field unchanged.
+        public let optionalValue: AgentSkillsRepositoryProvider?
+
+        @inlinable
+        public init(optionalValue: AgentSkillsRepositoryProvider? = nil) {
+            self.optionalValue = optionalValue
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optionalValue = "optionalValue"
+        }
+    }
+
+    public struct UpdatedAgentSkillsSourceConfiguration: AWSEncodableShape {
+        /// The value to set for this field. Omit the wrapper to leave the field unchanged.
+        public let optionalValue: AgentSkillsSourceConfiguration?
+
+        @inlinable
+        public init(optionalValue: AgentSkillsSourceConfiguration? = nil) {
+            self.optionalValue = optionalValue
+        }
+
+        public func validate(name: String) throws {
+            try self.optionalValue?.validate(name: "\(name).optionalValue")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optionalValue = "optionalValue"
+        }
+    }
+
     public struct UpdatedApprovalConfiguration: AWSEncodableShape {
         /// The value to set for this field. Omit the wrapper to leave the field unchanged.
         public let optionalValue: ApprovalConfiguration?
@@ -2851,6 +3776,20 @@ extension AgentRegistryControl {
 
         @inlinable
         public init(optionalValue: AutoDetectionConfiguration? = nil) {
+            self.optionalValue = optionalValue
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optionalValue = "optionalValue"
+        }
+    }
+
+    public struct UpdatedBotCategory: AWSEncodableShape {
+        /// The value to set for this field. Omit the wrapper to leave the field unchanged.
+        public let optionalValue: BotCategory?
+
+        @inlinable
+        public init(optionalValue: BotCategory? = nil) {
             self.optionalValue = optionalValue
         }
 
@@ -3033,15 +3972,18 @@ extension AgentRegistryControl {
         public let http: UpdatedHttpDescriptor?
         /// The patch for the MCP server descriptor.
         public let mcpServer: UpdatedMcpServerDescriptor?
+        /// The patch for the signature agent card descriptor.
+        public let signatureAgentCard: UpdatedSignatureAgentCardDescriptor?
 
         @inlinable
-        public init(a2aAgentCard: UpdatedA2aAgentCardDescriptor? = nil, agentSkillsDefinition: UpdatedAgentSkillsDefinitionDescriptor? = nil, agui: UpdatedAgUiDescriptor? = nil, custom: UpdatedCustomDescriptor? = nil, http: UpdatedHttpDescriptor? = nil, mcpServer: UpdatedMcpServerDescriptor? = nil) {
+        public init(a2aAgentCard: UpdatedA2aAgentCardDescriptor? = nil, agentSkillsDefinition: UpdatedAgentSkillsDefinitionDescriptor? = nil, agui: UpdatedAgUiDescriptor? = nil, custom: UpdatedCustomDescriptor? = nil, http: UpdatedHttpDescriptor? = nil, mcpServer: UpdatedMcpServerDescriptor? = nil, signatureAgentCard: UpdatedSignatureAgentCardDescriptor? = nil) {
             self.a2aAgentCard = a2aAgentCard
             self.agentSkillsDefinition = agentSkillsDefinition
             self.agui = agui
             self.custom = custom
             self.http = http
             self.mcpServer = mcpServer
+            self.signatureAgentCard = signatureAgentCard
         }
 
         public func validate(name: String) throws {
@@ -3051,6 +3993,7 @@ extension AgentRegistryControl {
             try self.custom?.validate(name: "\(name).custom")
             try self.http?.validate(name: "\(name).http")
             try self.mcpServer?.validate(name: "\(name).mcpServer")
+            try self.signatureAgentCard?.validate(name: "\(name).signatureAgentCard")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3060,6 +4003,7 @@ extension AgentRegistryControl {
             case custom = "custom"
             case http = "http"
             case mcpServer = "mcpServer"
+            case signatureAgentCard = "signatureAgentCard"
         }
     }
 
@@ -3264,6 +4208,174 @@ extension AgentRegistryControl {
         }
     }
 
+    public struct UpdatedRegistryRecordArtifact: AWSEncodableShape {
+        /// The skill package to upload. It replaces the record's current package or its synchronized content.
+        public let optionalValue: RegistryRecordArtifactUpload?
+
+        @inlinable
+        public init(optionalValue: RegistryRecordArtifactUpload? = nil) {
+            self.optionalValue = optionalValue
+        }
+
+        public func validate(name: String) throws {
+            try self.optionalValue?.validate(name: "\(name).optionalValue")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optionalValue = "optionalValue"
+        }
+    }
+
+    public struct UpdatedSignatureAgentCardAdditionalData: AWSEncodableShape {
+        /// The value to set for this field. Omit the wrapper to leave the field unchanged.
+        public let optionalValue: UpdatedSignatureAgentCardAdditionalDataFields?
+
+        @inlinable
+        public init(optionalValue: UpdatedSignatureAgentCardAdditionalDataFields? = nil) {
+            self.optionalValue = optionalValue
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optionalValue = "optionalValue"
+        }
+    }
+
+    public struct UpdatedSignatureAgentCardAdditionalDataFields: AWSEncodableShape {
+        /// The patch for the bot category field.
+        public let category: UpdatedBotCategory?
+
+        @inlinable
+        public init(category: UpdatedBotCategory? = nil) {
+            self.category = category
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case category = "category"
+        }
+    }
+
+    public struct UpdatedSignatureAgentCardDescriptor: AWSEncodableShape {
+        /// The value to set for this field. Omit the wrapper to leave the field unchanged.
+        public let optionalValue: UpdatedSignatureAgentCardDescriptorFields?
+
+        @inlinable
+        public init(optionalValue: UpdatedSignatureAgentCardDescriptorFields? = nil) {
+            self.optionalValue = optionalValue
+        }
+
+        public func validate(name: String) throws {
+            try self.optionalValue?.validate(name: "\(name).optionalValue")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optionalValue = "optionalValue"
+        }
+    }
+
+    public struct UpdatedSignatureAgentCardDescriptorFields: AWSEncodableShape {
+        /// The patch for the descriptor's additional data field.
+        public let additionalData: UpdatedSignatureAgentCardAdditionalData?
+        /// The patch for the descriptor's data field.
+        public let data: UpdatedDescriptorData?
+        /// The patch for the descriptor's data schema version field.
+        public let dataSchemaVersion: UpdatedDataSchemaVersion?
+        /// The patch for the descriptor's source field.
+        public let source: UpdatedDescriptorSource?
+
+        @inlinable
+        public init(additionalData: UpdatedSignatureAgentCardAdditionalData? = nil, data: UpdatedDescriptorData? = nil, dataSchemaVersion: UpdatedDataSchemaVersion? = nil, source: UpdatedDescriptorSource? = nil) {
+            self.additionalData = additionalData
+            self.data = data
+            self.dataSchemaVersion = dataSchemaVersion
+            self.source = source
+        }
+
+        public func validate(name: String) throws {
+            try self.data?.validate(name: "\(name).data")
+            try self.dataSchemaVersion?.validate(name: "\(name).dataSchemaVersion")
+            try self.source?.validate(name: "\(name).source")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalData = "additionalData"
+            case data = "data"
+            case dataSchemaVersion = "dataSchemaVersion"
+            case source = "source"
+        }
+    }
+
+    public struct ValidatePublisherRequest: AWSEncodableShape {
+        public let publisherArn: String
+
+        @inlinable
+        public init(publisherArn: String) {
+            self.publisherArn = publisherArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.publisherArn, key: "publisherArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, max: 2048)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, min: 1)
+            try self.validate(self.publisherArn, name: "publisherArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ValidatePublisherResponse: AWSDecodableShape {
+        /// The date and time that the publisher was created.
+        public let createdAt: Date
+        public let domainChallenge: DomainChallenge?
+        /// The identifier type. `DOMAIN` is the only supported value.
+        public let identifierType: IdentifierType?
+        public let publisherArn: String
+        /// The domain verification status of the publisher:
+        /// - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by `domainChallenge`.
+        /// - `ACTIVE`: The domain is verified. You can associate registry records with the publisher.
+        /// - `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing.
+        /// - `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call `ValidatePublisher` to try again.
+        /// - `DELETING`: A delete is in progress.
+        public let status: VerificationStatus
+        /// The reason for the publisher's current status, such as why verification failed. Present
+        /// only when a reason is available.
+        public let statusReason: String?
+        /// The tags attached to the publisher.
+        public let tags: [String: String]?
+        /// The date and time that the publisher was last updated.
+        public let updatedAt: Date
+        public let value: Identifier
+
+        @inlinable
+        public init(createdAt: Date, domainChallenge: DomainChallenge? = nil, identifierType: IdentifierType? = nil, publisherArn: String, status: VerificationStatus, statusReason: String? = nil, tags: [String: String]? = nil, updatedAt: Date, value: Identifier) {
+            self.createdAt = createdAt
+            self.domainChallenge = domainChallenge
+            self.identifierType = identifierType
+            self.publisherArn = publisherArn
+            self.status = status
+            self.statusReason = statusReason
+            self.tags = tags
+            self.updatedAt = updatedAt
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case domainChallenge = "domainChallenge"
+            case identifierType = "identifierType"
+            case publisherArn = "publisherArn"
+            case status = "status"
+            case statusReason = "statusReason"
+            case tags = "tags"
+            case updatedAt = "updatedAt"
+            case value = "value"
+        }
+    }
+
     public struct ValidationException: AWSErrorShape {
         /// The list of input fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
@@ -3317,6 +4429,38 @@ extension AgentRegistryControl {
         }
     }
 
+    public struct AgentSkillsSourceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The settings of an Amazon S3 source.
+        public let s3: S3SourceConfiguration?
+
+        @inlinable
+        public init(s3: S3SourceConfiguration? = nil) {
+            self.s3 = s3
+        }
+
+        public func validate(name: String) throws {
+            try self.s3?.validate(name: "\(name).s3")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3 = "s3"
+        }
+    }
+
+    public struct AuthorizationData: AWSDecodableShape {
+        /// The OAuth 2.0 authorization that a GitHub user must approve.
+        public let oauth2: OAuth2AuthorizationData?
+
+        @inlinable
+        public init(oauth2: OAuth2AuthorizationData? = nil) {
+            self.oauth2 = oauth2
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case oauth2 = "oauth2"
+        }
+    }
+
     public struct AuthorizerConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// Configuration for a custom JWT authorizer.
         public let customJWTAuthorizer: CustomJWTAuthorizerConfiguration?
@@ -3332,6 +4476,25 @@ extension AgentRegistryControl {
 
         private enum CodingKeys: String, CodingKey {
             case customJWTAuthorizer = "customJWTAuthorizer"
+        }
+    }
+
+    public struct Identifier: AWSEncodableShape & AWSDecodableShape {
+        public let domain: String?
+
+        @inlinable
+        public init(domain: String? = nil) {
+            self.domain = domain
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domain, name: "domain", parent: name, max: 253)
+            try self.validate(self.domain, name: "domain", parent: name, min: 1)
+            try self.validate(self.domain, name: "domain", parent: name, pattern: "^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domain = "domain"
         }
     }
 
@@ -3363,6 +4526,7 @@ public struct AgentRegistryControlErrorType: AWSErrorType {
     enum Code: String {
         case accessDeniedException = "AccessDeniedException"
         case conflictException = "ConflictException"
+        case dependencyException = "DependencyException"
         case internalServerException = "InternalServerException"
         case resourceNotFoundException = "ResourceNotFoundException"
         case serviceQuotaExceededException = "ServiceQuotaExceededException"
@@ -3392,6 +4556,11 @@ public struct AgentRegistryControlErrorType: AWSErrorType {
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
     /// The request conflicts with the current state of the resource.
     public static var conflictException: Self { .init(.conflictException) }
+    /// This exception is thrown on a database (or other dependency) error. Modeled as a
+    /// server error so SDKs retry it (5xx) and it feeds server-error alarming. Marked
+    /// @retryable because it represents a transient downstream failure that is safe to retry
+    /// (matches the forwarder's own retry-on-DependencyException behavior).
+    public static var dependencyException: Self { .init(.dependencyException) }
     /// The request failed due to an unexpected internal error; the caller may retry.
     public static var internalServerException: Self { .init(.internalServerException) }
     /// The requested resource was not found.

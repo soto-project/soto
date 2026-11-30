@@ -53,6 +53,12 @@ extension DSQL {
         public var description: String { return self.rawValue }
     }
 
+    public enum MetricGroup: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Shows which SQL statements run most often or take the most time. Collects execution count, execution time, and rows for each statement.
+        case statementStatistics = "STATEMENT_STATISTICS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum StreamFailureErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case clusterCmkInaccessible = "CLUSTER_CMK_INACCESSIBLE"
         case internalError = "INTERNAL_ERROR"
@@ -144,6 +150,8 @@ extension DSQL {
         public let deletionProtectionEnabled: Bool?
         /// The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.
         public let kmsEncryptionKey: String?
+        /// The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.
+        public let metricGroups: [MetricGroupRequest]?
         /// The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.
         public let multiRegionProperties: MultiRegionProperties?
         /// An optional resource-based policy document in JSON format that defines access permissions for the cluster.
@@ -152,11 +160,12 @@ extension DSQL {
         public let tags: [String: String]?
 
         @inlinable
-        public init(bypassPolicyLockoutSafetyCheck: Bool? = nil, clientToken: String? = CreateClusterInput.idempotencyToken(), deletionProtectionEnabled: Bool? = nil, kmsEncryptionKey: String? = nil, multiRegionProperties: MultiRegionProperties? = nil, policy: String? = nil, tags: [String: String]? = nil) {
+        public init(bypassPolicyLockoutSafetyCheck: Bool? = nil, clientToken: String? = CreateClusterInput.idempotencyToken(), deletionProtectionEnabled: Bool? = nil, kmsEncryptionKey: String? = nil, metricGroups: [MetricGroupRequest]? = nil, multiRegionProperties: MultiRegionProperties? = nil, policy: String? = nil, tags: [String: String]? = nil) {
             self.bypassPolicyLockoutSafetyCheck = bypassPolicyLockoutSafetyCheck
             self.clientToken = clientToken
             self.deletionProtectionEnabled = deletionProtectionEnabled
             self.kmsEncryptionKey = kmsEncryptionKey
+            self.metricGroups = metricGroups
             self.multiRegionProperties = multiRegionProperties
             self.policy = policy
             self.tags = tags
@@ -169,6 +178,7 @@ extension DSQL {
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, max: 2048)
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, min: 1)
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, pattern: "^[a-zA-Z0-9:/_-]+$")
+            try self.validate(self.metricGroups, name: "metricGroups", parent: name, max: 20)
             try self.multiRegionProperties?.validate(name: "\(name).multiRegionProperties")
             try self.validate(self.policy, name: "policy", parent: name, max: 20480)
             try self.validate(self.policy, name: "policy", parent: name, min: 1)
@@ -187,6 +197,7 @@ extension DSQL {
             case clientToken = "clientToken"
             case deletionProtectionEnabled = "deletionProtectionEnabled"
             case kmsEncryptionKey = "kmsEncryptionKey"
+            case metricGroups = "metricGroups"
             case multiRegionProperties = "multiRegionProperties"
             case policy = "policy"
             case tags = "tags"
@@ -206,19 +217,22 @@ extension DSQL {
         public let endpoint: String?
         /// The ID of the created cluster.
         public let identifier: String
+        /// The metric groups that you enabled for advanced monitoring on the created cluster.
+        public let metricGroups: [MetricGroupResponse]?
         /// The multi-Region cluster configuration details that were set during cluster creation
         public let multiRegionProperties: MultiRegionProperties?
         /// The status of the created cluster.
         public let status: ClusterStatus
 
         @inlinable
-        public init(arn: String, creationTime: Date, deletionProtectionEnabled: Bool, encryptionDetails: EncryptionDetails? = nil, endpoint: String? = nil, identifier: String, multiRegionProperties: MultiRegionProperties? = nil, status: ClusterStatus) {
+        public init(arn: String, creationTime: Date, deletionProtectionEnabled: Bool, encryptionDetails: EncryptionDetails? = nil, endpoint: String? = nil, identifier: String, metricGroups: [MetricGroupResponse]? = nil, multiRegionProperties: MultiRegionProperties? = nil, status: ClusterStatus) {
             self.arn = arn
             self.creationTime = creationTime
             self.deletionProtectionEnabled = deletionProtectionEnabled
             self.encryptionDetails = encryptionDetails
             self.endpoint = endpoint
             self.identifier = identifier
+            self.metricGroups = metricGroups
             self.multiRegionProperties = multiRegionProperties
             self.status = status
         }
@@ -230,6 +244,7 @@ extension DSQL {
             case encryptionDetails = "encryptionDetails"
             case endpoint = "endpoint"
             case identifier = "identifier"
+            case metricGroups = "metricGroups"
             case multiRegionProperties = "multiRegionProperties"
             case status = "status"
         }
@@ -554,6 +569,8 @@ extension DSQL {
         public let endpoint: String?
         /// The ID of the retrieved cluster.
         public let identifier: String
+        /// The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.
+        public let metricGroups: [MetricGroupResponse]?
         /// Returns the current multi-Region cluster configuration, including witness region and linked cluster information.
         public let multiRegionProperties: MultiRegionProperties?
         /// The status of the retrieved cluster.
@@ -561,13 +578,14 @@ extension DSQL {
         public let tags: [String: String]?
 
         @inlinable
-        public init(arn: String, creationTime: Date, deletionProtectionEnabled: Bool, encryptionDetails: EncryptionDetails? = nil, endpoint: String? = nil, identifier: String, multiRegionProperties: MultiRegionProperties? = nil, status: ClusterStatus, tags: [String: String]? = nil) {
+        public init(arn: String, creationTime: Date, deletionProtectionEnabled: Bool, encryptionDetails: EncryptionDetails? = nil, endpoint: String? = nil, identifier: String, metricGroups: [MetricGroupResponse]? = nil, multiRegionProperties: MultiRegionProperties? = nil, status: ClusterStatus, tags: [String: String]? = nil) {
             self.arn = arn
             self.creationTime = creationTime
             self.deletionProtectionEnabled = deletionProtectionEnabled
             self.encryptionDetails = encryptionDetails
             self.endpoint = endpoint
             self.identifier = identifier
+            self.metricGroups = metricGroups
             self.multiRegionProperties = multiRegionProperties
             self.status = status
             self.tags = tags
@@ -580,6 +598,7 @@ extension DSQL {
             case encryptionDetails = "encryptionDetails"
             case endpoint = "endpoint"
             case identifier = "identifier"
+            case metricGroups = "metricGroups"
             case multiRegionProperties = "multiRegionProperties"
             case status = "status"
             case tags = "tags"
@@ -926,6 +945,34 @@ extension DSQL {
         }
     }
 
+    public struct MetricGroupRequest: AWSEncodableShape {
+        /// The name of the metric group to enable.
+        public let metricGroup: MetricGroup
+
+        @inlinable
+        public init(metricGroup: MetricGroup) {
+            self.metricGroup = metricGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metricGroup = "metricGroup"
+        }
+    }
+
+    public struct MetricGroupResponse: AWSDecodableShape {
+        /// The name of the metric group that you enabled.
+        public let metricGroup: MetricGroup
+
+        @inlinable
+        public init(metricGroup: MetricGroup) {
+            self.metricGroup = metricGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metricGroup = "metricGroup"
+        }
+    }
+
     public struct MultiRegionProperties: AWSEncodableShape & AWSDecodableShape {
         /// The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.
         public let clusters: [String]?
@@ -1225,15 +1272,18 @@ extension DSQL {
         public let identifier: String
         /// The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you. To switch to the key owned by Amazon Web Services, specify the reserved value AWS_OWNED_KMS_KEY.
         public let kmsEncryptionKey: String?
+        /// The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list ([]). If you omit this parameter, the current setting doesn't change. To view the metric groups enabled on a cluster, use GetCluster.
+        public let metricGroups: [MetricGroupRequest]?
         /// The new multi-Region cluster configuration settings to be applied during an update operation.
         public let multiRegionProperties: MultiRegionProperties?
 
         @inlinable
-        public init(clientToken: String? = UpdateClusterInput.idempotencyToken(), deletionProtectionEnabled: Bool? = nil, identifier: String, kmsEncryptionKey: String? = nil, multiRegionProperties: MultiRegionProperties? = nil) {
+        public init(clientToken: String? = UpdateClusterInput.idempotencyToken(), deletionProtectionEnabled: Bool? = nil, identifier: String, kmsEncryptionKey: String? = nil, metricGroups: [MetricGroupRequest]? = nil, multiRegionProperties: MultiRegionProperties? = nil) {
             self.clientToken = clientToken
             self.deletionProtectionEnabled = deletionProtectionEnabled
             self.identifier = identifier
             self.kmsEncryptionKey = kmsEncryptionKey
+            self.metricGroups = metricGroups
             self.multiRegionProperties = multiRegionProperties
         }
 
@@ -1244,6 +1294,7 @@ extension DSQL {
             try container.encodeIfPresent(self.deletionProtectionEnabled, forKey: .deletionProtectionEnabled)
             request.encodePath(self.identifier, key: "identifier")
             try container.encodeIfPresent(self.kmsEncryptionKey, forKey: .kmsEncryptionKey)
+            try container.encodeIfPresent(self.metricGroups, forKey: .metricGroups)
             try container.encodeIfPresent(self.multiRegionProperties, forKey: .multiRegionProperties)
         }
 
@@ -1255,6 +1306,7 @@ extension DSQL {
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, max: 2048)
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, min: 1)
             try self.validate(self.kmsEncryptionKey, name: "kmsEncryptionKey", parent: name, pattern: "^[a-zA-Z0-9:/_-]+$")
+            try self.validate(self.metricGroups, name: "metricGroups", parent: name, max: 20)
             try self.multiRegionProperties?.validate(name: "\(name).multiRegionProperties")
         }
 
@@ -1262,6 +1314,7 @@ extension DSQL {
             case clientToken = "clientToken"
             case deletionProtectionEnabled = "deletionProtectionEnabled"
             case kmsEncryptionKey = "kmsEncryptionKey"
+            case metricGroups = "metricGroups"
             case multiRegionProperties = "multiRegionProperties"
         }
     }

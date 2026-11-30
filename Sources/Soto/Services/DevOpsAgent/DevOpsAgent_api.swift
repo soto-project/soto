@@ -135,6 +135,7 @@ public struct DevOpsAgent: AWSService {
     /// Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed.
     ///
     /// Parameters:
+    ///   - awsSourceMode: Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.
     ///   - clientToken: Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.
     ///   - description: The description of the AgentSpace.
     ///   - kmsKeyArn: The ARN of the AWS Key Management Service (AWS KMS) customer managed key that's used to encrypt resources.
@@ -145,6 +146,7 @@ public struct DevOpsAgent: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func createAgentSpace(
+        awsSourceMode: AwsSourceMode? = nil,
         clientToken: String? = CreateAgentSpaceInput.idempotencyToken(),
         description: String? = nil,
         kmsKeyArn: String? = nil,
@@ -155,6 +157,7 @@ public struct DevOpsAgent: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateAgentSpaceOutput {
         let input = CreateAgentSpaceInput(
+            awsSourceMode: awsSourceMode, 
             clientToken: clientToken, 
             description: description, 
             kmsKeyArn: kmsKeyArn, 
@@ -799,14 +802,17 @@ public struct DevOpsAgent: AWSService {
     ///
     /// Parameters:
     ///   - agentSpaceId: The unique identifier of the AgentSpace
+    ///   - includedData: How much data to include in the response.
     ///   - logger: Logger use during operation
     @inlinable
     public func getAgentSpace(
         agentSpaceId: String,
+        includedData: IncludedData? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> GetAgentSpaceOutput {
         let input = GetAgentSpaceInput(
-            agentSpaceId: agentSpaceId
+            agentSpaceId: agentSpaceId, 
+            includedData: includedData
         )
         return try await self.getAgentSpace(input, logger: logger)
     }
@@ -988,6 +994,39 @@ public struct DevOpsAgent: AWSService {
         return try await self.getBacklogTask(input, logger: logger)
     }
 
+    /// Retrieves the details of a chat execution, including its execution ID, summary, timestamps, and archive status.
+    @Sendable
+    @inlinable
+    public func getChat(_ input: GetChatRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChatResponse {
+        try await self.client.execute(
+            operation: "GetChat", 
+            path: "/agents/agent-space/{agentSpaceId}/chat/get/{executionId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            hostPrefix: "dp.", 
+            logger: logger
+        )
+    }
+    /// Retrieves the details of a chat execution, including its execution ID, summary, timestamps, and archive status.
+    ///
+    /// Parameters:
+    ///   - agentSpaceId: The unique identifier of the agent space that contains the chat execution.
+    ///   - executionId: The unique identifier of the chat execution to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getChat(
+        agentSpaceId: String,
+        executionId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetChatResponse {
+        let input = GetChatRequest(
+            agentSpaceId: agentSpaceId, 
+            executionId: executionId
+        )
+        return try await self.getChat(input, logger: logger)
+    }
+
     /// Get the full auth configuration of operator including any enabled auth flow
     @Sendable
     @inlinable
@@ -1134,16 +1173,19 @@ public struct DevOpsAgent: AWSService {
     /// Lists all AgentSpaces with optional pagination.
     ///
     /// Parameters:
+    ///   - includedData: How much data to include in the response.
     ///   - maxResults: Maximum number of results to return in a single call.
     ///   - nextToken: Token for the next page of results.
     ///   - logger: Logger use during operation
     @inlinable
     public func listAgentSpaces(
+        includedData: IncludedData? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListAgentSpacesOutput {
         let input = ListAgentSpacesInput(
+            includedData: includedData, 
             maxResults: maxResults, 
             nextToken: nextToken
         )
@@ -1411,18 +1453,21 @@ public struct DevOpsAgent: AWSService {
     ///
     /// Parameters:
     ///   - agentSpaceId: The unique identifier for the agent space to list chats from.
+    ///   - archiveStatus: The archive status to filter by. Use this parameter to list only archived chat executions or only active ones.
     ///   - maxResults: Maximum number of results to return
     ///   - nextToken: Token for pagination
     ///   - logger: Logger use during operation
     @inlinable
     public func listChats(
         agentSpaceId: String,
+        archiveStatus: ChatArchiveStatus? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListChatsResponse {
         let input = ListChatsRequest(
             agentSpaceId: agentSpaceId, 
+            archiveStatus: archiveStatus, 
             maxResults: maxResults, 
             nextToken: nextToken
         )
@@ -1981,6 +2026,7 @@ public struct DevOpsAgent: AWSService {
     ///
     /// Parameters:
     ///   - agentSpaceId: The unique identifier of the AgentSpace
+    ///   - awsSourceMode: Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.
     ///   - description: The updated description of the AgentSpace.
     ///   - locale: The updated locale for the AgentSpace, which determines the language used in agent responses.
     ///   - name: The updated name of the AgentSpace.
@@ -1989,6 +2035,7 @@ public struct DevOpsAgent: AWSService {
     @inlinable
     public func updateAgentSpace(
         agentSpaceId: String,
+        awsSourceMode: AwsSourceMode? = nil,
         description: String? = nil,
         locale: String? = nil,
         name: String? = nil,
@@ -1997,6 +2044,7 @@ public struct DevOpsAgent: AWSService {
     ) async throws -> UpdateAgentSpaceOutput {
         let input = UpdateAgentSpaceInput(
             agentSpaceId: agentSpaceId, 
+            awsSourceMode: awsSourceMode, 
             description: description, 
             locale: locale, 
             name: name, 
@@ -2216,6 +2264,48 @@ public struct DevOpsAgent: AWSService {
             taskStatus: taskStatus
         )
         return try await self.updateBacklogTask(input, logger: logger)
+    }
+
+    /// Updates a chat execution. You can use this operation to change the chat execution's summary or to archive or unarchive it.Archiving a chat execution hides it from the default chat list. Unarchiving a chat execution restores it to the default chat list.
+    @Sendable
+    @inlinable
+    public func updateChat(_ input: UpdateChatRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateChatResponse {
+        try await self.client.execute(
+            operation: "UpdateChat", 
+            path: "/agents/agent-space/{agentSpaceId}/chat/{executionId}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            hostPrefix: "dp.", 
+            logger: logger
+        )
+    }
+    /// Updates a chat execution. You can use this operation to change the chat execution's summary or to archive or unarchive it.Archiving a chat execution hides it from the default chat list. Unarchiving a chat execution restores it to the default chat list.
+    ///
+    /// Parameters:
+    ///   - agentSpaceId: The unique identifier of the agent space that contains the chat execution to update.
+    ///   - archiveStatus: The archive status to set for the chat execution. Use this parameter to archive the chat execution, hiding it from the default chat list, or to unarchive it, restoring it to the default chat list.
+    ///   - clientToken: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
+    ///   - executionId: The unique identifier of the chat execution to update.
+    ///   - summary: The new summary to set for the chat execution.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateChat(
+        agentSpaceId: String,
+        archiveStatus: ChatArchiveStatus? = nil,
+        clientToken: String? = UpdateChatRequest.idempotencyToken(),
+        executionId: String,
+        summary: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateChatResponse {
+        let input = UpdateChatRequest(
+            agentSpaceId: agentSpaceId, 
+            archiveStatus: archiveStatus, 
+            clientToken: clientToken, 
+            executionId: executionId, 
+            summary: summary
+        )
+        return try await self.updateChat(input, logger: logger)
     }
 
     /// Update an existing goal
@@ -2438,7 +2528,7 @@ public struct DevOpsAgent: AWSService {
 extension DevOpsAgent {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: DevOpsAgent, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -2469,14 +2559,17 @@ extension DevOpsAgent {
     /// Return PaginatorSequence for operation ``listAgentSpaces(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - includedData: How much data to include in the response.
     ///   - maxResults: Maximum number of results to return in a single call.
     ///   - logger: Logger used for logging
     @inlinable
     public func listAgentSpacesPaginator(
+        includedData: IncludedData? = nil,
         maxResults: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListAgentSpacesInput, ListAgentSpacesOutput> {
         let input = ListAgentSpacesInput(
+            includedData: includedData, 
             maxResults: maxResults
         )
         return self.listAgentSpacesPaginator(input, logger: logger)
@@ -2942,6 +3035,7 @@ extension DevOpsAgent.ListAgentSpacesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> DevOpsAgent.ListAgentSpacesInput {
         return .init(
+            includedData: self.includedData,
             maxResults: self.maxResults,
             nextToken: token
         )

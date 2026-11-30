@@ -91,6 +91,35 @@ public struct MarketplaceAgreement: AWSService {
 
     // MARK: API Calls
 
+    /// Allows the management account or a delegated administrator of the buyer's AWS organization to approve an agreement approval that is in PENDING_APPROVAL status, as the organization administrator approver or on behalf of another approver. Once every level is approved, the agreement approval transitions to APPROVED status. You can optionally provide purchase order references and a note.
+    @Sendable
+    @inlinable
+    public func acceptAgreementApproval(_ input: AcceptAgreementApprovalInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptAgreementApprovalOutput {
+        try await self.client.execute(
+            operation: "AcceptAgreementApproval", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Allows the management account or a delegated administrator of the buyer's AWS organization to approve an agreement approval that is in PENDING_APPROVAL status, as the organization administrator approver or on behalf of another approver. Once every level is approved, the agreement approval transitions to APPROVED status. You can optionally provide purchase order references and a note.
+    ///
+    /// Parameters:
+    ///   - buyerAgreementApprovalApproverInput: The approval decision for an agreement approval that the buyer's organization requires.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func acceptAgreementApproval(
+        buyerAgreementApprovalApproverInput: BuyerAgreementApprovalApproverInput? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AcceptAgreementApprovalOutput {
+        let input = AcceptAgreementApprovalInput(
+            buyerAgreementApprovalApproverInput: buyerAgreementApprovalApproverInput
+        )
+        return try await self.acceptAgreementApproval(input, logger: logger)
+    }
+
     /// Allows buyers (acceptors) to accept a cancellation request that is in PENDING_APPROVAL status. Once accepted, the cancellation request transitions to APPROVED status and the agreement cancellation will be processed.  Only cancellation requests in PENDING_APPROVAL status can be accepted. A ConflictException is thrown if the cancellation request is in any other status.
     @Sendable
     @inlinable
@@ -315,6 +344,35 @@ public struct MarketplaceAgreement: AWSService {
         return try await self.cancelAgreementPaymentRequest(input, logger: logger)
     }
 
+    /// Allows buyers (acceptors) to cancel an agreement request that is in PENDING_APPROVAL status, or in APPROVED status when no agreement has been created from it. Once cancelled, the agreement request transitions to CANCELLED status and its open agreement approvals are cancelled.
+    @Sendable
+    @inlinable
+    public func cancelAgreementRequest(_ input: CancelAgreementRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelAgreementRequestOutput {
+        try await self.client.execute(
+            operation: "CancelAgreementRequest", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Allows buyers (acceptors) to cancel an agreement request that is in PENDING_APPROVAL status, or in APPROVED status when no agreement has been created from it. Once cancelled, the agreement request transitions to CANCELLED status and its open agreement approvals are cancelled.
+    ///
+    /// Parameters:
+    ///   - agreementRequestId: The unique identifier of the agreement request to cancel.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func cancelAgreementRequest(
+        agreementRequestId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CancelAgreementRequestOutput {
+        let input = CancelAgreementRequestInput(
+            agreementRequestId: agreementRequestId
+        )
+        return try await self.cancelAgreementRequest(input, logger: logger)
+    }
+
     /// Creates an agreement request that acts as a quote for the terms you want to accept. The agreement request captures the requested terms, calculates charges, and returns a summary. Use AcceptAgreementRequest with the returned agreementRequestId to finalize the agreement.
     @Sendable
     @inlinable
@@ -331,6 +389,7 @@ public struct MarketplaceAgreement: AWSService {
     /// Creates an agreement request that acts as a quote for the terms you want to accept. The agreement request captures the requested terms, calculates charges, and returns a summary. Use AcceptAgreementRequest with the returned agreementRequestId to finalize the agreement.
     ///
     /// Parameters:
+    ///   - acceptorContact: The contact information of the acceptor.  Don't provide this parameter if the intent is AMEND.
     ///   - agreementProposalIdentifier: The agreement proposal signed by the proposer. The proposal includes the requested resources and the terms that outline an agreement outcome.   This parameter is required if the intent is not AMEND.
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
     ///   - intent: The purpose and desired outcome of the agreement request. This is a required parameter that determines how the agreement request is processed.    NEW – Creates a new agreement for terms in the request.    AMEND – Modifies an existing agreement with terms that are accepted in the request.    REPLACE – Creates a new agreement with accepted terms and replaces the existing agreement.
@@ -340,6 +399,7 @@ public struct MarketplaceAgreement: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func createAgreementRequest(
+        acceptorContact: AcceptorContact? = nil,
         agreementProposalIdentifier: String? = nil,
         clientToken: String? = CreateAgreementRequestInput.idempotencyToken(),
         intent: Intent,
@@ -349,6 +409,7 @@ public struct MarketplaceAgreement: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateAgreementRequestOutput {
         let input = CreateAgreementRequestInput(
+            acceptorContact: acceptorContact, 
             agreementProposalIdentifier: agreementProposalIdentifier, 
             clientToken: clientToken, 
             intent: intent, 
@@ -388,6 +449,35 @@ public struct MarketplaceAgreement: AWSService {
         return try await self.describeAgreement(input, logger: logger)
     }
 
+    /// Retrieves detailed information about a specific agreement approval, including its approval levels, the approvers at each level, and the decision of each approver. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation.
+    @Sendable
+    @inlinable
+    public func getAgreementApproval(_ input: GetAgreementApprovalInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgreementApprovalOutput {
+        try await self.client.execute(
+            operation: "GetAgreementApproval", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves detailed information about a specific agreement approval, including its approval levels, the approvers at each level, and the decision of each approver. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation.
+    ///
+    /// Parameters:
+    ///   - agreementApprovalId: The unique identifier of the agreement approval to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgreementApproval(
+        agreementApprovalId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgreementApprovalOutput {
+        let input = GetAgreementApprovalInput(
+            agreementApprovalId: agreementApprovalId
+        )
+        return try await self.getAgreementApproval(input, logger: logger)
+    }
+
     /// Retrieves detailed information about a specific agreement cancellation request. Both sellers (proposers) and buyers (acceptors) can use this operation to view cancellation requests associated with their agreements.
     @Sendable
     @inlinable
@@ -418,6 +508,35 @@ public struct MarketplaceAgreement: AWSService {
             agreementId: agreementId
         )
         return try await self.getAgreementCancellationRequest(input, logger: logger)
+    }
+
+    /// Obtains details about the acceptor's contact information for an active agreement that you participate in as the proposer, acceptor, or manufacturer.  If the acceptor's contact information isn't available, the operation succeeds but doesn't return acceptorContact. This happens when the acceptor didn't provide it, the information was removed, or the agreement isn't active.
+    @Sendable
+    @inlinable
+    public func getAgreementContacts(_ input: GetAgreementContactsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgreementContactsOutput {
+        try await self.client.execute(
+            operation: "GetAgreementContacts", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Obtains details about the acceptor's contact information for an active agreement that you participate in as the proposer, acceptor, or manufacturer.  If the acceptor's contact information isn't available, the operation succeeds but doesn't return acceptorContact. This happens when the acceptor didn't provide it, the information was removed, or the agreement isn't active.
+    ///
+    /// Parameters:
+    ///   - agreementId: The unique identifier of the agreement.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgreementContacts(
+        agreementId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgreementContactsOutput {
+        let input = GetAgreementContactsInput(
+            agreementId: agreementId
+        )
+        return try await self.getAgreementContacts(input, logger: logger)
     }
 
     /// Obtains details about the entitlements of an agreement.
@@ -487,6 +606,105 @@ public struct MarketplaceAgreement: AWSService {
         return try await self.getAgreementPaymentRequest(input, logger: logger)
     }
 
+    /// Retrieves detailed information about a specific agreement request, including its status, intent, approval requirement, and charges. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation.
+    @Sendable
+    @inlinable
+    public func getAgreementRequest(_ input: GetAgreementRequestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgreementRequestOutput {
+        try await self.client.execute(
+            operation: "GetAgreementRequest", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves detailed information about a specific agreement request, including its status, intent, approval requirement, and charges. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation.
+    ///
+    /// Parameters:
+    ///   - agreementRequestId: The unique identifier of the agreement request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgreementRequest(
+        agreementRequestId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgreementRequestOutput {
+        let input = GetAgreementRequestInput(
+            agreementRequestId: agreementRequestId
+        )
+        return try await self.getAgreementRequest(input, logger: logger)
+    }
+
+    /// Retrieves the approval plans that apply to an agreement request. Only the acceptor of the agreement request can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the planReference of an approval plan to StartAgreementApprovals to start an agreement approval for it.
+    @Sendable
+    @inlinable
+    public func getAgreementRequestApprovalPlans(_ input: GetAgreementRequestApprovalPlansInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgreementRequestApprovalPlansOutput {
+        try await self.client.execute(
+            operation: "GetAgreementRequestApprovalPlans", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the approval plans that apply to an agreement request. Only the acceptor of the agreement request can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the planReference of an approval plan to StartAgreementApprovals to start an agreement approval for it.
+    ///
+    /// Parameters:
+    ///   - agreementRequestId: The unique identifier of the agreement request to retrieve the approval plans for.
+    ///   - maxResults: The maximum number of approval plans to return in a single response (1-50). Default is 10.
+    ///   - nextToken: A token to specify where to start pagination.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgreementRequestApprovalPlans(
+        agreementRequestId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgreementRequestApprovalPlansOutput {
+        let input = GetAgreementRequestApprovalPlansInput(
+            agreementRequestId: agreementRequestId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.getAgreementRequestApprovalPlans(input, logger: logger)
+    }
+
+    /// Retrieves the terms proposed for an agreement request, such as pricing, legal, and renewal terms. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. This operation is similar to GetAgreementTerms, but it takes an agreementRequestId instead of an agreementId.
+    @Sendable
+    @inlinable
+    public func getAgreementRequestTerms(_ input: GetAgreementRequestTermsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgreementRequestTermsOutput {
+        try await self.client.execute(
+            operation: "GetAgreementRequestTerms", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the terms proposed for an agreement request, such as pricing, legal, and renewal terms. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. This operation is similar to GetAgreementTerms, but it takes an agreementRequestId instead of an agreementId.
+    ///
+    /// Parameters:
+    ///   - agreementRequestId: The unique identifier of the agreement request.
+    ///   - maxResults: The maximum number of terms to return in the response.
+    ///   - nextToken: A token to specify where to start pagination.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgreementRequestTerms(
+        agreementRequestId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgreementRequestTermsOutput {
+        let input = GetAgreementRequestTermsInput(
+            agreementRequestId: agreementRequestId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.getAgreementRequestTerms(input, logger: logger)
+    }
+
     /// Obtains details about the terms in an agreement that you participated in as proposer or acceptor. The details include:    TermType – The type of term, such as LegalTerm, RenewalTerm, or ConfigurableUpfrontPricingTerm.    TermID – The ID of the particular term, which is common between offer and agreement.    TermPayload – The key information contained in the term, such as the EULA for LegalTerm or pricing and dimensions for various pricing terms, such as ConfigurableUpfrontPricingTerm or UsageBasedPricingTerm.      Configuration – The buyer/acceptor's selection at the time of agreement creation, such as the number of units purchased for a dimension or setting the EnableAutoRenew flag.
     @Sendable
     @inlinable
@@ -552,6 +770,53 @@ public struct MarketplaceAgreement: AWSService {
             billingAdjustmentRequestId: billingAdjustmentRequestId
         )
         return try await self.getBillingAdjustmentRequest(input, logger: logger)
+    }
+
+    /// Lists agreement approvals available to you as a buyer. Use REQUESTER as the partyType to list the agreement approvals that your account started. Use AWS_ORGANIZATION_ADMIN to list the agreement approvals in your AWS organization, if your account is the management account or a delegated administrator of the organization. You can filter the results by agreement request, approval type, and status.
+    @Sendable
+    @inlinable
+    public func listAgreementApprovals(_ input: ListAgreementApprovalsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgreementApprovalsOutput {
+        try await self.client.execute(
+            operation: "ListAgreementApprovals", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists agreement approvals available to you as a buyer. Use REQUESTER as the partyType to list the agreement approvals that your account started. Use AWS_ORGANIZATION_ADMIN to list the agreement approvals in your AWS organization, if your account is the management account or a delegated administrator of the organization. You can filter the results by agreement request, approval type, and status.
+    ///
+    /// Parameters:
+    ///   - agreementRequestId: An optional parameter to filter agreement approvals for a specific agreement request.
+    ///   - approvalType: An optional parameter to filter agreement approvals by type. The only valid value is BUYER_AGREEMENT_APPROVAL.
+    ///   - catalog: An optional parameter to filter agreement approvals by catalog (for example, AWSMarketplace).
+    ///   - maxResults: The maximum number of agreement approvals to return in a single response (1-50). Default is 20.
+    ///   - nextToken: A token to specify where to start pagination.
+    ///   - partyType: The party type for the agreement approvals. Required parameter. Use REQUESTER to list agreement approvals for agreement requests that you created, or AWS_ORGANIZATION_ADMIN to list agreement approvals as an AWS Organizations administrator.
+    ///   - status: An optional parameter to filter agreement approvals by status. Valid values include PENDING_APPROVAL, APPROVED, REJECTED, EXPIRED, and CANCELLED. If you don't specify a status, agreement approvals of all statuses are returned.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAgreementApprovals(
+        agreementRequestId: String? = nil,
+        approvalType: AgreementApprovalType? = nil,
+        catalog: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        partyType: AgreementApprovalPartyType,
+        status: AgreementApprovalStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAgreementApprovalsOutput {
+        let input = ListAgreementApprovalsInput(
+            agreementRequestId: agreementRequestId, 
+            approvalType: approvalType, 
+            catalog: catalog, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            partyType: partyType, 
+            status: status
+        )
+        return try await self.listAgreementApprovals(input, logger: logger)
     }
 
     /// Lists agreement cancellation requests available to you as a seller or buyer. Both sellers (proposers) and buyers (acceptors) can use this operation to find cancellation requests by specifying their party type and applying optional filters.   PartyType is a required parameter. A ValidationException is returned if PartyType is not provided.
@@ -742,6 +1007,47 @@ public struct MarketplaceAgreement: AWSService {
         return try await self.listAgreementPaymentRequests(input, logger: logger)
     }
 
+    /// Lists agreement requests available to you as a buyer (acceptor). You can filter the results by catalog, status, and resourceId.
+    @Sendable
+    @inlinable
+    public func listAgreementRequests(_ input: ListAgreementRequestsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgreementRequestsOutput {
+        try await self.client.execute(
+            operation: "ListAgreementRequests", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists agreement requests available to you as a buyer (acceptor). You can filter the results by catalog, status, and resourceId.
+    ///
+    /// Parameters:
+    ///   - catalog: An optional parameter to list agreement requests by catalog (for example, AWSMarketplace).
+    ///   - maxResults: The maximum number of agreement requests to return in a single response (1-50). Default is 20.
+    ///   - nextToken: A token to specify where to start pagination.
+    ///   - resourceId: An optional parameter to list agreement requests for a specific resource, such as a product.
+    ///   - status: An optional parameter to list agreement requests by status. Valid values include DRAFT, PENDING_APPROVAL, APPROVED, ACCEPTED, REJECTED, and CANCELLED. If you don't specify a status, agreement requests of all statuses are returned.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAgreementRequests(
+        catalog: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        resourceId: String? = nil,
+        status: AgreementRequestStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAgreementRequestsOutput {
+        let input = ListAgreementRequestsInput(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            resourceId: resourceId, 
+            status: status
+        )
+        return try await self.listAgreementRequests(input, logger: logger)
+    }
+
     /// Lists billing adjustment requests for a specific agreement. Sellers (proposers) can use this operation to view all billing adjustment requests associated with an agreement.
     @Sendable
     @inlinable
@@ -790,6 +1096,35 @@ public struct MarketplaceAgreement: AWSService {
             status: status
         )
         return try await self.listBillingAdjustmentRequests(input, logger: logger)
+    }
+
+    /// Allows the management account or a delegated administrator of the buyer's AWS organization to reject an agreement approval that is in PENDING_APPROVAL status, as the organization administrator approver or on behalf of another approver. Once rejected, the agreement approval and its agreement request transition to REJECTED status. You must provide a reason for the rejection.
+    @Sendable
+    @inlinable
+    public func rejectAgreementApproval(_ input: RejectAgreementApprovalInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectAgreementApprovalOutput {
+        try await self.client.execute(
+            operation: "RejectAgreementApproval", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Allows the management account or a delegated administrator of the buyer's AWS organization to reject an agreement approval that is in PENDING_APPROVAL status, as the organization administrator approver or on behalf of another approver. Once rejected, the agreement approval and its agreement request transition to REJECTED status. You must provide a reason for the rejection.
+    ///
+    /// Parameters:
+    ///   - buyerAgreementApprovalRejectionInput: The rejection decision for an agreement approval that the buyer's organization requires.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func rejectAgreementApproval(
+        buyerAgreementApprovalRejectionInput: BuyerAgreementApprovalRejectionInput? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RejectAgreementApprovalOutput {
+        let input = RejectAgreementApprovalInput(
+            buyerAgreementApprovalRejectionInput: buyerAgreementApprovalRejectionInput
+        )
+        return try await self.rejectAgreementApproval(input, logger: logger)
     }
 
     /// Allows buyers (acceptors) to reject a cancellation request that is in PENDING_APPROVAL status. Once rejected, the cancellation request transitions to REJECTED status and the agreement remains active. Buyers must provide a reason for the rejection.  Only cancellation requests in PENDING_APPROVAL status can be rejected. A ConflictException is thrown if the cancellation request is in any other status.
@@ -879,7 +1214,7 @@ public struct MarketplaceAgreement: AWSService {
     ///
     /// Parameters:
     ///   - catalog: The catalog in which the agreement was created.
-    ///   - filters: The filter name and value pair used to return a specific list of results. The following filters are supported:    ResourceIdentifier – The unique identifier of the resource.    ResourceType – Type of the resource, which is the product (AmiProduct, ContainerProduct, SaaSProduct, ProfessionalServicesProduct, or MachineLearningProduct).    PartyType – The party type of the caller. Use Proposer or Acceptor.    AcceptorAccountId – The AWS account ID of the party accepting the agreement terms.    OfferId – The unique identifier of the offer in which the terms are registered in the agreement token.    Status – The current status of the agreement. Values include ACTIVE, CANCELLED, EXPIRED, RENEWED, REPLACED, and TERMINATED.    BeforeEndTime – A date used to filter agreements with a date before the endTime of an agreement.    AfterEndTime – A date used to filter agreements with a date after the endTime of an agreement.    BeforeStartTime – A date used to filter agreements with a date before the startTime of an agreement.    AfterStartTime – A date used to filter agreements with a date after the startTime of an agreement.    BeforeLastUpdateTime – A date used to filter agreements with a date before the lastUpdateTime of an agreement.    AfterLastUpdateTime – A date used to filter agreements with a date after the lastUpdateTime of an agreement.    AgreementType – The type of agreement. Supported value includes PurchaseAgreement.    OfferSetId – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.    EndTimeBehaviorType – What happens to the agreement when it reaches its end date. Values include RENEW, REPLACE, and EXPIRE.    EndTimeBehaviorReasonCode – The reason why the agreement doesn't renew at its end date. Values include PROPOSER_RENEW_OPTED_OUT, ACCEPTOR_RENEW_OPTED_OUT, NO_RENEWAL_TERM, and RENEWAL_LIMIT_EXHAUSTED.    InitialAgreementId – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.    LicenseArn – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.   A proposer can use any combination of the preceding filters along with AgreementType, which is required. The following filter combinations are supported when the PartyType is Acceptor:    AgreementType     AgreementType + Status     AgreementType + EndTime     AgreementType + Status + EndTime     AgreementType + ResourceIdentifier     AgreementType + ResourceIdentifier + EndTime     AgreementType + ResourceIdentifier + Status     AgreementType + ResourceIdentifier + Status + EndTime     AgreementType + ResourceType     AgreementType + ResourceType + EndTime     AgreementType + OfferId     AgreementType + OfferId + EndTime     AgreementType + OfferId + Status     AgreementType + OfferId + Status + EndTime     AgreementType + OfferSetId     AgreementType + OfferSetId + EndTime     AgreementType + OfferSetId + Status     AgreementType + OfferSetId + Status + EndTime     To filter by EndTime, you can use BeforeEndTime, AfterEndTime, or both.
+    ///   - filters: The filter name and value pair used to return a specific list of results. The following filters are supported:    ResourceIdentifier – The unique identifier of the resource.    ResourceType – Type of the resource, which is the product (AmiProduct, ContainerProduct, SaaSProduct, ProfessionalServicesProduct, or MachineLearningProduct).    PartyType – The party type of the caller. Use Proposer or Acceptor.    AcceptorAccountId – The AWS account ID of the party accepting the agreement terms.    OfferId – The unique identifier of the offer in which the terms are registered in the agreement token.    Status – The current status of the agreement. Values include ACTIVE, CANCELLED, EXPIRED, RENEWED, REPLACED, and TERMINATED.    BeforeEndTime – A date used to filter agreements with a date before the endTime of an agreement.    AfterEndTime – A date used to filter agreements with a date after the endTime of an agreement.    BeforeStartTime – A date used to filter agreements with a date before the startTime of an agreement.    AfterStartTime – A date used to filter agreements with a date after the startTime of an agreement.    BeforeLastUpdateTime – A date used to filter agreements with a date before the lastUpdateTime of an agreement.    AfterLastUpdateTime – A date used to filter agreements with a date after the lastUpdateTime of an agreement.    AgreementType – The type of agreement. Supported value includes PurchaseAgreement.    OfferSetId – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.    EndTimeBehaviorType – What happens to the agreement when it reaches its end date. Values include RENEW, REPLACE, and EXPIRE.    EndTimeBehaviorReasonCode – The reason why the agreement doesn't renew at its end date. Values include PROPOSER_RENEW_OPTED_OUT, ACCEPTOR_RENEW_OPTED_OUT, NO_RENEWAL_TERM, and RENEWAL_LIMIT_EXHAUSTED.    InitialAgreementId – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.    LicenseArn – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.    IncludesContactOfType – The type of contact information on file for the agreement. Supported value includes ACCEPTOR.   A proposer can use any combination of the preceding filters along with AgreementType, which is required. The following filter combinations are supported when the PartyType is Acceptor:    AgreementType     AgreementType + Status     AgreementType + EndTime     AgreementType + Status + EndTime     AgreementType + ResourceIdentifier     AgreementType + ResourceIdentifier + EndTime     AgreementType + ResourceIdentifier + Status     AgreementType + ResourceIdentifier + Status + EndTime     AgreementType + ResourceType     AgreementType + ResourceType + EndTime     AgreementType + OfferId     AgreementType + OfferId + EndTime     AgreementType + OfferId + Status     AgreementType + OfferId + Status + EndTime     AgreementType + OfferSetId     AgreementType + OfferSetId + EndTime     AgreementType + OfferSetId + Status     AgreementType + OfferSetId + Status + EndTime     To filter by EndTime, you can use BeforeEndTime, AfterEndTime, or both.
     ///   - maxResults: The maximum number of agreements to return in the response.
     ///   - nextToken: A token to specify where to start pagination.
     ///   - sort: An object that contains the SortBy and SortOrder attributes. For SearchAgreements, SortBy supports EndTime for both party types, and StartTime and LastUpdateTime only when PartyType is Proposer. The default SortBy value is EndTime.
@@ -985,6 +1320,41 @@ public struct MarketplaceAgreement: AWSService {
         return try await self.sendAgreementPaymentRequest(input, logger: logger)
     }
 
+    /// Allows buyers (acceptors) to start the approvals that their organization requires for an agreement request. You start one agreement approval for each approval plan that you specify. Use GetAgreementRequestApprovalPlans to retrieve the approval plans of the agreement request. Once the agreement approvals start, the agreement request transitions to PENDING_APPROVAL status.
+    @Sendable
+    @inlinable
+    public func startAgreementApprovals(_ input: StartAgreementApprovalsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAgreementApprovalsOutput {
+        try await self.client.execute(
+            operation: "StartAgreementApprovals", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Allows buyers (acceptors) to start the approvals that their organization requires for an agreement request. You start one agreement approval for each approval plan that you specify. Use GetAgreementRequestApprovalPlans to retrieve the approval plans of the agreement request. Once the agreement approvals start, the agreement request transitions to PENDING_APPROVAL status.
+    ///
+    /// Parameters:
+    ///   - agreementRequestId: The unique identifier of the agreement request to start approvals for.
+    ///   - planInputs: The approval plans to start agreement approvals for.
+    ///   - purchaseOrders: An optional list of purchase order references to associate with charges on the agreement request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startAgreementApprovals(
+        agreementRequestId: String,
+        planInputs: [AgreementApprovalPlanInput],
+        purchaseOrders: [AgreementApprovalPurchaseOrder]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartAgreementApprovalsOutput {
+        let input = StartAgreementApprovalsInput(
+            agreementRequestId: agreementRequestId, 
+            planInputs: planInputs, 
+            purchaseOrders: purchaseOrders
+        )
+        return try await self.startAgreementApprovals(input, logger: logger)
+    }
+
     /// Allows acceptors to associate purchase orders with agreement charges after an agreement is created.
     @Sendable
     @inlinable
@@ -1018,7 +1388,7 @@ public struct MarketplaceAgreement: AWSService {
 extension MarketplaceAgreement {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: MarketplaceAgreement, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1063,6 +1433,43 @@ extension MarketplaceAgreement {
             maxResults: maxResults
         )
         return self.getAgreementEntitlementsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``getAgreementRequestTerms(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getAgreementRequestTermsPaginator(
+        _ input: GetAgreementRequestTermsInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<GetAgreementRequestTermsInput, GetAgreementRequestTermsOutput> {
+        return .init(
+            input: input,
+            command: self.getAgreementRequestTerms,
+            inputKey: \GetAgreementRequestTermsInput.nextToken,
+            outputKey: \GetAgreementRequestTermsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getAgreementRequestTerms(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - agreementRequestId: The unique identifier of the agreement request.
+    ///   - maxResults: The maximum number of terms to return in the response.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getAgreementRequestTermsPaginator(
+        agreementRequestId: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<GetAgreementRequestTermsInput, GetAgreementRequestTermsOutput> {
+        let input = GetAgreementRequestTermsInput(
+            agreementRequestId: agreementRequestId, 
+            maxResults: maxResults
+        )
+        return self.getAgreementRequestTermsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``getAgreementTerms(_:logger:)``.
@@ -1298,6 +1705,49 @@ extension MarketplaceAgreement {
         return self.listAgreementPaymentRequestsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listAgreementRequests(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgreementRequestsPaginator(
+        _ input: ListAgreementRequestsInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAgreementRequestsInput, ListAgreementRequestsOutput> {
+        return .init(
+            input: input,
+            command: self.listAgreementRequests,
+            inputKey: \ListAgreementRequestsInput.nextToken,
+            outputKey: \ListAgreementRequestsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAgreementRequests(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: An optional parameter to list agreement requests by catalog (for example, AWSMarketplace).
+    ///   - maxResults: The maximum number of agreement requests to return in a single response (1-50). Default is 20.
+    ///   - resourceId: An optional parameter to list agreement requests for a specific resource, such as a product.
+    ///   - status: An optional parameter to list agreement requests by status. Valid values include DRAFT, PENDING_APPROVAL, APPROVED, ACCEPTED, REJECTED, and CANCELLED. If you don't specify a status, agreement requests of all statuses are returned.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgreementRequestsPaginator(
+        catalog: String? = nil,
+        maxResults: Int? = nil,
+        resourceId: String? = nil,
+        status: AgreementRequestStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAgreementRequestsInput, ListAgreementRequestsOutput> {
+        let input = ListAgreementRequestsInput(
+            catalog: catalog, 
+            maxResults: maxResults, 
+            resourceId: resourceId, 
+            status: status
+        )
+        return self.listAgreementRequestsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listBillingAdjustmentRequests(_:logger:)``.
     ///
     /// - Parameters:
@@ -1372,7 +1822,7 @@ extension MarketplaceAgreement {
     ///
     /// - Parameters:
     ///   - catalog: The catalog in which the agreement was created.
-    ///   - filters: The filter name and value pair used to return a specific list of results. The following filters are supported:    ResourceIdentifier – The unique identifier of the resource.    ResourceType – Type of the resource, which is the product (AmiProduct, ContainerProduct, SaaSProduct, ProfessionalServicesProduct, or MachineLearningProduct).    PartyType – The party type of the caller. Use Proposer or Acceptor.    AcceptorAccountId – The AWS account ID of the party accepting the agreement terms.    OfferId – The unique identifier of the offer in which the terms are registered in the agreement token.    Status – The current status of the agreement. Values include ACTIVE, CANCELLED, EXPIRED, RENEWED, REPLACED, and TERMINATED.    BeforeEndTime – A date used to filter agreements with a date before the endTime of an agreement.    AfterEndTime – A date used to filter agreements with a date after the endTime of an agreement.    BeforeStartTime – A date used to filter agreements with a date before the startTime of an agreement.    AfterStartTime – A date used to filter agreements with a date after the startTime of an agreement.    BeforeLastUpdateTime – A date used to filter agreements with a date before the lastUpdateTime of an agreement.    AfterLastUpdateTime – A date used to filter agreements with a date after the lastUpdateTime of an agreement.    AgreementType – The type of agreement. Supported value includes PurchaseAgreement.    OfferSetId – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.    EndTimeBehaviorType – What happens to the agreement when it reaches its end date. Values include RENEW, REPLACE, and EXPIRE.    EndTimeBehaviorReasonCode – The reason why the agreement doesn't renew at its end date. Values include PROPOSER_RENEW_OPTED_OUT, ACCEPTOR_RENEW_OPTED_OUT, NO_RENEWAL_TERM, and RENEWAL_LIMIT_EXHAUSTED.    InitialAgreementId – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.    LicenseArn – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.   A proposer can use any combination of the preceding filters along with AgreementType, which is required. The following filter combinations are supported when the PartyType is Acceptor:    AgreementType     AgreementType + Status     AgreementType + EndTime     AgreementType + Status + EndTime     AgreementType + ResourceIdentifier     AgreementType + ResourceIdentifier + EndTime     AgreementType + ResourceIdentifier + Status     AgreementType + ResourceIdentifier + Status + EndTime     AgreementType + ResourceType     AgreementType + ResourceType + EndTime     AgreementType + OfferId     AgreementType + OfferId + EndTime     AgreementType + OfferId + Status     AgreementType + OfferId + Status + EndTime     AgreementType + OfferSetId     AgreementType + OfferSetId + EndTime     AgreementType + OfferSetId + Status     AgreementType + OfferSetId + Status + EndTime     To filter by EndTime, you can use BeforeEndTime, AfterEndTime, or both.
+    ///   - filters: The filter name and value pair used to return a specific list of results. The following filters are supported:    ResourceIdentifier – The unique identifier of the resource.    ResourceType – Type of the resource, which is the product (AmiProduct, ContainerProduct, SaaSProduct, ProfessionalServicesProduct, or MachineLearningProduct).    PartyType – The party type of the caller. Use Proposer or Acceptor.    AcceptorAccountId – The AWS account ID of the party accepting the agreement terms.    OfferId – The unique identifier of the offer in which the terms are registered in the agreement token.    Status – The current status of the agreement. Values include ACTIVE, CANCELLED, EXPIRED, RENEWED, REPLACED, and TERMINATED.    BeforeEndTime – A date used to filter agreements with a date before the endTime of an agreement.    AfterEndTime – A date used to filter agreements with a date after the endTime of an agreement.    BeforeStartTime – A date used to filter agreements with a date before the startTime of an agreement.    AfterStartTime – A date used to filter agreements with a date after the startTime of an agreement.    BeforeLastUpdateTime – A date used to filter agreements with a date before the lastUpdateTime of an agreement.    AfterLastUpdateTime – A date used to filter agreements with a date after the lastUpdateTime of an agreement.    AgreementType – The type of agreement. Supported value includes PurchaseAgreement.    OfferSetId – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.    EndTimeBehaviorType – What happens to the agreement when it reaches its end date. Values include RENEW, REPLACE, and EXPIRE.    EndTimeBehaviorReasonCode – The reason why the agreement doesn't renew at its end date. Values include PROPOSER_RENEW_OPTED_OUT, ACCEPTOR_RENEW_OPTED_OUT, NO_RENEWAL_TERM, and RENEWAL_LIMIT_EXHAUSTED.    InitialAgreementId – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.    LicenseArn – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.    IncludesContactOfType – The type of contact information on file for the agreement. Supported value includes ACCEPTOR.   A proposer can use any combination of the preceding filters along with AgreementType, which is required. The following filter combinations are supported when the PartyType is Acceptor:    AgreementType     AgreementType + Status     AgreementType + EndTime     AgreementType + Status + EndTime     AgreementType + ResourceIdentifier     AgreementType + ResourceIdentifier + EndTime     AgreementType + ResourceIdentifier + Status     AgreementType + ResourceIdentifier + Status + EndTime     AgreementType + ResourceType     AgreementType + ResourceType + EndTime     AgreementType + OfferId     AgreementType + OfferId + EndTime     AgreementType + OfferId + Status     AgreementType + OfferId + Status + EndTime     AgreementType + OfferSetId     AgreementType + OfferSetId + EndTime     AgreementType + OfferSetId + Status     AgreementType + OfferSetId + Status + EndTime     To filter by EndTime, you can use BeforeEndTime, AfterEndTime, or both.
     ///   - maxResults: The maximum number of agreements to return in the response.
     ///   - sort: An object that contains the SortBy and SortOrder attributes. For SearchAgreements, SortBy supports EndTime for both party types, and StartTime and LastUpdateTime only when PartyType is Proposer. The default SortBy value is EndTime.
     ///   - logger: Logger used for logging
@@ -1399,6 +1849,17 @@ extension MarketplaceAgreement.GetAgreementEntitlementsInput: AWSPaginateToken {
     public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.GetAgreementEntitlementsInput {
         return .init(
             agreementId: self.agreementId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension MarketplaceAgreement.GetAgreementRequestTermsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.GetAgreementRequestTermsInput {
+        return .init(
+            agreementRequestId: self.agreementRequestId,
             maxResults: self.maxResults,
             nextToken: token
         )
@@ -1471,6 +1932,19 @@ extension MarketplaceAgreement.ListAgreementPaymentRequestsInput: AWSPaginateTok
             maxResults: self.maxResults,
             nextToken: token,
             partyType: self.partyType,
+            status: self.status
+        )
+    }
+}
+
+extension MarketplaceAgreement.ListAgreementRequestsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> MarketplaceAgreement.ListAgreementRequestsInput {
+        return .init(
+            catalog: self.catalog,
+            maxResults: self.maxResults,
+            nextToken: token,
+            resourceId: self.resourceId,
             status: self.status
         )
     }

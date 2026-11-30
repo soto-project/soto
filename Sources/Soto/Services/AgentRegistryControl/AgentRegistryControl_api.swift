@@ -80,6 +80,116 @@ public struct AgentRegistryControl: AWSService {
 
     // MARK: API Calls
 
+    /// Associate a registry record with a publisher and assign the record a public identifier under the
+    /// publisher's domain. The registry record must be APPROVED and the publisher must be ACTIVE. A
+    /// registry record can have only one publisher association. The new association starts in
+    /// PENDING_APPROVAL until a curator approves or rejects it.
+    /// A ConflictException (HTTP 409) means the publisher is not ACTIVE yet, the registry record already
+    /// has an association, or another registry record already holds the public identifier. To retry
+    /// safely, repeat the request with the same clientToken; a retry returns the original association.
+    /// If the publisher has reached its association quota, the request fails with
+    /// ServiceQuotaExceededException (HTTP 402). Remove an unused association or request a quota increase.
+    @Sendable
+    @inlinable
+    public func associatePublisher(_ input: AssociatePublisherRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociatePublisherResponse {
+        try await self.client.execute(
+            operation: "AssociatePublisher", 
+            path: "/associations", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associate a registry record with a publisher and assign the record a public identifier under the
+    /// publisher's domain. The registry record must be APPROVED and the publisher must be ACTIVE. A
+    /// registry record can have only one publisher association. The new association starts in
+    /// PENDING_APPROVAL until a curator approves or rejects it.
+    /// A ConflictException (HTTP 409) means the publisher is not ACTIVE yet, the registry record already
+    /// has an association, or another registry record already holds the public identifier. To retry
+    /// safely, repeat the request with the same clientToken; a retry returns the original association.
+    /// If the publisher has reached its association quota, the request fails with
+    /// ServiceQuotaExceededException (HTTP 402). Remove an unused association or request a quota increase.
+    ///
+    /// Parameters:
+    ///   - categories: Optional categorization/hierarchy applied to the public identifier.
+    ///   - clientToken: Optional client-provided idempotency token. Retries carrying the same token return the
+    ///   - publisherArn: The Publisher to associate the Record with.
+    ///   - recordArn: The Record being associated.
+    ///   - subdomain: Optional single DNS label placed in front of the publisher domain (e.g. "agents" ->
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associatePublisher(
+        categories: [String]? = nil,
+        clientToken: String? = AssociatePublisherRequest.idempotencyToken(),
+        publisherArn: String,
+        recordArn: String,
+        subdomain: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociatePublisherResponse {
+        let input = AssociatePublisherRequest(
+            categories: categories, 
+            clientToken: clientToken, 
+            publisherArn: publisherArn, 
+            recordArn: recordArn, 
+            subdomain: subdomain
+        )
+        return try await self.associatePublisher(input, logger: logger)
+    }
+
+    /// Create a publisher for a domain you control. The publisher starts in ACTION_REQUIRED, and the
+    /// response includes a domainChallenge. To verify the domain, create a DNS TXT record with the
+    /// challenge's recordName and recordValue. When the registry finds the record, the publisher becomes
+    /// ACTIVE and you can associate registry records with it.
+    /// Your account can have one publisher per domain. Creating a second publisher for the same domain
+    /// fails with ConflictException unless the request repeats the original clientToken, which returns the
+    /// existing publisher. The request also fails with ConflictException when another account has already
+    /// verified the domain.
+    /// If your account has reached its Publisher quota, the request fails with
+    /// ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request a quota increase.
+    @Sendable
+    @inlinable
+    public func createPublisher(_ input: CreatePublisherRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePublisherResponse {
+        try await self.client.execute(
+            operation: "CreatePublisher", 
+            path: "/publishers", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Create a publisher for a domain you control. The publisher starts in ACTION_REQUIRED, and the
+    /// response includes a domainChallenge. To verify the domain, create a DNS TXT record with the
+    /// challenge's recordName and recordValue. When the registry finds the record, the publisher becomes
+    /// ACTIVE and you can associate registry records with it.
+    /// Your account can have one publisher per domain. Creating a second publisher for the same domain
+    /// fails with ConflictException unless the request repeats the original clientToken, which returns the
+    /// existing publisher. The request also fails with ConflictException when another account has already
+    /// verified the domain.
+    /// If your account has reached its Publisher quota, the request fails with
+    /// ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request a quota increase.
+    ///
+    /// Parameters:
+    ///   - clientToken: Optional client-provided idempotency token. Retries of the same Create request carrying the
+    ///   - tags: The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to
+    ///   - value: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createPublisher(
+        clientToken: String? = CreatePublisherRequest.idempotencyToken(),
+        tags: [String: String]? = nil,
+        value: Identifier,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreatePublisherResponse {
+        let input = CreatePublisherRequest(
+            clientToken: clientToken, 
+            tags: tags, 
+            value: value
+        )
+        return try await self.createPublisher(input, logger: logger)
+    }
+
     /// Creates a new registry, a catalog that organizes registry records and defines their discovery authorization and record approval behavior. Creation is asynchronous: the registry begins in the CREATING status and becomes usable once it reaches READY.
     @Sendable
     @inlinable
@@ -133,7 +243,7 @@ public struct AgentRegistryControl: AWSService {
         return try await self.createRegistry(input, logger: logger)
     }
 
-    /// Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. Creation is asynchronous: the record is returned with the CREATING status while it is processed.
+    /// Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. For an agent skill, you can upload a skill package in artifact, or synchronize the skill from an Amazon S3 or GitHub source. Creation is asynchronous: the operation returns the record with the CREATING status while the registry processes it. If a GitHub user must first authorize access to the source, the operation returns the record with the CREATE_PENDING_AUTH status instead.
     @Sendable
     @inlinable
     public func createRegistryRecord(_ input: CreateRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRegistryRecordResponse {
@@ -146,11 +256,12 @@ public struct AgentRegistryControl: AWSService {
             logger: logger
         )
     }
-    /// Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. Creation is asynchronous: the record is returned with the CREATING status while it is processed.
+    /// Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. For an agent skill, you can upload a skill package in artifact, or synchronize the skill from an Amazon S3 or GitHub source. Creation is asynchronous: the operation returns the record with the CREATING status while the registry processes it. If a GitHub user must first authorize access to the source, the operation returns the record with the CREATE_PENDING_AUTH status instead.
     ///
     /// Parameters:
+    ///   - artifact: The skill package to store with the record, for a record of type SKILL with an agentSkillsDefinition descriptor. The registry validates the package after the operation returns and sets skillMd.data from the package's SKILL.md. A request that uploads a package can't also set a skill source or send new skillMd.data.
     ///   - clientToken: Client token for idempotency
-    ///   - customMetadata: The custom metadata to attach to the registry record. Each key must match a property defined in the registry's custom metadata schema. Values can be strings (maximum 128 characters) or native JSON booleans (true or false). Values are validated against the schema at creation time.
+    ///   - customMetadata: The custom metadata for the record. Values are strings or JSON booleans.
     ///   - description: The description of the registry record
     ///   - descriptors: The typed descriptor content for the registry record
     ///   - displayName: The human-readable display name of the registry record
@@ -163,6 +274,7 @@ public struct AgentRegistryControl: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func createRegistryRecord(
+        artifact: RegistryRecordArtifactUpload? = nil,
         clientToken: String? = CreateRegistryRecordRequest.idempotencyToken(),
         customMetadata: AWSDocument? = nil,
         description: String? = nil,
@@ -177,6 +289,7 @@ public struct AgentRegistryControl: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateRegistryRecordResponse {
         let input = CreateRegistryRecordRequest(
+            artifact: artifact, 
             clientToken: clientToken, 
             customMetadata: customMetadata, 
             description: description, 
@@ -190,6 +303,47 @@ public struct AgentRegistryControl: AWSService {
             tags: tags
         )
         return try await self.createRegistryRecord(input, logger: logger)
+    }
+
+    /// Delete a publisher. A successful call returns an empty response. You can't delete a publisher
+    /// that has registry record associations; disassociate every registry record from it first. The
+    /// request fails with ConflictException while the publisher has associations or another delete is in
+    /// progress. Association removals can take a few seconds to be reflected, so a delete that follows a
+    /// disassociation can briefly fail with ConflictException; retry after a short wait. If the publisher
+    /// ARN names your account and the publisher doesn't exist, the request fails with
+    /// ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func deletePublisher(_ input: DeletePublisherRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "DeletePublisher", 
+            path: "/publishers/{publisherArn}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Delete a publisher. A successful call returns an empty response. You can't delete a publisher
+    /// that has registry record associations; disassociate every registry record from it first. The
+    /// request fails with ConflictException while the publisher has associations or another delete is in
+    /// progress. Association removals can take a few seconds to be reflected, so a delete that follows a
+    /// disassociation can briefly fail with ConflictException; retry after a short wait. If the publisher
+    /// ARN names your account and the publisher doesn't exist, the request fails with
+    /// ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - publisherArn: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deletePublisher(
+        publisherArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DeletePublisherRequest(
+            publisherArn: publisherArn
+        )
+        return try await self.deletePublisher(input, logger: logger)
     }
 
     /// Deletes a registry. Deletion is asynchronous: the registry transitions to the DELETING status and is removed along with its registry records.
@@ -253,6 +407,72 @@ public struct AgentRegistryControl: AWSService {
         return try await self.deleteRegistryRecord(input, logger: logger)
     }
 
+    /// Remove a registry record's publisher association and release its public identifier. A successful
+    /// call returns an empty response. Disassociating a registry record that has no association succeeds.
+    /// If another account created the association, the request fails with AccessDeniedException.
+    @Sendable
+    @inlinable
+    public func disassociatePublisher(_ input: DisassociatePublisherRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "DisassociatePublisher", 
+            path: "/associations/{recordArn+}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Remove a registry record's publisher association and release its public identifier. A successful
+    /// call returns an empty response. Disassociating a registry record that has no association succeeds.
+    /// If another account created the association, the request fails with AccessDeniedException.
+    ///
+    /// Parameters:
+    ///   - recordArn: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociatePublisher(
+        recordArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DisassociatePublisherRequest(
+            recordArn: recordArn
+        )
+        return try await self.disassociatePublisher(input, logger: logger)
+    }
+
+    /// Get a publisher, including its verification status and the DNS challenge for its domain. If the
+    /// publisher ARN names your account and the publisher doesn't exist, the request fails with
+    /// ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func getPublisher(_ input: GetPublisherRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Publisher {
+        try await self.client.execute(
+            operation: "GetPublisher", 
+            path: "/publishers/{publisherArn}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Get a publisher, including its verification status and the DNS challenge for its domain. If the
+    /// publisher ARN names your account and the publisher doesn't exist, the request fails with
+    /// ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - publisherArn: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getPublisher(
+        publisherArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> Publisher {
+        let input = GetPublisherRequest(
+            publisherArn: publisherArn
+        )
+        return try await self.getPublisher(input, logger: logger)
+    }
+
     /// Gets a registry by identifier (ARN or ID)
     @Sendable
     @inlinable
@@ -282,7 +502,7 @@ public struct AgentRegistryControl: AWSService {
         return try await self.getRegistry(input, logger: logger)
     }
 
-    /// Retrieves the details of a registry record
+    /// Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in artifact and the source that the registry last synchronized the skill from in synchronizedSource.
     @Sendable
     @inlinable
     public func getRegistryRecord(_ input: GetRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRegistryRecordResponse {
@@ -295,7 +515,7 @@ public struct AgentRegistryControl: AWSService {
             logger: logger
         )
     }
-    /// Retrieves the details of a registry record
+    /// Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in artifact and the source that the registry last synchronized the skill from in synchronizedSource.
     ///
     /// Parameters:
     ///   - recordId: The identifier of the registry record to retrieve (ARN or ID)
@@ -312,6 +532,79 @@ public struct AgentRegistryControl: AWSService {
             registryId: registryId
         )
         return try await self.getRegistryRecord(input, logger: logger)
+    }
+
+    /// List the registry record associations your account created. Pass publisherArn to list only the
+    /// associations for that publisher; omit it to list associations across all publishers. Results are
+    /// eventually consistent, so an association you just created or removed can take a few seconds to
+    /// appear in or disappear from the list.
+    @Sendable
+    @inlinable
+    public func listPublisherAssociations(_ input: ListPublisherAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPublisherAssociationsResponse {
+        try await self.client.execute(
+            operation: "ListPublisherAssociations", 
+            path: "/associations", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// List the registry record associations your account created. Pass publisherArn to list only the
+    /// associations for that publisher; omit it to list associations across all publishers. Results are
+    /// eventually consistent, so an association you just created or removed can take a few seconds to
+    /// appear in or disappear from the list.
+    ///
+    /// Parameters:
+    ///   - maxResults: 
+    ///   - nextToken: 
+    ///   - publisherArn: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listPublisherAssociations(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        publisherArn: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListPublisherAssociationsResponse {
+        let input = ListPublisherAssociationsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            publisherArn: publisherArn
+        )
+        return try await self.listPublisherAssociations(input, logger: logger)
+    }
+
+    /// List the publishers your account owns, followed by the ACTIVE publishers shared with your account.
+    @Sendable
+    @inlinable
+    public func listPublishers(_ input: ListPublishersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPublishersResponse {
+        try await self.client.execute(
+            operation: "ListPublishers", 
+            path: "/publishers", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// List the publishers your account owns, followed by the ACTIVE publishers shared with your account.
+    ///
+    /// Parameters:
+    ///   - maxResults: 
+    ///   - nextToken: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listPublishers(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListPublishersResponse {
+        let input = ListPublishersRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listPublishers(input, logger: logger)
     }
 
     /// Lists the registries in the caller's account and Region, with optional filtering by status and discovery authorizer type
@@ -512,6 +805,53 @@ public struct AgentRegistryControl: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
+    /// Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher association.
+    /// A successful call returns an empty response. Repeating the decision the association already holds
+    /// changes nothing; the same approvalStatus with a different approvalStatusReason updates the reason.
+    /// If the caller has no publisher association for the registry record, the request fails with
+    /// AccessDeniedException. A ConflictException (HTTP 409) means the association is not in a state
+    /// that accepts the decision (e.g. not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the
+    /// request was being applied; read it again before deciding whether to resubmit.
+    @Sendable
+    @inlinable
+    public func updatePublisherAssociationApprovalStatus(_ input: UpdatePublisherAssociationApprovalStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdatePublisherAssociationApprovalStatusResponse {
+        try await self.client.execute(
+            operation: "UpdatePublisherAssociationApprovalStatus", 
+            path: "/associations/{recordArn+}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher association.
+    /// A successful call returns an empty response. Repeating the decision the association already holds
+    /// changes nothing; the same approvalStatus with a different approvalStatusReason updates the reason.
+    /// If the caller has no publisher association for the registry record, the request fails with
+    /// AccessDeniedException. A ConflictException (HTTP 409) means the association is not in a state
+    /// that accepts the decision (e.g. not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the
+    /// request was being applied; read it again before deciding whether to resubmit.
+    ///
+    /// Parameters:
+    ///   - approvalStatus: 
+    ///   - approvalStatusReason: The curator's reason for the decision; may be empty.
+    ///   - recordArn: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updatePublisherAssociationApprovalStatus(
+        approvalStatus: AssociationApprovalStatus,
+        approvalStatusReason: String,
+        recordArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdatePublisherAssociationApprovalStatusResponse {
+        let input = UpdatePublisherAssociationApprovalStatusRequest(
+            approvalStatus: approvalStatus, 
+            approvalStatusReason: approvalStatusReason, 
+            recordArn: recordArn
+        )
+        return try await self.updatePublisherAssociationApprovalStatus(input, logger: logger)
+    }
+
     /// Updates an existing registry. This operation uses PATCH semantics: specify only the fields you want to change, and omit the rest to leave them unchanged. Updates are applied asynchronously and the registry transitions to the UPDATING status while they are processed.
     @Sendable
     @inlinable
@@ -530,7 +870,7 @@ public struct AgentRegistryControl: AWSService {
     /// Parameters:
     ///   - approvalConfiguration: The updated approval configuration. The change applies only to records that move to PENDING_APPROVAL after the update; records already in PENDING_APPROVAL are unaffected.
     ///   - autoDetectionConfiguration: The updated auto-detection configuration for the registry, with PATCH semantics. Omit this field to leave the current configuration unchanged. Supply an empty wrapper to unset it. Supply optionalValue to replace it.
-    ///   - customMetadataSchemaConfiguration: Updated custom metadata schema configuration for the registry. Omit to leave the existing schema unchanged. Schema evolution is additive only: you can add properties and enum values, but you cannot remove properties, change property types or formats, add or remove enum constraints, or remove record type overrides.
+    ///   - customMetadataSchemaConfiguration: The new custom metadata schema configuration, which replaces the current one. You can add fields and allowed values, but you can't remove a field or an allowed value, or change a field's type.
     ///   - description: The updated description of the registry
     ///   - discoveryConfiguration: The updated discovery configuration. Changing the discovery authorization can break existing consumers that rely on the previous authorization type.
     ///   - name: The updated name of the registry
@@ -559,7 +899,7 @@ public struct AgentRegistryControl: AWSService {
         return try await self.updateRegistry(input, logger: logger)
     }
 
-    /// Updates a registry record. The update is asynchronous: the record is returned with the UPDATING status while it is processed. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.
+    /// Updates a registry record. The update is asynchronous: the operation returns the record with the UPDATING status while the registry processes it. If a GitHub user must first authorize access to the record's skill source, the operation returns the record with the UPDATE_PENDING_AUTH status instead. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.
     @Sendable
     @inlinable
     public func updateRegistryRecord(_ input: UpdateRegistryRecordRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRegistryRecordResponse {
@@ -572,27 +912,31 @@ public struct AgentRegistryControl: AWSService {
             logger: logger
         )
     }
-    /// Updates a registry record. The update is asynchronous: the record is returned with the UPDATING status while it is processed. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.
+    /// Updates a registry record. The update is asynchronous: the operation returns the record with the UPDATING status while the registry processes it. If a GitHub user must first authorize access to the record's skill source, the operation returns the record with the UPDATE_PENDING_AUTH status instead. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.
     ///
     /// Parameters:
+    ///   - artifact: The change to the record's uploaded skill package. Omit it to keep the current package, specify an empty object to remove an uploaded package, or specify optionalValue to upload a new package. An empty object doesn't remove a package that the record synchronizes from a source. To stop that synchronization, remove skillPackage. A request that changes skillMd.data replaces the record's package with that text, even if you omit this member.
     ///   - customMetadata: The updated custom metadata for the registry record. Values can be strings (maximum 128 characters) or native JSON booleans (true or false). Omit to leave the existing metadata unchanged. Supply the wrapper with a full replacement set to update, or with a null value to clear all metadata.
     ///   - description: The updated description of the registry record. Omit to leave the description unchanged; provide an empty wrapper to unset it.
     ///   - descriptors: The updated typed descriptor content for the registry record. Omit to leave the descriptors unchanged.
     ///   - displayName: The updated display name of the registry record. Omit to leave the display name unchanged; provide an empty wrapper to unset it.
+    ///   - forceAuthentication: Specifies whether to ask a GitHub user to authorize access again, even when the current authorization still works, for example to use a different GitHub account. You can use it only together with triggerSynchronization, for a GitHub source whose credential provider uses the AUTHORIZATION_CODE grant. The new authorization also replaces the one that the same IAM principal's other records in the registry use for the same host, credential provider, scopes, and custom parameters.
     ///   - name: The updated name of the registry record. Omit to leave the name unchanged.
     ///   - provenance: The provenance lineage re-assertion for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected. The source identity of an existing lineage is immutable; a re-assertion may only refresh the source details.
     ///   - recordId: The identifier of the registry record to update (ARN or ID)
     ///   - recordType: The updated type of the registry record. Omit to leave the record type unchanged.
     ///   - recordVersion: The updated version of the registry record. Omit to leave the version unchanged.
     ///   - registryId: The identifier of the registry containing the record (ARN or ID)
-    ///   - triggerSynchronization: Whether to trigger synchronization of the record's descriptor content from its source
+    ///   - triggerSynchronization: Specifies whether to synchronize the record's descriptor content from its source. For a skill record, the registry reads the stored skillMd.source or skillPackage.source again, because it doesn't watch the source for changes. For a GitHub source, the operation also returns a new authorization link when one is needed. An update that sets a different skill source starts a synchronization even if you omit this member.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateRegistryRecord(
+        artifact: UpdatedRegistryRecordArtifact? = nil,
         customMetadata: UpdatedCustomMetadataMap? = nil,
         description: UpdatedDescription? = nil,
         descriptors: UpdatedDescriptors? = nil,
         displayName: UpdatedDisplayName? = nil,
+        forceAuthentication: Bool? = nil,
         name: String? = nil,
         provenance: [Provenance]? = nil,
         recordId: String,
@@ -603,10 +947,12 @@ public struct AgentRegistryControl: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateRegistryRecordResponse {
         let input = UpdateRegistryRecordRequest(
+            artifact: artifact, 
             customMetadata: customMetadata, 
             description: description, 
             descriptors: descriptors, 
             displayName: displayName, 
+            forceAuthentication: forceAuthentication, 
             name: name, 
             provenance: provenance, 
             recordId: recordId, 
@@ -655,12 +1001,49 @@ public struct AgentRegistryControl: AWSService {
         )
         return try await self.updateRegistryRecordStatus(input, logger: logger)
     }
+
+    /// Restart domain verification for a publisher in FAILED or SUSPENDED. The publisher returns to
+    /// ACTION_REQUIRED with a new domainChallenge, which the response includes. Update the DNS TXT record
+    /// with the new recordValue; the previous value no longer verifies the domain. The request fails with
+    /// ConflictException when the publisher is ACTIVE, verification is already in progress
+    /// (ACTION_REQUIRED), or the publisher is being deleted.
+    @Sendable
+    @inlinable
+    public func validatePublisher(_ input: ValidatePublisherRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ValidatePublisherResponse {
+        try await self.client.execute(
+            operation: "ValidatePublisher", 
+            path: "/publishers/{publisherArn}/verification", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Restart domain verification for a publisher in FAILED or SUSPENDED. The publisher returns to
+    /// ACTION_REQUIRED with a new domainChallenge, which the response includes. Update the DNS TXT record
+    /// with the new recordValue; the previous value no longer verifies the domain. The request fails with
+    /// ConflictException when the publisher is ACTIVE, verification is already in progress
+    /// (ACTION_REQUIRED), or the publisher is being deleted.
+    ///
+    /// Parameters:
+    ///   - publisherArn: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func validatePublisher(
+        publisherArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ValidatePublisherResponse {
+        let input = ValidatePublisherRequest(
+            publisherArn: publisherArn
+        )
+        return try await self.validatePublisher(input, logger: logger)
+    }
 }
 
 extension AgentRegistryControl {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: AgentRegistryControl, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -670,6 +1053,77 @@ extension AgentRegistryControl {
 
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension AgentRegistryControl {
+    /// Return PaginatorSequence for operation ``listPublisherAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPublisherAssociationsPaginator(
+        _ input: ListPublisherAssociationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListPublisherAssociationsRequest, ListPublisherAssociationsResponse> {
+        return .init(
+            input: input,
+            command: self.listPublisherAssociations,
+            inputKey: \ListPublisherAssociationsRequest.nextToken,
+            outputKey: \ListPublisherAssociationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listPublisherAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: 
+    ///   - publisherArn: 
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPublisherAssociationsPaginator(
+        maxResults: Int? = nil,
+        publisherArn: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListPublisherAssociationsRequest, ListPublisherAssociationsResponse> {
+        let input = ListPublisherAssociationsRequest(
+            maxResults: maxResults, 
+            publisherArn: publisherArn
+        )
+        return self.listPublisherAssociationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listPublishers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPublishersPaginator(
+        _ input: ListPublishersRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListPublishersRequest, ListPublishersResponse> {
+        return .init(
+            input: input,
+            command: self.listPublishers,
+            inputKey: \ListPublishersRequest.nextToken,
+            outputKey: \ListPublishersResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listPublishers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: 
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPublishersPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListPublishersRequest, ListPublishersResponse> {
+        let input = ListPublishersRequest(
+            maxResults: maxResults
+        )
+        return self.listPublishersPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listRegistries(_:logger:)``.
     ///
     /// - Parameters:
@@ -745,6 +1199,27 @@ extension AgentRegistryControl {
             registryId: registryId
         )
         return self.listRegistryRecordsPaginator(input, logger: logger)
+    }
+}
+
+extension AgentRegistryControl.ListPublisherAssociationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> AgentRegistryControl.ListPublisherAssociationsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            publisherArn: self.publisherArn
+        )
+    }
+}
+
+extension AgentRegistryControl.ListPublishersRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> AgentRegistryControl.ListPublishersRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
     }
 }
 
