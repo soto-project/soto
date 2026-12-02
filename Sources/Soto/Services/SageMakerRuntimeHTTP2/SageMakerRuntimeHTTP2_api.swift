@@ -43,7 +43,6 @@ public struct SageMakerRuntimeHTTP2: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,38 +51,84 @@ public struct SageMakerRuntimeHTTP2: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            serviceName: "SageMakerRuntimeHTTP2",
-            sdkId: "SageMaker Runtime HTTP2",
-            serviceIdentifier: "runtime.sagemaker",
-            signingName: "sagemaker",
-            serviceProtocol: .restjson,
-            apiVersion: "2025-10-01",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: SageMakerRuntimeHTTP2ErrorType.self,
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "SageMaker Runtime HTTP2"),
+                    .classic(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "af-south-1": "runtime-fips.sagemaker.af-south-1.amazonaws.com",
+                                "ap-east-1": "runtime-fips.sagemaker.ap-east-1.amazonaws.com",
+                                "ap-east-2": "runtime-fips.sagemaker.ap-east-2.amazonaws.com",
+                                "ap-northeast-1": "runtime-fips.sagemaker.ap-northeast-1.amazonaws.com",
+                                "ap-northeast-2": "runtime-fips.sagemaker.ap-northeast-2.amazonaws.com",
+                                "ap-northeast-3": "runtime-fips.sagemaker.ap-northeast-3.amazonaws.com",
+                                "ap-south-1": "runtime-fips.sagemaker.ap-south-1.amazonaws.com",
+                                "ap-south-2": "runtime-fips.sagemaker.ap-south-2.amazonaws.com",
+                                "ap-southeast-1": "runtime-fips.sagemaker.ap-southeast-1.amazonaws.com",
+                                "ap-southeast-2": "runtime-fips.sagemaker.ap-southeast-2.amazonaws.com",
+                                "ap-southeast-3": "runtime-fips.sagemaker.ap-southeast-3.amazonaws.com",
+                                "ap-southeast-4": "runtime-fips.sagemaker.ap-southeast-4.amazonaws.com",
+                                "ap-southeast-5": "runtime-fips.sagemaker.ap-southeast-5.amazonaws.com",
+                                "ap-southeast-6": "runtime-fips.sagemaker.ap-southeast-6.amazonaws.com",
+                                "ap-southeast-7": "runtime-fips.sagemaker.ap-southeast-7.amazonaws.com",
+                                "ca-central-1": "runtime-fips.sagemaker.ca-central-1.amazonaws.com",
+                                "ca-west-1": "runtime-fips.sagemaker.ca-west-1.amazonaws.com",
+                                "eu-central-1": "runtime-fips.sagemaker.eu-central-1.amazonaws.com",
+                                "eu-central-2": "runtime-fips.sagemaker.eu-central-2.amazonaws.com",
+                                "eu-north-1": "runtime-fips.sagemaker.eu-north-1.amazonaws.com",
+                                "eu-south-1": "runtime-fips.sagemaker.eu-south-1.amazonaws.com",
+                                "eu-south-2": "runtime-fips.sagemaker.eu-south-2.amazonaws.com",
+                                "eu-west-1": "runtime-fips.sagemaker.eu-west-1.amazonaws.com",
+                                "eu-west-2": "runtime-fips.sagemaker.eu-west-2.amazonaws.com",
+                                "eu-west-3": "runtime-fips.sagemaker.eu-west-3.amazonaws.com",
+                                "il-central-1": "runtime-fips.sagemaker.il-central-1.amazonaws.com",
+                                "me-central-1": "runtime-fips.sagemaker.me-central-1.amazonaws.com",
+                                "me-south-1": "runtime-fips.sagemaker.me-south-1.amazonaws.com",
+                                "mx-central-1": "runtime-fips.sagemaker.mx-central-1.amazonaws.com",
+                                "sa-east-1": "runtime-fips.sagemaker.sa-east-1.amazonaws.com",
+                                "us-east-1": "runtime-fips.sagemaker.us-east-1.amazonaws.com",
+                                "us-east-2": "runtime-fips.sagemaker.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "runtime.sagemaker.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "runtime.sagemaker.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "runtime-fips.sagemaker.us-west-1.amazonaws.com",
+                                "us-west-2": "runtime-fips.sagemaker.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.fips]: .init(endpoints: [
             "af-south-1": "runtime-fips.sagemaker.af-south-1.amazonaws.com",
             "ap-east-1": "runtime-fips.sagemaker.ap-east-1.amazonaws.com",
@@ -123,6 +168,33 @@ public struct SageMakerRuntimeHTTP2: AWSService {
             "us-west-2": "runtime-fips.sagemaker.us-west-2.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            serviceName: "SageMakerRuntimeHTTP2",
+            serviceIdentifier: "runtime.sagemaker",
+            signingName: "sagemaker",
+            serviceProtocol: .restjson,
+            apiVersion: "2025-10-01",
+            endpointProviders: endpointProviders,
+            errorType: SageMakerRuntimeHTTP2ErrorType.self,
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

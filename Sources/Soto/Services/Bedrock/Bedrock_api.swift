@@ -43,7 +43,6 @@ public struct Bedrock: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,24 +51,121 @@ public struct Bedrock: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Bedrock"),
+                    .classic(
+                        serviceEndpoints: [
+                            "bedrock-ap-northeast-1": "bedrock.ap-northeast-1.amazonaws.com",
+                            "bedrock-ap-northeast-2": "bedrock.ap-northeast-2.amazonaws.com",
+                            "bedrock-ap-northeast-3": "bedrock.ap-northeast-3.amazonaws.com",
+                            "bedrock-ap-south-1": "bedrock.ap-south-1.amazonaws.com",
+                            "bedrock-ap-south-2": "bedrock.ap-south-2.amazonaws.com",
+                            "bedrock-ap-southeast-1": "bedrock.ap-southeast-1.amazonaws.com",
+                            "bedrock-ap-southeast-2": "bedrock.ap-southeast-2.amazonaws.com",
+                            "bedrock-ca-central-1": "bedrock.ca-central-1.amazonaws.com",
+                            "bedrock-eu-central-1": "bedrock.eu-central-1.amazonaws.com",
+                            "bedrock-eu-central-2": "bedrock.eu-central-2.amazonaws.com",
+                            "bedrock-eu-north-1": "bedrock.eu-north-1.amazonaws.com",
+                            "bedrock-eu-south-1": "bedrock.eu-south-1.amazonaws.com",
+                            "bedrock-eu-south-2": "bedrock.eu-south-2.amazonaws.com",
+                            "bedrock-eu-west-1": "bedrock.eu-west-1.amazonaws.com",
+                            "bedrock-eu-west-2": "bedrock.eu-west-2.amazonaws.com",
+                            "bedrock-eu-west-3": "bedrock.eu-west-3.amazonaws.com",
+                            "bedrock-fips-ca-central-1": "bedrock-fips.ca-central-1.amazonaws.com",
+                            "bedrock-fips-us-east-1": "bedrock-fips.us-east-1.amazonaws.com",
+                            "bedrock-fips-us-east-2": "bedrock-fips.us-east-2.amazonaws.com",
+                            "bedrock-fips-us-gov-east-1": "bedrock-fips.us-gov-east-1.amazonaws.com",
+                            "bedrock-fips-us-gov-west-1": "bedrock-fips.us-gov-west-1.amazonaws.com",
+                            "bedrock-fips-us-west-2": "bedrock-fips.us-west-2.amazonaws.com",
+                            "bedrock-runtime-ap-northeast-1": "bedrock-runtime.ap-northeast-1.amazonaws.com",
+                            "bedrock-runtime-ap-northeast-2": "bedrock-runtime.ap-northeast-2.amazonaws.com",
+                            "bedrock-runtime-ap-northeast-3": "bedrock-runtime.ap-northeast-3.amazonaws.com",
+                            "bedrock-runtime-ap-south-1": "bedrock-runtime.ap-south-1.amazonaws.com",
+                            "bedrock-runtime-ap-south-2": "bedrock-runtime.ap-south-2.amazonaws.com",
+                            "bedrock-runtime-ap-southeast-1": "bedrock-runtime.ap-southeast-1.amazonaws.com",
+                            "bedrock-runtime-ap-southeast-2": "bedrock-runtime.ap-southeast-2.amazonaws.com",
+                            "bedrock-runtime-ca-central-1": "bedrock-runtime.ca-central-1.amazonaws.com",
+                            "bedrock-runtime-eu-central-1": "bedrock-runtime.eu-central-1.amazonaws.com",
+                            "bedrock-runtime-eu-central-2": "bedrock-runtime.eu-central-2.amazonaws.com",
+                            "bedrock-runtime-eu-north-1": "bedrock-runtime.eu-north-1.amazonaws.com",
+                            "bedrock-runtime-eu-south-1": "bedrock-runtime.eu-south-1.amazonaws.com",
+                            "bedrock-runtime-eu-south-2": "bedrock-runtime.eu-south-2.amazonaws.com",
+                            "bedrock-runtime-eu-west-1": "bedrock-runtime.eu-west-1.amazonaws.com",
+                            "bedrock-runtime-eu-west-2": "bedrock-runtime.eu-west-2.amazonaws.com",
+                            "bedrock-runtime-eu-west-3": "bedrock-runtime.eu-west-3.amazonaws.com",
+                            "bedrock-runtime-fips-ca-central-1": "bedrock-runtime-fips.ca-central-1.amazonaws.com",
+                            "bedrock-runtime-fips-us-east-1": "bedrock-runtime-fips.us-east-1.amazonaws.com",
+                            "bedrock-runtime-fips-us-east-2": "bedrock-runtime-fips.us-east-2.amazonaws.com",
+                            "bedrock-runtime-fips-us-gov-east-1": "bedrock-runtime-fips.us-gov-east-1.amazonaws.com",
+                            "bedrock-runtime-fips-us-gov-west-1": "bedrock-runtime-fips.us-gov-west-1.amazonaws.com",
+                            "bedrock-runtime-fips-us-west-2": "bedrock-runtime-fips.us-west-2.amazonaws.com",
+                            "bedrock-runtime-sa-east-1": "bedrock-runtime.sa-east-1.amazonaws.com",
+                            "bedrock-runtime-us-east-1": "bedrock-runtime.us-east-1.amazonaws.com",
+                            "bedrock-runtime-us-east-2": "bedrock-runtime.us-east-2.amazonaws.com",
+                            "bedrock-runtime-us-gov-east-1": "bedrock-runtime.us-gov-east-1.amazonaws.com",
+                            "bedrock-runtime-us-gov-west-1": "bedrock-runtime.us-gov-west-1.amazonaws.com",
+                            "bedrock-runtime-us-iso-east-1": "bedrock-runtime.us-iso-east-1.c2s.ic.gov",
+                            "bedrock-runtime-us-west-2": "bedrock-runtime.us-west-2.amazonaws.com",
+                            "bedrock-sa-east-1": "bedrock.sa-east-1.amazonaws.com",
+                            "bedrock-us-east-1": "bedrock.us-east-1.amazonaws.com",
+                            "bedrock-us-east-2": "bedrock.us-east-2.amazonaws.com",
+                            "bedrock-us-gov-east-1": "bedrock.us-gov-east-1.amazonaws.com",
+                            "bedrock-us-gov-west-1": "bedrock.us-gov-west-1.amazonaws.com",
+                            "bedrock-us-iso-east-1": "bedrock.us-iso-east-1.c2s.ic.gov",
+                            "bedrock-us-west-2": "bedrock.us-west-2.amazonaws.com",
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "Bedrock",
-            sdkId: "Bedrock",
             serviceIdentifier: "bedrock",
             serviceProtocol: .restjson,
             apiVersion: "2023-04-20",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
+            endpointProviders: endpointProviders,
             errorType: BedrockErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -77,71 +173,6 @@ public struct Bedrock: AWSService {
             options: options
         )
     }
-
-
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "bedrock-ap-northeast-1": "bedrock.ap-northeast-1.amazonaws.com",
-        "bedrock-ap-northeast-2": "bedrock.ap-northeast-2.amazonaws.com",
-        "bedrock-ap-northeast-3": "bedrock.ap-northeast-3.amazonaws.com",
-        "bedrock-ap-south-1": "bedrock.ap-south-1.amazonaws.com",
-        "bedrock-ap-south-2": "bedrock.ap-south-2.amazonaws.com",
-        "bedrock-ap-southeast-1": "bedrock.ap-southeast-1.amazonaws.com",
-        "bedrock-ap-southeast-2": "bedrock.ap-southeast-2.amazonaws.com",
-        "bedrock-ca-central-1": "bedrock.ca-central-1.amazonaws.com",
-        "bedrock-eu-central-1": "bedrock.eu-central-1.amazonaws.com",
-        "bedrock-eu-central-2": "bedrock.eu-central-2.amazonaws.com",
-        "bedrock-eu-north-1": "bedrock.eu-north-1.amazonaws.com",
-        "bedrock-eu-south-1": "bedrock.eu-south-1.amazonaws.com",
-        "bedrock-eu-south-2": "bedrock.eu-south-2.amazonaws.com",
-        "bedrock-eu-west-1": "bedrock.eu-west-1.amazonaws.com",
-        "bedrock-eu-west-2": "bedrock.eu-west-2.amazonaws.com",
-        "bedrock-eu-west-3": "bedrock.eu-west-3.amazonaws.com",
-        "bedrock-fips-ca-central-1": "bedrock-fips.ca-central-1.amazonaws.com",
-        "bedrock-fips-us-east-1": "bedrock-fips.us-east-1.amazonaws.com",
-        "bedrock-fips-us-east-2": "bedrock-fips.us-east-2.amazonaws.com",
-        "bedrock-fips-us-gov-east-1": "bedrock-fips.us-gov-east-1.amazonaws.com",
-        "bedrock-fips-us-gov-west-1": "bedrock-fips.us-gov-west-1.amazonaws.com",
-        "bedrock-fips-us-west-2": "bedrock-fips.us-west-2.amazonaws.com",
-        "bedrock-runtime-ap-northeast-1": "bedrock-runtime.ap-northeast-1.amazonaws.com",
-        "bedrock-runtime-ap-northeast-2": "bedrock-runtime.ap-northeast-2.amazonaws.com",
-        "bedrock-runtime-ap-northeast-3": "bedrock-runtime.ap-northeast-3.amazonaws.com",
-        "bedrock-runtime-ap-south-1": "bedrock-runtime.ap-south-1.amazonaws.com",
-        "bedrock-runtime-ap-south-2": "bedrock-runtime.ap-south-2.amazonaws.com",
-        "bedrock-runtime-ap-southeast-1": "bedrock-runtime.ap-southeast-1.amazonaws.com",
-        "bedrock-runtime-ap-southeast-2": "bedrock-runtime.ap-southeast-2.amazonaws.com",
-        "bedrock-runtime-ca-central-1": "bedrock-runtime.ca-central-1.amazonaws.com",
-        "bedrock-runtime-eu-central-1": "bedrock-runtime.eu-central-1.amazonaws.com",
-        "bedrock-runtime-eu-central-2": "bedrock-runtime.eu-central-2.amazonaws.com",
-        "bedrock-runtime-eu-north-1": "bedrock-runtime.eu-north-1.amazonaws.com",
-        "bedrock-runtime-eu-south-1": "bedrock-runtime.eu-south-1.amazonaws.com",
-        "bedrock-runtime-eu-south-2": "bedrock-runtime.eu-south-2.amazonaws.com",
-        "bedrock-runtime-eu-west-1": "bedrock-runtime.eu-west-1.amazonaws.com",
-        "bedrock-runtime-eu-west-2": "bedrock-runtime.eu-west-2.amazonaws.com",
-        "bedrock-runtime-eu-west-3": "bedrock-runtime.eu-west-3.amazonaws.com",
-        "bedrock-runtime-fips-ca-central-1": "bedrock-runtime-fips.ca-central-1.amazonaws.com",
-        "bedrock-runtime-fips-us-east-1": "bedrock-runtime-fips.us-east-1.amazonaws.com",
-        "bedrock-runtime-fips-us-east-2": "bedrock-runtime-fips.us-east-2.amazonaws.com",
-        "bedrock-runtime-fips-us-gov-east-1": "bedrock-runtime-fips.us-gov-east-1.amazonaws.com",
-        "bedrock-runtime-fips-us-gov-west-1": "bedrock-runtime-fips.us-gov-west-1.amazonaws.com",
-        "bedrock-runtime-fips-us-west-2": "bedrock-runtime-fips.us-west-2.amazonaws.com",
-        "bedrock-runtime-sa-east-1": "bedrock-runtime.sa-east-1.amazonaws.com",
-        "bedrock-runtime-us-east-1": "bedrock-runtime.us-east-1.amazonaws.com",
-        "bedrock-runtime-us-east-2": "bedrock-runtime.us-east-2.amazonaws.com",
-        "bedrock-runtime-us-gov-east-1": "bedrock-runtime.us-gov-east-1.amazonaws.com",
-        "bedrock-runtime-us-gov-west-1": "bedrock-runtime.us-gov-west-1.amazonaws.com",
-        "bedrock-runtime-us-iso-east-1": "bedrock-runtime.us-iso-east-1.c2s.ic.gov",
-        "bedrock-runtime-us-west-2": "bedrock-runtime.us-west-2.amazonaws.com",
-        "bedrock-sa-east-1": "bedrock.sa-east-1.amazonaws.com",
-        "bedrock-us-east-1": "bedrock.us-east-1.amazonaws.com",
-        "bedrock-us-east-2": "bedrock.us-east-2.amazonaws.com",
-        "bedrock-us-gov-east-1": "bedrock.us-gov-east-1.amazonaws.com",
-        "bedrock-us-gov-west-1": "bedrock.us-gov-west-1.amazonaws.com",
-        "bedrock-us-iso-east-1": "bedrock.us-iso-east-1.c2s.ic.gov",
-        "bedrock-us-west-2": "bedrock.us-west-2.amazonaws.com"
-    ]}
-
-
 
     // MARK: API Calls
 

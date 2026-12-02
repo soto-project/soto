@@ -43,7 +43,6 @@ public struct Polly: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,38 +51,88 @@ public struct Polly: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            serviceName: "Polly",
-            sdkId: "Polly",
-            serviceIdentifier: "polly",
-            serviceProtocol: .restjson,
-            apiVersion: "2016-06-10",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: PollyErrorType.self,
-            xmlNamespace: "http://polly.amazonaws.com/doc/v1",
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Polly"),
+                    .classic(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "polly.af-south-1.api.aws",
+                                "ap-east-1": "polly.ap-east-1.api.aws",
+                                "ap-northeast-1": "polly.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "polly.ap-northeast-2.api.aws",
+                                "ap-northeast-3": "polly.ap-northeast-3.api.aws",
+                                "ap-south-1": "polly.ap-south-1.api.aws",
+                                "ap-southeast-1": "polly.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "polly.ap-southeast-2.api.aws",
+                                "ap-southeast-5": "polly.ap-southeast-5.api.aws",
+                                "ca-central-1": "polly.ca-central-1.api.aws",
+                                "cn-northwest-1": "polly.cn-northwest-1.api.amazonwebservices.com.cn",
+                                "eu-central-1": "polly.eu-central-1.api.aws",
+                                "eu-north-1": "polly.eu-north-1.api.aws",
+                                "eu-south-2": "polly.eu-south-2.api.aws",
+                                "eu-west-1": "polly.eu-west-1.api.aws",
+                                "eu-west-2": "polly.eu-west-2.api.aws",
+                                "eu-west-3": "polly.eu-west-3.api.aws",
+                                "me-south-1": "polly.me-south-1.api.aws",
+                                "sa-east-1": "polly.sa-east-1.api.aws",
+                                "us-east-1": "polly.us-east-1.api.aws",
+                                "us-east-2": "polly.us-east-2.api.aws",
+                                "us-gov-west-1": "polly.us-gov-west-1.api.aws",
+                                "us-west-1": "polly.us-west-1.api.aws",
+                                "us-west-2": "polly.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ca-central-1": "polly-fips.ca-central-1.api.aws",
+                                "us-east-1": "polly-fips.us-east-1.api.aws",
+                                "us-east-2": "polly-fips.us-east-2.api.aws",
+                                "us-gov-west-1": "polly-fips.us-gov-west-1.api.aws",
+                                "us-west-1": "polly-fips.us-west-1.api.aws",
+                                "us-west-2": "polly-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "polly-fips.ca-central-1.amazonaws.com",
+                                "us-east-1": "polly-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "polly-fips.us-east-2.amazonaws.com",
+                                "us-gov-west-1": "polly-fips.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "polly-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "polly-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.dualstack]: .init(endpoints: [
             "af-south-1": "polly.af-south-1.api.aws",
             "ap-east-1": "polly.ap-east-1.api.aws",
@@ -127,6 +176,33 @@ public struct Polly: AWSService {
             "us-west-2": "polly-fips.us-west-2.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            serviceName: "Polly",
+            serviceIdentifier: "polly",
+            serviceProtocol: .restjson,
+            apiVersion: "2016-06-10",
+            endpointProviders: endpointProviders,
+            errorType: PollyErrorType.self,
+            xmlNamespace: "http://polly.amazonaws.com/doc/v1",
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

@@ -43,7 +43,6 @@ public struct ResourceExplorer2: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,37 +51,62 @@ public struct ResourceExplorer2: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            serviceName: "ResourceExplorer2",
-            sdkId: "Resource Explorer 2",
-            serviceIdentifier: "resource-explorer-2",
-            serviceProtocol: .restjson,
-            apiVersion: "2022-07-28",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: ResourceExplorer2ErrorType.self,
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Resource Explorer 2"),
+                    .classic(
+                        variantEndpoints: [
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ca-central-1": "resource-explorer-2-fips.ca-central-1.api.aws",
+                                "ca-west-1": "resource-explorer-2-fips.ca-west-1.api.aws",
+                                "us-east-1": "resource-explorer-2-fips.us-east-1.api.aws",
+                                "us-east-2": "resource-explorer-2-fips.us-east-2.api.aws",
+                                "us-west-1": "resource-explorer-2-fips.us-west-1.api.aws",
+                                "us-west-2": "resource-explorer-2-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "resource-explorer-2-fips.ca-central-1.amazonaws.com",
+                                "ca-west-1": "resource-explorer-2-fips.ca-west-1.amazonaws.com",
+                                "us-east-1": "resource-explorer-2-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "resource-explorer-2-fips.us-east-2.amazonaws.com",
+                                "us-west-1": "resource-explorer-2-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "resource-explorer-2-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.dualstack, .fips]: .init(endpoints: [
             "ca-central-1": "resource-explorer-2-fips.ca-central-1.api.aws",
             "ca-west-1": "resource-explorer-2-fips.ca-west-1.api.aws",
@@ -100,6 +124,32 @@ public struct ResourceExplorer2: AWSService {
             "us-west-2": "resource-explorer-2-fips.us-west-2.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            serviceName: "ResourceExplorer2",
+            serviceIdentifier: "resource-explorer-2",
+            serviceProtocol: .restjson,
+            apiVersion: "2022-07-28",
+            endpointProviders: endpointProviders,
+            errorType: ResourceExplorer2ErrorType.self,
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

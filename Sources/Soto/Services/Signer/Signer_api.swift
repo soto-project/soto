@@ -55,7 +55,6 @@ public struct Signer: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -64,71 +63,86 @@ public struct Signer: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            serviceName: "Signer",
-            sdkId: "signer",
-            serviceIdentifier: "signer",
-            serviceProtocol: .restjson,
-            apiVersion: "2017-08-25",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: SignerErrorType.self,
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "signer"),
+                    .classic(
+                        serviceEndpoints: [
+                            "fips-verification-us-east-1": "verification.signer-fips.us-east-1.amazonaws.com",
+                            "fips-verification-us-east-2": "verification.signer-fips.us-east-2.amazonaws.com",
+                            "fips-verification-us-gov-east-1": "verification.signer-fips.us-gov-east-1.amazonaws.com",
+                            "fips-verification-us-gov-west-1": "verification.signer-fips.us-gov-west-1.amazonaws.com",
+                            "fips-verification-us-west-1": "verification.signer-fips.us-west-1.amazonaws.com",
+                            "fips-verification-us-west-2": "verification.signer-fips.us-west-2.amazonaws.com",
+                            "verification-af-south-1": "verification.signer.af-south-1.amazonaws.com",
+                            "verification-ap-east-1": "verification.signer.ap-east-1.amazonaws.com",
+                            "verification-ap-northeast-1": "verification.signer.ap-northeast-1.amazonaws.com",
+                            "verification-ap-northeast-2": "verification.signer.ap-northeast-2.amazonaws.com",
+                            "verification-ap-south-1": "verification.signer.ap-south-1.amazonaws.com",
+                            "verification-ap-southeast-1": "verification.signer.ap-southeast-1.amazonaws.com",
+                            "verification-ap-southeast-2": "verification.signer.ap-southeast-2.amazonaws.com",
+                            "verification-ca-central-1": "verification.signer.ca-central-1.amazonaws.com",
+                            "verification-cn-north-1": "verification.signer.cn-north-1.amazonaws.com.cn",
+                            "verification-cn-northwest-1": "verification.signer.cn-northwest-1.amazonaws.com.cn",
+                            "verification-eu-central-1": "verification.signer.eu-central-1.amazonaws.com",
+                            "verification-eu-north-1": "verification.signer.eu-north-1.amazonaws.com",
+                            "verification-eu-south-1": "verification.signer.eu-south-1.amazonaws.com",
+                            "verification-eu-west-1": "verification.signer.eu-west-1.amazonaws.com",
+                            "verification-eu-west-2": "verification.signer.eu-west-2.amazonaws.com",
+                            "verification-eu-west-3": "verification.signer.eu-west-3.amazonaws.com",
+                            "verification-me-south-1": "verification.signer.me-south-1.amazonaws.com",
+                            "verification-sa-east-1": "verification.signer.sa-east-1.amazonaws.com",
+                            "verification-us-east-1": "verification.signer.us-east-1.amazonaws.com",
+                            "verification-us-east-2": "verification.signer.us-east-2.amazonaws.com",
+                            "verification-us-gov-east-1": "verification.signer.us-gov-east-1.amazonaws.com",
+                            "verification-us-gov-west-1": "verification.signer.us-gov-west-1.amazonaws.com",
+                            "verification-us-west-1": "verification.signer.us-west-1.amazonaws.com",
+                            "verification-us-west-2": "verification.signer.us-west-2.amazonaws.com",
+                        ],
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "us-east-1": "signer-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "signer-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "signer-fips.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "signer-fips.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "signer-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "signer-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "fips-verification-us-east-1": "verification.signer-fips.us-east-1.amazonaws.com",
-        "fips-verification-us-east-2": "verification.signer-fips.us-east-2.amazonaws.com",
-        "fips-verification-us-gov-east-1": "verification.signer-fips.us-gov-east-1.amazonaws.com",
-        "fips-verification-us-gov-west-1": "verification.signer-fips.us-gov-west-1.amazonaws.com",
-        "fips-verification-us-west-1": "verification.signer-fips.us-west-1.amazonaws.com",
-        "fips-verification-us-west-2": "verification.signer-fips.us-west-2.amazonaws.com",
-        "verification-af-south-1": "verification.signer.af-south-1.amazonaws.com",
-        "verification-ap-east-1": "verification.signer.ap-east-1.amazonaws.com",
-        "verification-ap-northeast-1": "verification.signer.ap-northeast-1.amazonaws.com",
-        "verification-ap-northeast-2": "verification.signer.ap-northeast-2.amazonaws.com",
-        "verification-ap-south-1": "verification.signer.ap-south-1.amazonaws.com",
-        "verification-ap-southeast-1": "verification.signer.ap-southeast-1.amazonaws.com",
-        "verification-ap-southeast-2": "verification.signer.ap-southeast-2.amazonaws.com",
-        "verification-ca-central-1": "verification.signer.ca-central-1.amazonaws.com",
-        "verification-cn-north-1": "verification.signer.cn-north-1.amazonaws.com.cn",
-        "verification-cn-northwest-1": "verification.signer.cn-northwest-1.amazonaws.com.cn",
-        "verification-eu-central-1": "verification.signer.eu-central-1.amazonaws.com",
-        "verification-eu-north-1": "verification.signer.eu-north-1.amazonaws.com",
-        "verification-eu-south-1": "verification.signer.eu-south-1.amazonaws.com",
-        "verification-eu-west-1": "verification.signer.eu-west-1.amazonaws.com",
-        "verification-eu-west-2": "verification.signer.eu-west-2.amazonaws.com",
-        "verification-eu-west-3": "verification.signer.eu-west-3.amazonaws.com",
-        "verification-me-south-1": "verification.signer.me-south-1.amazonaws.com",
-        "verification-sa-east-1": "verification.signer.sa-east-1.amazonaws.com",
-        "verification-us-east-1": "verification.signer.us-east-1.amazonaws.com",
-        "verification-us-east-2": "verification.signer.us-east-2.amazonaws.com",
-        "verification-us-gov-east-1": "verification.signer.us-gov-east-1.amazonaws.com",
-        "verification-us-gov-west-1": "verification.signer.us-gov-west-1.amazonaws.com",
-        "verification-us-west-1": "verification.signer.us-west-1.amazonaws.com",
-        "verification-us-west-2": "verification.signer.us-west-2.amazonaws.com"
-    ]}
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.fips]: .init(endpoints: [
             "us-east-1": "signer-fips.us-east-1.amazonaws.com",
             "us-east-2": "signer-fips.us-east-2.amazonaws.com",
@@ -138,6 +152,32 @@ public struct Signer: AWSService {
             "us-west-2": "signer-fips.us-west-2.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            serviceName: "Signer",
+            serviceIdentifier: "signer",
+            serviceProtocol: .restjson,
+            apiVersion: "2017-08-25",
+            endpointProviders: endpointProviders,
+            errorType: SignerErrorType.self,
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

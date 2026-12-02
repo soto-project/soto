@@ -43,7 +43,6 @@ public struct Notifications: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,77 +51,124 @@ public struct Notifications: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            serviceName: "Notifications",
-            sdkId: "Notifications",
-            serviceIdentifier: "notifications",
-            serviceProtocol: .restjson,
-            apiVersion: "2018-05-10",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: NotificationsErrorType.self,
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Notifications"),
+                    .classic(
+                        serviceEndpoints: [
+                            "af-south-1": "notifications.af-south-1.api.aws",
+                            "ap-east-1": "notifications.ap-east-1.api.aws",
+                            "ap-northeast-1": "notifications.ap-northeast-1.api.aws",
+                            "ap-northeast-2": "notifications.ap-northeast-2.api.aws",
+                            "ap-northeast-3": "notifications.ap-northeast-3.api.aws",
+                            "ap-south-1": "notifications.ap-south-1.api.aws",
+                            "ap-south-2": "notifications.ap-south-2.api.aws",
+                            "ap-southeast-1": "notifications.ap-southeast-1.api.aws",
+                            "ap-southeast-2": "notifications.ap-southeast-2.api.aws",
+                            "ap-southeast-3": "notifications.ap-southeast-3.api.aws",
+                            "ap-southeast-4": "notifications.ap-southeast-4.api.aws",
+                            "ap-southeast-5": "notifications.ap-southeast-5.api.aws",
+                            "ap-southeast-7": "notifications.ap-southeast-7.api.aws",
+                            "ca-central-1": "notifications.ca-central-1.api.aws",
+                            "ca-west-1": "notifications.ca-west-1.api.aws",
+                            "cn-north-1": "notifications.cn-north-1.api.amazonwebservices.com.cn",
+                            "cn-northwest-1": "notifications.cn-northwest-1.api.amazonwebservices.com.cn",
+                            "eu-central-1": "notifications.eu-central-1.api.aws",
+                            "eu-central-2": "notifications.eu-central-2.api.aws",
+                            "eu-north-1": "notifications.eu-north-1.api.aws",
+                            "eu-south-1": "notifications.eu-south-1.api.aws",
+                            "eu-south-2": "notifications.eu-south-2.api.aws",
+                            "eu-west-1": "notifications.eu-west-1.api.aws",
+                            "eu-west-2": "notifications.eu-west-2.api.aws",
+                            "eu-west-3": "notifications.eu-west-3.api.aws",
+                            "il-central-1": "notifications.il-central-1.api.aws",
+                            "me-central-1": "notifications.me-central-1.api.aws",
+                            "me-south-1": "notifications.me-south-1.api.aws",
+                            "mx-central-1": "notifications.mx-central-1.api.aws",
+                            "sa-east-1": "notifications.sa-east-1.api.aws",
+                            "us-east-1": "notifications.us-east-1.api.aws",
+                            "us-east-2": "notifications.us-east-2.api.aws",
+                            "us-gov-east-1": "notifications.us-gov-east-1.api.aws",
+                            "us-gov-west-1": "notifications.us-gov-west-1.api.aws",
+                            "us-west-1": "notifications.us-west-1.api.aws",
+                            "us-west-2": "notifications.us-west-2.api.aws",
+                        ],
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "af-south-1": "notifications-fips.af-south-1.api.aws",
+                                "ap-east-1": "notifications-fips.ap-east-1.api.aws",
+                                "ap-east-2": "notifications-fips.ap-east-2.api.aws",
+                                "ap-northeast-1": "notifications-fips.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "notifications-fips.ap-northeast-2.api.aws",
+                                "ap-northeast-3": "notifications-fips.ap-northeast-3.api.aws",
+                                "ap-south-1": "notifications-fips.ap-south-1.api.aws",
+                                "ap-south-2": "notifications-fips.ap-south-2.api.aws",
+                                "ap-southeast-1": "notifications-fips.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "notifications-fips.ap-southeast-2.api.aws",
+                                "ap-southeast-3": "notifications-fips.ap-southeast-3.api.aws",
+                                "ap-southeast-4": "notifications-fips.ap-southeast-4.api.aws",
+                                "ap-southeast-5": "notifications-fips.ap-southeast-5.api.aws",
+                                "ap-southeast-6": "notifications-fips.ap-southeast-6.api.aws",
+                                "ap-southeast-7": "notifications-fips.ap-southeast-7.api.aws",
+                                "ca-central-1": "notifications-fips.ca-central-1.api.aws",
+                                "ca-west-1": "notifications-fips.ca-west-1.api.aws",
+                                "cn-north-1": "notifications-fips.cn-north-1.api.amazonwebservices.com.cn",
+                                "cn-northwest-1": "notifications-fips.cn-northwest-1.api.amazonwebservices.com.cn",
+                                "eu-central-1": "notifications-fips.eu-central-1.api.aws",
+                                "eu-central-2": "notifications-fips.eu-central-2.api.aws",
+                                "eu-north-1": "notifications-fips.eu-north-1.api.aws",
+                                "eu-south-1": "notifications-fips.eu-south-1.api.aws",
+                                "eu-south-2": "notifications-fips.eu-south-2.api.aws",
+                                "eu-west-1": "notifications-fips.eu-west-1.api.aws",
+                                "eu-west-2": "notifications-fips.eu-west-2.api.aws",
+                                "eu-west-3": "notifications-fips.eu-west-3.api.aws",
+                                "il-central-1": "notifications-fips.il-central-1.api.aws",
+                                "me-central-1": "notifications-fips.me-central-1.api.aws",
+                                "me-south-1": "notifications-fips.me-south-1.api.aws",
+                                "mx-central-1": "notifications-fips.mx-central-1.api.aws",
+                                "sa-east-1": "notifications-fips.sa-east-1.api.aws",
+                                "us-east-1": "notifications-fips.us-east-1.api.aws",
+                                "us-east-2": "notifications-fips.us-east-2.api.aws",
+                                "us-gov-east-1": "notifications-fips.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "notifications-fips.us-gov-west-1.api.aws",
+                                "us-west-1": "notifications-fips.us-west-1.api.aws",
+                                "us-west-2": "notifications-fips.us-west-2.api.aws",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "af-south-1": "notifications.af-south-1.api.aws",
-        "ap-east-1": "notifications.ap-east-1.api.aws",
-        "ap-northeast-1": "notifications.ap-northeast-1.api.aws",
-        "ap-northeast-2": "notifications.ap-northeast-2.api.aws",
-        "ap-northeast-3": "notifications.ap-northeast-3.api.aws",
-        "ap-south-1": "notifications.ap-south-1.api.aws",
-        "ap-south-2": "notifications.ap-south-2.api.aws",
-        "ap-southeast-1": "notifications.ap-southeast-1.api.aws",
-        "ap-southeast-2": "notifications.ap-southeast-2.api.aws",
-        "ap-southeast-3": "notifications.ap-southeast-3.api.aws",
-        "ap-southeast-4": "notifications.ap-southeast-4.api.aws",
-        "ap-southeast-5": "notifications.ap-southeast-5.api.aws",
-        "ap-southeast-7": "notifications.ap-southeast-7.api.aws",
-        "ca-central-1": "notifications.ca-central-1.api.aws",
-        "ca-west-1": "notifications.ca-west-1.api.aws",
-        "cn-north-1": "notifications.cn-north-1.api.amazonwebservices.com.cn",
-        "cn-northwest-1": "notifications.cn-northwest-1.api.amazonwebservices.com.cn",
-        "eu-central-1": "notifications.eu-central-1.api.aws",
-        "eu-central-2": "notifications.eu-central-2.api.aws",
-        "eu-north-1": "notifications.eu-north-1.api.aws",
-        "eu-south-1": "notifications.eu-south-1.api.aws",
-        "eu-south-2": "notifications.eu-south-2.api.aws",
-        "eu-west-1": "notifications.eu-west-1.api.aws",
-        "eu-west-2": "notifications.eu-west-2.api.aws",
-        "eu-west-3": "notifications.eu-west-3.api.aws",
-        "il-central-1": "notifications.il-central-1.api.aws",
-        "me-central-1": "notifications.me-central-1.api.aws",
-        "me-south-1": "notifications.me-south-1.api.aws",
-        "mx-central-1": "notifications.mx-central-1.api.aws",
-        "sa-east-1": "notifications.sa-east-1.api.aws",
-        "us-east-1": "notifications.us-east-1.api.aws",
-        "us-east-2": "notifications.us-east-2.api.aws",
-        "us-gov-east-1": "notifications.us-gov-east-1.api.aws",
-        "us-gov-west-1": "notifications.us-gov-west-1.api.aws",
-        "us-west-1": "notifications.us-west-1.api.aws",
-        "us-west-2": "notifications.us-west-2.api.aws"
-    ]}
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.fips]: .init(endpoints: [
             "af-south-1": "notifications-fips.af-south-1.api.aws",
             "ap-east-1": "notifications-fips.ap-east-1.api.aws",
@@ -164,6 +210,32 @@ public struct Notifications: AWSService {
             "us-west-2": "notifications-fips.us-west-2.api.aws"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            serviceName: "Notifications",
+            serviceIdentifier: "notifications",
+            serviceProtocol: .restjson,
+            apiVersion: "2018-05-10",
+            endpointProviders: endpointProviders,
+            errorType: NotificationsErrorType.self,
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

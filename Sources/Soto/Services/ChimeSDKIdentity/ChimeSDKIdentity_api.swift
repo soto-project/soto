@@ -43,7 +43,6 @@ public struct ChimeSDKIdentity: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,25 +51,73 @@ public struct ChimeSDKIdentity: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Chime SDK Identity"),
+                    .classic(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "us-east-1": "identity-chime-fips.us-east-1.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+    /// FIPS and dualstack endpoints
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
+        [.fips]: .init(endpoints: [
+            "us-east-1": "identity-chime-fips.us-east-1.amazonaws.com"
+        ])
+    ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "ChimeSDKIdentity",
-            sdkId: "Chime SDK Identity",
             serviceIdentifier: "identity-chime",
             signingName: "chime",
             serviceProtocol: .restjson,
             apiVersion: "2021-04-20",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: ChimeSDKIdentityErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -78,16 +125,6 @@ public struct ChimeSDKIdentity: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "identity-chime-fips.us-east-1.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

@@ -43,7 +43,6 @@ public struct IoTTwinMaker: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,25 +51,106 @@ public struct IoTTwinMaker: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "IoTTwinMaker"),
+                    .classic(
+                        serviceEndpoints: [
+                            "api-ap-northeast-1": "api.iottwinmaker.ap-northeast-1.amazonaws.com",
+                            "api-ap-northeast-2": "api.iottwinmaker.ap-northeast-2.amazonaws.com",
+                            "api-ap-south-1": "api.iottwinmaker.ap-south-1.amazonaws.com",
+                            "api-ap-southeast-1": "api.iottwinmaker.ap-southeast-1.amazonaws.com",
+                            "api-ap-southeast-2": "api.iottwinmaker.ap-southeast-2.amazonaws.com",
+                            "api-cn-north-1": "api.iottwinmaker.cn-north-1.amazonaws.com.cn",
+                            "api-eu-central-1": "api.iottwinmaker.eu-central-1.amazonaws.com",
+                            "api-eu-west-1": "api.iottwinmaker.eu-west-1.amazonaws.com",
+                            "api-us-east-1": "api.iottwinmaker.us-east-1.amazonaws.com",
+                            "api-us-gov-west-1": "api.iottwinmaker.us-gov-west-1.amazonaws.com",
+                            "api-us-west-2": "api.iottwinmaker.us-west-2.amazonaws.com",
+                            "data-ap-northeast-1": "data.iottwinmaker.ap-northeast-1.amazonaws.com",
+                            "data-ap-northeast-2": "data.iottwinmaker.ap-northeast-2.amazonaws.com",
+                            "data-ap-south-1": "data.iottwinmaker.ap-south-1.amazonaws.com",
+                            "data-ap-southeast-1": "data.iottwinmaker.ap-southeast-1.amazonaws.com",
+                            "data-ap-southeast-2": "data.iottwinmaker.ap-southeast-2.amazonaws.com",
+                            "data-cn-north-1": "data.iottwinmaker.cn-north-1.amazonaws.com.cn",
+                            "data-eu-central-1": "data.iottwinmaker.eu-central-1.amazonaws.com",
+                            "data-eu-west-1": "data.iottwinmaker.eu-west-1.amazonaws.com",
+                            "data-us-east-1": "data.iottwinmaker.us-east-1.amazonaws.com",
+                            "data-us-gov-west-1": "data.iottwinmaker.us-gov-west-1.amazonaws.com",
+                            "data-us-west-2": "data.iottwinmaker.us-west-2.amazonaws.com",
+                            "fips-api-us-east-1": "api.iottwinmaker-fips.us-east-1.amazonaws.com",
+                            "fips-api-us-gov-west-1": "api.iottwinmaker-fips.us-gov-west-1.amazonaws.com",
+                            "fips-api-us-west-2": "api.iottwinmaker-fips.us-west-2.amazonaws.com",
+                            "fips-data-us-east-1": "data.iottwinmaker-fips.us-east-1.amazonaws.com",
+                            "fips-data-us-gov-west-1": "data.iottwinmaker-fips.us-gov-west-1.amazonaws.com",
+                            "fips-data-us-west-2": "data.iottwinmaker-fips.us-west-2.amazonaws.com",
+                        ],
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "us-east-1": "iottwinmaker-fips.us-east-1.amazonaws.com",
+                                "us-gov-west-1": "iottwinmaker-fips.us-gov-west-1.amazonaws.com",
+                                "us-west-2": "iottwinmaker-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+    /// FIPS and dualstack endpoints
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
+        [.fips]: .init(endpoints: [
+            "us-east-1": "iottwinmaker-fips.us-east-1.amazonaws.com",
+            "us-gov-west-1": "iottwinmaker-fips.us-gov-west-1.amazonaws.com",
+            "us-west-2": "iottwinmaker-fips.us-west-2.amazonaws.com"
+        ])
+    ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "IoTTwinMaker",
-            sdkId: "IoTTwinMaker",
             serviceIdentifier: "iottwinmaker",
             serviceProtocol: .restjson,
             apiVersion: "2021-11-29",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: IoTTwinMakerErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -78,49 +158,6 @@ public struct IoTTwinMaker: AWSService {
             options: options
         )
     }
-
-
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "api-ap-northeast-1": "api.iottwinmaker.ap-northeast-1.amazonaws.com",
-        "api-ap-northeast-2": "api.iottwinmaker.ap-northeast-2.amazonaws.com",
-        "api-ap-south-1": "api.iottwinmaker.ap-south-1.amazonaws.com",
-        "api-ap-southeast-1": "api.iottwinmaker.ap-southeast-1.amazonaws.com",
-        "api-ap-southeast-2": "api.iottwinmaker.ap-southeast-2.amazonaws.com",
-        "api-cn-north-1": "api.iottwinmaker.cn-north-1.amazonaws.com.cn",
-        "api-eu-central-1": "api.iottwinmaker.eu-central-1.amazonaws.com",
-        "api-eu-west-1": "api.iottwinmaker.eu-west-1.amazonaws.com",
-        "api-us-east-1": "api.iottwinmaker.us-east-1.amazonaws.com",
-        "api-us-gov-west-1": "api.iottwinmaker.us-gov-west-1.amazonaws.com",
-        "api-us-west-2": "api.iottwinmaker.us-west-2.amazonaws.com",
-        "data-ap-northeast-1": "data.iottwinmaker.ap-northeast-1.amazonaws.com",
-        "data-ap-northeast-2": "data.iottwinmaker.ap-northeast-2.amazonaws.com",
-        "data-ap-south-1": "data.iottwinmaker.ap-south-1.amazonaws.com",
-        "data-ap-southeast-1": "data.iottwinmaker.ap-southeast-1.amazonaws.com",
-        "data-ap-southeast-2": "data.iottwinmaker.ap-southeast-2.amazonaws.com",
-        "data-cn-north-1": "data.iottwinmaker.cn-north-1.amazonaws.com.cn",
-        "data-eu-central-1": "data.iottwinmaker.eu-central-1.amazonaws.com",
-        "data-eu-west-1": "data.iottwinmaker.eu-west-1.amazonaws.com",
-        "data-us-east-1": "data.iottwinmaker.us-east-1.amazonaws.com",
-        "data-us-gov-west-1": "data.iottwinmaker.us-gov-west-1.amazonaws.com",
-        "data-us-west-2": "data.iottwinmaker.us-west-2.amazonaws.com",
-        "fips-api-us-east-1": "api.iottwinmaker-fips.us-east-1.amazonaws.com",
-        "fips-api-us-gov-west-1": "api.iottwinmaker-fips.us-gov-west-1.amazonaws.com",
-        "fips-api-us-west-2": "api.iottwinmaker-fips.us-west-2.amazonaws.com",
-        "fips-data-us-east-1": "data.iottwinmaker-fips.us-east-1.amazonaws.com",
-        "fips-data-us-gov-west-1": "data.iottwinmaker-fips.us-gov-west-1.amazonaws.com",
-        "fips-data-us-west-2": "data.iottwinmaker-fips.us-west-2.amazonaws.com"
-    ]}
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "iottwinmaker-fips.us-east-1.amazonaws.com",
-            "us-gov-west-1": "iottwinmaker-fips.us-gov-west-1.amazonaws.com",
-            "us-west-2": "iottwinmaker-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

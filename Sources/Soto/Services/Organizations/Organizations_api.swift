@@ -42,7 +42,7 @@ public struct Organizations: AWSService {
     /// Initialize the Organizations client
     /// - parameters:
     ///     - client: AWSClient used to process requests
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
+    ///     - region: Region of server you want to communicate with. This will override the partition parameter.
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -50,47 +50,65 @@ public struct Organizations: AWSService {
     ///     - options: Service options
     public init(
         client: AWSClient,
-        partition: AWSPartition = .aws,
+        region: SotoCore.Region? = nil,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: nil,
-            partition: partition,
-            amzTarget: "AWSOrganizationsV20161128",
-            serviceName: "Organizations",
-            sdkId: "Organizations",
-            serviceIdentifier: "organizations",
-            serviceProtocol: .json(version: "1.1"),
-            apiVersion: "2016-11-28",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            partitionEndpoints: Self.partitionEndpoints,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: OrganizationsErrorType.self,
-            xmlNamespace: "http://organizations.amazonaws.com/doc/2016-11-28/",
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Organizations"),
+                    .classic(
+                        serviceEndpoints: [
+                            "aws-cn-global": "organizations.cn-northwest-1.amazonaws.com.cn",
+                            "aws-global": "organizations.us-east-1.amazonaws.com",
+                            "aws-iso-b-global": "organizations.us-isob-east-1.sc2s.sgov.gov",
+                            "aws-iso-e-global": "organizations.eu-isoe-west-1.cloud.adc-e.uk",
+                            "aws-iso-f-global": "organizations.us-isof-south-1.csp.hci.ic.gov",
+                            "aws-iso-global": "organizations.us-iso-east-1.c2s.ic.gov",
+                            "aws-us-gov-global": "organizations.us-gov-west-1.amazonaws.com",
+                        ],
+                        partitionEndpoints: [
+                            .aws: (endpoint: "aws-global", region: .useast1),
+                            .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1),
+                            .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
+                            .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
+                            .awsisoe: (endpoint: "aws-iso-e-global", region: .euisoewest1),
+                            .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1),
+                            .awsusgov: (endpoint: "aws-us-gov-global", region: .usgovwest1),
+                        ],
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "aws-global": "organizations-fips.us-east-1.amazonaws.com",
+                                "aws-us-gov-global": "organizations.us-gov-west-1.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "aws-cn-global": "organizations.cn-northwest-1.amazonaws.com.cn",
-        "aws-global": "organizations.us-east-1.amazonaws.com",
-        "aws-iso-b-global": "organizations.us-isob-east-1.sc2s.sgov.gov",
-        "aws-iso-e-global": "organizations.eu-isoe-west-1.cloud.adc-e.uk",
-        "aws-iso-f-global": "organizations.us-isof-south-1.csp.hci.ic.gov",
-        "aws-iso-global": "organizations.us-iso-east-1.c2s.ic.gov",
-        "aws-us-gov-global": "organizations.us-gov-west-1.amazonaws.com"
-    ]}
 
     /// Default endpoint and region to use for each partition
     static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
@@ -104,12 +122,40 @@ public struct Organizations: AWSService {
     ]}
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.fips]: .init(endpoints: [
             "aws-global": "organizations-fips.us-east-1.amazonaws.com",
             "aws-us-gov-global": "organizations.us-gov-west-1.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            amzTarget: "AWSOrganizationsV20161128",
+            serviceName: "Organizations",
+            serviceIdentifier: "organizations",
+            serviceProtocol: .json(version: "1.1"),
+            apiVersion: "2016-11-28",
+            endpointProviders: endpointProviders,
+            errorType: OrganizationsErrorType.self,
+            xmlNamespace: "http://organizations.amazonaws.com/doc/2016-11-28/",
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

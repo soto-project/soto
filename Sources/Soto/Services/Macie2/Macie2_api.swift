@@ -43,7 +43,6 @@ public struct Macie2: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,37 +51,82 @@ public struct Macie2: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            serviceName: "Macie2",
-            sdkId: "Macie2",
-            serviceIdentifier: "macie2",
-            serviceProtocol: .restjson,
-            apiVersion: "2020-01-01",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: Macie2ErrorType.self,
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Macie2"),
+                    .classic(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "macie2.af-south-1.api.aws",
+                                "ap-east-1": "macie2.ap-east-1.api.aws",
+                                "ap-northeast-1": "macie2.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "macie2.ap-northeast-2.api.aws",
+                                "ap-northeast-3": "macie2.ap-northeast-3.api.aws",
+                                "ap-south-1": "macie2.ap-south-1.api.aws",
+                                "ap-southeast-1": "macie2.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "macie2.ap-southeast-2.api.aws",
+                                "ca-central-1": "macie2.ca-central-1.api.aws",
+                                "eu-central-1": "macie2.eu-central-1.api.aws",
+                                "eu-north-1": "macie2.eu-north-1.api.aws",
+                                "eu-south-1": "macie2.eu-south-1.api.aws",
+                                "eu-west-1": "macie2.eu-west-1.api.aws",
+                                "eu-west-2": "macie2.eu-west-2.api.aws",
+                                "eu-west-3": "macie2.eu-west-3.api.aws",
+                                "il-central-1": "macie2.il-central-1.api.aws",
+                                "me-south-1": "macie2.me-south-1.api.aws",
+                                "sa-east-1": "macie2.sa-east-1.api.aws",
+                                "us-east-1": "macie2.us-east-1.api.aws",
+                                "us-east-2": "macie2.us-east-2.api.aws",
+                                "us-west-1": "macie2.us-west-1.api.aws",
+                                "us-west-2": "macie2.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "us-east-1": "macie2-fips.us-east-1.api.aws",
+                                "us-east-2": "macie2-fips.us-east-2.api.aws",
+                                "us-west-1": "macie2-fips.us-west-1.api.aws",
+                                "us-west-2": "macie2-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "us-east-1": "macie2-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "macie2-fips.us-east-2.amazonaws.com",
+                                "us-west-1": "macie2-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "macie2-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.dualstack]: .init(endpoints: [
             "af-south-1": "macie2.af-south-1.api.aws",
             "ap-east-1": "macie2.ap-east-1.api.aws",
@@ -120,6 +164,32 @@ public struct Macie2: AWSService {
             "us-west-2": "macie2-fips.us-west-2.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            serviceName: "Macie2",
+            serviceIdentifier: "macie2",
+            serviceProtocol: .restjson,
+            apiVersion: "2020-01-01",
+            endpointProviders: endpointProviders,
+            errorType: Macie2ErrorType.self,
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

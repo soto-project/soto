@@ -43,7 +43,6 @@ public struct Transcribe: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,44 +51,95 @@ public struct Transcribe: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            amzTarget: "Transcribe",
-            serviceName: "Transcribe",
-            sdkId: "Transcribe",
-            serviceIdentifier: "transcribe",
-            serviceProtocol: .json(version: "1.1"),
-            apiVersion: "2017-10-26",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: TranscribeErrorType.self,
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Transcribe"),
+                    .classic(
+                        serviceEndpoints: [
+                            "cn-north-1": "cn.transcribe.cn-north-1.amazonaws.com.cn",
+                            "cn-northwest-1": "cn.transcribe.cn-northwest-1.amazonaws.com.cn",
+                        ],
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "transcribe.af-south-1.api.aws",
+                                "ap-east-1": "transcribe.ap-east-1.api.aws",
+                                "ap-northeast-1": "transcribe.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "transcribe.ap-northeast-2.api.aws",
+                                "ap-south-1": "transcribe.ap-south-1.api.aws",
+                                "ap-southeast-1": "transcribe.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "transcribe.ap-southeast-2.api.aws",
+                                "ca-central-1": "transcribe.ca-central-1.api.aws",
+                                "cn-north-1": "transcribe.cn-north-1.api.amazonwebservices.com.cn",
+                                "cn-northwest-1": "transcribe.cn-northwest-1.api.amazonwebservices.com.cn",
+                                "eu-central-1": "transcribe.eu-central-1.api.aws",
+                                "eu-north-1": "transcribe.eu-north-1.api.aws",
+                                "eu-west-1": "transcribe.eu-west-1.api.aws",
+                                "eu-west-2": "transcribe.eu-west-2.api.aws",
+                                "eu-west-3": "transcribe.eu-west-3.api.aws",
+                                "me-south-1": "transcribe.me-south-1.api.aws",
+                                "sa-east-1": "transcribe.sa-east-1.api.aws",
+                                "us-east-1": "transcribe.us-east-1.api.aws",
+                                "us-east-2": "transcribe.us-east-2.api.aws",
+                                "us-gov-east-1": "transcribe.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "transcribe.us-gov-west-1.api.aws",
+                                "us-west-1": "transcribe.us-west-1.api.aws",
+                                "us-west-2": "transcribe.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ca-central-1": "transcribe-fips.ca-central-1.api.aws",
+                                "us-east-1": "transcribe-fips.us-east-1.api.aws",
+                                "us-east-2": "transcribe-fips.us-east-2.api.aws",
+                                "us-gov-east-1": "transcribe-fips.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "transcribe-fips.us-gov-west-1.api.aws",
+                                "us-west-1": "transcribe-fips.us-west-1.api.aws",
+                                "us-west-2": "transcribe-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "fips.transcribe.ca-central-1.amazonaws.com",
+                                "eu-central-2": "fips.transcribe.eu-central-2.amazonaws.com",
+                                "us-east-1": "fips.transcribe.us-east-1.amazonaws.com",
+                                "us-east-2": "fips.transcribe.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "fips.transcribe.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "fips.transcribe.us-gov-west-1.amazonaws.com",
+                                "us-iso-east-1": "fips.transcribe.us-iso-east-1.c2s.ic.gov",
+                                "us-west-1": "fips.transcribe.us-west-1.amazonaws.com",
+                                "us-west-2": "fips.transcribe.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "cn-north-1": "cn.transcribe.cn-north-1.amazonaws.com.cn",
-        "cn-northwest-1": "cn.transcribe.cn-northwest-1.amazonaws.com.cn"
-    ]}
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.dualstack]: .init(endpoints: [
             "af-south-1": "transcribe.af-south-1.api.aws",
             "ap-east-1": "transcribe.ap-east-1.api.aws",
@@ -136,6 +186,33 @@ public struct Transcribe: AWSService {
             "us-west-2": "fips.transcribe.us-west-2.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            amzTarget: "Transcribe",
+            serviceName: "Transcribe",
+            serviceIdentifier: "transcribe",
+            serviceProtocol: .json(version: "1.1"),
+            apiVersion: "2017-10-26",
+            endpointProviders: endpointProviders,
+            errorType: TranscribeErrorType.self,
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

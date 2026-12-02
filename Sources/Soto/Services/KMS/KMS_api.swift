@@ -43,7 +43,6 @@ public struct KMS: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,39 +51,88 @@ public struct KMS: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            amzTarget: "TrentService",
-            serviceName: "KMS",
-            sdkId: "KMS",
-            serviceIdentifier: "kms",
-            serviceProtocol: .json(version: "1.1"),
-            apiVersion: "2014-11-01",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: KMSErrorType.self,
-            xmlNamespace: "https://trent.amazonaws.com/doc/2014-11-01/",
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "KMS"),
+                    .classic(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "af-south-1": "kms-fips.af-south-1.amazonaws.com",
+                                "ap-east-1": "kms-fips.ap-east-1.amazonaws.com",
+                                "ap-northeast-1": "kms-fips.ap-northeast-1.amazonaws.com",
+                                "ap-northeast-2": "kms-fips.ap-northeast-2.amazonaws.com",
+                                "ap-northeast-3": "kms-fips.ap-northeast-3.amazonaws.com",
+                                "ap-south-1": "kms-fips.ap-south-1.amazonaws.com",
+                                "ap-south-2": "kms-fips.ap-south-2.amazonaws.com",
+                                "ap-southeast-1": "kms-fips.ap-southeast-1.amazonaws.com",
+                                "ap-southeast-2": "kms-fips.ap-southeast-2.amazonaws.com",
+                                "ap-southeast-3": "kms-fips.ap-southeast-3.amazonaws.com",
+                                "ap-southeast-4": "kms-fips.ap-southeast-4.amazonaws.com",
+                                "ap-southeast-5": "kms-fips.ap-southeast-5.amazonaws.com",
+                                "ap-southeast-7": "kms-fips.ap-southeast-7.amazonaws.com",
+                                "ca-central-1": "kms-fips.ca-central-1.amazonaws.com",
+                                "ca-west-1": "kms-fips.ca-west-1.amazonaws.com",
+                                "eu-central-1": "kms-fips.eu-central-1.amazonaws.com",
+                                "eu-central-2": "kms-fips.eu-central-2.amazonaws.com",
+                                "eu-isoe-west-1": "kms-fips.eu-isoe-west-1.cloud.adc-e.uk",
+                                "eu-north-1": "kms-fips.eu-north-1.amazonaws.com",
+                                "eu-south-1": "kms-fips.eu-south-1.amazonaws.com",
+                                "eu-south-2": "kms-fips.eu-south-2.amazonaws.com",
+                                "eu-west-1": "kms-fips.eu-west-1.amazonaws.com",
+                                "eu-west-2": "kms-fips.eu-west-2.amazonaws.com",
+                                "eu-west-3": "kms-fips.eu-west-3.amazonaws.com",
+                                "il-central-1": "kms-fips.il-central-1.amazonaws.com",
+                                "me-central-1": "kms-fips.me-central-1.amazonaws.com",
+                                "me-south-1": "kms-fips.me-south-1.amazonaws.com",
+                                "mx-central-1": "kms-fips.mx-central-1.amazonaws.com",
+                                "sa-east-1": "kms-fips.sa-east-1.amazonaws.com",
+                                "us-east-1": "kms-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "kms-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "kms-fips.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "kms-fips.us-gov-west-1.amazonaws.com",
+                                "us-iso-east-1": "kms-fips.us-iso-east-1.c2s.ic.gov",
+                                "us-iso-west-1": "kms-fips.us-iso-west-1.c2s.ic.gov",
+                                "us-isob-east-1": "kms-fips.us-isob-east-1.sc2s.sgov.gov",
+                                "us-isof-east-1": "kms-fips.us-isof-east-1.csp.hci.ic.gov",
+                                "us-isof-south-1": "kms-fips.us-isof-south-1.csp.hci.ic.gov",
+                                "us-west-1": "kms-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "kms-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.fips]: .init(endpoints: [
             "af-south-1": "kms-fips.af-south-1.amazonaws.com",
             "ap-east-1": "kms-fips.ap-east-1.amazonaws.com",
@@ -128,6 +176,34 @@ public struct KMS: AWSService {
             "us-west-2": "kms-fips.us-west-2.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            amzTarget: "TrentService",
+            serviceName: "KMS",
+            serviceIdentifier: "kms",
+            serviceProtocol: .json(version: "1.1"),
+            apiVersion: "2014-11-01",
+            endpointProviders: endpointProviders,
+            errorType: KMSErrorType.self,
+            xmlNamespace: "https://trent.amazonaws.com/doc/2014-11-01/",
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

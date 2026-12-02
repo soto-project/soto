@@ -43,7 +43,6 @@ public struct AccessAnalyzer: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,43 +51,108 @@ public struct AccessAnalyzer: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            serviceName: "AccessAnalyzer",
-            sdkId: "AccessAnalyzer",
-            serviceIdentifier: "access-analyzer",
-            serviceProtocol: .restjson,
-            apiVersion: "2019-11-01",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: AccessAnalyzerErrorType.self,
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "AccessAnalyzer"),
+                    .classic(
+                        serviceEndpoints: [
+                            "us-gov-east-1": "access-analyzer.us-gov-east-1.amazonaws.com",
+                            "us-gov-west-1": "access-analyzer.us-gov-west-1.amazonaws.com",
+                        ],
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "access-analyzer.af-south-1.api.aws",
+                                "ap-east-1": "access-analyzer.ap-east-1.api.aws",
+                                "ap-northeast-1": "access-analyzer.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "access-analyzer.ap-northeast-2.api.aws",
+                                "ap-northeast-3": "access-analyzer.ap-northeast-3.api.aws",
+                                "ap-south-1": "access-analyzer.ap-south-1.api.aws",
+                                "ap-south-2": "access-analyzer.ap-south-2.api.aws",
+                                "ap-southeast-1": "access-analyzer.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "access-analyzer.ap-southeast-2.api.aws",
+                                "ap-southeast-3": "access-analyzer.ap-southeast-3.api.aws",
+                                "ap-southeast-4": "access-analyzer.ap-southeast-4.api.aws",
+                                "ap-southeast-5": "access-analyzer.ap-southeast-5.api.aws",
+                                "ap-southeast-7": "access-analyzer.ap-southeast-7.api.aws",
+                                "ca-central-1": "access-analyzer.ca-central-1.api.aws",
+                                "ca-west-1": "access-analyzer.ca-west-1.api.aws",
+                                "cn-north-1": "access-analyzer.cn-north-1.api.amazonwebservices.com.cn",
+                                "cn-northwest-1": "access-analyzer.cn-northwest-1.api.amazonwebservices.com.cn",
+                                "eu-central-1": "access-analyzer.eu-central-1.api.aws",
+                                "eu-central-2": "access-analyzer.eu-central-2.api.aws",
+                                "eu-north-1": "access-analyzer.eu-north-1.api.aws",
+                                "eu-south-1": "access-analyzer.eu-south-1.api.aws",
+                                "eu-south-2": "access-analyzer.eu-south-2.api.aws",
+                                "eu-west-1": "access-analyzer.eu-west-1.api.aws",
+                                "eu-west-2": "access-analyzer.eu-west-2.api.aws",
+                                "eu-west-3": "access-analyzer.eu-west-3.api.aws",
+                                "il-central-1": "access-analyzer.il-central-1.api.aws",
+                                "me-central-1": "access-analyzer.me-central-1.api.aws",
+                                "me-south-1": "access-analyzer.me-south-1.api.aws",
+                                "mx-central-1": "access-analyzer.mx-central-1.api.aws",
+                                "sa-east-1": "access-analyzer.sa-east-1.api.aws",
+                                "us-east-1": "access-analyzer.us-east-1.api.aws",
+                                "us-east-2": "access-analyzer.us-east-2.api.aws",
+                                "us-gov-east-1": "access-analyzer.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "access-analyzer.us-gov-west-1.api.aws",
+                                "us-west-1": "access-analyzer.us-west-1.api.aws",
+                                "us-west-2": "access-analyzer.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ca-central-1": "access-analyzer-fips.ca-central-1.api.aws",
+                                "ca-west-1": "access-analyzer-fips.ca-west-1.api.aws",
+                                "us-east-1": "access-analyzer-fips.us-east-1.api.aws",
+                                "us-east-2": "access-analyzer-fips.us-east-2.api.aws",
+                                "us-gov-east-1": "access-analyzer.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "access-analyzer.us-gov-west-1.api.aws",
+                                "us-west-1": "access-analyzer-fips.us-west-1.api.aws",
+                                "us-west-2": "access-analyzer-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "access-analyzer-fips.ca-central-1.amazonaws.com",
+                                "ca-west-1": "access-analyzer-fips.ca-west-1.amazonaws.com",
+                                "us-east-1": "access-analyzer-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "access-analyzer-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "access-analyzer.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "access-analyzer.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "access-analyzer-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "access-analyzer-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "us-gov-east-1": "access-analyzer.us-gov-east-1.amazonaws.com",
-        "us-gov-west-1": "access-analyzer.us-gov-west-1.amazonaws.com"
-    ]}
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.dualstack]: .init(endpoints: [
             "af-south-1": "access-analyzer.af-south-1.api.aws",
             "ap-east-1": "access-analyzer.ap-east-1.api.aws",
@@ -148,6 +212,32 @@ public struct AccessAnalyzer: AWSService {
             "us-west-2": "access-analyzer-fips.us-west-2.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            serviceName: "AccessAnalyzer",
+            serviceIdentifier: "access-analyzer",
+            serviceProtocol: .restjson,
+            apiVersion: "2019-11-01",
+            endpointProviders: endpointProviders,
+            errorType: AccessAnalyzerErrorType.self,
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

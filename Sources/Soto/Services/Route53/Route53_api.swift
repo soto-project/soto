@@ -43,7 +43,7 @@ public struct Route53: AWSService {
     /// Initialize the Route53 client
     /// - parameters:
     ///     - client: AWSClient used to process requests
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
+    ///     - region: Region of server you want to communicate with. This will override the partition parameter.
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -51,46 +51,65 @@ public struct Route53: AWSService {
     ///     - options: Service options
     public init(
         client: AWSClient,
-        partition: AWSPartition = .aws,
+        region: SotoCore.Region? = nil,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: nil,
-            partition: partition,
-            serviceName: "Route53",
-            sdkId: "Route 53",
-            serviceIdentifier: "route53",
-            serviceProtocol: .restxml,
-            apiVersion: "2013-04-01",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            partitionEndpoints: Self.partitionEndpoints,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: Route53ErrorType.self,
-            xmlNamespace: "https://route53.amazonaws.com/doc/2013-04-01/",
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Route 53"),
+                    .classic(
+                        serviceEndpoints: [
+                            "aws-cn-global": "route53.amazonaws.com.cn",
+                            "aws-global": "route53.amazonaws.com",
+                            "aws-iso-b-global": "route53.sc2s.sgov.gov",
+                            "aws-iso-e-global": "route53.cloud.adc-e.uk",
+                            "aws-iso-f-global": "route53.csp.hci.ic.gov",
+                            "aws-iso-global": "route53.c2s.ic.gov",
+                            "aws-us-gov-global": "route53.us-gov.amazonaws.com",
+                        ],
+                        partitionEndpoints: [
+                            .aws: (endpoint: "aws-global", region: .useast1),
+                            .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1),
+                            .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
+                            .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
+                            .awsisoe: (endpoint: "aws-iso-e-global", region: .euisoewest1),
+                            .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1),
+                            .awsusgov: (endpoint: "aws-us-gov-global", region: .usgovwest1),
+                        ],
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "aws-global": "route53-fips.amazonaws.com",
+                                "aws-us-gov-global": "route53.us-gov.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "aws-cn-global": "route53.amazonaws.com.cn",
-        "aws-global": "route53.amazonaws.com",
-        "aws-iso-b-global": "route53.sc2s.sgov.gov",
-        "aws-iso-e-global": "route53.cloud.adc-e.uk",
-        "aws-iso-f-global": "route53.csp.hci.ic.gov",
-        "aws-iso-global": "route53.c2s.ic.gov",
-        "aws-us-gov-global": "route53.us-gov.amazonaws.com"
-    ]}
 
     /// Default endpoint and region to use for each partition
     static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
@@ -104,12 +123,39 @@ public struct Route53: AWSService {
     ]}
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.fips]: .init(endpoints: [
             "aws-global": "route53-fips.amazonaws.com",
             "aws-us-gov-global": "route53.us-gov.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            serviceName: "Route53",
+            serviceIdentifier: "route53",
+            serviceProtocol: .restxml,
+            apiVersion: "2013-04-01",
+            endpointProviders: endpointProviders,
+            errorType: Route53ErrorType.self,
+            xmlNamespace: "https://route53.amazonaws.com/doc/2013-04-01/",
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

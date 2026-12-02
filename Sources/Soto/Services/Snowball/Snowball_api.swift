@@ -43,7 +43,6 @@ public struct Snowball: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,38 +51,129 @@ public struct Snowball: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            amzTarget: "AWSIESnowballJobManagementService",
-            serviceName: "Snowball",
-            sdkId: "Snowball",
-            serviceIdentifier: "snowball",
-            serviceProtocol: .json(version: "1.1"),
-            apiVersion: "2016-06-30",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: SnowballErrorType.self,
-            middleware: middleware,
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Snowball"),
+                    .classic(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "snowball.af-south-1.api.aws",
+                                "ap-east-1": "snowball.ap-east-1.api.aws",
+                                "ap-northeast-1": "snowball.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "snowball.ap-northeast-2.api.aws",
+                                "ap-northeast-3": "snowball.ap-northeast-3.api.aws",
+                                "ap-south-1": "snowball.ap-south-1.api.aws",
+                                "ap-southeast-1": "snowball.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "snowball.ap-southeast-2.api.aws",
+                                "ap-southeast-3": "snowball.ap-southeast-3.api.aws",
+                                "ca-central-1": "snowball.ca-central-1.api.aws",
+                                "eu-central-1": "snowball.eu-central-1.api.aws",
+                                "eu-north-1": "snowball.eu-north-1.api.aws",
+                                "eu-south-1": "snowball.eu-south-1.api.aws",
+                                "eu-west-1": "snowball.eu-west-1.api.aws",
+                                "eu-west-2": "snowball.eu-west-2.api.aws",
+                                "eu-west-3": "snowball.eu-west-3.api.aws",
+                                "il-central-1": "snowball.il-central-1.api.aws",
+                                "me-central-1": "snowball.me-central-1.api.aws",
+                                "sa-east-1": "snowball.sa-east-1.api.aws",
+                                "us-east-1": "snowball.us-east-1.api.aws",
+                                "us-east-2": "snowball.us-east-2.api.aws",
+                                "us-gov-east-1": "snowball.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "snowball.us-gov-west-1.api.aws",
+                                "us-west-1": "snowball.us-west-1.api.aws",
+                                "us-west-2": "snowball.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "af-south-1": "snowball-fips.af-south-1.api.aws",
+                                "ap-east-1": "snowball-fips.ap-east-1.api.aws",
+                                "ap-northeast-1": "snowball-fips.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "snowball-fips.ap-northeast-2.api.aws",
+                                "ap-northeast-3": "snowball-fips.ap-northeast-3.api.aws",
+                                "ap-south-1": "snowball-fips.ap-south-1.api.aws",
+                                "ap-southeast-1": "snowball-fips.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "snowball-fips.ap-southeast-2.api.aws",
+                                "ap-southeast-3": "snowball-fips.ap-southeast-3.api.aws",
+                                "ca-central-1": "snowball-fips.ca-central-1.api.aws",
+                                "eu-central-1": "snowball-fips.eu-central-1.api.aws",
+                                "eu-north-1": "snowball-fips.eu-north-1.api.aws",
+                                "eu-south-1": "snowball-fips.eu-south-1.api.aws",
+                                "eu-west-1": "snowball-fips.eu-west-1.api.aws",
+                                "eu-west-2": "snowball-fips.eu-west-2.api.aws",
+                                "eu-west-3": "snowball-fips.eu-west-3.api.aws",
+                                "il-central-1": "snowball-fips.il-central-1.api.aws",
+                                "me-central-1": "snowball-fips.me-central-1.api.aws",
+                                "sa-east-1": "snowball-fips.sa-east-1.api.aws",
+                                "us-east-1": "snowball-fips.us-east-1.api.aws",
+                                "us-east-2": "snowball-fips.us-east-2.api.aws",
+                                "us-gov-east-1": "snowball-fips.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "snowball-fips.us-gov-west-1.api.aws",
+                                "us-west-1": "snowball-fips.us-west-1.api.aws",
+                                "us-west-2": "snowball-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "af-south-1": "snowball-fips.af-south-1.amazonaws.com",
+                                "ap-east-1": "snowball-fips.ap-east-1.amazonaws.com",
+                                "ap-northeast-1": "snowball-fips.ap-northeast-1.amazonaws.com",
+                                "ap-northeast-2": "snowball-fips.ap-northeast-2.amazonaws.com",
+                                "ap-northeast-3": "snowball-fips.ap-northeast-3.amazonaws.com",
+                                "ap-south-1": "snowball-fips.ap-south-1.amazonaws.com",
+                                "ap-southeast-1": "snowball-fips.ap-southeast-1.amazonaws.com",
+                                "ap-southeast-2": "snowball-fips.ap-southeast-2.amazonaws.com",
+                                "ap-southeast-3": "snowball-fips.ap-southeast-3.amazonaws.com",
+                                "ca-central-1": "snowball-fips.ca-central-1.amazonaws.com",
+                                "cn-north-1": "snowball-fips.cn-north-1.amazonaws.com.cn",
+                                "cn-northwest-1": "snowball-fips.cn-northwest-1.amazonaws.com.cn",
+                                "eu-central-1": "snowball-fips.eu-central-1.amazonaws.com",
+                                "eu-north-1": "snowball-fips.eu-north-1.amazonaws.com",
+                                "eu-south-1": "snowball-fips.eu-south-1.amazonaws.com",
+                                "eu-west-1": "snowball-fips.eu-west-1.amazonaws.com",
+                                "eu-west-2": "snowball-fips.eu-west-2.amazonaws.com",
+                                "eu-west-3": "snowball-fips.eu-west-3.amazonaws.com",
+                                "il-central-1": "snowball-fips.il-central-1.amazonaws.com",
+                                "me-central-1": "snowball-fips.me-central-1.amazonaws.com",
+                                "sa-east-1": "snowball-fips.sa-east-1.amazonaws.com",
+                                "us-east-1": "snowball-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "snowball-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "snowball-fips.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "snowball-fips.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "snowball-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "snowball-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
 
 
 
     /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
         [.dualstack]: .init(endpoints: [
             "af-south-1": "snowball.af-south-1.api.aws",
             "ap-east-1": "snowball.ap-east-1.api.aws",
@@ -168,6 +258,33 @@ public struct Snowball: AWSService {
             "us-west-2": "snowball-fips.us-west-2.amazonaws.com"
         ])
     ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
+        self.client = client
+        self.config = AWSServiceConfig(
+            region: region,
+            amzTarget: "AWSIESnowballJobManagementService",
+            serviceName: "Snowball",
+            serviceIdentifier: "snowball",
+            serviceProtocol: .json(version: "1.1"),
+            apiVersion: "2016-06-30",
+            endpointProviders: endpointProviders,
+            errorType: SnowballErrorType.self,
+            middleware: middleware,
+            timeout: timeout,
+            byteBufferAllocator: byteBufferAllocator,
+            options: options
+        )
+    }
 
     // MARK: API Calls
 

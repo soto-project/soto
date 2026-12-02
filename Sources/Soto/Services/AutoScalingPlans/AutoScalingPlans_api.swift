@@ -44,7 +44,6 @@ public struct AutoScalingPlans: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -53,25 +52,75 @@ public struct AutoScalingPlans: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Auto Scaling Plans"),
+                    .classic(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "us-gov-east-1": "autoscaling-plans.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "autoscaling-plans.us-gov-west-1.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+    /// FIPS and dualstack endpoints
+    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
+        [.fips]: .init(endpoints: [
+            "us-gov-east-1": "autoscaling-plans.us-gov-east-1.amazonaws.com",
+            "us-gov-west-1": "autoscaling-plans.us-gov-west-1.amazonaws.com"
+        ])
+    ]}
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             amzTarget: "AnyScaleScalingPlannerFrontendService",
             serviceName: "AutoScalingPlans",
-            sdkId: "Auto Scaling Plans",
             serviceIdentifier: "autoscaling-plans",
             serviceProtocol: .json(version: "1.1"),
             apiVersion: "2018-01-06",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: AutoScalingPlansErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -79,17 +128,6 @@ public struct AutoScalingPlans: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-gov-east-1": "autoscaling-plans.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "autoscaling-plans.us-gov-west-1.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 
