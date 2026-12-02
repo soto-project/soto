@@ -76,7 +76,7 @@ public struct WAF: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "WAF"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "waf.amazonaws.com",
                         ],
@@ -100,17 +100,7 @@ public struct WAF: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1)
-    ]}
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "aws-global": "waf-fips.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

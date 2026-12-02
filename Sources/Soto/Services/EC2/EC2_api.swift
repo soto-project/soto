@@ -73,7 +73,7 @@ public struct EC2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "EC2"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "us-gov-east-1": "ec2.us-gov-east-1.amazonaws.com",
                             "us-gov-west-1": "ec2.us-gov-west-1.amazonaws.com",
@@ -125,41 +125,6 @@ public struct EC2: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "ec2.af-south-1.api.aws",
-            "ap-east-1": "ec2.ap-east-1.api.aws",
-            "ap-northeast-1": "ec2.ap-northeast-1.api.aws",
-            "ap-northeast-2": "ec2.ap-northeast-2.api.aws",
-            "ap-south-1": "ec2.ap-south-1.api.aws",
-            "ap-southeast-1": "ec2.ap-southeast-1.api.aws",
-            "ap-southeast-2": "ec2.ap-southeast-2.api.aws",
-            "ca-central-1": "ec2.ca-central-1.api.aws",
-            "eu-central-1": "ec2.eu-central-1.api.aws",
-            "eu-north-1": "ec2.eu-north-1.api.aws",
-            "eu-south-1": "ec2.eu-south-1.api.aws",
-            "eu-west-1": "ec2.eu-west-1.api.aws",
-            "eu-west-2": "ec2.eu-west-2.api.aws",
-            "eu-west-3": "ec2.eu-west-3.api.aws",
-            "me-south-1": "ec2.me-south-1.api.aws",
-            "sa-east-1": "ec2.sa-east-1.api.aws",
-            "us-east-1": "ec2.us-east-1.api.aws",
-            "us-east-2": "ec2.us-east-2.api.aws",
-            "us-gov-east-1": "ec2.us-gov-east-1.api.aws",
-            "us-gov-west-1": "ec2.us-gov-west-1.api.aws",
-            "us-west-1": "ec2.us-west-1.api.aws",
-            "us-west-2": "ec2.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "ec2-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "ec2-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "ec2-fips.us-east-1.amazonaws.com",
-            "us-east-2": "ec2-fips.us-east-2.amazonaws.com",
-            "us-west-1": "ec2-fips.us-west-1.amazonaws.com",
-            "us-west-2": "ec2-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

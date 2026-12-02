@@ -73,7 +73,7 @@ public struct SecretsManager: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Secrets Manager"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "secretsmanager.af-south-1.api.aws",
@@ -150,70 +150,6 @@ public struct SecretsManager: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "secretsmanager.af-south-1.api.aws",
-            "ap-east-1": "secretsmanager.ap-east-1.api.aws",
-            "ap-northeast-1": "secretsmanager.ap-northeast-1.api.aws",
-            "ap-northeast-2": "secretsmanager.ap-northeast-2.api.aws",
-            "ap-northeast-3": "secretsmanager.ap-northeast-3.api.aws",
-            "ap-south-1": "secretsmanager.ap-south-1.api.aws",
-            "ap-south-2": "secretsmanager.ap-south-2.api.aws",
-            "ap-southeast-1": "secretsmanager.ap-southeast-1.api.aws",
-            "ap-southeast-2": "secretsmanager.ap-southeast-2.api.aws",
-            "ap-southeast-3": "secretsmanager.ap-southeast-3.api.aws",
-            "ap-southeast-4": "secretsmanager.ap-southeast-4.api.aws",
-            "ap-southeast-5": "secretsmanager.ap-southeast-5.api.aws",
-            "ap-southeast-7": "secretsmanager.ap-southeast-7.api.aws",
-            "ca-central-1": "secretsmanager.ca-central-1.api.aws",
-            "ca-west-1": "secretsmanager.ca-west-1.api.aws",
-            "cn-north-1": "secretsmanager.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "secretsmanager.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "secretsmanager.eu-central-1.api.aws",
-            "eu-central-2": "secretsmanager.eu-central-2.api.aws",
-            "eu-north-1": "secretsmanager.eu-north-1.api.aws",
-            "eu-south-1": "secretsmanager.eu-south-1.api.aws",
-            "eu-south-2": "secretsmanager.eu-south-2.api.aws",
-            "eu-west-1": "secretsmanager.eu-west-1.api.aws",
-            "eu-west-2": "secretsmanager.eu-west-2.api.aws",
-            "eu-west-3": "secretsmanager.eu-west-3.api.aws",
-            "il-central-1": "secretsmanager.il-central-1.api.aws",
-            "me-central-1": "secretsmanager.me-central-1.api.aws",
-            "me-south-1": "secretsmanager.me-south-1.api.aws",
-            "mx-central-1": "secretsmanager.mx-central-1.api.aws",
-            "sa-east-1": "secretsmanager.sa-east-1.api.aws",
-            "us-east-1": "secretsmanager.us-east-1.api.aws",
-            "us-east-2": "secretsmanager.us-east-2.api.aws",
-            "us-gov-east-1": "secretsmanager.us-gov-east-1.api.aws",
-            "us-gov-west-1": "secretsmanager.us-gov-west-1.api.aws",
-            "us-west-1": "secretsmanager.us-west-1.api.aws",
-            "us-west-2": "secretsmanager.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "secretsmanager-fips.ca-central-1.api.aws",
-            "ca-west-1": "secretsmanager-fips.ca-west-1.api.aws",
-            "us-east-1": "secretsmanager-fips.us-east-1.api.aws",
-            "us-east-2": "secretsmanager-fips.us-east-2.api.aws",
-            "us-gov-east-1": "secretsmanager-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "secretsmanager-fips.us-gov-west-1.api.aws",
-            "us-west-1": "secretsmanager-fips.us-west-1.api.aws",
-            "us-west-2": "secretsmanager-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "secretsmanager-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "secretsmanager-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "secretsmanager-fips.us-east-1.amazonaws.com",
-            "us-east-2": "secretsmanager-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "secretsmanager-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "secretsmanager-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "secretsmanager-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "secretsmanager-fips.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "secretsmanager-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "secretsmanager-fips.us-west-1.amazonaws.com",
-            "us-west-2": "secretsmanager-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

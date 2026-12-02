@@ -73,7 +73,7 @@ public struct Glue: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Glue"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "glue.af-south-1.api.aws",
@@ -143,63 +143,6 @@ public struct Glue: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "glue.af-south-1.api.aws",
-            "ap-east-1": "glue.ap-east-1.api.aws",
-            "ap-northeast-1": "glue.ap-northeast-1.api.aws",
-            "ap-northeast-2": "glue.ap-northeast-2.api.aws",
-            "ap-northeast-3": "glue.ap-northeast-3.api.aws",
-            "ap-south-1": "glue.ap-south-1.api.aws",
-            "ap-south-2": "glue.ap-south-2.api.aws",
-            "ap-southeast-1": "glue.ap-southeast-1.api.aws",
-            "ap-southeast-2": "glue.ap-southeast-2.api.aws",
-            "ap-southeast-3": "glue.ap-southeast-3.api.aws",
-            "ap-southeast-4": "glue.ap-southeast-4.api.aws",
-            "ap-southeast-5": "glue.ap-southeast-5.api.aws",
-            "ap-southeast-7": "glue.ap-southeast-7.api.aws",
-            "ca-central-1": "glue.ca-central-1.api.aws",
-            "ca-west-1": "glue.ca-west-1.api.aws",
-            "cn-north-1": "glue.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "glue.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "glue.eu-central-1.api.aws",
-            "eu-central-2": "glue.eu-central-2.api.aws",
-            "eu-north-1": "glue.eu-north-1.api.aws",
-            "eu-south-1": "glue.eu-south-1.api.aws",
-            "eu-south-2": "glue.eu-south-2.api.aws",
-            "eu-west-1": "glue.eu-west-1.api.aws",
-            "eu-west-2": "glue.eu-west-2.api.aws",
-            "eu-west-3": "glue.eu-west-3.api.aws",
-            "il-central-1": "glue.il-central-1.api.aws",
-            "me-central-1": "glue.me-central-1.api.aws",
-            "me-south-1": "glue.me-south-1.api.aws",
-            "mx-central-1": "glue.mx-central-1.api.aws",
-            "sa-east-1": "glue.sa-east-1.api.aws",
-            "us-east-1": "glue.us-east-1.api.aws",
-            "us-east-2": "glue.us-east-2.api.aws",
-            "us-gov-east-1": "glue.us-gov-east-1.api.aws",
-            "us-gov-west-1": "glue.us-gov-west-1.api.aws",
-            "us-west-1": "glue.us-west-1.api.aws",
-            "us-west-2": "glue.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "us-east-1": "glue-fips.us-east-1.api.aws",
-            "us-east-2": "glue-fips.us-east-2.api.aws",
-            "us-gov-east-1": "glue-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "glue-fips.us-gov-west-1.api.aws",
-            "us-west-1": "glue-fips.us-west-1.api.aws",
-            "us-west-2": "glue-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "us-east-1": "glue-fips.us-east-1.amazonaws.com",
-            "us-east-2": "glue-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "glue-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "glue-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "glue-fips.us-west-1.amazonaws.com",
-            "us-west-2": "glue-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

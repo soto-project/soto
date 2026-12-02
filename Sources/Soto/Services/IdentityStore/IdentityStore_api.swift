@@ -73,7 +73,7 @@ public struct IdentityStore: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "identitystore"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-gov-east-1": "identitystore.us-gov-east-1.amazonaws.com",
@@ -93,13 +93,6 @@ public struct IdentityStore: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-gov-east-1": "identitystore.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "identitystore.us-gov-west-1.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

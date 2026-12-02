@@ -73,7 +73,7 @@ public struct Health: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Health"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-cn-global": "global.health.amazonaws.com.cn",
                             "aws-global": "global.health.amazonaws.com",
@@ -95,11 +95,6 @@ public struct Health: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1),
-        .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1)
-    ]}
 
 
     /// Internal initializer

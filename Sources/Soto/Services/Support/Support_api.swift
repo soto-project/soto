@@ -73,7 +73,7 @@ public struct Support: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Support"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-cn-global": "support.cn-north-1.amazonaws.com.cn",
                             "aws-global": "support.us-east-1.amazonaws.com",
@@ -100,14 +100,6 @@ public struct Support: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1),
-        .awscn: (endpoint: "aws-cn-global", region: .cnnorth1),
-        .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
-        .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
-        .awsusgov: (endpoint: "aws-us-gov-global", region: .usgovwest1)
-    ]}
 
 
     /// Internal initializer

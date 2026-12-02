@@ -73,7 +73,7 @@ public struct MWAAServerless: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MWAA Serverless"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

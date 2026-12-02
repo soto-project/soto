@@ -73,7 +73,7 @@ public struct Account: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Account"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-cn-global": "account.cn-northwest-1.amazonaws.com.cn",
                             "aws-global": "account.us-east-1.amazonaws.com",
@@ -94,11 +94,6 @@ public struct Account: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1),
-        .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1)
-    ]}
 
 
     /// Internal initializer

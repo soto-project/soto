@@ -73,7 +73,7 @@ public struct S3Vectors: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "S3Vectors"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

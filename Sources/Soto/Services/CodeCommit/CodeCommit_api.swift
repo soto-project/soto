@@ -73,7 +73,7 @@ public struct CodeCommit: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CodeCommit"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "codecommit-fips.ca-central-1.amazonaws.com",
@@ -98,18 +98,6 @@ public struct CodeCommit: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "codecommit-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "codecommit-fips.us-east-1.amazonaws.com",
-            "us-east-2": "codecommit-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "codecommit-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "codecommit-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "codecommit-fips.us-west-1.amazonaws.com",
-            "us-west-2": "codecommit-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

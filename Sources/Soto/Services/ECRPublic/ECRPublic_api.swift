@@ -73,7 +73,7 @@ public struct ECRPublic: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ECR PUBLIC"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "us-east-1": "api.ecr-public.us-east-1.amazonaws.com",
                             "us-west-2": "api.ecr-public.us-west-2.amazonaws.com",
@@ -96,12 +96,6 @@ public struct ECRPublic: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "us-east-1": "ecr-public.us-east-1.api.aws"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

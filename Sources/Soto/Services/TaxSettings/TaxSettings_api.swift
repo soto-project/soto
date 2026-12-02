@@ -73,7 +73,7 @@ public struct TaxSettings: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "TaxSettings"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "tax.us-east-1.amazonaws.com",
                         ],
@@ -92,10 +92,6 @@ public struct TaxSettings: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1)
-    ]}
 
 
     /// Internal initializer

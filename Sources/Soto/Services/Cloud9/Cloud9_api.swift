@@ -73,7 +73,7 @@ public struct Cloud9: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Cloud9"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "cloud9.af-south-1.api.aws",
@@ -127,47 +127,6 @@ public struct Cloud9: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "cloud9.af-south-1.api.aws",
-            "ap-east-1": "cloud9.ap-east-1.api.aws",
-            "ap-northeast-1": "cloud9.ap-northeast-1.api.aws",
-            "ap-northeast-2": "cloud9.ap-northeast-2.api.aws",
-            "ap-northeast-3": "cloud9.ap-northeast-3.api.aws",
-            "ap-south-1": "cloud9.ap-south-1.api.aws",
-            "ap-southeast-1": "cloud9.ap-southeast-1.api.aws",
-            "ap-southeast-2": "cloud9.ap-southeast-2.api.aws",
-            "ca-central-1": "cloud9.ca-central-1.api.aws",
-            "eu-central-1": "cloud9.eu-central-1.api.aws",
-            "eu-north-1": "cloud9.eu-north-1.api.aws",
-            "eu-south-1": "cloud9.eu-south-1.api.aws",
-            "eu-west-1": "cloud9.eu-west-1.api.aws",
-            "eu-west-2": "cloud9.eu-west-2.api.aws",
-            "eu-west-3": "cloud9.eu-west-3.api.aws",
-            "il-central-1": "cloud9.il-central-1.api.aws",
-            "me-south-1": "cloud9.me-south-1.api.aws",
-            "sa-east-1": "cloud9.sa-east-1.api.aws",
-            "us-east-1": "cloud9.us-east-1.api.aws",
-            "us-east-2": "cloud9.us-east-2.api.aws",
-            "us-west-1": "cloud9.us-west-1.api.aws",
-            "us-west-2": "cloud9.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "cloud9-fips.ca-central-1.api.aws",
-            "us-east-1": "cloud9-fips.us-east-1.api.aws",
-            "us-east-2": "cloud9-fips.us-east-2.api.aws",
-            "us-west-1": "cloud9-fips.us-west-1.api.aws",
-            "us-west-2": "cloud9-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "cloud9-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "cloud9-fips.us-east-1.amazonaws.com",
-            "us-east-2": "cloud9-fips.us-east-2.amazonaws.com",
-            "us-west-1": "cloud9-fips.us-west-1.amazonaws.com",
-            "us-west-2": "cloud9-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

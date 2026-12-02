@@ -73,7 +73,7 @@ public struct BCMRecommendedActions: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "BCM Recommended Actions"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

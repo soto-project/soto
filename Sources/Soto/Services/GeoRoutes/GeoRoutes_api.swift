@@ -73,7 +73,22 @@ public struct GeoRoutes: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Geo Routes"),
-                    .standard()
+                    .standard(
+                        partitionSpecialCases: [
+                            .awsusgov: [
+                                .init(endpoint: .init("https://routes.geo.{region}.us-gov.{dnsSuffix}")),
+                                .init(endpoint: .init("https://routes.geo-fips.{region}.us-gov.{dualStackDnsSuffix}"), dualStack: true, fips: true),
+                                .init(endpoint: .init("https://routes.geo-fips.{region}.us-gov.{dnsSuffix}"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://routes.geo.{region}.us-gov.{dualStackDnsSuffix}"), dualStack: true, fips: false),
+                            ],
+                            .aws: [
+                                .init(endpoint: .init("https://routes.geo.{region}.{dnsSuffix}")),
+                                .init(endpoint: .init("https://routes.geo-fips.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: true),
+                                .init(endpoint: .init("https://routes.geo-fips.{region}.{dnsSuffix}"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://routes.geo.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: false),
+                            ],
+                        ]
+                    )
                 ),
                 middleware: middleware,
                 timeout: timeout,

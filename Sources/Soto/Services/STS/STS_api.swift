@@ -73,7 +73,7 @@ public struct STS: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "STS"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "sts.af-south-1.amazonaws.com",
                             "ap-east-1": "sts.ap-east-1.amazonaws.com",
@@ -136,22 +136,7 @@ public struct STS: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1)
-    ]}
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "sts-fips.us-east-1.amazonaws.com",
-            "us-east-2": "sts-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "sts.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "sts.us-gov-west-1.amazonaws.com",
-            "us-west-1": "sts-fips.us-west-1.amazonaws.com",
-            "us-west-2": "sts-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

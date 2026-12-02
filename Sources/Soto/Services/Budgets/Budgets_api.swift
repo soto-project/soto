@@ -73,7 +73,7 @@ public struct Budgets: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Budgets"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-cn-global": "budgets.amazonaws.com.cn",
                             "aws-global": "budgets.amazonaws.com",
@@ -106,15 +106,6 @@ public struct Budgets: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1),
-        .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1),
-        .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
-        .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
-        .awsisoe: (endpoint: "aws-iso-e-global", region: .euisoewest1),
-        .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1)
-    ]}
 
 
     /// Internal initializer

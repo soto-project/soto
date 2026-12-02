@@ -74,7 +74,7 @@ public struct Route53: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Route 53"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-cn-global": "route53.amazonaws.com.cn",
                             "aws-global": "route53.amazonaws.com",
@@ -111,24 +111,7 @@ public struct Route53: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1),
-        .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1),
-        .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
-        .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
-        .awsisoe: (endpoint: "aws-iso-e-global", region: .euisoewest1),
-        .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1),
-        .awsusgov: (endpoint: "aws-us-gov-global", region: .usgovwest1)
-    ]}
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "aws-global": "route53-fips.amazonaws.com",
-            "aws-us-gov-global": "route53.us-gov.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

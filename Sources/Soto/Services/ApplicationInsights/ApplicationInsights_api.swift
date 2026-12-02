@@ -73,7 +73,7 @@ public struct ApplicationInsights: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Application Insights"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "applicationinsights.af-south-1.api.aws",
@@ -144,64 +144,6 @@ public struct ApplicationInsights: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "applicationinsights.af-south-1.api.aws",
-            "ap-east-1": "applicationinsights.ap-east-1.api.aws",
-            "ap-northeast-1": "applicationinsights.ap-northeast-1.api.aws",
-            "ap-northeast-2": "applicationinsights.ap-northeast-2.api.aws",
-            "ap-northeast-3": "applicationinsights.ap-northeast-3.api.aws",
-            "ap-south-1": "applicationinsights.ap-south-1.api.aws",
-            "ap-south-2": "applicationinsights.ap-south-2.api.aws",
-            "ap-southeast-1": "applicationinsights.ap-southeast-1.api.aws",
-            "ap-southeast-2": "applicationinsights.ap-southeast-2.api.aws",
-            "ap-southeast-3": "applicationinsights.ap-southeast-3.api.aws",
-            "ap-southeast-4": "applicationinsights.ap-southeast-4.api.aws",
-            "ca-central-1": "applicationinsights.ca-central-1.api.aws",
-            "ca-west-1": "applicationinsights.ca-west-1.api.aws",
-            "cn-north-1": "applicationinsights.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "applicationinsights.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "applicationinsights.eu-central-1.api.aws",
-            "eu-central-2": "applicationinsights.eu-central-2.api.aws",
-            "eu-north-1": "applicationinsights.eu-north-1.api.aws",
-            "eu-south-1": "applicationinsights.eu-south-1.api.aws",
-            "eu-south-2": "applicationinsights.eu-south-2.api.aws",
-            "eu-west-1": "applicationinsights.eu-west-1.api.aws",
-            "eu-west-2": "applicationinsights.eu-west-2.api.aws",
-            "eu-west-3": "applicationinsights.eu-west-3.api.aws",
-            "il-central-1": "applicationinsights.il-central-1.api.aws",
-            "me-central-1": "applicationinsights.me-central-1.api.aws",
-            "me-south-1": "applicationinsights.me-south-1.api.aws",
-            "sa-east-1": "applicationinsights.sa-east-1.api.aws",
-            "us-east-1": "applicationinsights.us-east-1.api.aws",
-            "us-east-2": "applicationinsights.us-east-2.api.aws",
-            "us-gov-east-1": "applicationinsights.us-gov-east-1.api.aws",
-            "us-gov-west-1": "applicationinsights.us-gov-west-1.api.aws",
-            "us-west-1": "applicationinsights.us-west-1.api.aws",
-            "us-west-2": "applicationinsights.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "applicationinsights-fips.ca-central-1.api.aws",
-            "ca-west-1": "applicationinsights-fips.ca-west-1.api.aws",
-            "us-east-1": "applicationinsights-fips.us-east-1.api.aws",
-            "us-east-2": "applicationinsights-fips.us-east-2.api.aws",
-            "us-gov-east-1": "applicationinsights-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "applicationinsights-fips.us-gov-west-1.api.aws",
-            "us-west-1": "applicationinsights-fips.us-west-1.api.aws",
-            "us-west-2": "applicationinsights-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "applicationinsights-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "applicationinsights-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "applicationinsights-fips.us-east-1.amazonaws.com",
-            "us-east-2": "applicationinsights-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "applicationinsights-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "applicationinsights-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "applicationinsights-fips.us-west-1.amazonaws.com",
-            "us-west-2": "applicationinsights-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

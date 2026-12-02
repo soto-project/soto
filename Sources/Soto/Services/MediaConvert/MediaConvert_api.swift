@@ -73,7 +73,7 @@ public struct MediaConvert: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MediaConvert"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "mediaconvert.af-south-1.api.aws",
@@ -129,49 +129,6 @@ public struct MediaConvert: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "mediaconvert.af-south-1.api.aws",
-            "ap-northeast-1": "mediaconvert.ap-northeast-1.api.aws",
-            "ap-northeast-2": "mediaconvert.ap-northeast-2.api.aws",
-            "ap-northeast-3": "mediaconvert.ap-northeast-3.api.aws",
-            "ap-south-1": "mediaconvert.ap-south-1.api.aws",
-            "ap-southeast-1": "mediaconvert.ap-southeast-1.api.aws",
-            "ap-southeast-2": "mediaconvert.ap-southeast-2.api.aws",
-            "ap-southeast-4": "mediaconvert.ap-southeast-4.api.aws",
-            "ca-central-1": "mediaconvert.ca-central-1.api.aws",
-            "cn-northwest-1": "mediaconvert.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "mediaconvert.eu-central-1.api.aws",
-            "eu-north-1": "mediaconvert.eu-north-1.api.aws",
-            "eu-west-1": "mediaconvert.eu-west-1.api.aws",
-            "eu-west-2": "mediaconvert.eu-west-2.api.aws",
-            "eu-west-3": "mediaconvert.eu-west-3.api.aws",
-            "me-central-1": "mediaconvert.me-central-1.api.aws",
-            "sa-east-1": "mediaconvert.sa-east-1.api.aws",
-            "us-east-1": "mediaconvert.us-east-1.api.aws",
-            "us-east-2": "mediaconvert.us-east-2.api.aws",
-            "us-gov-west-1": "mediaconvert.us-gov-west-1.api.aws",
-            "us-west-1": "mediaconvert.us-west-1.api.aws",
-            "us-west-2": "mediaconvert.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "mediaconvert-fips.ca-central-1.api.aws",
-            "us-east-1": "mediaconvert-fips.us-east-1.api.aws",
-            "us-east-2": "mediaconvert-fips.us-east-2.api.aws",
-            "us-gov-west-1": "mediaconvert.us-gov-west-1.api.aws",
-            "us-west-1": "mediaconvert-fips.us-west-1.api.aws",
-            "us-west-2": "mediaconvert-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "mediaconvert-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "mediaconvert-fips.us-east-1.amazonaws.com",
-            "us-east-2": "mediaconvert-fips.us-east-2.amazonaws.com",
-            "us-gov-west-1": "mediaconvert.us-gov-west-1.amazonaws.com",
-            "us-west-1": "mediaconvert-fips.us-west-1.amazonaws.com",
-            "us-west-2": "mediaconvert-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

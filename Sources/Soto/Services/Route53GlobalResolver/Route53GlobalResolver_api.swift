@@ -73,7 +73,7 @@ public struct Route53GlobalResolver: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Route53GlobalResolver"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

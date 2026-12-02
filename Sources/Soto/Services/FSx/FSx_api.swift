@@ -73,7 +73,7 @@ public struct FSx: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "FSx"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "fsx-fips.ca-central-1.amazonaws.com",
@@ -100,20 +100,6 @@ public struct FSx: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "fsx-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "fsx-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "fsx-fips.us-east-1.amazonaws.com",
-            "us-east-2": "fsx-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "fsx-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "fsx-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "fsx-fips.us-iso-east-1.c2s.ic.gov",
-            "us-west-1": "fsx-fips.us-west-1.amazonaws.com",
-            "us-west-2": "fsx-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

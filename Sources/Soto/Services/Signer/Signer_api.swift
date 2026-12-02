@@ -85,7 +85,7 @@ public struct Signer: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "signer"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "fips-verification-us-east-1": "verification.signer-fips.us-east-1.amazonaws.com",
                             "fips-verification-us-east-2": "verification.signer-fips.us-east-2.amazonaws.com",
@@ -141,17 +141,6 @@ public struct Signer: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "signer-fips.us-east-1.amazonaws.com",
-            "us-east-2": "signer-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "signer-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "signer-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "signer-fips.us-west-1.amazonaws.com",
-            "us-west-2": "signer-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

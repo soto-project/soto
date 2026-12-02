@@ -73,7 +73,7 @@ public struct MarketplaceAgreement: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Marketplace Agreement"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "us-east-1": "agreement-marketplace.us-east-1.api.aws",
@@ -95,15 +95,6 @@ public struct MarketplaceAgreement: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "us-east-1": "agreement-marketplace.us-east-1.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "us-iso-east-1": "agreement-marketplace-fips.us-iso-east-1.c2s.ic.gov"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

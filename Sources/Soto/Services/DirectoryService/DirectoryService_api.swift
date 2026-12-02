@@ -73,7 +73,7 @@ public struct DirectoryService: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Directory Service"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "ds-fips.ca-central-1.amazonaws.com",
@@ -102,22 +102,6 @@ public struct DirectoryService: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "ds-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "ds-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "ds-fips.us-east-1.amazonaws.com",
-            "us-east-2": "ds-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "ds-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "ds-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "ds-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "ds-fips.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "ds-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "ds-fips.us-west-1.amazonaws.com",
-            "us-west-2": "ds-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

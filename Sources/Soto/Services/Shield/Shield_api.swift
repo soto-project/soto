@@ -73,7 +73,7 @@ public struct Shield: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Shield"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "shield.us-east-1.amazonaws.com",
                         ],
@@ -97,17 +97,7 @@ public struct Shield: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1)
-    ]}
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "aws-global": "shield-fips.us-east-1.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

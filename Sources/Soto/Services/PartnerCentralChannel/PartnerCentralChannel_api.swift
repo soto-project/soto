@@ -73,7 +73,7 @@ public struct PartnerCentralChannel: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "PartnerCentral Channel"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

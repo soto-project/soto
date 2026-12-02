@@ -73,7 +73,7 @@ public struct RolesAnywhere: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "RolesAnywhere"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "rolesanywhere-fips.us-east-1.amazonaws.com",
@@ -97,17 +97,6 @@ public struct RolesAnywhere: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "rolesanywhere-fips.us-east-1.amazonaws.com",
-            "us-east-2": "rolesanywhere-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "rolesanywhere-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "rolesanywhere-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "rolesanywhere-fips.us-west-1.amazonaws.com",
-            "us-west-2": "rolesanywhere-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

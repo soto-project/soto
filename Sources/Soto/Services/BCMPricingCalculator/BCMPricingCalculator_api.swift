@@ -73,7 +73,7 @@ public struct BCMPricingCalculator: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "BCM Pricing Calculator"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

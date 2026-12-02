@@ -73,7 +73,7 @@ public struct SSO: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SSO"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "portal.sso.af-south-1.amazonaws.com",
                             "ap-east-1": "portal.sso.ap-east-1.amazonaws.com",

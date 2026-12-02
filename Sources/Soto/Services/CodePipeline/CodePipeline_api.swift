@@ -73,7 +73,7 @@ public struct CodePipeline: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CodePipeline"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "codepipeline-fips.ca-central-1.amazonaws.com",
@@ -98,18 +98,6 @@ public struct CodePipeline: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "codepipeline-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "codepipeline-fips.us-east-1.amazonaws.com",
-            "us-east-2": "codepipeline-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "codepipeline-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "codepipeline-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "codepipeline-fips.us-west-1.amazonaws.com",
-            "us-west-2": "codepipeline-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

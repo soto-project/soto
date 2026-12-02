@@ -73,7 +73,7 @@ public struct EKS: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "EKS"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "af-south-1": "fips.eks.af-south-1.amazonaws.com",
@@ -127,47 +127,6 @@ public struct EKS: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "fips.eks.af-south-1.amazonaws.com",
-            "ap-east-1": "fips.eks.ap-east-1.amazonaws.com",
-            "ap-east-2": "fips.eks.ap-east-2.amazonaws.com",
-            "ap-northeast-1": "fips.eks.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "fips.eks.ap-northeast-2.amazonaws.com",
-            "ap-northeast-3": "fips.eks.ap-northeast-3.amazonaws.com",
-            "ap-south-1": "fips.eks.ap-south-1.amazonaws.com",
-            "ap-south-2": "fips.eks.ap-south-2.amazonaws.com",
-            "ap-southeast-1": "fips.eks.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "fips.eks.ap-southeast-2.amazonaws.com",
-            "ap-southeast-3": "fips.eks.ap-southeast-3.amazonaws.com",
-            "ap-southeast-4": "fips.eks.ap-southeast-4.amazonaws.com",
-            "ap-southeast-5": "fips.eks.ap-southeast-5.amazonaws.com",
-            "ap-southeast-6": "fips.eks.ap-southeast-6.amazonaws.com",
-            "ap-southeast-7": "fips.eks.ap-southeast-7.amazonaws.com",
-            "ca-central-1": "fips.eks.ca-central-1.amazonaws.com",
-            "ca-west-1": "fips.eks.ca-west-1.amazonaws.com",
-            "eu-central-1": "fips.eks.eu-central-1.amazonaws.com",
-            "eu-central-2": "fips.eks.eu-central-2.amazonaws.com",
-            "eu-north-1": "fips.eks.eu-north-1.amazonaws.com",
-            "eu-south-1": "fips.eks.eu-south-1.amazonaws.com",
-            "eu-south-2": "fips.eks.eu-south-2.amazonaws.com",
-            "eu-west-1": "fips.eks.eu-west-1.amazonaws.com",
-            "eu-west-2": "fips.eks.eu-west-2.amazonaws.com",
-            "eu-west-3": "fips.eks.eu-west-3.amazonaws.com",
-            "il-central-1": "fips.eks.il-central-1.amazonaws.com",
-            "me-central-1": "fips.eks.me-central-1.amazonaws.com",
-            "me-south-1": "fips.eks.me-south-1.amazonaws.com",
-            "mx-central-1": "fips.eks.mx-central-1.amazonaws.com",
-            "sa-east-1": "fips.eks.sa-east-1.amazonaws.com",
-            "us-east-1": "fips.eks.us-east-1.amazonaws.com",
-            "us-east-2": "fips.eks.us-east-2.amazonaws.com",
-            "us-gov-east-1": "eks.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "eks.us-gov-west-1.amazonaws.com",
-            "us-west-1": "fips.eks.us-west-1.amazonaws.com",
-            "us-west-2": "fips.eks.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

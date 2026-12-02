@@ -73,7 +73,7 @@ public struct ApplicationSignals: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Application Signals"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

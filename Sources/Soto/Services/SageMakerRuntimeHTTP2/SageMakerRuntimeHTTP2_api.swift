@@ -73,48 +73,52 @@ public struct SageMakerRuntimeHTTP2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SageMaker Runtime HTTP2"),
-                    .classic(
-                        variantEndpoints: [
-                            [.fips]: .init(endpoints: [
-                                "af-south-1": "runtime-fips.sagemaker.af-south-1.amazonaws.com",
-                                "ap-east-1": "runtime-fips.sagemaker.ap-east-1.amazonaws.com",
-                                "ap-east-2": "runtime-fips.sagemaker.ap-east-2.amazonaws.com",
-                                "ap-northeast-1": "runtime-fips.sagemaker.ap-northeast-1.amazonaws.com",
-                                "ap-northeast-2": "runtime-fips.sagemaker.ap-northeast-2.amazonaws.com",
-                                "ap-northeast-3": "runtime-fips.sagemaker.ap-northeast-3.amazonaws.com",
-                                "ap-south-1": "runtime-fips.sagemaker.ap-south-1.amazonaws.com",
-                                "ap-south-2": "runtime-fips.sagemaker.ap-south-2.amazonaws.com",
-                                "ap-southeast-1": "runtime-fips.sagemaker.ap-southeast-1.amazonaws.com",
-                                "ap-southeast-2": "runtime-fips.sagemaker.ap-southeast-2.amazonaws.com",
-                                "ap-southeast-3": "runtime-fips.sagemaker.ap-southeast-3.amazonaws.com",
-                                "ap-southeast-4": "runtime-fips.sagemaker.ap-southeast-4.amazonaws.com",
-                                "ap-southeast-5": "runtime-fips.sagemaker.ap-southeast-5.amazonaws.com",
-                                "ap-southeast-6": "runtime-fips.sagemaker.ap-southeast-6.amazonaws.com",
-                                "ap-southeast-7": "runtime-fips.sagemaker.ap-southeast-7.amazonaws.com",
-                                "ca-central-1": "runtime-fips.sagemaker.ca-central-1.amazonaws.com",
-                                "ca-west-1": "runtime-fips.sagemaker.ca-west-1.amazonaws.com",
-                                "eu-central-1": "runtime-fips.sagemaker.eu-central-1.amazonaws.com",
-                                "eu-central-2": "runtime-fips.sagemaker.eu-central-2.amazonaws.com",
-                                "eu-north-1": "runtime-fips.sagemaker.eu-north-1.amazonaws.com",
-                                "eu-south-1": "runtime-fips.sagemaker.eu-south-1.amazonaws.com",
-                                "eu-south-2": "runtime-fips.sagemaker.eu-south-2.amazonaws.com",
-                                "eu-west-1": "runtime-fips.sagemaker.eu-west-1.amazonaws.com",
-                                "eu-west-2": "runtime-fips.sagemaker.eu-west-2.amazonaws.com",
-                                "eu-west-3": "runtime-fips.sagemaker.eu-west-3.amazonaws.com",
-                                "il-central-1": "runtime-fips.sagemaker.il-central-1.amazonaws.com",
-                                "me-central-1": "runtime-fips.sagemaker.me-central-1.amazonaws.com",
-                                "me-south-1": "runtime-fips.sagemaker.me-south-1.amazonaws.com",
-                                "mx-central-1": "runtime-fips.sagemaker.mx-central-1.amazonaws.com",
-                                "sa-east-1": "runtime-fips.sagemaker.sa-east-1.amazonaws.com",
-                                "us-east-1": "runtime-fips.sagemaker.us-east-1.amazonaws.com",
-                                "us-east-2": "runtime-fips.sagemaker.us-east-2.amazonaws.com",
-                                "us-gov-east-1": "runtime.sagemaker.us-gov-east-1.amazonaws.com",
-                                "us-gov-west-1": "runtime.sagemaker.us-gov-west-1.amazonaws.com",
-                                "us-west-1": "runtime-fips.sagemaker.us-west-1.amazonaws.com",
-                                "us-west-2": "runtime-fips.sagemaker.us-west-2.amazonaws.com",
-                            ]),
-                        ],
-                    ),
+                    .standard(
+                        partitionSpecialCases: [
+                            .awseusc: [
+                                .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
+                                .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
+                            ],
+                            .aws: [
+                                .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
+                                .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
+                            ],
+                            .awscn: [
+                                .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
+                                .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
+                            ],
+                            .awsusgov: [
+                                .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
+                                .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
+                            ],
+                            .awsisob: [
+                                .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
+                                .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
+                            ],
+                            .awsiso: [
+                                .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
+                                .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
+                            ],
+                            .awsisof: [
+                                .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
+                                .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
+                            ],
+                        ]
+                    )
                 ),
                 middleware: middleware,
                 timeout: timeout,
@@ -127,47 +131,6 @@ public struct SageMakerRuntimeHTTP2: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "runtime-fips.sagemaker.af-south-1.amazonaws.com",
-            "ap-east-1": "runtime-fips.sagemaker.ap-east-1.amazonaws.com",
-            "ap-east-2": "runtime-fips.sagemaker.ap-east-2.amazonaws.com",
-            "ap-northeast-1": "runtime-fips.sagemaker.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "runtime-fips.sagemaker.ap-northeast-2.amazonaws.com",
-            "ap-northeast-3": "runtime-fips.sagemaker.ap-northeast-3.amazonaws.com",
-            "ap-south-1": "runtime-fips.sagemaker.ap-south-1.amazonaws.com",
-            "ap-south-2": "runtime-fips.sagemaker.ap-south-2.amazonaws.com",
-            "ap-southeast-1": "runtime-fips.sagemaker.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "runtime-fips.sagemaker.ap-southeast-2.amazonaws.com",
-            "ap-southeast-3": "runtime-fips.sagemaker.ap-southeast-3.amazonaws.com",
-            "ap-southeast-4": "runtime-fips.sagemaker.ap-southeast-4.amazonaws.com",
-            "ap-southeast-5": "runtime-fips.sagemaker.ap-southeast-5.amazonaws.com",
-            "ap-southeast-6": "runtime-fips.sagemaker.ap-southeast-6.amazonaws.com",
-            "ap-southeast-7": "runtime-fips.sagemaker.ap-southeast-7.amazonaws.com",
-            "ca-central-1": "runtime-fips.sagemaker.ca-central-1.amazonaws.com",
-            "ca-west-1": "runtime-fips.sagemaker.ca-west-1.amazonaws.com",
-            "eu-central-1": "runtime-fips.sagemaker.eu-central-1.amazonaws.com",
-            "eu-central-2": "runtime-fips.sagemaker.eu-central-2.amazonaws.com",
-            "eu-north-1": "runtime-fips.sagemaker.eu-north-1.amazonaws.com",
-            "eu-south-1": "runtime-fips.sagemaker.eu-south-1.amazonaws.com",
-            "eu-south-2": "runtime-fips.sagemaker.eu-south-2.amazonaws.com",
-            "eu-west-1": "runtime-fips.sagemaker.eu-west-1.amazonaws.com",
-            "eu-west-2": "runtime-fips.sagemaker.eu-west-2.amazonaws.com",
-            "eu-west-3": "runtime-fips.sagemaker.eu-west-3.amazonaws.com",
-            "il-central-1": "runtime-fips.sagemaker.il-central-1.amazonaws.com",
-            "me-central-1": "runtime-fips.sagemaker.me-central-1.amazonaws.com",
-            "me-south-1": "runtime-fips.sagemaker.me-south-1.amazonaws.com",
-            "mx-central-1": "runtime-fips.sagemaker.mx-central-1.amazonaws.com",
-            "sa-east-1": "runtime-fips.sagemaker.sa-east-1.amazonaws.com",
-            "us-east-1": "runtime-fips.sagemaker.us-east-1.amazonaws.com",
-            "us-east-2": "runtime-fips.sagemaker.us-east-2.amazonaws.com",
-            "us-gov-east-1": "runtime.sagemaker.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "runtime.sagemaker.us-gov-west-1.amazonaws.com",
-            "us-west-1": "runtime-fips.sagemaker.us-west-1.amazonaws.com",
-            "us-west-2": "runtime-fips.sagemaker.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

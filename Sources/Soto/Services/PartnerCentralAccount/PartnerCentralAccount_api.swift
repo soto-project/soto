@@ -73,7 +73,7 @@ public struct PartnerCentralAccount: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "PartnerCentral Account"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

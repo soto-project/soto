@@ -73,7 +73,7 @@ public struct Rbin: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "rbin"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "rbin.af-south-1.api.aws",
@@ -148,68 +148,6 @@ public struct Rbin: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "rbin.af-south-1.api.aws",
-            "ap-east-1": "rbin.ap-east-1.api.aws",
-            "ap-northeast-1": "rbin.ap-northeast-1.api.aws",
-            "ap-northeast-2": "rbin.ap-northeast-2.api.aws",
-            "ap-northeast-3": "rbin.ap-northeast-3.api.aws",
-            "ap-south-1": "rbin.ap-south-1.api.aws",
-            "ap-south-2": "rbin.ap-south-2.api.aws",
-            "ap-southeast-1": "rbin.ap-southeast-1.api.aws",
-            "ap-southeast-2": "rbin.ap-southeast-2.api.aws",
-            "ap-southeast-3": "rbin.ap-southeast-3.api.aws",
-            "ap-southeast-4": "rbin.ap-southeast-4.api.aws",
-            "ap-southeast-5": "rbin.ap-southeast-5.api.aws",
-            "ca-central-1": "rbin.ca-central-1.api.aws",
-            "ca-west-1": "rbin.ca-west-1.api.aws",
-            "cn-north-1": "rbin.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "rbin.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "rbin.eu-central-1.api.aws",
-            "eu-central-2": "rbin.eu-central-2.api.aws",
-            "eu-north-1": "rbin.eu-north-1.api.aws",
-            "eu-south-1": "rbin.eu-south-1.api.aws",
-            "eu-south-2": "rbin.eu-south-2.api.aws",
-            "eu-west-1": "rbin.eu-west-1.api.aws",
-            "eu-west-2": "rbin.eu-west-2.api.aws",
-            "eu-west-3": "rbin.eu-west-3.api.aws",
-            "il-central-1": "rbin.il-central-1.api.aws",
-            "me-central-1": "rbin.me-central-1.api.aws",
-            "me-south-1": "rbin.me-south-1.api.aws",
-            "sa-east-1": "rbin.sa-east-1.api.aws",
-            "us-east-1": "rbin.us-east-1.api.aws",
-            "us-east-2": "rbin.us-east-2.api.aws",
-            "us-gov-east-1": "rbin.us-gov-east-1.api.aws",
-            "us-gov-west-1": "rbin.us-gov-west-1.api.aws",
-            "us-west-1": "rbin.us-west-1.api.aws",
-            "us-west-2": "rbin.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "rbin-fips.ca-central-1.api.aws",
-            "ca-west-1": "rbin-fips.ca-west-1.api.aws",
-            "us-east-1": "rbin-fips.us-east-1.api.aws",
-            "us-east-2": "rbin-fips.us-east-2.api.aws",
-            "us-gov-east-1": "rbin-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "rbin-fips.us-gov-west-1.api.aws",
-            "us-west-1": "rbin-fips.us-west-1.api.aws",
-            "us-west-2": "rbin-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "rbin-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "rbin-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "rbin-fips.us-east-1.amazonaws.com",
-            "us-east-2": "rbin-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "rbin-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "rbin-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "rbin-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "rbin-fips.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "rbin-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "rbin-fips.us-west-1.amazonaws.com",
-            "us-west-2": "rbin-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

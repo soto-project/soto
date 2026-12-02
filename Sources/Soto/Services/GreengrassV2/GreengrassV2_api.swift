@@ -73,7 +73,7 @@ public struct GreengrassV2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "GreengrassV2"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "dataplane-us-gov-east-1": "greengrass-ats.iot.us-gov-east-1.amazonaws.com",
                             "dataplane-us-gov-west-1": "greengrass-ats.iot.us-gov-west-1.amazonaws.com",
@@ -101,17 +101,6 @@ public struct GreengrassV2: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "greengrass-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "greengrass-fips.us-east-1.amazonaws.com",
-            "us-east-2": "greengrass-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "greengrass.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "greengrass.us-gov-west-1.amazonaws.com",
-            "us-west-2": "greengrass-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

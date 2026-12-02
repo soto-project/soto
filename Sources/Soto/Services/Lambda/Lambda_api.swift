@@ -73,7 +73,7 @@ public struct Lambda: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Lambda"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "lambda.af-south-1.api.aws",
@@ -135,55 +135,6 @@ public struct Lambda: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "lambda.af-south-1.api.aws",
-            "ap-east-1": "lambda.ap-east-1.api.aws",
-            "ap-northeast-1": "lambda.ap-northeast-1.api.aws",
-            "ap-northeast-2": "lambda.ap-northeast-2.api.aws",
-            "ap-northeast-3": "lambda.ap-northeast-3.api.aws",
-            "ap-south-1": "lambda.ap-south-1.api.aws",
-            "ap-south-2": "lambda.ap-south-2.api.aws",
-            "ap-southeast-1": "lambda.ap-southeast-1.api.aws",
-            "ap-southeast-2": "lambda.ap-southeast-2.api.aws",
-            "ap-southeast-3": "lambda.ap-southeast-3.api.aws",
-            "ap-southeast-4": "lambda.ap-southeast-4.api.aws",
-            "ap-southeast-5": "lambda.ap-southeast-5.api.aws",
-            "ap-southeast-7": "lambda.ap-southeast-7.api.aws",
-            "ca-central-1": "lambda.ca-central-1.api.aws",
-            "ca-west-1": "lambda.ca-west-1.api.aws",
-            "cn-north-1": "lambda.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "lambda.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "lambda.eu-central-1.api.aws",
-            "eu-central-2": "lambda.eu-central-2.api.aws",
-            "eu-north-1": "lambda.eu-north-1.api.aws",
-            "eu-south-1": "lambda.eu-south-1.api.aws",
-            "eu-south-2": "lambda.eu-south-2.api.aws",
-            "eu-west-1": "lambda.eu-west-1.api.aws",
-            "eu-west-2": "lambda.eu-west-2.api.aws",
-            "eu-west-3": "lambda.eu-west-3.api.aws",
-            "il-central-1": "lambda.il-central-1.api.aws",
-            "me-central-1": "lambda.me-central-1.api.aws",
-            "me-south-1": "lambda.me-south-1.api.aws",
-            "mx-central-1": "lambda.mx-central-1.api.aws",
-            "sa-east-1": "lambda.sa-east-1.api.aws",
-            "us-east-1": "lambda.us-east-1.api.aws",
-            "us-east-2": "lambda.us-east-2.api.aws",
-            "us-gov-east-1": "lambda.us-gov-east-1.api.aws",
-            "us-gov-west-1": "lambda.us-gov-west-1.api.aws",
-            "us-west-1": "lambda.us-west-1.api.aws",
-            "us-west-2": "lambda.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "us-east-1": "lambda-fips.us-east-1.amazonaws.com",
-            "us-east-2": "lambda-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "lambda-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "lambda-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "lambda-fips.us-west-1.amazonaws.com",
-            "us-west-2": "lambda-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

@@ -73,7 +73,7 @@ public struct IoTDataPlane: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "IoT Data Plane"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "cn-north-1": "data.ats.iot.cn-north-1.amazonaws.com.cn",
                         ],
@@ -101,18 +101,6 @@ public struct IoTDataPlane: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "data.iot-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "data.iot-fips.us-east-1.amazonaws.com",
-            "us-east-2": "data.iot-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "data.iot-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "data.iot-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "data.iot-fips.us-west-1.amazonaws.com",
-            "us-west-2": "data.iot-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

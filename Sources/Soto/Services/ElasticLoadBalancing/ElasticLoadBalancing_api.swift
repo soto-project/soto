@@ -74,7 +74,7 @@ public struct ElasticLoadBalancing: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Elastic Load Balancing"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "elasticloadbalancing-fips.us-east-1.amazonaws.com",
@@ -98,17 +98,6 @@ public struct ElasticLoadBalancing: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "elasticloadbalancing-fips.us-east-1.amazonaws.com",
-            "us-east-2": "elasticloadbalancing-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "elasticloadbalancing.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "elasticloadbalancing.us-gov-west-1.amazonaws.com",
-            "us-west-1": "elasticloadbalancing-fips.us-west-1.amazonaws.com",
-            "us-west-2": "elasticloadbalancing-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

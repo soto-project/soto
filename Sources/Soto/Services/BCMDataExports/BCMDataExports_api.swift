@@ -73,7 +73,7 @@ public struct BCMDataExports: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "BCM Data Exports"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

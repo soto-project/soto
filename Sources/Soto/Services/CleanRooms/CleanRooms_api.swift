@@ -73,7 +73,7 @@ public struct CleanRooms: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CleanRooms"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "ap-northeast-1": "cleanrooms.ap-northeast-1.api.aws",
@@ -112,32 +112,6 @@ public struct CleanRooms: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "ap-northeast-1": "cleanrooms.ap-northeast-1.api.aws",
-            "ap-northeast-2": "cleanrooms.ap-northeast-2.api.aws",
-            "ap-southeast-1": "cleanrooms.ap-southeast-1.api.aws",
-            "ap-southeast-2": "cleanrooms.ap-southeast-2.api.aws",
-            "eu-central-1": "cleanrooms.eu-central-1.api.aws",
-            "eu-north-1": "cleanrooms.eu-north-1.api.aws",
-            "eu-west-1": "cleanrooms.eu-west-1.api.aws",
-            "eu-west-2": "cleanrooms.eu-west-2.api.aws",
-            "us-east-1": "cleanrooms.us-east-1.api.aws",
-            "us-east-2": "cleanrooms.us-east-2.api.aws",
-            "us-west-2": "cleanrooms.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "us-east-1": "cleanrooms-fips.us-east-1.api.aws",
-            "us-east-2": "cleanrooms-fips.us-east-2.api.aws",
-            "us-west-2": "cleanrooms-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "us-east-1": "cleanrooms-fips.us-east-1.amazonaws.com",
-            "us-east-2": "cleanrooms-fips.us-east-2.amazonaws.com",
-            "us-west-2": "cleanrooms-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

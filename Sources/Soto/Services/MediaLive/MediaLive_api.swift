@@ -73,7 +73,7 @@ public struct MediaLive: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MediaLive"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "medialive-fips.us-east-1.amazonaws.com",
@@ -96,16 +96,6 @@ public struct MediaLive: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "medialive-fips.us-east-1.amazonaws.com",
-            "us-east-2": "medialive-fips.us-east-2.amazonaws.com",
-            "us-iso-east-1": "medialive-fips.us-iso-east-1.c2s.ic.gov",
-            "us-isob-east-1": "medialive-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-2": "medialive-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

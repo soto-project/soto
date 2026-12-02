@@ -73,7 +73,7 @@ public struct MemoryDB: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MemoryDB"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "fips": "memory-db-fips.us-west-1.amazonaws.com",
                         ],

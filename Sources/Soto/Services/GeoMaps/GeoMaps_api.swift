@@ -73,7 +73,22 @@ public struct GeoMaps: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Geo Maps"),
-                    .standard()
+                    .standard(
+                        partitionSpecialCases: [
+                            .aws: [
+                                .init(endpoint: .init("https://maps.geo.{region}.{dnsSuffix}")),
+                                .init(endpoint: .init("https://maps.geo-fips.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: true),
+                                .init(endpoint: .init("https://maps.geo-fips.{region}.{dnsSuffix}"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://maps.geo.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: false),
+                            ],
+                            .awsusgov: [
+                                .init(endpoint: .init("https://maps.geo.{region}.{dnsSuffix}")),
+                                .init(endpoint: .init("https://maps.geo-fips.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: true),
+                                .init(endpoint: .init("https://maps.geo-fips.{region}.{dnsSuffix}"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://maps.geo.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: false),
+                            ],
+                        ]
+                    )
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct CloudTrail: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CloudTrail"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "cloudtrail-fips.us-east-1.amazonaws.com",
@@ -100,20 +100,6 @@ public struct CloudTrail: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "cloudtrail-fips.us-east-1.amazonaws.com",
-            "us-east-2": "cloudtrail-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "cloudtrail.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "cloudtrail.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "cloudtrail-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "cloudtrail-fips.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "cloudtrail-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "cloudtrail-fips.us-west-1.amazonaws.com",
-            "us-west-2": "cloudtrail-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

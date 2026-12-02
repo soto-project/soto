@@ -73,7 +73,7 @@ public struct SageMaker: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SageMaker"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "af-south-1": "api-fips.sagemaker.af-south-1.amazonaws.com",
@@ -127,47 +127,6 @@ public struct SageMaker: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "api-fips.sagemaker.af-south-1.amazonaws.com",
-            "ap-east-1": "api-fips.sagemaker.ap-east-1.amazonaws.com",
-            "ap-east-2": "api-fips.sagemaker.ap-east-2.amazonaws.com",
-            "ap-northeast-1": "api-fips.sagemaker.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "api-fips.sagemaker.ap-northeast-2.amazonaws.com",
-            "ap-northeast-3": "api-fips.sagemaker.ap-northeast-3.amazonaws.com",
-            "ap-south-1": "api-fips.sagemaker.ap-south-1.amazonaws.com",
-            "ap-south-2": "api-fips.sagemaker.ap-south-2.amazonaws.com",
-            "ap-southeast-1": "api-fips.sagemaker.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "api-fips.sagemaker.ap-southeast-2.amazonaws.com",
-            "ap-southeast-3": "api-fips.sagemaker.ap-southeast-3.amazonaws.com",
-            "ap-southeast-4": "api-fips.sagemaker.ap-southeast-4.amazonaws.com",
-            "ap-southeast-5": "api-fips.sagemaker.ap-southeast-5.amazonaws.com",
-            "ap-southeast-6": "api-fips.sagemaker.ap-southeast-6.amazonaws.com",
-            "ap-southeast-7": "api-fips.sagemaker.ap-southeast-7.amazonaws.com",
-            "ca-central-1": "api-fips.sagemaker.ca-central-1.amazonaws.com",
-            "ca-west-1": "api-fips.sagemaker.ca-west-1.amazonaws.com",
-            "eu-central-1": "api-fips.sagemaker.eu-central-1.amazonaws.com",
-            "eu-central-2": "api-fips.sagemaker.eu-central-2.amazonaws.com",
-            "eu-north-1": "api-fips.sagemaker.eu-north-1.amazonaws.com",
-            "eu-south-1": "api-fips.sagemaker.eu-south-1.amazonaws.com",
-            "eu-south-2": "api-fips.sagemaker.eu-south-2.amazonaws.com",
-            "eu-west-1": "api-fips.sagemaker.eu-west-1.amazonaws.com",
-            "eu-west-2": "api-fips.sagemaker.eu-west-2.amazonaws.com",
-            "eu-west-3": "api-fips.sagemaker.eu-west-3.amazonaws.com",
-            "il-central-1": "api-fips.sagemaker.il-central-1.amazonaws.com",
-            "me-central-1": "api-fips.sagemaker.me-central-1.amazonaws.com",
-            "me-south-1": "api-fips.sagemaker.me-south-1.amazonaws.com",
-            "mx-central-1": "api-fips.sagemaker.mx-central-1.amazonaws.com",
-            "sa-east-1": "api-fips.sagemaker.sa-east-1.amazonaws.com",
-            "us-east-1": "api-fips.sagemaker.us-east-1.amazonaws.com",
-            "us-east-2": "api-fips.sagemaker.us-east-2.amazonaws.com",
-            "us-gov-east-1": "api-fips.sagemaker.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "api-fips.sagemaker.us-gov-west-1.amazonaws.com",
-            "us-west-1": "api-fips.sagemaker.us-west-1.amazonaws.com",
-            "us-west-2": "api-fips.sagemaker.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

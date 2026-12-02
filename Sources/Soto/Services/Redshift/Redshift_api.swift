@@ -73,7 +73,7 @@ public struct Redshift: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Redshift"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "us-gov-east-1": "redshift.us-gov-east-1.amazonaws.com",
                             "us-gov-west-1": "redshift.us-gov-west-1.amazonaws.com",
@@ -104,17 +104,6 @@ public struct Redshift: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "redshift-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "redshift-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "redshift-fips.us-east-1.amazonaws.com",
-            "us-east-2": "redshift-fips.us-east-2.amazonaws.com",
-            "us-west-1": "redshift-fips.us-west-1.amazonaws.com",
-            "us-west-2": "redshift-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

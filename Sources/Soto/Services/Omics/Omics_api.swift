@@ -73,7 +73,7 @@ public struct Omics: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Omics"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "ap-southeast-1": "omics.ap-southeast-1.amazonaws.com",
                             "eu-central-1": "omics.eu-central-1.amazonaws.com",
@@ -102,13 +102,6 @@ public struct Omics: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "omics-fips.us-east-1.amazonaws.com",
-            "us-west-2": "omics-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

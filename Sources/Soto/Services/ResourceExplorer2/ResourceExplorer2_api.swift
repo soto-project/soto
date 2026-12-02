@@ -73,7 +73,7 @@ public struct ResourceExplorer2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Resource Explorer 2"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack, .fips]: .init(endpoints: [
                                 "ca-central-1": "resource-explorer-2-fips.ca-central-1.api.aws",
@@ -105,25 +105,6 @@ public struct ResourceExplorer2: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "resource-explorer-2-fips.ca-central-1.api.aws",
-            "ca-west-1": "resource-explorer-2-fips.ca-west-1.api.aws",
-            "us-east-1": "resource-explorer-2-fips.us-east-1.api.aws",
-            "us-east-2": "resource-explorer-2-fips.us-east-2.api.aws",
-            "us-west-1": "resource-explorer-2-fips.us-west-1.api.aws",
-            "us-west-2": "resource-explorer-2-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "resource-explorer-2-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "resource-explorer-2-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "resource-explorer-2-fips.us-east-1.amazonaws.com",
-            "us-east-2": "resource-explorer-2-fips.us-east-2.amazonaws.com",
-            "us-west-1": "resource-explorer-2-fips.us-west-1.amazonaws.com",
-            "us-west-2": "resource-explorer-2-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

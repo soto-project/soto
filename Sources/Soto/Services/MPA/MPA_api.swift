@@ -73,7 +73,7 @@ public struct MPA: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MPA"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

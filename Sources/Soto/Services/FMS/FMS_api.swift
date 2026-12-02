@@ -73,7 +73,7 @@ public struct FMS: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "FMS"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "af-south-1": "fms-fips.af-south-1.amazonaws.com",
@@ -113,33 +113,6 @@ public struct FMS: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "fms-fips.af-south-1.amazonaws.com",
-            "ap-east-1": "fms-fips.ap-east-1.amazonaws.com",
-            "ap-northeast-1": "fms-fips.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "fms-fips.ap-northeast-2.amazonaws.com",
-            "ap-south-1": "fms-fips.ap-south-1.amazonaws.com",
-            "ap-southeast-1": "fms-fips.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "fms-fips.ap-southeast-2.amazonaws.com",
-            "ca-central-1": "fms-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "fms-fips.ca-west-1.amazonaws.com",
-            "eu-central-1": "fms-fips.eu-central-1.amazonaws.com",
-            "eu-south-1": "fms-fips.eu-south-1.amazonaws.com",
-            "eu-west-1": "fms-fips.eu-west-1.amazonaws.com",
-            "eu-west-2": "fms-fips.eu-west-2.amazonaws.com",
-            "eu-west-3": "fms-fips.eu-west-3.amazonaws.com",
-            "me-south-1": "fms-fips.me-south-1.amazonaws.com",
-            "sa-east-1": "fms-fips.sa-east-1.amazonaws.com",
-            "us-east-1": "fms-fips.us-east-1.amazonaws.com",
-            "us-east-2": "fms-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "fms-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "fms-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "fms-fips.us-west-1.amazonaws.com",
-            "us-west-2": "fms-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

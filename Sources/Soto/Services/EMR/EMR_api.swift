@@ -73,7 +73,7 @@ public struct EMR: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "EMR"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "cn-north-1": "elasticmapreduce.cn-north-1.api.amazonwebservices.com.cn",
@@ -109,29 +109,6 @@ public struct EMR: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "cn-north-1": "elasticmapreduce.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "elasticmapreduce.cn-northwest-1.api.amazonwebservices.com.cn",
-            "us-east-2": "elasticmapreduce.us-east-2.api.aws",
-            "us-gov-east-1": "elasticmapreduce.us-gov-east-1.api.aws",
-            "us-gov-west-1": "elasticmapreduce.us-gov-west-1.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "elasticmapreduce-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "elasticmapreduce-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "elasticmapreduce-fips.us-east-1.amazonaws.com",
-            "us-east-2": "elasticmapreduce-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "elasticmapreduce.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "elasticmapreduce.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "elasticmapreduce.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "elasticmapreduce.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "elasticmapreduce.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "elasticmapreduce-fips.us-west-1.amazonaws.com",
-            "us-west-2": "elasticmapreduce-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

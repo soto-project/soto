@@ -73,7 +73,7 @@ public struct EKSAuth: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "EKS Auth"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "eks-auth.af-south-1.api.aws",
                             "ap-east-1": "eks-auth.ap-east-1.api.aws",
@@ -167,49 +167,6 @@ public struct EKSAuth: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "eks-auth-fips.af-south-1.api.aws",
-            "ap-east-1": "eks-auth-fips.ap-east-1.api.aws",
-            "ap-east-2": "eks-auth-fips.ap-east-2.api.aws",
-            "ap-northeast-1": "eks-auth-fips.ap-northeast-1.api.aws",
-            "ap-northeast-2": "eks-auth-fips.ap-northeast-2.api.aws",
-            "ap-northeast-3": "eks-auth-fips.ap-northeast-3.api.aws",
-            "ap-south-1": "eks-auth-fips.ap-south-1.api.aws",
-            "ap-south-2": "eks-auth-fips.ap-south-2.api.aws",
-            "ap-southeast-1": "eks-auth-fips.ap-southeast-1.api.aws",
-            "ap-southeast-2": "eks-auth-fips.ap-southeast-2.api.aws",
-            "ap-southeast-3": "eks-auth-fips.ap-southeast-3.api.aws",
-            "ap-southeast-4": "eks-auth-fips.ap-southeast-4.api.aws",
-            "ap-southeast-5": "eks-auth-fips.ap-southeast-5.api.aws",
-            "ap-southeast-6": "eks-auth-fips.ap-southeast-6.api.aws",
-            "ap-southeast-7": "eks-auth-fips.ap-southeast-7.api.aws",
-            "ca-central-1": "eks-auth-fips.ca-central-1.api.aws",
-            "ca-west-1": "eks-auth-fips.ca-west-1.api.aws",
-            "cn-north-1": "eks-auth-fips.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "eks-auth-fips.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "eks-auth-fips.eu-central-1.api.aws",
-            "eu-central-2": "eks-auth-fips.eu-central-2.api.aws",
-            "eu-north-1": "eks-auth-fips.eu-north-1.api.aws",
-            "eu-south-1": "eks-auth-fips.eu-south-1.api.aws",
-            "eu-south-2": "eks-auth-fips.eu-south-2.api.aws",
-            "eu-west-1": "eks-auth-fips.eu-west-1.api.aws",
-            "eu-west-2": "eks-auth-fips.eu-west-2.api.aws",
-            "eu-west-3": "eks-auth-fips.eu-west-3.api.aws",
-            "il-central-1": "eks-auth-fips.il-central-1.api.aws",
-            "me-central-1": "eks-auth-fips.me-central-1.api.aws",
-            "me-south-1": "eks-auth-fips.me-south-1.api.aws",
-            "mx-central-1": "eks-auth-fips.mx-central-1.api.aws",
-            "sa-east-1": "eks-auth-fips.sa-east-1.api.aws",
-            "us-east-1": "eks-auth-fips.us-east-1.api.aws",
-            "us-east-2": "eks-auth-fips.us-east-2.api.aws",
-            "us-gov-east-1": "eks-auth-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "eks-auth-fips.us-gov-west-1.api.aws",
-            "us-west-1": "eks-auth-fips.us-west-1.api.aws",
-            "us-west-2": "eks-auth-fips.us-west-2.api.aws"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

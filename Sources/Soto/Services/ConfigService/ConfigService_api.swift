@@ -91,7 +91,7 @@ public struct ConfigService: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Config Service"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "config-fips.us-east-1.amazonaws.com",
@@ -118,20 +118,6 @@ public struct ConfigService: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "config-fips.us-east-1.amazonaws.com",
-            "us-east-2": "config-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "config.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "config.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "config-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "config-fips.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "config-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "config-fips.us-west-1.amazonaws.com",
-            "us-west-2": "config-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

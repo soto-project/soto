@@ -73,7 +73,7 @@ public struct KendraRanking: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Kendra Ranking"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "kendra-ranking.af-south-1.api.aws",
                             "ap-east-1": "kendra-ranking.ap-east-1.api.aws",
@@ -163,47 +163,6 @@ public struct KendraRanking: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "kendra-ranking-fips.af-south-1.api.aws",
-            "ap-east-1": "kendra-ranking-fips.ap-east-1.api.aws",
-            "ap-east-2": "kendra-ranking-fips.ap-east-2.api.aws",
-            "ap-northeast-1": "kendra-ranking-fips.ap-northeast-1.api.aws",
-            "ap-northeast-2": "kendra-ranking-fips.ap-northeast-2.api.aws",
-            "ap-northeast-3": "kendra-ranking-fips.ap-northeast-3.api.aws",
-            "ap-south-1": "kendra-ranking-fips.ap-south-1.api.aws",
-            "ap-south-2": "kendra-ranking-fips.ap-south-2.api.aws",
-            "ap-southeast-1": "kendra-ranking-fips.ap-southeast-1.api.aws",
-            "ap-southeast-2": "kendra-ranking-fips.ap-southeast-2.api.aws",
-            "ap-southeast-3": "kendra-ranking-fips.ap-southeast-3.api.aws",
-            "ap-southeast-4": "kendra-ranking-fips.ap-southeast-4.api.aws",
-            "ap-southeast-5": "kendra-ranking-fips.ap-southeast-5.api.aws",
-            "ap-southeast-6": "kendra-ranking-fips.ap-southeast-6.api.aws",
-            "ap-southeast-7": "kendra-ranking-fips.ap-southeast-7.api.aws",
-            "ca-central-1": "kendra-ranking-fips.ca-central-1.api.aws",
-            "ca-west-1": "kendra-ranking-fips.ca-west-1.api.aws",
-            "cn-north-1": "kendra-ranking-fips.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "kendra-ranking-fips.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-2": "kendra-ranking-fips.eu-central-2.api.aws",
-            "eu-north-1": "kendra-ranking-fips.eu-north-1.api.aws",
-            "eu-south-1": "kendra-ranking-fips.eu-south-1.api.aws",
-            "eu-south-2": "kendra-ranking-fips.eu-south-2.api.aws",
-            "eu-west-1": "kendra-ranking-fips.eu-west-1.api.aws",
-            "eu-west-3": "kendra-ranking-fips.eu-west-3.api.aws",
-            "il-central-1": "kendra-ranking-fips.il-central-1.api.aws",
-            "me-central-1": "kendra-ranking-fips.me-central-1.api.aws",
-            "me-south-1": "kendra-ranking-fips.me-south-1.api.aws",
-            "mx-central-1": "kendra-ranking-fips.mx-central-1.api.aws",
-            "sa-east-1": "kendra-ranking-fips.sa-east-1.api.aws",
-            "us-east-1": "kendra-ranking-fips.us-east-1.api.aws",
-            "us-east-2": "kendra-ranking-fips.us-east-2.api.aws",
-            "us-gov-east-1": "kendra-ranking-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "kendra-ranking-fips.us-gov-west-1.api.aws",
-            "us-west-1": "kendra-ranking-fips.us-west-1.api.aws",
-            "us-west-2": "kendra-ranking-fips.us-west-2.api.aws"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

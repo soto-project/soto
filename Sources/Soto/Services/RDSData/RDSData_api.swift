@@ -73,7 +73,7 @@ public struct RDSData: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "RDS Data"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "rds-data-fips.us-east-1.amazonaws.com",
@@ -95,15 +95,6 @@ public struct RDSData: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "rds-data-fips.us-east-1.amazonaws.com",
-            "us-east-2": "rds-data-fips.us-east-2.amazonaws.com",
-            "us-west-1": "rds-data-fips.us-west-1.amazonaws.com",
-            "us-west-2": "rds-data-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

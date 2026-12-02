@@ -73,7 +73,7 @@ public struct S3Files: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "S3Files"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

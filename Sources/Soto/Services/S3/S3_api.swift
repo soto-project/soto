@@ -71,7 +71,7 @@ public struct S3: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "S3"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "s3.af-south-1.amazonaws.com",
                             "ap-east-1": "s3.ap-east-1.amazonaws.com",
@@ -228,7 +228,7 @@ public struct S3: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "S3"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "s3.af-south-1.amazonaws.com",
                             "ap-east-1": "s3.ap-east-1.amazonaws.com",
@@ -353,76 +353,6 @@ public struct S3: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "s3.dualstack.af-south-1.amazonaws.com",
-            "ap-east-1": "s3.dualstack.ap-east-1.amazonaws.com",
-            "ap-east-2": "s3.dualstack.ap-east-2.amazonaws.com",
-            "ap-northeast-1": "s3.dualstack.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "s3.dualstack.ap-northeast-2.amazonaws.com",
-            "ap-northeast-3": "s3.dualstack.ap-northeast-3.amazonaws.com",
-            "ap-south-1": "s3.dualstack.ap-south-1.amazonaws.com",
-            "ap-south-2": "s3.dualstack.ap-south-2.amazonaws.com",
-            "ap-southeast-1": "s3.dualstack.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "s3.dualstack.ap-southeast-2.amazonaws.com",
-            "ap-southeast-3": "s3.dualstack.ap-southeast-3.amazonaws.com",
-            "ap-southeast-4": "s3.dualstack.ap-southeast-4.amazonaws.com",
-            "ap-southeast-5": "s3.dualstack.ap-southeast-5.amazonaws.com",
-            "ap-southeast-6": "s3.dualstack.ap-southeast-6.amazonaws.com",
-            "ap-southeast-7": "s3.dualstack.ap-southeast-7.amazonaws.com",
-            "aws-global": "s3.dualstack.aws-global.amazonaws.com",
-            "ca-central-1": "s3.dualstack.ca-central-1.amazonaws.com",
-            "ca-west-1": "s3.dualstack.ca-west-1.amazonaws.com",
-            "cn-north-1": "s3.dualstack.cn-north-1.amazonaws.com.cn",
-            "cn-northwest-1": "s3.dualstack.cn-northwest-1.amazonaws.com.cn",
-            "eu-central-1": "s3.dualstack.eu-central-1.amazonaws.com",
-            "eu-central-2": "s3.dualstack.eu-central-2.amazonaws.com",
-            "eu-north-1": "s3.dualstack.eu-north-1.amazonaws.com",
-            "eu-south-1": "s3.dualstack.eu-south-1.amazonaws.com",
-            "eu-south-2": "s3.dualstack.eu-south-2.amazonaws.com",
-            "eu-west-1": "s3.dualstack.eu-west-1.amazonaws.com",
-            "eu-west-2": "s3.dualstack.eu-west-2.amazonaws.com",
-            "eu-west-3": "s3.dualstack.eu-west-3.amazonaws.com",
-            "il-central-1": "s3.dualstack.il-central-1.amazonaws.com",
-            "me-central-1": "s3.dualstack.me-central-1.amazonaws.com",
-            "me-south-1": "s3.dualstack.me-south-1.amazonaws.com",
-            "mx-central-1": "s3.dualstack.mx-central-1.amazonaws.com",
-            "s3-external-1": "s3.dualstack.s3-external-1.amazonaws.com",
-            "sa-east-1": "s3.dualstack.sa-east-1.amazonaws.com",
-            "us-east-1": "s3.dualstack.us-east-1.amazonaws.com",
-            "us-east-2": "s3.dualstack.us-east-2.amazonaws.com",
-            "us-gov-east-1": "s3.dualstack.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "s3.dualstack.us-gov-west-1.amazonaws.com",
-            "us-west-1": "s3.dualstack.us-west-1.amazonaws.com",
-            "us-west-2": "s3.dualstack.us-west-2.amazonaws.com"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ap-east-2": "s3-fips.dualstack.ap-east-2.amazonaws.com",
-            "ap-southeast-6": "s3-fips.dualstack.ap-southeast-6.amazonaws.com",
-            "aws-global": "s3-fips.dualstack.aws-global.amazonaws.com",
-            "ca-central-1": "s3-fips.dualstack.ca-central-1.amazonaws.com",
-            "ca-west-1": "s3-fips.dualstack.ca-west-1.amazonaws.com",
-            "s3-external-1": "s3-fips.dualstack.s3-external-1.amazonaws.com",
-            "us-east-1": "s3-fips.dualstack.us-east-1.amazonaws.com",
-            "us-east-2": "s3-fips.dualstack.us-east-2.amazonaws.com",
-            "us-west-1": "s3-fips.dualstack.us-west-1.amazonaws.com",
-            "us-west-2": "s3-fips.dualstack.us-west-2.amazonaws.com"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "s3-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "s3-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "s3-fips.us-east-1.amazonaws.com",
-            "us-east-2": "s3-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "s3-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "s3-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "s3-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "s3-fips.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "s3-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "s3-fips.us-west-1.amazonaws.com",
-            "us-west-2": "s3-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

@@ -73,7 +73,7 @@ public struct Comprehend: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Comprehend"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "ap-northeast-1": "comprehend.ap-northeast-1.api.aws",
@@ -119,39 +119,6 @@ public struct Comprehend: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "ap-northeast-1": "comprehend.ap-northeast-1.api.aws",
-            "ap-northeast-2": "comprehend.ap-northeast-2.api.aws",
-            "ap-south-1": "comprehend.ap-south-1.api.aws",
-            "ap-southeast-1": "comprehend.ap-southeast-1.api.aws",
-            "ap-southeast-2": "comprehend.ap-southeast-2.api.aws",
-            "ca-central-1": "comprehend.ca-central-1.api.aws",
-            "eu-central-1": "comprehend.eu-central-1.api.aws",
-            "eu-west-1": "comprehend.eu-west-1.api.aws",
-            "eu-west-2": "comprehend.eu-west-2.api.aws",
-            "us-east-1": "comprehend.us-east-1.api.aws",
-            "us-east-2": "comprehend.us-east-2.api.aws",
-            "us-gov-west-1": "comprehend.us-gov-west-1.api.aws",
-            "us-west-2": "comprehend.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "comprehend-fips.ca-central-1.api.aws",
-            "us-east-1": "comprehend-fips.us-east-1.api.aws",
-            "us-east-2": "comprehend-fips.us-east-2.api.aws",
-            "us-gov-west-1": "comprehend-fips.us-gov-west-1.api.aws",
-            "us-west-2": "comprehend-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "comprehend-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "comprehend-fips.us-east-1.amazonaws.com",
-            "us-east-2": "comprehend-fips.us-east-2.amazonaws.com",
-            "us-gov-west-1": "comprehend-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "comprehend-fips.us-iso-east-1.c2s.ic.gov",
-            "us-west-2": "comprehend-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

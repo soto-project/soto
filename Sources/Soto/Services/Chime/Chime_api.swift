@@ -73,7 +73,7 @@ public struct Chime: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Chime"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "chime.us-east-1.amazonaws.com",
                         ],
@@ -92,10 +92,6 @@ public struct Chime: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1)
-    ]}
 
 
     /// Internal initializer

@@ -74,7 +74,7 @@ public struct IoTWireless: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "IoT Wireless"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "ap-northeast-1": "api.iotwireless.ap-northeast-1.amazonaws.com",
                             "ap-southeast-2": "api.iotwireless.ap-southeast-2.amazonaws.com",

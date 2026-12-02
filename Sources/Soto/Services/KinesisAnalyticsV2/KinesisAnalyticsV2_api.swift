@@ -73,7 +73,7 @@ public struct KinesisAnalyticsV2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Kinesis Analytics V2"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "kinesisanalytics-fips.ca-central-1.amazonaws.com",
@@ -99,19 +99,6 @@ public struct KinesisAnalyticsV2: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "kinesisanalytics-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "kinesisanalytics-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "kinesisanalytics-fips.us-east-1.amazonaws.com",
-            "us-east-2": "kinesisanalytics-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "kinesisanalytics-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "kinesisanalytics-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "kinesisanalytics-fips.us-west-1.amazonaws.com",
-            "us-west-2": "kinesisanalytics-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

@@ -74,7 +74,7 @@ public struct AutoScalingPlans: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Auto Scaling Plans"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-gov-east-1": "autoscaling-plans.us-gov-east-1.amazonaws.com",
@@ -94,13 +94,6 @@ public struct AutoScalingPlans: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-gov-east-1": "autoscaling-plans.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "autoscaling-plans.us-gov-west-1.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

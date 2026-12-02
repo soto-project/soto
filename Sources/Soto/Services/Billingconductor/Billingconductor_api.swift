@@ -73,7 +73,7 @@ public struct Billingconductor: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "billingconductor"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "billingconductor.us-east-1.amazonaws.com",
                         ],
@@ -92,10 +92,6 @@ public struct Billingconductor: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1)
-    ]}
 
 
     /// Internal initializer

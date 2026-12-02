@@ -73,7 +73,7 @@ public struct SSOOIDC: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SSO OIDC"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "oidc.af-south-1.amazonaws.com",
                             "ap-east-1": "oidc.ap-east-1.amazonaws.com",

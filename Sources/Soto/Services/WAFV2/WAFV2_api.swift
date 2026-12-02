@@ -73,7 +73,7 @@ public struct WAFV2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "WAFV2"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "wafv2.af-south-1.amazonaws.com",
                             "ap-east-1": "wafv2.ap-east-1.amazonaws.com",
@@ -165,47 +165,6 @@ public struct WAFV2: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "wafv2-fips.af-south-1.amazonaws.com",
-            "ap-east-1": "wafv2-fips.ap-east-1.amazonaws.com",
-            "ap-northeast-1": "wafv2-fips.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "wafv2-fips.ap-northeast-2.amazonaws.com",
-            "ap-northeast-3": "wafv2-fips.ap-northeast-3.amazonaws.com",
-            "ap-south-1": "wafv2-fips.ap-south-1.amazonaws.com",
-            "ap-south-2": "wafv2-fips.ap-south-2.amazonaws.com",
-            "ap-southeast-1": "wafv2-fips.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "wafv2-fips.ap-southeast-2.amazonaws.com",
-            "ap-southeast-3": "wafv2-fips.ap-southeast-3.amazonaws.com",
-            "ap-southeast-4": "wafv2-fips.ap-southeast-4.amazonaws.com",
-            "ap-southeast-5": "wafv2-fips.ap-southeast-5.amazonaws.com",
-            "ap-southeast-7": "wafv2-fips.ap-southeast-7.amazonaws.com",
-            "ca-central-1": "wafv2-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "wafv2-fips.ca-west-1.amazonaws.com",
-            "cn-north-1": "wafv2-fips.cn-north-1.amazonaws.com.cn",
-            "cn-northwest-1": "wafv2-fips.cn-northwest-1.amazonaws.com.cn",
-            "eu-central-1": "wafv2-fips.eu-central-1.amazonaws.com",
-            "eu-central-2": "wafv2-fips.eu-central-2.amazonaws.com",
-            "eu-north-1": "wafv2-fips.eu-north-1.amazonaws.com",
-            "eu-south-1": "wafv2-fips.eu-south-1.amazonaws.com",
-            "eu-south-2": "wafv2-fips.eu-south-2.amazonaws.com",
-            "eu-west-1": "wafv2-fips.eu-west-1.amazonaws.com",
-            "eu-west-2": "wafv2-fips.eu-west-2.amazonaws.com",
-            "eu-west-3": "wafv2-fips.eu-west-3.amazonaws.com",
-            "il-central-1": "wafv2-fips.il-central-1.amazonaws.com",
-            "me-central-1": "wafv2-fips.me-central-1.amazonaws.com",
-            "me-south-1": "wafv2-fips.me-south-1.amazonaws.com",
-            "mx-central-1": "wafv2-fips.mx-central-1.amazonaws.com",
-            "sa-east-1": "wafv2-fips.sa-east-1.amazonaws.com",
-            "us-east-1": "wafv2-fips.us-east-1.amazonaws.com",
-            "us-east-2": "wafv2-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "wafv2-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "wafv2-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "wafv2-fips.us-west-1.amazonaws.com",
-            "us-west-2": "wafv2-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

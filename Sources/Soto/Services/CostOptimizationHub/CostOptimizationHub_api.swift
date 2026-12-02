@@ -73,7 +73,7 @@ public struct CostOptimizationHub: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Cost Optimization Hub"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "eu-isoe-west-1": "cost-optimization-hub.eu-isoe-west-1.cloud.adc-e.uk",
                             "us-east-1": "cost-optimization-hub.us-east-1.amazonaws.com",

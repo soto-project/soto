@@ -73,7 +73,7 @@ public struct DynamoDBStreams: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "DynamoDB Streams"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "local": "localhost:8000",
                         ],
@@ -96,13 +96,6 @@ public struct DynamoDBStreams: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-gov-east-1": "streams.dynamodb.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "streams.dynamodb.us-gov-west-1.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

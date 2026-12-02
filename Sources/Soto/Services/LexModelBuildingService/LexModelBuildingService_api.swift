@@ -73,7 +73,7 @@ public struct LexModelBuildingService: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Lex Model Building Service"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ap-northeast-1": "models-fips.lex.ap-northeast-1.amazonaws.com",
@@ -100,20 +100,6 @@ public struct LexModelBuildingService: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ap-northeast-1": "models-fips.lex.ap-northeast-1.amazonaws.com",
-            "ap-southeast-1": "models-fips.lex.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "models-fips.lex.ap-southeast-2.amazonaws.com",
-            "eu-central-1": "models-fips.lex.eu-central-1.amazonaws.com",
-            "eu-west-1": "models-fips.lex.eu-west-1.amazonaws.com",
-            "eu-west-2": "models-fips.lex.eu-west-2.amazonaws.com",
-            "us-east-1": "models-fips.lex.us-east-1.amazonaws.com",
-            "us-gov-west-1": "models-fips.lex.us-gov-west-1.amazonaws.com",
-            "us-west-2": "models-fips.lex.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

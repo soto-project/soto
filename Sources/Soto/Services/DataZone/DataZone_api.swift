@@ -73,7 +73,7 @@ public struct DataZone: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "DataZone"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "ap-northeast-1": "datazone.ap-northeast-1.api.aws",
                             "ap-northeast-2": "datazone.ap-northeast-2.api.aws",
@@ -163,49 +163,6 @@ public struct DataZone: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "datazone-fips.af-south-1.api.aws",
-            "ap-east-1": "datazone-fips.ap-east-1.api.aws",
-            "ap-east-2": "datazone-fips.ap-east-2.api.aws",
-            "ap-northeast-1": "datazone-fips.ap-northeast-1.api.aws",
-            "ap-northeast-2": "datazone-fips.ap-northeast-2.api.aws",
-            "ap-northeast-3": "datazone-fips.ap-northeast-3.api.aws",
-            "ap-south-1": "datazone-fips.ap-south-1.api.aws",
-            "ap-south-2": "datazone-fips.ap-south-2.api.aws",
-            "ap-southeast-1": "datazone-fips.ap-southeast-1.api.aws",
-            "ap-southeast-2": "datazone-fips.ap-southeast-2.api.aws",
-            "ap-southeast-3": "datazone-fips.ap-southeast-3.api.aws",
-            "ap-southeast-4": "datazone-fips.ap-southeast-4.api.aws",
-            "ap-southeast-5": "datazone-fips.ap-southeast-5.api.aws",
-            "ap-southeast-6": "datazone-fips.ap-southeast-6.api.aws",
-            "ap-southeast-7": "datazone-fips.ap-southeast-7.api.aws",
-            "ca-central-1": "datazone-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "datazone-fips.ca-west-1.api.aws",
-            "cn-north-1": "datazone-fips.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "datazone-fips.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "datazone-fips.eu-central-1.api.aws",
-            "eu-central-2": "datazone-fips.eu-central-2.api.aws",
-            "eu-north-1": "datazone-fips.eu-north-1.api.aws",
-            "eu-south-1": "datazone-fips.eu-south-1.api.aws",
-            "eu-south-2": "datazone-fips.eu-south-2.api.aws",
-            "eu-west-1": "datazone-fips.eu-west-1.api.aws",
-            "eu-west-2": "datazone-fips.eu-west-2.api.aws",
-            "eu-west-3": "datazone-fips.eu-west-3.api.aws",
-            "il-central-1": "datazone-fips.il-central-1.api.aws",
-            "me-central-1": "datazone-fips.me-central-1.api.aws",
-            "me-south-1": "datazone-fips.me-south-1.api.aws",
-            "mx-central-1": "datazone-fips.mx-central-1.api.aws",
-            "sa-east-1": "datazone-fips.sa-east-1.api.aws",
-            "us-east-1": "datazone-fips.us-east-1.amazonaws.com",
-            "us-east-2": "datazone-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "datazone-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "datazone-fips.us-gov-west-1.api.aws",
-            "us-west-1": "datazone-fips.us-west-1.api.aws",
-            "us-west-2": "datazone-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

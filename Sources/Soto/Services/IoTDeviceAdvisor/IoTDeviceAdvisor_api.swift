@@ -73,7 +73,7 @@ public struct IoTDeviceAdvisor: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "IotDeviceAdvisor"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "ap-northeast-1": "api.iotdeviceadvisor.ap-northeast-1.amazonaws.com",
                             "eu-west-1": "api.iotdeviceadvisor.eu-west-1.amazonaws.com",

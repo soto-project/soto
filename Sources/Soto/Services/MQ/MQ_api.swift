@@ -73,7 +73,7 @@ public struct MQ: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "mq"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "mq-fips.us-east-1.amazonaws.com",
@@ -97,17 +97,6 @@ public struct MQ: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "mq-fips.us-east-1.amazonaws.com",
-            "us-east-2": "mq-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "mq-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "mq-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "mq-fips.us-west-1.amazonaws.com",
-            "us-west-2": "mq-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

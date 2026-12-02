@@ -73,7 +73,7 @@ public struct ECR: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ECR"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "api.ecr.af-south-1.amazonaws.com",
                             "ap-east-1": "api.ecr.ap-east-1.amazonaws.com",
@@ -189,65 +189,6 @@ public struct ECR: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "ecr.af-south-1.api.aws",
-            "ap-east-1": "ecr.ap-east-1.api.aws",
-            "ap-northeast-1": "ecr.ap-northeast-1.api.aws",
-            "ap-northeast-2": "ecr.ap-northeast-2.api.aws",
-            "ap-northeast-3": "ecr.ap-northeast-3.api.aws",
-            "ap-south-1": "ecr.ap-south-1.api.aws",
-            "ap-south-2": "ecr.ap-south-2.api.aws",
-            "ap-southeast-1": "ecr.ap-southeast-1.api.aws",
-            "ap-southeast-2": "ecr.ap-southeast-2.api.aws",
-            "ap-southeast-3": "ecr.ap-southeast-3.api.aws",
-            "ap-southeast-4": "ecr.ap-southeast-4.api.aws",
-            "ap-southeast-5": "ecr.ap-southeast-5.api.aws",
-            "ap-southeast-7": "ecr.ap-southeast-7.api.aws",
-            "ca-central-1": "ecr.ca-central-1.api.aws",
-            "ca-west-1": "ecr.ca-west-1.api.aws",
-            "cn-north-1": "ecr.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "ecr.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "ecr.eu-central-1.api.aws",
-            "eu-central-2": "ecr.eu-central-2.api.aws",
-            "eu-north-1": "ecr.eu-north-1.api.aws",
-            "eu-south-1": "ecr.eu-south-1.api.aws",
-            "eu-south-2": "ecr.eu-south-2.api.aws",
-            "eu-west-1": "ecr.eu-west-1.api.aws",
-            "eu-west-2": "ecr.eu-west-2.api.aws",
-            "eu-west-3": "ecr.eu-west-3.api.aws",
-            "il-central-1": "ecr.il-central-1.api.aws",
-            "me-central-1": "ecr.me-central-1.api.aws",
-            "me-south-1": "ecr.me-south-1.api.aws",
-            "mx-central-1": "ecr.mx-central-1.api.aws",
-            "sa-east-1": "ecr.sa-east-1.api.aws",
-            "us-east-1": "ecr.us-east-1.api.aws",
-            "us-east-2": "ecr.us-east-2.api.aws",
-            "us-gov-east-1": "ecr.us-gov-east-1.api.aws",
-            "us-gov-west-1": "ecr.us-gov-west-1.api.aws",
-            "us-west-1": "ecr.us-west-1.api.aws",
-            "us-west-2": "ecr.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "us-east-1": "ecr-fips.us-east-1.api.aws",
-            "us-east-2": "ecr-fips.us-east-2.api.aws",
-            "us-gov-east-1": "ecr-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "ecr-fips.us-gov-west-1.api.aws",
-            "us-west-1": "ecr-fips.us-west-1.api.aws",
-            "us-west-2": "ecr-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ap-east-2": "ecr-fips.ap-east-2.amazonaws.com",
-            "ap-southeast-6": "ecr-fips.ap-southeast-6.amazonaws.com",
-            "us-east-1": "ecr-fips.us-east-1.amazonaws.com",
-            "us-east-2": "ecr-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "ecr-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "ecr-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "ecr-fips.us-west-1.amazonaws.com",
-            "us-west-2": "ecr-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

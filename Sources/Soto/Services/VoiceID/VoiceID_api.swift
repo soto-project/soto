@@ -73,7 +73,7 @@ public struct VoiceID: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Voice ID"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "voiceid-fips.ca-central-1.amazonaws.com",
@@ -94,14 +94,6 @@ public struct VoiceID: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "voiceid-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "voiceid-fips.us-east-1.amazonaws.com",
-            "us-west-2": "voiceid-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

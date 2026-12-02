@@ -73,7 +73,7 @@ public struct SavingsPlans: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "savingsplans"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "savingsplans.amazonaws.com",
                             "aws-iso-e-global": "savingsplans.cloud.adc-e.uk",

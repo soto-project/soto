@@ -73,7 +73,7 @@ public struct CodeCatalyst: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CodeCatalyst"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "codecatalyst.global.api.aws",
                         ],

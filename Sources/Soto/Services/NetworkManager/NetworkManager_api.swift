@@ -73,7 +73,7 @@ public struct NetworkManager: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "NetworkManager"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "networkmanager.us-west-2.amazonaws.com",
                             "aws-us-gov-global": "networkmanager.us-gov-west-1.amazonaws.com",
@@ -108,27 +108,7 @@ public struct NetworkManager: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .uswest2),
-        .awsusgov: (endpoint: "aws-us-gov-global", region: .usgovwest1)
-    ]}
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "aws-global": "networkmanager.us-west-2.api.aws",
-            "aws-us-gov-global": "networkmanager.us-gov-west-1.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "aws-global": "networkmanager-fips.us-west-2.api.aws",
-            "aws-us-gov-global": "networkmanager.us-gov-west-1.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "aws-global": "networkmanager-fips.us-west-2.amazonaws.com",
-            "aws-us-gov-global": "networkmanager.us-gov-west-1.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

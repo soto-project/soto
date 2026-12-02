@@ -73,7 +73,7 @@ public struct Macie2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Macie2"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "macie2.af-south-1.api.aws",
@@ -125,45 +125,6 @@ public struct Macie2: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "macie2.af-south-1.api.aws",
-            "ap-east-1": "macie2.ap-east-1.api.aws",
-            "ap-northeast-1": "macie2.ap-northeast-1.api.aws",
-            "ap-northeast-2": "macie2.ap-northeast-2.api.aws",
-            "ap-northeast-3": "macie2.ap-northeast-3.api.aws",
-            "ap-south-1": "macie2.ap-south-1.api.aws",
-            "ap-southeast-1": "macie2.ap-southeast-1.api.aws",
-            "ap-southeast-2": "macie2.ap-southeast-2.api.aws",
-            "ca-central-1": "macie2.ca-central-1.api.aws",
-            "eu-central-1": "macie2.eu-central-1.api.aws",
-            "eu-north-1": "macie2.eu-north-1.api.aws",
-            "eu-south-1": "macie2.eu-south-1.api.aws",
-            "eu-west-1": "macie2.eu-west-1.api.aws",
-            "eu-west-2": "macie2.eu-west-2.api.aws",
-            "eu-west-3": "macie2.eu-west-3.api.aws",
-            "il-central-1": "macie2.il-central-1.api.aws",
-            "me-south-1": "macie2.me-south-1.api.aws",
-            "sa-east-1": "macie2.sa-east-1.api.aws",
-            "us-east-1": "macie2.us-east-1.api.aws",
-            "us-east-2": "macie2.us-east-2.api.aws",
-            "us-west-1": "macie2.us-west-1.api.aws",
-            "us-west-2": "macie2.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "us-east-1": "macie2-fips.us-east-1.api.aws",
-            "us-east-2": "macie2-fips.us-east-2.api.aws",
-            "us-west-1": "macie2-fips.us-west-1.api.aws",
-            "us-west-2": "macie2-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "us-east-1": "macie2-fips.us-east-1.amazonaws.com",
-            "us-east-2": "macie2-fips.us-east-2.amazonaws.com",
-            "us-west-1": "macie2-fips.us-west-1.amazonaws.com",
-            "us-west-2": "macie2-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

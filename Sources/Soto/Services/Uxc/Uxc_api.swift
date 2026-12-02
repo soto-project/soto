@@ -73,7 +73,7 @@ public struct Uxc: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "uxc"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

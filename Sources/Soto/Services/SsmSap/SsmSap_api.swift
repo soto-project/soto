@@ -73,7 +73,7 @@ public struct SsmSap: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Ssm Sap"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "ssm-sap.af-south-1.api.aws",
@@ -133,53 +133,6 @@ public struct SsmSap: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "ssm-sap.af-south-1.api.aws",
-            "ap-east-1": "ssm-sap.ap-east-1.api.aws",
-            "ap-northeast-1": "ssm-sap.ap-northeast-1.api.aws",
-            "ap-northeast-2": "ssm-sap.ap-northeast-2.api.aws",
-            "ap-northeast-3": "ssm-sap.ap-northeast-3.api.aws",
-            "ap-south-1": "ssm-sap.ap-south-1.api.aws",
-            "ap-south-2": "ssm-sap.ap-south-2.api.aws",
-            "ap-southeast-1": "ssm-sap.ap-southeast-1.api.aws",
-            "ap-southeast-2": "ssm-sap.ap-southeast-2.api.aws",
-            "ap-southeast-3": "ssm-sap.ap-southeast-3.api.aws",
-            "ap-southeast-4": "ssm-sap.ap-southeast-4.api.aws",
-            "ca-central-1": "ssm-sap.ca-central-1.api.aws",
-            "eu-central-1": "ssm-sap.eu-central-1.api.aws",
-            "eu-central-2": "ssm-sap.eu-central-2.api.aws",
-            "eu-north-1": "ssm-sap.eu-north-1.api.aws",
-            "eu-south-1": "ssm-sap.eu-south-1.api.aws",
-            "eu-south-2": "ssm-sap.eu-south-2.api.aws",
-            "eu-west-1": "ssm-sap.eu-west-1.api.aws",
-            "eu-west-2": "ssm-sap.eu-west-2.api.aws",
-            "eu-west-3": "ssm-sap.eu-west-3.api.aws",
-            "il-central-1": "ssm-sap.il-central-1.api.aws",
-            "me-central-1": "ssm-sap.me-central-1.api.aws",
-            "me-south-1": "ssm-sap.me-south-1.api.aws",
-            "sa-east-1": "ssm-sap.sa-east-1.api.aws",
-            "us-east-1": "ssm-sap.us-east-1.api.aws",
-            "us-east-2": "ssm-sap.us-east-2.api.aws",
-            "us-west-1": "ssm-sap.us-west-1.api.aws",
-            "us-west-2": "ssm-sap.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "ssm-sap-fips.ca-central-1.api.aws",
-            "us-east-1": "ssm-sap-fips.us-east-1.api.aws",
-            "us-east-2": "ssm-sap-fips.us-east-2.api.aws",
-            "us-west-1": "ssm-sap-fips.us-west-1.api.aws",
-            "us-west-2": "ssm-sap-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "ssm-sap-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "ssm-sap-fips.us-east-1.amazonaws.com",
-            "us-east-2": "ssm-sap-fips.us-east-2.amazonaws.com",
-            "us-west-1": "ssm-sap-fips.us-west-1.amazonaws.com",
-            "us-west-2": "ssm-sap-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

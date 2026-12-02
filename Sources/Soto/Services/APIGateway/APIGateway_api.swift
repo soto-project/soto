@@ -71,7 +71,7 @@ public struct APIGateway: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "API Gateway"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "apigateway-fips.ca-central-1.amazonaws.com",
@@ -129,7 +129,7 @@ public struct APIGateway: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "API Gateway"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "apigateway-fips.ca-central-1.amazonaws.com",
@@ -155,17 +155,6 @@ public struct APIGateway: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "apigateway-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "apigateway-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "apigateway-fips.us-east-1.amazonaws.com",
-            "us-east-2": "apigateway-fips.us-east-2.amazonaws.com",
-            "us-west-1": "apigateway-fips.us-west-1.amazonaws.com",
-            "us-west-2": "apigateway-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

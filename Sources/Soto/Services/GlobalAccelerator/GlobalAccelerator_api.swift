@@ -100,7 +100,7 @@ public struct GlobalAccelerator: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Global Accelerator"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "fips-us-west-2": "globalaccelerator-fips.us-west-2.amazonaws.com",
                         ],

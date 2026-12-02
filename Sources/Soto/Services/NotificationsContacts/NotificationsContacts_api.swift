@@ -73,14 +73,14 @@ public struct NotificationsContacts: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "NotificationsContacts"),
-                    .classic(
+                    DualStackOnlyEndpointProvider(ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "notifications-contacts.us-east-1.api.aws",
                         ],
                         partitionEndpoints: [
                             .aws: (endpoint: "aws-global", region: .useast1),
                         ],
-                    ),
+                    ),)
                 ),
                 middleware: middleware,
                 timeout: timeout,
@@ -92,10 +92,6 @@ public struct NotificationsContacts: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1)
-    ]}
 
 
     /// Internal initializer

@@ -73,7 +73,7 @@ public struct Batch: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Batch"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "af-south-1": "fips.batch.af-south-1.amazonaws.com",
@@ -127,47 +127,6 @@ public struct Batch: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "fips.batch.af-south-1.amazonaws.com",
-            "ap-east-1": "fips.batch.ap-east-1.amazonaws.com",
-            "ap-east-2": "fips.batch.ap-east-2.amazonaws.com",
-            "ap-northeast-1": "fips.batch.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "fips.batch.ap-northeast-2.amazonaws.com",
-            "ap-northeast-3": "fips.batch.ap-northeast-3.amazonaws.com",
-            "ap-south-1": "fips.batch.ap-south-1.amazonaws.com",
-            "ap-south-2": "fips.batch.ap-south-2.amazonaws.com",
-            "ap-southeast-1": "fips.batch.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "fips.batch.ap-southeast-2.amazonaws.com",
-            "ap-southeast-3": "fips.batch.ap-southeast-3.amazonaws.com",
-            "ap-southeast-4": "fips.batch.ap-southeast-4.amazonaws.com",
-            "ap-southeast-5": "fips.batch.ap-southeast-5.amazonaws.com",
-            "ap-southeast-6": "fips.batch.ap-southeast-6.amazonaws.com",
-            "ap-southeast-7": "fips.batch.ap-southeast-7.amazonaws.com",
-            "ca-central-1": "fips.batch.ca-central-1.amazonaws.com",
-            "ca-west-1": "fips.batch.ca-west-1.amazonaws.com",
-            "eu-central-1": "fips.batch.eu-central-1.amazonaws.com",
-            "eu-central-2": "fips.batch.eu-central-2.amazonaws.com",
-            "eu-north-1": "fips.batch.eu-north-1.amazonaws.com",
-            "eu-south-1": "fips.batch.eu-south-1.amazonaws.com",
-            "eu-south-2": "fips.batch.eu-south-2.amazonaws.com",
-            "eu-west-1": "fips.batch.eu-west-1.amazonaws.com",
-            "eu-west-2": "fips.batch.eu-west-2.amazonaws.com",
-            "eu-west-3": "fips.batch.eu-west-3.amazonaws.com",
-            "il-central-1": "fips.batch.il-central-1.amazonaws.com",
-            "me-central-1": "fips.batch.me-central-1.amazonaws.com",
-            "me-south-1": "fips.batch.me-south-1.amazonaws.com",
-            "mx-central-1": "fips.batch.mx-central-1.amazonaws.com",
-            "sa-east-1": "fips.batch.sa-east-1.amazonaws.com",
-            "us-east-1": "fips.batch.us-east-1.amazonaws.com",
-            "us-east-2": "fips.batch.us-east-2.amazonaws.com",
-            "us-gov-east-1": "batch.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "batch.us-gov-west-1.amazonaws.com",
-            "us-west-1": "fips.batch.us-west-1.amazonaws.com",
-            "us-west-2": "fips.batch.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

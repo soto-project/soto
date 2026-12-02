@@ -73,7 +73,7 @@ public struct WorkSpacesWeb: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "WorkSpaces Web"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "workspaces-web-fips.us-east-1.amazonaws.com",
@@ -93,13 +93,6 @@ public struct WorkSpacesWeb: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "workspaces-web-fips.us-east-1.amazonaws.com",
-            "us-west-2": "workspaces-web-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

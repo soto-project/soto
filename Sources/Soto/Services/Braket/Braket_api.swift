@@ -73,7 +73,7 @@ public struct Braket: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Braket"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "eu-north-1": "braket.eu-north-1.api.aws",
@@ -96,16 +96,6 @@ public struct Braket: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "eu-north-1": "braket.eu-north-1.api.aws",
-            "eu-west-2": "braket.eu-west-2.api.aws",
-            "us-east-1": "braket.us-east-1.api.aws",
-            "us-west-1": "braket.us-west-1.api.aws",
-            "us-west-2": "braket.us-west-2.api.aws"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

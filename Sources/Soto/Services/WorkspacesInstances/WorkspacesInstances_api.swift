@@ -73,7 +73,7 @@ public struct WorkspacesInstances: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Workspaces Instances"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct ChimeSDKIdentity: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Chime SDK Identity"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "identity-chime-fips.us-east-1.amazonaws.com",
@@ -92,12 +92,6 @@ public struct ChimeSDKIdentity: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "identity-chime-fips.us-east-1.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

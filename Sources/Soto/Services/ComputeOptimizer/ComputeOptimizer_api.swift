@@ -73,7 +73,7 @@ public struct ComputeOptimizer: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Compute Optimizer"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "compute-optimizer.af-south-1.amazonaws.com",
                             "ap-east-1": "compute-optimizer.ap-east-1.amazonaws.com",

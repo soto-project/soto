@@ -73,7 +73,7 @@ public struct MarketplaceEntitlementService: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Marketplace Entitlement Service"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "cn-northwest-1": "entitlement-marketplace.cn-northwest-1.amazonaws.com.cn",
                         ],
@@ -96,13 +96,6 @@ public struct MarketplaceEntitlementService: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "cn-northwest-1": "entitlement-marketplace.cn-northwest-1.api.amazonwebservices.com.cn",
-            "us-east-1": "entitlement-marketplace.us-east-1.api.aws"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

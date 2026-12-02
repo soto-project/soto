@@ -73,7 +73,7 @@ public struct Keyspaces: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Keyspaces"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "us-gov-east-1": "cassandra.us-gov-east-1.amazonaws.com",
                             "us-gov-west-1": "cassandra.us-gov-west-1.amazonaws.com",
@@ -99,15 +99,6 @@ public struct Keyspaces: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "cassandra-fips.us-east-1.amazonaws.com",
-            "us-gov-east-1": "cassandra.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "cassandra.us-gov-west-1.amazonaws.com",
-            "us-west-2": "cassandra-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

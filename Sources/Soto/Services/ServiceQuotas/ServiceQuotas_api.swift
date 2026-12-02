@@ -73,7 +73,7 @@ public struct ServiceQuotas: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Service Quotas"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-gov-east-1": "servicequotas.us-gov-east-1.amazonaws.com",
@@ -93,13 +93,6 @@ public struct ServiceQuotas: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-gov-east-1": "servicequotas.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "servicequotas.us-gov-west-1.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

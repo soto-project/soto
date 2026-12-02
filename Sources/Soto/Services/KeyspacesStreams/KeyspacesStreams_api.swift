@@ -73,7 +73,7 @@ public struct KeyspacesStreams: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "KeyspacesStreams"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct MTurk: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MTurk"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "sandbox": "mturk-requester-sandbox.us-east-1.amazonaws.com",
                         ],

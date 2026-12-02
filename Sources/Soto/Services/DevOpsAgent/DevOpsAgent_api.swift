@@ -73,7 +73,7 @@ public struct DevOpsAgent: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "DevOps Agent"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

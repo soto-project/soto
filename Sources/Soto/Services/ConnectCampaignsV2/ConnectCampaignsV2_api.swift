@@ -73,7 +73,7 @@ public struct ConnectCampaignsV2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ConnectCampaignsV2"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "connect-campaigns-fips.us-east-1.amazonaws.com",
@@ -93,13 +93,6 @@ public struct ConnectCampaignsV2: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "connect-campaigns-fips.us-east-1.amazonaws.com",
-            "us-west-2": "connect-campaigns-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

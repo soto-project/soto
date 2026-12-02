@@ -73,7 +73,7 @@ public struct Route53RecoveryControlConfig: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Route53 Recovery Control Config"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-global": "route53-recovery-control-config.us-west-2.amazonaws.com",
                         ],

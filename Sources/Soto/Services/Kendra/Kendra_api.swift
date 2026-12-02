@@ -73,7 +73,7 @@ public struct Kendra: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "kendra"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "kendra-fips.ca-central-1.amazonaws.com",
@@ -96,16 +96,6 @@ public struct Kendra: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "kendra-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "kendra-fips.us-east-1.amazonaws.com",
-            "us-east-2": "kendra-fips.us-east-2.amazonaws.com",
-            "us-gov-west-1": "kendra-fips.us-gov-west-1.amazonaws.com",
-            "us-west-2": "kendra-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

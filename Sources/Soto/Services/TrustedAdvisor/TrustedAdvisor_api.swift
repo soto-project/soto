@@ -73,7 +73,7 @@ public struct TrustedAdvisor: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "TrustedAdvisor"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "fips-us-east-1": "trustedadvisor-fips.us-east-1.api.aws",
                             "fips-us-east-2": "trustedadvisor-fips.us-east-2.api.aws",

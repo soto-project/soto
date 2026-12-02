@@ -73,7 +73,7 @@ public struct IoTFleetWise: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "IoTFleetWise"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "ap-south-1": "iotfleetwise.ap-south-1.api.aws",
@@ -94,14 +94,6 @@ public struct IoTFleetWise: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "ap-south-1": "iotfleetwise.ap-south-1.api.aws",
-            "eu-central-1": "iotfleetwise.eu-central-1.api.aws",
-            "us-east-1": "iotfleetwise.us-east-1.api.aws"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

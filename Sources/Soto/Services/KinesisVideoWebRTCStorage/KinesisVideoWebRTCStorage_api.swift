@@ -73,7 +73,7 @@ public struct KinesisVideoWebRTCStorage: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Kinesis Video WebRTC Storage"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "us-gov-east-1": "kinesisvideo-fips.us-gov-east-1.amazonaws.com",
                             "us-gov-west-1": "kinesisvideo-fips.us-gov-west-1.amazonaws.com",
@@ -97,13 +97,6 @@ public struct KinesisVideoWebRTCStorage: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-gov-east-1": "kinesisvideo-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "kinesisvideo-fips.us-gov-west-1.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

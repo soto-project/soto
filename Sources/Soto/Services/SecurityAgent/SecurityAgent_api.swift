@@ -73,7 +73,7 @@ public struct SecurityAgent: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SecurityAgent"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

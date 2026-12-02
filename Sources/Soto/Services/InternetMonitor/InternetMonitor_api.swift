@@ -85,7 +85,7 @@ public struct InternetMonitor: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "InternetMonitor"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "af-south-1": "internetmonitor.af-south-1.api.aws",
                             "ap-east-1": "internetmonitor.ap-east-1.api.aws",
@@ -193,63 +193,6 @@ public struct InternetMonitor: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "internetmonitor.af-south-1.api.aws",
-            "ap-east-1": "internetmonitor.ap-east-1.api.aws",
-            "ap-northeast-1": "internetmonitor.ap-northeast-1.api.aws",
-            "ap-northeast-2": "internetmonitor.ap-northeast-2.api.aws",
-            "ap-northeast-3": "internetmonitor.ap-northeast-3.api.aws",
-            "ap-south-1": "internetmonitor.ap-south-1.api.aws",
-            "ap-south-2": "internetmonitor.ap-south-2.api.aws",
-            "ap-southeast-1": "internetmonitor.ap-southeast-1.api.aws",
-            "ap-southeast-2": "internetmonitor.ap-southeast-2.api.aws",
-            "ap-southeast-3": "internetmonitor.ap-southeast-3.api.aws",
-            "ap-southeast-4": "internetmonitor.ap-southeast-4.api.aws",
-            "ca-central-1": "internetmonitor.ca-central-1.api.aws",
-            "eu-central-1": "internetmonitor.eu-central-1.api.aws",
-            "eu-central-2": "internetmonitor.eu-central-2.api.aws",
-            "eu-north-1": "internetmonitor.eu-north-1.api.aws",
-            "eu-south-1": "internetmonitor.eu-south-1.api.aws",
-            "eu-south-2": "internetmonitor.eu-south-2.api.aws",
-            "eu-west-1": "internetmonitor.eu-west-1.api.aws",
-            "eu-west-2": "internetmonitor.eu-west-2.api.aws",
-            "eu-west-3": "internetmonitor.eu-west-3.api.aws",
-            "me-central-1": "internetmonitor.me-central-1.api.aws",
-            "me-south-1": "internetmonitor.me-south-1.api.aws",
-            "sa-east-1": "internetmonitor.sa-east-1.api.aws",
-            "us-east-1": "internetmonitor.us-east-1.api.aws",
-            "us-east-2": "internetmonitor.us-east-2.api.aws",
-            "us-west-1": "internetmonitor.us-west-1.api.aws",
-            "us-west-2": "internetmonitor.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "internetmonitor-fips.ca-central-1.api.aws",
-            "us-east-1": "internetmonitor-fips.us-east-1.api.aws",
-            "us-east-2": "internetmonitor-fips.us-east-2.api.aws",
-            "us-west-1": "internetmonitor-fips.us-west-1.api.aws",
-            "us-west-2": "internetmonitor-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ap-east-2": "internetmonitor-fips.ap-east-2.api.aws",
-            "ap-southeast-5": "internetmonitor-fips.ap-southeast-5.api.aws",
-            "ap-southeast-6": "internetmonitor-fips.ap-southeast-6.api.aws",
-            "ap-southeast-7": "internetmonitor-fips.ap-southeast-7.api.aws",
-            "ca-central-1": "internetmonitor-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "internetmonitor-fips.ca-west-1.api.aws",
-            "cn-north-1": "internetmonitor-fips.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "internetmonitor-fips.cn-northwest-1.api.amazonwebservices.com.cn",
-            "il-central-1": "internetmonitor-fips.il-central-1.api.aws",
-            "mx-central-1": "internetmonitor-fips.mx-central-1.api.aws",
-            "us-east-1": "internetmonitor-fips.us-east-1.amazonaws.com",
-            "us-east-2": "internetmonitor-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "internetmonitor-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "internetmonitor-fips.us-gov-west-1.api.aws",
-            "us-west-1": "internetmonitor-fips.us-west-1.amazonaws.com",
-            "us-west-2": "internetmonitor-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

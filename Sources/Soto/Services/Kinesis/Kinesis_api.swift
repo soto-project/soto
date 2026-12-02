@@ -73,7 +73,7 @@ public struct Kinesis: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Kinesis"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "us-gov-east-1": "kinesis.us-gov-east-1.amazonaws.com",
                             "us-gov-west-1": "kinesis.us-gov-west-1.amazonaws.com",
@@ -101,17 +101,6 @@ public struct Kinesis: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "kinesis-fips.us-east-1.amazonaws.com",
-            "us-east-2": "kinesis-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "kinesis.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "kinesis.us-gov-west-1.amazonaws.com",
-            "us-west-1": "kinesis-fips.us-west-1.amazonaws.com",
-            "us-west-2": "kinesis-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

@@ -76,7 +76,7 @@ public struct DynamoDB: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "DynamoDB"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "local": "localhost:8000",
                         ],
@@ -105,19 +105,6 @@ public struct DynamoDB: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "dynamodb-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "dynamodb-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "dynamodb-fips.us-east-1.amazonaws.com",
-            "us-east-2": "dynamodb-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "dynamodb-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "dynamodb-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "dynamodb-fips.us-west-1.amazonaws.com",
-            "us-west-2": "dynamodb-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

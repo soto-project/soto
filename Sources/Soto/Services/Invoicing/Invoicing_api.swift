@@ -73,7 +73,7 @@ public struct Invoicing: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Invoicing"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

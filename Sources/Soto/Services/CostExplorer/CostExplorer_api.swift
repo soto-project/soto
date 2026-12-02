@@ -73,7 +73,7 @@ public struct CostExplorer: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Cost Explorer"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-cn-global": "ce.cn-northwest-1.amazonaws.com.cn",
                             "aws-global": "ce.us-east-1.amazonaws.com",
@@ -100,14 +100,6 @@ public struct CostExplorer: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1),
-        .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1),
-        .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
-        .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
-        .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1)
-    ]}
 
 
     /// Internal initializer

@@ -73,7 +73,7 @@ public struct Athena: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Athena"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "athena.af-south-1.api.aws",
@@ -145,65 +145,6 @@ public struct Athena: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "athena.af-south-1.api.aws",
-            "ap-east-1": "athena.ap-east-1.api.aws",
-            "ap-northeast-1": "athena.ap-northeast-1.api.aws",
-            "ap-northeast-2": "athena.ap-northeast-2.api.aws",
-            "ap-northeast-3": "athena.ap-northeast-3.api.aws",
-            "ap-south-1": "athena.ap-south-1.api.aws",
-            "ap-south-2": "athena.ap-south-2.api.aws",
-            "ap-southeast-1": "athena.ap-southeast-1.api.aws",
-            "ap-southeast-2": "athena.ap-southeast-2.api.aws",
-            "ap-southeast-3": "athena.ap-southeast-3.api.aws",
-            "ap-southeast-4": "athena.ap-southeast-4.api.aws",
-            "ap-southeast-5": "athena.ap-southeast-5.api.aws",
-            "ca-central-1": "athena.ca-central-1.api.aws",
-            "ca-west-1": "athena.ca-west-1.api.aws",
-            "cn-north-1": "athena.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "athena.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "athena.eu-central-1.api.aws",
-            "eu-central-2": "athena.eu-central-2.api.aws",
-            "eu-north-1": "athena.eu-north-1.api.aws",
-            "eu-south-1": "athena.eu-south-1.api.aws",
-            "eu-south-2": "athena.eu-south-2.api.aws",
-            "eu-west-1": "athena.eu-west-1.api.aws",
-            "eu-west-2": "athena.eu-west-2.api.aws",
-            "eu-west-3": "athena.eu-west-3.api.aws",
-            "il-central-1": "athena.il-central-1.api.aws",
-            "me-central-1": "athena.me-central-1.api.aws",
-            "me-south-1": "athena.me-south-1.api.aws",
-            "sa-east-1": "athena.sa-east-1.api.aws",
-            "us-east-1": "athena.us-east-1.api.aws",
-            "us-east-2": "athena.us-east-2.api.aws",
-            "us-gov-east-1": "athena.us-gov-east-1.api.aws",
-            "us-gov-west-1": "athena.us-gov-west-1.api.aws",
-            "us-west-1": "athena.us-west-1.api.aws",
-            "us-west-2": "athena.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "athena-fips.ca-central-1.api.aws",
-            "ca-west-1": "athena-fips.ca-west-1.api.aws",
-            "us-east-1": "athena-fips.us-east-1.api.aws",
-            "us-east-2": "athena-fips.us-east-2.api.aws",
-            "us-gov-east-1": "athena-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "athena-fips.us-gov-west-1.api.aws",
-            "us-west-1": "athena-fips.us-west-1.api.aws",
-            "us-west-2": "athena-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "athena-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "athena-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "athena-fips.us-east-1.amazonaws.com",
-            "us-east-2": "athena-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "athena-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "athena-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "athena-fips.us-west-1.amazonaws.com",
-            "us-west-2": "athena-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

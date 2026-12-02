@@ -73,7 +73,7 @@ public struct MarketplaceMetering: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Marketplace Metering"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "metering-marketplace.af-south-1.api.aws",
@@ -121,41 +121,6 @@ public struct MarketplaceMetering: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "metering-marketplace.af-south-1.api.aws",
-            "ap-east-1": "metering-marketplace.ap-east-1.api.aws",
-            "ap-northeast-1": "metering-marketplace.ap-northeast-1.api.aws",
-            "ap-northeast-2": "metering-marketplace.ap-northeast-2.api.aws",
-            "ap-northeast-3": "metering-marketplace.ap-northeast-3.api.aws",
-            "ap-south-1": "metering-marketplace.ap-south-1.api.aws",
-            "ap-south-2": "metering-marketplace.ap-south-2.api.aws",
-            "ap-southeast-1": "metering-marketplace.ap-southeast-1.api.aws",
-            "ap-southeast-2": "metering-marketplace.ap-southeast-2.api.aws",
-            "ap-southeast-3": "metering-marketplace.ap-southeast-3.api.aws",
-            "ap-southeast-4": "metering-marketplace.ap-southeast-4.api.aws",
-            "ca-central-1": "metering-marketplace.ca-central-1.api.aws",
-            "eu-central-1": "metering-marketplace.eu-central-1.api.aws",
-            "eu-central-2": "metering-marketplace.eu-central-2.api.aws",
-            "eu-north-1": "metering-marketplace.eu-north-1.api.aws",
-            "eu-south-1": "metering-marketplace.eu-south-1.api.aws",
-            "eu-south-2": "metering-marketplace.eu-south-2.api.aws",
-            "eu-west-1": "metering-marketplace.eu-west-1.api.aws",
-            "eu-west-2": "metering-marketplace.eu-west-2.api.aws",
-            "eu-west-3": "metering-marketplace.eu-west-3.api.aws",
-            "il-central-1": "metering-marketplace.il-central-1.api.aws",
-            "me-central-1": "metering-marketplace.me-central-1.api.aws",
-            "me-south-1": "metering-marketplace.me-south-1.api.aws",
-            "sa-east-1": "metering-marketplace.sa-east-1.api.aws",
-            "us-east-1": "metering-marketplace.us-east-1.api.aws",
-            "us-east-2": "metering-marketplace.us-east-2.api.aws",
-            "us-gov-east-1": "metering-marketplace.us-gov-east-1.api.aws",
-            "us-gov-west-1": "metering-marketplace.us-gov-west-1.api.aws",
-            "us-west-1": "metering-marketplace.us-west-1.api.aws",
-            "us-west-2": "metering-marketplace.us-west-2.api.aws"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

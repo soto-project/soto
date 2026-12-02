@@ -73,7 +73,7 @@ public struct Amp: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "amp"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "ap-northeast-1": "aps.ap-northeast-1.api.aws",
@@ -115,35 +115,6 @@ public struct Amp: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "ap-northeast-1": "aps.ap-northeast-1.api.aws",
-            "ap-northeast-2": "aps.ap-northeast-2.api.aws",
-            "ap-south-1": "aps.ap-south-1.api.aws",
-            "ap-southeast-1": "aps.ap-southeast-1.api.aws",
-            "ap-southeast-2": "aps.ap-southeast-2.api.aws",
-            "eu-central-1": "aps.eu-central-1.api.aws",
-            "eu-north-1": "aps.eu-north-1.api.aws",
-            "eu-west-1": "aps.eu-west-1.api.aws",
-            "eu-west-2": "aps.eu-west-2.api.aws",
-            "eu-west-3": "aps.eu-west-3.api.aws",
-            "sa-east-1": "aps.sa-east-1.api.aws",
-            "us-east-1": "aps.us-east-1.api.aws",
-            "us-east-2": "aps.us-east-2.api.aws",
-            "us-west-2": "aps.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "us-east-1": "aps-fips.us-east-1.api.aws",
-            "us-east-2": "aps-fips.us-east-2.api.aws",
-            "us-west-2": "aps-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "us-east-1": "aps-fips.us-east-1.amazonaws.com",
-            "us-east-2": "aps-fips.us-east-2.amazonaws.com",
-            "us-west-2": "aps-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

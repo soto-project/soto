@@ -73,7 +73,7 @@ public struct DatabaseMigrationService: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Database Migration Service"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "us-east-1": "dms-fips.us-east-1.amazonaws.com",
@@ -103,23 +103,6 @@ public struct DatabaseMigrationService: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "dms-fips.us-east-1.amazonaws.com",
-            "us-east-2": "dms-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "dms.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "dms.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "dms.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "dms.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "dms.us-isob-east-1.sc2s.sgov.gov",
-            "us-isob-west-1": "dms.us-isob-west-1.sc2s.sgov.gov",
-            "us-isof-east-1": "dms.us-isof-east-1.csp.hci.ic.gov",
-            "us-isof-south-1": "dms.us-isof-south-1.csp.hci.ic.gov",
-            "us-west-1": "dms-fips.us-west-1.amazonaws.com",
-            "us-west-2": "dms-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

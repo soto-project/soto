@@ -73,7 +73,7 @@ public struct IoTTwinMaker: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "IoTTwinMaker"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "api-ap-northeast-1": "api.iottwinmaker.ap-northeast-1.amazonaws.com",
                             "api-ap-northeast-2": "api.iottwinmaker.ap-northeast-2.amazonaws.com",
@@ -124,14 +124,6 @@ public struct IoTTwinMaker: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "iottwinmaker-fips.us-east-1.amazonaws.com",
-            "us-gov-west-1": "iottwinmaker-fips.us-gov-west-1.amazonaws.com",
-            "us-west-2": "iottwinmaker-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

@@ -73,7 +73,7 @@ public struct EBS: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "EBS"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "ebs-fips.ca-central-1.amazonaws.com",
@@ -97,17 +97,6 @@ public struct EBS: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "ebs-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "ebs-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "ebs-fips.us-east-1.amazonaws.com",
-            "us-east-2": "ebs-fips.us-east-2.amazonaws.com",
-            "us-west-1": "ebs-fips.us-west-1.amazonaws.com",
-            "us-west-2": "ebs-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

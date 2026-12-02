@@ -73,7 +73,22 @@ public struct GeoPlaces: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Geo Places"),
-                    .standard()
+                    .standard(
+                        partitionSpecialCases: [
+                            .awsusgov: [
+                                .init(endpoint: .init("https://places.geo.{region}.{dnsSuffix}")),
+                                .init(endpoint: .init("https://places.geo-fips.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: true),
+                                .init(endpoint: .init("https://places.geo-fips.{region}.{dnsSuffix}"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://places.geo.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: false),
+                            ],
+                            .aws: [
+                                .init(endpoint: .init("https://places.geo.{region}.{dnsSuffix}")),
+                                .init(endpoint: .init("https://places.geo-fips.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: true),
+                                .init(endpoint: .init("https://places.geo-fips.{region}.{dnsSuffix}"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://places.geo.{region}.{dualStackDnsSuffix}"), dualStack: true, fips: false),
+                            ],
+                        ]
+                    )
                 ),
                 middleware: middleware,
                 timeout: timeout,

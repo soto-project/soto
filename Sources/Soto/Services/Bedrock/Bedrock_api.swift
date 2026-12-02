@@ -73,7 +73,7 @@ public struct Bedrock: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Bedrock"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "bedrock-ap-northeast-1": "bedrock.ap-northeast-1.amazonaws.com",
                             "bedrock-ap-northeast-2": "bedrock.ap-northeast-2.amazonaws.com",

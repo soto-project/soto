@@ -73,7 +73,7 @@ public struct Grafana: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "grafana"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "ap-northeast-1": "grafana.ap-northeast-1.amazonaws.com",
                             "ap-northeast-2": "grafana.ap-northeast-2.amazonaws.com",

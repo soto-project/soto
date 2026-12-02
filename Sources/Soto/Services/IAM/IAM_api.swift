@@ -73,7 +73,7 @@ public struct IAM: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "IAM"),
-                    .classic(
+                    ClassicEndpointProvider(
                         serviceEndpoints: [
                             "aws-cn-global": "iam.cn-north-1.amazonaws.com.cn",
                             "aws-global": "iam.amazonaws.com",
@@ -111,26 +111,7 @@ public struct IAM: AWSService {
 
 
 
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1),
-        .awscn: (endpoint: "aws-cn-global", region: .cnnorth1),
-        .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
-        .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
-        .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1),
-        .awsusgov: (endpoint: "aws-us-gov-global", region: .usgovwest1)
-    ]}
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "aws-global": "iam.global.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "aws-global": "iam-fips.amazonaws.com",
-            "aws-us-gov-global": "iam.us-gov.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

@@ -73,7 +73,7 @@ public struct IoTManagedIntegrations: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "IoT Managed Integrations"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

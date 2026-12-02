@@ -73,7 +73,7 @@ public struct Sustainability: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Sustainability"),
-                    .standard()
+                    DualStackOnlyEndpointProvider(.standard())
                 ),
                 middleware: middleware,
                 timeout: timeout,

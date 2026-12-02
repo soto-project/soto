@@ -73,7 +73,7 @@ public struct Connect: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Connect"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.fips]: .init(endpoints: [
                                 "ca-central-1": "connect-fips.ca-central-1.amazonaws.com",
@@ -95,15 +95,6 @@ public struct Connect: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "connect-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "connect-fips.us-east-1.amazonaws.com",
-            "us-gov-west-1": "connect.us-gov-west-1.amazonaws.com",
-            "us-west-2": "connect-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(

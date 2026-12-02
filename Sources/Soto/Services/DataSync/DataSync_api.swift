@@ -73,7 +73,7 @@ public struct DataSync: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "DataSync"),
-                    .classic(
+                    ClassicEndpointProvider(
                         variantEndpoints: [
                             [.dualstack]: .init(endpoints: [
                                 "af-south-1": "datasync.af-south-1.api.aws",
@@ -149,69 +149,6 @@ public struct DataSync: AWSService {
 
 
 
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: ClassicEndpointProvider.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "datasync.af-south-1.api.aws",
-            "ap-east-1": "datasync.ap-east-1.api.aws",
-            "ap-northeast-1": "datasync.ap-northeast-1.api.aws",
-            "ap-northeast-2": "datasync.ap-northeast-2.api.aws",
-            "ap-northeast-3": "datasync.ap-northeast-3.api.aws",
-            "ap-south-1": "datasync.ap-south-1.api.aws",
-            "ap-south-2": "datasync.ap-south-2.api.aws",
-            "ap-southeast-1": "datasync.ap-southeast-1.api.aws",
-            "ap-southeast-2": "datasync.ap-southeast-2.api.aws",
-            "ap-southeast-3": "datasync.ap-southeast-3.api.aws",
-            "ap-southeast-4": "datasync.ap-southeast-4.api.aws",
-            "ap-southeast-5": "datasync.ap-southeast-5.api.aws",
-            "ap-southeast-7": "datasync.ap-southeast-7.api.aws",
-            "ca-central-1": "datasync.ca-central-1.api.aws",
-            "ca-west-1": "datasync.ca-west-1.api.aws",
-            "cn-north-1": "datasync.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "datasync.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "datasync.eu-central-1.api.aws",
-            "eu-central-2": "datasync.eu-central-2.api.aws",
-            "eu-north-1": "datasync.eu-north-1.api.aws",
-            "eu-south-1": "datasync.eu-south-1.api.aws",
-            "eu-south-2": "datasync.eu-south-2.api.aws",
-            "eu-west-1": "datasync.eu-west-1.api.aws",
-            "eu-west-2": "datasync.eu-west-2.api.aws",
-            "eu-west-3": "datasync.eu-west-3.api.aws",
-            "il-central-1": "datasync.il-central-1.api.aws",
-            "me-central-1": "datasync.me-central-1.api.aws",
-            "me-south-1": "datasync.me-south-1.api.aws",
-            "mx-central-1": "datasync.mx-central-1.api.aws",
-            "sa-east-1": "datasync.sa-east-1.api.aws",
-            "us-east-1": "datasync.us-east-1.api.aws",
-            "us-east-2": "datasync.us-east-2.api.aws",
-            "us-gov-east-1": "datasync.us-gov-east-1.api.aws",
-            "us-gov-west-1": "datasync.us-gov-west-1.api.aws",
-            "us-west-1": "datasync.us-west-1.api.aws",
-            "us-west-2": "datasync.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "datasync-fips.ca-central-1.api.aws",
-            "ca-west-1": "datasync-fips.ca-west-1.api.aws",
-            "us-east-1": "datasync-fips.us-east-1.api.aws",
-            "us-east-2": "datasync-fips.us-east-2.api.aws",
-            "us-gov-east-1": "datasync-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "datasync-fips.us-gov-west-1.api.aws",
-            "us-west-1": "datasync-fips.us-west-1.api.aws",
-            "us-west-2": "datasync-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "datasync-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "datasync-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "datasync-fips.us-east-1.amazonaws.com",
-            "us-east-2": "datasync-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "datasync-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "datasync-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "datasync-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "datasync-fips.us-iso-west-1.c2s.ic.gov",
-            "us-west-1": "datasync-fips.us-west-1.amazonaws.com",
-            "us-west-2": "datasync-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     /// Internal initializer
     private init<each Provider: EndpointProvider>(
