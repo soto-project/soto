@@ -43,7 +43,6 @@ public struct Detective: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,25 +51,107 @@ public struct Detective: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Detective"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "detective.af-south-1.api.aws",
+                                "ap-east-1": "detective.ap-east-1.api.aws",
+                                "ap-northeast-1": "detective.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "detective.ap-northeast-2.api.aws",
+                                "ap-south-1": "detective.ap-south-1.api.aws",
+                                "ap-southeast-1": "detective.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "detective.ap-southeast-2.api.aws",
+                                "ca-central-1": "detective.ca-central-1.api.aws",
+                                "eu-central-1": "detective.eu-central-1.api.aws",
+                                "eu-north-1": "detective.eu-north-1.api.aws",
+                                "eu-south-1": "detective.eu-south-1.api.aws",
+                                "eu-west-1": "detective.eu-west-1.api.aws",
+                                "eu-west-2": "detective.eu-west-2.api.aws",
+                                "eu-west-3": "detective.eu-west-3.api.aws",
+                                "il-central-1": "detective.il-central-1.api.aws",
+                                "me-south-1": "detective.me-south-1.api.aws",
+                                "sa-east-1": "detective.sa-east-1.api.aws",
+                                "us-east-1": "detective.us-east-1.api.aws",
+                                "us-east-2": "detective.us-east-2.api.aws",
+                                "us-gov-east-1": "detective.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "detective.us-gov-west-1.api.aws",
+                                "us-west-1": "detective.us-west-1.api.aws",
+                                "us-west-2": "detective.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ca-central-1": "detective-fips.ca-central-1.api.aws",
+                                "us-east-1": "detective-fips.us-east-1.api.aws",
+                                "us-east-2": "detective-fips.us-east-2.api.aws",
+                                "us-gov-east-1": "detective-fips.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "detective-fips.us-gov-west-1.api.aws",
+                                "us-west-1": "detective-fips.us-west-1.api.aws",
+                                "us-west-2": "detective-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "api.detective-fips.ca-central-1.amazonaws.com",
+                                "us-east-1": "api.detective-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "api.detective-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "api.detective-fips.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "api.detective-fips.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "api.detective-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "api.detective-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "Detective",
-            sdkId: "Detective",
             serviceIdentifier: "api.detective",
             signingName: "detective",
             serviceProtocol: .restjson,
             apiVersion: "2018-10-26",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: DetectiveErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -78,56 +159,6 @@ public struct Detective: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "detective.af-south-1.api.aws",
-            "ap-east-1": "detective.ap-east-1.api.aws",
-            "ap-northeast-1": "detective.ap-northeast-1.api.aws",
-            "ap-northeast-2": "detective.ap-northeast-2.api.aws",
-            "ap-south-1": "detective.ap-south-1.api.aws",
-            "ap-southeast-1": "detective.ap-southeast-1.api.aws",
-            "ap-southeast-2": "detective.ap-southeast-2.api.aws",
-            "ca-central-1": "detective.ca-central-1.api.aws",
-            "eu-central-1": "detective.eu-central-1.api.aws",
-            "eu-north-1": "detective.eu-north-1.api.aws",
-            "eu-south-1": "detective.eu-south-1.api.aws",
-            "eu-west-1": "detective.eu-west-1.api.aws",
-            "eu-west-2": "detective.eu-west-2.api.aws",
-            "eu-west-3": "detective.eu-west-3.api.aws",
-            "il-central-1": "detective.il-central-1.api.aws",
-            "me-south-1": "detective.me-south-1.api.aws",
-            "sa-east-1": "detective.sa-east-1.api.aws",
-            "us-east-1": "detective.us-east-1.api.aws",
-            "us-east-2": "detective.us-east-2.api.aws",
-            "us-gov-east-1": "detective.us-gov-east-1.api.aws",
-            "us-gov-west-1": "detective.us-gov-west-1.api.aws",
-            "us-west-1": "detective.us-west-1.api.aws",
-            "us-west-2": "detective.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "detective-fips.ca-central-1.api.aws",
-            "us-east-1": "detective-fips.us-east-1.api.aws",
-            "us-east-2": "detective-fips.us-east-2.api.aws",
-            "us-gov-east-1": "detective-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "detective-fips.us-gov-west-1.api.aws",
-            "us-west-1": "detective-fips.us-west-1.api.aws",
-            "us-west-2": "detective-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "api.detective-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "api.detective-fips.us-east-1.amazonaws.com",
-            "us-east-2": "api.detective-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "api.detective-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "api.detective-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "api.detective-fips.us-west-1.amazonaws.com",
-            "us-west-2": "api.detective-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

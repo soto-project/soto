@@ -43,7 +43,6 @@ public struct CleanRooms: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,24 +51,86 @@ public struct CleanRooms: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "CleanRooms"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "ap-northeast-1": "cleanrooms.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "cleanrooms.ap-northeast-2.api.aws",
+                                "ap-southeast-1": "cleanrooms.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "cleanrooms.ap-southeast-2.api.aws",
+                                "eu-central-1": "cleanrooms.eu-central-1.api.aws",
+                                "eu-north-1": "cleanrooms.eu-north-1.api.aws",
+                                "eu-west-1": "cleanrooms.eu-west-1.api.aws",
+                                "eu-west-2": "cleanrooms.eu-west-2.api.aws",
+                                "us-east-1": "cleanrooms.us-east-1.api.aws",
+                                "us-east-2": "cleanrooms.us-east-2.api.aws",
+                                "us-west-2": "cleanrooms.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "us-east-1": "cleanrooms-fips.us-east-1.api.aws",
+                                "us-east-2": "cleanrooms-fips.us-east-2.api.aws",
+                                "us-west-2": "cleanrooms-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "us-east-1": "cleanrooms-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "cleanrooms-fips.us-east-2.amazonaws.com",
+                                "us-west-2": "cleanrooms-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "CleanRooms",
-            sdkId: "CleanRooms",
             serviceIdentifier: "cleanrooms",
             serviceProtocol: .restjson,
             apiVersion: "2022-02-17",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: CleanRoomsErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -77,36 +138,6 @@ public struct CleanRooms: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "ap-northeast-1": "cleanrooms.ap-northeast-1.api.aws",
-            "ap-northeast-2": "cleanrooms.ap-northeast-2.api.aws",
-            "ap-southeast-1": "cleanrooms.ap-southeast-1.api.aws",
-            "ap-southeast-2": "cleanrooms.ap-southeast-2.api.aws",
-            "eu-central-1": "cleanrooms.eu-central-1.api.aws",
-            "eu-north-1": "cleanrooms.eu-north-1.api.aws",
-            "eu-west-1": "cleanrooms.eu-west-1.api.aws",
-            "eu-west-2": "cleanrooms.eu-west-2.api.aws",
-            "us-east-1": "cleanrooms.us-east-1.api.aws",
-            "us-east-2": "cleanrooms.us-east-2.api.aws",
-            "us-west-2": "cleanrooms.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "us-east-1": "cleanrooms-fips.us-east-1.api.aws",
-            "us-east-2": "cleanrooms-fips.us-east-2.api.aws",
-            "us-west-2": "cleanrooms-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "us-east-1": "cleanrooms-fips.us-east-1.amazonaws.com",
-            "us-east-2": "cleanrooms-fips.us-east-2.amazonaws.com",
-            "us-west-2": "cleanrooms-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

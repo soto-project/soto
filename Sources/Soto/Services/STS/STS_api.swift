@@ -43,7 +43,6 @@ public struct STS: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,26 +51,111 @@ public struct STS: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "STS"),
+                    ClassicEndpointProvider(
+                        serviceEndpoints: [
+                            "af-south-1": "sts.af-south-1.amazonaws.com",
+                            "ap-east-1": "sts.ap-east-1.amazonaws.com",
+                            "ap-east-2": "sts.ap-east-2.amazonaws.com",
+                            "ap-northeast-1": "sts.ap-northeast-1.amazonaws.com",
+                            "ap-northeast-2": "sts.ap-northeast-2.amazonaws.com",
+                            "ap-northeast-3": "sts.ap-northeast-3.amazonaws.com",
+                            "ap-south-1": "sts.ap-south-1.amazonaws.com",
+                            "ap-south-2": "sts.ap-south-2.amazonaws.com",
+                            "ap-southeast-1": "sts.ap-southeast-1.amazonaws.com",
+                            "ap-southeast-2": "sts.ap-southeast-2.amazonaws.com",
+                            "ap-southeast-3": "sts.ap-southeast-3.amazonaws.com",
+                            "ap-southeast-4": "sts.ap-southeast-4.amazonaws.com",
+                            "ap-southeast-5": "sts.ap-southeast-5.amazonaws.com",
+                            "ap-southeast-6": "sts.ap-southeast-6.amazonaws.com",
+                            "ap-southeast-7": "sts.ap-southeast-7.amazonaws.com",
+                            "aws-global": "sts.amazonaws.com",
+                            "ca-central-1": "sts.ca-central-1.amazonaws.com",
+                            "ca-west-1": "sts.ca-west-1.amazonaws.com",
+                            "eu-central-1": "sts.eu-central-1.amazonaws.com",
+                            "eu-central-2": "sts.eu-central-2.amazonaws.com",
+                            "eu-north-1": "sts.eu-north-1.amazonaws.com",
+                            "eu-south-1": "sts.eu-south-1.amazonaws.com",
+                            "eu-south-2": "sts.eu-south-2.amazonaws.com",
+                            "eu-west-1": "sts.eu-west-1.amazonaws.com",
+                            "eu-west-2": "sts.eu-west-2.amazonaws.com",
+                            "eu-west-3": "sts.eu-west-3.amazonaws.com",
+                            "il-central-1": "sts.il-central-1.amazonaws.com",
+                            "me-central-1": "sts.me-central-1.amazonaws.com",
+                            "me-south-1": "sts.me-south-1.amazonaws.com",
+                            "mx-central-1": "sts.mx-central-1.amazonaws.com",
+                            "sa-east-1": "sts.sa-east-1.amazonaws.com",
+                            "us-east-1": "sts.us-east-1.amazonaws.com",
+                            "us-east-2": "sts.us-east-2.amazonaws.com",
+                            "us-west-1": "sts.us-west-1.amazonaws.com",
+                            "us-west-2": "sts.us-west-2.amazonaws.com",
+                        ],
+                        partitionEndpoints: [
+                            .aws: (endpoint: "aws-global", region: .useast1),
+                        ],
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "us-east-1": "sts-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "sts-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "sts.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "sts.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "sts-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "sts-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "STS",
-            sdkId: "STS",
             serviceIdentifier: "sts",
             serviceProtocol: .query,
             apiVersion: "2011-06-15",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            partitionEndpoints: Self.partitionEndpoints,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: STSErrorType.self,
             xmlNamespace: "https://sts.amazonaws.com/doc/2011-06-15/",
             middleware: middleware,
@@ -80,63 +164,6 @@ public struct STS: AWSService {
             options: options
         )
     }
-
-
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "af-south-1": "sts.af-south-1.amazonaws.com",
-        "ap-east-1": "sts.ap-east-1.amazonaws.com",
-        "ap-east-2": "sts.ap-east-2.amazonaws.com",
-        "ap-northeast-1": "sts.ap-northeast-1.amazonaws.com",
-        "ap-northeast-2": "sts.ap-northeast-2.amazonaws.com",
-        "ap-northeast-3": "sts.ap-northeast-3.amazonaws.com",
-        "ap-south-1": "sts.ap-south-1.amazonaws.com",
-        "ap-south-2": "sts.ap-south-2.amazonaws.com",
-        "ap-southeast-1": "sts.ap-southeast-1.amazonaws.com",
-        "ap-southeast-2": "sts.ap-southeast-2.amazonaws.com",
-        "ap-southeast-3": "sts.ap-southeast-3.amazonaws.com",
-        "ap-southeast-4": "sts.ap-southeast-4.amazonaws.com",
-        "ap-southeast-5": "sts.ap-southeast-5.amazonaws.com",
-        "ap-southeast-6": "sts.ap-southeast-6.amazonaws.com",
-        "ap-southeast-7": "sts.ap-southeast-7.amazonaws.com",
-        "aws-global": "sts.amazonaws.com",
-        "ca-central-1": "sts.ca-central-1.amazonaws.com",
-        "ca-west-1": "sts.ca-west-1.amazonaws.com",
-        "eu-central-1": "sts.eu-central-1.amazonaws.com",
-        "eu-central-2": "sts.eu-central-2.amazonaws.com",
-        "eu-north-1": "sts.eu-north-1.amazonaws.com",
-        "eu-south-1": "sts.eu-south-1.amazonaws.com",
-        "eu-south-2": "sts.eu-south-2.amazonaws.com",
-        "eu-west-1": "sts.eu-west-1.amazonaws.com",
-        "eu-west-2": "sts.eu-west-2.amazonaws.com",
-        "eu-west-3": "sts.eu-west-3.amazonaws.com",
-        "il-central-1": "sts.il-central-1.amazonaws.com",
-        "me-central-1": "sts.me-central-1.amazonaws.com",
-        "me-south-1": "sts.me-south-1.amazonaws.com",
-        "mx-central-1": "sts.mx-central-1.amazonaws.com",
-        "sa-east-1": "sts.sa-east-1.amazonaws.com",
-        "us-east-1": "sts.us-east-1.amazonaws.com",
-        "us-east-2": "sts.us-east-2.amazonaws.com",
-        "us-west-1": "sts.us-west-1.amazonaws.com",
-        "us-west-2": "sts.us-west-2.amazonaws.com"
-    ]}
-
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1)
-    ]}
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "sts-fips.us-east-1.amazonaws.com",
-            "us-east-2": "sts-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "sts.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "sts.us-gov-west-1.amazonaws.com",
-            "us-west-1": "sts-fips.us-west-1.amazonaws.com",
-            "us-west-2": "sts-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

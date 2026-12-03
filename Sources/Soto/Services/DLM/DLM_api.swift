@@ -47,7 +47,6 @@ public struct DLM: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -56,24 +55,115 @@ public struct DLM: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "DLM"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "dlm.af-south-1.api.aws",
+                                "ap-east-1": "dlm.ap-east-1.api.aws",
+                                "ap-northeast-1": "dlm.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "dlm.ap-northeast-2.api.aws",
+                                "ap-northeast-3": "dlm.ap-northeast-3.api.aws",
+                                "ap-south-1": "dlm.ap-south-1.api.aws",
+                                "ap-south-2": "dlm.ap-south-2.api.aws",
+                                "ap-southeast-1": "dlm.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "dlm.ap-southeast-2.api.aws",
+                                "ap-southeast-3": "dlm.ap-southeast-3.api.aws",
+                                "ap-southeast-4": "dlm.ap-southeast-4.api.aws",
+                                "ap-southeast-5": "dlm.ap-southeast-5.api.aws",
+                                "ap-southeast-7": "dlm.ap-southeast-7.api.aws",
+                                "ca-central-1": "dlm.ca-central-1.api.aws",
+                                "ca-west-1": "dlm.ca-west-1.api.aws",
+                                "cn-north-1": "dlm.cn-north-1.api.amazonwebservices.com.cn",
+                                "cn-northwest-1": "dlm.cn-northwest-1.api.amazonwebservices.com.cn",
+                                "eu-central-1": "dlm.eu-central-1.api.aws",
+                                "eu-central-2": "dlm.eu-central-2.api.aws",
+                                "eu-north-1": "dlm.eu-north-1.api.aws",
+                                "eu-south-1": "dlm.eu-south-1.api.aws",
+                                "eu-south-2": "dlm.eu-south-2.api.aws",
+                                "eu-west-1": "dlm.eu-west-1.api.aws",
+                                "eu-west-2": "dlm.eu-west-2.api.aws",
+                                "eu-west-3": "dlm.eu-west-3.api.aws",
+                                "il-central-1": "dlm.il-central-1.api.aws",
+                                "me-central-1": "dlm.me-central-1.api.aws",
+                                "me-south-1": "dlm.me-south-1.api.aws",
+                                "mx-central-1": "dlm.mx-central-1.api.aws",
+                                "sa-east-1": "dlm.sa-east-1.api.aws",
+                                "us-east-1": "dlm.us-east-1.api.aws",
+                                "us-east-2": "dlm.us-east-2.api.aws",
+                                "us-gov-east-1": "dlm.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "dlm.us-gov-west-1.api.aws",
+                                "us-west-1": "dlm.us-west-1.api.aws",
+                                "us-west-2": "dlm.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ca-central-1": "dlm-fips.ca-central-1.api.aws",
+                                "ca-west-1": "dlm-fips.ca-west-1.api.aws",
+                                "us-east-1": "dlm-fips.us-east-1.api.aws",
+                                "us-east-2": "dlm-fips.us-east-2.api.aws",
+                                "us-gov-east-1": "dlm-fips.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "dlm-fips.us-gov-west-1.api.aws",
+                                "us-west-1": "dlm-fips.us-west-1.api.aws",
+                                "us-west-2": "dlm-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "us-gov-east-1": "dlm.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "dlm.us-gov-west-1.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "DLM",
-            sdkId: "DLM",
             serviceIdentifier: "dlm",
             serviceProtocol: .restjson,
             apiVersion: "2018-01-12",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: DLMErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -81,65 +171,6 @@ public struct DLM: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "dlm.af-south-1.api.aws",
-            "ap-east-1": "dlm.ap-east-1.api.aws",
-            "ap-northeast-1": "dlm.ap-northeast-1.api.aws",
-            "ap-northeast-2": "dlm.ap-northeast-2.api.aws",
-            "ap-northeast-3": "dlm.ap-northeast-3.api.aws",
-            "ap-south-1": "dlm.ap-south-1.api.aws",
-            "ap-south-2": "dlm.ap-south-2.api.aws",
-            "ap-southeast-1": "dlm.ap-southeast-1.api.aws",
-            "ap-southeast-2": "dlm.ap-southeast-2.api.aws",
-            "ap-southeast-3": "dlm.ap-southeast-3.api.aws",
-            "ap-southeast-4": "dlm.ap-southeast-4.api.aws",
-            "ap-southeast-5": "dlm.ap-southeast-5.api.aws",
-            "ap-southeast-7": "dlm.ap-southeast-7.api.aws",
-            "ca-central-1": "dlm.ca-central-1.api.aws",
-            "ca-west-1": "dlm.ca-west-1.api.aws",
-            "cn-north-1": "dlm.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "dlm.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "dlm.eu-central-1.api.aws",
-            "eu-central-2": "dlm.eu-central-2.api.aws",
-            "eu-north-1": "dlm.eu-north-1.api.aws",
-            "eu-south-1": "dlm.eu-south-1.api.aws",
-            "eu-south-2": "dlm.eu-south-2.api.aws",
-            "eu-west-1": "dlm.eu-west-1.api.aws",
-            "eu-west-2": "dlm.eu-west-2.api.aws",
-            "eu-west-3": "dlm.eu-west-3.api.aws",
-            "il-central-1": "dlm.il-central-1.api.aws",
-            "me-central-1": "dlm.me-central-1.api.aws",
-            "me-south-1": "dlm.me-south-1.api.aws",
-            "mx-central-1": "dlm.mx-central-1.api.aws",
-            "sa-east-1": "dlm.sa-east-1.api.aws",
-            "us-east-1": "dlm.us-east-1.api.aws",
-            "us-east-2": "dlm.us-east-2.api.aws",
-            "us-gov-east-1": "dlm.us-gov-east-1.api.aws",
-            "us-gov-west-1": "dlm.us-gov-west-1.api.aws",
-            "us-west-1": "dlm.us-west-1.api.aws",
-            "us-west-2": "dlm.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "dlm-fips.ca-central-1.api.aws",
-            "ca-west-1": "dlm-fips.ca-west-1.api.aws",
-            "us-east-1": "dlm-fips.us-east-1.api.aws",
-            "us-east-2": "dlm-fips.us-east-2.api.aws",
-            "us-gov-east-1": "dlm-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "dlm-fips.us-gov-west-1.api.aws",
-            "us-west-1": "dlm-fips.us-west-1.api.aws",
-            "us-west-2": "dlm-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "us-gov-east-1": "dlm.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "dlm.us-gov-west-1.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

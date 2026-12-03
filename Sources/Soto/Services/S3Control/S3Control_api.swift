@@ -43,7 +43,6 @@ public struct S3Control: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,26 +51,160 @@ public struct S3Control: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "S3 Control"),
+                    ClassicEndpointProvider(
+                        serviceEndpoints: [
+                            "af-south-1": "s3-control.af-south-1.amazonaws.com",
+                            "ap-east-1": "s3-control.ap-east-1.amazonaws.com",
+                            "ap-northeast-1": "s3-control.ap-northeast-1.amazonaws.com",
+                            "ap-northeast-2": "s3-control.ap-northeast-2.amazonaws.com",
+                            "ap-northeast-3": "s3-control.ap-northeast-3.amazonaws.com",
+                            "ap-south-1": "s3-control.ap-south-1.amazonaws.com",
+                            "ap-south-2": "s3-control.ap-south-2.amazonaws.com",
+                            "ap-southeast-1": "s3-control.ap-southeast-1.amazonaws.com",
+                            "ap-southeast-2": "s3-control.ap-southeast-2.amazonaws.com",
+                            "ap-southeast-3": "s3-control.ap-southeast-3.amazonaws.com",
+                            "ap-southeast-4": "s3-control.ap-southeast-4.amazonaws.com",
+                            "ca-central-1": "s3-control.ca-central-1.amazonaws.com",
+                            "ca-west-1": "s3-control.ca-west-1.amazonaws.com",
+                            "cn-north-1": "s3-control.cn-north-1.amazonaws.com.cn",
+                            "cn-northwest-1": "s3-control.cn-northwest-1.amazonaws.com.cn",
+                            "eu-central-1": "s3-control.eu-central-1.amazonaws.com",
+                            "eu-central-2": "s3-control.eu-central-2.amazonaws.com",
+                            "eu-north-1": "s3-control.eu-north-1.amazonaws.com",
+                            "eu-south-1": "s3-control.eu-south-1.amazonaws.com",
+                            "eu-south-2": "s3-control.eu-south-2.amazonaws.com",
+                            "eu-west-1": "s3-control.eu-west-1.amazonaws.com",
+                            "eu-west-2": "s3-control.eu-west-2.amazonaws.com",
+                            "eu-west-3": "s3-control.eu-west-3.amazonaws.com",
+                            "il-central-1": "s3-control.il-central-1.amazonaws.com",
+                            "me-central-1": "s3-control.me-central-1.amazonaws.com",
+                            "me-south-1": "s3-control.me-south-1.amazonaws.com",
+                            "sa-east-1": "s3-control.sa-east-1.amazonaws.com",
+                            "us-east-1": "s3-control.us-east-1.amazonaws.com",
+                            "us-east-2": "s3-control.us-east-2.amazonaws.com",
+                            "us-gov-east-1": "s3-control.us-gov-east-1.amazonaws.com",
+                            "us-gov-west-1": "s3-control.us-gov-west-1.amazonaws.com",
+                            "us-iso-east-1": "s3-control.us-iso-east-1.c2s.ic.gov",
+                            "us-iso-west-1": "s3-control.us-iso-west-1.c2s.ic.gov",
+                            "us-isob-east-1": "s3-control.us-isob-east-1.sc2s.sgov.gov",
+                            "us-west-1": "s3-control.us-west-1.amazonaws.com",
+                            "us-west-2": "s3-control.us-west-2.amazonaws.com",
+                        ],
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "s3-control.dualstack.af-south-1.amazonaws.com",
+                                "ap-east-1": "s3-control.dualstack.ap-east-1.amazonaws.com",
+                                "ap-northeast-1": "s3-control.dualstack.ap-northeast-1.amazonaws.com",
+                                "ap-northeast-2": "s3-control.dualstack.ap-northeast-2.amazonaws.com",
+                                "ap-northeast-3": "s3-control.dualstack.ap-northeast-3.amazonaws.com",
+                                "ap-south-1": "s3-control.dualstack.ap-south-1.amazonaws.com",
+                                "ap-south-2": "s3-control.dualstack.ap-south-2.amazonaws.com",
+                                "ap-southeast-1": "s3-control.dualstack.ap-southeast-1.amazonaws.com",
+                                "ap-southeast-2": "s3-control.dualstack.ap-southeast-2.amazonaws.com",
+                                "ap-southeast-3": "s3-control.dualstack.ap-southeast-3.amazonaws.com",
+                                "ap-southeast-4": "s3-control.dualstack.ap-southeast-4.amazonaws.com",
+                                "ca-central-1": "s3-control.dualstack.ca-central-1.amazonaws.com",
+                                "ca-west-1": "s3-control.dualstack.ca-west-1.amazonaws.com",
+                                "cn-north-1": "s3-control.dualstack.cn-north-1.amazonaws.com.cn",
+                                "cn-northwest-1": "s3-control.dualstack.cn-northwest-1.amazonaws.com.cn",
+                                "eu-central-1": "s3-control.dualstack.eu-central-1.amazonaws.com",
+                                "eu-central-2": "s3-control.dualstack.eu-central-2.amazonaws.com",
+                                "eu-north-1": "s3-control.dualstack.eu-north-1.amazonaws.com",
+                                "eu-south-1": "s3-control.dualstack.eu-south-1.amazonaws.com",
+                                "eu-south-2": "s3-control.dualstack.eu-south-2.amazonaws.com",
+                                "eu-west-1": "s3-control.dualstack.eu-west-1.amazonaws.com",
+                                "eu-west-2": "s3-control.dualstack.eu-west-2.amazonaws.com",
+                                "eu-west-3": "s3-control.dualstack.eu-west-3.amazonaws.com",
+                                "il-central-1": "s3-control.dualstack.il-central-1.amazonaws.com",
+                                "me-central-1": "s3-control.dualstack.me-central-1.amazonaws.com",
+                                "me-south-1": "s3-control.dualstack.me-south-1.amazonaws.com",
+                                "sa-east-1": "s3-control.dualstack.sa-east-1.amazonaws.com",
+                                "us-east-1": "s3-control.dualstack.us-east-1.amazonaws.com",
+                                "us-east-2": "s3-control.dualstack.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "s3-control.dualstack.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "s3-control.dualstack.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "s3-control.dualstack.us-west-1.amazonaws.com",
+                                "us-west-2": "s3-control.dualstack.us-west-2.amazonaws.com",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ca-central-1": "s3-control-fips.dualstack.ca-central-1.amazonaws.com",
+                                "ca-west-1": "s3-control-fips.dualstack.ca-west-1.amazonaws.com",
+                                "us-east-1": "s3-control-fips.dualstack.us-east-1.amazonaws.com",
+                                "us-east-2": "s3-control-fips.dualstack.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "s3-control-fips.dualstack.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "s3-control-fips.dualstack.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "s3-control-fips.dualstack.us-west-1.amazonaws.com",
+                                "us-west-2": "s3-control-fips.dualstack.us-west-2.amazonaws.com",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "s3-control-fips.ca-central-1.amazonaws.com",
+                                "ca-west-1": "s3-control-fips.ca-west-1.amazonaws.com",
+                                "us-east-1": "s3-control-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "s3-control-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "s3-control-fips.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "s3-control-fips.us-gov-west-1.amazonaws.com",
+                                "us-iso-east-1": "s3-control-fips.us-iso-east-1.c2s.ic.gov",
+                                "us-iso-west-1": "s3-control-fips.us-iso-west-1.c2s.ic.gov",
+                                "us-isob-east-1": "s3-control-fips.us-isob-east-1.sc2s.sgov.gov",
+                                "us-west-1": "s3-control-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "s3-control-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "S3Control",
-            sdkId: "S3 Control",
             serviceIdentifier: "s3-control",
             signingName: "s3",
             serviceProtocol: .restxml,
             apiVersion: "2018-08-20",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: S3ControlErrorType.self,
             xmlNamespace: "http://awss3control.amazonaws.com/doc/2018-08-20/",
             middleware: middleware,
@@ -80,110 +213,6 @@ public struct S3Control: AWSService {
             options: options
         )
     }
-
-
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "af-south-1": "s3-control.af-south-1.amazonaws.com",
-        "ap-east-1": "s3-control.ap-east-1.amazonaws.com",
-        "ap-northeast-1": "s3-control.ap-northeast-1.amazonaws.com",
-        "ap-northeast-2": "s3-control.ap-northeast-2.amazonaws.com",
-        "ap-northeast-3": "s3-control.ap-northeast-3.amazonaws.com",
-        "ap-south-1": "s3-control.ap-south-1.amazonaws.com",
-        "ap-south-2": "s3-control.ap-south-2.amazonaws.com",
-        "ap-southeast-1": "s3-control.ap-southeast-1.amazonaws.com",
-        "ap-southeast-2": "s3-control.ap-southeast-2.amazonaws.com",
-        "ap-southeast-3": "s3-control.ap-southeast-3.amazonaws.com",
-        "ap-southeast-4": "s3-control.ap-southeast-4.amazonaws.com",
-        "ca-central-1": "s3-control.ca-central-1.amazonaws.com",
-        "ca-west-1": "s3-control.ca-west-1.amazonaws.com",
-        "cn-north-1": "s3-control.cn-north-1.amazonaws.com.cn",
-        "cn-northwest-1": "s3-control.cn-northwest-1.amazonaws.com.cn",
-        "eu-central-1": "s3-control.eu-central-1.amazonaws.com",
-        "eu-central-2": "s3-control.eu-central-2.amazonaws.com",
-        "eu-north-1": "s3-control.eu-north-1.amazonaws.com",
-        "eu-south-1": "s3-control.eu-south-1.amazonaws.com",
-        "eu-south-2": "s3-control.eu-south-2.amazonaws.com",
-        "eu-west-1": "s3-control.eu-west-1.amazonaws.com",
-        "eu-west-2": "s3-control.eu-west-2.amazonaws.com",
-        "eu-west-3": "s3-control.eu-west-3.amazonaws.com",
-        "il-central-1": "s3-control.il-central-1.amazonaws.com",
-        "me-central-1": "s3-control.me-central-1.amazonaws.com",
-        "me-south-1": "s3-control.me-south-1.amazonaws.com",
-        "sa-east-1": "s3-control.sa-east-1.amazonaws.com",
-        "us-east-1": "s3-control.us-east-1.amazonaws.com",
-        "us-east-2": "s3-control.us-east-2.amazonaws.com",
-        "us-gov-east-1": "s3-control.us-gov-east-1.amazonaws.com",
-        "us-gov-west-1": "s3-control.us-gov-west-1.amazonaws.com",
-        "us-iso-east-1": "s3-control.us-iso-east-1.c2s.ic.gov",
-        "us-iso-west-1": "s3-control.us-iso-west-1.c2s.ic.gov",
-        "us-isob-east-1": "s3-control.us-isob-east-1.sc2s.sgov.gov",
-        "us-west-1": "s3-control.us-west-1.amazonaws.com",
-        "us-west-2": "s3-control.us-west-2.amazonaws.com"
-    ]}
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "s3-control.dualstack.af-south-1.amazonaws.com",
-            "ap-east-1": "s3-control.dualstack.ap-east-1.amazonaws.com",
-            "ap-northeast-1": "s3-control.dualstack.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "s3-control.dualstack.ap-northeast-2.amazonaws.com",
-            "ap-northeast-3": "s3-control.dualstack.ap-northeast-3.amazonaws.com",
-            "ap-south-1": "s3-control.dualstack.ap-south-1.amazonaws.com",
-            "ap-south-2": "s3-control.dualstack.ap-south-2.amazonaws.com",
-            "ap-southeast-1": "s3-control.dualstack.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "s3-control.dualstack.ap-southeast-2.amazonaws.com",
-            "ap-southeast-3": "s3-control.dualstack.ap-southeast-3.amazonaws.com",
-            "ap-southeast-4": "s3-control.dualstack.ap-southeast-4.amazonaws.com",
-            "ca-central-1": "s3-control.dualstack.ca-central-1.amazonaws.com",
-            "ca-west-1": "s3-control.dualstack.ca-west-1.amazonaws.com",
-            "cn-north-1": "s3-control.dualstack.cn-north-1.amazonaws.com.cn",
-            "cn-northwest-1": "s3-control.dualstack.cn-northwest-1.amazonaws.com.cn",
-            "eu-central-1": "s3-control.dualstack.eu-central-1.amazonaws.com",
-            "eu-central-2": "s3-control.dualstack.eu-central-2.amazonaws.com",
-            "eu-north-1": "s3-control.dualstack.eu-north-1.amazonaws.com",
-            "eu-south-1": "s3-control.dualstack.eu-south-1.amazonaws.com",
-            "eu-south-2": "s3-control.dualstack.eu-south-2.amazonaws.com",
-            "eu-west-1": "s3-control.dualstack.eu-west-1.amazonaws.com",
-            "eu-west-2": "s3-control.dualstack.eu-west-2.amazonaws.com",
-            "eu-west-3": "s3-control.dualstack.eu-west-3.amazonaws.com",
-            "il-central-1": "s3-control.dualstack.il-central-1.amazonaws.com",
-            "me-central-1": "s3-control.dualstack.me-central-1.amazonaws.com",
-            "me-south-1": "s3-control.dualstack.me-south-1.amazonaws.com",
-            "sa-east-1": "s3-control.dualstack.sa-east-1.amazonaws.com",
-            "us-east-1": "s3-control.dualstack.us-east-1.amazonaws.com",
-            "us-east-2": "s3-control.dualstack.us-east-2.amazonaws.com",
-            "us-gov-east-1": "s3-control.dualstack.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "s3-control.dualstack.us-gov-west-1.amazonaws.com",
-            "us-west-1": "s3-control.dualstack.us-west-1.amazonaws.com",
-            "us-west-2": "s3-control.dualstack.us-west-2.amazonaws.com"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "s3-control-fips.dualstack.ca-central-1.amazonaws.com",
-            "ca-west-1": "s3-control-fips.dualstack.ca-west-1.amazonaws.com",
-            "us-east-1": "s3-control-fips.dualstack.us-east-1.amazonaws.com",
-            "us-east-2": "s3-control-fips.dualstack.us-east-2.amazonaws.com",
-            "us-gov-east-1": "s3-control-fips.dualstack.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "s3-control-fips.dualstack.us-gov-west-1.amazonaws.com",
-            "us-west-1": "s3-control-fips.dualstack.us-west-1.amazonaws.com",
-            "us-west-2": "s3-control-fips.dualstack.us-west-2.amazonaws.com"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "s3-control-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "s3-control-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "s3-control-fips.us-east-1.amazonaws.com",
-            "us-east-2": "s3-control-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "s3-control-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "s3-control-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "s3-control-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "s3-control-fips.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "s3-control-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "s3-control-fips.us-west-1.amazonaws.com",
-            "us-west-2": "s3-control-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

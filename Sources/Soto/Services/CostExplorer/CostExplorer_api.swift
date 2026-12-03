@@ -42,7 +42,7 @@ public struct CostExplorer: AWSService {
     /// Initialize the CostExplorer client
     /// - parameters:
     ///     - client: AWSClient used to process requests
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
+    ///     - region: Region of server you want to communicate with. This will override the partition parameter.
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -50,26 +50,77 @@ public struct CostExplorer: AWSService {
     ///     - options: Service options
     public init(
         client: AWSClient,
-        partition: AWSPartition = .aws,
+        region: SotoCore.Region? = nil,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Cost Explorer"),
+                    ClassicEndpointProvider(
+                        serviceEndpoints: [
+                            "aws-cn-global": "ce.cn-northwest-1.amazonaws.com.cn",
+                            "aws-global": "ce.us-east-1.amazonaws.com",
+                            "aws-iso-b-global": "ce.us-isob-east-1.sc2s.sgov.gov",
+                            "aws-iso-f-global": "ce.us-isof-south-1.csp.hci.ic.gov",
+                            "aws-iso-global": "ce.us-iso-east-1.c2s.ic.gov",
+                        ],
+                        partitionEndpoints: [
+                            .aws: (endpoint: "aws-global", region: .useast1),
+                            .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1),
+                            .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
+                            .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
+                            .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
-            region: nil,
-            partition: partition,
+            region: region,
             amzTarget: "AWSInsightsIndexService",
             serviceName: "CostExplorer",
-            sdkId: "Cost Explorer",
             serviceIdentifier: "ce",
             serviceProtocol: .json(version: "1.1"),
             apiVersion: "2017-10-25",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            partitionEndpoints: Self.partitionEndpoints,
+            endpointProviders: endpointProviders,
             errorType: CostExplorerErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -77,26 +128,6 @@ public struct CostExplorer: AWSService {
             options: options
         )
     }
-
-
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "aws-cn-global": "ce.cn-northwest-1.amazonaws.com.cn",
-        "aws-global": "ce.us-east-1.amazonaws.com",
-        "aws-iso-b-global": "ce.us-isob-east-1.sc2s.sgov.gov",
-        "aws-iso-f-global": "ce.us-isof-south-1.csp.hci.ic.gov",
-        "aws-iso-global": "ce.us-iso-east-1.c2s.ic.gov"
-    ]}
-
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1),
-        .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1),
-        .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
-        .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
-        .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1)
-    ]}
-
 
     // MARK: API Calls
 

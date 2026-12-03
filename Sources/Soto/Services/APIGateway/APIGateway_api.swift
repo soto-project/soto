@@ -43,7 +43,6 @@ public struct APIGateway: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - timeout: Timeout value for HTTP requests
     ///     - byteBufferAllocator: Allocator for ByteBuffers
@@ -51,36 +50,52 @@ public struct APIGateway: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
-        self.client = client
-        self.config = AWSServiceConfig(
-            region: region,
-            partition: region?.partition ?? partition,
-            serviceName: "APIGateway",
-            sdkId: "API Gateway",
-            serviceIdentifier: "apigateway",
-            serviceProtocol: .restjson,
-            apiVersion: "2015-07-09",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
-            errorType: APIGatewayErrorType.self,
-            middleware: AWSEditHeadersMiddleware(.add(name: .accept, value: "application/json")),
-            timeout: timeout,
-            byteBufferAllocator: byteBufferAllocator,
-            options: options
-        )
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: AWSEditHeadersMiddleware(.add(name: .accept, value: "application/json")),
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "API Gateway"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "apigateway-fips.ca-central-1.amazonaws.com",
+                                "ca-west-1": "apigateway-fips.ca-west-1.amazonaws.com",
+                                "us-east-1": "apigateway-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "apigateway-fips.us-east-2.amazonaws.com",
+                                "us-west-1": "apigateway-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "apigateway-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: AWSEditHeadersMiddleware(.add(name: .accept, value: "application/json")),
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
     }
 
     /// Initialize the APIGateway client
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -89,48 +104,83 @@ public struct APIGateway: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: some AWSMiddlewareProtocol,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: AWSMiddlewareStack {
+                    middleware
+                    AWSEditHeadersMiddleware(.add(name: .accept, value: "application/json"))
+                },
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "API Gateway"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "apigateway-fips.ca-central-1.amazonaws.com",
+                                "ca-west-1": "apigateway-fips.ca-west-1.amazonaws.com",
+                                "us-east-1": "apigateway-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "apigateway-fips.us-east-2.amazonaws.com",
+                                "us-west-1": "apigateway-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "apigateway-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: AWSMiddlewareStack {
+                    middleware
+                    AWSEditHeadersMiddleware(.add(name: .accept, value: "application/json"))
+                },
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "APIGateway",
-            sdkId: "API Gateway",
             serviceIdentifier: "apigateway",
             serviceProtocol: .restjson,
             apiVersion: "2015-07-09",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: APIGatewayErrorType.self,
-            middleware: AWSMiddlewareStack {
-                middleware
-                AWSEditHeadersMiddleware(.add(name: .accept, value: "application/json"))
-            },
+            middleware: middleware,
             timeout: timeout,
             byteBufferAllocator: byteBufferAllocator,
             options: options
         )
     }
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "apigateway-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "apigateway-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "apigateway-fips.us-east-1.amazonaws.com",
-            "us-east-2": "apigateway-fips.us-east-2.amazonaws.com",
-            "us-west-1": "apigateway-fips.us-west-1.amazonaws.com",
-            "us-west-2": "apigateway-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

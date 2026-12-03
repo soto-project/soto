@@ -43,7 +43,6 @@ public struct CognitoIdentityProvider: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,25 +51,112 @@ public struct CognitoIdentityProvider: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Cognito Identity Provider"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "cognito-idp.af-south-1.amazonaws.com",
+                                "ap-east-1": "cognito-idp.ap-east-1.amazonaws.com",
+                                "ap-northeast-1": "cognito-idp.ap-northeast-1.amazonaws.com",
+                                "ap-northeast-2": "cognito-idp.ap-northeast-2.amazonaws.com",
+                                "ap-northeast-3": "cognito-idp.ap-northeast-3.amazonaws.com",
+                                "ap-south-1": "cognito-idp.ap-south-1.amazonaws.com",
+                                "ap-south-2": "cognito-idp.ap-south-2.amazonaws.com",
+                                "ap-southeast-1": "cognito-idp.ap-southeast-1.amazonaws.com",
+                                "ap-southeast-2": "cognito-idp.ap-southeast-2.amazonaws.com",
+                                "ap-southeast-3": "cognito-idp.ap-southeast-3.amazonaws.com",
+                                "ap-southeast-4": "cognito-idp.ap-southeast-4.amazonaws.com",
+                                "ap-southeast-5": "cognito-idp.ap-southeast-5.amazonaws.com",
+                                "ca-central-1": "cognito-idp.ca-central-1.amazonaws.com",
+                                "ca-west-1": "cognito-idp.ca-west-1.amazonaws.com",
+                                "eu-central-1": "cognito-idp.eu-central-1.amazonaws.com",
+                                "eu-central-2": "cognito-idp.eu-central-2.amazonaws.com",
+                                "eu-north-1": "cognito-idp.eu-north-1.amazonaws.com",
+                                "eu-south-1": "cognito-idp.eu-south-1.amazonaws.com",
+                                "eu-south-2": "cognito-idp.eu-south-2.amazonaws.com",
+                                "eu-west-1": "cognito-idp.eu-west-1.amazonaws.com",
+                                "eu-west-2": "cognito-idp.eu-west-2.amazonaws.com",
+                                "eu-west-3": "cognito-idp.eu-west-3.amazonaws.com",
+                                "il-central-1": "cognito-idp.il-central-1.amazonaws.com",
+                                "me-central-1": "cognito-idp.me-central-1.amazonaws.com",
+                                "me-south-1": "cognito-idp.me-south-1.amazonaws.com",
+                                "sa-east-1": "cognito-idp.sa-east-1.amazonaws.com",
+                                "us-east-1": "cognito-idp.us-east-1.amazonaws.com",
+                                "us-east-2": "cognito-idp.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "cognito-idp.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "cognito-idp.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "cognito-idp.us-west-1.amazonaws.com",
+                                "us-west-2": "cognito-idp.us-west-2.amazonaws.com",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "us-east-1": "cognito-idp-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "cognito-idp-fips.us-east-2.amazonaws.com",
+                                "us-gov-west-1": "cognito-idp-fips.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "cognito-idp-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "cognito-idp-fips.us-west-2.amazonaws.com",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "us-east-1": "cognito-idp-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "cognito-idp-fips.us-east-2.amazonaws.com",
+                                "us-gov-west-1": "cognito-idp-fips.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "cognito-idp-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "cognito-idp-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             amzTarget: "AWSCognitoIdentityProviderService",
             serviceName: "CognitoIdentityProvider",
-            sdkId: "Cognito Identity Provider",
             serviceIdentifier: "cognito-idp",
             serviceProtocol: .json(version: "1.1"),
             apiVersion: "2016-04-18",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: CognitoIdentityProviderErrorType.self,
             xmlNamespace: "http://cognito-idp.amazonaws.com/doc/2016-04-18/",
             middleware: middleware,
@@ -79,61 +165,6 @@ public struct CognitoIdentityProvider: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "cognito-idp.af-south-1.amazonaws.com",
-            "ap-east-1": "cognito-idp.ap-east-1.amazonaws.com",
-            "ap-northeast-1": "cognito-idp.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "cognito-idp.ap-northeast-2.amazonaws.com",
-            "ap-northeast-3": "cognito-idp.ap-northeast-3.amazonaws.com",
-            "ap-south-1": "cognito-idp.ap-south-1.amazonaws.com",
-            "ap-south-2": "cognito-idp.ap-south-2.amazonaws.com",
-            "ap-southeast-1": "cognito-idp.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "cognito-idp.ap-southeast-2.amazonaws.com",
-            "ap-southeast-3": "cognito-idp.ap-southeast-3.amazonaws.com",
-            "ap-southeast-4": "cognito-idp.ap-southeast-4.amazonaws.com",
-            "ap-southeast-5": "cognito-idp.ap-southeast-5.amazonaws.com",
-            "ca-central-1": "cognito-idp.ca-central-1.amazonaws.com",
-            "ca-west-1": "cognito-idp.ca-west-1.amazonaws.com",
-            "eu-central-1": "cognito-idp.eu-central-1.amazonaws.com",
-            "eu-central-2": "cognito-idp.eu-central-2.amazonaws.com",
-            "eu-north-1": "cognito-idp.eu-north-1.amazonaws.com",
-            "eu-south-1": "cognito-idp.eu-south-1.amazonaws.com",
-            "eu-south-2": "cognito-idp.eu-south-2.amazonaws.com",
-            "eu-west-1": "cognito-idp.eu-west-1.amazonaws.com",
-            "eu-west-2": "cognito-idp.eu-west-2.amazonaws.com",
-            "eu-west-3": "cognito-idp.eu-west-3.amazonaws.com",
-            "il-central-1": "cognito-idp.il-central-1.amazonaws.com",
-            "me-central-1": "cognito-idp.me-central-1.amazonaws.com",
-            "me-south-1": "cognito-idp.me-south-1.amazonaws.com",
-            "sa-east-1": "cognito-idp.sa-east-1.amazonaws.com",
-            "us-east-1": "cognito-idp.us-east-1.amazonaws.com",
-            "us-east-2": "cognito-idp.us-east-2.amazonaws.com",
-            "us-gov-east-1": "cognito-idp.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "cognito-idp.us-gov-west-1.amazonaws.com",
-            "us-west-1": "cognito-idp.us-west-1.amazonaws.com",
-            "us-west-2": "cognito-idp.us-west-2.amazonaws.com"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "us-east-1": "cognito-idp-fips.us-east-1.amazonaws.com",
-            "us-east-2": "cognito-idp-fips.us-east-2.amazonaws.com",
-            "us-gov-west-1": "cognito-idp-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "cognito-idp-fips.us-west-1.amazonaws.com",
-            "us-west-2": "cognito-idp-fips.us-west-2.amazonaws.com"
-        ]),
-        [.fips]: .init(endpoints: [
-            "us-east-1": "cognito-idp-fips.us-east-1.amazonaws.com",
-            "us-east-2": "cognito-idp-fips.us-east-2.amazonaws.com",
-            "us-gov-west-1": "cognito-idp-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "cognito-idp-fips.us-west-1.amazonaws.com",
-            "us-west-2": "cognito-idp-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

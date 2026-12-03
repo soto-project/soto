@@ -43,7 +43,6 @@ public struct SSOOIDC: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,25 +51,98 @@ public struct SSOOIDC: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "SSO OIDC"),
+                    ClassicEndpointProvider(
+                        serviceEndpoints: [
+                            "af-south-1": "oidc.af-south-1.amazonaws.com",
+                            "ap-east-1": "oidc.ap-east-1.amazonaws.com",
+                            "ap-northeast-1": "oidc.ap-northeast-1.amazonaws.com",
+                            "ap-northeast-2": "oidc.ap-northeast-2.amazonaws.com",
+                            "ap-northeast-3": "oidc.ap-northeast-3.amazonaws.com",
+                            "ap-south-1": "oidc.ap-south-1.amazonaws.com",
+                            "ap-south-2": "oidc.ap-south-2.amazonaws.com",
+                            "ap-southeast-1": "oidc.ap-southeast-1.amazonaws.com",
+                            "ap-southeast-2": "oidc.ap-southeast-2.amazonaws.com",
+                            "ap-southeast-3": "oidc.ap-southeast-3.amazonaws.com",
+                            "ap-southeast-4": "oidc.ap-southeast-4.amazonaws.com",
+                            "ap-southeast-5": "oidc.ap-southeast-5.amazonaws.com",
+                            "ca-central-1": "oidc.ca-central-1.amazonaws.com",
+                            "ca-west-1": "oidc.ca-west-1.amazonaws.com",
+                            "cn-north-1": "oidc.cn-north-1.amazonaws.com.cn",
+                            "cn-northwest-1": "oidc.cn-northwest-1.amazonaws.com.cn",
+                            "eu-central-1": "oidc.eu-central-1.amazonaws.com",
+                            "eu-central-2": "oidc.eu-central-2.amazonaws.com",
+                            "eu-north-1": "oidc.eu-north-1.amazonaws.com",
+                            "eu-south-1": "oidc.eu-south-1.amazonaws.com",
+                            "eu-south-2": "oidc.eu-south-2.amazonaws.com",
+                            "eu-west-1": "oidc.eu-west-1.amazonaws.com",
+                            "eu-west-2": "oidc.eu-west-2.amazonaws.com",
+                            "eu-west-3": "oidc.eu-west-3.amazonaws.com",
+                            "il-central-1": "oidc.il-central-1.amazonaws.com",
+                            "me-central-1": "oidc.me-central-1.amazonaws.com",
+                            "me-south-1": "oidc.me-south-1.amazonaws.com",
+                            "sa-east-1": "oidc.sa-east-1.amazonaws.com",
+                            "us-east-1": "oidc.us-east-1.amazonaws.com",
+                            "us-east-2": "oidc.us-east-2.amazonaws.com",
+                            "us-gov-east-1": "oidc.us-gov-east-1.amazonaws.com",
+                            "us-gov-west-1": "oidc.us-gov-west-1.amazonaws.com",
+                            "us-west-1": "oidc.us-west-1.amazonaws.com",
+                            "us-west-2": "oidc.us-west-2.amazonaws.com",
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "SSOOIDC",
-            sdkId: "SSO OIDC",
             serviceIdentifier: "oidc",
             signingName: "sso-oauth",
             serviceProtocol: .restjson,
             apiVersion: "2019-06-10",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
+            endpointProviders: endpointProviders,
             errorType: SSOOIDCErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -78,47 +150,6 @@ public struct SSOOIDC: AWSService {
             options: options
         )
     }
-
-
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "af-south-1": "oidc.af-south-1.amazonaws.com",
-        "ap-east-1": "oidc.ap-east-1.amazonaws.com",
-        "ap-northeast-1": "oidc.ap-northeast-1.amazonaws.com",
-        "ap-northeast-2": "oidc.ap-northeast-2.amazonaws.com",
-        "ap-northeast-3": "oidc.ap-northeast-3.amazonaws.com",
-        "ap-south-1": "oidc.ap-south-1.amazonaws.com",
-        "ap-south-2": "oidc.ap-south-2.amazonaws.com",
-        "ap-southeast-1": "oidc.ap-southeast-1.amazonaws.com",
-        "ap-southeast-2": "oidc.ap-southeast-2.amazonaws.com",
-        "ap-southeast-3": "oidc.ap-southeast-3.amazonaws.com",
-        "ap-southeast-4": "oidc.ap-southeast-4.amazonaws.com",
-        "ap-southeast-5": "oidc.ap-southeast-5.amazonaws.com",
-        "ca-central-1": "oidc.ca-central-1.amazonaws.com",
-        "ca-west-1": "oidc.ca-west-1.amazonaws.com",
-        "cn-north-1": "oidc.cn-north-1.amazonaws.com.cn",
-        "cn-northwest-1": "oidc.cn-northwest-1.amazonaws.com.cn",
-        "eu-central-1": "oidc.eu-central-1.amazonaws.com",
-        "eu-central-2": "oidc.eu-central-2.amazonaws.com",
-        "eu-north-1": "oidc.eu-north-1.amazonaws.com",
-        "eu-south-1": "oidc.eu-south-1.amazonaws.com",
-        "eu-south-2": "oidc.eu-south-2.amazonaws.com",
-        "eu-west-1": "oidc.eu-west-1.amazonaws.com",
-        "eu-west-2": "oidc.eu-west-2.amazonaws.com",
-        "eu-west-3": "oidc.eu-west-3.amazonaws.com",
-        "il-central-1": "oidc.il-central-1.amazonaws.com",
-        "me-central-1": "oidc.me-central-1.amazonaws.com",
-        "me-south-1": "oidc.me-south-1.amazonaws.com",
-        "sa-east-1": "oidc.sa-east-1.amazonaws.com",
-        "us-east-1": "oidc.us-east-1.amazonaws.com",
-        "us-east-2": "oidc.us-east-2.amazonaws.com",
-        "us-gov-east-1": "oidc.us-gov-east-1.amazonaws.com",
-        "us-gov-west-1": "oidc.us-gov-west-1.amazonaws.com",
-        "us-west-1": "oidc.us-west-1.amazonaws.com",
-        "us-west-2": "oidc.us-west-2.amazonaws.com"
-    ]}
-
-
 
     // MARK: API Calls
 

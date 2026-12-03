@@ -43,7 +43,6 @@ public struct DirectoryService: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,25 +51,77 @@ public struct DirectoryService: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Directory Service"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "ds-fips.ca-central-1.amazonaws.com",
+                                "ca-west-1": "ds-fips.ca-west-1.amazonaws.com",
+                                "us-east-1": "ds-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "ds-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "ds-fips.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "ds-fips.us-gov-west-1.amazonaws.com",
+                                "us-iso-east-1": "ds-fips.us-iso-east-1.c2s.ic.gov",
+                                "us-iso-west-1": "ds-fips.us-iso-west-1.c2s.ic.gov",
+                                "us-isob-east-1": "ds-fips.us-isob-east-1.sc2s.sgov.gov",
+                                "us-west-1": "ds-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "ds-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             amzTarget: "DirectoryService_20150416",
             serviceName: "DirectoryService",
-            sdkId: "Directory Service",
             serviceIdentifier: "ds",
             serviceProtocol: .json(version: "1.1"),
             apiVersion: "2015-04-16",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: DirectoryServiceErrorType.self,
             xmlNamespace: "http://directoryservice.amazonaws.com/doc/2015-04-16/",
             middleware: middleware,
@@ -79,26 +130,6 @@ public struct DirectoryService: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "ds-fips.ca-central-1.amazonaws.com",
-            "ca-west-1": "ds-fips.ca-west-1.amazonaws.com",
-            "us-east-1": "ds-fips.us-east-1.amazonaws.com",
-            "us-east-2": "ds-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "ds-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "ds-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "ds-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "ds-fips.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "ds-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "ds-fips.us-west-1.amazonaws.com",
-            "us-west-2": "ds-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

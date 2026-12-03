@@ -43,7 +43,6 @@ public struct ServerlessApplicationRepository: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,24 +51,72 @@ public struct ServerlessApplicationRepository: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "ServerlessApplicationRepository"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "serverlessrepo-fips.ca-central-1.amazonaws.com",
+                                "us-east-1": "serverlessrepo-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "serverlessrepo-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "serverlessrepo.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "serverlessrepo.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "serverlessrepo-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "serverlessrepo-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "ServerlessApplicationRepository",
-            sdkId: "ServerlessApplicationRepository",
             serviceIdentifier: "serverlessrepo",
             serviceProtocol: .restjson,
             apiVersion: "2017-09-08",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: ServerlessApplicationRepositoryErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -77,22 +124,6 @@ public struct ServerlessApplicationRepository: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "serverlessrepo-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "serverlessrepo-fips.us-east-1.amazonaws.com",
-            "us-east-2": "serverlessrepo-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "serverlessrepo.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "serverlessrepo.us-gov-west-1.amazonaws.com",
-            "us-west-1": "serverlessrepo-fips.us-west-1.amazonaws.com",
-            "us-west-2": "serverlessrepo-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

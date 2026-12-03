@@ -43,7 +43,6 @@ public struct Comprehend: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,25 +51,94 @@ public struct Comprehend: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Comprehend"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "ap-northeast-1": "comprehend.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "comprehend.ap-northeast-2.api.aws",
+                                "ap-south-1": "comprehend.ap-south-1.api.aws",
+                                "ap-southeast-1": "comprehend.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "comprehend.ap-southeast-2.api.aws",
+                                "ca-central-1": "comprehend.ca-central-1.api.aws",
+                                "eu-central-1": "comprehend.eu-central-1.api.aws",
+                                "eu-west-1": "comprehend.eu-west-1.api.aws",
+                                "eu-west-2": "comprehend.eu-west-2.api.aws",
+                                "us-east-1": "comprehend.us-east-1.api.aws",
+                                "us-east-2": "comprehend.us-east-2.api.aws",
+                                "us-gov-west-1": "comprehend.us-gov-west-1.api.aws",
+                                "us-west-2": "comprehend.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ca-central-1": "comprehend-fips.ca-central-1.api.aws",
+                                "us-east-1": "comprehend-fips.us-east-1.api.aws",
+                                "us-east-2": "comprehend-fips.us-east-2.api.aws",
+                                "us-gov-west-1": "comprehend-fips.us-gov-west-1.api.aws",
+                                "us-west-2": "comprehend-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "comprehend-fips.ca-central-1.amazonaws.com",
+                                "us-east-1": "comprehend-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "comprehend-fips.us-east-2.amazonaws.com",
+                                "us-gov-west-1": "comprehend-fips.us-gov-west-1.amazonaws.com",
+                                "us-iso-east-1": "comprehend-fips.us-iso-east-1.c2s.ic.gov",
+                                "us-west-2": "comprehend-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             amzTarget: "Comprehend_20171127",
             serviceName: "Comprehend",
-            sdkId: "Comprehend",
             serviceIdentifier: "comprehend",
             serviceProtocol: .json(version: "1.1"),
             apiVersion: "2017-11-27",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: ComprehendErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -78,43 +146,6 @@ public struct Comprehend: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "ap-northeast-1": "comprehend.ap-northeast-1.api.aws",
-            "ap-northeast-2": "comprehend.ap-northeast-2.api.aws",
-            "ap-south-1": "comprehend.ap-south-1.api.aws",
-            "ap-southeast-1": "comprehend.ap-southeast-1.api.aws",
-            "ap-southeast-2": "comprehend.ap-southeast-2.api.aws",
-            "ca-central-1": "comprehend.ca-central-1.api.aws",
-            "eu-central-1": "comprehend.eu-central-1.api.aws",
-            "eu-west-1": "comprehend.eu-west-1.api.aws",
-            "eu-west-2": "comprehend.eu-west-2.api.aws",
-            "us-east-1": "comprehend.us-east-1.api.aws",
-            "us-east-2": "comprehend.us-east-2.api.aws",
-            "us-gov-west-1": "comprehend.us-gov-west-1.api.aws",
-            "us-west-2": "comprehend.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "comprehend-fips.ca-central-1.api.aws",
-            "us-east-1": "comprehend-fips.us-east-1.api.aws",
-            "us-east-2": "comprehend-fips.us-east-2.api.aws",
-            "us-gov-west-1": "comprehend-fips.us-gov-west-1.api.aws",
-            "us-west-2": "comprehend-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "comprehend-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "comprehend-fips.us-east-1.amazonaws.com",
-            "us-east-2": "comprehend-fips.us-east-2.amazonaws.com",
-            "us-gov-west-1": "comprehend-fips.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "comprehend-fips.us-iso-east-1.c2s.ic.gov",
-            "us-west-2": "comprehend-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

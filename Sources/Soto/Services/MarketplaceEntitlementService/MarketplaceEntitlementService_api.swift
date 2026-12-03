@@ -43,7 +43,6 @@ public struct MarketplaceEntitlementService: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,27 +51,72 @@ public struct MarketplaceEntitlementService: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Marketplace Entitlement Service"),
+                    ClassicEndpointProvider(
+                        serviceEndpoints: [
+                            "cn-northwest-1": "entitlement-marketplace.cn-northwest-1.amazonaws.com.cn",
+                        ],
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "cn-northwest-1": "entitlement-marketplace.cn-northwest-1.api.amazonwebservices.com.cn",
+                                "us-east-1": "entitlement-marketplace.us-east-1.api.aws",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             amzTarget: "AWSMPEntitlementService",
             serviceName: "MarketplaceEntitlementService",
-            sdkId: "Marketplace Entitlement Service",
             serviceIdentifier: "entitlement.marketplace",
             signingName: "aws-marketplace",
             serviceProtocol: .json(version: "1.1"),
             apiVersion: "2017-01-11",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: MarketplaceEntitlementServiceErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -80,21 +124,6 @@ public struct MarketplaceEntitlementService: AWSService {
             options: options
         )
     }
-
-
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "cn-northwest-1": "entitlement-marketplace.cn-northwest-1.amazonaws.com.cn"
-    ]}
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "cn-northwest-1": "entitlement-marketplace.cn-northwest-1.api.amazonwebservices.com.cn",
-            "us-east-1": "entitlement-marketplace.us-east-1.api.aws"
-        ])
-    ]}
 
     // MARK: API Calls
 

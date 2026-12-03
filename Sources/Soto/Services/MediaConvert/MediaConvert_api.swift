@@ -43,7 +43,6 @@ public struct MediaConvert: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,24 +51,103 @@ public struct MediaConvert: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "MediaConvert"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "af-south-1": "mediaconvert.af-south-1.api.aws",
+                                "ap-northeast-1": "mediaconvert.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "mediaconvert.ap-northeast-2.api.aws",
+                                "ap-northeast-3": "mediaconvert.ap-northeast-3.api.aws",
+                                "ap-south-1": "mediaconvert.ap-south-1.api.aws",
+                                "ap-southeast-1": "mediaconvert.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "mediaconvert.ap-southeast-2.api.aws",
+                                "ap-southeast-4": "mediaconvert.ap-southeast-4.api.aws",
+                                "ca-central-1": "mediaconvert.ca-central-1.api.aws",
+                                "cn-northwest-1": "mediaconvert.cn-northwest-1.api.amazonwebservices.com.cn",
+                                "eu-central-1": "mediaconvert.eu-central-1.api.aws",
+                                "eu-north-1": "mediaconvert.eu-north-1.api.aws",
+                                "eu-west-1": "mediaconvert.eu-west-1.api.aws",
+                                "eu-west-2": "mediaconvert.eu-west-2.api.aws",
+                                "eu-west-3": "mediaconvert.eu-west-3.api.aws",
+                                "me-central-1": "mediaconvert.me-central-1.api.aws",
+                                "sa-east-1": "mediaconvert.sa-east-1.api.aws",
+                                "us-east-1": "mediaconvert.us-east-1.api.aws",
+                                "us-east-2": "mediaconvert.us-east-2.api.aws",
+                                "us-gov-west-1": "mediaconvert.us-gov-west-1.api.aws",
+                                "us-west-1": "mediaconvert.us-west-1.api.aws",
+                                "us-west-2": "mediaconvert.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ca-central-1": "mediaconvert-fips.ca-central-1.api.aws",
+                                "us-east-1": "mediaconvert-fips.us-east-1.api.aws",
+                                "us-east-2": "mediaconvert-fips.us-east-2.api.aws",
+                                "us-gov-west-1": "mediaconvert.us-gov-west-1.api.aws",
+                                "us-west-1": "mediaconvert-fips.us-west-1.api.aws",
+                                "us-west-2": "mediaconvert-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "ca-central-1": "mediaconvert-fips.ca-central-1.amazonaws.com",
+                                "us-east-1": "mediaconvert-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "mediaconvert-fips.us-east-2.amazonaws.com",
+                                "us-gov-west-1": "mediaconvert.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "mediaconvert-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "mediaconvert-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "MediaConvert",
-            sdkId: "MediaConvert",
             serviceIdentifier: "mediaconvert",
             serviceProtocol: .restjson,
             apiVersion: "2017-08-29",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: MediaConvertErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -77,53 +155,6 @@ public struct MediaConvert: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "af-south-1": "mediaconvert.af-south-1.api.aws",
-            "ap-northeast-1": "mediaconvert.ap-northeast-1.api.aws",
-            "ap-northeast-2": "mediaconvert.ap-northeast-2.api.aws",
-            "ap-northeast-3": "mediaconvert.ap-northeast-3.api.aws",
-            "ap-south-1": "mediaconvert.ap-south-1.api.aws",
-            "ap-southeast-1": "mediaconvert.ap-southeast-1.api.aws",
-            "ap-southeast-2": "mediaconvert.ap-southeast-2.api.aws",
-            "ap-southeast-4": "mediaconvert.ap-southeast-4.api.aws",
-            "ca-central-1": "mediaconvert.ca-central-1.api.aws",
-            "cn-northwest-1": "mediaconvert.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "mediaconvert.eu-central-1.api.aws",
-            "eu-north-1": "mediaconvert.eu-north-1.api.aws",
-            "eu-west-1": "mediaconvert.eu-west-1.api.aws",
-            "eu-west-2": "mediaconvert.eu-west-2.api.aws",
-            "eu-west-3": "mediaconvert.eu-west-3.api.aws",
-            "me-central-1": "mediaconvert.me-central-1.api.aws",
-            "sa-east-1": "mediaconvert.sa-east-1.api.aws",
-            "us-east-1": "mediaconvert.us-east-1.api.aws",
-            "us-east-2": "mediaconvert.us-east-2.api.aws",
-            "us-gov-west-1": "mediaconvert.us-gov-west-1.api.aws",
-            "us-west-1": "mediaconvert.us-west-1.api.aws",
-            "us-west-2": "mediaconvert.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ca-central-1": "mediaconvert-fips.ca-central-1.api.aws",
-            "us-east-1": "mediaconvert-fips.us-east-1.api.aws",
-            "us-east-2": "mediaconvert-fips.us-east-2.api.aws",
-            "us-gov-west-1": "mediaconvert.us-gov-west-1.api.aws",
-            "us-west-1": "mediaconvert-fips.us-west-1.api.aws",
-            "us-west-2": "mediaconvert-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ca-central-1": "mediaconvert-fips.ca-central-1.amazonaws.com",
-            "us-east-1": "mediaconvert-fips.us-east-1.amazonaws.com",
-            "us-east-2": "mediaconvert-fips.us-east-2.amazonaws.com",
-            "us-gov-west-1": "mediaconvert.us-gov-west-1.amazonaws.com",
-            "us-west-1": "mediaconvert-fips.us-west-1.amazonaws.com",
-            "us-west-2": "mediaconvert-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

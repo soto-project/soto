@@ -43,7 +43,6 @@ public struct Batch: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,24 +51,101 @@ public struct Batch: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Batch"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "af-south-1": "fips.batch.af-south-1.amazonaws.com",
+                                "ap-east-1": "fips.batch.ap-east-1.amazonaws.com",
+                                "ap-east-2": "fips.batch.ap-east-2.amazonaws.com",
+                                "ap-northeast-1": "fips.batch.ap-northeast-1.amazonaws.com",
+                                "ap-northeast-2": "fips.batch.ap-northeast-2.amazonaws.com",
+                                "ap-northeast-3": "fips.batch.ap-northeast-3.amazonaws.com",
+                                "ap-south-1": "fips.batch.ap-south-1.amazonaws.com",
+                                "ap-south-2": "fips.batch.ap-south-2.amazonaws.com",
+                                "ap-southeast-1": "fips.batch.ap-southeast-1.amazonaws.com",
+                                "ap-southeast-2": "fips.batch.ap-southeast-2.amazonaws.com",
+                                "ap-southeast-3": "fips.batch.ap-southeast-3.amazonaws.com",
+                                "ap-southeast-4": "fips.batch.ap-southeast-4.amazonaws.com",
+                                "ap-southeast-5": "fips.batch.ap-southeast-5.amazonaws.com",
+                                "ap-southeast-6": "fips.batch.ap-southeast-6.amazonaws.com",
+                                "ap-southeast-7": "fips.batch.ap-southeast-7.amazonaws.com",
+                                "ca-central-1": "fips.batch.ca-central-1.amazonaws.com",
+                                "ca-west-1": "fips.batch.ca-west-1.amazonaws.com",
+                                "eu-central-1": "fips.batch.eu-central-1.amazonaws.com",
+                                "eu-central-2": "fips.batch.eu-central-2.amazonaws.com",
+                                "eu-north-1": "fips.batch.eu-north-1.amazonaws.com",
+                                "eu-south-1": "fips.batch.eu-south-1.amazonaws.com",
+                                "eu-south-2": "fips.batch.eu-south-2.amazonaws.com",
+                                "eu-west-1": "fips.batch.eu-west-1.amazonaws.com",
+                                "eu-west-2": "fips.batch.eu-west-2.amazonaws.com",
+                                "eu-west-3": "fips.batch.eu-west-3.amazonaws.com",
+                                "il-central-1": "fips.batch.il-central-1.amazonaws.com",
+                                "me-central-1": "fips.batch.me-central-1.amazonaws.com",
+                                "me-south-1": "fips.batch.me-south-1.amazonaws.com",
+                                "mx-central-1": "fips.batch.mx-central-1.amazonaws.com",
+                                "sa-east-1": "fips.batch.sa-east-1.amazonaws.com",
+                                "us-east-1": "fips.batch.us-east-1.amazonaws.com",
+                                "us-east-2": "fips.batch.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "batch.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "batch.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "fips.batch.us-west-1.amazonaws.com",
+                                "us-west-2": "fips.batch.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             serviceName: "Batch",
-            sdkId: "Batch",
             serviceIdentifier: "batch",
             serviceProtocol: .restjson,
             apiVersion: "2016-08-10",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: BatchErrorType.self,
             xmlNamespace: "http://batch.amazonaws.com/doc/2016-08-10/",
             middleware: middleware,
@@ -78,51 +154,6 @@ public struct Batch: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "af-south-1": "fips.batch.af-south-1.amazonaws.com",
-            "ap-east-1": "fips.batch.ap-east-1.amazonaws.com",
-            "ap-east-2": "fips.batch.ap-east-2.amazonaws.com",
-            "ap-northeast-1": "fips.batch.ap-northeast-1.amazonaws.com",
-            "ap-northeast-2": "fips.batch.ap-northeast-2.amazonaws.com",
-            "ap-northeast-3": "fips.batch.ap-northeast-3.amazonaws.com",
-            "ap-south-1": "fips.batch.ap-south-1.amazonaws.com",
-            "ap-south-2": "fips.batch.ap-south-2.amazonaws.com",
-            "ap-southeast-1": "fips.batch.ap-southeast-1.amazonaws.com",
-            "ap-southeast-2": "fips.batch.ap-southeast-2.amazonaws.com",
-            "ap-southeast-3": "fips.batch.ap-southeast-3.amazonaws.com",
-            "ap-southeast-4": "fips.batch.ap-southeast-4.amazonaws.com",
-            "ap-southeast-5": "fips.batch.ap-southeast-5.amazonaws.com",
-            "ap-southeast-6": "fips.batch.ap-southeast-6.amazonaws.com",
-            "ap-southeast-7": "fips.batch.ap-southeast-7.amazonaws.com",
-            "ca-central-1": "fips.batch.ca-central-1.amazonaws.com",
-            "ca-west-1": "fips.batch.ca-west-1.amazonaws.com",
-            "eu-central-1": "fips.batch.eu-central-1.amazonaws.com",
-            "eu-central-2": "fips.batch.eu-central-2.amazonaws.com",
-            "eu-north-1": "fips.batch.eu-north-1.amazonaws.com",
-            "eu-south-1": "fips.batch.eu-south-1.amazonaws.com",
-            "eu-south-2": "fips.batch.eu-south-2.amazonaws.com",
-            "eu-west-1": "fips.batch.eu-west-1.amazonaws.com",
-            "eu-west-2": "fips.batch.eu-west-2.amazonaws.com",
-            "eu-west-3": "fips.batch.eu-west-3.amazonaws.com",
-            "il-central-1": "fips.batch.il-central-1.amazonaws.com",
-            "me-central-1": "fips.batch.me-central-1.amazonaws.com",
-            "me-south-1": "fips.batch.me-south-1.amazonaws.com",
-            "mx-central-1": "fips.batch.mx-central-1.amazonaws.com",
-            "sa-east-1": "fips.batch.sa-east-1.amazonaws.com",
-            "us-east-1": "fips.batch.us-east-1.amazonaws.com",
-            "us-east-2": "fips.batch.us-east-2.amazonaws.com",
-            "us-gov-east-1": "batch.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "batch.us-gov-west-1.amazonaws.com",
-            "us-west-1": "fips.batch.us-west-1.amazonaws.com",
-            "us-west-2": "fips.batch.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

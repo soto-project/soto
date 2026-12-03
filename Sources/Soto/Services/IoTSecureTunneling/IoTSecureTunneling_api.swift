@@ -45,7 +45,6 @@ public struct IoTSecureTunneling: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -54,26 +53,120 @@ public struct IoTSecureTunneling: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "IoTSecureTunneling"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "ap-east-1": "api.iot-tunneling.ap-east-1.api.aws",
+                                "ap-northeast-1": "api.iot-tunneling.ap-northeast-1.api.aws",
+                                "ap-northeast-2": "api.iot-tunneling.ap-northeast-2.api.aws",
+                                "ap-south-1": "api.iot-tunneling.ap-south-1.api.aws",
+                                "ap-southeast-1": "api.iot-tunneling.ap-southeast-1.api.aws",
+                                "ap-southeast-2": "api.iot-tunneling.ap-southeast-2.api.aws",
+                                "ap-southeast-5": "api.iot-tunneling.ap-southeast-5.api.aws",
+                                "ca-central-1": "api.iot-tunneling.ca-central-1.api.aws",
+                                "cn-north-1": "api.iot-tunneling.cn-north-1.api.amazonwebservices.com.cn",
+                                "cn-northwest-1": "api.iot-tunneling.cn-northwest-1.api.amazonwebservices.com.cn",
+                                "eu-central-1": "api.iot-tunneling.eu-central-1.api.aws",
+                                "eu-north-1": "api.iot-tunneling.eu-north-1.api.aws",
+                                "eu-south-1": "api.iot-tunneling.eu-south-1.api.aws",
+                                "eu-south-2": "api.iot-tunneling.eu-south-2.api.aws",
+                                "eu-west-1": "api.iot-tunneling.eu-west-1.api.aws",
+                                "eu-west-2": "api.iot-tunneling.eu-west-2.api.aws",
+                                "eu-west-3": "api.iot-tunneling.eu-west-3.api.aws",
+                                "il-central-1": "api.iot-tunneling.il-central-1.api.aws",
+                                "me-central-1": "api.iot-tunneling.me-central-1.api.aws",
+                                "me-south-1": "api.iot-tunneling.me-south-1.api.aws",
+                                "sa-east-1": "api.iot-tunneling.sa-east-1.api.aws",
+                                "us-east-1": "api.iot-tunneling.us-east-1.api.aws",
+                                "us-east-2": "api.iot-tunneling.us-east-2.api.aws",
+                                "us-gov-east-1": "api.iot-tunneling.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "api.iot-tunneling.us-gov-west-1.api.aws",
+                                "us-west-1": "api.iot-tunneling.us-west-1.api.aws",
+                                "us-west-2": "api.iot-tunneling.us-west-2.api.aws",
+                            ]),
+                            [.dualstack, .fips]: .init(endpoints: [
+                                "ap-southeast-5": "api.iot-tunneling-fips.ap-southeast-5.api.aws",
+                                "ca-central-1": "api.iot-tunneling-fips.ca-central-1.api.aws",
+                                "eu-south-1": "api.iot-tunneling-fips.eu-south-1.api.aws",
+                                "eu-south-2": "api.iot-tunneling-fips.eu-south-2.api.aws",
+                                "il-central-1": "api.iot-tunneling-fips.il-central-1.api.aws",
+                                "us-east-1": "api.iot-tunneling-fips.us-east-1.api.aws",
+                                "us-east-2": "api.iot-tunneling-fips.us-east-2.api.aws",
+                                "us-gov-east-1": "api.iot-tunneling-fips.us-gov-east-1.api.aws",
+                                "us-gov-west-1": "api.iot-tunneling-fips.us-gov-west-1.api.aws",
+                                "us-west-1": "api.iot-tunneling-fips.us-west-1.api.aws",
+                                "us-west-2": "api.iot-tunneling-fips.us-west-2.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "ap-southeast-5": "api.tunneling.iot-fips.ap-southeast-5.amazonaws.com",
+                                "ca-central-1": "api.tunneling.iot-fips.ca-central-1.amazonaws.com",
+                                "eu-south-1": "api.tunneling.iot-fips.eu-south-1.amazonaws.com",
+                                "eu-south-2": "api.tunneling.iot-fips.eu-south-2.amazonaws.com",
+                                "il-central-1": "api.tunneling.iot-fips.il-central-1.amazonaws.com",
+                                "us-east-1": "api.tunneling.iot-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "api.tunneling.iot-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "api.tunneling.iot-fips.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "api.tunneling.iot-fips.us-gov-west-1.amazonaws.com",
+                                "us-west-1": "api.tunneling.iot-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "api.tunneling.iot-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             amzTarget: "IoTSecuredTunneling",
             serviceName: "IoTSecureTunneling",
-            sdkId: "IoTSecureTunneling",
             serviceIdentifier: "api.tunneling.iot",
             signingName: "IoTSecuredTunneling",
             serviceProtocol: .json(version: "1.1"),
             apiVersion: "2018-10-05",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: IoTSecureTunnelingErrorType.self,
             middleware: middleware,
             timeout: timeout,
@@ -81,68 +174,6 @@ public struct IoTSecureTunneling: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "ap-east-1": "api.iot-tunneling.ap-east-1.api.aws",
-            "ap-northeast-1": "api.iot-tunneling.ap-northeast-1.api.aws",
-            "ap-northeast-2": "api.iot-tunneling.ap-northeast-2.api.aws",
-            "ap-south-1": "api.iot-tunneling.ap-south-1.api.aws",
-            "ap-southeast-1": "api.iot-tunneling.ap-southeast-1.api.aws",
-            "ap-southeast-2": "api.iot-tunneling.ap-southeast-2.api.aws",
-            "ap-southeast-5": "api.iot-tunneling.ap-southeast-5.api.aws",
-            "ca-central-1": "api.iot-tunneling.ca-central-1.api.aws",
-            "cn-north-1": "api.iot-tunneling.cn-north-1.api.amazonwebservices.com.cn",
-            "cn-northwest-1": "api.iot-tunneling.cn-northwest-1.api.amazonwebservices.com.cn",
-            "eu-central-1": "api.iot-tunneling.eu-central-1.api.aws",
-            "eu-north-1": "api.iot-tunneling.eu-north-1.api.aws",
-            "eu-south-1": "api.iot-tunneling.eu-south-1.api.aws",
-            "eu-south-2": "api.iot-tunneling.eu-south-2.api.aws",
-            "eu-west-1": "api.iot-tunneling.eu-west-1.api.aws",
-            "eu-west-2": "api.iot-tunneling.eu-west-2.api.aws",
-            "eu-west-3": "api.iot-tunneling.eu-west-3.api.aws",
-            "il-central-1": "api.iot-tunneling.il-central-1.api.aws",
-            "me-central-1": "api.iot-tunneling.me-central-1.api.aws",
-            "me-south-1": "api.iot-tunneling.me-south-1.api.aws",
-            "sa-east-1": "api.iot-tunneling.sa-east-1.api.aws",
-            "us-east-1": "api.iot-tunneling.us-east-1.api.aws",
-            "us-east-2": "api.iot-tunneling.us-east-2.api.aws",
-            "us-gov-east-1": "api.iot-tunneling.us-gov-east-1.api.aws",
-            "us-gov-west-1": "api.iot-tunneling.us-gov-west-1.api.aws",
-            "us-west-1": "api.iot-tunneling.us-west-1.api.aws",
-            "us-west-2": "api.iot-tunneling.us-west-2.api.aws"
-        ]),
-        [.dualstack, .fips]: .init(endpoints: [
-            "ap-southeast-5": "api.iot-tunneling-fips.ap-southeast-5.api.aws",
-            "ca-central-1": "api.iot-tunneling-fips.ca-central-1.api.aws",
-            "eu-south-1": "api.iot-tunneling-fips.eu-south-1.api.aws",
-            "eu-south-2": "api.iot-tunneling-fips.eu-south-2.api.aws",
-            "il-central-1": "api.iot-tunneling-fips.il-central-1.api.aws",
-            "us-east-1": "api.iot-tunneling-fips.us-east-1.api.aws",
-            "us-east-2": "api.iot-tunneling-fips.us-east-2.api.aws",
-            "us-gov-east-1": "api.iot-tunneling-fips.us-gov-east-1.api.aws",
-            "us-gov-west-1": "api.iot-tunneling-fips.us-gov-west-1.api.aws",
-            "us-west-1": "api.iot-tunneling-fips.us-west-1.api.aws",
-            "us-west-2": "api.iot-tunneling-fips.us-west-2.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "ap-southeast-5": "api.tunneling.iot-fips.ap-southeast-5.amazonaws.com",
-            "ca-central-1": "api.tunneling.iot-fips.ca-central-1.amazonaws.com",
-            "eu-south-1": "api.tunneling.iot-fips.eu-south-1.amazonaws.com",
-            "eu-south-2": "api.tunneling.iot-fips.eu-south-2.amazonaws.com",
-            "il-central-1": "api.tunneling.iot-fips.il-central-1.amazonaws.com",
-            "us-east-1": "api.tunneling.iot-fips.us-east-1.amazonaws.com",
-            "us-east-2": "api.tunneling.iot-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "api.tunneling.iot-fips.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "api.tunneling.iot-fips.us-gov-west-1.amazonaws.com",
-            "us-west-1": "api.tunneling.iot-fips.us-west-1.amazonaws.com",
-            "us-west-2": "api.tunneling.iot-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

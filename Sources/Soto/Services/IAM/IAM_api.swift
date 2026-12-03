@@ -42,7 +42,7 @@ public struct IAM: AWSService {
     /// Initialize the IAM client
     /// - parameters:
     ///     - client: AWSClient used to process requests
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
+    ///     - region: Region of server you want to communicate with. This will override the partition parameter.
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -50,26 +50,87 @@ public struct IAM: AWSService {
     ///     - options: Service options
     public init(
         client: AWSClient,
-        partition: AWSPartition = .aws,
+        region: SotoCore.Region? = nil,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "IAM"),
+                    ClassicEndpointProvider(
+                        serviceEndpoints: [
+                            "aws-cn-global": "iam.cn-north-1.amazonaws.com.cn",
+                            "aws-global": "iam.amazonaws.com",
+                            "aws-iso-b-global": "iam.us-isob-east-1.sc2s.sgov.gov",
+                            "aws-iso-f-global": "iam.us-isof-south-1.csp.hci.ic.gov",
+                            "aws-iso-global": "iam.us-iso-east-1.c2s.ic.gov",
+                            "aws-us-gov-global": "iam.us-gov.amazonaws.com",
+                        ],
+                        partitionEndpoints: [
+                            .aws: (endpoint: "aws-global", region: .useast1),
+                            .awscn: (endpoint: "aws-cn-global", region: .cnnorth1),
+                            .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
+                            .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
+                            .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1),
+                            .awsusgov: (endpoint: "aws-us-gov-global", region: .usgovwest1),
+                        ],
+                        variantEndpoints: [
+                            [.dualstack]: .init(endpoints: [
+                                "aws-global": "iam.global.api.aws",
+                            ]),
+                            [.fips]: .init(endpoints: [
+                                "aws-global": "iam-fips.amazonaws.com",
+                                "aws-us-gov-global": "iam.us-gov.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
-            region: nil,
-            partition: partition,
+            region: region,
             serviceName: "IAM",
-            sdkId: "IAM",
             serviceIdentifier: "iam",
             serviceProtocol: .query,
             apiVersion: "2010-05-08",
-            endpoint: endpoint,
-            serviceEndpoints: Self.serviceEndpoints,
-            partitionEndpoints: Self.partitionEndpoints,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: IAMErrorType.self,
             xmlNamespace: "https://iam.amazonaws.com/doc/2010-05-08/",
             middleware: middleware,
@@ -78,38 +139,6 @@ public struct IAM: AWSService {
             options: options
         )
     }
-
-
-    /// custom endpoints for regions
-    static var serviceEndpoints: [String: String] {[
-        "aws-cn-global": "iam.cn-north-1.amazonaws.com.cn",
-        "aws-global": "iam.amazonaws.com",
-        "aws-iso-b-global": "iam.us-isob-east-1.sc2s.sgov.gov",
-        "aws-iso-f-global": "iam.us-isof-south-1.csp.hci.ic.gov",
-        "aws-iso-global": "iam.us-iso-east-1.c2s.ic.gov",
-        "aws-us-gov-global": "iam.us-gov.amazonaws.com"
-    ]}
-
-    /// Default endpoint and region to use for each partition
-    static var partitionEndpoints: [AWSPartition: (endpoint: String, region: SotoCore.Region)] {[
-        .aws: (endpoint: "aws-global", region: .useast1),
-        .awscn: (endpoint: "aws-cn-global", region: .cnnorth1),
-        .awsiso: (endpoint: "aws-iso-global", region: .usisoeast1),
-        .awsisob: (endpoint: "aws-iso-b-global", region: .usisobeast1),
-        .awsisof: (endpoint: "aws-iso-f-global", region: .usisofsouth1),
-        .awsusgov: (endpoint: "aws-us-gov-global", region: .usgovwest1)
-    ]}
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.dualstack]: .init(endpoints: [
-            "aws-global": "iam.global.api.aws"
-        ]),
-        [.fips]: .init(endpoints: [
-            "aws-global": "iam-fips.amazonaws.com",
-            "aws-us-gov-global": "iam.us-gov.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

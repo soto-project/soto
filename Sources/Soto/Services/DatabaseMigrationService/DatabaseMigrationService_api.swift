@@ -43,7 +43,6 @@ public struct DatabaseMigrationService: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -52,25 +51,78 @@ public struct DatabaseMigrationService: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Database Migration Service"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "us-east-1": "dms-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "dms-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "dms.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "dms.us-gov-west-1.amazonaws.com",
+                                "us-iso-east-1": "dms.us-iso-east-1.c2s.ic.gov",
+                                "us-iso-west-1": "dms.us-iso-west-1.c2s.ic.gov",
+                                "us-isob-east-1": "dms.us-isob-east-1.sc2s.sgov.gov",
+                                "us-isob-west-1": "dms.us-isob-west-1.sc2s.sgov.gov",
+                                "us-isof-east-1": "dms.us-isof-east-1.csp.hci.ic.gov",
+                                "us-isof-south-1": "dms.us-isof-south-1.csp.hci.ic.gov",
+                                "us-west-1": "dms-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "dms-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             amzTarget: "AmazonDMSv20160101",
             serviceName: "DatabaseMigrationService",
-            sdkId: "Database Migration Service",
             serviceIdentifier: "dms",
             serviceProtocol: .json(version: "1.1"),
             apiVersion: "2016-01-01",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: DatabaseMigrationServiceErrorType.self,
             xmlNamespace: "http://dms.amazonaws.com/doc/2016-01-01/",
             middleware: middleware,
@@ -79,27 +131,6 @@ public struct DatabaseMigrationService: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "dms-fips.us-east-1.amazonaws.com",
-            "us-east-2": "dms-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "dms.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "dms.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "dms.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "dms.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "dms.us-isob-east-1.sc2s.sgov.gov",
-            "us-isob-west-1": "dms.us-isob-west-1.sc2s.sgov.gov",
-            "us-isof-east-1": "dms.us-isof-east-1.csp.hci.ic.gov",
-            "us-isof-south-1": "dms.us-isof-south-1.csp.hci.ic.gov",
-            "us-west-1": "dms-fips.us-west-1.amazonaws.com",
-            "us-west-2": "dms-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 

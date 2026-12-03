@@ -61,7 +61,6 @@ public struct ConfigService: AWSService {
     /// - parameters:
     ///     - client: AWSClient used to process requests
     ///     - region: Region of server you want to communicate with. This will override the partition parameter.
-    ///     - partition: AWS partition where service resides, standard (.aws), china (.awscn), government (.awsusgov).
     ///     - endpoint: Custom endpoint URL to use instead of environment overrides or standard AWS servers
     ///     - middleware: Middleware chain used to edit requests before they are sent and responses before they are decoded 
     ///     - timeout: Timeout value for HTTP requests
@@ -70,25 +69,75 @@ public struct ConfigService: AWSService {
     public init(
         client: AWSClient,
         region: SotoCore.Region? = nil,
-        partition: AWSPartition = .aws,
         endpoint: String? = nil,
         middleware: AWSMiddlewareProtocol? = nil,
         timeout: Swift.Duration? = nil,
         byteBufferAllocator: ByteBufferAllocator = ByteBufferAllocator(),
         options: AWSServiceConfig.Options = []
     ) {
+        if let endpoint {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(.static(endpoint)),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        } else {
+            self = .init(
+                client: client,
+                region: region, 
+                endpointProviders: .init(
+                    .environment(sdkID: "Config Service"),
+                    ClassicEndpointProvider(
+                        variantEndpoints: [
+                            [.fips]: .init(endpoints: [
+                                "us-east-1": "config-fips.us-east-1.amazonaws.com",
+                                "us-east-2": "config-fips.us-east-2.amazonaws.com",
+                                "us-gov-east-1": "config.us-gov-east-1.amazonaws.com",
+                                "us-gov-west-1": "config.us-gov-west-1.amazonaws.com",
+                                "us-iso-east-1": "config-fips.us-iso-east-1.c2s.ic.gov",
+                                "us-iso-west-1": "config-fips.us-iso-west-1.c2s.ic.gov",
+                                "us-isob-east-1": "config-fips.us-isob-east-1.sc2s.sgov.gov",
+                                "us-west-1": "config-fips.us-west-1.amazonaws.com",
+                                "us-west-2": "config-fips.us-west-2.amazonaws.com",
+                            ]),
+                        ],
+                    ),
+                ),
+                middleware: middleware,
+                timeout: timeout,
+                byteBufferAllocator: byteBufferAllocator,
+                options: options
+            )
+        }
+    }
+
+
+
+
+
+    /// Internal initializer
+    private init<each Provider: EndpointProvider>(
+        client: AWSClient,
+        region: SotoCore.Region?,
+        endpointProviders: EndpointProviderList<repeat each Provider>,
+        middleware: AWSMiddlewareProtocol?,
+        timeout: Swift.Duration? = nil,
+        byteBufferAllocator: ByteBufferAllocator,
+        options: AWSServiceConfig.Options
+    ) {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            partition: region?.partition ?? partition,
             amzTarget: "StarlingDoveService",
             serviceName: "ConfigService",
-            sdkId: "Config Service",
             serviceIdentifier: "config",
             serviceProtocol: .json(version: "1.1"),
             apiVersion: "2014-11-12",
-            endpoint: endpoint,
-            variantEndpoints: Self.variantEndpoints,
+            endpointProviders: endpointProviders,
             errorType: ConfigServiceErrorType.self,
             xmlNamespace: "http://config.amazonaws.com/doc/2014-11-12/",
             middleware: middleware,
@@ -97,24 +146,6 @@ public struct ConfigService: AWSService {
             options: options
         )
     }
-
-
-
-
-    /// FIPS and dualstack endpoints
-    static var variantEndpoints: [EndpointVariantType: AWSServiceConfig.EndpointVariant] {[
-        [.fips]: .init(endpoints: [
-            "us-east-1": "config-fips.us-east-1.amazonaws.com",
-            "us-east-2": "config-fips.us-east-2.amazonaws.com",
-            "us-gov-east-1": "config.us-gov-east-1.amazonaws.com",
-            "us-gov-west-1": "config.us-gov-west-1.amazonaws.com",
-            "us-iso-east-1": "config-fips.us-iso-east-1.c2s.ic.gov",
-            "us-iso-west-1": "config-fips.us-iso-west-1.c2s.ic.gov",
-            "us-isob-east-1": "config-fips.us-isob-east-1.sc2s.sgov.gov",
-            "us-west-1": "config-fips.us-west-1.amazonaws.com",
-            "us-west-2": "config-fips.us-west-2.amazonaws.com"
-        ])
-    ]}
 
     // MARK: API Calls
 
