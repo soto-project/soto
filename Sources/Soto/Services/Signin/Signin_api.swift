@@ -79,11 +79,11 @@ public struct Signin: AWSService {
                             .aws: [
                                 .init(endpoint: .init("https://{region}.signin.aws.amazon.com")),
                             ],
-                            .awsusgov: [
-                                .init(endpoint: .init("https://{region}.signin.amazonaws-us-gov.com")),
-                            ],
                             .awscn: [
                                 .init(endpoint: .init("https://{region}.signin.amazonaws.cn")),
+                            ],
+                            .awsusgov: [
+                                .init(endpoint: .init("https://{region}.signin.amazonaws-us-gov.com")),
                             ],
                         ]
                     )
