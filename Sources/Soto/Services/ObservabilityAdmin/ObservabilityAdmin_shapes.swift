@@ -384,7 +384,7 @@ extension ObservabilityAdmin {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.amznErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
         }
 
@@ -1763,7 +1763,7 @@ extension ObservabilityAdmin {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.amznErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
@@ -2515,7 +2515,7 @@ extension ObservabilityAdmin {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.amznErrorType = try response.decodeHeaderIfPresent(String.self, key: "x-amzn-ErrorType")
             self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)

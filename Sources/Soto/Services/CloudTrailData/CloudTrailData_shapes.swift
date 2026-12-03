@@ -91,7 +91,7 @@ extension CloudTrailData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.auditEvents, forKey: .auditEvents)
             request.encodeQuery(self.channelArn, key: "channelArn")

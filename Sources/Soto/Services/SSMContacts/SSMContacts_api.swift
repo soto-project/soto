@@ -109,7 +109,7 @@ public struct SSMContacts: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "SSMContacts",
+            serviceShapeName: "SSMContacts",
             serviceName: "SSMContacts",
             serviceIdentifier: "ssm-contacts",
             serviceProtocol: .json(version: "1.1"),

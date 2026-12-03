@@ -100,7 +100,7 @@ public struct Evs: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonElasticVMwareService",
+            serviceShapeName: "AmazonElasticVMwareService",
             serviceName: "Evs",
             serviceIdentifier: "evs",
             serviceProtocol: .json(version: "1.0"),

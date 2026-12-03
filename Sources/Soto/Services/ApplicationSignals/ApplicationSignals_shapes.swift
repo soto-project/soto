@@ -1320,7 +1320,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -1619,7 +1619,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "EndTime")
             try container.encode(self.keyAttributes, forKey: .keyAttributes)
@@ -1652,7 +1652,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -2010,7 +2010,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.auditors, forKey: .auditors)
             try container.encode(self.auditTargets, forKey: .auditTargets)
@@ -2085,7 +2085,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.endTime, forKey: .endTime)
             try container.encode(self.entity, forKey: .entity)
@@ -2156,7 +2156,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.includeLinkedAccounts, key: "IncludeLinkedAccounts")
@@ -2249,7 +2249,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "EndTime")
             try container.encode(self.keyAttributes, forKey: .keyAttributes)
@@ -2324,7 +2324,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "EndTime")
             try container.encode(self.keyAttributes, forKey: .keyAttributes)
@@ -2393,7 +2393,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -2461,7 +2461,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dependencyConfig, forKey: .dependencyConfig)
             request.encodeQuery(self.includeLinkedAccounts, key: "IncludeLinkedAccounts")
@@ -2542,7 +2542,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "EndTime")
             try container.encode(self.keyAttributes, forKey: .keyAttributes)
@@ -2693,7 +2693,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.endTime, key: "EndTime")
@@ -2748,7 +2748,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "ResourceArn")
         }
@@ -4076,7 +4076,7 @@ extension ApplicationSignals {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.autoInvestigationEnabled, forKey: .autoInvestigationEnabled)
             try container.encodeIfPresent(self.burnRateConfigurations, forKey: .burnRateConfigurations)

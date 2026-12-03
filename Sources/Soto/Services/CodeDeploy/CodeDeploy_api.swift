@@ -111,7 +111,7 @@ public struct CodeDeploy: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CodeDeploy_20141006",
+            serviceShapeName: "CodeDeploy_20141006",
             serviceName: "CodeDeploy",
             serviceIdentifier: "codedeploy",
             serviceProtocol: .json(version: "1.1"),

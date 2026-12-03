@@ -100,7 +100,7 @@ public struct CostAndUsageReportService: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSOrigamiServiceGatewayService",
+            serviceShapeName: "AWSOrigamiServiceGatewayService",
             serviceName: "CostAndUsageReportService",
             serviceIdentifier: "cur",
             serviceProtocol: .json(version: "1.1"),

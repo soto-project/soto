@@ -100,7 +100,7 @@ public struct BCMRecommendedActions: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSBillingAndCostManagementRecommendedActions",
+            serviceShapeName: "AWSBillingAndCostManagementRecommendedActions",
             serviceName: "BCMRecommendedActions",
             serviceIdentifier: "bcm-recommended-actions",
             serviceProtocol: .json(version: "1.0"),

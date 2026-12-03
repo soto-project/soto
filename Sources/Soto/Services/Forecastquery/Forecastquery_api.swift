@@ -108,7 +108,7 @@ public struct Forecastquery: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonForecastRuntime",
+            serviceShapeName: "AmazonForecastRuntime",
             serviceName: "Forecastquery",
             serviceIdentifier: "forecastquery",
             signingName: "forecast",

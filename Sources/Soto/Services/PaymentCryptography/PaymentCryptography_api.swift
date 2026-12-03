@@ -100,7 +100,7 @@ public struct PaymentCryptography: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "PaymentCryptographyControlPlane",
+            serviceShapeName: "PaymentCryptographyControlPlane",
             serviceName: "PaymentCryptography",
             serviceIdentifier: "controlplane.payment-cryptography",
             signingName: "payment-cryptography",

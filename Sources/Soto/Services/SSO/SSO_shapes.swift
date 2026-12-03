@@ -67,7 +67,7 @@ extension SSO {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accessToken, key: "x-amz-sso_bearer_token")
             request.encodeQuery(self.accountId, key: "account_id")
@@ -110,7 +110,7 @@ extension SSO {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accessToken, key: "x-amz-sso_bearer_token")
             request.encodeQuery(self.accountId, key: "account_id")
@@ -160,7 +160,7 @@ extension SSO {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accessToken, key: "x-amz-sso_bearer_token")
             request.encodeQuery(self.maxResults, key: "max_result")
@@ -203,7 +203,7 @@ extension SSO {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accessToken, key: "x-amz-sso_bearer_token")
         }

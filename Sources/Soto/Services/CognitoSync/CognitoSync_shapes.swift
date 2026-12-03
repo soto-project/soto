@@ -83,7 +83,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
         }
@@ -195,7 +195,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetName, key: "DatasetName")
             request.encodePath(self.identityId, key: "IdentityId")
@@ -247,7 +247,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetName, key: "DatasetName")
             request.encodePath(self.identityId, key: "IdentityId")
@@ -293,7 +293,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
         }
@@ -334,7 +334,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityId, key: "IdentityId")
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
@@ -376,7 +376,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
         }
@@ -430,7 +430,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
         }
@@ -468,7 +468,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
         }
@@ -579,7 +579,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityId, key: "IdentityId")
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
@@ -634,7 +634,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -697,7 +697,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetName, key: "DatasetName")
             request.encodePath(self.identityId, key: "IdentityId")
@@ -885,7 +885,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identityId, key: "IdentityId")
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
@@ -935,7 +935,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.events, forKey: .events)
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
@@ -969,7 +969,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cognitoStreams, forKey: .cognitoStreams)
             request.encodePath(self.identityPoolId, key: "IdentityPoolId")
@@ -1031,7 +1031,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetName, key: "DatasetName")
             request.encodePath(self.deviceId, key: "DeviceId")
@@ -1079,7 +1079,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetName, key: "DatasetName")
             request.encodePath(self.deviceId, key: "DeviceId")
@@ -1136,7 +1136,7 @@ extension CognitoSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientContext, key: "x-amz-Client-Context")
             request.encodePath(self.datasetName, key: "DatasetName")

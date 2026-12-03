@@ -101,7 +101,7 @@ public struct MailManager: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "MailManagerSvc",
+            serviceShapeName: "MailManagerSvc",
             serviceName: "MailManager",
             serviceIdentifier: "mail-manager",
             signingName: "ses",

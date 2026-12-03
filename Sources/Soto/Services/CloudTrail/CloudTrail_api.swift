@@ -114,7 +114,7 @@ public struct CloudTrail: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CloudTrail_20131101",
+            serviceShapeName: "CloudTrail_20131101",
             serviceName: "CloudTrail",
             serviceIdentifier: "cloudtrail",
             serviceProtocol: .json(version: "1.1"),

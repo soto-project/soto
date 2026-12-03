@@ -1571,7 +1571,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mediaPipelineId, key: "MediaPipelineId")
         }
@@ -1595,7 +1595,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -1618,7 +1618,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -1641,7 +1641,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mediaPipelineId, key: "MediaPipelineId")
         }
@@ -1700,7 +1700,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mediaPipelineId, key: "MediaPipelineId")
         }
@@ -1738,7 +1738,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -1775,7 +1775,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -1812,7 +1812,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mediaPipelineId, key: "MediaPipelineId")
         }
@@ -1853,7 +1853,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
             request.encodePath(self.speakerSearchTaskId, key: "SpeakerSearchTaskId")
@@ -1897,7 +1897,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
             request.encodePath(self.voiceToneAnalysisTaskId, key: "VoiceToneAnalysisTaskId")
@@ -2312,7 +2312,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2359,7 +2359,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2406,7 +2406,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2453,7 +2453,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2497,7 +2497,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceARN, key: "arn")
         }
@@ -3589,7 +3589,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
             request.encodePath(self.identifier, key: "Identifier")
@@ -3649,7 +3649,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
             request.encodePath(self.identifier, key: "Identifier")
@@ -3700,7 +3700,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
             request.encodePath(self.speakerSearchTaskId, key: "SpeakerSearchTaskId")
@@ -3730,7 +3730,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
             request.encodePath(self.voiceToneAnalysisTaskId, key: "VoiceToneAnalysisTaskId")
@@ -3983,7 +3983,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.elements, forKey: .elements)
             request.encodePath(self.identifier, key: "Identifier")
@@ -4037,7 +4037,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
             try container.encode(self.updateStatus, forKey: .updateStatus)
@@ -4066,7 +4066,7 @@ extension ChimeSDKMediaPipelines {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
             try container.encodeIfPresent(self.streamConfiguration, forKey: .streamConfiguration)

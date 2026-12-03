@@ -100,7 +100,7 @@ public struct ApplicationDiscoveryService: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSPoseidonService_V2015_11_01",
+            serviceShapeName: "AWSPoseidonService_V2015_11_01",
             serviceName: "ApplicationDiscoveryService",
             serviceIdentifier: "discovery",
             serviceProtocol: .json(version: "1.1"),

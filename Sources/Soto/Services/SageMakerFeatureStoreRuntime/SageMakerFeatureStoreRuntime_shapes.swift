@@ -340,7 +340,7 @@ extension SageMakerFeatureStoreRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.deletionMode, key: "DeletionMode")
             request.encodeQuery(self.eventTime, key: "EventTime")
@@ -418,7 +418,7 @@ extension SageMakerFeatureStoreRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expirationTimeResponse, key: "ExpirationTimeResponse")
             request.encodePath(self.featureGroupName, key: "FeatureGroupName")
@@ -480,7 +480,7 @@ extension SageMakerFeatureStoreRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.featureGroupName, key: "FeatureGroupName")
             try container.encodeIfPresent(self.includeSoftDeletedRecords, forKey: .includeSoftDeletedRecords)
@@ -542,7 +542,7 @@ extension SageMakerFeatureStoreRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.featureGroupName, key: "FeatureGroupName")
             try container.encodeIfPresent(self.record, forKey: .record)
@@ -614,7 +614,7 @@ extension SageMakerFeatureStoreRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.featureGroupName, key: "FeatureGroupName")
             try container.encodeIfPresent(self.features, forKey: .features)

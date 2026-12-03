@@ -113,7 +113,7 @@ public struct ACMPCA: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "ACMPrivateCA",
+            serviceShapeName: "ACMPrivateCA",
             serviceName: "ACMPCA",
             serviceIdentifier: "acm-pca",
             serviceProtocol: .json(version: "1.1"),

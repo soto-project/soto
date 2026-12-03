@@ -100,7 +100,7 @@ public struct OpenSearchServerless: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "OpenSearchServerless",
+            serviceShapeName: "OpenSearchServerless",
             serviceName: "OpenSearchServerless",
             serviceIdentifier: "aoss",
             serviceProtocol: .json(version: "1.0"),

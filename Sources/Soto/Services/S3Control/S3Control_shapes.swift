@@ -940,7 +940,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -1171,7 +1171,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accessGrantsLocationConfiguration, forKey: .accessGrantsLocationConfiguration)
             try container.encode(self.accessGrantsLocationId, forKey: .accessGrantsLocationId)
@@ -1277,7 +1277,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -1371,7 +1371,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -1448,7 +1448,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -1522,7 +1522,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -1632,7 +1632,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.acl, key: "x-amz-acl")
             request.encodePath(self.bucket, key: "Bucket")
@@ -1669,7 +1669,7 @@ extension S3Control {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bucketArn = try container.decodeIfPresent(String.self, forKey: .bucketArn)
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -1721,7 +1721,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -1835,7 +1835,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -1890,7 +1890,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -1974,7 +1974,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantId, key: "AccessGrantId")
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2003,7 +2003,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2028,7 +2028,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2056,7 +2056,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantsLocationId, key: "AccessGrantsLocationId")
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2087,7 +2087,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2118,7 +2118,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2149,7 +2149,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2179,7 +2179,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2209,7 +2209,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2239,7 +2239,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2269,7 +2269,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2299,7 +2299,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2329,7 +2329,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2359,7 +2359,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2389,7 +2389,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2461,7 +2461,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2507,7 +2507,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2534,7 +2534,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2565,7 +2565,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2600,7 +2600,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2631,7 +2631,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2677,7 +2677,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2777,7 +2777,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -2905,7 +2905,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantId, key: "AccessGrantId")
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -2983,7 +2983,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3030,7 +3030,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3055,7 +3055,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3150,7 +3150,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantsLocationId, key: "AccessGrantsLocationId")
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -3211,7 +3211,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3256,7 +3256,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3313,7 +3313,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3358,7 +3358,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3402,7 +3402,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3446,7 +3446,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3490,7 +3490,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3578,7 +3578,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3622,7 +3622,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3669,7 +3669,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3713,7 +3713,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3757,7 +3757,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3808,7 +3808,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3853,7 +3853,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3917,7 +3917,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -3980,7 +3980,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -4027,7 +4027,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -4072,7 +4072,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -4116,7 +4116,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -4161,7 +4161,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -4226,7 +4226,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -4253,7 +4253,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -4301,7 +4301,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -4349,7 +4349,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5214,7 +5214,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5303,7 +5303,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5378,7 +5378,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5447,7 +5447,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5507,7 +5507,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5573,7 +5573,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5665,7 +5665,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5728,7 +5728,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5786,7 +5786,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5844,7 +5844,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5926,7 +5926,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -5994,7 +5994,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6040,7 +6040,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6520,7 +6520,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6582,7 +6582,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6620,7 +6620,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6657,7 +6657,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6693,7 +6693,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6731,7 +6731,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6770,7 +6770,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6808,7 +6808,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6844,7 +6844,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6884,7 +6884,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6920,7 +6920,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -6988,7 +6988,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -7038,7 +7038,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -7075,7 +7075,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -7121,7 +7121,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -8736,7 +8736,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -8808,7 +8808,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -8895,7 +8895,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -8940,7 +8940,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessGrantsLocationId, key: "AccessGrantsLocationId")
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
@@ -9010,7 +9010,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -9068,7 +9068,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")
@@ -9128,7 +9128,7 @@ extension S3Control {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accountId, key: "x-amz-account-id")
             request.encodeHostPrefix(self.accountId, key: "AccountId")

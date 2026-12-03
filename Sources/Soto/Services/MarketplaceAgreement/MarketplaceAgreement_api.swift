@@ -109,7 +109,7 @@ public struct MarketplaceAgreement: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSMPCommerceService_v20200301",
+            serviceShapeName: "AWSMPCommerceService_v20200301",
             serviceName: "MarketplaceAgreement",
             serviceIdentifier: "agreement-marketplace",
             signingName: "aws-marketplace",

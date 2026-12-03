@@ -2223,7 +2223,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -2299,7 +2299,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -2375,7 +2375,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -3365,7 +3365,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -3915,7 +3915,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.botAliasLocaleSettings, forKey: .botAliasLocaleSettings)
             try container.encode(self.botAliasName, forKey: .botAliasName)
@@ -4057,7 +4057,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.audioFillerSettings, forKey: .audioFillerSettings)
             request.encodePath(self.botId, key: "botId")
@@ -4184,7 +4184,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encode(self.replicaRegion, forKey: .replicaRegion)
@@ -4389,7 +4389,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encode(self.botVersionLocaleSpecification, forKey: .botVersionLocaleSpecification)
@@ -4566,7 +4566,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -4740,7 +4740,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.policy, forKey: .policy)
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -4803,7 +4803,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.action, forKey: .action)
             try container.encodeIfPresent(self.condition, forKey: .condition)
@@ -4905,7 +4905,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -5051,7 +5051,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -5168,7 +5168,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.target, forKey: .target)
             request.encodePath(self.testSetId, key: "testSetId")
@@ -5526,7 +5526,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAliasId, key: "botAliasId")
             request.encodePath(self.botId, key: "botId")
@@ -5580,7 +5580,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAnalyzerRequestId, key: "botAnalyzerRequestId")
             request.encodePath(self.botId, key: "botId")
@@ -5618,7 +5618,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -5676,7 +5676,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.replicaRegion, key: "replicaRegion")
@@ -5728,7 +5728,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodeQuery(self.skipResourceInUseCheck, key: "skipResourceInUseCheck")
@@ -5777,7 +5777,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -5834,7 +5834,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -5889,7 +5889,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.exportId, key: "exportId")
         }
@@ -5931,7 +5931,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.importId, key: "importId")
         }
@@ -5982,7 +5982,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -6018,7 +6018,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expectedRevisionId, key: "expectedRevisionId")
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -6069,7 +6069,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expectedRevisionId, key: "expectedRevisionId")
             request.encodePath(self.resourceArn, key: "resourceArn")
@@ -6130,7 +6130,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -6179,7 +6179,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -6213,7 +6213,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.testSetId, key: "testSetId")
         }
@@ -6243,7 +6243,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodeQuery(self.localeId, key: "localeId")
@@ -6279,7 +6279,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAliasId, key: "botAliasId")
             request.encodePath(self.botId, key: "botId")
@@ -6377,7 +6377,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAnalyzerRequestId, key: "botAnalyzerRequestId")
             request.encodePath(self.botId, key: "botId")
@@ -6456,7 +6456,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -6592,7 +6592,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botRecommendationId, key: "botRecommendationId")
@@ -6682,7 +6682,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.replicaRegion, key: "replicaRegion")
@@ -6743,7 +6743,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
         }
@@ -6776,7 +6776,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -6928,7 +6928,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -7024,7 +7024,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -7087,7 +7087,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.exportId, key: "exportId")
         }
@@ -7153,7 +7153,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.importId, key: "importId")
         }
@@ -7232,7 +7232,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -7363,7 +7363,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -7420,7 +7420,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -7532,7 +7532,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -7626,7 +7626,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.testExecutionId, key: "testExecutionId")
         }
@@ -7700,7 +7700,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.testSetDiscrepancyReportId, key: "testSetDiscrepancyReportId")
         }
@@ -7770,7 +7770,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.testSetGenerationId, key: "testSetGenerationId")
         }
@@ -7848,7 +7848,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.testSetId, key: "testSetId")
         }
@@ -8445,7 +8445,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -8575,7 +8575,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.testExecutionId, key: "testExecutionId")
         }
@@ -9399,7 +9399,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.aggregationDuration, forKey: .aggregationDuration)
             try container.encodeIfPresent(self.botAliasId, forKey: .botAliasId)
@@ -9513,7 +9513,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -9583,7 +9583,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -9648,7 +9648,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encodeIfPresent(self.botVersion, forKey: .botVersion)
@@ -9731,7 +9731,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -9813,7 +9813,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -9879,7 +9879,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
         }
@@ -9940,7 +9940,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -10020,7 +10020,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -10095,7 +10095,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -10213,7 +10213,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.localeId, key: "localeId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -10274,7 +10274,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.localeId, key: "localeId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -10338,7 +10338,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -10596,7 +10596,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.binBy, forKey: .binBy)
             request.encodePath(self.botId, key: "botId")
@@ -10684,7 +10684,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encode(self.endDateTime, forKey: .endDateTime)
@@ -10762,7 +10762,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.binBy, forKey: .binBy)
             request.encodePath(self.botId, key: "botId")
@@ -10856,7 +10856,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -10946,7 +10946,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botRecommendationId, key: "botRecommendationId")
@@ -11038,7 +11038,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encode(self.endDateTime, forKey: .endDateTime)
@@ -11128,7 +11128,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.binBy, forKey: .binBy)
             request.encodePath(self.botId, key: "botId")
@@ -11222,7 +11222,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -11318,7 +11318,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -11401,7 +11401,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceARN, key: "resourceARN")
         }
@@ -11447,7 +11447,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
             try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
@@ -11549,7 +11549,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
             try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
@@ -11661,7 +11661,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encode(self.endDateTime, forKey: .endDateTime)
@@ -11754,7 +11754,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributes, forKey: .attributes)
             try container.encodeIfPresent(self.binBy, forKey: .binBy)
@@ -12758,7 +12758,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botRecommendationId, key: "botRecommendationId")
@@ -13593,7 +13593,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.analysisScope, forKey: .analysisScope)
             request.encodePath(self.botId, key: "botId")
@@ -13673,7 +13673,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -13760,7 +13760,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -13906,7 +13906,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.apiMode, forKey: .apiMode)
             try container.encode(self.target, forKey: .target)
@@ -14111,7 +14111,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAnalyzerRequestId, key: "botAnalyzerRequestId")
             request.encodePath(self.botId, key: "botId")
@@ -14178,7 +14178,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botRecommendationId, key: "botRecommendationId")
@@ -14330,7 +14330,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceARN, key: "resourceARN")
             try container.encode(self.tags, forKey: .tags)
@@ -14931,7 +14931,7 @@ extension LexModelsV2 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -15019,7 +15019,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceARN, key: "resourceARN")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -15072,7 +15072,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAliasId, key: "botAliasId")
             try container.encodeIfPresent(self.botAliasLocaleSettings, forKey: .botAliasLocaleSettings)
@@ -15211,7 +15211,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.audioFillerSettings, forKey: .audioFillerSettings)
             request.encodePath(self.botId, key: "botId")
@@ -15359,7 +15359,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botRecommendationId, key: "botRecommendationId")
@@ -15466,7 +15466,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             try container.encodeIfPresent(self.botMembers, forKey: .botMembers)
@@ -15581,7 +15581,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.exportId, key: "exportId")
             try container.encodeIfPresent(self.filePassword, forKey: .filePassword)
@@ -15701,7 +15701,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -15895,7 +15895,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expectedRevisionId, key: "expectedRevisionId")
             try container.encode(self.policy, forKey: .policy)
@@ -15977,7 +15977,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -16133,7 +16133,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botId, key: "botId")
             request.encodePath(self.botVersion, key: "botVersion")
@@ -16260,7 +16260,7 @@ extension LexModelsV2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodePath(self.testSetId, key: "testSetId")

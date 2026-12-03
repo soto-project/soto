@@ -109,7 +109,7 @@ public struct TimestreamWrite: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Timestream_20181101",
+            serviceShapeName: "Timestream_20181101",
             serviceName: "TimestreamWrite",
             serviceIdentifier: "ingest.timestream",
             signingName: "timestream",

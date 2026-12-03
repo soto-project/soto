@@ -1266,7 +1266,7 @@ extension IdentityStore {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
@@ -1800,7 +1800,7 @@ extension IdentityStore {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.reason = try container.decodeIfPresent(ThrottlingExceptionReason.self, forKey: .reason)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)

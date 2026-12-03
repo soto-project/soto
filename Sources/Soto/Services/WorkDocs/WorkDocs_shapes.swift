@@ -503,7 +503,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -537,7 +537,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.userId, key: "UserId")
@@ -633,7 +633,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             try container.encodeIfPresent(self.notificationOptions, forKey: .notificationOptions)
@@ -784,7 +784,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -857,7 +857,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             try container.encode(self.customMetadata, forKey: .customMetadata)
@@ -911,7 +911,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -965,7 +965,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             try container.encode(self.labels, forKey: .labels)
@@ -1014,7 +1014,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.endpoint, forKey: .endpoint)
             request.encodePath(self.organizationId, key: "OrganizationId")
@@ -1085,7 +1085,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             try container.encodeIfPresent(self.emailAddress, forKey: .emailAddress)
@@ -1179,7 +1179,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.userId, key: "UserId")
@@ -1228,7 +1228,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.commentId, key: "CommentId")
@@ -1275,7 +1275,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodeQuery(self.deleteAll, key: "deleteAll")
@@ -1321,7 +1321,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -1357,7 +1357,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodeQuery(self.deletePriorVersions, key: "deletePriorVersions")
@@ -1392,7 +1392,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.folderId, key: "FolderId")
@@ -1422,7 +1422,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.folderId, key: "FolderId")
@@ -1458,7 +1458,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodeQuery(self.deleteAll, key: "deleteAll")
@@ -1500,7 +1500,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.organizationId, key: "OrganizationId")
             request.encodePath(self.subscriptionId, key: "SubscriptionId")
@@ -1531,7 +1531,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.userId, key: "UserId")
@@ -1585,7 +1585,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.activityTypes, key: "activityTypes")
             request.encodeHeader(self.authenticationToken, key: "Authentication")
@@ -1664,7 +1664,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -1735,7 +1735,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -1815,7 +1815,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.folderId, key: "FolderId")
@@ -1889,7 +1889,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodeQuery(self.limit, key: "limit")
@@ -1950,7 +1950,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.marker, key: "marker")
@@ -2010,7 +2010,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodeQuery(self.limit, key: "limit")
@@ -2071,7 +2071,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodeQuery(self.limit, key: "limit")
@@ -2145,7 +2145,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodeQuery(self.fields, key: "fields")
@@ -2466,7 +2466,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
         }
@@ -2515,7 +2515,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -2572,7 +2572,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -2630,7 +2630,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -2696,7 +2696,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodeQuery(self.fields, key: "fields")
@@ -2753,7 +2753,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.folderId, key: "FolderId")
@@ -2811,7 +2811,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodeQuery(self.collectionType, key: "collectionType")
@@ -2906,7 +2906,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             try container.encodeIfPresent(self.contentCreatedTimestamp, forKey: .contentCreatedTimestamp)
@@ -3074,7 +3074,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.resourceId, key: "ResourceId")
@@ -3110,7 +3110,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.principalId, key: "PrincipalId")
@@ -3249,7 +3249,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -3325,7 +3325,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalResponseFields, forKey: .additionalResponseFields)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
@@ -3546,7 +3546,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -3595,7 +3595,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.documentId, key: "DocumentId")
@@ -3641,7 +3641,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             request.encodePath(self.folderId, key: "FolderId")
@@ -3705,7 +3705,7 @@ extension WorkDocs {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.authenticationToken, key: "Authentication")
             try container.encodeIfPresent(self.givenName, forKey: .givenName)

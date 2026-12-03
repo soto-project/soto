@@ -100,7 +100,7 @@ public struct WorkspacesInstances: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "EUCMIFrontendAPIService",
+            serviceShapeName: "EUCMIFrontendAPIService",
             serviceName: "WorkspacesInstances",
             serviceIdentifier: "workspaces-instances",
             serviceProtocol: .json(version: "1.0"),

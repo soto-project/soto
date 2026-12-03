@@ -108,7 +108,7 @@ public struct AppRunner: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AppRunner",
+            serviceShapeName: "AppRunner",
             serviceName: "AppRunner",
             serviceIdentifier: "apprunner",
             serviceProtocol: .json(version: "1.0"),

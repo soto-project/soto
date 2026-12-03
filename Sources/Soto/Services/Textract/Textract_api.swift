@@ -139,7 +139,7 @@ public struct Textract: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Textract",
+            serviceShapeName: "Textract",
             serviceName: "Textract",
             serviceIdentifier: "textract",
             serviceProtocol: .json(version: "1.1"),

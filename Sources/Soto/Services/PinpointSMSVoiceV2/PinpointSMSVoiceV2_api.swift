@@ -155,7 +155,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "PinpointSMSVoiceV2",
+            serviceShapeName: "PinpointSMSVoiceV2",
             serviceName: "PinpointSMSVoiceV2",
             serviceIdentifier: "sms-voice",
             serviceProtocol: .json(version: "1.0"),

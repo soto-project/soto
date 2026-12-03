@@ -1137,7 +1137,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
 
@@ -1169,7 +1169,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -1778,7 +1778,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bucket = try container.decodeIfPresent(String.self, forKey: .bucket)
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
@@ -1898,7 +1898,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumCRC32, key: "x-amz-checksum-crc32")
@@ -2065,7 +2065,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
             self.copyObjectResult = try container.decode(CopyObjectResult.self)
@@ -2240,7 +2240,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.acl, key: "x-amz-acl")
             request.encodeHeader(self.annotationDirective, key: "x-amz-object-annotation-directive")
@@ -2478,7 +2478,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -2514,7 +2514,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -2539,7 +2539,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.bucketArn = try response.decodeHeaderIfPresent(String.self, key: "x-amz-bucket-arn")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
         }
@@ -2587,7 +2587,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.acl, key: "x-amz-acl")
             request.encodePath(self.bucket, key: "Bucket")
@@ -2658,7 +2658,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.abortDate = try response.decodeHeaderIfPresent(Date.self, key: "x-amz-abort-date")
             self.abortRuleId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-abort-rule-id")
@@ -2797,7 +2797,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.acl, key: "x-amz-acl")
             request.encodePath(self.bucket, key: "Bucket")
@@ -2864,7 +2864,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
             self.credentials = try container.decode(SessionCredentials.self, forKey: .credentials)
@@ -2905,7 +2905,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.bucketKeyEnabled, key: "x-amz-server-side-encryption-bucket-key-enabled")
@@ -2984,7 +2984,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3007,7 +3007,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3030,7 +3030,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3055,7 +3055,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3082,7 +3082,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3105,7 +3105,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3127,7 +3127,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3149,7 +3149,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3175,7 +3175,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3198,7 +3198,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3221,7 +3221,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3243,7 +3243,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3266,7 +3266,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3288,7 +3288,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3310,7 +3310,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3375,7 +3375,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.objectVersionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-object-version-id")
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
@@ -3410,7 +3410,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.annotationName, key: "annotationName")
             request.encodePath(self.bucket, key: "Bucket")
@@ -3443,7 +3443,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.deleteMarker = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-delete-marker")
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
             self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
@@ -3489,7 +3489,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.bypassGovernanceRetention, key: "x-amz-bypass-governance-retention")
@@ -3520,7 +3520,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
         }
 
@@ -3546,7 +3546,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3576,7 +3576,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.deleted = try container.decodeIfPresent([DeletedObject].self, forKey: .deleted)
             self.errors = try container.decodeIfPresent([Error].self, forKey: .errors)
@@ -3618,7 +3618,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.bypassGovernanceRetention, key: "x-amz-bypass-governance-retention")
@@ -3649,7 +3649,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3930,7 +3930,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -3951,7 +3951,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
             self.status = try container.decodeIfPresent(BucketAccelerateStatus.self, forKey: .status)
@@ -3977,7 +3977,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4023,7 +4023,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4065,7 +4065,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4104,7 +4104,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4143,7 +4143,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4185,7 +4185,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4229,7 +4229,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4252,7 +4252,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.rules = try container.decodeIfPresent([LifecycleRule].self, forKey: .rules)
             self.transitionDefaultMinimumObjectSize = try response.decodeHeaderIfPresent(TransitionDefaultMinimumObjectSize.self, key: "x-amz-transition-default-minimum-object-size")
@@ -4276,7 +4276,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4314,7 +4314,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4349,7 +4349,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4388,7 +4388,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4441,7 +4441,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4506,7 +4506,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4531,7 +4531,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4570,7 +4570,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4612,7 +4612,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4651,7 +4651,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4689,7 +4689,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4725,7 +4725,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4764,7 +4764,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4804,7 +4804,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4855,7 +4855,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4882,7 +4882,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.grants = try container.decode(OptionalCustomCoding<ArrayCoder<_GrantsEncoding, Grant>>.self, forKey: .grants).wrappedValue
             self.owner = try container.decodeIfPresent(Owner.self, forKey: .owner)
@@ -4916,7 +4916,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -4997,7 +4997,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.annotationPayload = try container.decode(AWSHTTPBody.self)
             self.checksumCRC32 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32")
@@ -5051,7 +5051,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.annotationName, key: "annotationName")
             request.encodePath(self.bucket, key: "Bucket")
@@ -5103,7 +5103,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.checksum = try container.decodeIfPresent(Checksum.self, forKey: .checksum)
             self.deleteMarker = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-delete-marker")
@@ -5198,7 +5198,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -5258,7 +5258,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -5304,7 +5304,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -5460,7 +5460,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.acceptRanges = try response.decodeHeaderIfPresent(String.self, key: "accept-ranges")
             self.body = try container.decode(AWSHTTPBody.self)
@@ -5586,7 +5586,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumMode, key: "x-amz-checksum-mode")
@@ -5656,7 +5656,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -5688,7 +5688,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.tagSet = try container.decode(CustomCoding<ArrayCoder<_TagSetEncoding, Tag>>.self, forKey: .tagSet).wrappedValue
             self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
@@ -5720,7 +5720,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -5749,7 +5749,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
@@ -5776,7 +5776,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -5821,7 +5821,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -5912,7 +5912,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.accessPointAlias = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-access-point-alias")
             self.bucketArn = try response.decodeHeaderIfPresent(String.self, key: "x-amz-bucket-arn")
             self.bucketLocationName = try response.decodeHeaderIfPresent(String.self, key: "x-amz-bucket-location-name")
@@ -5938,7 +5938,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -6093,7 +6093,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.acceptRanges = try response.decodeHeaderIfPresent(String.self, key: "accept-ranges")
             self.archiveStatus = try response.decodeHeaderIfPresent(ArchiveStatus.self, key: "x-amz-archive-status")
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
@@ -6217,7 +6217,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumMode, key: "x-amz-checksum-mode")
@@ -6905,7 +6905,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeQuery(self.continuationToken, key: "continuation-token")
@@ -6957,7 +6957,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeQuery(self.continuationToken, key: "continuation-token")
@@ -7010,7 +7010,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeQuery(self.continuationToken, key: "continuation-token")
@@ -7063,7 +7063,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeQuery(self.continuationToken, key: "continuation-token")
@@ -7121,7 +7121,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.bucketRegion, key: "bucket-region")
             request.encodeQuery(self.continuationToken, key: "continuation-token")
@@ -7171,7 +7171,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.continuationToken, key: "continuation-token")
             request.encodeQuery(self.maxDirectoryBuckets, key: "max-directory-buckets")
@@ -7231,7 +7231,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.bucket = try container.decodeIfPresent(String.self, forKey: .bucket)
             self.commonPrefixes = try container.decodeIfPresent([CommonPrefix].self, forKey: .commonPrefixes)
@@ -7296,7 +7296,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeQuery(self.delimiter, key: "delimiter")
@@ -7351,7 +7351,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.annotationCount = try container.decodeIfPresent(Int.self, forKey: .annotationCount)
             self.annotationPrefix = try container.decodeIfPresent(String.self, forKey: .annotationPrefix)
@@ -7407,7 +7407,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.annotationPrefix, key: "annotation-prefix")
             request.encodePath(self.bucket, key: "Bucket")
@@ -7476,7 +7476,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.commonPrefixes = try container.decodeIfPresent([CommonPrefix].self, forKey: .commonPrefixes)
             self.deleteMarkers = try container.decodeIfPresent([DeleteMarkerEntry].self, forKey: .deleteMarkers)
@@ -7546,7 +7546,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeQuery(self.delimiter, key: "delimiter")
@@ -7602,7 +7602,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.commonPrefixes = try container.decodeIfPresent([CommonPrefix].self, forKey: .commonPrefixes)
             self.contents = try container.decodeIfPresent([Object].self, forKey: .contents)
@@ -7664,7 +7664,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeQuery(self.delimiter, key: "delimiter")
@@ -7725,7 +7725,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.commonPrefixes = try container.decodeIfPresent([CommonPrefix].self, forKey: .commonPrefixes)
             self.contents = try container.decodeIfPresent([Object].self, forKey: .contents)
@@ -7798,7 +7798,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeQuery(self.continuationToken, key: "continuation-token")
@@ -7871,7 +7871,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.abortDate = try response.decodeHeaderIfPresent(Date.self, key: "x-amz-abort-date")
             self.abortRuleId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-abort-rule-id")
@@ -7944,7 +7944,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -8846,7 +8846,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.abacStatus)
             request.encodePath(self.bucket, key: "Bucket")
@@ -8879,7 +8879,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.accelerateConfiguration)
             request.encodePath(self.bucket, key: "Bucket")
@@ -8932,7 +8932,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.accessControlPolicy)
             request.encodeHeader(self.acl, key: "x-amz-acl")
@@ -8970,7 +8970,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.analyticsConfiguration)
             request.encodePath(self.bucket, key: "Bucket")
@@ -9009,7 +9009,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9045,7 +9045,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9077,7 +9077,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -9113,7 +9113,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -9134,7 +9134,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.transitionDefaultMinimumObjectSize = try response.decodeHeaderIfPresent(TransitionDefaultMinimumObjectSize.self, key: "x-amz-transition-default-minimum-object-size")
         }
 
@@ -9165,7 +9165,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9205,7 +9205,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             try container.encode(self.bucketLoggingStatus)
@@ -9238,7 +9238,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -9272,7 +9272,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -9307,7 +9307,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9347,7 +9347,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9386,7 +9386,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9427,7 +9427,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9463,7 +9463,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9506,7 +9506,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9543,7 +9543,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9568,7 +9568,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
 
@@ -9625,7 +9625,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.accessControlPolicy)
             request.encodeHeader(self.acl, key: "x-amz-acl")
@@ -9707,7 +9707,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.annotationName = try container.decodeIfPresent(String.self, forKey: .annotationName)
             self.checksumCRC32 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32")
@@ -9802,7 +9802,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.annotationName, key: "annotationName")
             try container.encode(self.annotationPayload)
@@ -9842,7 +9842,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
 
@@ -9881,7 +9881,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -9909,7 +9909,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
 
@@ -9945,7 +9945,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -10031,7 +10031,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
             self.checksumCRC32 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32")
             self.checksumCRC32C = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32c")
@@ -10220,7 +10220,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.acl, key: "x-amz-acl")
             try container.encode(self.body)
@@ -10289,7 +10289,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
 
@@ -10331,7 +10331,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.bypassGovernanceRetention, key: "x-amz-bypass-governance-retention")
@@ -10361,7 +10361,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
         }
 
@@ -10401,7 +10401,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -10445,7 +10445,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -10615,7 +10615,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.clientToken, key: "x-amz-client-token")
@@ -10862,7 +10862,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
             self.restoreOutputPath = try response.decodeHeaderIfPresent(String.self, key: "x-amz-restore-output-path")
         }
@@ -10898,7 +10898,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -11223,7 +11223,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
@@ -11637,7 +11637,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.annotationTableConfiguration)
             request.encodePath(self.bucket, key: "Bucket")
@@ -11673,7 +11673,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -11709,7 +11709,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -11753,7 +11753,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
@@ -11782,7 +11782,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
         }
 
@@ -11819,7 +11819,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
             self.copyPartResult = try container.decode(CopyPartResult.self)
@@ -11899,7 +11899,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bucket, key: "Bucket")
             request.encodeHeader(self.copySource, key: "x-amz-copy-source")
@@ -11987,7 +11987,7 @@ extension S3 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
             self.checksumCRC32 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32")
             self.checksumCRC32C = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32c")
@@ -12087,7 +12087,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodePath(self.bucket, key: "Bucket")
@@ -12320,7 +12320,7 @@ extension S3 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.acceptRanges, key: "x-amz-fwd-header-accept-ranges")
             try container.encode(self.body)

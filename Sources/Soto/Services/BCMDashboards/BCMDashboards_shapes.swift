@@ -447,7 +447,7 @@ extension BCMDashboards {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.resourceTags, forKey: .resourceTags)
@@ -671,7 +671,7 @@ extension BCMDashboards {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.arn, forKey: .arn)
             request.encodeHeader(self.clientToken, key: "X-Amzn-Client-Token")

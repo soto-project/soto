@@ -101,7 +101,7 @@ public struct Route53Domains: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Route53Domains_v20140515",
+            serviceShapeName: "Route53Domains_v20140515",
             serviceName: "Route53Domains",
             serviceIdentifier: "route53domains",
             serviceProtocol: .json(version: "1.1"),

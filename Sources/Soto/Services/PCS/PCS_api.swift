@@ -100,7 +100,7 @@ public struct PCS: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSParallelComputingService",
+            serviceShapeName: "AWSParallelComputingService",
             serviceName: "PCS",
             serviceIdentifier: "pcs",
             serviceProtocol: .json(version: "1.0"),

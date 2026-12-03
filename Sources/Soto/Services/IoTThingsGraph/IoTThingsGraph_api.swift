@@ -100,7 +100,7 @@ public struct IoTThingsGraph: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "IotThingsGraphFrontEndService",
+            serviceShapeName: "IotThingsGraphFrontEndService",
             serviceName: "IoTThingsGraph",
             serviceIdentifier: "iotthingsgraph",
             serviceProtocol: .json(version: "1.1"),

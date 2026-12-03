@@ -1378,7 +1378,7 @@ extension GeoRoutes {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allow, forKey: .allow)
             try container.encodeIfPresent(self.arrivalTime, forKey: .arrivalTime)
@@ -1466,7 +1466,7 @@ extension GeoRoutes {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arrivalTime = try container.decodeIfPresent(String.self, forKey: .arrivalTime)
             self.departureTime = try container.decodeIfPresent(String.self, forKey: .departureTime)
@@ -1533,7 +1533,7 @@ extension GeoRoutes {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allow, forKey: .allow)
             try container.encodeIfPresent(self.avoid, forKey: .avoid)
@@ -1601,7 +1601,7 @@ extension GeoRoutes {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.errorCount = try container.decode(Int.self, forKey: .errorCount)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
@@ -1698,7 +1698,7 @@ extension GeoRoutes {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allow, forKey: .allow)
             try container.encodeIfPresent(self.arrivalTime, forKey: .arrivalTime)
@@ -1801,7 +1801,7 @@ extension GeoRoutes {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.legGeometryFormat = try container.decode(GeometryFormat.self, forKey: .legGeometryFormat)
             self.notices = try container.decode([RouteResponseNotice].self, forKey: .notices)
@@ -2627,7 +2627,7 @@ extension GeoRoutes {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.avoid, forKey: .avoid)
             try container.encodeIfPresent(self.clustering, forKey: .clustering)
@@ -2710,7 +2710,7 @@ extension GeoRoutes {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.connections = try container.decode([WaypointOptimizationConnection].self, forKey: .connections)
             self.distance = try container.decode(Int64.self, forKey: .distance)
@@ -8098,7 +8098,7 @@ extension GeoRoutes {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.key, key: "key")
             try container.encodeIfPresent(self.snappedGeometryFormat, forKey: .snappedGeometryFormat)
@@ -8149,7 +8149,7 @@ extension GeoRoutes {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.notices = try container.decode([RoadSnapNotice].self, forKey: .notices)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")

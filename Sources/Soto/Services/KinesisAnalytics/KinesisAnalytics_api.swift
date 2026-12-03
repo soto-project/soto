@@ -113,7 +113,7 @@ public struct KinesisAnalytics: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "KinesisAnalytics_20150814",
+            serviceShapeName: "KinesisAnalytics_20150814",
             serviceName: "KinesisAnalytics",
             serviceIdentifier: "kinesisanalytics",
             serviceProtocol: .json(version: "1.1"),

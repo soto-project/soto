@@ -109,7 +109,7 @@ public struct AppStream: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "PhotonAdminProxyService",
+            serviceShapeName: "PhotonAdminProxyService",
             serviceName: "AppStream",
             serviceIdentifier: "appstream2",
             signingName: "appstream",

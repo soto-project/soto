@@ -111,7 +111,7 @@ public struct CodeBuild: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CodeBuild_20161006",
+            serviceShapeName: "CodeBuild_20161006",
             serviceName: "CodeBuild",
             serviceIdentifier: "codebuild",
             serviceProtocol: .json(version: "1.1"),

@@ -100,7 +100,7 @@ public struct MigrationHub: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSMigrationHub",
+            serviceShapeName: "AWSMigrationHub",
             serviceName: "MigrationHub",
             serviceIdentifier: "mgh",
             serviceProtocol: .json(version: "1.1"),

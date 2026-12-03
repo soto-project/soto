@@ -922,7 +922,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.categoryName, key: "CategoryName")
             try container.encodeIfPresent(self.inputType, forKey: .inputType)
@@ -992,7 +992,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.baseModelName, forKey: .baseModelName)
             try container.encodeIfPresent(self.encryptionConfiguration, forKey: .encryptionConfiguration)
@@ -1073,7 +1073,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.languageCode, forKey: .languageCode)
             try container.encodeIfPresent(self.tags, forKey: .tags)
@@ -1160,7 +1160,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataAccessRoleArn, forKey: .dataAccessRoleArn)
             try container.encodeIfPresent(self.encryptionConfiguration, forKey: .encryptionConfiguration)
@@ -1254,7 +1254,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataAccessRoleArn, forKey: .dataAccessRoleArn)
             try container.encodeIfPresent(self.encryptionConfiguration, forKey: .encryptionConfiguration)
@@ -1337,7 +1337,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.categoryName, key: "CategoryName")
         }
@@ -1365,7 +1365,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.callAnalyticsJobName, key: "CallAnalyticsJobName")
         }
@@ -1393,7 +1393,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelName, key: "ModelName")
         }
@@ -1417,7 +1417,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.medicalScribeJobName, key: "MedicalScribeJobName")
         }
@@ -1441,7 +1441,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.medicalTranscriptionJobName, key: "MedicalTranscriptionJobName")
         }
@@ -1465,7 +1465,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vocabularyName, key: "VocabularyName")
         }
@@ -1489,7 +1489,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.transcriptionJobName, key: "TranscriptionJobName")
         }
@@ -1513,7 +1513,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vocabularyFilterName, key: "VocabularyFilterName")
         }
@@ -1537,7 +1537,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vocabularyName, key: "VocabularyName")
         }
@@ -1561,7 +1561,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelName, key: "ModelName")
         }
@@ -1633,7 +1633,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.categoryName, key: "CategoryName")
         }
@@ -1671,7 +1671,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.callAnalyticsJobName, key: "CallAnalyticsJobName")
         }
@@ -1709,7 +1709,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.medicalScribeJobName, key: "MedicalScribeJobName")
         }
@@ -1747,7 +1747,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.medicalTranscriptionJobName, key: "MedicalTranscriptionJobName")
         }
@@ -1785,7 +1785,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vocabularyName, key: "VocabularyName")
         }
@@ -1843,7 +1843,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.transcriptionJobName, key: "TranscriptionJobName")
         }
@@ -1881,7 +1881,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vocabularyFilterName, key: "VocabularyFilterName")
         }
@@ -1939,7 +1939,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vocabularyName, key: "VocabularyName")
         }
@@ -2205,7 +2205,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -2258,7 +2258,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.jobNameContains, key: "JobNameContains")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -2320,7 +2320,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nameContains, key: "NameContains")
@@ -2378,7 +2378,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.jobNameContains, key: "JobNameContains")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -2440,7 +2440,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.jobNameContains, key: "JobNameContains")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -2502,7 +2502,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nameContains, key: "NameContains")
@@ -2555,7 +2555,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
         }
@@ -2606,7 +2606,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.jobNameContains, key: "JobNameContains")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -2668,7 +2668,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nameContains, key: "NameContains")
@@ -2727,7 +2727,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nameContains, key: "NameContains")
@@ -3413,7 +3413,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.callAnalyticsJobName, key: "CallAnalyticsJobName")
             try container.encodeIfPresent(self.channelDefinitions, forKey: .channelDefinitions)
@@ -3516,7 +3516,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.channelDefinitions, forKey: .channelDefinitions)
             try container.encode(self.dataAccessRoleArn, forKey: .dataAccessRoleArn)
@@ -3642,7 +3642,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.contentIdentificationType, forKey: .contentIdentificationType)
             try container.encodeIfPresent(self.kmsEncryptionContext, forKey: .kmsEncryptionContext)
@@ -3793,7 +3793,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.contentRedaction, forKey: .contentRedaction)
             try container.encodeIfPresent(self.identifyLanguage, forKey: .identifyLanguage)
@@ -4000,7 +4000,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -4296,7 +4296,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -4337,7 +4337,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.categoryName, key: "CategoryName")
             try container.encodeIfPresent(self.inputType, forKey: .inputType)
@@ -4391,7 +4391,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataAccessRoleArn, forKey: .dataAccessRoleArn)
             try container.encodeIfPresent(self.encryptionConfiguration, forKey: .encryptionConfiguration)
@@ -4452,7 +4452,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.languageCode, forKey: .languageCode)
             try container.encode(self.vocabularyFileUri, forKey: .vocabularyFileUri)
@@ -4522,7 +4522,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataAccessRoleArn, forKey: .dataAccessRoleArn)
             try container.encodeIfPresent(self.encryptionConfiguration, forKey: .encryptionConfiguration)
@@ -4604,7 +4604,7 @@ extension Transcribe {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataAccessRoleArn, forKey: .dataAccessRoleArn)
             try container.encodeIfPresent(self.encryptionConfiguration, forKey: .encryptionConfiguration)

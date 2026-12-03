@@ -100,7 +100,7 @@ public struct MWAAServerless: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonMWAAServerless",
+            serviceShapeName: "AmazonMWAAServerless",
             serviceName: "MWAAServerless",
             serviceIdentifier: "airflow-serverless",
             serviceProtocol: .json(version: "1.0"),

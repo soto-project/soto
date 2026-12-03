@@ -253,7 +253,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encode(self.eventDestination, forKey: .eventDestination)
@@ -479,7 +479,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             request.encodePath(self.eventDestinationName, key: "EventDestinationName")
@@ -502,7 +502,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
         }
@@ -524,7 +524,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.poolName, key: "PoolName")
         }
@@ -546,7 +546,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
         }
@@ -910,7 +910,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.blacklistItemNames, key: "BlacklistItemNames")
         }
@@ -942,7 +942,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
         }
@@ -974,7 +974,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
         }
@@ -1026,7 +1026,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ip, key: "Ip")
         }
@@ -1064,7 +1064,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -1132,7 +1132,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reportId, key: "ReportId")
         }
@@ -1180,7 +1180,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.campaignId, key: "CampaignId")
         }
@@ -1218,7 +1218,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domain, key: "Domain")
             request.encodeQuery(self.endDate, key: "EndDate")
@@ -1256,7 +1256,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
         }
@@ -1387,7 +1387,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -1427,7 +1427,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -1467,7 +1467,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -1516,7 +1516,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endDate, key: "EndDate")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -1559,7 +1559,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -1596,7 +1596,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "ResourceArn")
         }
@@ -1794,7 +1794,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.sendingPoolName, forKey: .sendingPoolName)
@@ -1824,7 +1824,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.reputationMetricsEnabled, forKey: .reputationMetricsEnabled)
@@ -1852,7 +1852,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.sendingEnabled, forKey: .sendingEnabled)
@@ -1880,7 +1880,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.customRedirectDomain, forKey: .customRedirectDomain)
@@ -1908,7 +1908,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.destinationPoolName, forKey: .destinationPoolName)
             request.encodePath(self.ip, key: "Ip")
@@ -1936,7 +1936,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ip, key: "Ip")
             try container.encode(self.warmupPercentage, forKey: .warmupPercentage)
@@ -1986,7 +1986,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
             try container.encodeIfPresent(self.signingEnabled, forKey: .signingEnabled)
@@ -2014,7 +2014,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.emailForwardingEnabled, forKey: .emailForwardingEnabled)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -2045,7 +2045,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.behaviorOnMxFailure, forKey: .behaviorOnMxFailure)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -2289,7 +2289,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "ResourceArn")
             request.encodeQuery(self.tagKeys, key: "TagKeys")
@@ -2318,7 +2318,7 @@ extension PinpointEmail {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encode(self.eventDestination, forKey: .eventDestination)

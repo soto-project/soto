@@ -119,7 +119,7 @@ public struct DynamoDB: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "DynamoDB_20120810",
+            serviceShapeName: "DynamoDB_20120810",
             serviceName: "DynamoDB",
             serviceIdentifier: "dynamodb",
             serviceProtocol: .json(version: "1.0"),

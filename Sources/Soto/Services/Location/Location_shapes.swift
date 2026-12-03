@@ -406,7 +406,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.consumerArn, forKey: .consumerArn)
             request.encodePath(self.trackerName, key: "TrackerName")
@@ -459,7 +459,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.deviceIds, forKey: .deviceIds)
             request.encodePath(self.trackerName, key: "TrackerName")
@@ -526,7 +526,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
             try container.encode(self.geofenceIds, forKey: .geofenceIds)
@@ -598,7 +598,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
             try container.encode(self.devicePositionUpdates, forKey: .devicePositionUpdates)
@@ -663,7 +663,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.deviceIds, forKey: .deviceIds)
             request.encodePath(self.trackerName, key: "TrackerName")
@@ -752,7 +752,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
             try container.encode(self.entries, forKey: .entries)
@@ -880,7 +880,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.trackerName, key: "TrackerName")
             try container.encode(self.updates, forKey: .updates)
@@ -970,7 +970,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.calculatorName, key: "CalculatorName")
             try container.encodeIfPresent(self.carModeOptions, forKey: .carModeOptions)
@@ -1114,7 +1114,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.arrivalTime, forKey: .arrivalTime)
             request.encodePath(self.calculatorName, key: "CalculatorName")
@@ -1849,7 +1849,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
         }
@@ -1880,7 +1880,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.forceDelete, key: "forceDelete")
             request.encodePath(self.keyName, key: "KeyName")
@@ -1909,7 +1909,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mapName, key: "MapName")
         }
@@ -1937,7 +1937,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.indexName, key: "IndexName")
         }
@@ -1965,7 +1965,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.calculatorName, key: "CalculatorName")
         }
@@ -1993,7 +1993,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.trackerName, key: "TrackerName")
         }
@@ -2021,7 +2021,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
         }
@@ -2112,7 +2112,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.keyName, key: "KeyName")
         }
@@ -2184,7 +2184,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.mapName, key: "MapName")
         }
@@ -2270,7 +2270,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.indexName, key: "IndexName")
         }
@@ -2356,7 +2356,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.calculatorName, key: "CalculatorName")
         }
@@ -2437,7 +2437,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.trackerName, key: "TrackerName")
         }
@@ -2664,7 +2664,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.consumerArn, key: "ConsumerArn")
             request.encodePath(self.trackerName, key: "TrackerName")
@@ -2736,7 +2736,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
             try container.encode(self.deviceState, forKey: .deviceState)
@@ -2897,7 +2897,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deviceId, key: "DeviceId")
             try container.encodeIfPresent(self.endTimeExclusive, forKey: .endTimeExclusive)
@@ -2957,7 +2957,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deviceId, key: "DeviceId")
             request.encodePath(self.trackerName, key: "TrackerName")
@@ -3024,7 +3024,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
             request.encodePath(self.geofenceId, key: "GeofenceId")
@@ -3088,7 +3088,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
         }
@@ -3190,7 +3190,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fontStack, key: "FontStack")
             request.encodePath(self.fontUnicodeRange, key: "FontUnicodeRange")
@@ -3225,7 +3225,7 @@ extension Location {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
@@ -3251,7 +3251,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fileName, key: "FileName")
             request.encodeQuery(self.key, key: "key")
@@ -3285,7 +3285,7 @@ extension Location {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
@@ -3308,7 +3308,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.key, key: "key")
             request.encodePath(self.mapName, key: "MapName")
@@ -3341,7 +3341,7 @@ extension Location {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
@@ -3373,7 +3373,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.key, key: "key")
             request.encodePath(self.mapName, key: "MapName")
@@ -3409,7 +3409,7 @@ extension Location {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
@@ -3438,7 +3438,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.indexName, key: "IndexName")
             request.encodeQuery(self.key, key: "key")
@@ -3661,7 +3661,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.filterGeometry, forKey: .filterGeometry)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -3874,7 +3874,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -4378,7 +4378,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
         }
@@ -4421,7 +4421,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
             try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
@@ -4869,7 +4869,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
             request.encodePath(self.geofenceId, key: "GeofenceId")
@@ -5054,7 +5054,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.indexName, key: "IndexName")
             request.encodeQuery(self.key, key: "key")
@@ -5161,7 +5161,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.biasPosition, forKey: .biasPosition)
             try container.encodeIfPresent(self.filterBBox, forKey: .filterBBox)
@@ -5304,7 +5304,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.biasPosition, forKey: .biasPosition)
             try container.encodeIfPresent(self.filterBBox, forKey: .filterBBox)
@@ -5551,7 +5551,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -5675,7 +5675,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -5723,7 +5723,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionName, key: "CollectionName")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -5794,7 +5794,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.expireTime, forKey: .expireTime)
@@ -5872,7 +5872,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.configurationUpdate, forKey: .configurationUpdate)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -5946,7 +5946,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataSourceConfiguration, forKey: .dataSourceConfiguration)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -6015,7 +6015,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.calculatorName, key: "CalculatorName")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -6098,7 +6098,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.eventBridgeEnabled, forKey: .eventBridgeEnabled)
@@ -6220,7 +6220,7 @@ extension Location {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.deviceState, forKey: .deviceState)
             try container.encodeIfPresent(self.distanceUnit, forKey: .distanceUnit)

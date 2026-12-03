@@ -1247,7 +1247,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
             request.encodeQuery(self.setAsActive, key: "setAsActive")
@@ -1670,7 +1670,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.packageName, key: "packageName")
@@ -1740,7 +1740,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comment, forKey: .comment)
             request.encodePath(self.jobId, key: "jobId")
@@ -1802,7 +1802,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
             try container.encode(self.target, forKey: .target)
@@ -1832,7 +1832,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
             request.encodeHeader(self.principal, key: "x-amzn-iot-principal")
@@ -1860,7 +1860,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.securityProfileName, key: "securityProfileName")
             request.encodeQuery(self.securityProfileTargetArn, key: "securityProfileTargetArn")
@@ -1898,7 +1898,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.principal, key: "x-amzn-principal")
             request.encodePath(self.thingName, key: "thingName")
@@ -2887,7 +2887,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -2915,7 +2915,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -2943,7 +2943,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
         }
@@ -2967,7 +2967,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -3007,7 +3007,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.expectedVersion, forKey: .expectedVersion)
             request.encodeQuery(self.force, key: "force")
@@ -3057,7 +3057,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comment, forKey: .comment)
             request.encodeQuery(self.force, key: "force")
@@ -3763,7 +3763,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.confirmationToken, key: "confirmationToken")
         }
@@ -3886,7 +3886,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.authorizerFunctionArn, forKey: .authorizerFunctionArn)
             request.encodePath(self.authorizerName, key: "authorizerName")
@@ -3964,7 +3964,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.billingGroupName, key: "billingGroupName")
             try container.encodeIfPresent(self.billingGroupProperties, forKey: .billingGroupProperties)
@@ -4022,7 +4022,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.certificateSigningRequest, forKey: .certificateSigningRequest)
             request.encodeQuery(self.setAsActive, key: "setAsActive")
@@ -4083,7 +4083,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.accountDefaultForOperations, forKey: .accountDefaultForOperations)
             request.encodePath(self.certificateProviderName, key: "certificateProviderName")
@@ -4171,7 +4171,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.commandId, key: "commandId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -4259,7 +4259,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.clientRequestToken, forKey: .clientRequestToken)
             try container.encodeIfPresent(self.displayName, forKey: .displayName)
@@ -4330,7 +4330,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.clientRequestToken, forKey: .clientRequestToken)
             request.encodePath(self.name, key: "name")
@@ -4426,7 +4426,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.applicationProtocol, forKey: .applicationProtocol)
             try container.encodeIfPresent(self.authenticationType, forKey: .authenticationType)
@@ -4526,7 +4526,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.indexName, forKey: .indexName)
             try container.encode(self.queryString, forKey: .queryString)
@@ -4630,7 +4630,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.aggregationField, forKey: .aggregationField)
             try container.encode(self.aggregationType, forKey: .aggregationType)
@@ -4752,7 +4752,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.abortConfig, forKey: .abortConfig)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -4897,7 +4897,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.abortConfig, forKey: .abortConfig)
             try container.encode(self.description, forKey: .description)
@@ -4984,7 +4984,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.setAsActive, key: "setAsActive")
         }
@@ -5037,7 +5037,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionName, key: "actionName")
             try container.encode(self.actionParams, forKey: .actionParams)
@@ -5127,7 +5127,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalParameters, forKey: .additionalParameters)
             try container.encodeIfPresent(self.awsJobAbortConfig, forKey: .awsJobAbortConfig)
@@ -5235,7 +5235,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -5321,7 +5321,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.artifact, forKey: .artifact)
             try container.encodeIfPresent(self.attributes, forKey: .attributes)
@@ -5426,7 +5426,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.policyDocument, forKey: .policyDocument)
             request.encodePath(self.policyName, key: "policyName")
@@ -5492,7 +5492,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.policyDocument, forKey: .policyDocument)
             request.encodePath(self.policyName, key: "policyName")
@@ -5548,7 +5548,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "templateName")
         }
@@ -5684,7 +5684,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.setAsDefault, key: "setAsDefault")
             try container.encode(self.templateBody, forKey: .templateBody)
@@ -5749,7 +5749,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.credentialDurationSeconds, forKey: .credentialDurationSeconds)
             request.encodePath(self.roleAlias, key: "roleAlias")
@@ -5820,7 +5820,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dayOfMonth, forKey: .dayOfMonth)
             try container.encodeIfPresent(self.dayOfWeek, forKey: .dayOfWeek)
@@ -5907,7 +5907,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalMetricsToRetain, forKey: .additionalMetricsToRetain)
             try container.encodeIfPresent(self.additionalMetricsToRetainV2, forKey: .additionalMetricsToRetainV2)
@@ -5992,7 +5992,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encode(self.files, forKey: .files)
@@ -6072,7 +6072,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.parentGroupName, forKey: .parentGroupName)
             try container.encodeIfPresent(self.tags, forKey: .tags)
@@ -6143,7 +6143,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributePayload, forKey: .attributePayload)
             try container.encodeIfPresent(self.billingGroupName, forKey: .billingGroupName)
@@ -6211,7 +6211,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.tags, forKey: .tags)
             request.encodePath(self.thingTypeName, key: "thingTypeName")
@@ -6304,7 +6304,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.ruleName, key: "ruleName")
             request.encodeHeader(self.tags, key: "x-amz-tagging")
@@ -6357,7 +6357,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.deleteScheduledAudits, key: "deleteScheduledAudits")
         }
@@ -6403,7 +6403,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.authorizerName, key: "authorizerName")
         }
@@ -6437,7 +6437,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.billingGroupName, key: "billingGroupName")
             request.encodeQuery(self.expectedVersion, key: "expectedVersion")
@@ -6466,7 +6466,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
         }
@@ -6494,7 +6494,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateProviderName, key: "certificateProviderName")
         }
@@ -6525,7 +6525,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
             request.encodeQuery(self.forceDelete, key: "forceDelete")
@@ -6553,7 +6553,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.executionId, key: "executionId")
             request.encodeQuery(self.targetArn, key: "targetArn")
@@ -6583,7 +6583,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.commandId, key: "commandId")
         }
@@ -6607,7 +6607,7 @@ extension IoT {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.statusCode = response.decodeStatus()
         }
 
@@ -6624,7 +6624,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.metricName, key: "metricName")
         }
@@ -6652,7 +6652,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
         }
@@ -6680,7 +6680,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainConfigurationName, key: "domainConfigurationName")
         }
@@ -6711,7 +6711,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expectedVersion, key: "expectedVersion")
             request.encodePath(self.thingGroupName, key: "thingGroupName")
@@ -6743,7 +6743,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expectedVersion, key: "expectedVersion")
             request.encodePath(self.metricName, key: "metricName")
@@ -6780,7 +6780,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.executionNumber, key: "executionNumber")
             request.encodeQuery(self.force, key: "force")
@@ -6818,7 +6818,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.force, key: "force")
             request.encodePath(self.jobId, key: "jobId")
@@ -6845,7 +6845,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobTemplateId, key: "jobTemplateId")
         }
@@ -6869,7 +6869,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionName, key: "actionName")
         }
@@ -6902,7 +6902,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.deleteStream, key: "deleteStream")
             request.encodeQuery(self.forceDeleteAWSJob, key: "forceDeleteAWSJob")
@@ -6935,7 +6935,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.packageName, key: "packageName")
@@ -6973,7 +6973,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.packageName, key: "packageName")
@@ -7009,7 +7009,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
         }
@@ -7036,7 +7036,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
             request.encodePath(self.policyVersionId, key: "policyVersionId")
@@ -7062,7 +7062,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "templateName")
         }
@@ -7093,7 +7093,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "templateName")
             request.encodePath(self.versionId, key: "versionId")
@@ -7126,7 +7126,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.roleAlias, key: "roleAlias")
         }
@@ -7154,7 +7154,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.scheduledAuditName, key: "scheduledAuditName")
         }
@@ -7185,7 +7185,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expectedVersion, key: "expectedVersion")
             request.encodePath(self.securityProfileName, key: "securityProfileName")
@@ -7214,7 +7214,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.streamId, key: "streamId")
         }
@@ -7245,7 +7245,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expectedVersion, key: "expectedVersion")
             request.encodePath(self.thingGroupName, key: "thingGroupName")
@@ -7280,7 +7280,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.expectedVersion, key: "expectedVersion")
             request.encodePath(self.thingName, key: "thingName")
@@ -7309,7 +7309,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingTypeName, key: "thingTypeName")
         }
@@ -7337,7 +7337,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.arn, key: "arn")
         }
@@ -7359,7 +7359,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ruleName, key: "ruleName")
         }
@@ -7386,7 +7386,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.targetName, key: "targetName")
             request.encodeQuery(self.targetType, key: "targetType")
@@ -7427,7 +7427,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingTypeName, key: "thingTypeName")
             try container.encodeIfPresent(self.undoDeprecate, forKey: .undoDeprecate)
@@ -7480,7 +7480,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.findingId, key: "findingId")
         }
@@ -7517,7 +7517,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -7627,7 +7627,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -7685,7 +7685,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.authorizerName, key: "authorizerName")
         }
@@ -7723,7 +7723,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.billingGroupName, key: "billingGroupName")
         }
@@ -7781,7 +7781,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
         }
@@ -7823,7 +7823,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateProviderName, key: "certificateProviderName")
         }
@@ -7881,7 +7881,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
         }
@@ -7919,7 +7919,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.metricName, key: "metricName")
         }
@@ -7991,7 +7991,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -8029,7 +8029,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
         }
@@ -8087,7 +8087,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainConfigurationName, key: "domainConfigurationName")
         }
@@ -8207,7 +8207,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endpointType, key: "endpointType")
         }
@@ -8266,7 +8266,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.metricName, key: "metricName")
         }
@@ -8352,7 +8352,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.indexName, key: "indexName")
         }
@@ -8404,7 +8404,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.executionNumber, key: "executionNumber")
             request.encodePath(self.jobId, key: "jobId")
@@ -8450,7 +8450,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.beforeSubstitution, key: "beforeSubstitution")
             request.encodePath(self.jobId, key: "jobId")
@@ -8493,7 +8493,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobTemplateId, key: "jobTemplateId")
         }
@@ -8578,7 +8578,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "templateName")
             request.encodeQuery(self.templateVersion, key: "templateVersion")
@@ -8641,7 +8641,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionName, key: "actionName")
         }
@@ -8706,7 +8706,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "templateName")
         }
@@ -8787,7 +8787,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "templateName")
             request.encodePath(self.versionId, key: "versionId")
@@ -8838,7 +8838,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.roleAlias, key: "roleAlias")
         }
@@ -8876,7 +8876,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.scheduledAuditName, key: "scheduledAuditName")
         }
@@ -8934,7 +8934,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.securityProfileName, key: "securityProfileName")
         }
@@ -9028,7 +9028,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.streamId, key: "streamId")
         }
@@ -9066,7 +9066,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingGroupName, key: "thingGroupName")
         }
@@ -9140,7 +9140,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -9220,7 +9220,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingName, key: "thingName")
         }
@@ -9290,7 +9290,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingTypeName, key: "thingTypeName")
         }
@@ -9368,7 +9368,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
             try container.encode(self.target, forKey: .target)
@@ -9398,7 +9398,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
             request.encodeHeader(self.principal, key: "x-amzn-iot-principal")
@@ -9426,7 +9426,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.securityProfileName, key: "securityProfileName")
             request.encodeQuery(self.securityProfileTargetArn, key: "securityProfileTargetArn")
@@ -9460,7 +9460,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.principal, key: "x-amzn-principal")
             request.encodePath(self.thingName, key: "thingName")
@@ -9645,7 +9645,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ruleName, key: "ruleName")
         }
@@ -9675,7 +9675,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.packageName, key: "packageName")
@@ -9910,7 +9910,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ruleName, key: "ruleName")
         }
@@ -10109,7 +10109,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -10266,7 +10266,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.executionId, key: "executionId")
             request.encodeQuery(self.includeResult, key: "includeResult")
@@ -10355,7 +10355,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.commandId, key: "commandId")
         }
@@ -10451,7 +10451,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cognitoIdentityPoolId, forKey: .cognitoIdentityPoolId)
             try container.encodeIfPresent(self.principal, forKey: .principal)
@@ -10515,7 +10515,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.beforeSubstitution, key: "beforeSubstitution")
             request.encodePath(self.jobId, key: "jobId")
@@ -10572,7 +10572,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.otaUpdateId, key: "otaUpdateId")
         }
@@ -10624,7 +10624,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.packageName, key: "packageName")
         }
@@ -10685,7 +10685,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.packageName, key: "packageName")
             request.encodePath(self.versionName, key: "versionName")
@@ -10831,7 +10831,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
         }
@@ -10896,7 +10896,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
             request.encodePath(self.policyVersionId, key: "policyVersionId")
@@ -11029,7 +11029,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.includeSocketInformation, forKey: .includeSocketInformation)
             request.encodePath(self.thingName, key: "thingName")
@@ -11118,7 +11118,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.arn, key: "arn")
         }
@@ -11150,7 +11150,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ruleName, key: "ruleName")
         }
@@ -11192,7 +11192,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.verbose, key: "verbose")
         }
@@ -12314,7 +12314,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.behaviorCriteriaType, key: "behaviorCriteriaType")
             request.encodeQuery(self.listSuppressedAlerts, key: "listSuppressedAlerts")
@@ -12375,7 +12375,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "marker")
             request.encodeQuery(self.pageSize, key: "pageSize")
@@ -12502,7 +12502,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.actionStatus, key: "actionStatus")
             request.encodeQuery(self.findingId, key: "findingId")
@@ -12571,7 +12571,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.auditTaskId, key: "auditTaskId")
             request.encodeQuery(self.endTime, key: "endTime")
@@ -12691,7 +12691,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "endTime")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -12746,7 +12746,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.marker, key: "marker")
@@ -12800,7 +12800,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.namePrefixFilter, key: "namePrefixFilter")
@@ -12855,7 +12855,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.marker, key: "marker")
@@ -12907,7 +12907,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -12958,7 +12958,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodePath(self.caCertificateId, key: "caCertificateId")
@@ -13013,7 +13013,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.marker, key: "marker")
@@ -13082,7 +13082,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.commandArn, forKey: .commandArn)
             try container.encodeIfPresent(self.completedTimeFilter, forKey: .completedTimeFilter)
@@ -13154,7 +13154,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.commandParameterName, key: "commandParameterName")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -13205,7 +13205,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -13265,7 +13265,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "endTime")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -13329,7 +13329,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTime, key: "endTime")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -13376,7 +13376,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -13424,7 +13424,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "marker")
             request.encodeQuery(self.pageSize, key: "pageSize")
@@ -13472,7 +13472,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -13517,7 +13517,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -13568,7 +13568,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "jobId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -13630,7 +13630,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.jobId, key: "jobId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -13686,7 +13686,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -13746,7 +13746,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.namespaceId, key: "namespaceId")
@@ -13806,7 +13806,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -13872,7 +13872,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.dimensionName, key: "dimensionName")
             request.encodeQuery(self.dimensionValueOperator, key: "dimensionValueOperator")
@@ -13931,7 +13931,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.actionType, key: "actionType")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -13980,7 +13980,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14029,7 +14029,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.marker, key: "marker")
@@ -14083,7 +14083,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14133,7 +14133,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14181,7 +14181,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.marker, key: "marker")
@@ -14235,7 +14235,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.marker, key: "marker")
@@ -14284,7 +14284,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
         }
@@ -14331,7 +14331,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.marker, key: "marker")
@@ -14385,7 +14385,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14444,7 +14444,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14494,7 +14494,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14543,7 +14543,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14591,7 +14591,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.findingId, key: "findingId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -14643,7 +14643,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.marker, key: "marker")
@@ -14700,7 +14700,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14754,7 +14754,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14805,7 +14805,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14858,7 +14858,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.dimensionName, key: "dimensionName")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -14914,7 +14914,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.ascendingOrder, key: "isAscendingOrder")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -14962,7 +14962,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "nextToken")
             request.encodeQuery(self.resourceArn, key: "resourceArn")
@@ -15005,7 +15005,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "marker")
             request.encodeQuery(self.pageSize, key: "pageSize")
@@ -15059,7 +15059,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15113,7 +15113,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15173,7 +15173,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.namePrefixFilter, key: "namePrefixFilter")
@@ -15232,7 +15232,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15294,7 +15294,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15353,7 +15353,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15410,7 +15410,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15461,7 +15461,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15515,7 +15515,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.billingGroupName, key: "billingGroupName")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -15573,7 +15573,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15639,7 +15639,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.attributeName, key: "attributeName")
             request.encodeQuery(self.attributeValue, key: "attributeValue")
@@ -15695,7 +15695,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15746,7 +15746,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15796,7 +15796,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -15863,7 +15863,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.behaviorCriteriaType, key: "behaviorCriteriaType")
             request.encodeQuery(self.endTime, key: "endTime")
@@ -17075,7 +17075,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.verificationState, forKey: .verificationState)
             try container.encodeIfPresent(self.verificationStateDescription, forKey: .verificationStateDescription)
@@ -17151,7 +17151,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.allowAutoRegistration, key: "allowAutoRegistration")
             try container.encode(self.caCertificate, forKey: .caCertificate)
@@ -17230,7 +17230,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.caCertificatePem, forKey: .caCertificatePem)
             try container.encode(self.certificatePem, forKey: .certificatePem)
@@ -17406,7 +17406,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
             try container.encodeIfPresent(self.rejectReason, forKey: .rejectReason)
@@ -17552,7 +17552,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.ruleName, key: "ruleName")
             try container.encode(self.topicRulePayload)
@@ -18181,7 +18181,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyName, key: "policyName")
             request.encodePath(self.policyVersionId, key: "policyVersionId")
@@ -18371,7 +18371,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.auditCheckToActionsMapping, forKey: .auditCheckToActionsMapping)
             try container.encode(self.clientRequestToken, forKey: .clientRequestToken)
@@ -18442,7 +18442,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.actions, forKey: .actions)
             try container.encode(self.clientRequestToken, forKey: .clientRequestToken)
@@ -18712,7 +18712,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -19011,7 +19011,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.authInfos, forKey: .authInfos)
             request.encodeQuery(self.clientId, key: "clientId")
@@ -19087,7 +19087,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.authorizerName, key: "authorizerName")
             try container.encodeIfPresent(self.httpContext, forKey: .httpContext)
@@ -19895,7 +19895,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
             request.encodeQuery(self.targetAwsAccount, key: "targetAwsAccount")
@@ -20094,7 +20094,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.authorizerFunctionArn, forKey: .authorizerFunctionArn)
             request.encodePath(self.authorizerName, key: "authorizerName")
@@ -20168,7 +20168,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.billingGroupName, key: "billingGroupName")
             try container.encode(self.billingGroupProperties, forKey: .billingGroupProperties)
@@ -20238,7 +20238,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
             request.encodeQuery(self.newAutoRegistrationStatus, key: "newAutoRegistrationStatus")
@@ -20276,7 +20276,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountDefaultForOperations, forKey: .accountDefaultForOperations)
             request.encodePath(self.certificateProviderName, key: "certificateProviderName")
@@ -20330,7 +20330,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateId, key: "certificateId")
             request.encodeQuery(self.newStatus, key: "newStatus")
@@ -20364,7 +20364,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.commandId, key: "commandId")
             try container.encodeIfPresent(self.deprecated, forKey: .deprecated)
@@ -20432,7 +20432,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.displayName, forKey: .displayName)
             request.encodePath(self.metricName, key: "metricName")
@@ -20512,7 +20512,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "name")
             try container.encode(self.stringValues, forKey: .stringValues)
@@ -20603,7 +20603,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.applicationProtocol, forKey: .applicationProtocol)
             try container.encodeIfPresent(self.authenticationType, forKey: .authenticationType)
@@ -20682,7 +20682,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.expectedVersion, forKey: .expectedVersion)
             try container.encodeIfPresent(self.indexName, forKey: .indexName)
@@ -20812,7 +20812,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.aggregationField, forKey: .aggregationField)
             try container.encodeIfPresent(self.aggregationType, forKey: .aggregationType)
@@ -20912,7 +20912,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.abortConfig, forKey: .abortConfig)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -20963,7 +20963,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionName, key: "actionName")
             try container.encodeIfPresent(self.actionParams, forKey: .actionParams)
@@ -21015,7 +21015,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             try container.encodeIfPresent(self.versionUpdateByJobsConfig, forKey: .versionUpdateByJobsConfig)
@@ -21059,7 +21059,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             try container.encodeIfPresent(self.defaultVersionName, forKey: .defaultVersionName)
@@ -21124,7 +21124,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.action, forKey: .action)
             try container.encodeIfPresent(self.artifact, forKey: .artifact)
@@ -21199,7 +21199,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.defaultVersionId, forKey: .defaultVersionId)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -21251,7 +21251,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.credentialDurationSeconds, forKey: .credentialDurationSeconds)
             request.encodePath(self.roleAlias, key: "roleAlias")
@@ -21314,7 +21314,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dayOfMonth, forKey: .dayOfMonth)
             try container.encodeIfPresent(self.dayOfWeek, forKey: .dayOfWeek)
@@ -21412,7 +21412,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalMetricsToRetain, forKey: .additionalMetricsToRetain)
             try container.encodeIfPresent(self.additionalMetricsToRetainV2, forKey: .additionalMetricsToRetainV2)
@@ -21550,7 +21550,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.files, forKey: .files)
@@ -21623,7 +21623,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.expectedVersion, forKey: .expectedVersion)
             request.encodePath(self.thingGroupName, key: "thingGroupName")
@@ -21734,7 +21734,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributePayload, forKey: .attributePayload)
             try container.encodeIfPresent(self.expectedVersion, forKey: .expectedVersion)
@@ -21777,7 +21777,7 @@ extension IoT {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingTypeName, key: "thingTypeName")
             try container.encodeIfPresent(self.thingTypeProperties, forKey: .thingTypeProperties)

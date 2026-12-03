@@ -120,7 +120,7 @@ public struct Route53RecoveryCluster: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "ToggleCustomerAPI",
+            serviceShapeName: "ToggleCustomerAPI",
             serviceName: "Route53RecoveryCluster",
             serviceIdentifier: "route53-recovery-cluster",
             serviceProtocol: .json(version: "1.0"),

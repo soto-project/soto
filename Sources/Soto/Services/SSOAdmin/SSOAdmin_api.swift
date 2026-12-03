@@ -111,7 +111,7 @@ public struct SSOAdmin: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "SWBExternalService",
+            serviceShapeName: "SWBExternalService",
             serviceName: "SSOAdmin",
             serviceIdentifier: "sso",
             serviceProtocol: .json(version: "1.1"),

@@ -108,7 +108,7 @@ public struct IoTFleetWise: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "IoTAutobahnControlPlane",
+            serviceShapeName: "IoTAutobahnControlPlane",
             serviceName: "IoTFleetWise",
             serviceIdentifier: "iotfleetwise",
             serviceProtocol: .json(version: "1.0"),

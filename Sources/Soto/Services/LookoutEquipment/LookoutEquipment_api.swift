@@ -100,7 +100,7 @@ public struct LookoutEquipment: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSLookoutEquipmentFrontendService",
+            serviceShapeName: "AWSLookoutEquipmentFrontendService",
             serviceName: "LookoutEquipment",
             serviceIdentifier: "lookoutequipment",
             serviceProtocol: .json(version: "1.0"),

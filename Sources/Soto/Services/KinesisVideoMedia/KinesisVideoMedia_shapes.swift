@@ -89,7 +89,7 @@ extension KinesisVideoMedia {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.payload = try container.decode(AWSHTTPBody.self)

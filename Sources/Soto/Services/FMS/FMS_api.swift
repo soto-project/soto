@@ -127,7 +127,7 @@ public struct FMS: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSFMS_20180101",
+            serviceShapeName: "AWSFMS_20180101",
             serviceName: "FMS",
             serviceIdentifier: "fms",
             serviceProtocol: .json(version: "1.1"),

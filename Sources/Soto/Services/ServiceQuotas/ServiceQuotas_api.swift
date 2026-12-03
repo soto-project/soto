@@ -107,7 +107,7 @@ public struct ServiceQuotas: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "ServiceQuotasV20190624",
+            serviceShapeName: "ServiceQuotasV20190624",
             serviceName: "ServiceQuotas",
             serviceIdentifier: "servicequotas",
             serviceProtocol: .json(version: "1.1"),

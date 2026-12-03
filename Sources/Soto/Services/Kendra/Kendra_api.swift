@@ -110,7 +110,7 @@ public struct Kendra: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSKendraFrontendService",
+            serviceShapeName: "AWSKendraFrontendService",
             serviceName: "Kendra",
             serviceIdentifier: "kendra",
             serviceProtocol: .json(version: "1.1"),

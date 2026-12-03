@@ -100,7 +100,7 @@ public struct MigrationHubConfig: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSMigrationHubMultiAccountService",
+            serviceShapeName: "AWSMigrationHubMultiAccountService",
             serviceName: "MigrationHubConfig",
             serviceIdentifier: "migrationhub-config",
             signingName: "mgh",

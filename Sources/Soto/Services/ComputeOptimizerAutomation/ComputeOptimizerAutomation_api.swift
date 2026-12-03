@@ -100,7 +100,7 @@ public struct ComputeOptimizerAutomation: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "ComputeOptimizerAutomationService",
+            serviceShapeName: "ComputeOptimizerAutomationService",
             serviceName: "ComputeOptimizerAutomation",
             serviceIdentifier: "aco-automation",
             serviceProtocol: .json(version: "1.0"),

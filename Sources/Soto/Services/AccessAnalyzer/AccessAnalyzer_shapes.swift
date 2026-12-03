@@ -1285,7 +1285,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "jobId")
         }
@@ -1627,7 +1627,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analyzerName, key: "analyzerName")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -1748,7 +1748,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analyzerName, key: "analyzerName")
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -1779,7 +1779,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analyzerName, key: "analyzerName")
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -1811,7 +1811,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analyzerName, key: "analyzerName")
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -2234,7 +2234,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.analyzerArn, key: "analyzerArn")
             request.encodePath(self.id, key: "id")
@@ -2314,7 +2314,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPreviewId, key: "accessPreviewId")
             request.encodeQuery(self.analyzerArn, key: "analyzerArn")
@@ -2355,7 +2355,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.analyzerArn, key: "analyzerArn")
             request.encodeQuery(self.resourceArn, key: "resourceArn")
@@ -2393,7 +2393,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analyzerName, key: "analyzerName")
         }
@@ -2434,7 +2434,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analyzerName, key: "analyzerName")
             request.encodePath(self.ruleName, key: "ruleName")
@@ -2484,7 +2484,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.analyzerArn, key: "analyzerArn")
             request.encodePath(self.id, key: "id")
@@ -2556,7 +2556,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.analyzerArn, key: "analyzerArn")
             request.encodePath(self.id, key: "id")
@@ -2602,7 +2602,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.analyzerArn, key: "analyzerArn")
             request.encodePath(self.id, key: "id")
@@ -2731,7 +2731,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.includeResourcePlaceholders, key: "includeResourcePlaceholders")
             request.encodeQuery(self.includeServiceLevelTemplate, key: "includeServiceLevelTemplate")
@@ -2954,7 +2954,7 @@ extension AccessAnalyzer {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -3103,7 +3103,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPreviewId, key: "accessPreviewId")
             try container.encode(self.analyzerArn, forKey: .analyzerArn)
@@ -3162,7 +3162,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.analyzerArn, key: "analyzerArn")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3258,7 +3258,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -3302,7 +3302,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analyzerName, key: "analyzerName")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3461,7 +3461,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -3503,7 +3503,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -4089,7 +4089,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -4114,7 +4114,7 @@ extension AccessAnalyzer {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -4182,7 +4182,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -4390,7 +4390,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analyzerName, key: "analyzerName")
             try container.encodeIfPresent(self.configuration, forKey: .configuration)
@@ -4439,7 +4439,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analyzerName, key: "analyzerName")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -4555,7 +4555,7 @@ extension AccessAnalyzer {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.locale, forKey: .locale)
             request.encodeQuery(self.maxResults, key: "maxResults")

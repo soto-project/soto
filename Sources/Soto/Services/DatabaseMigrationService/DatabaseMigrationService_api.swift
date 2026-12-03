@@ -117,7 +117,7 @@ public struct DatabaseMigrationService: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonDMSv20160101",
+            serviceShapeName: "AmazonDMSv20160101",
             serviceName: "DatabaseMigrationService",
             serviceIdentifier: "dms",
             serviceProtocol: .json(version: "1.1"),

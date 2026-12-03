@@ -163,7 +163,7 @@ public struct DataSync: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "FmrsService",
+            serviceShapeName: "FmrsService",
             serviceName: "DataSync",
             serviceIdentifier: "datasync",
             serviceProtocol: .json(version: "1.1"),

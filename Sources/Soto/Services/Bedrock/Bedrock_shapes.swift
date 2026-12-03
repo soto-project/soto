@@ -4349,7 +4349,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.buildWorkflowId, key: "buildWorkflowId")
             request.encodePath(self.policyArn, key: "policyArn")
@@ -4599,7 +4599,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
             try container.encodeIfPresent(self.confidenceThreshold, forKey: .confidenceThreshold)
@@ -4668,7 +4668,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
             try container.encode(self.lastUpdatedDefinitionHash, forKey: .lastUpdatedDefinitionHash)
@@ -5132,7 +5132,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -6029,7 +6029,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.buildWorkflowId, key: "buildWorkflowId")
             request.encodeQuery(self._lastUpdatedAt, key: "updatedAt")
@@ -6064,7 +6064,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.force, key: "force")
             request.encodePath(self.policyArn, key: "policyArn")
@@ -6100,7 +6100,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._lastUpdatedAt, key: "updatedAt")
             request.encodePath(self.policyArn, key: "policyArn")
@@ -6132,7 +6132,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.customModelDeploymentIdentifier, key: "customModelDeploymentIdentifier")
         }
@@ -6160,7 +6160,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelIdentifier, key: "modelIdentifier")
         }
@@ -6188,7 +6188,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configId, key: "configId")
         }
@@ -6240,7 +6240,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.guardrailIdentifier, key: "guardrailIdentifier")
             request.encodeQuery(self.guardrailVersion, key: "guardrailVersion")
@@ -6269,7 +6269,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelIdentifier, key: "modelIdentifier")
         }
@@ -6297,7 +6297,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.inferenceProfileIdentifier, key: "inferenceProfileIdentifier")
         }
@@ -6325,7 +6325,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.endpointArn, key: "endpointArn")
         }
@@ -6355,7 +6355,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.promptRouterArn, key: "promptRouterArn")
         }
@@ -6383,7 +6383,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.provisionedModelId, key: "provisionedModelId")
         }
@@ -6409,7 +6409,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -6436,7 +6436,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.endpointArn, key: "endpointArn")
         }
@@ -6804,7 +6804,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyArn, key: "policyArn")
         }
@@ -7166,7 +7166,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobIdentifier, key: "jobIdentifier")
         }
@@ -7248,7 +7248,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.buildWorkflowId, key: "buildWorkflowId")
             request.encodePath(self.policyArn, key: "policyArn")
@@ -7313,7 +7313,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.buildWorkflowId, key: "buildWorkflowId")
             request.encodePath(self.policyArn, key: "policyArn")
@@ -7397,7 +7397,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assetId, key: "assetId")
             request.encodeQuery(self.assetType, key: "assetType")
@@ -7453,7 +7453,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.buildWorkflowId, key: "buildWorkflowId")
             request.encodePath(self.policyArn, key: "policyArn")
@@ -7498,7 +7498,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyArn, key: "policyArn")
         }
@@ -7573,7 +7573,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyArn, key: "policyArn")
             request.encodePath(self.testCaseId, key: "testCaseId")
@@ -7624,7 +7624,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.buildWorkflowId, key: "buildWorkflowId")
             request.encodePath(self.policyArn, key: "policyArn")
@@ -7668,7 +7668,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.customModelDeploymentIdentifier, key: "customModelDeploymentIdentifier")
         }
@@ -7740,7 +7740,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelIdentifier, key: "modelIdentifier")
         }
@@ -7843,7 +7843,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobIdentifier, key: "jobIdentifier")
         }
@@ -7934,7 +7934,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelId, key: "modelId")
         }
@@ -7987,7 +7987,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelIdentifier, key: "modelIdentifier")
         }
@@ -8028,7 +8028,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.guardrailIdentifier, key: "guardrailIdentifier")
             request.encodeQuery(self.guardrailVersion, key: "guardrailVersion")
@@ -8145,7 +8145,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelIdentifier, key: "modelIdentifier")
         }
@@ -8220,7 +8220,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.inferenceProfileIdentifier, key: "inferenceProfileIdentifier")
         }
@@ -8292,7 +8292,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.endpointArn, key: "endpointArn")
         }
@@ -8328,7 +8328,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobArn, key: "jobArn")
         }
@@ -8406,7 +8406,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobIdentifier, key: "jobIdentifier")
         }
@@ -8534,7 +8534,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobIdentifier, key: "jobIdentifier")
         }
@@ -8622,7 +8622,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobIdentifier, key: "jobIdentifier")
         }
@@ -8753,7 +8753,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.promptRouterArn, key: "promptRouterArn")
         }
@@ -8829,7 +8829,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.provisionedModelId, key: "provisionedModelId")
         }
@@ -8916,7 +8916,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -10319,7 +10319,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -10372,7 +10372,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -10427,7 +10427,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -10482,7 +10482,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -10540,7 +10540,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.buildWorkflowId, key: "buildWorkflowId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -10618,7 +10618,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._createdAfter, key: "createdAfter")
             request.encodeQuery(self._createdBefore, key: "createdBefore")
@@ -10708,7 +10708,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.baseModelArnEquals, key: "baseModelArnEquals")
             request.encodeQuery(self._creationTimeAfter, key: "creationTimeAfter")
@@ -10769,7 +10769,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "nextToken")
         }
@@ -10837,7 +10837,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.applicationTypeEquals, key: "applicationTypeEquals")
             request.encodeQuery(self._creationTimeAfter, key: "creationTimeAfter")
@@ -10895,7 +10895,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelId, key: "modelId")
             request.encodeQuery(self.offerType, key: "offerType")
@@ -10946,7 +10946,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.byCustomizationType, key: "byCustomizationType")
             request.encodeQuery(self.byInferenceType, key: "byInferenceType")
@@ -10991,7 +10991,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.guardrailIdentifier, key: "guardrailIdentifier")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -11059,7 +11059,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._creationTimeAfter, key: "creationTimeAfter")
             request.encodeQuery(self._creationTimeBefore, key: "creationTimeBefore")
@@ -11118,7 +11118,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -11170,7 +11170,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.modelSourceEquals, key: "modelSourceIdentifier")
@@ -11247,7 +11247,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._creationTimeAfter, key: "creationTimeAfter")
             request.encodeQuery(self._creationTimeBefore, key: "creationTimeBefore")
@@ -11330,7 +11330,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._creationTimeAfter, key: "creationTimeAfter")
             request.encodeQuery(self._creationTimeBefore, key: "creationTimeBefore")
@@ -11407,7 +11407,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._creationTimeAfter, key: "creationTimeAfter")
             request.encodeQuery(self._creationTimeBefore, key: "creationTimeBefore")
@@ -11484,7 +11484,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nameContains, key: "nameContains")
@@ -11544,7 +11544,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -11616,7 +11616,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._creationTimeAfter, key: "creationTimeAfter")
             request.encodeQuery(self._creationTimeBefore, key: "creationTimeBefore")
@@ -12786,7 +12786,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.endpointIdentifier, key: "endpointIdentifier")
             try container.encode(self.modelSourceIdentifier, forKey: .modelSourceIdentifier)
@@ -13050,7 +13050,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.buildWorkflowType, key: "buildWorkflowType")
             request.encodeHeader(self.clientRequestToken, key: "x-amz-client-token")
@@ -13108,7 +13108,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.buildWorkflowId, key: "buildWorkflowId")
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
@@ -13185,7 +13185,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobIdentifier, key: "jobIdentifier")
         }
@@ -13212,7 +13212,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobIdentifier, key: "jobIdentifier")
         }
@@ -13239,7 +13239,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobIdentifier, key: "jobIdentifier")
         }
@@ -13266,7 +13266,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobIdentifier, key: "jobIdentifier")
         }
@@ -13568,7 +13568,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.annotations, forKey: .annotations)
             request.encodePath(self.buildWorkflowId, key: "buildWorkflowId")
@@ -13643,7 +13643,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -13729,7 +13729,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
             try container.encodeIfPresent(self.confidenceThreshold, forKey: .confidenceThreshold)
@@ -13797,7 +13797,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.customModelDeploymentIdentifier, key: "customModelDeploymentIdentifier")
             try container.encode(self.modelArn, forKey: .modelArn)
@@ -13877,7 +13877,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.automatedReasoningPolicyConfig, forKey: .automatedReasoningPolicyConfig)
             try container.encode(self.blockedInputMessaging, forKey: .blockedInputMessaging)
@@ -13977,7 +13977,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
             request.encodePath(self.endpointArn, key: "endpointArn")
@@ -14028,7 +14028,7 @@ extension Bedrock {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.desiredModelId, forKey: .desiredModelId)
             try container.encodeIfPresent(self.desiredProvisionedModelName, forKey: .desiredProvisionedModelName)

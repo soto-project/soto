@@ -100,7 +100,7 @@ public struct BCMDataExports: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSBillingAndCostManagementDataExports",
+            serviceShapeName: "AWSBillingAndCostManagementDataExports",
             serviceName: "BCMDataExports",
             serviceIdentifier: "bcm-data-exports",
             serviceProtocol: .json(version: "1.1"),

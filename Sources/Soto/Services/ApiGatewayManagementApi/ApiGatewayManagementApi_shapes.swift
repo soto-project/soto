@@ -38,7 +38,7 @@ extension ApiGatewayManagementApi {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectionId, key: "ConnectionId")
         }
@@ -55,7 +55,7 @@ extension ApiGatewayManagementApi {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectionId, key: "ConnectionId")
         }
@@ -117,7 +117,7 @@ extension ApiGatewayManagementApi {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.connectionId, key: "ConnectionId")
             try container.encode(self.data)

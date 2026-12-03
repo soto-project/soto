@@ -556,7 +556,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             try container.encode(self.mpaApprovalTeamArn, forKey: .mpaApprovalTeamArn)
@@ -1176,7 +1176,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.cancelDescription, key: "cancelDescription")
             request.encodePath(self.legalHoldId, key: "LegalHoldId")
@@ -1634,7 +1634,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupPlanId, key: "BackupPlanId")
             try container.encode(self.backupSelection, forKey: .backupSelection)
@@ -1692,7 +1692,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             try container.encodeIfPresent(self.backupVaultTags, forKey: .backupVaultTags)
@@ -1885,7 +1885,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             try container.encodeIfPresent(self.backupVaultTags, forKey: .backupVaultTags)
@@ -2118,7 +2118,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.creatorRequestId, forKey: .creatorRequestId)
             request.encodePath(self.restoreTestingPlanName, key: "RestoreTestingPlanName")
@@ -2233,7 +2233,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPointArn, key: "AccessPointArn")
         }
@@ -2255,7 +2255,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupPlanId, key: "BackupPlanId")
         }
@@ -2302,7 +2302,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupPlanId, key: "BackupPlanId")
             request.encodePath(self.selectionId, key: "SelectionId")
@@ -2321,7 +2321,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
         }
@@ -2343,7 +2343,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
         }
@@ -2361,7 +2361,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
         }
@@ -2383,7 +2383,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
         }
@@ -2405,7 +2405,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.frameworkName, key: "FrameworkName")
         }
@@ -2432,7 +2432,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             request.encodePath(self.recoveryPointArn, key: "RecoveryPointArn")
@@ -2455,7 +2455,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reportPlanName, key: "ReportPlanName")
         }
@@ -2479,7 +2479,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restoreTestingPlanName, key: "RestoreTestingPlanName")
         }
@@ -2500,7 +2500,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restoreTestingPlanName, key: "RestoreTestingPlanName")
             request.encodePath(self.restoreTestingSelectionName, key: "RestoreTestingSelectionName")
@@ -2519,7 +2519,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tieringConfigurationName, key: "TieringConfigurationName")
         }
@@ -2564,7 +2564,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPointArn, key: "AccessPointArn")
         }
@@ -2640,7 +2640,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupJobId, key: "BackupJobId")
         }
@@ -2798,7 +2798,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.backupVaultAccountId, key: "backupVaultAccountId")
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
@@ -2895,7 +2895,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.copyJobId, key: "CopyJobId")
         }
@@ -2927,7 +2927,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.frameworkName, key: "FrameworkName")
         }
@@ -3011,7 +3011,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
         }
@@ -3081,7 +3081,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.backupVaultAccountId, key: "backupVaultAccountId")
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
@@ -3250,7 +3250,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reportJobId, key: "ReportJobId")
         }
@@ -3282,7 +3282,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reportPlanName, key: "ReportPlanName")
         }
@@ -3320,7 +3320,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restoreJobId, key: "RestoreJobId")
         }
@@ -3440,7 +3440,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.scanJobId, key: "ScanJobId")
         }
@@ -3558,7 +3558,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             try container.encodeIfPresent(self.requesterComment, forKey: .requesterComment)
@@ -3586,7 +3586,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             request.encodePath(self.recoveryPointArn, key: "RecoveryPointArn")
@@ -3612,7 +3612,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             request.encodePath(self.recoveryPointArn, key: "RecoveryPointArn")
@@ -3635,7 +3635,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupPlanId, key: "BackupPlanId")
         }
@@ -3755,7 +3755,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupPlanTemplateId, key: "BackupPlanTemplateId")
         }
@@ -3793,7 +3793,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupPlanId, key: "BackupPlanId")
             request.encodeQuery(self.maxScheduledRunsPreview, key: "MaxScheduledRunsPreview")
@@ -3871,7 +3871,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupPlanId, key: "BackupPlanId")
             request.encodePath(self.selectionId, key: "SelectionId")
@@ -3920,7 +3920,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
         }
@@ -3964,7 +3964,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
         }
@@ -4012,7 +4012,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.legalHoldId, key: "LegalHoldId")
         }
@@ -4089,7 +4089,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.backupVaultName, key: "BackupVaultName")
             request.encodeQuery(self.malwareScanner, key: "MalwareScanner")
@@ -4143,7 +4143,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             request.encodePath(self.recoveryPointArn, key: "RecoveryPointArn")
@@ -4218,7 +4218,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.backupVaultAccountId, key: "backupVaultAccountId")
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
@@ -4269,7 +4269,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restoreJobId, key: "RestoreJobId")
         }
@@ -4311,7 +4311,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.backupVaultAccountId, key: "BackupVaultAccountId")
             request.encodeQuery(self.backupVaultName, key: "BackupVaultName")
@@ -4345,7 +4345,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restoreTestingPlanName, key: "RestoreTestingPlanName")
         }
@@ -4380,7 +4380,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restoreTestingPlanName, key: "RestoreTestingPlanName")
             request.encodePath(self.restoreTestingSelectionName, key: "RestoreTestingSelectionName")
@@ -4427,7 +4427,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.tieringConfigurationName, key: "TieringConfigurationName")
         }
@@ -4807,7 +4807,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4857,7 +4857,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4904,7 +4904,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4964,7 +4964,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountId, key: "AccountId")
             request.encodeQuery(self.aggregationPeriod, key: "AggregationPeriod")
@@ -5053,7 +5053,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.byAccountId, key: "accountId")
             request.encodeQuery(self.byBackupVaultName, key: "backupVaultName")
@@ -5112,7 +5112,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -5160,7 +5160,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupPlanId, key: "BackupPlanId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -5209,7 +5209,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.includeDeleted, key: "includeDeleted")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -5258,7 +5258,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupPlanId, key: "BackupPlanId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -5310,7 +5310,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.byShared, key: "shared")
             request.encodeQuery(self.byVaultType, key: "vaultType")
@@ -5372,7 +5372,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountId, key: "AccountId")
             request.encodeQuery(self.aggregationPeriod, key: "AggregationPeriod")
@@ -5464,7 +5464,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.byAccountId, key: "accountId")
             request.encodeQuery(self.byCompleteAfter, key: "completeAfter")
@@ -5523,7 +5523,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -5583,7 +5583,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.createdAfter, key: "createdAfter")
             request.encodeQuery(self.createdBefore, key: "createdBefore")
@@ -5634,7 +5634,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -5685,7 +5685,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.backupVaultAccountId, key: "backupVaultAccountId")
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
@@ -5734,7 +5734,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -5803,7 +5803,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.backupVaultAccountId, key: "backupVaultAccountId")
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
@@ -5862,7 +5862,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.legalHoldId, key: "LegalHoldId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -5914,7 +5914,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.managedByAWSBackupOnly, key: "managedByAWSBackupOnly")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -5973,7 +5973,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.byCreationAfter, key: "CreationAfter")
             request.encodeQuery(self.byCreationBefore, key: "CreationBefore")
@@ -6025,7 +6025,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -6073,7 +6073,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -6132,7 +6132,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountId, key: "AccountId")
             request.encodeQuery(self.aggregationPeriod, key: "AggregationPeriod")
@@ -6199,7 +6199,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.byRecoveryPointCreationDateAfter, key: "recoveryPointCreationDateAfter")
             request.encodeQuery(self.byRecoveryPointCreationDateBefore, key: "recoveryPointCreationDateBefore")
@@ -6275,7 +6275,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.byAccountId, key: "accountId")
             request.encodeQuery(self.byCompleteAfter, key: "completeAfter")
@@ -6331,7 +6331,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -6379,7 +6379,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -6443,7 +6443,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.accountId, key: "AccountId")
             request.encodeQuery(self.aggregationPeriod, key: "AggregationPeriod")
@@ -6530,7 +6530,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.byAccountId, key: "ByAccountId")
             request.encodeQuery(self.byBackupVaultName, key: "ByBackupVaultName")
@@ -6588,7 +6588,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -6634,7 +6634,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -6750,7 +6750,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             try container.encodeIfPresent(self.policy, forKey: .policy)
@@ -6784,7 +6784,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             try container.encodeIfPresent(self.changeableForDays, forKey: .changeableForDays)
@@ -6819,7 +6819,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.backupVaultEvents, forKey: .backupVaultEvents)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
@@ -6852,7 +6852,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restoreJobId, key: "RestoreJobId")
             try container.encode(self.validationStatus, forKey: .validationStatus)
@@ -7885,7 +7885,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             request.encodeQuery(self.requesterComment, key: "requesterComment")
@@ -8356,7 +8356,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.idempotencyToken, forKey: .idempotencyToken)
             request.encodePath(self.reportPlanName, key: "ReportPlanName")
@@ -8513,7 +8513,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupJobId, key: "BackupJobId")
         }
@@ -8534,7 +8534,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -8681,7 +8681,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             try container.encode(self.tagKeyList, forKey: .tagKeyList)
@@ -8705,7 +8705,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.backupPlan, forKey: .backupPlan)
             request.encodePath(self.backupPlanId, key: "BackupPlanId")
@@ -8773,7 +8773,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.frameworkControls, forKey: .frameworkControls)
             try container.encodeIfPresent(self.frameworkDescription, forKey: .frameworkDescription)
@@ -8854,7 +8854,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             try container.encodeIfPresent(self.iamRoleArn, forKey: .iamRoleArn)
@@ -8914,7 +8914,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
             try container.encodeIfPresent(self.lifecycle, forKey: .lifecycle)
@@ -9005,7 +9005,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.idempotencyToken, forKey: .idempotencyToken)
             try container.encodeIfPresent(self.reportDeliveryChannel, forKey: .reportDeliveryChannel)
@@ -9065,7 +9065,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.restoreTestingPlan, forKey: .restoreTestingPlan)
             request.encodePath(self.restoreTestingPlanName, key: "RestoreTestingPlanName")
@@ -9118,7 +9118,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restoreTestingPlanName, key: "RestoreTestingPlanName")
             try container.encode(self.restoreTestingSelection, forKey: .restoreTestingSelection)
@@ -9173,7 +9173,7 @@ extension Backup {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.tieringConfiguration, forKey: .tieringConfiguration)
             request.encodePath(self.tieringConfigurationName, key: "TieringConfigurationName")

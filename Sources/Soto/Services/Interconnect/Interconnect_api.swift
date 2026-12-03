@@ -100,7 +100,7 @@ public struct Interconnect: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Interconnect",
+            serviceShapeName: "Interconnect",
             serviceName: "Interconnect",
             serviceIdentifier: "interconnect",
             serviceProtocol: .json(version: "1.0"),

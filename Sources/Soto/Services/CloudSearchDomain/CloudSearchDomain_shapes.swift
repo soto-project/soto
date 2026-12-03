@@ -260,7 +260,7 @@ extension CloudSearchDomain {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.cursor, key: "cursor")
             request.encodeQuery(self.expr, key: "expr")
@@ -363,7 +363,7 @@ extension CloudSearchDomain {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.query, key: "q")
             request.encodeQuery(self.size, key: "size")
@@ -445,7 +445,7 @@ extension CloudSearchDomain {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.contentType, key: "Content-Type")
             try container.encode(self.documents)

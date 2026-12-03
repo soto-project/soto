@@ -112,7 +112,7 @@ public struct Shield: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSShield_20160616",
+            serviceShapeName: "AWSShield_20160616",
             serviceName: "Shield",
             serviceIdentifier: "shield",
             serviceProtocol: .json(version: "1.1"),

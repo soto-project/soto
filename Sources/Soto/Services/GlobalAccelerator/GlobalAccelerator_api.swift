@@ -131,7 +131,7 @@ public struct GlobalAccelerator: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "GlobalAccelerator_V20180706",
+            serviceShapeName: "GlobalAccelerator_V20180706",
             serviceName: "GlobalAccelerator",
             serviceIdentifier: "globalaccelerator",
             serviceProtocol: .json(version: "1.1"),

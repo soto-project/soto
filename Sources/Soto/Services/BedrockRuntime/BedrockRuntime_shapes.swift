@@ -1841,7 +1841,7 @@ extension BedrockRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.content, forKey: .content)
             request.encodePath(self.guardrailIdentifier, key: "guardrailIdentifier")
@@ -2284,7 +2284,7 @@ extension BedrockRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalModelRequestFields, forKey: .additionalModelRequestFields)
             try container.encodeIfPresent(self.additionalModelResponseFieldPaths, forKey: .additionalModelResponseFieldPaths)
@@ -2467,7 +2467,7 @@ extension BedrockRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalModelRequestFields, forKey: .additionalModelRequestFields)
             try container.encodeIfPresent(self.additionalModelResponseFieldPaths, forKey: .additionalModelResponseFieldPaths)
@@ -2621,7 +2621,7 @@ extension BedrockRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.input, forKey: .input)
             request.encodePath(self.modelId, key: "modelId")
@@ -2777,7 +2777,7 @@ extension BedrockRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.invocationArn, key: "invocationArn")
         }
@@ -4238,7 +4238,7 @@ extension BedrockRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "Accept")
             try container.encode(self.body)
@@ -4286,7 +4286,7 @@ extension BedrockRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
             self.contentType = try response.decodeHeader(String.self, key: "Content-Type")
@@ -4328,7 +4328,7 @@ extension BedrockRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodePath(self.modelId, key: "modelId")
@@ -4398,7 +4398,7 @@ extension BedrockRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "X-Amzn-Bedrock-Accept")
             try container.encode(self.body)
@@ -4446,7 +4446,7 @@ extension BedrockRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSEventStream<ResponseStream>.self)
             self.contentType = try response.decodeHeader(String.self, key: "X-Amzn-Bedrock-Content-Type")
@@ -4509,7 +4509,7 @@ extension BedrockRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")

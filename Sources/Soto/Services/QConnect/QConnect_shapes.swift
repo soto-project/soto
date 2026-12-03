@@ -2468,7 +2468,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodePath(self.messageTemplateId, key: "messageTemplateId")
@@ -3428,7 +3428,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -3504,7 +3504,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiAgentId, key: "aiAgentId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -3589,7 +3589,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             try container.encode(self.blockedInputMessaging, forKey: .blockedInputMessaging)
@@ -3682,7 +3682,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiGuardrailId, key: "aiGuardrailId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -3764,7 +3764,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.apiFormat, forKey: .apiFormat)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -3851,7 +3851,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiPromptId, key: "aiPromptId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -3912,7 +3912,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             try container.encode(self.association, forKey: .association)
@@ -4049,7 +4049,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.association, forKey: .association)
             try container.encode(self.associationType, forKey: .associationType)
@@ -4127,7 +4127,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -4300,7 +4300,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.body, forKey: .body)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -4382,7 +4382,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.channelSubtype, forKey: .channelSubtype)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -4466,7 +4466,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             try container.encodeIfPresent(self.messageTemplateContentSha256, forKey: .messageTemplateContentSha256)
@@ -4543,7 +4543,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.channels, forKey: .channels)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -4653,7 +4653,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.aiAgentConfiguration, forKey: .aiAgentConfiguration)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -5122,7 +5122,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodePath(self.messageTemplateId, key: "messageTemplateId")
@@ -5197,7 +5197,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiAgentId, key: "aiAgentId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -5231,7 +5231,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiAgentId, key: "aiAgentId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -5264,7 +5264,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiGuardrailId, key: "aiGuardrailId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -5298,7 +5298,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiGuardrailId, key: "aiGuardrailId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -5331,7 +5331,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiPromptId, key: "aiPromptId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -5365,7 +5365,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiPromptId, key: "aiPromptId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -5398,7 +5398,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantAssociationId, key: "assistantAssociationId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -5426,7 +5426,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
         }
@@ -5458,7 +5458,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentAssociationId, key: "contentAssociationId")
             request.encodePath(self.contentId, key: "contentId")
@@ -5491,7 +5491,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentId, key: "contentId")
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -5522,7 +5522,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.importJobId, key: "importJobId")
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -5550,7 +5550,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
         }
@@ -5582,7 +5582,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attachmentId, key: "attachmentId")
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -5615,7 +5615,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodePath(self.messageTemplateId, key: "messageTemplateId")
@@ -5646,7 +5646,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodePath(self.quickResponseId, key: "quickResponseId")
@@ -6242,7 +6242,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiAgentId, key: "aiAgentId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -6287,7 +6287,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiGuardrailId, key: "aiGuardrailId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -6332,7 +6332,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiPromptId, key: "aiPromptId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -6377,7 +6377,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantAssociationId, key: "assistantAssociationId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -6415,7 +6415,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
         }
@@ -6457,7 +6457,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentAssociationId, key: "contentAssociationId")
             request.encodePath(self.contentId, key: "contentId")
@@ -6500,7 +6500,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentId, key: "contentId")
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -6541,7 +6541,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentId, key: "contentId")
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -6582,7 +6582,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.importJobId, key: "importJobId")
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -6620,7 +6620,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
         }
@@ -6659,7 +6659,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodePath(self.messageTemplateId, key: "messageTemplateId")
@@ -6703,7 +6703,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodeQuery(self.nextMessageToken, key: "nextMessageToken")
@@ -6771,7 +6771,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodePath(self.quickResponseId, key: "quickResponseId")
@@ -6824,7 +6824,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -6879,7 +6879,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodePath(self.sessionId, key: "sessionId")
@@ -7545,7 +7545,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiAgentId, key: "aiAgentId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -7603,7 +7603,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7659,7 +7659,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiGuardrailId, key: "aiGuardrailId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -7713,7 +7713,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7771,7 +7771,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiPromptId, key: "aiPromptId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -7829,7 +7829,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7882,7 +7882,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7931,7 +7931,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -7984,7 +7984,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentId, key: "contentId")
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -8038,7 +8038,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8090,7 +8090,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8139,7 +8139,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8192,7 +8192,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8246,7 +8246,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8304,7 +8304,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodeQuery(self.filter, key: "filter")
@@ -8365,7 +8365,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aiPromptType, key: "aiPromptType")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -8419,7 +8419,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8474,7 +8474,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8522,7 +8522,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -9281,7 +9281,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             try container.encode(self.recommendationIds, forKey: .recommendationIds)
@@ -9728,7 +9728,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             try container.encode(self.contentFeedback, forKey: .contentFeedback)
@@ -9809,7 +9809,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -10411,7 +10411,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aiAgentType, key: "aiAgentType")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -10441,7 +10441,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
         }
@@ -10473,7 +10473,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attributes, forKey: .attributes)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -10649,7 +10649,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             try container.encode(self.retrievalConfiguration, forKey: .retrievalConfiguration)
@@ -10792,7 +10792,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -10871,7 +10871,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -10933,7 +10933,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributes, forKey: .attributes)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -10994,7 +10994,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -11175,7 +11175,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.aiAgentId, forKey: .aiAgentId)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -11790,7 +11790,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.contentType, forKey: .contentType)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -11861,7 +11861,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.externalSourceConfiguration, forKey: .externalSourceConfiguration)
@@ -12029,7 +12029,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -12367,7 +12367,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -12416,7 +12416,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiAgentId, key: "aiAgentId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -12502,7 +12502,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiGuardrailId, key: "aiGuardrailId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -12595,7 +12595,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aiPromptId, key: "aiPromptId")
             request.encodePath(self.assistantId, key: "assistantId")
@@ -12664,7 +12664,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.aiAgentType, forKey: .aiAgentType)
             request.encodePath(self.assistantId, key: "assistantId")
@@ -12730,7 +12730,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contentId, key: "contentId")
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -12799,7 +12799,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
             try container.encode(self.templateUri, forKey: .templateUri)
@@ -12851,7 +12851,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.groupingConfiguration, forKey: .groupingConfiguration)
@@ -12918,7 +12918,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.content, forKey: .content)
             try container.encodeIfPresent(self.defaultAttributes, forKey: .defaultAttributes)
@@ -13009,7 +13009,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.channels, forKey: .channels)
             try container.encodeIfPresent(self.content, forKey: .content)
@@ -13096,7 +13096,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assistantId, key: "assistantId")
             try container.encode(self.data, forKey: .data)
@@ -13173,7 +13173,7 @@ extension QConnect {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.aiAgentConfiguration, forKey: .aiAgentConfiguration)
             request.encodePath(self.assistantId, key: "assistantId")

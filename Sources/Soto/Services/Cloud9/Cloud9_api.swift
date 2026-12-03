@@ -141,7 +141,7 @@ public struct Cloud9: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSCloud9WorkspaceManagementService",
+            serviceShapeName: "AWSCloud9WorkspaceManagementService",
             serviceName: "Cloud9",
             serviceIdentifier: "cloud9",
             serviceProtocol: .json(version: "1.1"),

@@ -264,7 +264,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -388,7 +388,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowOverwrite, forKey: .allowOverwrite)
             request.encodeQuery(self.destinationRepository, key: "destination-repository")
@@ -480,7 +480,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             try container.encodeIfPresent(self.encryptionKey, forKey: .encryptionKey)
@@ -545,7 +545,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.contactInfo, forKey: .contactInfo)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -622,7 +622,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodeQuery(self.domain, key: "domain")
@@ -690,7 +690,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -739,7 +739,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -787,7 +787,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -845,7 +845,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -920,7 +920,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -999,7 +999,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1055,7 +1055,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1104,7 +1104,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1151,7 +1151,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1212,7 +1212,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1285,7 +1285,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1350,7 +1350,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1405,7 +1405,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1479,7 +1479,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1669,7 +1669,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1730,7 +1730,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1782,7 +1782,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -1848,7 +1848,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.asset, key: "asset")
             request.encodeQuery(self.domain, key: "domain")
@@ -1911,7 +1911,7 @@ extension CodeArtifact {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.asset = try container.decode(AWSHTTPBody.self)
             self.assetName = try response.decodeHeaderIfPresent(String.self, key: "X-AssetName")
@@ -1950,7 +1950,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2041,7 +2041,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2095,7 +2095,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2174,7 +2174,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2247,7 +2247,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2361,7 +2361,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2441,7 +2441,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2552,7 +2552,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2669,7 +2669,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2781,7 +2781,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -2864,7 +2864,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.administratorAccount, key: "administrator-account")
             request.encodeQuery(self.domain, key: "domain")
@@ -2931,7 +2931,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2992,7 +2992,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -3049,7 +3049,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
         }
@@ -3526,7 +3526,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.assetContent)
             request.encodeQuery(self.assetName, key: "asset")
@@ -3692,7 +3692,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -3762,7 +3762,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -4030,7 +4030,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -4065,7 +4065,7 @@ extension CodeArtifact {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -4085,7 +4085,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
             try container.encode(self.tagKeys, forKey: .tagKeys)
@@ -4137,7 +4137,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.addAllowedRepositories, forKey: .addAllowedRepositories)
             request.encodeQuery(self.domain, key: "domain")
@@ -4212,7 +4212,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.contactInfo, forKey: .contactInfo)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -4295,7 +4295,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
             request.encodeQuery(self.domainOwner, key: "domain-owner")
@@ -4389,7 +4389,7 @@ extension CodeArtifact {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodeQuery(self.domain, key: "domain")

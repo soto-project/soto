@@ -114,7 +114,7 @@ public struct FSx: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSSimbaAPIService_v20180301",
+            serviceShapeName: "AWSSimbaAPIService_v20180301",
             serviceName: "FSx",
             serviceIdentifier: "fsx",
             serviceProtocol: .json(version: "1.1"),

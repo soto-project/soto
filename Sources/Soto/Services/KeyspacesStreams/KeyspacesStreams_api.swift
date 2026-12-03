@@ -100,7 +100,7 @@ public struct KeyspacesStreams: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "KeyspacesStreams",
+            serviceShapeName: "KeyspacesStreams",
             serviceName: "KeyspacesStreams",
             serviceIdentifier: "cassandra-streams",
             signingName: "cassandra",

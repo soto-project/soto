@@ -154,7 +154,7 @@ public struct SQS: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonSQS",
+            serviceShapeName: "AmazonSQS",
             serviceName: "SQS",
             serviceIdentifier: "sqs",
             serviceProtocol: .json(version: "1.0"),

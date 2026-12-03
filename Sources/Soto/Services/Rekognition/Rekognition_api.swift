@@ -137,7 +137,7 @@ public struct Rekognition: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "RekognitionService",
+            serviceShapeName: "RekognitionService",
             serviceName: "Rekognition",
             serviceIdentifier: "rekognition",
             serviceProtocol: .json(version: "1.1"),

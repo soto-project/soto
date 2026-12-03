@@ -1733,7 +1733,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             try container.encodeIfPresent(self.identityCenterRegion, forKey: .identityCenterRegion)
@@ -1796,7 +1796,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -1864,7 +1864,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             try container.encodeIfPresent(self.identityCenterRegion, forKey: .identityCenterRegion)
@@ -1931,7 +1931,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             try container.encodeIfPresent(self.identityCenterRegion, forKey: .identityCenterRegion)
@@ -1981,7 +1981,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -2025,7 +2025,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -2068,7 +2068,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.queueId, key: "queueId")
@@ -2109,7 +2109,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.queueId, key: "queueId")
@@ -2156,7 +2156,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -2260,7 +2260,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -3537,7 +3537,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encode(self.jobs, forKey: .jobs)
@@ -3665,7 +3665,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encode(self.tasks, forKey: .tasks)
@@ -3882,7 +3882,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -3950,7 +3950,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.actions, forKey: .actions)
             try container.encode(self.approximateDollarLimit, forKey: .approximateDollarLimit)
@@ -4028,7 +4028,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encodeIfPresent(self.costScaleFactor, forKey: .costScaleFactor)
@@ -4109,7 +4109,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encode(self.configuration, forKey: .configuration)
@@ -4223,7 +4223,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attachments, forKey: .attachments)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
@@ -4324,7 +4324,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encode(self.securityGroupIds, forKey: .securityGroupIds)
@@ -4400,7 +4400,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.amountRequirementName, forKey: .amountRequirementName)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
@@ -4472,7 +4472,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encode(self.displayName, forKey: .displayName)
@@ -4549,7 +4549,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             request.encodePath(self.farmId, key: "farmId")
@@ -4607,7 +4607,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             try container.encode(self.fleetId, forKey: .fleetId)
@@ -4646,7 +4646,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             try container.encode(self.limitId, forKey: .limitId)
@@ -4712,7 +4712,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowedStorageProfileIds, forKey: .allowedStorageProfileIds)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
@@ -4800,7 +4800,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encode(self.displayName, forKey: .displayName)
@@ -4864,7 +4864,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             request.encodePath(self.farmId, key: "farmId")
@@ -5067,7 +5067,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.budgetId, key: "budgetId")
             request.encodePath(self.farmId, key: "farmId")
@@ -5095,7 +5095,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
         }
@@ -5127,7 +5127,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             request.encodePath(self.farmId, key: "farmId")
@@ -5158,7 +5158,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.licenseEndpointId, key: "licenseEndpointId")
         }
@@ -5187,7 +5187,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.limitId, key: "limitId")
@@ -5218,7 +5218,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.licenseEndpointId, key: "licenseEndpointId")
             request.encodePath(self.productId, key: "productId")
@@ -5246,7 +5246,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.monitorId, key: "monitorId")
         }
@@ -5278,7 +5278,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.queueEnvironmentId, key: "queueEnvironmentId")
@@ -5314,7 +5314,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -5350,7 +5350,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.limitId, key: "limitId")
@@ -5383,7 +5383,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.queueId, key: "queueId")
@@ -5414,7 +5414,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.storageProfileId, key: "storageProfileId")
@@ -5448,7 +5448,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -5484,7 +5484,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -5543,7 +5543,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.principalId, key: "principalId")
@@ -5579,7 +5579,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -5620,7 +5620,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -5660,7 +5660,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.principalId, key: "principalId")
@@ -6177,7 +6177,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.budgetId, key: "budgetId")
             request.encodePath(self.farmId, key: "farmId")
@@ -6270,7 +6270,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
         }
@@ -6343,7 +6343,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -6461,7 +6461,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -6593,7 +6593,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.licenseEndpointId, key: "licenseEndpointId")
         }
@@ -6656,7 +6656,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.limitId, key: "limitId")
@@ -6736,7 +6736,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.monitorId, key: "monitorId")
         }
@@ -6818,7 +6818,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.monitorId, key: "monitorId")
         }
@@ -6860,7 +6860,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.queueEnvironmentId, key: "queueEnvironmentId")
@@ -6940,7 +6940,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -7012,7 +7012,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.limitId, key: "limitId")
@@ -7081,7 +7081,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.queueId, key: "queueId")
@@ -7194,7 +7194,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -7292,7 +7292,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -7390,7 +7390,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aggregationId, key: "aggregationId")
             request.encodePath(self.farmId, key: "farmId")
@@ -7454,7 +7454,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -7574,7 +7574,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.queueId, key: "queueId")
@@ -7629,7 +7629,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.storageProfileId, key: "storageProfileId")
@@ -7709,7 +7709,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -7807,7 +7807,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -7909,7 +7909,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -8060,7 +8060,7 @@ extension Deadline {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -8617,7 +8617,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8669,7 +8669,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8721,7 +8721,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8772,7 +8772,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8828,7 +8828,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -8890,7 +8890,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.displayName, key: "displayName")
             request.encodePath(self.farmId, key: "farmId")
@@ -8955,7 +8955,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -9016,7 +9016,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -9077,7 +9077,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -9131,7 +9131,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -9180,7 +9180,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -9231,7 +9231,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.licenseEndpointId, key: "licenseEndpointId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -9279,7 +9279,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -9331,7 +9331,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -9390,7 +9390,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.fleetId, key: "fleetId")
@@ -9451,7 +9451,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.limitId, key: "limitId")
@@ -9509,7 +9509,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -9568,7 +9568,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -9636,7 +9636,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -9701,7 +9701,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -9762,7 +9762,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -9826,7 +9826,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -9890,7 +9890,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -9951,7 +9951,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -10009,7 +10009,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -10062,7 +10062,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -10107,7 +10107,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -10154,7 +10154,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.jobId, key: "jobId")
@@ -10214,7 +10214,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -10270,7 +10270,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -10667,7 +10667,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.licenseEndpointId, key: "licenseEndpointId")
             request.encodePath(self.productId, key: "productId")
@@ -11001,7 +11001,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             try container.encodeIfPresent(self.filterExpressions, forKey: .filterExpressions)
@@ -11081,7 +11081,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             try container.encodeIfPresent(self.filterExpressions, forKey: .filterExpressions)
@@ -11164,7 +11164,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             try container.encodeIfPresent(self.filterExpressions, forKey: .filterExpressions)
@@ -11267,7 +11267,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             try container.encodeIfPresent(self.filterExpressions, forKey: .filterExpressions)
@@ -11646,7 +11646,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.endTime, forKey: .endTime)
             request.encodePath(self.farmId, key: "farmId")
@@ -12287,7 +12287,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encodeIfPresent(self.tags, forKey: .tags)
@@ -12528,7 +12528,7 @@ extension Deadline {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.context = try container.decodeIfPresent([String: String].self, forKey: .context)
             self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)
@@ -12556,7 +12556,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -12606,7 +12606,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.actionsToAdd, forKey: .actionsToAdd)
             try container.encodeIfPresent(self.actionsToRemove, forKey: .actionsToRemove)
@@ -12673,7 +12673,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.costScaleFactor, forKey: .costScaleFactor)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -12738,7 +12738,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encodeIfPresent(self.configuration, forKey: .configuration)
@@ -12827,7 +12827,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -12900,7 +12900,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.displayName, forKey: .displayName)
@@ -12949,7 +12949,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.displayName, forKey: .displayName)
             request.encodePath(self.monitorId, key: "monitorId")
@@ -12989,7 +12989,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.monitorId, key: "monitorId")
             try container.encode(self.settings, forKey: .settings)
@@ -13043,7 +13043,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             request.encodePath(self.farmId, key: "farmId")
@@ -13096,7 +13096,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")
@@ -13138,7 +13138,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.limitId, key: "limitId")
@@ -13210,7 +13210,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowedStorageProfileIdsToAdd, forKey: .allowedStorageProfileIdsToAdd)
             try container.encodeIfPresent(self.allowedStorageProfileIdsToRemove, forKey: .allowedStorageProfileIdsToRemove)
@@ -13305,7 +13305,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             request.encodePath(self.farmId, key: "farmId")
@@ -13358,7 +13358,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             request.encodePath(self.farmId, key: "farmId")
@@ -13414,7 +13414,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             try container.encodeIfPresent(self.displayName, forKey: .displayName)
@@ -13482,7 +13482,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amz-Client-Token")
             request.encodePath(self.farmId, key: "farmId")
@@ -13537,7 +13537,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.capabilities, forKey: .capabilities)
             request.encodePath(self.farmId, key: "farmId")
@@ -13599,7 +13599,7 @@ extension Deadline {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.farmId, key: "farmId")
             request.encodePath(self.fleetId, key: "fleetId")

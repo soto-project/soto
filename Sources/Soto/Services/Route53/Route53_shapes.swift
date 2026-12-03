@@ -438,7 +438,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
             request.encodePath(self.name, key: "Name")
@@ -713,7 +713,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comment, forKey: .comment)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
@@ -831,7 +831,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.changes, forKey: .changes)
             try container.encodeIfPresent(self.collectionVersion, forKey: .collectionVersion)
@@ -915,7 +915,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.changeBatch, forKey: .changeBatch)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
@@ -974,7 +974,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.addTags, forKey: .addTags)
             try container.encodeIfPresent(self.removeTagKeys, forKey: .removeTagKeys)
@@ -1273,7 +1273,7 @@ extension Route53 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.collection = try container.decodeIfPresent(CidrCollection.self, forKey: .collection)
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -1334,7 +1334,7 @@ extension Route53 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.healthCheck = try container.decode(HealthCheck.self, forKey: .healthCheck)
             self.location = try response.decodeHeader(String.self, key: "Location")
@@ -1429,7 +1429,7 @@ extension Route53 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.changeInfo = try container.decode(ChangeInfo.self, forKey: .changeInfo)
             self.delegationSet = try container.decode(DelegationSet.self, forKey: .delegationSet)
@@ -1509,7 +1509,7 @@ extension Route53 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.changeInfo = try container.decode(ChangeInfo.self, forKey: .changeInfo)
             self.keySigningKey = try container.decode(KeySigningKey.self, forKey: .keySigningKey)
@@ -1562,7 +1562,7 @@ extension Route53 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.location = try response.decodeHeader(String.self, key: "Location")
             self.queryLoggingConfig = try container.decode(QueryLoggingConfig.self, forKey: .queryLoggingConfig)
@@ -1616,7 +1616,7 @@ extension Route53 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.delegationSet = try container.decode(DelegationSet.self, forKey: .delegationSet)
             self.location = try response.decodeHeader(String.self, key: "Location")
@@ -1687,7 +1687,7 @@ extension Route53 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.location = try response.decodeHeader(String.self, key: "Location")
             self.trafficPolicyInstance = try container.decode(TrafficPolicyInstance.self, forKey: .trafficPolicyInstance)
@@ -1739,7 +1739,7 @@ extension Route53 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.location = try response.decodeHeader(String.self, key: "Location")
             self.trafficPolicy = try container.decode(TrafficPolicy.self, forKey: .trafficPolicy)
@@ -1769,7 +1769,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comment, forKey: .comment)
             try container.encode(self.document, forKey: .document)
@@ -1803,7 +1803,7 @@ extension Route53 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.location = try response.decodeHeader(String.self, key: "Location")
             self.trafficPolicy = try container.decode(TrafficPolicy.self, forKey: .trafficPolicy)
@@ -1829,7 +1829,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
             try container.encode(self.vpc, forKey: .vpc)
@@ -1902,7 +1902,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
             request.encodePath(self.name, key: "Name")
@@ -1967,7 +1967,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -1993,7 +1993,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.healthCheckId, key: "HealthCheckId")
         }
@@ -2019,7 +2019,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -2059,7 +2059,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
             request.encodePath(self.name, key: "Name")
@@ -2097,7 +2097,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -2124,7 +2124,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -2152,7 +2152,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -2182,7 +2182,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodePath(self.version, key: "Version")
@@ -2216,7 +2216,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
             try container.encode(self.vpc, forKey: .vpc)
@@ -2266,7 +2266,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
         }
@@ -2308,7 +2308,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comment, forKey: .comment)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
@@ -2351,7 +2351,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
         }
@@ -2514,7 +2514,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.type, key: "Type")
         }
@@ -2558,7 +2558,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -2611,7 +2611,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
         }
@@ -2665,7 +2665,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.continentCode, key: "continentcode")
             request.encodeQuery(self.countryCode, key: "countrycode")
@@ -2728,7 +2728,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.healthCheckId, key: "HealthCheckId")
         }
@@ -2770,7 +2770,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.healthCheckId, key: "HealthCheckId")
         }
@@ -2812,7 +2812,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.healthCheckId, key: "HealthCheckId")
         }
@@ -2874,7 +2874,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
             request.encodePath(self.type, key: "Type")
@@ -2921,7 +2921,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -2972,7 +2972,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -3014,7 +3014,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.delegationSetId, key: "DelegationSetId")
             request.encodePath(self.type, key: "Type")
@@ -3058,7 +3058,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -3108,7 +3108,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -3149,7 +3149,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodePath(self.version, key: "Version")
@@ -3847,7 +3847,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionId, key: "CollectionId")
             request.encodeQuery(self.locationName, key: "location")
@@ -3900,7 +3900,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxresults")
             request.encodeQuery(self.nextToken, key: "nexttoken")
@@ -3950,7 +3950,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.collectionId, key: "CollectionId")
             request.encodeQuery(self.maxResults, key: "maxresults")
@@ -4023,7 +4023,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxItems, key: "maxitems")
             request.encodeQuery(self.startContinentCode, key: "startcontinentcode")
@@ -4117,7 +4117,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "marker")
             request.encodeQuery(self.maxItems, key: "maxitems")
@@ -4206,7 +4206,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.dnsName, key: "dnsname")
             request.encodeQuery(self.hostedZoneId, key: "hostedzoneid")
@@ -4305,7 +4305,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxItems, key: "maxitems")
             request.encodeQuery(self.nextToken, key: "nexttoken")
@@ -4382,7 +4382,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.delegationSetId, key: "delegationsetid")
             request.encodeQuery(self.hostedZoneType, key: "hostedzonetype")
@@ -4466,7 +4466,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.hostedZoneId, key: "hostedzoneid")
             request.encodeQuery(self.maxResults, key: "maxresults")
@@ -4553,7 +4553,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
             request.encodeQuery(self.maxItems, key: "maxitems")
@@ -4635,7 +4635,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "marker")
             request.encodeQuery(self.maxItems, key: "maxitems")
@@ -4702,7 +4702,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceId, key: "ResourceId")
             request.encodePath(self.resourceType, key: "ResourceType")
@@ -4747,7 +4747,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.resourceIds, forKey: .resourceIds)
             request.encodePath(self.resourceType, key: "ResourceType")
@@ -4808,7 +4808,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxItems, key: "maxitems")
             request.encodeQuery(self.trafficPolicyIdMarker, key: "trafficpolicyid")
@@ -4898,7 +4898,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.hostedZoneId, key: "id")
             request.encodeQuery(self.maxItems, key: "maxitems")
@@ -5015,7 +5015,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.hostedZoneIdMarker, key: "hostedzoneid")
             request.encodeQuery(self.maxItems, key: "maxitems")
@@ -5135,7 +5135,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.hostedZoneIdMarker, key: "hostedzoneid")
             request.encodeQuery(self.maxItems, key: "maxitems")
@@ -5232,7 +5232,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeQuery(self.maxItems, key: "maxitems")
@@ -5311,7 +5311,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
             request.encodeQuery(self.maxResults, key: "maxresults")
@@ -5874,7 +5874,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.edns0ClientSubnetIP, key: "edns0clientsubnetip")
             request.encodeQuery(self.edns0ClientSubnetMask, key: "edns0clientsubnetmask")
@@ -6272,7 +6272,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.alarmIdentifier, forKey: .alarmIdentifier)
             try container.encodeIfPresent(self.childHealthChecks, forKey: .childHealthChecks)
@@ -6367,7 +6367,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comment, forKey: .comment)
             request.encodePath(self.id, key: "Id")
@@ -6411,7 +6411,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.enableAcceleratedRecovery, forKey: .enableAcceleratedRecovery)
             request.encodePath(self.hostedZoneId, key: "HostedZoneId")
@@ -6448,7 +6448,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.comment, forKey: .comment)
             request.encodePath(self.id, key: "Id")
@@ -6504,7 +6504,7 @@ extension Route53 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             try container.encode(self.trafficPolicyId, forKey: .trafficPolicyId)

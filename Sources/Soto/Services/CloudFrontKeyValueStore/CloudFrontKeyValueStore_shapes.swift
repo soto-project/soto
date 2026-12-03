@@ -45,7 +45,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.ifMatch, key: "If-Match")
             request.encodePath(self.key, key: "Key")
@@ -97,7 +97,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.itemCount = try container.decode(Int.self, forKey: .itemCount)
@@ -120,7 +120,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.kvsARN, key: "KvsARN")
         }
@@ -164,7 +164,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.created = try container.decode(Date.self, forKey: .created)
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
@@ -200,7 +200,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.key, key: "Key")
             request.encodePath(self.kvsARN, key: "KvsARN")
@@ -258,7 +258,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.kvsARN, key: "KvsARN")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -328,7 +328,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.ifMatch, key: "If-Match")
             request.encodePath(self.key, key: "Key")
@@ -387,7 +387,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.itemCount = try container.decode(Int.self, forKey: .itemCount)
@@ -419,7 +419,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.deletes, forKey: .deletes)
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -460,7 +460,7 @@ extension CloudFrontKeyValueStore {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.itemCount = try container.decode(Int.self, forKey: .itemCount)

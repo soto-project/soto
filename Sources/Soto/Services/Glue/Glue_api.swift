@@ -157,7 +157,7 @@ public struct Glue: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSGlue",
+            serviceShapeName: "AWSGlue",
             serviceName: "Glue",
             serviceIdentifier: "glue",
             serviceProtocol: .json(version: "1.1"),

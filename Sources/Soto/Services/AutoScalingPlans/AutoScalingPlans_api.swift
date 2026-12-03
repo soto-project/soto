@@ -108,7 +108,7 @@ public struct AutoScalingPlans: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AnyScaleScalingPlannerFrontendService",
+            serviceShapeName: "AnyScaleScalingPlannerFrontendService",
             serviceName: "AutoScalingPlans",
             serviceIdentifier: "autoscaling-plans",
             serviceProtocol: .json(version: "1.1"),

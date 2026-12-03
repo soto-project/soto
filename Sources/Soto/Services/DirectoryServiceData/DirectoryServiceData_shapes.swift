@@ -229,7 +229,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
@@ -291,7 +291,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
@@ -378,7 +378,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
@@ -461,7 +461,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
@@ -504,7 +504,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
@@ -550,7 +550,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
             try container.encodeIfPresent(self.otherAttributes, forKey: .otherAttributes)
@@ -643,7 +643,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
             try container.encodeIfPresent(self.otherAttributes, forKey: .otherAttributes)
@@ -759,7 +759,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
@@ -871,7 +871,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -962,7 +962,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -1047,7 +1047,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -1118,7 +1118,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -1214,7 +1214,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
@@ -1276,7 +1276,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -1366,7 +1366,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -1441,7 +1441,7 @@ extension DirectoryServiceData {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -1476,7 +1476,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeQuery(self.directoryId, key: "DirectoryId")
@@ -1550,7 +1550,7 @@ extension DirectoryServiceData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeQuery(self.directoryId, key: "DirectoryId")

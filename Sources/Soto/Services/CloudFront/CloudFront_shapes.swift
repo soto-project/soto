@@ -837,7 +837,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.alias, key: "Alias")
             request.encodePath(self.targetDistributionId, key: "TargetDistributionId")
@@ -862,7 +862,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -890,7 +890,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.id = try container.decodeIfPresent(String.self, forKey: .id)
@@ -919,7 +919,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -947,7 +947,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.id = try container.decodeIfPresent(String.self, forKey: .id)
@@ -1944,7 +1944,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.callerReference, forKey: .callerReference)
             try container.encodeIfPresent(self.enabled, forKey: .enabled)
@@ -1974,7 +1974,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distribution = try container.decode(Distribution.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2036,7 +2036,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.anycastIpList = try container.decode(AnycastIpList.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2079,7 +2079,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.cachePolicy = try container.decode(CachePolicy.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2123,7 +2123,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.cloudFrontOriginAccessIdentity = try container.decode(CloudFrontOriginAccessIdentity.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2183,7 +2183,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.connectionFunctionSummary = try container.decode(ConnectionFunctionSummary.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2239,7 +2239,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.connectionGroup = try container.decode(ConnectionGroup.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2282,7 +2282,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.continuousDeploymentPolicy = try container.decode(ContinuousDeploymentPolicy.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2330,7 +2330,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distribution = try container.decode(Distribution.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2407,7 +2407,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distributionTenant = try container.decode(DistributionTenant.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2454,7 +2454,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distribution = try container.decode(Distribution.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -2498,7 +2498,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.fieldLevelEncryption = try container.decode(FieldLevelEncryption.self)
@@ -2542,7 +2542,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.fieldLevelEncryptionProfile = try container.decode(FieldLevelEncryptionProfile.self)
@@ -2603,7 +2603,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.functionSummary = try container.decode(FunctionSummary.self)
@@ -2626,7 +2626,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.id, key: "Id")
             try container.encode(self.invalidationBatch)
@@ -2647,7 +2647,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.invalidation = try container.decode(Invalidation.self)
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -2670,7 +2670,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.distributionId, key: "DistributionId")
             try container.encode(self.invalidationBatch)
@@ -2692,7 +2692,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.invalidation = try container.decode(Invalidation.self)
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -2735,7 +2735,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.keyGroup = try container.decode(KeyGroup.self)
@@ -2794,7 +2794,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.keyValueStore = try container.decode(KeyValueStore.self)
@@ -2818,7 +2818,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.distributionId, key: "DistributionId")
             try container.encode(self.monitoringSubscription)
@@ -2878,7 +2878,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -2922,7 +2922,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -2966,7 +2966,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -3058,7 +3058,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -3102,7 +3102,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -3150,7 +3150,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -3202,7 +3202,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.trustStore = try container.decode(TrustStore.self)
@@ -3248,7 +3248,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -3516,7 +3516,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3538,7 +3538,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3560,7 +3560,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3582,7 +3582,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3609,7 +3609,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3631,7 +3631,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3653,7 +3653,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3675,7 +3675,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3697,7 +3697,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3719,7 +3719,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3741,7 +3741,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.ifMatch, key: "If-Match")
             request.encodePath(self.name, key: "Name")
@@ -3769,7 +3769,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3791,7 +3791,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.ifMatch, key: "If-Match")
             request.encodePath(self.name, key: "Name")
@@ -3816,7 +3816,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.distributionId, key: "DistributionId")
         }
@@ -3841,7 +3841,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3863,7 +3863,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3885,7 +3885,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3939,7 +3939,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3961,7 +3961,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -3983,7 +3983,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -4010,7 +4010,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -4032,7 +4032,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.vpcOrigin = try container.decode(VpcOrigin.self)
@@ -4054,7 +4054,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
             request.encodeQuery(self.stage, key: "Stage")
@@ -4076,7 +4076,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.connectionFunctionSummary = try container.decode(ConnectionFunctionSummary.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -4098,7 +4098,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "Name")
             request.encodeQuery(self.stage, key: "Stage")
@@ -4126,7 +4126,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.functionSummary = try container.decode(FunctionSummary.self)
@@ -4145,7 +4145,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "Name")
         }
@@ -4172,7 +4172,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.keyValueStore = try container.decode(KeyValueStore.self)
@@ -4194,7 +4194,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -4216,7 +4216,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.id = try container.decodeIfPresent(String.self, forKey: .id)
@@ -4240,7 +4240,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -4262,7 +4262,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.id = try container.decodeIfPresent(String.self, forKey: .id)
@@ -5488,7 +5488,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -5509,7 +5509,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.anycastIpList = try container.decode(AnycastIpList.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5528,7 +5528,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -5549,7 +5549,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.cachePolicyConfig = try container.decode(CachePolicyConfig.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5568,7 +5568,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -5589,7 +5589,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.cachePolicy = try container.decode(CachePolicy.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5608,7 +5608,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -5629,7 +5629,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.cloudFrontOriginAccessIdentityConfig = try container.decode(CloudFrontOriginAccessIdentityConfig.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5648,7 +5648,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -5669,7 +5669,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.cloudFrontOriginAccessIdentity = try container.decode(CloudFrontOriginAccessIdentity.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5691,7 +5691,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
             request.encodeQuery(self.stage, key: "Stage")
@@ -5717,7 +5717,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.connectionFunctionCode = try container.decode(AWSHTTPBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
@@ -5737,7 +5737,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.routingEndpoint, key: "RoutingEndpoint")
         }
@@ -5757,7 +5757,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.connectionGroup = try container.decode(ConnectionGroup.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5776,7 +5776,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -5797,7 +5797,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.connectionGroup = try container.decode(ConnectionGroup.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5816,7 +5816,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -5836,7 +5836,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.continuousDeploymentPolicyConfig = try container.decode(ContinuousDeploymentPolicyConfig.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5855,7 +5855,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -5876,7 +5876,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.continuousDeploymentPolicy = try container.decode(ContinuousDeploymentPolicy.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5895,7 +5895,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -5916,7 +5916,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distributionConfig = try container.decode(DistributionConfig.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5935,7 +5935,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -5956,7 +5956,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distribution = try container.decode(Distribution.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -5975,7 +5975,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domain, key: "domain")
         }
@@ -5995,7 +5995,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distributionTenant = try container.decode(DistributionTenant.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -6014,7 +6014,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -6035,7 +6035,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distributionTenant = try container.decode(DistributionTenant.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -6054,7 +6054,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6075,7 +6075,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.fieldLevelEncryptionConfig = try container.decode(FieldLevelEncryptionConfig.self)
@@ -6094,7 +6094,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6115,7 +6115,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.fieldLevelEncryptionProfileConfig = try container.decode(FieldLevelEncryptionProfileConfig.self)
@@ -6134,7 +6134,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6155,7 +6155,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.fieldLevelEncryptionProfile = try container.decode(FieldLevelEncryptionProfile.self)
@@ -6174,7 +6174,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6195,7 +6195,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.fieldLevelEncryption = try container.decode(FieldLevelEncryption.self)
@@ -6217,7 +6217,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.name, key: "Name")
             request.encodeQuery(self.stage, key: "Stage")
@@ -6249,7 +6249,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -6272,7 +6272,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.distributionTenantId, key: "DistributionTenantId")
             request.encodePath(self.id, key: "Id")
@@ -6310,7 +6310,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.distributionId, key: "DistributionId")
             request.encodePath(self.id, key: "Id")
@@ -6346,7 +6346,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6367,7 +6367,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.keyGroupConfig = try container.decode(KeyGroupConfig.self)
@@ -6386,7 +6386,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6407,7 +6407,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.keyGroup = try container.decode(KeyGroup.self)
@@ -6426,7 +6426,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -6461,7 +6461,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.distributionId, key: "DistributionId")
         }
@@ -6496,7 +6496,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6517,7 +6517,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.originAccessControlConfig = try container.decode(OriginAccessControlConfig.self)
@@ -6536,7 +6536,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6557,7 +6557,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.originAccessControl = try container.decode(OriginAccessControl.self)
@@ -6576,7 +6576,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6597,7 +6597,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.originRequestPolicyConfig = try container.decode(OriginRequestPolicyConfig.self)
@@ -6616,7 +6616,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6637,7 +6637,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.originRequestPolicy = try container.decode(OriginRequestPolicy.self)
@@ -6656,7 +6656,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6677,7 +6677,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.publicKeyConfig = try container.decode(PublicKeyConfig.self)
@@ -6696,7 +6696,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6717,7 +6717,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.publicKey = try container.decode(PublicKey.self)
@@ -6800,7 +6800,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6821,7 +6821,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.responseHeadersPolicyConfig = try container.decode(ResponseHeadersPolicyConfig.self)
@@ -6840,7 +6840,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6861,7 +6861,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.responseHeadersPolicy = try container.decode(ResponseHeadersPolicy.self)
@@ -6880,7 +6880,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6901,7 +6901,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.streamingDistributionConfig = try container.decode(StreamingDistributionConfig.self)
@@ -6920,7 +6920,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -6941,7 +6941,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.streamingDistribution = try container.decode(StreamingDistribution.self)
@@ -6960,7 +6960,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -6981,7 +6981,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.trustStore = try container.decode(TrustStore.self)
@@ -7000,7 +7000,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
         }
@@ -7021,7 +7021,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.vpcOrigin = try container.decode(VpcOrigin.self)
@@ -7544,7 +7544,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -7586,7 +7586,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -7626,7 +7626,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -7671,7 +7671,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.alias, key: "Alias")
             request.encodeQuery(self.distributionId, key: "DistributionId")
@@ -7804,7 +7804,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -7935,7 +7935,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.anycastIpListId, key: "AnycastIpListId")
             request.encodeQuery(self.marker, key: "Marker")
@@ -7977,7 +7977,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cachePolicyId, key: "CachePolicyId")
             request.encodeQuery(self.marker, key: "Marker")
@@ -8020,7 +8020,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.connectionFunctionIdentifier, key: "ConnectionFunctionIdentifier")
             request.encodeQuery(self.marker, key: "Marker")
@@ -8062,7 +8062,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectionMode, key: "ConnectionMode")
             request.encodeQuery(self.marker, key: "Marker")
@@ -8104,7 +8104,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.keyGroupId, key: "KeyGroupId")
             request.encodeQuery(self.marker, key: "Marker")
@@ -8146,7 +8146,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8189,7 +8189,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8274,7 +8274,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8316,7 +8316,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8358,7 +8358,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8400,7 +8400,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8440,7 +8440,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8526,7 +8526,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8565,7 +8565,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8607,7 +8607,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8650,7 +8650,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeQuery(self.marker, key: "Marker")
@@ -8692,7 +8692,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.distributionId, key: "DistributionId")
             request.encodeQuery(self.marker, key: "Marker")
@@ -8732,7 +8732,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8774,7 +8774,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8814,7 +8814,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8856,7 +8856,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8896,7 +8896,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8935,7 +8935,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -8977,7 +8977,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -9017,7 +9017,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -9053,7 +9053,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resource, key: "Resource")
         }
@@ -9134,7 +9134,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
@@ -10042,7 +10042,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -10086,7 +10086,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.ifMatch, key: "If-Match")
             request.encodePath(self.name, key: "Name")
@@ -11255,7 +11255,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.resource, key: "Resource")
             try container.encode(self.tags)
@@ -11332,7 +11332,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.connectionObject, forKey: .connectionObject)
             request.encodePath(self.id, key: "Id")
@@ -11388,7 +11388,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.eventObject, forKey: .eventObject)
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -11649,7 +11649,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeQuery(self.resource, key: "Resource")
             try container.encode(self.tagKeys)
@@ -11685,7 +11685,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -11711,7 +11711,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.anycastIpList = try container.decode(AnycastIpList.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -11737,7 +11737,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.cachePolicyConfig)
             request.encodePath(self.id, key: "Id")
@@ -11760,7 +11760,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.cachePolicy = try container.decode(CachePolicy.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -11786,7 +11786,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.cloudFrontOriginAccessIdentityConfig)
             request.encodePath(self.id, key: "Id")
@@ -11809,7 +11809,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.cloudFrontOriginAccessIdentity = try container.decode(CloudFrontOriginAccessIdentity.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -11836,7 +11836,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.connectionFunctionCode, forKey: .connectionFunctionCode)
             try container.encode(self.connectionFunctionConfig, forKey: .connectionFunctionConfig)
@@ -11871,7 +11871,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.connectionFunctionSummary = try container.decode(ConnectionFunctionSummary.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -11902,7 +11902,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.anycastIpListId, forKey: .anycastIpListId)
             try container.encodeIfPresent(self.enabled, forKey: .enabled)
@@ -11931,7 +11931,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.connectionGroup = try container.decode(ConnectionGroup.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -11957,7 +11957,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.continuousDeploymentPolicyConfig)
             request.encodePath(self.id, key: "Id")
@@ -11980,7 +11980,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.continuousDeploymentPolicy = try container.decode(ContinuousDeploymentPolicy.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -12006,7 +12006,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.distributionConfig)
             request.encodePath(self.id, key: "Id")
@@ -12033,7 +12033,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distribution = try container.decode(Distribution.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -12078,7 +12078,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.connectionGroupId, forKey: .connectionGroupId)
             try container.encodeIfPresent(self.customizations, forKey: .customizations)
@@ -12121,7 +12121,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distributionTenant = try container.decode(DistributionTenant.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -12146,7 +12146,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12168,7 +12168,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.distribution = try container.decode(Distribution.self)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -12193,7 +12193,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.domain, forKey: .domain)
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12222,7 +12222,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.domain = try container.decodeIfPresent(String.self, forKey: .domain)
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -12252,7 +12252,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.fieldLevelEncryptionConfig)
             request.encodePath(self.id, key: "Id")
@@ -12275,7 +12275,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.fieldLevelEncryption = try container.decode(FieldLevelEncryption.self)
@@ -12301,7 +12301,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.fieldLevelEncryptionProfileConfig)
             request.encodePath(self.id, key: "Id")
@@ -12324,7 +12324,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.fieldLevelEncryptionProfile = try container.decode(FieldLevelEncryptionProfile.self)
@@ -12352,7 +12352,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.functionCode, forKey: .functionCode)
             try container.encode(self.functionConfig, forKey: .functionConfig)
@@ -12388,7 +12388,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETtag")
             self.functionSummary = try container.decode(FunctionSummary.self)
@@ -12414,7 +12414,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12437,7 +12437,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.keyGroup = try container.decode(KeyGroup.self)
@@ -12462,7 +12462,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.comment, forKey: .comment)
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12494,7 +12494,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.keyValueStore = try container.decode(KeyValueStore.self)
@@ -12520,7 +12520,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12543,7 +12543,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.originAccessControl = try container.decode(OriginAccessControl.self)
@@ -12569,7 +12569,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12592,7 +12592,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.originRequestPolicy = try container.decode(OriginRequestPolicy.self)
@@ -12618,7 +12618,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12641,7 +12641,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.publicKey = try container.decode(PublicKey.self)
@@ -12715,7 +12715,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12742,7 +12742,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.responseHeadersPolicy = try container.decode(ResponseHeadersPolicy.self)
@@ -12768,7 +12768,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12791,7 +12791,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.streamingDistribution = try container.decode(StreamingDistribution.self)
@@ -12820,7 +12820,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.caCertificatesBundleSource)
             request.encodePath(self.id, key: "Id")
@@ -12849,7 +12849,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.trustStore = try container.decode(TrustStore.self)
@@ -12875,7 +12875,7 @@ extension CloudFront {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
@@ -12898,7 +12898,7 @@ extension CloudFront {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
             self.vpcOrigin = try container.decode(VpcOrigin.self)

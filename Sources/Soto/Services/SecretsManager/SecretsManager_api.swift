@@ -164,7 +164,7 @@ public struct SecretsManager: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "secretsmanager",
+            serviceShapeName: "secretsmanager",
             serviceName: "SecretsManager",
             serviceIdentifier: "secretsmanager",
             serviceProtocol: .json(version: "1.1"),

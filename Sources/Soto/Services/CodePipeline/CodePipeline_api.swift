@@ -112,7 +112,7 @@ public struct CodePipeline: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CodePipeline_20150709",
+            serviceShapeName: "CodePipeline_20150709",
             serviceName: "CodePipeline",
             serviceIdentifier: "codepipeline",
             serviceProtocol: .json(version: "1.1"),

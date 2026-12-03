@@ -778,7 +778,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.authorizerCredentials, forKey: .authorizerCredentials)
             try container.encodeIfPresent(self.authorizerResultTtlInSeconds, forKey: .authorizerResultTtlInSeconds)
@@ -827,7 +827,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.basePath, forKey: .basePath)
             request.encodePath(self.domainName, key: "domainName")
@@ -877,7 +877,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cacheClusterEnabled, forKey: .cacheClusterEnabled)
             try container.encodeIfPresent(self.cacheClusterSize, forKey: .cacheClusterSize)
@@ -918,7 +918,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.location, forKey: .location)
             try container.encode(self.properties, forKey: .properties)
@@ -954,7 +954,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encode(self.documentationVersion, forKey: .documentationVersion)
@@ -1090,7 +1090,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.contentType, forKey: .contentType)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -1126,7 +1126,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.name, forKey: .name)
             request.encodePath(self.restApiId, key: "restApiId")
@@ -1157,7 +1157,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.parentId, key: "parentId")
             try container.encode(self.pathPart, forKey: .pathPart)
@@ -1271,7 +1271,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cacheClusterEnabled, forKey: .cacheClusterEnabled)
             try container.encodeIfPresent(self.cacheClusterSize, forKey: .cacheClusterSize)
@@ -1316,7 +1316,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.keyId, forKey: .keyId)
             try container.encode(self.keyType, forKey: .keyType)
@@ -1399,7 +1399,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiKey, key: "apiKey")
         }
@@ -1420,7 +1420,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.authorizerId, key: "authorizerId")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -1445,7 +1445,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.basePath, key: "basePath")
             request.encodePath(self.domainName, key: "domainName")
@@ -1465,7 +1465,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.clientCertificateId, key: "clientCertificateId")
         }
@@ -1486,7 +1486,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deploymentId, key: "deploymentId")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -1508,7 +1508,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.documentationPartId, key: "documentationPartId")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -1530,7 +1530,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.documentationVersion, key: "documentationVersion")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -1549,7 +1549,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainNameAccessAssociationArn, key: "domainNameAccessAssociationArn")
         }
@@ -1570,7 +1570,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "domainName")
             request.encodeQuery(self.domainNameId, key: "domainNameId")
@@ -1592,7 +1592,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.responseType, key: "responseType")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -1617,7 +1617,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -1646,7 +1646,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -1677,7 +1677,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -1706,7 +1706,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -1734,7 +1734,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelName, key: "modelName")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -1756,7 +1756,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.requestValidatorId, key: "requestValidatorId")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -1778,7 +1778,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceId, key: "resourceId")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -1797,7 +1797,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restApiId, key: "restApiId")
         }
@@ -1818,7 +1818,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restApiId, key: "restApiId")
             request.encodePath(self.stageName, key: "stageName")
@@ -1840,7 +1840,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.keyId, key: "keyId")
             request.encodePath(self.usagePlanId, key: "usagePlanId")
@@ -1859,7 +1859,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.usagePlanId, key: "usagePlanId")
         }
@@ -1877,7 +1877,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vpcLinkId, key: "vpcLinkId")
         }
@@ -2290,7 +2290,7 @@ extension APIGateway {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
             self.contentDisposition = try response.decodeHeaderIfPresent(String.self, key: "Content-Disposition")
@@ -2313,7 +2313,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restApiId, key: "restApiId")
             request.encodePath(self.stageName, key: "stageName")
@@ -2335,7 +2335,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restApiId, key: "restApiId")
             request.encodePath(self.stageName, key: "stageName")
@@ -2423,7 +2423,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiKey, key: "apiKey")
             request.encodeQuery(self.includeValue, key: "includeValue")
@@ -2454,7 +2454,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.customerId, key: "customerId")
             request.encodeQuery(self.includeValues, key: "includeValues")
@@ -2479,7 +2479,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.authorizerId, key: "authorizerId")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -2504,7 +2504,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -2530,7 +2530,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.basePath, key: "basePath")
             request.encodePath(self.domainName, key: "domainName")
@@ -2559,7 +2559,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "domainName")
             request.encodeQuery(self.domainNameId, key: "domainNameId")
@@ -2580,7 +2580,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.clientCertificateId, key: "clientCertificateId")
         }
@@ -2601,7 +2601,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -2626,7 +2626,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deploymentId, key: "deploymentId")
             request.encodeQuery(self.embed, key: "embed")
@@ -2652,7 +2652,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -2675,7 +2675,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.documentationPartId, key: "documentationPartId")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -2712,7 +2712,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.locationStatus, key: "locationStatus")
@@ -2739,7 +2739,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.documentationVersion, key: "documentationVersion")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -2764,7 +2764,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -2790,7 +2790,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -2813,7 +2813,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "domainName")
             request.encodeQuery(self.domainNameId, key: "domainNameId")
@@ -2838,7 +2838,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -2870,7 +2870,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accepts, key: "Accept")
             request.encodePath(self.exportType, key: "exportType")
@@ -2895,7 +2895,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.responseType, key: "responseType")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -2920,7 +2920,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -2946,7 +2946,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -2975,7 +2975,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -3006,7 +3006,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -3035,7 +3035,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -3066,7 +3066,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.flatten, key: "flatten")
             request.encodePath(self.modelName, key: "modelName")
@@ -3089,7 +3089,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelName, key: "modelName")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -3114,7 +3114,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -3137,7 +3137,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.requestValidatorId, key: "requestValidatorId")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -3162,7 +3162,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -3188,7 +3188,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.embed, key: "embed")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -3217,7 +3217,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.embed, key: "embed")
             request.encodeQuery(self.limit, key: "limit")
@@ -3238,7 +3238,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restApiId, key: "restApiId")
         }
@@ -3259,7 +3259,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -3287,7 +3287,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.parameters)
             request.encodePath(self.restApiId, key: "restApiId")
@@ -3308,7 +3308,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
         }
@@ -3329,7 +3329,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -3351,7 +3351,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.restApiId, key: "restApiId")
             request.encodePath(self.stageName, key: "stageName")
@@ -3373,7 +3373,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.deploymentId, key: "deploymentId")
             request.encodePath(self.restApiId, key: "restApiId")
@@ -3398,7 +3398,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -3421,7 +3421,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.keyId, key: "keyId")
             request.encodePath(self.usagePlanId, key: "usagePlanId")
@@ -3449,7 +3449,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.nameQuery, key: "name")
@@ -3470,7 +3470,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.usagePlanId, key: "usagePlanId")
         }
@@ -3494,7 +3494,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.keyId, key: "keyId")
             request.encodeQuery(self.limit, key: "limit")
@@ -3529,7 +3529,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endDate, key: "endDate")
             request.encodeQuery(self.keyId, key: "keyId")
@@ -3552,7 +3552,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.vpcLinkId, key: "vpcLinkId")
         }
@@ -3573,7 +3573,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.limit, key: "limit")
             request.encodeQuery(self.position, key: "position")
@@ -3598,7 +3598,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodeQuery(self.failOnWarnings, key: "failonwarnings")
@@ -3627,7 +3627,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodeQuery(self.failOnWarnings, key: "failonwarnings")
@@ -3654,7 +3654,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodeQuery(self.failOnWarnings, key: "failonwarnings")
@@ -3782,7 +3782,7 @@ extension APIGateway {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(String.self, key: "Retry-After")
         }
 
@@ -4069,7 +4069,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.responseParameters, forKey: .responseParameters)
             try container.encodeIfPresent(self.responseTemplates, forKey: .responseTemplates)
@@ -4152,7 +4152,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cacheKeyParameters, forKey: .cacheKeyParameters)
             try container.encodeIfPresent(self.cacheNamespace, forKey: .cacheNamespace)
@@ -4226,7 +4226,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.contentHandling, forKey: .contentHandling)
             request.encodePath(self.httpMethod, key: "httpMethod")
@@ -4290,7 +4290,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.apiKeyRequired, forKey: .apiKeyRequired)
             try container.encodeIfPresent(self.authorizationScopes, forKey: .authorizationScopes)
@@ -4342,7 +4342,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             request.encodePath(self.resourceId, key: "resourceId")
@@ -4384,7 +4384,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodeQuery(self.failOnWarnings, key: "failonwarnings")
@@ -4431,7 +4431,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.domainNameAccessAssociationArn, key: "domainNameAccessAssociationArn")
             request.encodeQuery(self.domainNameArn, key: "domainNameArn")
@@ -4679,7 +4679,7 @@ extension APIGateway {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
             self.contentDisposition = try response.decodeHeaderIfPresent(String.self, key: "Content-Disposition")
@@ -4738,7 +4738,7 @@ extension APIGateway {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(String.self, key: "Retry-After")
         }
 
@@ -4868,7 +4868,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -4938,7 +4938,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalContext, forKey: .additionalContext)
             request.encodePath(self.authorizerId, key: "authorizerId")
@@ -5032,7 +5032,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.body, forKey: .body)
             try container.encodeIfPresent(self.clientCertificateId, forKey: .clientCertificateId)
@@ -5130,7 +5130,7 @@ extension APIGateway {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(String.self, key: "Retry-After")
         }
 
@@ -5150,7 +5150,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -5186,7 +5186,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiKey, key: "apiKey")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5213,7 +5213,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.authorizerId, key: "authorizerId")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5244,7 +5244,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.basePath, key: "basePath")
             request.encodePath(self.domainName, key: "domainName")
@@ -5270,7 +5270,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.clientCertificateId, key: "clientCertificateId")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5297,7 +5297,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deploymentId, key: "deploymentId")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5325,7 +5325,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.documentationPartId, key: "documentationPartId")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5353,7 +5353,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.documentationVersion, key: "documentationVersion")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5381,7 +5381,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "domainName")
             request.encodeQuery(self.domainNameId, key: "domainNameId")
@@ -5409,7 +5409,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
             request.encodePath(self.responseType, key: "responseType")
@@ -5440,7 +5440,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5475,7 +5475,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5512,7 +5512,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5547,7 +5547,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.httpMethod, key: "httpMethod")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5581,7 +5581,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.modelName, key: "modelName")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5609,7 +5609,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
             request.encodePath(self.requestValidatorId, key: "requestValidatorId")
@@ -5637,7 +5637,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
             request.encodePath(self.resourceId, key: "resourceId")
@@ -5662,7 +5662,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
             request.encodePath(self.restApiId, key: "restApiId")
@@ -5689,7 +5689,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
             request.encodePath(self.restApiId, key: "restApiId")
@@ -5714,7 +5714,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
             request.encodePath(self.usagePlanId, key: "usagePlanId")
@@ -5741,7 +5741,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.keyId, key: "keyId")
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
@@ -5766,7 +5766,7 @@ extension APIGateway {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.patchOperations, forKey: .patchOperations)
             request.encodePath(self.vpcLinkId, key: "vpcLinkId")

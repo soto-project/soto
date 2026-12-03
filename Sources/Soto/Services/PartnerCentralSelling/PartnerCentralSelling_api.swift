@@ -100,7 +100,7 @@ public struct PartnerCentralSelling: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSPartnerCentralSelling",
+            serviceShapeName: "AWSPartnerCentralSelling",
             serviceName: "PartnerCentralSelling",
             serviceIdentifier: "partnercentral-selling",
             serviceProtocol: .json(version: "1.0"),

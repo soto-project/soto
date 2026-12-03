@@ -111,7 +111,7 @@ public struct CloudWatch: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "GraniteServiceVersion20100801",
+            serviceShapeName: "GraniteServiceVersion20100801",
             serviceName: "CloudWatch",
             serviceIdentifier: "monitoring",
             serviceProtocol: .json(version: "1.0"),

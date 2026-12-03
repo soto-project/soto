@@ -125,7 +125,7 @@ public struct Organizations: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSOrganizationsV20161128",
+            serviceShapeName: "AWSOrganizationsV20161128",
             serviceName: "Organizations",
             serviceIdentifier: "organizations",
             serviceProtocol: .json(version: "1.1"),

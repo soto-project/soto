@@ -135,7 +135,7 @@ public struct MarketplaceMetering: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSMPMeteringService",
+            serviceShapeName: "AWSMPMeteringService",
             serviceName: "MarketplaceMetering",
             serviceIdentifier: "metering.marketplace",
             signingName: "aws-marketplace",

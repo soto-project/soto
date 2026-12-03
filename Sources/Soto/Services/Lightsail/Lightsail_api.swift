@@ -100,7 +100,7 @@ public struct Lightsail: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Lightsail_20161128",
+            serviceShapeName: "Lightsail_20161128",
             serviceName: "Lightsail",
             serviceIdentifier: "lightsail",
             serviceProtocol: .json(version: "1.1"),

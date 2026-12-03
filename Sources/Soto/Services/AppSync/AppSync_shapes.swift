@@ -612,7 +612,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.apiId, forKey: .apiId)
             request.encodePath(self.domainName, key: "domainName")
@@ -662,7 +662,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encode(self.mergedApiIdentifier, forKey: .mergedApiIdentifier)
@@ -710,7 +710,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodePath(self.mergedApiIdentifier, key: "mergedApiIdentifier")
@@ -1042,7 +1042,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.apiCachingBehavior, forKey: .apiCachingBehavior)
             request.encodePath(self.apiId, key: "apiId")
@@ -1093,7 +1093,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -1202,7 +1202,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.codeHandlers, forKey: .codeHandlers)
@@ -1300,7 +1300,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -1450,7 +1450,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.code, forKey: .code)
@@ -1672,7 +1672,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.cachingConfig, forKey: .cachingConfig)
@@ -1758,7 +1758,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encode(self.definition, forKey: .definition)
@@ -1971,7 +1971,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
         }
@@ -1996,7 +1996,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.id, key: "id")
@@ -2019,7 +2019,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
         }
@@ -2044,7 +2044,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.name, key: "name")
@@ -2076,7 +2076,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.name, key: "name")
@@ -2105,7 +2105,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "domainName")
         }
@@ -2136,7 +2136,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.functionId, key: "functionId")
@@ -2165,7 +2165,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
         }
@@ -2193,7 +2193,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.fieldName, key: "fieldName")
@@ -2229,7 +2229,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.typeName, key: "typeName")
@@ -2280,7 +2280,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "domainName")
         }
@@ -2311,7 +2311,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.associationId, key: "associationId")
             request.encodePath(self.sourceApiIdentifier, key: "sourceApiIdentifier")
@@ -2347,7 +2347,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.associationId, key: "associationId")
             request.encodePath(self.mergedApiIdentifier, key: "mergedApiIdentifier")
@@ -2708,7 +2708,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
         }
@@ -2786,7 +2786,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "domainName")
         }
@@ -2824,7 +2824,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
         }
@@ -2856,7 +2856,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
         }
@@ -2891,7 +2891,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.name, key: "name")
@@ -2939,7 +2939,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.includeModelsSDL, key: "includeModelsSDL")
             request.encodePath(self.introspectionId, key: "introspectionId")
@@ -2997,7 +2997,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.name, key: "name")
@@ -3036,7 +3036,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainName, key: "domainName")
         }
@@ -3077,7 +3077,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.functionId, key: "functionId")
@@ -3116,7 +3116,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
         }
@@ -3148,7 +3148,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
         }
@@ -3186,7 +3186,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodeQuery(self.format, key: "format")
@@ -3230,7 +3230,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.fieldName, key: "fieldName")
@@ -3273,7 +3273,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
         }
@@ -3312,7 +3312,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.associationId, key: "associationId")
             request.encodePath(self.mergedApiIdentifier, key: "mergedApiIdentifier")
@@ -3351,7 +3351,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodeQuery(self.format, key: "format")
@@ -3640,7 +3640,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3689,7 +3689,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -3740,7 +3740,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3792,7 +3792,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3841,7 +3841,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -3892,7 +3892,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -3947,7 +3947,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.apiType, key: "apiType")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4003,7 +4003,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodePath(self.functionId, key: "functionId")
@@ -4059,7 +4059,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4112,7 +4112,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4158,7 +4158,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -4208,7 +4208,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.associationId, key: "associationId")
             request.encodeQuery(self.format, key: "format")
@@ -4265,7 +4265,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             request.encodeQuery(self.format, key: "format")
@@ -4395,7 +4395,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encode(self.environmentVariables, forKey: .environmentVariables)
@@ -4735,7 +4735,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encode(self.definition, forKey: .definition)
@@ -4773,7 +4773,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.associationId, key: "associationId")
             request.encodePath(self.mergedApiIdentifier, key: "mergedApiIdentifier")
@@ -4831,7 +4831,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -4904,7 +4904,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -4952,7 +4952,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.apiCachingBehavior, forKey: .apiCachingBehavior)
             request.encodePath(self.apiId, key: "apiId")
@@ -5002,7 +5002,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -5049,7 +5049,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encode(self.eventConfig, forKey: .eventConfig)
@@ -5110,7 +5110,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.codeHandlers, forKey: .codeHandlers)
@@ -5196,7 +5196,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -5261,7 +5261,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodePath(self.domainName, key: "domainName")
@@ -5335,7 +5335,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.code, forKey: .code)
@@ -5453,7 +5453,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalAuthenticationProviders, forKey: .additionalAuthenticationProviders)
             request.encodePath(self.apiId, key: "apiId")
@@ -5563,7 +5563,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.cachingConfig, forKey: .cachingConfig)
@@ -5651,7 +5651,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.associationId, key: "associationId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -5698,7 +5698,7 @@ extension AppSync {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.apiId, key: "apiId")
             try container.encodeIfPresent(self.definition, forKey: .definition)

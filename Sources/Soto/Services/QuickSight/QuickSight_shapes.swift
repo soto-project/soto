@@ -8738,7 +8738,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.answers, forKey: .answers)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -8787,7 +8787,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.invalidAnswers = try container.decodeIfPresent([InvalidTopicReviewedAnswer].self, forKey: .invalidAnswers)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -8841,7 +8841,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.knowledgeBaseIds, forKey: .knowledgeBaseIds)
@@ -8884,7 +8884,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.deleted = try container.decode([BatchDeleteKnowledgeBaseSuccess].self, forKey: .deleted)
             self.errors = try container.decode([BatchDeleteKnowledgeBaseFailure].self, forKey: .errors)
@@ -8933,7 +8933,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.answerIds, forKey: .answerIds)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -8982,7 +8982,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.invalidAnswers = try container.decodeIfPresent([InvalidTopicReviewedAnswer].self, forKey: .invalidAnswers)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -9047,7 +9047,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             try container.encodeIfPresent(self.resourceTypes, forKey: .resourceTypes)
@@ -9951,7 +9951,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -9989,7 +9989,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.ingestionId = try container.decodeIfPresent(String.self, forKey: .ingestionId)
@@ -13390,7 +13390,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.accountCustomization, forKey: .accountCustomization)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -13442,7 +13442,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountCustomization = try container.decodeIfPresent(AccountCustomization.self, forKey: .accountCustomization)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -13525,7 +13525,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.accountName, forKey: .accountName)
             try container.encodeIfPresent(self.activeDirectoryName, forKey: .activeDirectoryName)
@@ -13595,7 +13595,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.signupResponse = try container.decodeIfPresent(SignupResponse.self, forKey: .signupResponse)
@@ -13643,7 +13643,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.actionConnectorId, forKey: .actionConnectorId)
             try container.encode(self.authenticationConfig, forKey: .authenticationConfig)
@@ -13716,7 +13716,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.actionConnectorId = try container.decodeIfPresent(String.self, forKey: .actionConnectorId)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -13773,7 +13773,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.actionConnectors, forKey: .actionConnectors)
             try container.encode(self.agentId, forKey: .agentId)
@@ -13896,7 +13896,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analysisId, key: "AnalysisId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -13971,7 +13971,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysisId = try container.decodeIfPresent(String.self, forKey: .analysisId)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -14073,7 +14073,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.brandDefinition, forKey: .brandDefinition)
@@ -14178,7 +14178,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.capabilities, forKey: .capabilities)
@@ -14284,7 +14284,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -14379,7 +14379,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.creationStatus = try container.decodeIfPresent(ResourceStatus.self, forKey: .creationStatus)
@@ -14502,7 +14502,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.columnGroups, forKey: .columnGroups)
@@ -14634,7 +14634,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.dataSetId = try container.decodeIfPresent(String.self, forKey: .dataSetId)
@@ -14701,7 +14701,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.credentials, forKey: .credentials)
@@ -14774,7 +14774,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.creationStatus = try container.decodeIfPresent(ResourceStatus.self, forKey: .creationStatus)
@@ -14822,7 +14822,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dlpSettingId, key: "DlpSettingId")
@@ -14909,7 +14909,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -14963,7 +14963,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decode(String.self, forKey: .arn)
             self.flowId = try container.decode(String.self, forKey: .flowId)
@@ -14997,7 +14997,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -15073,7 +15073,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -15135,7 +15135,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.folderId = try container.decodeIfPresent(String.self, forKey: .folderId)
@@ -15170,7 +15170,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.groupName, key: "GroupName")
@@ -15210,7 +15210,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.groupMember = try container.decodeIfPresent(GroupMember.self, forKey: .groupMember)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -15243,7 +15243,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -15285,7 +15285,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.group = try container.decodeIfPresent(Group.self, forKey: .group)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -15332,7 +15332,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.assignmentName, forKey: .assignmentName)
             try container.encode(self.assignmentStatus, forKey: .assignmentStatus)
@@ -15395,7 +15395,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.assignmentId = try container.decodeIfPresent(String.self, forKey: .assignmentId)
             self.assignmentName = try container.decodeIfPresent(String.self, forKey: .assignmentName)
@@ -15435,7 +15435,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -15479,7 +15479,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.ingestionId = try container.decodeIfPresent(String.self, forKey: .ingestionId)
@@ -15534,7 +15534,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accessControlConfiguration, forKey: .accessControlConfiguration)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -15610,7 +15610,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.creationStatus = try container.decode(DataSetStatus.self, forKey: .creationStatus)
             self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
@@ -15649,7 +15649,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             try container.encode(self.clientToken, forKey: .clientToken)
@@ -15718,7 +15718,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.identityStore, forKey: .identityStore)
@@ -15774,7 +15774,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.capacityRegion = try container.decodeIfPresent(String.self, forKey: .capacityRegion)
@@ -15837,7 +15837,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.clientId, forKey: .clientId)
@@ -15921,7 +15921,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.creationStatus = try container.decodeIfPresent(ResourceStatus.self, forKey: .creationStatus)
@@ -15954,7 +15954,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -15992,7 +15992,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -16026,7 +16026,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.memberName, key: "MemberName")
@@ -16060,7 +16060,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -16090,7 +16090,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -16162,7 +16162,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aliasName, key: "AliasName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -16204,7 +16204,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -16267,7 +16267,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.definition, forKey: .definition)
@@ -16342,7 +16342,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.creationStatus = try container.decodeIfPresent(ResourceStatus.self, forKey: .creationStatus)
@@ -16382,7 +16382,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aliasName, key: "AliasName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -16424,7 +16424,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -16477,7 +16477,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.baseThemeId, forKey: .baseThemeId)
@@ -16551,7 +16551,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.creationStatus = try container.decodeIfPresent(ResourceStatus.self, forKey: .creationStatus)
@@ -16592,7 +16592,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.datasetArn, forKey: .datasetArn)
@@ -16639,7 +16639,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.datasetArn = try container.decodeIfPresent(String.self, forKey: .datasetArn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -16681,7 +16681,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.customInstructions, forKey: .customInstructions)
@@ -16738,7 +16738,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.refreshArn = try container.decodeIfPresent(String.self, forKey: .refreshArn)
@@ -16822,7 +16822,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.customInstructions, forKey: .customInstructions)
@@ -16876,7 +16876,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -16926,7 +16926,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.dnsResolvers, forKey: .dnsResolvers)
@@ -17013,7 +17013,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.availabilityStatus = try container.decodeIfPresent(VPCConnectionAvailabilityStatus.self, forKey: .availabilityStatus)
@@ -20866,7 +20866,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -20911,7 +20911,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.namespace, key: "namespace")
@@ -20941,7 +20941,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -20962,7 +20962,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -20989,7 +20989,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -21013,7 +21013,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionConnectorId, key: "ActionConnectorId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -21050,7 +21050,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.actionConnectorId = try container.decodeIfPresent(String.self, forKey: .actionConnectorId)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -21078,7 +21078,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentId, key: "AgentId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -21120,7 +21120,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analysisId, key: "AnalysisId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -21164,7 +21164,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysisId = try container.decodeIfPresent(String.self, forKey: .analysisId)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -21194,7 +21194,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -21234,7 +21234,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyId, key: "PolicyId")
         }
@@ -21262,7 +21262,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -21303,7 +21303,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.brandId, key: "BrandId")
@@ -21348,7 +21348,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.customPermissionsName, key: "CustomPermissionsName")
@@ -21404,7 +21404,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -21443,7 +21443,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.dashboardId = try container.decodeIfPresent(String.self, forKey: .dashboardId)
@@ -21471,7 +21471,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -21499,7 +21499,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -21523,7 +21523,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -21557,7 +21557,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.dataSetId = try container.decodeIfPresent(String.self, forKey: .dataSetId)
@@ -21586,7 +21586,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSourceId, key: "DataSourceId")
@@ -21621,7 +21621,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.dataSourceId = try container.decodeIfPresent(String.self, forKey: .dataSourceId)
@@ -21649,7 +21649,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.namespace, key: "namespace")
@@ -21679,7 +21679,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -21703,7 +21703,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dlpSettingId, key: "DlpSettingId")
@@ -21756,7 +21756,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.flowId, key: "FlowId")
@@ -21785,7 +21785,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -21815,7 +21815,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -21869,7 +21869,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -21906,7 +21906,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.folderId = try container.decodeIfPresent(String.self, forKey: .folderId)
@@ -21941,7 +21941,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.groupName, key: "GroupName")
@@ -21978,7 +21978,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -22006,7 +22006,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.groupName, key: "GroupName")
@@ -22039,7 +22039,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -22067,7 +22067,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assignmentName, key: "AssignmentName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -22103,7 +22103,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.assignmentName = try container.decodeIfPresent(String.self, forKey: .assignmentName)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -22129,7 +22129,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.service, key: "Service")
@@ -22157,7 +22157,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -22181,7 +22181,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.knowledgeBaseId, key: "KnowledgeBaseId")
@@ -22218,7 +22218,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
             self.knowledgeBaseId = try container.decode(String.self, forKey: .knowledgeBaseId)
@@ -22246,7 +22246,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.profileId, key: "profileId")
@@ -22291,7 +22291,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -22321,7 +22321,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -22345,7 +22345,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.oAuthClientApplicationId, key: "OAuthClientApplicationId")
@@ -22382,7 +22382,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.oAuthClientApplicationId = try container.decodeIfPresent(String.self, forKey: .oAuthClientApplicationId)
@@ -22413,7 +22413,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -22448,7 +22448,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -22479,7 +22479,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -22534,7 +22534,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.memberName, key: "MemberName")
@@ -22568,7 +22568,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -22592,7 +22592,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.spaceId, key: "SpaceId")
@@ -22651,7 +22651,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aliasName, key: "AliasName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -22695,7 +22695,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.aliasName = try container.decodeIfPresent(String.self, forKey: .aliasName)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -22730,7 +22730,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.templateId, key: "TemplateId")
@@ -22769,7 +22769,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -22800,7 +22800,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aliasName, key: "AliasName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -22844,7 +22844,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.aliasName = try container.decodeIfPresent(String.self, forKey: .aliasName)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -22878,7 +22878,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.themeId, key: "ThemeId")
@@ -22917,7 +22917,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -22948,7 +22948,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.datasetId, key: "DatasetId")
@@ -22988,7 +22988,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.datasetArn = try container.decodeIfPresent(String.self, forKey: .datasetArn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -23018,7 +23018,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.topicId, key: "TopicId")
@@ -23054,7 +23054,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -23082,7 +23082,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.topicId, key: "TopicId")
@@ -23118,7 +23118,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -23150,7 +23150,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -23181,7 +23181,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -23208,7 +23208,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -23241,7 +23241,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -23269,7 +23269,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -23302,7 +23302,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -23328,7 +23328,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.vpcConnectionId, key: "VPCConnectionId")
@@ -23372,7 +23372,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.availabilityStatus = try container.decodeIfPresent(VPCConnectionAvailabilityStatus.self, forKey: .availabilityStatus)
@@ -23401,7 +23401,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -23453,7 +23453,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.namespace, key: "namespace")
@@ -23496,7 +23496,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountCustomization = try container.decodeIfPresent(AccountCustomization.self, forKey: .accountCustomization)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -23525,7 +23525,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -23555,7 +23555,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountSettings = try container.decodeIfPresent(AccountSettings.self, forKey: .accountSettings)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -23578,7 +23578,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -23608,7 +23608,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountInfo = try container.decodeIfPresent(AccountInfo.self, forKey: .accountInfo)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -23634,7 +23634,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionConnectorId, key: "ActionConnectorId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -23674,7 +23674,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.actionConnectorId = try container.decodeIfPresent(String.self, forKey: .actionConnectorId)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -23704,7 +23704,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionConnectorId, key: "ActionConnectorId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -23738,7 +23738,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.actionConnector = try container.decodeIfPresent(ActionConnector.self, forKey: .actionConnector)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -23764,7 +23764,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentId, key: "AgentId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -23821,7 +23821,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentId, key: "AgentId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -23870,7 +23870,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analysisId, key: "AnalysisId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -23919,7 +23919,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysisId = try container.decodeIfPresent(String.self, forKey: .analysisId)
             self.definition = try container.decodeIfPresent(AnalysisDefinition.self, forKey: .definition)
@@ -23955,7 +23955,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analysisId, key: "AnalysisId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -23995,7 +23995,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysisArn = try container.decodeIfPresent(String.self, forKey: .analysisArn)
             self.analysisId = try container.decodeIfPresent(String.self, forKey: .analysisId)
@@ -24025,7 +24025,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analysisId, key: "AnalysisId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -24059,7 +24059,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysis = try container.decodeIfPresent(Analysis.self, forKey: .analysis)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -24085,7 +24085,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -24140,7 +24140,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -24184,7 +24184,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.policyId, key: "PolicyId")
         }
@@ -24225,7 +24225,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetBundleExportJobId, key: "AssetBundleExportJobId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -24307,7 +24307,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.assetBundleExportJobId = try container.decodeIfPresent(String.self, forKey: .assetBundleExportJobId)
@@ -24365,7 +24365,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetBundleImportJobId, key: "AssetBundleImportJobId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -24438,7 +24438,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.assetBundleImportJobId = try container.decodeIfPresent(String.self, forKey: .assetBundleImportJobId)
@@ -24502,7 +24502,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.automationGroupId, key: "AutomationGroupId")
             request.encodePath(self.automationId, key: "AutomationId")
@@ -24576,7 +24576,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -24621,7 +24621,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.brandId, key: "BrandId")
@@ -24677,7 +24677,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.brandId, key: "BrandId")
@@ -24734,7 +24734,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.customPermissionsName, key: "CustomPermissionsName")
@@ -24793,7 +24793,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aliasName, key: "alias-name")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -24851,7 +24851,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardId = try container.decodeIfPresent(String.self, forKey: .dashboardId)
             self.dashboardPublishOptions = try container.decodeIfPresent(DashboardPublishOptions.self, forKey: .dashboardPublishOptions)
@@ -24889,7 +24889,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -24932,7 +24932,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardArn = try container.decodeIfPresent(String.self, forKey: .dashboardArn)
             self.dashboardId = try container.decodeIfPresent(String.self, forKey: .dashboardId)
@@ -24970,7 +24970,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aliasName, key: "alias-name")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -25010,7 +25010,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboard = try container.decodeIfPresent(Dashboard.self, forKey: .dashboard)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -25039,7 +25039,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -25131,7 +25131,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -25184,7 +25184,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.createdTime = try container.decodeIfPresent(Date.self, forKey: .createdTime)
@@ -25217,7 +25217,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -25247,7 +25247,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardsQAStatus = try container.decodeIfPresent(DashboardsQAStatus.self, forKey: .dashboardsQAStatus)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -25273,7 +25273,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -25310,7 +25310,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSetArn = try container.decodeIfPresent(String.self, forKey: .dataSetArn)
             self.dataSetId = try container.decodeIfPresent(String.self, forKey: .dataSetId)
@@ -25340,7 +25340,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -25371,7 +25371,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSetRefreshProperties = try container.decodeIfPresent(DataSetRefreshProperties.self, forKey: .dataSetRefreshProperties)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -25397,7 +25397,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -25428,7 +25428,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSet = try container.decodeIfPresent(DataSet.self, forKey: .dataSet)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -25455,7 +25455,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSourceId, key: "DataSourceId")
@@ -25493,7 +25493,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSourceArn = try container.decodeIfPresent(String.self, forKey: .dataSourceArn)
             self.dataSourceId = try container.decodeIfPresent(String.self, forKey: .dataSourceId)
@@ -25524,7 +25524,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSourceId, key: "DataSourceId")
@@ -25555,7 +25555,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSource = try container.decodeIfPresent(DataSource.self, forKey: .dataSource)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -25581,7 +25581,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.namespace, key: "namespace")
@@ -25614,7 +25614,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.applicationId = try container.decodeIfPresent(String.self, forKey: .applicationId)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -25640,7 +25640,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dlpSettingId, key: "DlpSettingId")
@@ -25692,7 +25692,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.flowId, key: "FlowId")
@@ -25725,7 +25725,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.flow = try container.decode(FlowDetail.self, forKey: .flow)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -25760,7 +25760,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -25810,7 +25810,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.folderId = try container.decodeIfPresent(String.self, forKey: .folderId)
@@ -25842,7 +25842,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -25882,7 +25882,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -25932,7 +25932,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.folderId = try container.decodeIfPresent(String.self, forKey: .folderId)
@@ -25967,7 +25967,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.folder = try container.decodeIfPresent(Folder.self, forKey: .folder)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -25999,7 +25999,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.groupName, key: "GroupName")
@@ -26038,7 +26038,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.groupMember = try container.decodeIfPresent(GroupMember.self, forKey: .groupMember)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -26068,7 +26068,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.groupName, key: "GroupName")
@@ -26104,7 +26104,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.group = try container.decodeIfPresent(Group.self, forKey: .group)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -26134,7 +26134,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assignmentName, key: "AssignmentName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -26170,7 +26170,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.iamPolicyAssignment = try container.decodeIfPresent(IAMPolicyAssignment.self, forKey: .iamPolicyAssignment)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -26199,7 +26199,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -26234,7 +26234,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.ingestion = try container.decodeIfPresent(Ingestion.self, forKey: .ingestion)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -26257,7 +26257,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -26300,7 +26300,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.awsAccountId = try container.decodeIfPresent(String.self, forKey: .awsAccountId)
             self.enabled = try container.decodeIfPresent(Bool.self, forKey: .enabled)
@@ -26334,7 +26334,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.defaultKeyOnly, key: "default-key-only")
@@ -26392,7 +26392,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.knowledgeBaseId, key: "KnowledgeBaseId")
@@ -26432,7 +26432,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
             self.knowledgeBaseId = try container.decode(String.self, forKey: .knowledgeBaseId)
@@ -26462,7 +26462,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.knowledgeBaseId, key: "KnowledgeBaseId")
@@ -26496,7 +26496,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.knowledgeBase = try container.decode(KnowledgeBase.self, forKey: .knowledgeBase)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -26522,7 +26522,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.profileId, key: "profileId")
@@ -26567,7 +26567,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -26600,7 +26600,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.namespace = try container.decodeIfPresent(NamespaceInfoV2.self, forKey: .namespace)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -26626,7 +26626,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.oAuthClientApplicationId, key: "OAuthClientApplicationId")
@@ -26660,7 +26660,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.oAuthClientApplication = try container.decodeIfPresent(OAuthClientApplication.self, forKey: .oAuthClientApplication)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -26683,7 +26683,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -26713,7 +26713,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.personalizationMode = try container.decodeIfPresent(PersonalizationMode.self, forKey: .personalizationMode)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -26736,7 +26736,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
         }
@@ -26766,7 +26766,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.qSearchStatus = try container.decodeIfPresent(QSearchStatus.self, forKey: .qSearchStatus)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -26795,7 +26795,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -26830,7 +26830,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.refreshSchedule = try container.decodeIfPresent(RefreshSchedule.self, forKey: .refreshSchedule)
@@ -26861,7 +26861,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -26914,7 +26914,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -26947,7 +26947,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.selfUpgradeConfiguration = try container.decodeIfPresent(SelfUpgradeConfiguration.self, forKey: .selfUpgradeConfiguration)
@@ -26973,7 +26973,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.spaceId, key: "SpaceId")
@@ -27033,7 +27033,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxContributors, key: "maxContributors")
@@ -27104,7 +27104,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aliasName, key: "AliasName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -27142,7 +27142,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -27178,7 +27178,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aliasName, key: "alias-name")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -27233,7 +27233,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.definition = try container.decodeIfPresent(TemplateVersionDefinition.self, forKey: .definition)
             self.errors = try container.decodeIfPresent([TemplateError].self, forKey: .errors)
@@ -27269,7 +27269,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.templateId, key: "TemplateId")
@@ -27309,7 +27309,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.permissions = try container.decodeIfPresent([ResourcePermission].self, forKey: .permissions)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -27349,7 +27349,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aliasName, key: "alias-name")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -27389,7 +27389,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -27419,7 +27419,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aliasName, key: "AliasName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -27457,7 +27457,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -27483,7 +27483,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.themeId, key: "ThemeId")
@@ -27523,7 +27523,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.permissions = try container.decodeIfPresent([ResourcePermission].self, forKey: .permissions)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -27563,7 +27563,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aliasName, key: "alias-name")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -27601,7 +27601,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -27627,7 +27627,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.topicId, key: "TopicId")
@@ -27666,7 +27666,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.permissions = try container.decodeIfPresent([ResourcePermission].self, forKey: .permissions)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -27696,7 +27696,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.topicId, key: "TopicId")
@@ -27735,7 +27735,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.permissions = try container.decodeIfPresent([ResourcePermission].self, forKey: .permissions)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -27768,7 +27768,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.refreshId, key: "RefreshId")
@@ -27802,7 +27802,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.refreshDetails = try container.decodeIfPresent(TopicRefreshDetails.self, forKey: .refreshDetails)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -27831,7 +27831,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.datasetId, key: "DatasetId")
@@ -27874,7 +27874,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.datasetArn = try container.decodeIfPresent(String.self, forKey: .datasetArn)
             self.refreshSchedule = try container.decodeIfPresent(TopicRefreshSchedule.self, forKey: .refreshSchedule)
@@ -27906,7 +27906,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.topicId, key: "TopicId")
@@ -27948,7 +27948,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.customInstructions = try container.decodeIfPresent(CustomInstructions.self, forKey: .customInstructions)
@@ -27980,7 +27980,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.topicId, key: "TopicId")
@@ -28021,7 +28021,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.customInstructions = try container.decodeIfPresent(CustomInstructions.self, forKey: .customInstructions)
@@ -28057,7 +28057,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -28093,7 +28093,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -28121,7 +28121,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.vpcConnectionId, key: "VPCConnectionId")
@@ -31384,7 +31384,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowedDomains, forKey: .allowedDomains)
             try container.encode(self.authorizedResourceArns, forKey: .authorizedResourceArns)
@@ -31440,7 +31440,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.anonymousUserArn = try container.decode(String.self, forKey: .anonymousUserArn)
             self.embedUrl = try container.decode(String.self, forKey: .embedUrl)
@@ -31477,7 +31477,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowedDomains, forKey: .allowedDomains)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -31519,7 +31519,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.embedUrl = try container.decode(String.self, forKey: .embedUrl)
             self.requestId = try container.decode(String.self, forKey: .requestId)
@@ -31550,7 +31550,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.allowedDomains, forKey: .allowedDomains)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -31590,7 +31590,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.embedUrl = try container.decode(String.self, forKey: .embedUrl)
             self.requestId = try container.decode(String.self, forKey: .requestId)
@@ -32819,7 +32819,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.additionalDashboardIds, key: "additional-dashboard-ids")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -32872,7 +32872,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.embedUrl = try container.decodeIfPresent(String.self, forKey: .embedUrl)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -32898,7 +32898,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.flowId, key: "FlowId")
@@ -32954,7 +32954,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decode(String.self, forKey: .arn)
             self.createdTime = try container.decode(Date.self, forKey: .createdTime)
@@ -32996,7 +32996,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.flowId, key: "FlowId")
@@ -33034,7 +33034,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decode(String.self, forKey: .arn)
             self.flowId = try container.decode(String.self, forKey: .flowId)
@@ -33073,7 +33073,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.contextRegion, forKey: .contextRegion)
@@ -33115,7 +33115,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.context = try container.decodeIfPresent(String.self, forKey: .context)
             self.requestId = try container.decode(String.self, forKey: .requestId)
@@ -33147,7 +33147,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.entryPoint, key: "entry-point")
@@ -33184,7 +33184,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.embedUrl = try container.decodeIfPresent(String.self, forKey: .embedUrl)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -36556,7 +36556,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -36593,7 +36593,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.actionConnectorSummaries = try container.decode([ActionConnectorSummary].self, forKey: .actionConnectorSummaries)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -36624,7 +36624,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -36680,7 +36680,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -36717,7 +36717,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysisSummaryList = try container.decodeIfPresent([AnalysisSummary].self, forKey: .analysisSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -36745,7 +36745,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -36795,7 +36795,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -36853,7 +36853,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -36890,7 +36890,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.assetBundleExportJobSummaryList = try container.decodeIfPresent([AssetBundleExportJobSummary].self, forKey: .assetBundleExportJobSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -36921,7 +36921,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -36958,7 +36958,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.assetBundleImportJobSummaryList = try container.decodeIfPresent([AssetBundleImportJobSummary].self, forKey: .assetBundleImportJobSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -36989,7 +36989,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37101,7 +37101,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37138,7 +37138,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.customPermissionsList = try container.decodeIfPresent([CustomPermissions].self, forKey: .customPermissionsList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37172,7 +37172,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -37213,7 +37213,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardVersionSummaryList = try container.decodeIfPresent([DashboardVersionSummary].self, forKey: .dashboardVersionSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37244,7 +37244,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37281,7 +37281,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardSummaryList = try container.decodeIfPresent([DashboardSummary].self, forKey: .dashboardSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37312,7 +37312,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37349,7 +37349,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSetSummaries = try container.decodeIfPresent([DataSetSummary].self, forKey: .dataSetSummaries)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37380,7 +37380,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37417,7 +37417,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSources = try container.decodeIfPresent([DataSource].self, forKey: .dataSources)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37448,7 +37448,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37506,7 +37506,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37543,7 +37543,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.flowSummaryList = try container.decodeIfPresent([FlowSummary].self, forKey: .flowSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37577,7 +37577,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -37618,7 +37618,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.folderMemberList = try container.decodeIfPresent([MemberIdArnPair].self, forKey: .folderMemberList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37652,7 +37652,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37690,7 +37690,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.folders = try container.decodeIfPresent([String].self, forKey: .folders)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37721,7 +37721,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37758,7 +37758,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.folderSummaryList = try container.decodeIfPresent([FolderSummary].self, forKey: .folderSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37796,7 +37796,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.groupName, key: "GroupName")
@@ -37839,7 +37839,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.groupMemberList = try container.decodeIfPresent([GroupMember].self, forKey: .groupMemberList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37874,7 +37874,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37914,7 +37914,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.groupList = try container.decodeIfPresent([Group].self, forKey: .groupList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -37951,7 +37951,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -37994,7 +37994,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.activeAssignments = try container.decodeIfPresent([ActiveIAMPolicyAssignment].self, forKey: .activeAssignments)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -38032,7 +38032,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assignmentStatus, key: "assignment-status")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -38073,7 +38073,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.iamPolicyAssignments = try container.decodeIfPresent([IAMPolicyAssignmentSummary].self, forKey: .iamPolicyAssignments)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -38104,7 +38104,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -38141,7 +38141,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -38175,7 +38175,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -38213,7 +38213,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.ingestions = try container.decodeIfPresent([Ingestion].self, forKey: .ingestions)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -38244,7 +38244,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -38283,7 +38283,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.knowledgeBaseSummaries = try container.decode([KnowledgeBaseSummary].self, forKey: .knowledgeBaseSummaries)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -38317,7 +38317,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -38370,7 +38370,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -38407,7 +38407,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.namespaces = try container.decodeIfPresent([NamespaceInfoV2].self, forKey: .namespaces)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -38438,7 +38438,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -38475,7 +38475,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.oAuthClientApplications = try container.decodeIfPresent([OAuthClientApplicationSummary].self, forKey: .oAuthClientApplications)
@@ -38503,7 +38503,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -38534,7 +38534,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.refreshSchedules = try container.decodeIfPresent([RefreshSchedule].self, forKey: .refreshSchedules)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -38569,7 +38569,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -38610,7 +38610,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.membersList = try container.decodeIfPresent([String].self, forKey: .membersList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -38644,7 +38644,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -38684,7 +38684,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -38712,7 +38712,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.spaceId, key: "SpaceId")
@@ -38772,7 +38772,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -38833,7 +38833,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
         }
@@ -38858,7 +38858,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -38890,7 +38890,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-result")
@@ -38931,7 +38931,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -38965,7 +38965,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -39006,7 +39006,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39037,7 +39037,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-result")
@@ -39074,7 +39074,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39108,7 +39108,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-result")
@@ -39149,7 +39149,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39183,7 +39183,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -39224,7 +39224,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39258,7 +39258,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -39296,7 +39296,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39324,7 +39324,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.topicId, key: "TopicId")
@@ -39363,7 +39363,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.refreshSchedules = try container.decodeIfPresent([TopicRefreshScheduleSummary].self, forKey: .refreshSchedules)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39393,7 +39393,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.topicId, key: "TopicId")
@@ -39432,7 +39432,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.answers = try container.decodeIfPresent([TopicReviewedAnswer].self, forKey: .answers)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39465,7 +39465,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -39502,7 +39502,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39533,7 +39533,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -39570,7 +39570,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39608,7 +39608,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -39651,7 +39651,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.groupList = try container.decodeIfPresent([Group].self, forKey: .groupList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -39694,7 +39694,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "awsAccountId")
             try container.encodeIfPresent(self.filters, forKey: .filters)
@@ -39770,7 +39770,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -39810,7 +39810,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -39842,7 +39842,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -39881,7 +39881,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -43694,7 +43694,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.includeGeneratedAnswer, forKey: .includeGeneratedAnswer)
@@ -43740,7 +43740,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.additionalResults = try container.decodeIfPresent([QAResult].self, forKey: .additionalResults)
             self.primaryResult = try container.decodeIfPresent(QAResult.self, forKey: .primaryResult)
@@ -43866,7 +43866,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -43898,7 +43898,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -45004,7 +45004,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.customFederationProviderUrl, forKey: .customFederationProviderUrl)
@@ -45077,7 +45077,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -45643,7 +45643,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analysisId, key: "AnalysisId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -45684,7 +45684,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysisId = try container.decodeIfPresent(String.self, forKey: .analysisId)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -46603,7 +46603,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -46644,7 +46644,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.actionConnectorSummaries = try container.decodeIfPresent([ActionConnectorSummary].self, forKey: .actionConnectorSummaries)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -46678,7 +46678,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -46742,7 +46742,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -46786,7 +46786,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysisSummaryList = try container.decodeIfPresent([AnalysisSummary].self, forKey: .analysisSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -46842,7 +46842,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -46908,7 +46908,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -46952,7 +46952,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardSummaryList = try container.decodeIfPresent([DashboardSummary].self, forKey: .dashboardSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -46986,7 +46986,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -47030,7 +47030,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSetSummaries = try container.decodeIfPresent([DataSetSummary].self, forKey: .dataSetSummaries)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -47064,7 +47064,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -47109,7 +47109,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSourceSummaries = try container.decodeIfPresent([DataSourceSummary].self, forKey: .dataSourceSummaries)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -47165,7 +47165,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -47207,7 +47207,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.flowSummaryList = try container.decode([FlowSummary].self, forKey: .flowSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -47241,7 +47241,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -47284,7 +47284,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.folderSummaryList = try container.decodeIfPresent([FolderSummary].self, forKey: .folderSummaryList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -47321,7 +47321,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -47366,7 +47366,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.groupList = try container.decodeIfPresent([Group].self, forKey: .groupList)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -47403,7 +47403,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.filters, forKey: .filters)
@@ -47451,7 +47451,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.knowledgeBaseSummaries = try container.decode([KnowledgeBaseSummary].self, forKey: .knowledgeBaseSummaries)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
@@ -47485,7 +47485,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -47561,7 +47561,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -47605,7 +47605,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -47639,7 +47639,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.filters, forKey: .filters)
@@ -47683,7 +47683,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -49915,7 +49915,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.assetBundleExportJobId, forKey: .assetBundleExportJobId)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -49975,7 +49975,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.assetBundleExportJobId = try container.decodeIfPresent(String.self, forKey: .assetBundleExportJobId)
@@ -50021,7 +50021,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.assetBundleImportJobId, forKey: .assetBundleImportJobId)
             try container.encode(self.assetBundleImportSource, forKey: .assetBundleImportSource)
@@ -50076,7 +50076,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.assetBundleImportJobId = try container.decodeIfPresent(String.self, forKey: .assetBundleImportJobId)
@@ -50110,7 +50110,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.automationGroupId, key: "AutomationGroupId")
             request.encodePath(self.automationId, key: "AutomationId")
@@ -50153,7 +50153,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decode(String.self, forKey: .arn)
             self.jobId = try container.decode(String.self, forKey: .jobId)
@@ -50190,7 +50190,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -50239,7 +50239,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -50270,7 +50270,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -50305,7 +50305,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -51556,7 +51556,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -51588,7 +51588,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -55182,7 +55182,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             request.encodeQuery(self.tagKeys, key: "keys")
@@ -55213,7 +55213,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -55237,7 +55237,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.customPermissionsName, forKey: .customPermissionsName)
@@ -55291,7 +55291,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.accountCustomization, forKey: .accountCustomization)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -55336,7 +55336,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accountCustomization = try container.decodeIfPresent(AccountCustomization.self, forKey: .accountCustomization)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -55374,7 +55374,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.defaultNamespace, forKey: .defaultNamespace)
@@ -55410,7 +55410,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -55440,7 +55440,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionConnectorId, key: "ActionConnectorId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -55495,7 +55495,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.actionConnectorId = try container.decodeIfPresent(String.self, forKey: .actionConnectorId)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -55537,7 +55537,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionConnectorId, key: "ActionConnectorId")
             try container.encode(self.authenticationConfig, forKey: .authenticationConfig)
@@ -55593,7 +55593,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.actionConnectorId = try container.decodeIfPresent(String.self, forKey: .actionConnectorId)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -55629,7 +55629,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentId, key: "AgentId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -55729,7 +55729,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.actionConnectorsToAdd, forKey: .actionConnectorsToAdd)
             try container.encodeIfPresent(self.actionConnectorsToRemove, forKey: .actionConnectorsToRemove)
@@ -55846,7 +55846,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analysisId, key: "AnalysisId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -55899,7 +55899,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysisArn = try container.decodeIfPresent(String.self, forKey: .analysisArn)
             self.analysisId = try container.decodeIfPresent(String.self, forKey: .analysisId)
@@ -55947,7 +55947,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.analysisId, key: "AnalysisId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -56005,7 +56005,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.analysisId = try container.decodeIfPresent(String.self, forKey: .analysisId)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
@@ -56044,7 +56044,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -56120,7 +56120,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodeQuery(self.namespace, key: "namespace")
@@ -56150,7 +56150,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -56189,7 +56189,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.actions, forKey: .actions)
             try container.encodeIfPresent(self.applicableTo, forKey: .applicableTo)
@@ -56251,7 +56251,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.brandArn, forKey: .brandArn)
@@ -56302,7 +56302,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.brandId, key: "BrandId")
@@ -56360,7 +56360,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.brandDefinition, forKey: .brandDefinition)
@@ -56423,7 +56423,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.capabilities, forKey: .capabilities)
@@ -56485,7 +56485,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -56531,7 +56531,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardArn = try container.decodeIfPresent(String.self, forKey: .dashboardArn)
             self.linkEntities = try container.decodeIfPresent([String].self, forKey: .linkEntities)
@@ -56571,7 +56571,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -56639,7 +56639,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardArn = try container.decodeIfPresent(String.self, forKey: .dashboardArn)
             self.dashboardId = try container.decodeIfPresent(String.self, forKey: .dashboardId)
@@ -56674,7 +56674,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -56713,7 +56713,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardArn = try container.decodeIfPresent(String.self, forKey: .dashboardArn)
             self.dashboardId = try container.decodeIfPresent(String.self, forKey: .dashboardId)
@@ -56765,7 +56765,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dashboardId, key: "DashboardId")
@@ -56854,7 +56854,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.dashboardsQAStatus, forKey: .dashboardsQAStatus)
@@ -56887,7 +56887,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dashboardsQAStatus = try container.decodeIfPresent(DashboardsQAStatus.self, forKey: .dashboardsQAStatus)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -56920,7 +56920,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -56970,7 +56970,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSetArn = try container.decodeIfPresent(String.self, forKey: .dataSetArn)
             self.dataSetId = try container.decodeIfPresent(String.self, forKey: .dataSetId)
@@ -57070,7 +57070,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.columnGroups, forKey: .columnGroups)
@@ -57182,7 +57182,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.dataSetId = try container.decodeIfPresent(String.self, forKey: .dataSetId)
@@ -57221,7 +57221,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSourceId, key: "DataSourceId")
@@ -57271,7 +57271,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.dataSourceArn = try container.decodeIfPresent(String.self, forKey: .dataSourceArn)
             self.dataSourceId = try container.decodeIfPresent(String.self, forKey: .dataSourceId)
@@ -57319,7 +57319,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.credentials, forKey: .credentials)
@@ -57372,7 +57372,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.dataSourceId = try container.decodeIfPresent(String.self, forKey: .dataSourceId)
@@ -57405,7 +57405,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.applicationId, forKey: .applicationId)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -57439,7 +57439,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -57478,7 +57478,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dlpSettingId, key: "DlpSettingId")
@@ -57552,7 +57552,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.flowId, key: "FlowId")
@@ -57603,7 +57603,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decode(String.self, forKey: .arn)
             self.flowId = try container.decode(String.self, forKey: .flowId)
@@ -57645,7 +57645,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -57696,7 +57696,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decode(String.self, forKey: .arn)
             self.flowId = try container.decode(String.self, forKey: .flowId)
@@ -57730,7 +57730,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -57809,7 +57809,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.folderId, key: "FolderId")
@@ -57851,7 +57851,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.folderId = try container.decodeIfPresent(String.self, forKey: .folderId)
@@ -57886,7 +57886,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -57927,7 +57927,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.group = try container.decodeIfPresent(Group.self, forKey: .group)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -57974,7 +57974,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assignmentName, key: "AssignmentName")
             try container.encodeIfPresent(self.assignmentStatus, forKey: .assignmentStatus)
@@ -58034,7 +58034,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.assignmentId = try container.decodeIfPresent(String.self, forKey: .assignmentId)
             self.assignmentName = try container.decodeIfPresent(String.self, forKey: .assignmentName)
@@ -58071,7 +58071,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.authorizedTargets, forKey: .authorizedTargets)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -58102,7 +58102,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -58135,7 +58135,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.enabled, forKey: .enabled)
@@ -58190,7 +58190,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.awsAccountId = try container.decodeIfPresent(String.self, forKey: .awsAccountId)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -58216,7 +58216,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.keyRegistration, forKey: .keyRegistration)
@@ -58274,7 +58274,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.grantPermissions, forKey: .grantPermissions)
@@ -58329,7 +58329,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
             self.knowledgeBaseId = try container.decode(String.self, forKey: .knowledgeBaseId)
@@ -58375,7 +58375,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accessControlConfiguration, forKey: .accessControlConfiguration)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -58429,7 +58429,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
             self.knowledgeBaseId = try container.decode(String.self, forKey: .knowledgeBaseId)
@@ -58466,7 +58466,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -58547,7 +58547,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.clientId, forKey: .clientId)
@@ -58621,7 +58621,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.oAuthClientApplicationId = try container.decodeIfPresent(String.self, forKey: .oAuthClientApplicationId)
@@ -58651,7 +58651,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.publicSharingEnabled, forKey: .publicSharingEnabled)
@@ -58681,7 +58681,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -58705,7 +58705,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.personalizationMode, forKey: .personalizationMode)
@@ -58738,7 +58738,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.personalizationMode = try container.decodeIfPresent(PersonalizationMode.self, forKey: .personalizationMode)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -58764,7 +58764,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.qSearchStatus, forKey: .qSearchStatus)
@@ -58797,7 +58797,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.qSearchStatus = try container.decodeIfPresent(QSearchStatus.self, forKey: .qSearchStatus)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -58826,7 +58826,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.dataSetId, key: "DataSetId")
@@ -58864,7 +58864,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -58898,7 +58898,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.customPermissionsName, forKey: .customPermissionsName)
@@ -58953,7 +58953,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.purchaseMode, forKey: .purchaseMode)
@@ -58983,7 +58983,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -59010,7 +59010,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.namespace, key: "Namespace")
@@ -59043,7 +59043,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -59073,7 +59073,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.action, forKey: .action)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -59111,7 +59111,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.selfUpgradeRequestDetail = try container.decodeIfPresent(SelfUpgradeRequestDetail.self, forKey: .selfUpgradeRequestDetail)
@@ -59143,7 +59143,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.grantPermissions, forKey: .grantPermissions)
@@ -59221,7 +59221,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -59268,7 +59268,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.addResources, forKey: .addResources)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -59361,7 +59361,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aliasName, key: "AliasName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -59403,7 +59403,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -59435,7 +59435,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.grantPermissions, forKey: .grantPermissions)
@@ -59488,7 +59488,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.permissions = try container.decodeIfPresent([ResourcePermission].self, forKey: .permissions)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -59546,7 +59546,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.definition, forKey: .definition)
@@ -59606,7 +59606,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.creationStatus = try container.decodeIfPresent(ResourceStatus.self, forKey: .creationStatus)
@@ -59644,7 +59644,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.aliasName, key: "AliasName")
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
@@ -59686,7 +59686,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -59718,7 +59718,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.grantPermissions, forKey: .grantPermissions)
@@ -59771,7 +59771,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.permissions = try container.decodeIfPresent([ResourcePermission].self, forKey: .permissions)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -59816,7 +59816,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.baseThemeId, forKey: .baseThemeId)
@@ -59876,7 +59876,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.creationStatus = try container.decodeIfPresent(ResourceStatus.self, forKey: .creationStatus)
@@ -59914,7 +59914,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.grantPermissions, forKey: .grantPermissions)
@@ -59966,7 +59966,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.permissions = try container.decodeIfPresent([ResourcePermission].self, forKey: .permissions)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -60002,7 +60002,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.grantPermissions, forKey: .grantPermissions)
@@ -60054,7 +60054,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.permissions = try container.decodeIfPresent([ResourcePermission].self, forKey: .permissions)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -60090,7 +60090,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             request.encodePath(self.datasetId, key: "DatasetId")
@@ -60134,7 +60134,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.datasetArn = try container.decodeIfPresent(String.self, forKey: .datasetArn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -60170,7 +60170,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.customInstructions, forKey: .customInstructions)
@@ -60216,7 +60216,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.refreshArn = try container.decodeIfPresent(String.self, forKey: .refreshArn)
@@ -60254,7 +60254,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.customInstructions, forKey: .customInstructions)
@@ -60299,7 +60299,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -60333,7 +60333,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encode(self.customPermissionsName, forKey: .customPermissionsName)
@@ -60372,7 +60372,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -60425,7 +60425,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.customFederationProviderUrl, forKey: .customFederationProviderUrl)
@@ -60479,7 +60479,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
             self.status = response.decodeStatus()
@@ -60523,7 +60523,7 @@ extension QuickSight {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.awsAccountId, key: "AwsAccountId")
             try container.encodeIfPresent(self.dnsResolvers, forKey: .dnsResolvers)
@@ -60599,7 +60599,7 @@ extension QuickSight {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.arn = try container.decodeIfPresent(String.self, forKey: .arn)
             self.availabilityStatus = try container.decodeIfPresent(VPCConnectionAvailabilityStatus.self, forKey: .availabilityStatus)

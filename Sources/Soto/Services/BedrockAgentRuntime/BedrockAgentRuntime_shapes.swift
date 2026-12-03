@@ -3636,7 +3636,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSourceId, key: "dataSourceId")
             try container.encode(self.documentId, forKey: .documentId)
@@ -3958,7 +3958,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.invocationId, forKey: .invocationId)
@@ -4136,7 +4136,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentAliasId, key: "agentAliasId")
             request.encodePath(self.agentId, key: "agentId")
@@ -4174,7 +4174,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sessionIdentifier, key: "sessionIdentifier")
         }
@@ -4308,7 +4308,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sessionIdentifier, key: "sessionIdentifier")
         }
@@ -5382,7 +5382,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentAliasId, key: "agentAliasId")
             request.encodePath(self.agentId, key: "agentId")
@@ -5450,7 +5450,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSourceId, key: "dataSourceId")
             request.encodePath(self.documentId, key: "documentId")
@@ -5514,7 +5514,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.executionIdentifier, key: "executionIdentifier")
             request.encodePath(self.flowAliasIdentifier, key: "flowAliasIdentifier")
@@ -5583,7 +5583,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.executionIdentifier, key: "executionIdentifier")
             request.encodePath(self.flowAliasIdentifier, key: "flowAliasIdentifier")
@@ -5662,7 +5662,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dataSourceId, key: "dataSourceId")
             try container.encode(self.documentId, forKey: .documentId)
@@ -5715,7 +5715,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.invocationIdentifier, forKey: .invocationIdentifier)
             request.encodePath(self.invocationStepId, key: "invocationStepId")
@@ -5757,7 +5757,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sessionIdentifier, key: "sessionIdentifier")
         }
@@ -6603,7 +6603,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.agentAliasId, key: "agentAliasId")
             request.encodePath(self.agentId, key: "agentId")
@@ -6668,7 +6668,7 @@ extension BedrockAgentRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.completion = try container.decode(AWSEventStream<ResponseStream>.self)
             self.contentType = try response.decodeHeader(String.self, key: "x-amzn-bedrock-agent-content-type")
@@ -6704,7 +6704,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.enableTrace, forKey: .enableTrace)
             try container.encodeIfPresent(self.executionId, forKey: .executionId)
@@ -6751,7 +6751,7 @@ extension BedrockAgentRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.executionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-bedrock-flow-execution-id")
             self.responseStream = try container.decode(AWSEventStream<FlowResponseStream>.self)
@@ -6833,7 +6833,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.actionGroups, forKey: .actionGroups)
             try container.encodeIfPresent(self.agentCollaboration, forKey: .agentCollaboration)
@@ -6933,7 +6933,7 @@ extension BedrockAgentRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.completion = try container.decode(AWSEventStream<InlineAgentResponseStream>.self)
             self.contentType = try response.decodeHeader(String.self, key: "x-amzn-bedrock-agent-content-type")
@@ -7238,7 +7238,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.eventType, key: "eventType")
             request.encodePath(self.executionIdentifier, key: "executionIdentifier")
@@ -7302,7 +7302,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.flowAliasIdentifier, key: "flowAliasIdentifier")
             request.encodePath(self.flowIdentifier, key: "flowIdentifier")
@@ -7362,7 +7362,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.invocationIdentifier, forKey: .invocationIdentifier)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7419,7 +7419,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -7469,7 +7469,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -7514,7 +7514,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -8601,7 +8601,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.invocationIdentifier, forKey: .invocationIdentifier)
             try container.encodeIfPresent(self.invocationStepId, forKey: .invocationStepId)
@@ -9427,7 +9427,7 @@ extension BedrockAgentRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.sessionId = try response.decodeHeader(String.self, key: "x-amzn-bedrock-knowledge-base-session-id")
             self.stream = try container.decode(AWSEventStream<RetrieveAndGenerateStreamResponseOutput>.self)
@@ -9461,7 +9461,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.guardrailConfiguration, forKey: .guardrailConfiguration)
             request.encodePath(self.knowledgeBaseId, key: "knowledgeBaseId")
@@ -9820,7 +9820,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.flowAliasIdentifier, key: "flowAliasIdentifier")
             try container.encodeIfPresent(self.flowExecutionName, forKey: .flowExecutionName)
@@ -9880,7 +9880,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.executionIdentifier, key: "executionIdentifier")
             request.encodePath(self.flowAliasIdentifier, key: "flowAliasIdentifier")
@@ -9948,7 +9948,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -10169,7 +10169,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -10208,7 +10208,7 @@ extension BedrockAgentRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sessionIdentifier, key: "sessionIdentifier")
             try container.encodeIfPresent(self.sessionMetadata, forKey: .sessionMetadata)

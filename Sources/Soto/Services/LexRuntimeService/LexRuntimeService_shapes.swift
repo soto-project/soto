@@ -194,7 +194,7 @@ extension LexRuntimeService {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAlias, key: "botAlias")
             request.encodePath(self.botName, key: "botName")
@@ -328,7 +328,7 @@ extension LexRuntimeService {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.botAlias, key: "botAlias")
             request.encodePath(self.botName, key: "botName")
@@ -445,7 +445,7 @@ extension LexRuntimeService {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(String.self, key: "Retry-After")
         }
 
@@ -487,7 +487,7 @@ extension LexRuntimeService {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "Accept")
             request.encodeHeader(self.activeContexts, key: "x-amz-lex-active-contexts")
@@ -594,7 +594,7 @@ extension LexRuntimeService {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.activeContexts = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-active-contexts")
             self.alternativeIntents = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-alternative-intents")
@@ -647,7 +647,7 @@ extension LexRuntimeService {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activeContexts, forKey: .activeContexts)
             request.encodePath(self.botAlias, key: "botAlias")
@@ -798,7 +798,7 @@ extension LexRuntimeService {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accept, key: "Accept")
             try container.encodeIfPresent(self.activeContexts, forKey: .activeContexts)
@@ -894,7 +894,7 @@ extension LexRuntimeService {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.activeContexts = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-active-contexts")
             self.audioStream = try container.decode(AWSHTTPBody.self)

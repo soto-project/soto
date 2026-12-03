@@ -133,7 +133,7 @@ public struct Comprehend: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Comprehend_20171127",
+            serviceShapeName: "Comprehend_20171127",
             serviceName: "Comprehend",
             serviceIdentifier: "comprehend",
             serviceProtocol: .json(version: "1.1"),

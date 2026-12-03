@@ -116,7 +116,7 @@ public struct DirectoryService: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "DirectoryService_20150416",
+            serviceShapeName: "DirectoryService_20150416",
             serviceName: "DirectoryService",
             serviceIdentifier: "ds",
             serviceProtocol: .json(version: "1.1"),

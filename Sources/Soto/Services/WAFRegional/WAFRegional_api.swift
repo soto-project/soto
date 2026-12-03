@@ -171,7 +171,7 @@ public struct WAFRegional: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSWAF_Regional_20161128",
+            serviceShapeName: "AWSWAF_Regional_20161128",
             serviceName: "WAFRegional",
             serviceIdentifier: "waf-regional",
             serviceProtocol: .json(version: "1.1"),

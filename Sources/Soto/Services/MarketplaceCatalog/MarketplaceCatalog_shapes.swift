@@ -936,7 +936,7 @@ extension MarketplaceCatalog {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.catalog, key: "catalog")
             request.encodeQuery(self.changeSetId, key: "changeSetId")
@@ -1564,7 +1564,7 @@ extension MarketplaceCatalog {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
         }
@@ -1685,7 +1685,7 @@ extension MarketplaceCatalog {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.catalog, key: "catalog")
             request.encodeQuery(self.changeSetId, key: "changeSetId")
@@ -1766,7 +1766,7 @@ extension MarketplaceCatalog {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.catalog, key: "catalog")
             request.encodeQuery(self.entityId, key: "entityId")
@@ -2044,7 +2044,7 @@ extension MarketplaceCatalog {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
         }

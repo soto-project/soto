@@ -100,7 +100,7 @@ public struct FreeTier: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSFreeTierService",
+            serviceShapeName: "AWSFreeTierService",
             serviceName: "FreeTier",
             serviceIdentifier: "freetier",
             serviceProtocol: .json(version: "1.0"),

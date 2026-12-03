@@ -100,7 +100,7 @@ public struct BedrockDataAutomationRuntime: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonBedrockKeystoneRuntimeService",
+            serviceShapeName: "AmazonBedrockKeystoneRuntimeService",
             serviceName: "BedrockDataAutomationRuntime",
             serviceIdentifier: "bedrock-data-automation-runtime",
             signingName: "bedrock",

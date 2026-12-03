@@ -161,7 +161,7 @@ public struct CloudControl: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CloudApiService",
+            serviceShapeName: "CloudApiService",
             serviceName: "CloudControl",
             serviceIdentifier: "cloudcontrolapi",
             serviceProtocol: .json(version: "1.0"),

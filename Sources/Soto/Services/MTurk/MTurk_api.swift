@@ -104,7 +104,7 @@ public struct MTurk: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "MTurkRequesterServiceV20170117",
+            serviceShapeName: "MTurkRequesterServiceV20170117",
             serviceName: "MTurk",
             serviceIdentifier: "mturk-requester",
             serviceProtocol: .json(version: "1.1"),

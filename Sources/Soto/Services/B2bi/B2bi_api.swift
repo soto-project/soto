@@ -100,7 +100,7 @@ public struct B2bi: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "B2BI",
+            serviceShapeName: "B2BI",
             serviceName: "B2bi",
             serviceIdentifier: "b2bi",
             serviceProtocol: .json(version: "1.0"),

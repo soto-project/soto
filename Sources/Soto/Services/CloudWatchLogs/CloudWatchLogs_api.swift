@@ -148,7 +148,7 @@ public struct CloudWatchLogs: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Logs_20140328",
+            serviceShapeName: "Logs_20140328",
             serviceName: "CloudWatchLogs",
             serviceIdentifier: "logs",
             serviceProtocol: .json(version: "1.1"),

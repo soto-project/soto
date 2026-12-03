@@ -158,7 +158,7 @@ public struct ApplicationInsights: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "EC2WindowsBarleyService",
+            serviceShapeName: "EC2WindowsBarleyService",
             serviceName: "ApplicationInsights",
             serviceIdentifier: "applicationinsights",
             serviceProtocol: .json(version: "1.1"),

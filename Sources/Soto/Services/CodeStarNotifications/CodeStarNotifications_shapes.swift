@@ -772,7 +772,7 @@ extension CodeStarNotifications {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.arn, key: "Arn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")

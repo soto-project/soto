@@ -112,7 +112,7 @@ public struct NetworkFirewall: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "NetworkFirewall_20201112",
+            serviceShapeName: "NetworkFirewall_20201112",
             serviceName: "NetworkFirewall",
             serviceIdentifier: "network-firewall",
             serviceProtocol: .json(version: "1.0"),

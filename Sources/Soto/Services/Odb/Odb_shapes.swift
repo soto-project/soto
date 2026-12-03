@@ -5541,7 +5541,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.autonomousDatabaseBackupId, key: "autonomousDatabaseBackupId")
         }
@@ -5569,7 +5569,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.autonomousDatabaseId, key: "autonomousDatabaseId")
         }
@@ -5597,7 +5597,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudAutonomousVmClusterId, key: "cloudAutonomousVmClusterId")
         }
@@ -5625,7 +5625,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudExadataInfrastructureId, key: "cloudExadataInfrastructureId")
         }
@@ -5653,7 +5653,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudVmClusterId, key: "cloudVmClusterId")
         }
@@ -5732,7 +5732,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.deleteAssociatedResources, forKey: .deleteAssociatedResources)
             request.encodePath(self.odbNetworkId, key: "odbNetworkId")
@@ -5763,7 +5763,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.odbPeeringConnectionId, key: "odbPeeringConnectionId")
         }
@@ -6657,7 +6657,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.autonomousDatabaseBackupId, key: "autonomousDatabaseBackupId")
         }
@@ -6695,7 +6695,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.autonomousDatabaseId, key: "autonomousDatabaseId")
         }
@@ -6767,7 +6767,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudAutonomousVmClusterId, key: "cloudAutonomousVmClusterId")
         }
@@ -6805,7 +6805,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudExadataInfrastructureId, key: "cloudExadataInfrastructureId")
         }
@@ -6846,7 +6846,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudExadataInfrastructureId, key: "cloudExadataInfrastructureId")
             try container.encodeIfPresent(self.dbServers, forKey: .dbServers)
@@ -6889,7 +6889,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudVmClusterId, key: "cloudVmClusterId")
         }
@@ -6933,7 +6933,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cloudVmClusterId, forKey: .cloudVmClusterId)
             request.encodePath(self.dbNodeId, key: "dbNodeId")
@@ -6984,7 +6984,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudExadataInfrastructureId, key: "cloudExadataInfrastructureId")
             request.encodePath(self.dbServerId, key: "dbServerId")
@@ -7135,7 +7135,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.odbNetworkId, key: "odbNetworkId")
         }
@@ -7173,7 +7173,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.odbPeeringConnectionId, key: "odbPeeringConnectionId")
         }
@@ -7290,7 +7290,7 @@ extension Odb {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -7345,7 +7345,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.autonomousDatabaseId, key: "autonomousDatabaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7400,7 +7400,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.characterSetType, forKey: .characterSetType)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7446,7 +7446,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.autonomousDatabaseId, key: "autonomousDatabaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7496,7 +7496,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.autonomousDatabaseId, key: "autonomousDatabaseId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7546,7 +7546,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dbWorkload, forKey: .dbWorkload)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7589,7 +7589,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -7632,7 +7632,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudAutonomousVmClusterId, key: "cloudAutonomousVmClusterId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7682,7 +7682,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cloudExadataInfrastructureId, forKey: .cloudExadataInfrastructureId)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7731,7 +7731,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -7774,7 +7774,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cloudExadataInfrastructureId, forKey: .cloudExadataInfrastructureId)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7829,7 +7829,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cloudVmClusterId, forKey: .cloudVmClusterId)
             try container.encodeIfPresent(self.exadbVmClusterId, forKey: .exadbVmClusterId)
@@ -7886,7 +7886,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudExadataInfrastructureId, key: "cloudExadataInfrastructureId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -7942,7 +7942,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.availabilityZone, forKey: .availabilityZone)
             try container.encodeIfPresent(self.availabilityZoneId, forKey: .availabilityZoneId)
@@ -7992,7 +7992,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.exascaleDbStorageVaultId, key: "exascaleDbStorageVaultId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8039,7 +8039,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8082,7 +8082,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8180,7 +8180,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8223,7 +8223,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8266,7 +8266,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8321,7 +8321,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.giVersion, forKey: .giVersion)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -9077,7 +9077,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cloudVmClusterId, forKey: .cloudVmClusterId)
             request.encodePath(self.dbNodeId, key: "dbNodeId")
@@ -9450,7 +9450,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cloudVmClusterId, forKey: .cloudVmClusterId)
             request.encodePath(self.dbNodeId, key: "dbNodeId")
@@ -9559,7 +9559,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.cloudVmClusterId, forKey: .cloudVmClusterId)
             request.encodePath(self.dbNodeId, key: "dbNodeId")
@@ -9766,7 +9766,7 @@ extension Odb {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -9800,7 +9800,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tagKeys, forKey: .tagKeys)
@@ -9840,7 +9840,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.autonomousDatabaseBackupId, key: "autonomousDatabaseBackupId")
             try container.encodeIfPresent(self.retentionPeriodInDays, forKey: .retentionPeriodInDays)
@@ -10132,7 +10132,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.cloudExadataInfrastructureId, key: "cloudExadataInfrastructureId")
             try container.encodeIfPresent(self.maintenanceWindow, forKey: .maintenanceWindow)
@@ -10385,7 +10385,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.crossRegionS3RestoreSourcesToDisable, forKey: .crossRegionS3RestoreSourcesToDisable)
             try container.encodeIfPresent(self.crossRegionS3RestoreSourcesToEnable, forKey: .crossRegionS3RestoreSourcesToEnable)
@@ -10486,7 +10486,7 @@ extension Odb {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.displayName, forKey: .displayName)
             request.encodePath(self.odbPeeringConnectionId, key: "odbPeeringConnectionId")

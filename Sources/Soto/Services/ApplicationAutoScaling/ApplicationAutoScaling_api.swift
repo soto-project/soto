@@ -111,7 +111,7 @@ public struct ApplicationAutoScaling: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AnyScaleFrontendService",
+            serviceShapeName: "AnyScaleFrontendService",
             serviceName: "ApplicationAutoScaling",
             serviceIdentifier: "application-autoscaling",
             serviceProtocol: .json(version: "1.1"),

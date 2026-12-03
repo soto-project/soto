@@ -100,7 +100,7 @@ public struct ARCRegionSwitch: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "ArcRegionSwitch",
+            serviceShapeName: "ArcRegionSwitch",
             serviceName: "ARCRegionSwitch",
             serviceIdentifier: "arc-region-switch",
             serviceProtocol: .json(version: "1.0"),

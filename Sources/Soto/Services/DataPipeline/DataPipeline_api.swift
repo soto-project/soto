@@ -101,7 +101,7 @@ public struct DataPipeline: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "DataPipeline",
+            serviceShapeName: "DataPipeline",
             serviceName: "DataPipeline",
             serviceIdentifier: "datapipeline",
             serviceProtocol: .json(version: "1.1"),

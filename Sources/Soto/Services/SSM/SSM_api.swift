@@ -113,7 +113,7 @@ public struct SSM: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonSSM",
+            serviceShapeName: "AmazonSSM",
             serviceName: "SSM",
             serviceIdentifier: "ssm",
             serviceProtocol: .json(version: "1.1"),

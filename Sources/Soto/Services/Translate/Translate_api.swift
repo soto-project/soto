@@ -137,7 +137,7 @@ public struct Translate: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSShineFrontendService_20170701",
+            serviceShapeName: "AWSShineFrontendService_20170701",
             serviceName: "Translate",
             serviceIdentifier: "translate",
             serviceProtocol: .json(version: "1.1"),

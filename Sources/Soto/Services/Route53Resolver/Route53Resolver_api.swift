@@ -177,7 +177,7 @@ public struct Route53Resolver: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Route53Resolver",
+            serviceShapeName: "Route53Resolver",
             serviceName: "Route53Resolver",
             serviceIdentifier: "route53resolver",
             serviceProtocol: .json(version: "1.1"),

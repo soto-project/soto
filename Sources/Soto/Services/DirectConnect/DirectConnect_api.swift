@@ -113,7 +113,7 @@ public struct DirectConnect: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "OvertureService",
+            serviceShapeName: "OvertureService",
             serviceName: "DirectConnect",
             serviceIdentifier: "directconnect",
             serviceProtocol: .json(version: "1.1"),

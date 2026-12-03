@@ -201,7 +201,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
             try container.encodeIfPresent(self.roleArn, forKey: .roleArn)
@@ -475,7 +475,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.initialVersion, forKey: .initialVersion)
@@ -544,7 +544,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             request.encodePath(self.connectorDefinitionId, key: "ConnectorDefinitionId")
@@ -601,7 +601,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.initialVersion, forKey: .initialVersion)
@@ -670,7 +670,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             request.encodePath(self.coreDefinitionId, key: "CoreDefinitionId")
@@ -730,7 +730,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.deploymentId, forKey: .deploymentId)
@@ -783,7 +783,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.initialVersion, forKey: .initialVersion)
@@ -852,7 +852,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             request.encodePath(self.deviceDefinitionId, key: "DeviceDefinitionId")
@@ -909,7 +909,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.initialVersion, forKey: .initialVersion)
@@ -981,7 +981,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.defaultConfig, forKey: .defaultConfig)
@@ -1034,7 +1034,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             request.encodePath(self.groupId, key: "GroupId")
@@ -1076,7 +1076,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.initialVersion, forKey: .initialVersion)
@@ -1163,7 +1163,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.connectorDefinitionVersionArn, forKey: .connectorDefinitionVersionArn)
@@ -1232,7 +1232,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.initialVersion, forKey: .initialVersion)
@@ -1301,7 +1301,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             request.encodePath(self.loggerDefinitionId, key: "LoggerDefinitionId")
@@ -1358,7 +1358,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.initialVersion, forKey: .initialVersion)
@@ -1427,7 +1427,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             request.encodePath(self.resourceDefinitionId, key: "ResourceDefinitionId")
@@ -1487,7 +1487,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.s3UrlSignerRole, forKey: .s3UrlSignerRole)
@@ -1549,7 +1549,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.initialVersion, forKey: .initialVersion)
@@ -1618,7 +1618,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             request.encodePath(self.subscriptionDefinitionId, key: "SubscriptionDefinitionId")
@@ -1708,7 +1708,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectorDefinitionId, key: "ConnectorDefinitionId")
         }
@@ -1730,7 +1730,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreDefinitionId, key: "CoreDefinitionId")
         }
@@ -1752,7 +1752,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deviceDefinitionId, key: "DeviceDefinitionId")
         }
@@ -1774,7 +1774,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionDefinitionId, key: "FunctionDefinitionId")
         }
@@ -1796,7 +1796,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
         }
@@ -1818,7 +1818,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.loggerDefinitionId, key: "LoggerDefinitionId")
         }
@@ -1840,7 +1840,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceDefinitionId, key: "ResourceDefinitionId")
         }
@@ -1862,7 +1862,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.subscriptionDefinitionId, key: "SubscriptionDefinitionId")
         }
@@ -1954,7 +1954,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
         }
@@ -2189,7 +2189,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
         }
@@ -2225,7 +2225,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bulkDeploymentId, key: "BulkDeploymentId")
         }
@@ -2277,7 +2277,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingName, key: "ThingName")
         }
@@ -2313,7 +2313,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectorDefinitionId, key: "ConnectorDefinitionId")
         }
@@ -2379,7 +2379,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectorDefinitionId, key: "ConnectorDefinitionId")
             request.encodePath(self.connectorDefinitionVersionId, key: "ConnectorDefinitionVersionId")
@@ -2433,7 +2433,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreDefinitionId, key: "CoreDefinitionId")
         }
@@ -2496,7 +2496,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreDefinitionId, key: "CoreDefinitionId")
             request.encodePath(self.coreDefinitionVersionId, key: "CoreDefinitionVersionId")
@@ -2552,7 +2552,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deploymentId, key: "DeploymentId")
             request.encodePath(self.groupId, key: "GroupId")
@@ -2601,7 +2601,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deviceDefinitionId, key: "DeviceDefinitionId")
         }
@@ -2667,7 +2667,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deviceDefinitionId, key: "DeviceDefinitionId")
             request.encodePath(self.deviceDefinitionVersionId, key: "DeviceDefinitionVersionId")
@@ -2721,7 +2721,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionDefinitionId, key: "FunctionDefinitionId")
         }
@@ -2787,7 +2787,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionDefinitionId, key: "FunctionDefinitionId")
             request.encodePath(self.functionDefinitionVersionId, key: "FunctionDefinitionVersionId")
@@ -2844,7 +2844,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.certificateAuthorityId, key: "CertificateAuthorityId")
             request.encodePath(self.groupId, key: "GroupId")
@@ -2885,7 +2885,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
         }
@@ -2925,7 +2925,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
         }
@@ -2988,7 +2988,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
             request.encodePath(self.groupVersionId, key: "GroupVersionId")
@@ -3037,7 +3037,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.loggerDefinitionId, key: "LoggerDefinitionId")
         }
@@ -3103,7 +3103,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.loggerDefinitionId, key: "LoggerDefinitionId")
             request.encodePath(self.loggerDefinitionVersionId, key: "LoggerDefinitionVersionId")
@@ -3153,7 +3153,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceDefinitionId, key: "ResourceDefinitionId")
         }
@@ -3216,7 +3216,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceDefinitionId, key: "ResourceDefinitionId")
             request.encodePath(self.resourceDefinitionVersionId, key: "ResourceDefinitionVersionId")
@@ -3283,7 +3283,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.subscriptionDefinitionId, key: "SubscriptionDefinitionId")
         }
@@ -3349,7 +3349,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodePath(self.subscriptionDefinitionId, key: "SubscriptionDefinitionId")
@@ -3403,7 +3403,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingName, key: "ThingName")
         }
@@ -3567,7 +3567,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bulkDeploymentId, key: "BulkDeploymentId")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -3608,7 +3608,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -3651,7 +3651,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectorDefinitionId, key: "ConnectorDefinitionId")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -3692,7 +3692,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -3735,7 +3735,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreDefinitionId, key: "CoreDefinitionId")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -3776,7 +3776,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -3819,7 +3819,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -3863,7 +3863,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deviceDefinitionId, key: "DeviceDefinitionId")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -3904,7 +3904,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -3947,7 +3947,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionDefinitionId, key: "FunctionDefinitionId")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -3988,7 +3988,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4025,7 +4025,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
         }
@@ -4063,7 +4063,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -4104,7 +4104,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4147,7 +4147,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.loggerDefinitionId, key: "LoggerDefinitionId")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -4188,7 +4188,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4231,7 +4231,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4272,7 +4272,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4315,7 +4315,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4356,7 +4356,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4393,7 +4393,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
         }
@@ -4514,7 +4514,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.force, forKey: .force)
@@ -4739,7 +4739,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.amznClientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.executionRoleArn, forKey: .executionRoleArn)
@@ -4782,7 +4782,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.bulkDeploymentId, key: "BulkDeploymentId")
         }
@@ -4846,7 +4846,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             try container.encodeIfPresent(self.tags, forKey: .tags)
@@ -4902,7 +4902,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -4924,7 +4924,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.connectivityInfo, forKey: .connectivityInfo)
             request.encodePath(self.thingName, key: "ThingName")
@@ -4966,7 +4966,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectorDefinitionId, key: "ConnectorDefinitionId")
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -4994,7 +4994,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.coreDefinitionId, key: "CoreDefinitionId")
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -5022,7 +5022,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.deviceDefinitionId, key: "DeviceDefinitionId")
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -5050,7 +5050,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.functionDefinitionId, key: "FunctionDefinitionId")
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -5078,7 +5078,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.certificateExpiryInMilliseconds, forKey: .certificateExpiryInMilliseconds)
             request.encodePath(self.groupId, key: "GroupId")
@@ -5124,7 +5124,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupId, key: "GroupId")
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -5152,7 +5152,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.loggerDefinitionId, key: "LoggerDefinitionId")
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -5180,7 +5180,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.name, forKey: .name)
             request.encodePath(self.resourceDefinitionId, key: "ResourceDefinitionId")
@@ -5208,7 +5208,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.name, forKey: .name)
             request.encodePath(self.subscriptionDefinitionId, key: "SubscriptionDefinitionId")
@@ -5236,7 +5236,7 @@ extension Greengrass {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.telemetryConfiguration, forKey: .telemetryConfiguration)
             request.encodePath(self.thingName, key: "ThingName")

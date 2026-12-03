@@ -100,7 +100,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "ResourceGroupsTaggingAPI_20170126",
+            serviceShapeName: "ResourceGroupsTaggingAPI_20170126",
             serviceName: "ResourceGroupsTaggingAPI",
             serviceIdentifier: "tagging",
             serviceProtocol: .json(version: "1.1"),

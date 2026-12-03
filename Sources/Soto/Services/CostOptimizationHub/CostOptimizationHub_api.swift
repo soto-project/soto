@@ -106,7 +106,7 @@ public struct CostOptimizationHub: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CostOptimizationHubService",
+            serviceShapeName: "CostOptimizationHubService",
             serviceName: "CostOptimizationHub",
             serviceIdentifier: "cost-optimization-hub",
             serviceProtocol: .json(version: "1.0"),

@@ -100,7 +100,7 @@ public struct Personalize: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonPersonalize",
+            serviceShapeName: "AmazonPersonalize",
             serviceName: "Personalize",
             serviceIdentifier: "personalize",
             serviceProtocol: .json(version: "1.1"),
