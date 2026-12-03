@@ -73,7 +73,7 @@ public struct FreeTier: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "FreeTier"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

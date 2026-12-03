@@ -73,7 +73,7 @@ public struct ConnectHealth: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ConnectHealth"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

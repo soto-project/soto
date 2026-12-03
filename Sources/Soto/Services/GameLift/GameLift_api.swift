@@ -73,7 +73,7 @@ public struct GameLift: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "GameLift"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

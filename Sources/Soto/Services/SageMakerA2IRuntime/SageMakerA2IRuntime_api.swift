@@ -73,7 +73,7 @@ public struct SageMakerA2IRuntime: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SageMaker A2I Runtime"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

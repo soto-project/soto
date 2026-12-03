@@ -73,7 +73,7 @@ public struct InspectorScan: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Inspector Scan"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

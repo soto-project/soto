@@ -73,7 +73,7 @@ public struct RTBFabric: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "RTBFabric"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

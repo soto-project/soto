@@ -73,7 +73,7 @@ public struct Tnb: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "tnb"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -79,7 +79,7 @@ public struct Imagebuilder: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "imagebuilder"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

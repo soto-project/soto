@@ -73,7 +73,7 @@ public struct WorkSpacesThinClient: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "WorkSpaces Thin Client"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

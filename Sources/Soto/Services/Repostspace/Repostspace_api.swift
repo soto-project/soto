@@ -73,7 +73,7 @@ public struct Repostspace: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "repostspace"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

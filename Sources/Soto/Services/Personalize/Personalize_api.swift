@@ -73,7 +73,7 @@ public struct Personalize: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Personalize"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct Pricing: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Pricing"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

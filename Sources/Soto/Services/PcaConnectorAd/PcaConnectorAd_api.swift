@@ -73,7 +73,7 @@ public struct PcaConnectorAd: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Pca Connector Ad"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

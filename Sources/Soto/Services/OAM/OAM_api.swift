@@ -73,7 +73,7 @@ public struct OAM: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "OAM"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

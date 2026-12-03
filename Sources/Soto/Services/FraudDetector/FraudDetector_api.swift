@@ -73,7 +73,7 @@ public struct FraudDetector: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "FraudDetector"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

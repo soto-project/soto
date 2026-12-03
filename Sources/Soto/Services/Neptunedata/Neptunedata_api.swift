@@ -74,7 +74,7 @@ public struct Neptunedata: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "neptunedata"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

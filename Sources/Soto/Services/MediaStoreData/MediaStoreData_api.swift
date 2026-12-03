@@ -73,7 +73,7 @@ public struct MediaStoreData: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MediaStore Data"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

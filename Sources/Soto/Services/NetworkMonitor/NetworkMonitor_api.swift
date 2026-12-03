@@ -73,7 +73,7 @@ public struct NetworkMonitor: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "NetworkMonitor"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

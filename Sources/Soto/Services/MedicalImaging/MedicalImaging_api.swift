@@ -73,7 +73,7 @@ public struct MedicalImaging: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Medical Imaging"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

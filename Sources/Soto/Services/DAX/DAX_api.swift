@@ -73,7 +73,7 @@ public struct DAX: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "DAX"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

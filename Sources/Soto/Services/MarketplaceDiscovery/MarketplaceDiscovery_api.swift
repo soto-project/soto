@@ -73,7 +73,7 @@ public struct MarketplaceDiscovery: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Marketplace Discovery"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct BedrockDataAutomation: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Bedrock Data Automation"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

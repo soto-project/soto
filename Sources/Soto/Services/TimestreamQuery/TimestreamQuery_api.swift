@@ -76,7 +76,7 @@ public struct TimestreamQuery: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Timestream Query"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

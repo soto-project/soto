@@ -73,7 +73,7 @@ public struct Backup: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Backup"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

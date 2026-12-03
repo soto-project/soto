@@ -73,7 +73,7 @@ public struct MediaTailor: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MediaTailor"),
-                    .standard(
+                    StandardEndpointProvider(
                         partitionSpecialCases: [
                             .aws: [
                                 .init(endpoint: .init("https://mediatailor.{region}.{dualStackDnsSuffix}"), dualStack: true),

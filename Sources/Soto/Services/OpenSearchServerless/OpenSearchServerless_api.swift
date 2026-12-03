@@ -73,7 +73,7 @@ public struct OpenSearchServerless: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "OpenSearchServerless"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

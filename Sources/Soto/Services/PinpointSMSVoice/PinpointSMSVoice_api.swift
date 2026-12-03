@@ -73,7 +73,7 @@ public struct PinpointSMSVoice: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Pinpoint SMS Voice"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

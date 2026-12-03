@@ -73,7 +73,7 @@ public struct LookoutEquipment: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "LookoutEquipment"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

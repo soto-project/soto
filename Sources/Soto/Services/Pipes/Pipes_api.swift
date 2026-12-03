@@ -73,7 +73,7 @@ public struct Pipes: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Pipes"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

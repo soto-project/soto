@@ -73,7 +73,7 @@ public struct Lightsail: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Lightsail"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

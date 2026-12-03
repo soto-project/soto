@@ -73,7 +73,7 @@ public struct IoTThingsGraph: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "IoTThingsGraph"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

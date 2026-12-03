@@ -73,7 +73,7 @@ public struct MediaPackageVod: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MediaPackage Vod"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

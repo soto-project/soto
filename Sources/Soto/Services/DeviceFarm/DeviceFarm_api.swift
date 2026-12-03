@@ -73,7 +73,7 @@ public struct DeviceFarm: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Device Farm"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

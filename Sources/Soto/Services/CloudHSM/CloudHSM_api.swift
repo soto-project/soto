@@ -73,7 +73,7 @@ public struct CloudHSM: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CloudHSM"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

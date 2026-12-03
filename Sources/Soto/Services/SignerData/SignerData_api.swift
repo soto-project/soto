@@ -73,7 +73,7 @@ public struct SignerData: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Signer Data"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

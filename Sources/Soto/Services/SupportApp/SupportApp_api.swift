@@ -73,7 +73,7 @@ public struct SupportApp: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Support App"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

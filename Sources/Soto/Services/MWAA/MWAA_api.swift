@@ -73,7 +73,7 @@ public struct MWAA: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MWAA"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

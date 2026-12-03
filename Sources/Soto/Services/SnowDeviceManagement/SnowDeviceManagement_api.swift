@@ -73,7 +73,7 @@ public struct SnowDeviceManagement: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Snow Device Management"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

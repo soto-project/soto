@@ -78,7 +78,7 @@ public struct CloudTrailData: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CloudTrail Data"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

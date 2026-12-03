@@ -73,7 +73,7 @@ public struct NeptuneGraph: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Neptune Graph"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

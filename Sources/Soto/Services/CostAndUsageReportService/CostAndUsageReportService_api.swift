@@ -73,7 +73,7 @@ public struct CostAndUsageReportService: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Cost and Usage Report Service"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

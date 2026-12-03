@@ -73,7 +73,7 @@ public struct PCS: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "PCS"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

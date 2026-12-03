@@ -73,7 +73,7 @@ public struct ARCRegionSwitch: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ARC Region switch"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

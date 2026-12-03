@@ -73,7 +73,7 @@ public struct MediaPackage: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MediaPackage"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

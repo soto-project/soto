@@ -73,7 +73,7 @@ public struct GameLiftStreams: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "GameLiftStreams"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

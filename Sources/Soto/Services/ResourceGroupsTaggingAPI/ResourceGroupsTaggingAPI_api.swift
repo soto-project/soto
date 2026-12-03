@@ -73,7 +73,7 @@ public struct ResourceGroupsTaggingAPI: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Resource Groups Tagging API"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

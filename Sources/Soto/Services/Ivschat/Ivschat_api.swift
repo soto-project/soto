@@ -73,7 +73,7 @@ public struct Ivschat: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ivschat"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

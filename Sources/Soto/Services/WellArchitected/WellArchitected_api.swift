@@ -73,7 +73,7 @@ public struct WellArchitected: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "WellArchitected"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

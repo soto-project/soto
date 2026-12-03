@@ -74,15 +74,15 @@ public struct SagemakerJobRuntime: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SagemakerJobRuntime"),
-                    DualStackOnlyEndpointProvider(.standard(
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider(
                         partitionSpecialCases: [
+                            .aws: [
+                                .init(endpoint: .init("https://job-runtime.sagemaker.{region}.{dualStackDnsSuffix}"), dualStack: true),
+                            ],
                             .awscn: [
                                 .init(endpoint: .init("https://job-runtime.sagemaker.{region}.{dualStackDnsSuffix}"), dualStack: true),
                             ],
                             .awsusgov: [
-                                .init(endpoint: .init("https://job-runtime.sagemaker.{region}.{dualStackDnsSuffix}"), dualStack: true),
-                            ],
-                            .aws: [
                                 .init(endpoint: .init("https://job-runtime.sagemaker.{region}.{dualStackDnsSuffix}"), dualStack: true),
                             ],
                         ]

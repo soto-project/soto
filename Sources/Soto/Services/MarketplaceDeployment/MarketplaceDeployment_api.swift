@@ -73,7 +73,7 @@ public struct MarketplaceDeployment: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Marketplace Deployment"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct QuickSight: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "QuickSight"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct OSIS: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "OSIS"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

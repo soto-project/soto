@@ -73,7 +73,7 @@ public struct NetworkFlowMonitor: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "NetworkFlowMonitor"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

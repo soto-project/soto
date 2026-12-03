@@ -73,7 +73,7 @@ public struct ManagedBlockchainQuery: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ManagedBlockchain Query"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

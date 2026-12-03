@@ -74,7 +74,7 @@ public struct MachineLearning: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Machine Learning"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct PricingPlanManager: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Pricing Plan Manager"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct BedrockAgentCore: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Bedrock AgentCore"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

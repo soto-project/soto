@@ -73,7 +73,7 @@ public struct ApplicationCostProfiler: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ApplicationCostProfiler"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

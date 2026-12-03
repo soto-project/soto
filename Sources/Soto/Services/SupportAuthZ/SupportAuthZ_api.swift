@@ -73,7 +73,7 @@ public struct SupportAuthZ: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SupportAuthZ"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

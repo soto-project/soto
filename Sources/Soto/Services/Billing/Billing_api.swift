@@ -73,7 +73,7 @@ public struct Billing: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Billing"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

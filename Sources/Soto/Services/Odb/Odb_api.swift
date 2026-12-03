@@ -73,7 +73,7 @@ public struct Odb: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "odb"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

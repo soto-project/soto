@@ -73,7 +73,7 @@ public struct RedshiftData: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Redshift Data"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

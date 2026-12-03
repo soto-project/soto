@@ -73,7 +73,7 @@ public struct SagemakerEdge: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Sagemaker Edge"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

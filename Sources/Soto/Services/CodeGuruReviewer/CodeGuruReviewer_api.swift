@@ -73,7 +73,7 @@ public struct CodeGuruReviewer: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CodeGuru Reviewer"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct CleanRoomsML: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CleanRoomsML"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

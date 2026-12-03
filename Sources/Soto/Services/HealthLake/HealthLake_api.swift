@@ -73,7 +73,7 @@ public struct HealthLake: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "HealthLake"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

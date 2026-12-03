@@ -73,7 +73,7 @@ public struct BackupGateway: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Backup Gateway"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

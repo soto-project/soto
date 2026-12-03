@@ -73,7 +73,7 @@ public struct IAMToolbox: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "IAM Toolbox"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

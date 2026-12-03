@@ -73,7 +73,7 @@ public struct DirectoryServiceData: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Directory Service Data"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

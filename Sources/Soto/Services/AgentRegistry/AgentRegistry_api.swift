@@ -73,7 +73,7 @@ public struct AgentRegistry: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Agent Registry"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct EntityResolution: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "EntityResolution"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

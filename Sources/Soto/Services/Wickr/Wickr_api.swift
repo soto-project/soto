@@ -73,7 +73,7 @@ public struct Wickr: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Wickr"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

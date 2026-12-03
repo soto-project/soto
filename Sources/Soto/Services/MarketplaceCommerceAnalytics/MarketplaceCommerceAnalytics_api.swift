@@ -73,7 +73,7 @@ public struct MarketplaceCommerceAnalytics: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Marketplace Commerce Analytics"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

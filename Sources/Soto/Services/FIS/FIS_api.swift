@@ -73,7 +73,7 @@ public struct FIS: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "fis"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

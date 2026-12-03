@@ -73,7 +73,7 @@ public struct SupplyChain: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SupplyChain"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

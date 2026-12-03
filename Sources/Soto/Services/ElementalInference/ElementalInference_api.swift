@@ -73,7 +73,7 @@ public struct ElementalInference: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ElementalInference"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

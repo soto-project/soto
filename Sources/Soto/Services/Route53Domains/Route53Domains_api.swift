@@ -74,7 +74,7 @@ public struct Route53Domains: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Route 53 Domains"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct SageMakerFeatureStoreRuntime: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SageMaker FeatureStore Runtime"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

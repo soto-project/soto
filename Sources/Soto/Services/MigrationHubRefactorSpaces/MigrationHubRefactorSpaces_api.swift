@@ -73,7 +73,7 @@ public struct MigrationHubRefactorSpaces: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Migration Hub Refactor Spaces"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

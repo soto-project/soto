@@ -73,7 +73,7 @@ public struct SSMGuiConnect: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SSM GuiConnect"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct CodeArtifact: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "codeartifact"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

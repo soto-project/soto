@@ -73,7 +73,7 @@ public struct Scheduler: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Scheduler"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

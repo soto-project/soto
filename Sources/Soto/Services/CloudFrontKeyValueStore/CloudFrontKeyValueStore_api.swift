@@ -73,7 +73,7 @@ public struct CloudFrontKeyValueStore: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CloudFront KeyValueStore"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

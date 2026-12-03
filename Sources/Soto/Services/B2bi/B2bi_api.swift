@@ -73,7 +73,7 @@ public struct B2bi: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "b2bi"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

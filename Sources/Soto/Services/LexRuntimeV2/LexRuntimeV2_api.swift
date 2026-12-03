@@ -73,7 +73,7 @@ public struct LexRuntimeV2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Lex Runtime V2"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct CodeGuruSecurity: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CodeGuru Security"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

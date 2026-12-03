@@ -73,7 +73,7 @@ public struct AppFabric: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "AppFabric"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct WorkMail: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "WorkMail"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

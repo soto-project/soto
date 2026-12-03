@@ -73,7 +73,7 @@ public struct TimestreamInfluxDB: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Timestream InfluxDB"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct ObservabilityAdmin: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ObservabilityAdmin"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

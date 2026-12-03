@@ -73,7 +73,7 @@ public struct PersonalizeEvents: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Personalize Events"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

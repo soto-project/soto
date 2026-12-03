@@ -73,7 +73,7 @@ public struct BackupSearch: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "BackupSearch"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

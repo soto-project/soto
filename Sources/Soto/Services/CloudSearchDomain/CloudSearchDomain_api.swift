@@ -74,7 +74,7 @@ public struct CloudSearchDomain: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CloudSearch Domain"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

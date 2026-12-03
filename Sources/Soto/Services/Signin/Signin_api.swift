@@ -74,7 +74,7 @@ public struct Signin: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Signin"),
-                    .standard(
+                    StandardEndpointProvider(
                         partitionSpecialCases: [
                             .aws: [
                                 .init(endpoint: .init("https://{region}.signin.aws.amazon.com")),

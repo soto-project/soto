@@ -73,7 +73,7 @@ public struct Schemas: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "schemas"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

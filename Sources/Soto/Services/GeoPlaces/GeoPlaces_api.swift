@@ -73,7 +73,7 @@ public struct GeoPlaces: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Geo Places"),
-                    .standard(
+                    StandardEndpointProvider(
                         partitionSpecialCases: [
                             .awsusgov: [
                                 .init(endpoint: .init("https://places.geo.{region}.{dnsSuffix}")),

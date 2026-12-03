@@ -73,7 +73,7 @@ public struct MigrationHub: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Migration Hub"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct AmplifyBackend: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "AmplifyBackend"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

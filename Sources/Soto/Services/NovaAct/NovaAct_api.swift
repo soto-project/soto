@@ -73,7 +73,7 @@ public struct NovaAct: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Nova Act"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

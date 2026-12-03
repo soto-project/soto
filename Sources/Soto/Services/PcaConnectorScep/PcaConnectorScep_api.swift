@@ -73,7 +73,7 @@ public struct PcaConnectorScep: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Pca Connector Scep"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

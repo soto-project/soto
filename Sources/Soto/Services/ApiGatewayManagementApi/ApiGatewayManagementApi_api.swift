@@ -73,7 +73,7 @@ public struct ApiGatewayManagementApi: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ApiGatewayManagementApi"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

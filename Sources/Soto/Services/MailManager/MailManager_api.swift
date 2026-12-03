@@ -74,7 +74,7 @@ public struct MailManager: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MailManager"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

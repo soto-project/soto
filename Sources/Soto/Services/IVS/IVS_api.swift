@@ -73,7 +73,7 @@ public struct IVS: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ivs"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

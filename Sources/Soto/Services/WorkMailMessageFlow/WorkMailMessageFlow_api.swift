@@ -73,7 +73,7 @@ public struct WorkMailMessageFlow: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "WorkMailMessageFlow"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

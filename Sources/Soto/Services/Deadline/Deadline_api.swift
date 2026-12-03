@@ -73,7 +73,7 @@ public struct Deadline: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "deadline"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

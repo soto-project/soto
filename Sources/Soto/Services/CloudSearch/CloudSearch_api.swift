@@ -73,7 +73,7 @@ public struct CloudSearch: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CloudSearch"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

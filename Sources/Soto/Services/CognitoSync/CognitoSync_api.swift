@@ -73,7 +73,7 @@ public struct CognitoSync: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Cognito Sync"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

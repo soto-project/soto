@@ -73,7 +73,7 @@ public struct Route53RecoveryReadiness: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Route53 Recovery Readiness"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

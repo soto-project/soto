@@ -73,7 +73,7 @@ public struct Amplify: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Amplify"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

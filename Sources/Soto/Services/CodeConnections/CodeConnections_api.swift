@@ -73,7 +73,7 @@ public struct CodeConnections: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CodeConnections"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

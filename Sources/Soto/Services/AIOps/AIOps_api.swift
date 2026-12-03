@@ -73,7 +73,7 @@ public struct AIOps: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "AIOps"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

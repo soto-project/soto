@@ -73,7 +73,7 @@ public struct AppIntegrations: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "AppIntegrations"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

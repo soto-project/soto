@@ -71,7 +71,7 @@ public struct KafkaConnect: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "KafkaConnect"),
-                    .standard(
+                    StandardEndpointProvider(
                         partitionSpecialCases: [
                             .awsusgov: [
                                 .init(endpoint: .init("https://kafkaconnect.{region}.{dnsSuffix}"), dualStack: false, fips: true),

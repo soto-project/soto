@@ -73,7 +73,7 @@ public struct AccountAccess: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Account Access"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

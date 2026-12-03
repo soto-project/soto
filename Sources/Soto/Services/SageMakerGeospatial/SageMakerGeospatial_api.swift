@@ -73,7 +73,7 @@ public struct SageMakerGeospatial: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SageMaker Geospatial"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

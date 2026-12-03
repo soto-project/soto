@@ -73,7 +73,7 @@ public struct ComputeOptimizerAutomation: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Compute Optimizer Automation"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

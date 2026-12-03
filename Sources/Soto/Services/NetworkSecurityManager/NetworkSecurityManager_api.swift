@@ -73,7 +73,7 @@ public struct NetworkSecurityManager: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Network Security Manager"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

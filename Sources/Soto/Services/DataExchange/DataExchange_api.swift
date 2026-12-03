@@ -73,7 +73,7 @@ public struct DataExchange: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "DataExchange"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

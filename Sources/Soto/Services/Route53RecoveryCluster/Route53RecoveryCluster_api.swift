@@ -93,7 +93,7 @@ public struct Route53RecoveryCluster: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Route53 Recovery Cluster"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

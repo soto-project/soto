@@ -73,7 +73,7 @@ public struct SocialMessaging: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SocialMessaging"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

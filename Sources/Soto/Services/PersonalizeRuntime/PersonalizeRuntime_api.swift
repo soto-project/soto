@@ -71,7 +71,7 @@ public struct PersonalizeRuntime: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Personalize Runtime"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

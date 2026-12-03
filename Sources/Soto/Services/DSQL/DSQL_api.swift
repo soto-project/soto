@@ -73,7 +73,7 @@ public struct DSQL: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "DSQL"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

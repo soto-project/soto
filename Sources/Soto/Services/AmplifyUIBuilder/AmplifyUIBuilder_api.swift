@@ -73,7 +73,7 @@ public struct AmplifyUIBuilder: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "AmplifyUIBuilder"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

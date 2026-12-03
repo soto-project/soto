@@ -74,7 +74,7 @@ public struct DataPipeline: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Data Pipeline"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

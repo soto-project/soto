@@ -74,7 +74,7 @@ public struct SimpleDBv2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SimpleDBv2"),
-                    .standard(
+                    StandardEndpointProvider(
                         regionSpecialCases: [
                             .useast1: [
                                 .init(endpoint: .init("https://sdb.amazonaws.com")),

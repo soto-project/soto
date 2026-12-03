@@ -73,7 +73,7 @@ public struct Finspace: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "finspace"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

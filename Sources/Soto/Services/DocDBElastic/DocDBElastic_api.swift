@@ -73,7 +73,7 @@ public struct DocDBElastic: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "DocDB Elastic"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

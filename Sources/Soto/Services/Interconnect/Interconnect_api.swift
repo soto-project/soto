@@ -73,7 +73,7 @@ public struct Interconnect: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Interconnect"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

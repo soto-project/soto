@@ -73,7 +73,7 @@ public struct PaymentCryptography: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Payment Cryptography"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

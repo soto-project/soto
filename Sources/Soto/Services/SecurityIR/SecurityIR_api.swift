@@ -73,7 +73,7 @@ public struct SecurityIR: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Security IR"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

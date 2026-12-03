@@ -73,7 +73,7 @@ public struct S3Tables: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "S3Tables"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

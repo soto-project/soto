@@ -73,7 +73,7 @@ public struct ControlCatalog: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ControlCatalog"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct ConnectContactLens: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Connect Contact Lens"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

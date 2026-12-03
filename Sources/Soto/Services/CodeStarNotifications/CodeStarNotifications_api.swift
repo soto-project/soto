@@ -73,7 +73,7 @@ public struct CodeStarNotifications: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "codestar notifications"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

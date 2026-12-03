@@ -73,7 +73,7 @@ public struct EC2InstanceConnect: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "EC2 Instance Connect"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

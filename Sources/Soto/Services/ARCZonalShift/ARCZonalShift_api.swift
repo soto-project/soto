@@ -73,7 +73,7 @@ public struct ARCZonalShift: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "ARC Zonal Shift"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

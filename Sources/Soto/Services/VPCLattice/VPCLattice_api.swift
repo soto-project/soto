@@ -73,7 +73,7 @@ public struct VPCLattice: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "VPC Lattice"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,7 +73,7 @@ public struct ApplicationDiscoveryService: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Application Discovery Service"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

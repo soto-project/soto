@@ -73,7 +73,7 @@ public struct RUM: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "RUM"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

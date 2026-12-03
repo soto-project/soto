@@ -73,7 +73,7 @@ public struct Chatbot: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "chatbot"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,15 +73,15 @@ public struct SageMakerRuntimeHTTP2: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "SageMaker Runtime HTTP2"),
-                    .standard(
+                    StandardEndpointProvider(
                         partitionSpecialCases: [
-                            .awseusc: [
+                            .awsisob: [
                                 .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
                                 .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
                                 .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
                                 .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
                             ],
-                            .aws: [
+                            .awsisof: [
                                 .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
                                 .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
                                 .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
@@ -93,13 +93,7 @@ public struct SageMakerRuntimeHTTP2: AWSService {
                                 .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
                                 .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
                             ],
-                            .awsusgov: [
-                                .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
-                                .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
-                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
-                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
-                            ],
-                            .awsisob: [
+                            .aws: [
                                 .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
                                 .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
                                 .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
@@ -111,7 +105,13 @@ public struct SageMakerRuntimeHTTP2: AWSService {
                                 .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
                                 .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
                             ],
-                            .awsisof: [
+                            .awseusc: [
+                                .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
+                                .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),
+                                .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: true),
+                            ],
+                            .awsusgov: [
                                 .init(endpoint: .init("https://{service}.{region}.{dnsSuffix}:8443"), dualStack: false, fips: false),
                                 .init(endpoint: .init("https://{service}.{region}.{dualStackDnsSuffix}:8443"), dualStack: true, fips: false),
                                 .init(endpoint: .init("https://runtime-fips.sagemaker.{region}.{dnsSuffix}:8443"), dualStack: false, fips: true),

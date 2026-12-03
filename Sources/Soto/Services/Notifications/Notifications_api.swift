@@ -73,7 +73,7 @@ public struct Notifications: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Notifications"),
-                    DualStackOnlyEndpointProvider(.standard())
+                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
                 ),
                 middleware: middleware,
                 timeout: timeout,

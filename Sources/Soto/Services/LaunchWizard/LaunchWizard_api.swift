@@ -73,7 +73,7 @@ public struct LaunchWizard: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Launch Wizard"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

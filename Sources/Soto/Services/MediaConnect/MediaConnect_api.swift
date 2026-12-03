@@ -73,7 +73,7 @@ public struct MediaConnect: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "MediaConnect"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

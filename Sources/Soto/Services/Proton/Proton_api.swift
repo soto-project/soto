@@ -73,7 +73,7 @@ public struct Proton: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Proton"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,

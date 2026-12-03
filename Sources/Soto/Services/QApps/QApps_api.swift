@@ -73,7 +73,7 @@ public struct QApps: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "QApps"),
-                    .standard()
+                    StandardEndpointProvider()
                 ),
                 middleware: middleware,
                 timeout: timeout,
