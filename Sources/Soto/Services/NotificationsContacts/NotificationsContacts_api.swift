@@ -73,14 +73,7 @@ public struct NotificationsContacts: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "NotificationsContacts"),
-                    DualStackOnlyEndpointProvider(ClassicEndpointProvider(
-                        serviceEndpoints: [
-                            "aws-global": "notifications-contacts.us-east-1.api.aws",
-                        ],
-                        partitionEndpoints: [
-                            .aws: (endpoint: "aws-global", region: .useast1),
-                        ],
-                    ),)
+                    DualStackOnlyEndpointProvider(StandardPartitionEndpointProvider(endpointPatternType: .serviceRegionDNSSuffix))
                 ),
                 middleware: middleware,
                 timeout: timeout,
