@@ -205,7 +205,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -392,7 +392,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -467,7 +467,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -565,7 +565,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -713,7 +713,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -811,7 +811,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -1713,7 +1713,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -2127,7 +2127,7 @@ extension IVS {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -2222,7 +2222,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -2520,7 +2520,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -2584,7 +2584,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -2628,7 +2628,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -2984,7 +2984,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -3015,7 +3015,7 @@ extension IVS {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -3070,7 +3070,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")
@@ -3132,7 +3132,7 @@ extension IVS {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -3381,7 +3381,7 @@ extension IVS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessControlAllowOrigin = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Allow-Origin")
             self.accessControlExposeHeaders = try response.decodeHeaderIfPresent(String.self, key: "Access-Control-Expose-Headers")

@@ -100,7 +100,7 @@ public struct GameLift: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "GameLift",
+            serviceShapeName: "GameLift",
             serviceName: "GameLift",
             serviceIdentifier: "gamelift",
             serviceProtocol: .json(version: "1.1"),

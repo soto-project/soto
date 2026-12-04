@@ -147,7 +147,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -294,7 +294,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.instanceIds, forKey: .instanceIds)
             request.encodePath(self.managedDeviceId, key: "managedDeviceId")
@@ -334,7 +334,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.managedDeviceId, key: "managedDeviceId")
         }
@@ -414,7 +414,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.managedDeviceId, key: "managedDeviceId")
             request.encodePath(self.taskId, key: "taskId")
@@ -474,7 +474,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskId, key: "taskId")
         }
@@ -745,7 +745,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.managedDeviceId, key: "managedDeviceId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -800,7 +800,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.jobId, key: "jobId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -857,7 +857,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -906,7 +906,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -944,7 +944,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -1097,7 +1097,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -1151,7 +1151,7 @@ extension SnowDeviceManagement {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")

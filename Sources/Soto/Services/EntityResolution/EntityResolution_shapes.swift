@@ -248,7 +248,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.action, forKey: .action)
             request.encodePath(self.arn, key: "arn")
@@ -325,7 +325,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.inputSource, key: "inputSource")
             request.encodeHeader(self.uniqueIds, key: "uniqueIds")
@@ -806,7 +806,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workflowName, key: "workflowName")
         }
@@ -844,7 +844,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.idNamespaceName, key: "idNamespaceName")
         }
@@ -882,7 +882,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workflowName, key: "workflowName")
         }
@@ -923,7 +923,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.arn, key: "arn")
             request.encodePath(self.statementId, key: "statementId")
@@ -971,7 +971,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.schemaName, key: "schemaName")
         }
@@ -1101,7 +1101,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.processingType, forKey: .processingType)
             try container.encode(self.records, forKey: .records)
@@ -1154,7 +1154,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "jobId")
             request.encodePath(self.workflowName, key: "workflowName")
@@ -1219,7 +1219,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workflowName, key: "workflowName")
         }
@@ -1297,7 +1297,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.idNamespaceName, key: "idNamespaceName")
         }
@@ -1375,7 +1375,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.applyNormalization, forKey: .applyNormalization)
             try container.encode(self.record, forKey: .record)
@@ -1425,7 +1425,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "jobId")
             request.encodePath(self.workflowName, key: "workflowName")
@@ -1489,7 +1489,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workflowName, key: "workflowName")
         }
@@ -1567,7 +1567,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.arn, key: "arn")
         }
@@ -1614,7 +1614,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.providerName, key: "providerName")
             request.encodePath(self.providerServiceName, key: "providerServiceName")
@@ -1704,7 +1704,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.schemaName, key: "schemaName")
         }
@@ -2276,7 +2276,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -2324,7 +2324,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -2370,7 +2370,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -2419,7 +2419,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -2469,7 +2469,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -2518,7 +2518,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -2568,7 +2568,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -2611,7 +2611,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -3025,7 +3025,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.arn, key: "arn")
             try container.encode(self.policy, forKey: .policy)
@@ -3313,7 +3313,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.jobType, forKey: .jobType)
             try container.encodeIfPresent(self.outputSourceConfig, forKey: .outputSourceConfig)
@@ -3367,7 +3367,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workflowName, key: "workflowName")
         }
@@ -3408,7 +3408,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -3446,7 +3446,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -3496,7 +3496,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encode(self.idMappingTechniques, forKey: .idMappingTechniques)
@@ -3601,7 +3601,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.idMappingWorkflowProperties, forKey: .idMappingWorkflowProperties)
@@ -3711,7 +3711,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.incrementalRunConfig, forKey: .incrementalRunConfig)
@@ -3804,7 +3804,7 @@ extension EntityResolution {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encode(self.mappedInputFields, forKey: .mappedInputFields)

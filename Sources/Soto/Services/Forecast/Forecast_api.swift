@@ -108,7 +108,7 @@ public struct Forecast: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonForecast",
+            serviceShapeName: "AmazonForecast",
             serviceName: "Forecast",
             serviceIdentifier: "forecast",
             serviceProtocol: .json(version: "1.1"),

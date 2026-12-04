@@ -113,7 +113,7 @@ public struct Transfer: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "TransferService",
+            serviceShapeName: "TransferService",
             serviceName: "Transfer",
             serviceIdentifier: "transfer",
             serviceProtocol: .json(version: "1.1"),

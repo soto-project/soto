@@ -159,7 +159,7 @@ public struct Athena: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonAthena",
+            serviceShapeName: "AmazonAthena",
             serviceName: "Athena",
             serviceIdentifier: "athena",
             serviceProtocol: .json(version: "1.1"),

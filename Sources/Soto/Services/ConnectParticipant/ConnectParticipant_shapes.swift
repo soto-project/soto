@@ -212,7 +212,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.connectionToken, key: "X-Amz-Bearer")
             try container.encode(self.sessionId, forKey: .sessionId)
@@ -250,7 +250,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attachmentIds, forKey: .attachmentIds)
             try container.encode(self.clientToken, forKey: .clientToken)
@@ -314,7 +314,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.connectParticipant, forKey: .connectParticipant)
             request.encodeHeader(self.participantToken, key: "X-Amz-Bearer")
@@ -368,7 +368,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.connectionToken, key: "X-Amz-Bearer")
             request.encodePath(self.viewToken, key: "ViewToken")
@@ -411,7 +411,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeHeader(self.connectionToken, key: "X-Amz-Bearer")
@@ -448,7 +448,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attachmentId, forKey: .attachmentId)
             request.encodeHeader(self.connectionToken, key: "X-Amz-Bearer")
@@ -509,7 +509,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.connectionToken, key: "X-Amz-Bearer")
             try container.encode(self.redirectUri, forKey: .redirectUri)
@@ -573,7 +573,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.connectionToken, key: "X-Amz-Bearer")
             try container.encodeIfPresent(self.contactId, forKey: .contactId)
@@ -795,7 +795,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeHeader(self.connectionToken, key: "X-Amz-Bearer")
@@ -857,7 +857,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeHeader(self.connectionToken, key: "X-Amz-Bearer")
@@ -926,7 +926,7 @@ extension ConnectParticipant {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attachmentName, forKey: .attachmentName)
             try container.encode(self.attachmentSizeInBytes, forKey: .attachmentSizeInBytes)

@@ -100,7 +100,7 @@ public struct TimestreamInfluxDB: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonTimestreamInfluxDB",
+            serviceShapeName: "AmazonTimestreamInfluxDB",
             serviceName: "TimestreamInfluxDB",
             serviceIdentifier: "timestream-influxdb",
             serviceProtocol: .json(version: "1.0"),

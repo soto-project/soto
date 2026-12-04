@@ -123,7 +123,7 @@ public struct EMR: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "ElasticMapReduce",
+            serviceShapeName: "ElasticMapReduce",
             serviceName: "EMR",
             serviceIdentifier: "elasticmapreduce",
             serviceProtocol: .json(version: "1.1"),

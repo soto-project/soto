@@ -610,7 +610,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.entries, forKey: .entries)
             request.encodePath(self.workspaceId, key: "workspaceId")
@@ -674,7 +674,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.metadataTransferJobId, key: "metadataTransferJobId")
         }
@@ -1177,7 +1177,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.componentTypeId, key: "componentTypeId")
             try container.encodeIfPresent(self.componentTypeName, forKey: .componentTypeName)
@@ -1309,7 +1309,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.components, forKey: .components)
             try container.encodeIfPresent(self.compositeComponents, forKey: .compositeComponents)
@@ -1490,7 +1490,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.capabilities, forKey: .capabilities)
             try container.encode(self.contentLocation, forKey: .contentLocation)
@@ -1583,7 +1583,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.syncRole, forKey: .syncRole)
             request.encodePath(self.syncSource, key: "syncSource")
@@ -1660,7 +1660,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.role, forKey: .role)
@@ -1861,7 +1861,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.componentTypeId, key: "componentTypeId")
             request.encodePath(self.workspaceId, key: "workspaceId")
@@ -1909,7 +1909,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.entityId, key: "entityId")
             request.encodeQuery(self.isRecursive, key: "isRecursive")
@@ -1955,7 +1955,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sceneId, key: "sceneId")
             request.encodePath(self.workspaceId, key: "workspaceId")
@@ -1990,7 +1990,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.syncSource, key: "syncSource")
             request.encodePath(self.workspaceId, key: "workspaceId")
@@ -2030,7 +2030,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workspaceId, key: "workspaceId")
         }
@@ -2443,7 +2443,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.componentTypeId, key: "componentTypeId")
             request.encodePath(self.workspaceId, key: "workspaceId")
@@ -2552,7 +2552,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.entityId, key: "entityId")
             request.encodePath(self.workspaceId, key: "workspaceId")
@@ -2642,7 +2642,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.metadataTransferJobId, key: "metadataTransferJobId")
         }
@@ -2800,7 +2800,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.componentName, forKey: .componentName)
             try container.encodeIfPresent(self.componentPath, forKey: .componentPath)
@@ -2930,7 +2930,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.componentName, forKey: .componentName)
             try container.encodeIfPresent(self.componentPath, forKey: .componentPath)
@@ -3025,7 +3025,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sceneId, key: "sceneId")
             request.encodePath(self.workspaceId, key: "workspaceId")
@@ -3110,7 +3110,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.syncSource, key: "syncSource")
             request.encodeQuery(self.workspaceId, key: "workspace")
@@ -3174,7 +3174,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workspaceId, key: "workspaceId")
         }
@@ -3354,7 +3354,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.filters, forKey: .filters)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -3430,7 +3430,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.componentPath, forKey: .componentPath)
             request.encodePath(self.entityId, key: "entityId")
@@ -3499,7 +3499,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.filters, forKey: .filters)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -3628,7 +3628,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.componentName, forKey: .componentName)
             try container.encodeIfPresent(self.componentPath, forKey: .componentPath)
@@ -3700,7 +3700,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
             try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
@@ -3757,7 +3757,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
             try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
@@ -3820,7 +3820,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.filters, forKey: .filters)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -4875,7 +4875,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceARN, key: "resourceARN")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -4937,7 +4937,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.componentTypeId, key: "componentTypeId")
             try container.encodeIfPresent(self.componentTypeName, forKey: .componentTypeName)
@@ -5059,7 +5059,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.componentUpdates, forKey: .componentUpdates)
             try container.encodeIfPresent(self.compositeComponentUpdates, forKey: .compositeComponentUpdates)
@@ -5195,7 +5195,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.capabilities, forKey: .capabilities)
             try container.encodeIfPresent(self.contentLocation, forKey: .contentLocation)
@@ -5272,7 +5272,7 @@ extension IoTTwinMaker {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.role, forKey: .role)

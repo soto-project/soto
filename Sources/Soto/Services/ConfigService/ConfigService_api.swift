@@ -132,7 +132,7 @@ public struct ConfigService: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "StarlingDoveService",
+            serviceShapeName: "StarlingDoveService",
             serviceName: "ConfigService",
             serviceIdentifier: "config",
             serviceProtocol: .json(version: "1.1"),

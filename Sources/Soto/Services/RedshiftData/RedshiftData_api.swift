@@ -100,7 +100,7 @@ public struct RedshiftData: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "RedshiftData",
+            serviceShapeName: "RedshiftData",
             serviceName: "RedshiftData",
             serviceIdentifier: "redshift-data",
             serviceProtocol: .json(version: "1.1"),

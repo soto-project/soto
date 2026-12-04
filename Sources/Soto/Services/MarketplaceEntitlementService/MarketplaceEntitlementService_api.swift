@@ -110,7 +110,7 @@ public struct MarketplaceEntitlementService: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSMPEntitlementService",
+            serviceShapeName: "AWSMPEntitlementService",
             serviceName: "MarketplaceEntitlementService",
             serviceIdentifier: "entitlement.marketplace",
             signingName: "aws-marketplace",

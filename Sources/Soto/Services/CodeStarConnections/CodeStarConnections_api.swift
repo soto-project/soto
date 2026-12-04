@@ -100,7 +100,7 @@ public struct CodeStarConnections: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CodeStar_connections_20191201",
+            serviceShapeName: "CodeStar_connections_20191201",
             serviceName: "CodeStarConnections",
             serviceIdentifier: "codestar-connections",
             serviceProtocol: .json(version: "1.0"),

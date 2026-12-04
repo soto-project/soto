@@ -112,7 +112,7 @@ public struct CodeCommit: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CodeCommit_20150413",
+            serviceShapeName: "CodeCommit_20150413",
             serviceName: "CodeCommit",
             serviceIdentifier: "codecommit",
             serviceProtocol: .json(version: "1.1"),

@@ -251,7 +251,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             try container.encode(self.channelFlowArn, forKey: .channelFlowArn)
@@ -362,7 +362,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -592,7 +592,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.callbackId, forKey: .callbackId)
             request.encodePath(self.channelArn, key: "ChannelArn")
@@ -1075,7 +1075,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -1205,7 +1205,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -1274,7 +1274,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             try container.encode(self.channelModeratorArn, forKey: .channelModeratorArn)
@@ -1362,7 +1362,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appInstanceArn, forKey: .appInstanceArn)
             try container.encodeIfPresent(self.channelId, forKey: .channelId)
@@ -1466,7 +1466,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -1498,7 +1498,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelFlowArn, key: "ChannelFlowArn")
         }
@@ -1531,7 +1531,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -1576,7 +1576,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -1618,7 +1618,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodePath(self.channelModeratorArn, key: "ChannelModeratorArn")
@@ -1653,7 +1653,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -1681,7 +1681,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceArn, key: "AppInstanceArn")
         }
@@ -1711,7 +1711,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -1757,7 +1757,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelFlowArn, key: "ChannelFlowArn")
         }
@@ -1801,7 +1801,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appInstanceUserArn, key: "app-instance-user-arn")
             request.encodePath(self.channelArn, key: "ChannelArn")
@@ -1856,7 +1856,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -1912,7 +1912,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appInstanceUserArn, key: "app-instance-user-arn")
             request.encodePath(self.channelArn, key: "ChannelArn")
@@ -1964,7 +1964,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodePath(self.channelModeratorArn, key: "ChannelModeratorArn")
@@ -2013,7 +2013,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2061,7 +2061,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodePath(self.channelFlowArn, key: "ChannelFlowArn")
@@ -2164,7 +2164,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2227,7 +2227,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2286,7 +2286,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2336,7 +2336,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.networkType, key: "network-type")
         }
@@ -2368,7 +2368,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceArn, key: "AppInstanceArn")
         }
@@ -2457,7 +2457,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2519,7 +2519,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appInstanceArn, key: "app-instance-arn")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -2576,7 +2576,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appInstanceUserArn, key: "app-instance-user-arn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2643,7 +2643,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2725,7 +2725,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2801,7 +2801,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2863,7 +2863,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.channelFlowArn, key: "channel-flow-arn")
             request.encodeQuery(self.maxResults, key: "max-results")
@@ -2920,7 +2920,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appInstanceUserArn, key: "app-instance-user-arn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -2984,7 +2984,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appInstanceArn, key: "app-instance-arn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -3046,7 +3046,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -3102,7 +3102,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceARN, key: "arn")
         }
@@ -3302,7 +3302,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -3361,7 +3361,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -3422,7 +3422,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appInstanceArn, key: "AppInstanceArn")
             try container.encode(self.streamingConfigurations, forKey: .streamingConfigurations)
@@ -3477,7 +3477,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -3559,7 +3559,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
             try container.encode(self.fields, forKey: .fields)
@@ -3680,7 +3680,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -3983,7 +3983,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelFlowArn, key: "ChannelFlowArn")
             try container.encode(self.name, forKey: .name)
@@ -4052,7 +4052,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -4131,7 +4131,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")
@@ -4185,7 +4185,7 @@ extension ChimeSDKMessaging {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelArn, key: "ChannelArn")
             request.encodeHeader(self.chimeBearer, key: "x-amz-chime-bearer")

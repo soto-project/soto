@@ -151,7 +151,7 @@ public struct CognitoIdentityProvider: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSCognitoIdentityProviderService",
+            serviceShapeName: "AWSCognitoIdentityProviderService",
             serviceName: "CognitoIdentityProvider",
             serviceIdentifier: "cognito-idp",
             serviceProtocol: .json(version: "1.1"),

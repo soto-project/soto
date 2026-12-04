@@ -186,7 +186,7 @@ public struct Snowball: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSIESnowballJobManagementService",
+            serviceShapeName: "AWSIESnowballJobManagementService",
             serviceName: "Snowball",
             serviceIdentifier: "snowball",
             serviceProtocol: .json(version: "1.1"),

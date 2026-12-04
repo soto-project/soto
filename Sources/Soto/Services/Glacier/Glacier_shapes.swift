@@ -157,7 +157,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.uploadId, key: "uploadId")
@@ -180,7 +180,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -205,7 +205,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             try container.encodeIfPresent(self.tags, forKey: .tags)
@@ -233,7 +233,7 @@ extension Glacier {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.archiveId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-archive-id")
             self.checksum = try response.decodeHeaderIfPresent(String.self, key: "x-amz-sha256-tree-hash")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -328,7 +328,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodeHeader(self.archiveSize, key: "x-amz-archive-size")
@@ -356,7 +356,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.lockId, key: "lockId")
@@ -379,7 +379,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -398,7 +398,7 @@ extension Glacier {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
         }
 
@@ -453,7 +453,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.archiveId, key: "archiveId")
@@ -476,7 +476,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -498,7 +498,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -520,7 +520,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -545,7 +545,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.jobId, key: "jobId")
@@ -568,7 +568,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -643,7 +643,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
         }
@@ -684,7 +684,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.jobId, key: "jobId")
@@ -724,7 +724,7 @@ extension Glacier {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.acceptRanges = try response.decodeHeaderIfPresent(String.self, key: "Accept-Ranges")
             self.archiveDescription = try response.decodeHeaderIfPresent(String.self, key: "x-amz-archive-description")
@@ -751,7 +751,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -790,7 +790,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -838,7 +838,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -1022,7 +1022,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.accountId, key: "accountId")
             try container.encode(self.jobParameters)
@@ -1048,7 +1048,7 @@ extension Glacier {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.jobId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-job-id")
             self.jobOutputPath = try response.decodeHeaderIfPresent(String.self, key: "x-amz-job-output-path")
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
@@ -1076,7 +1076,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodeHeader(self.archiveDescription, key: "x-amz-archive-description")
@@ -1100,7 +1100,7 @@ extension Glacier {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.location = try response.decodeHeaderIfPresent(String.self, key: "Location")
             self.uploadId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-multipart-upload-id")
         }
@@ -1124,7 +1124,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.accountId, key: "accountId")
             try container.encode(self.policy)
@@ -1144,7 +1144,7 @@ extension Glacier {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.lockId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lock-id")
         }
 
@@ -1348,7 +1348,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodeQuery(self.completed, key: "completed")
@@ -1398,7 +1398,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodeQuery(self.limit, key: "limit")
@@ -1449,7 +1449,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodeQuery(self.limit, key: "limit")
@@ -1509,7 +1509,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
         }
@@ -1544,7 +1544,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -1583,7 +1583,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             request.encodeQuery(self.limit, key: "limit")
@@ -1743,7 +1743,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
         }
@@ -1761,7 +1761,7 @@ extension Glacier {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.capacityId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-capacity-id")
         }
 
@@ -1784,7 +1784,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             try container.encodeIfPresent(self.tagKeys, forKey: .tagKeys)
@@ -1931,7 +1931,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accountId, key: "accountId")
             try container.encodeIfPresent(self.policy, forKey: .policy)
@@ -1958,7 +1958,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.accountId, key: "accountId")
             try container.encode(self.policy)
@@ -1984,7 +1984,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.accountId, key: "accountId")
             request.encodePath(self.vaultName, key: "vaultName")
@@ -2017,7 +2017,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.accountId, key: "accountId")
             request.encodeHeader(self.archiveDescription, key: "x-amz-archive-description")
@@ -2085,7 +2085,7 @@ extension Glacier {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodePath(self.accountId, key: "accountId")
             try container.encode(self.body)
@@ -2108,7 +2108,7 @@ extension Glacier {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.checksum = try response.decodeHeaderIfPresent(String.self, key: "x-amz-sha256-tree-hash")
         }
 

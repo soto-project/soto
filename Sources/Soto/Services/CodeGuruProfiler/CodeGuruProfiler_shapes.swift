@@ -166,7 +166,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.channels, forKey: .channels)
             request.encodePath(self.profilingGroupName, key: "profilingGroupName")
@@ -334,7 +334,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._endTime, key: "endTime")
             try container.encodeIfPresent(self.frameMetrics, forKey: .frameMetrics)
@@ -437,7 +437,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.fleetInstanceId, forKey: .fleetInstanceId)
             try container.encodeIfPresent(self.metadata, forKey: .metadata)
@@ -497,7 +497,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.agentOrchestrationConfig, forKey: .agentOrchestrationConfig)
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -550,7 +550,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.profilingGroupName, key: "profilingGroupName")
         }
@@ -578,7 +578,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.profilingGroupName, key: "profilingGroupName")
         }
@@ -696,7 +696,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.dailyReportsOnly, key: "dailyReportsOnly")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -742,7 +742,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.profilingGroupName, key: "profilingGroupName")
         }
@@ -780,7 +780,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.profilingGroupName, key: "profilingGroupName")
         }
@@ -839,7 +839,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.accept, key: "Accept")
             request.encodeQuery(self._endTime, key: "endTime")
@@ -879,7 +879,7 @@ extension CodeGuruProfiler {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.contentEncoding = try response.decodeHeaderIfPresent(String.self, key: "Content-Encoding")
             self.contentType = try response.decodeHeader(String.self, key: "Content-Type")
@@ -910,7 +910,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._endTime, key: "endTime")
             request.encodeQuery(self.locale, key: "locale")
@@ -986,7 +986,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.dailyReportsOnly, key: "dailyReportsOnly")
             request.encodeQuery(self._endTime, key: "endTime")
@@ -1058,7 +1058,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self._endTime, key: "endTime")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1117,7 +1117,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.includeDescription, key: "includeDescription")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1167,7 +1167,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -1304,7 +1304,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.agentProfile)
             request.encodeHeader(self.contentType, key: "Content-Type")
@@ -1430,7 +1430,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionGroup, key: "actionGroup")
             try container.encode(self.principals, forKey: .principals)
@@ -1520,7 +1520,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.channelId, key: "channelId")
             request.encodePath(self.profilingGroupName, key: "profilingGroupName")
@@ -1566,7 +1566,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionGroup, key: "actionGroup")
             request.encodePath(self.profilingGroupName, key: "profilingGroupName")
@@ -1620,7 +1620,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.anomalyInstanceId, key: "anomalyInstanceId")
             try container.encodeIfPresent(self.comment, forKey: .comment)
@@ -1658,7 +1658,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -1701,7 +1701,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -1727,7 +1727,7 @@ extension CodeGuruProfiler {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.agentOrchestrationConfig, forKey: .agentOrchestrationConfig)
             request.encodePath(self.profilingGroupName, key: "profilingGroupName")

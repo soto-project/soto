@@ -92,7 +92,7 @@ extension SageMakerRuntimeHTTP2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodePath(self.endpointName, key: "EndpointName")
@@ -118,7 +118,7 @@ extension SageMakerRuntimeHTTP2 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSEventStream<ResponseStreamEvent>.self)
             self.invokedProductionVariant = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-Invoked-Production-Variant")
@@ -193,7 +193,7 @@ extension SageMakerRuntimeHTTP2 {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsEvent]! as! EventDecodingContainer
+            let response = decoder.awsEventContainer
             let container = try decoder.singleValueContainer()
             self.bytes = try container.decode(AWSEventPayload.self)
             self.completionState = try response.decodeHeaderIfPresent(String.self, key: "CompletionState")

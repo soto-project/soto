@@ -100,7 +100,7 @@ public struct CloudHSM: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CloudHsmFrontendService",
+            serviceShapeName: "CloudHsmFrontendService",
             serviceName: "CloudHSM",
             serviceIdentifier: "cloudhsm",
             serviceProtocol: .json(version: "1.1"),

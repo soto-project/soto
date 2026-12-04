@@ -120,7 +120,7 @@ public struct SWF: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "SimpleWorkflowService",
+            serviceShapeName: "SimpleWorkflowService",
             serviceName: "SWF",
             serviceIdentifier: "swf",
             serviceProtocol: .json(version: "1.0"),

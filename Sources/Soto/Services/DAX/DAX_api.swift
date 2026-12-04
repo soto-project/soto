@@ -100,7 +100,7 @@ public struct DAX: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonDAXV3",
+            serviceShapeName: "AmazonDAXV3",
             serviceName: "DAX",
             serviceIdentifier: "dax",
             serviceProtocol: .json(version: "1.1"),

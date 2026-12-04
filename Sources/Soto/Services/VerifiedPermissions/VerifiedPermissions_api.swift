@@ -113,7 +113,7 @@ public struct VerifiedPermissions: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "VerifiedPermissions",
+            serviceShapeName: "VerifiedPermissions",
             serviceName: "VerifiedPermissions",
             serviceIdentifier: "verifiedpermissions",
             serviceProtocol: .json(version: "1.0"),

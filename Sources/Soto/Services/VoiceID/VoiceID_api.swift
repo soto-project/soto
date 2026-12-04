@@ -108,7 +108,7 @@ public struct VoiceID: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "VoiceID",
+            serviceShapeName: "VoiceID",
             serviceName: "VoiceID",
             serviceIdentifier: "voiceid",
             serviceProtocol: .json(version: "1.0"),

@@ -100,7 +100,7 @@ public struct Proton: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AwsProton20200720",
+            serviceShapeName: "AwsProton20200720",
             serviceName: "Proton",
             serviceIdentifier: "proton",
             serviceProtocol: .json(version: "1.0"),

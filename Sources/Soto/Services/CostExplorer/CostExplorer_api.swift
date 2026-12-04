@@ -115,7 +115,7 @@ public struct CostExplorer: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSInsightsIndexService",
+            serviceShapeName: "AWSInsightsIndexService",
             serviceName: "CostExplorer",
             serviceIdentifier: "ce",
             serviceProtocol: .json(version: "1.1"),

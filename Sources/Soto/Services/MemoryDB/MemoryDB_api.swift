@@ -104,7 +104,7 @@ public struct MemoryDB: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonMemoryDB",
+            serviceShapeName: "AmazonMemoryDB",
             serviceName: "MemoryDB",
             serviceIdentifier: "memory-db",
             signingName: "memorydb",

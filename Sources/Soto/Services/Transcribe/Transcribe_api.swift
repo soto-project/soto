@@ -152,7 +152,7 @@ public struct Transcribe: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Transcribe",
+            serviceShapeName: "Transcribe",
             serviceName: "Transcribe",
             serviceIdentifier: "transcribe",
             serviceProtocol: .json(version: "1.1"),

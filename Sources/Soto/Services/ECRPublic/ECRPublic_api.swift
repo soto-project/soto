@@ -110,7 +110,7 @@ public struct ECRPublic: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "SpencerFrontendService",
+            serviceShapeName: "SpencerFrontendService",
             serviceName: "ECRPublic",
             serviceIdentifier: "api.ecr-public",
             signingName: "ecr-public",

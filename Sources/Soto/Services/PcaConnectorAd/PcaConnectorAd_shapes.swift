@@ -834,7 +834,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodePath(self.connectorArn, key: "ConnectorArn")
@@ -880,7 +880,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.accessRights, forKey: .accessRights)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -978,7 +978,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectorArn, key: "ConnectorArn")
         }
@@ -1002,7 +1002,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.directoryRegistrationArn, key: "DirectoryRegistrationArn")
         }
@@ -1029,7 +1029,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectorArn, key: "ConnectorArn")
             request.encodePath(self.directoryRegistrationArn, key: "DirectoryRegistrationArn")
@@ -1060,7 +1060,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupSecurityIdentifier, key: "GroupSecurityIdentifier")
             request.encodePath(self.templateArn, key: "TemplateArn")
@@ -1088,7 +1088,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateArn, key: "TemplateArn")
         }
@@ -1390,7 +1390,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectorArn, key: "ConnectorArn")
         }
@@ -1428,7 +1428,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.directoryRegistrationArn, key: "DirectoryRegistrationArn")
         }
@@ -1469,7 +1469,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.connectorArn, key: "ConnectorArn")
             request.encodePath(self.directoryRegistrationArn, key: "DirectoryRegistrationArn")
@@ -1514,7 +1514,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.groupSecurityIdentifier, key: "GroupSecurityIdentifier")
             request.encodePath(self.templateArn, key: "TemplateArn")
@@ -1556,7 +1556,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateArn, key: "TemplateArn")
         }
@@ -1667,7 +1667,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -1715,7 +1715,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -1766,7 +1766,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.directoryRegistrationArn, key: "DirectoryRegistrationArn")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -1815,7 +1815,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
         }
@@ -1853,7 +1853,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -1908,7 +1908,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.connectorArn, key: "ConnectorArn")
             request.encodeQuery(self.maxResults, key: "MaxResults")
@@ -2401,7 +2401,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -2731,7 +2731,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -2759,7 +2759,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accessRights, forKey: .accessRights)
             try container.encodeIfPresent(self.groupDisplayName, forKey: .groupDisplayName)
@@ -2800,7 +2800,7 @@ extension PcaConnectorAd {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.definition, forKey: .definition)
             try container.encodeIfPresent(self.reenrollAllCertificateHolders, forKey: .reenrollAllCertificateHolders)

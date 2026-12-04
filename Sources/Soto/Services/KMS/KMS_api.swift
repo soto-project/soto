@@ -145,7 +145,7 @@ public struct KMS: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "TrentService",
+            serviceShapeName: "TrentService",
             serviceName: "KMS",
             serviceIdentifier: "kms",
             serviceProtocol: .json(version: "1.1"),

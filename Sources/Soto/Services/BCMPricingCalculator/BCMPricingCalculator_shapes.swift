@@ -536,7 +536,7 @@ extension BCMPricingCalculator {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.billScenarioId, forKey: .billScenarioId)
             request.encodeHeader(self.clientToken, key: "X-Amzn-Client-Token")
@@ -738,7 +738,7 @@ extension BCMPricingCalculator {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.billScenarioId, forKey: .billScenarioId)
             request.encodeHeader(self.clientToken, key: "X-Amzn-Client-Token")
@@ -942,7 +942,7 @@ extension BCMPricingCalculator {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amzn-Client-Token")
             try container.encode(self.usage, forKey: .usage)
@@ -1938,7 +1938,7 @@ extension BCMPricingCalculator {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.billScenarioId, forKey: .billScenarioId)
             request.encodeHeader(self.clientToken, key: "X-Amzn-Client-Token")
@@ -2048,7 +2048,7 @@ extension BCMPricingCalculator {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amzn-Client-Token")
             try container.encodeIfPresent(self.costCategoryGroupSharingPreferenceArn, forKey: .costCategoryGroupSharingPreferenceArn)
@@ -2149,7 +2149,7 @@ extension BCMPricingCalculator {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.clientToken, key: "X-Amzn-Client-Token")
             try container.encode(self.name, forKey: .name)
@@ -2668,7 +2668,7 @@ extension BCMPricingCalculator {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -3486,7 +3486,7 @@ extension BCMPricingCalculator {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")

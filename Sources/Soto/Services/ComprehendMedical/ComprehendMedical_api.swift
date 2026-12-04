@@ -110,7 +110,7 @@ public struct ComprehendMedical: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "ComprehendMedical_20181030",
+            serviceShapeName: "ComprehendMedical_20181030",
             serviceName: "ComprehendMedical",
             serviceIdentifier: "comprehendmedical",
             serviceProtocol: .json(version: "1.1"),

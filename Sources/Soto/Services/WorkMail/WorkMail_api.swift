@@ -100,7 +100,7 @@ public struct WorkMail: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "WorkMailService",
+            serviceShapeName: "WorkMailService",
             serviceName: "WorkMail",
             serviceIdentifier: "workmail",
             serviceProtocol: .json(version: "1.1"),

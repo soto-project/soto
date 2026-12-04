@@ -100,7 +100,7 @@ public struct MediaStore: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "MediaStore_20170901",
+            serviceShapeName: "MediaStore_20170901",
             serviceName: "MediaStore",
             serviceIdentifier: "mediastore",
             serviceProtocol: .json(version: "1.1"),

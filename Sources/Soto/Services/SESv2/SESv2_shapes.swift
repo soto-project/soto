@@ -1089,7 +1089,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
         }
@@ -1273,7 +1273,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encode(self.eventDestination, forKey: .eventDestination)
@@ -1405,7 +1405,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributesData, forKey: .attributesData)
             request.encodePath(self.contactListName, key: "ContactListName")
@@ -1562,7 +1562,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
             try container.encode(self.policy, forKey: .policy)
@@ -2018,7 +2018,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             request.encodePath(self.eventDestinationName, key: "EventDestinationName")
@@ -2041,7 +2041,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
         }
@@ -2063,7 +2063,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
         }
@@ -2088,7 +2088,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
             request.encodePath(self.emailAddress, key: "EmailAddress")
@@ -2111,7 +2111,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
         }
@@ -2137,7 +2137,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.poolName, key: "PoolName")
         }
@@ -2162,7 +2162,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
             request.encodePath(self.policyName, key: "PolicyName")
@@ -2191,7 +2191,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
         }
@@ -2217,7 +2217,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
         }
@@ -2243,7 +2243,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.endpointName, key: "EndpointName")
         }
@@ -2284,7 +2284,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailAddress, key: "EmailAddress")
             request.encodeQuery(self.tenantName, key: "TenantName")
@@ -3109,7 +3109,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.blacklistItemNames, key: "BlacklistItemNames")
         }
@@ -3141,7 +3141,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
         }
@@ -3173,7 +3173,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
         }
@@ -3241,7 +3241,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
         }
@@ -3296,7 +3296,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
             request.encodePath(self.emailAddress, key: "EmailAddress")
@@ -3357,7 +3357,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
         }
@@ -3417,7 +3417,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.poolName, key: "PoolName")
         }
@@ -3449,7 +3449,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ip, key: "Ip")
         }
@@ -3487,7 +3487,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -3555,7 +3555,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reportId, key: "ReportId")
         }
@@ -3603,7 +3603,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.campaignId, key: "CampaignId")
         }
@@ -3641,7 +3641,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domain, key: "Domain")
             request.encodeQuery(self.endDate, key: "EndDate")
@@ -3711,7 +3711,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
         }
@@ -3747,7 +3747,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
         }
@@ -3819,7 +3819,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.templateName, key: "TemplateName")
         }
@@ -3863,7 +3863,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
         }
@@ -3931,7 +3931,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "JobId")
         }
@@ -3999,7 +3999,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.messageId, key: "MessageId")
         }
@@ -4047,7 +4047,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.endpointName, key: "EndpointName")
         }
@@ -4108,7 +4108,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reputationEntityReference, key: "ReputationEntityReference")
             request.encodePath(self.reputationEntityType, key: "ReputationEntityType")
@@ -4148,7 +4148,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailAddress, key: "EmailAddress")
             request.encodeQuery(self.tenantName, key: "TenantName")
@@ -4452,7 +4452,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -4492,7 +4492,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -4556,7 +4556,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
             try container.encodeIfPresent(self.filter, forKey: .filter)
@@ -4602,7 +4602,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -4642,7 +4642,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -4682,7 +4682,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -4731,7 +4731,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endDate, key: "EndDate")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -4774,7 +4774,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -4858,7 +4858,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -5000,7 +5000,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "NextToken")
             request.encodeQuery(self.pageSize, key: "PageSize")
@@ -5200,7 +5200,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endDate, key: "EndDate")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -5245,7 +5245,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "ResourceArn")
         }
@@ -5960,7 +5960,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.archiveArn, forKey: .archiveArn)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
@@ -6000,7 +6000,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.maxDeliverySeconds, forKey: .maxDeliverySeconds)
@@ -6037,7 +6037,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.reputationMetricsEnabled, forKey: .reputationMetricsEnabled)
@@ -6065,7 +6065,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.sendingEnabled, forKey: .sendingEnabled)
@@ -6099,7 +6099,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.suppressedReasons, forKey: .suppressedReasons)
@@ -6133,7 +6133,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.customRedirectDomain, forKey: .customRedirectDomain)
@@ -6163,7 +6163,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.vdmOptions, forKey: .vdmOptions)
@@ -6191,7 +6191,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.destinationPoolName, forKey: .destinationPoolName)
             request.encodePath(self.ip, key: "Ip")
@@ -6219,7 +6219,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.poolName, key: "PoolName")
             try container.encode(self.scalingMode, forKey: .scalingMode)
@@ -6247,7 +6247,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ip, key: "Ip")
             try container.encode(self.warmupPercentage, forKey: .warmupPercentage)
@@ -6297,7 +6297,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.configurationSetName, forKey: .configurationSetName)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -6329,7 +6329,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
             try container.encodeIfPresent(self.signingEnabled, forKey: .signingEnabled)
@@ -6364,7 +6364,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
             try container.encodeIfPresent(self.signingAttributes, forKey: .signingAttributes)
@@ -6417,7 +6417,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.emailForwardingEnabled, forKey: .emailForwardingEnabled)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -6452,7 +6452,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.behaviorOnMxFailure, forKey: .behaviorOnMxFailure)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
@@ -7452,7 +7452,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.templateData, forKey: .templateData)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -7593,7 +7593,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "ResourceArn")
             request.encodeQuery(self.tagKeys, key: "TagKeys")
@@ -7626,7 +7626,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encode(self.eventDestination, forKey: .eventDestination)
@@ -7684,7 +7684,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.contactListName, key: "ContactListName")
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -7723,7 +7723,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributesData, forKey: .attributesData)
             request.encodePath(self.contactListName, key: "ContactListName")
@@ -7768,7 +7768,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.failureRedirectionURL, forKey: .failureRedirectionURL)
             try container.encode(self.fromEmailAddress, forKey: .fromEmailAddress)
@@ -7811,7 +7811,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.emailIdentity, key: "EmailIdentity")
             try container.encode(self.policy, forKey: .policy)
@@ -7847,7 +7847,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.templateContent, forKey: .templateContent)
             request.encodePath(self.templateName, key: "TemplateName")
@@ -7882,7 +7882,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.reputationEntityReference, key: "ReputationEntityReference")
             request.encodePath(self.reputationEntityType, key: "ReputationEntityType")
@@ -7918,7 +7918,7 @@ extension SESv2 {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.reputationEntityPolicy, forKey: .reputationEntityPolicy)
             request.encodePath(self.reputationEntityReference, key: "ReputationEntityReference")

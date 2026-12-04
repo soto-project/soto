@@ -120,7 +120,7 @@ public struct SFN: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSStepFunctions",
+            serviceShapeName: "AWSStepFunctions",
             serviceName: "SFN",
             serviceIdentifier: "states",
             serviceProtocol: .json(version: "1.0"),

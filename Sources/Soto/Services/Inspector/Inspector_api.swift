@@ -111,7 +111,7 @@ public struct Inspector: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "InspectorService",
+            serviceShapeName: "InspectorService",
             serviceName: "Inspector",
             serviceIdentifier: "inspector",
             serviceProtocol: .json(version: "1.1"),

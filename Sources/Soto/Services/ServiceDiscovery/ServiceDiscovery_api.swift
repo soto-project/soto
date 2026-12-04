@@ -161,7 +161,7 @@ public struct ServiceDiscovery: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Route53AutoNaming_v20170314",
+            serviceShapeName: "Route53AutoNaming_v20170314",
             serviceName: "ServiceDiscovery",
             serviceIdentifier: "servicediscovery",
             serviceProtocol: .json(version: "1.1"),

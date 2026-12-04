@@ -1781,7 +1781,7 @@ extension ServiceCatalog {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.id, key: "id")
         }
@@ -2657,7 +2657,7 @@ extension ServiceCatalog {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.id, key: "id")
         }
@@ -2856,7 +2856,7 @@ extension ServiceCatalog {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceId, key: "resourceId")
             request.encodeQuery(self.tagOptionId, key: "tagOptionId")
@@ -4029,7 +4029,7 @@ extension ServiceCatalog {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.pageSize, key: "pageSize")
             request.encodeQuery(self.pageToken, key: "pageToken")

@@ -161,7 +161,7 @@ public struct PI: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "PerformanceInsightsv20180227",
+            serviceShapeName: "PerformanceInsightsv20180227",
             serviceName: "PI",
             serviceIdentifier: "pi",
             serviceProtocol: .json(version: "1.1"),

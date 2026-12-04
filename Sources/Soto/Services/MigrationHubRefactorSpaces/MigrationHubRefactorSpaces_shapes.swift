@@ -413,7 +413,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.apiGatewayProxy, forKey: .apiGatewayProxy)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -639,7 +639,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -775,7 +775,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -926,7 +926,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
@@ -988,7 +988,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
         }
@@ -1042,7 +1042,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -1076,7 +1076,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
@@ -1148,7 +1148,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
@@ -1351,7 +1351,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
@@ -1445,7 +1445,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
         }
@@ -1527,7 +1527,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.identifier, key: "Identifier")
         }
@@ -1571,7 +1571,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
@@ -1691,7 +1691,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
@@ -1855,7 +1855,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1910,7 +1910,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1962,7 +1962,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -2016,7 +2016,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
@@ -2078,7 +2078,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")
             request.encodePath(self.environmentIdentifier, key: "EnvironmentIdentifier")
@@ -2131,7 +2131,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
         }
@@ -2401,7 +2401,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -2436,7 +2436,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
@@ -2462,7 +2462,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -2494,7 +2494,7 @@ extension MigrationHubRefactorSpaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.activationState, forKey: .activationState)
             request.encodePath(self.applicationIdentifier, key: "ApplicationIdentifier")

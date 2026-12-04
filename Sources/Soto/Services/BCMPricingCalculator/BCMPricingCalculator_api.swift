@@ -100,7 +100,7 @@ public struct BCMPricingCalculator: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSBCMPricingCalculator",
+            serviceShapeName: "AWSBCMPricingCalculator",
             serviceName: "BCMPricingCalculator",
             serviceIdentifier: "bcm-pricing-calculator",
             serviceProtocol: .json(version: "1.0"),

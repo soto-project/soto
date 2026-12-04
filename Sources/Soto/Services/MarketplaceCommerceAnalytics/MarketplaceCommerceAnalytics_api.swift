@@ -100,7 +100,7 @@ public struct MarketplaceCommerceAnalytics: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "MarketplaceCommerceAnalytics20150701",
+            serviceShapeName: "MarketplaceCommerceAnalytics20150701",
             serviceName: "MarketplaceCommerceAnalytics",
             serviceIdentifier: "marketplacecommerceanalytics",
             serviceProtocol: .json(version: "1.1"),

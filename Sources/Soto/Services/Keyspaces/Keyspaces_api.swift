@@ -113,7 +113,7 @@ public struct Keyspaces: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "KeyspacesService",
+            serviceShapeName: "KeyspacesService",
             serviceName: "Keyspaces",
             serviceIdentifier: "cassandra",
             serviceProtocol: .json(version: "1.0"),

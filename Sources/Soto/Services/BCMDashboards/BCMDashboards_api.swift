@@ -100,7 +100,7 @@ public struct BCMDashboards: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSBCMDashboardsService",
+            serviceShapeName: "AWSBCMDashboardsService",
             serviceName: "BCMDashboards",
             serviceIdentifier: "bcm-dashboards",
             serviceProtocol: .json(version: "1.0"),

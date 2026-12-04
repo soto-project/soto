@@ -491,7 +491,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appAuthorizationIdentifier, key: "appAuthorizationIdentifier")
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
@@ -555,7 +555,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.app, forKey: .app)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
@@ -677,7 +677,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -749,7 +749,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.app, forKey: .app)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
@@ -810,7 +810,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appAuthorizationIdentifier, key: "appAuthorizationIdentifier")
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
@@ -842,7 +842,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
         }
@@ -876,7 +876,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             request.encodePath(self.ingestionDestinationIdentifier, key: "ingestionDestinationIdentifier")
@@ -915,7 +915,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             request.encodePath(self.ingestionIdentifier, key: "ingestionIdentifier")
@@ -969,7 +969,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appAuthorizationIdentifier, key: "appAuthorizationIdentifier")
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
@@ -1011,7 +1011,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
         }
@@ -1055,7 +1055,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             request.encodePath(self.ingestionDestinationIdentifier, key: "ingestionDestinationIdentifier")
@@ -1104,7 +1104,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             request.encodePath(self.ingestionIdentifier, key: "ingestionIdentifier")
@@ -1274,7 +1274,7 @@ extension AppFabric {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -1297,7 +1297,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1348,7 +1348,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -1401,7 +1401,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             request.encodePath(self.ingestionIdentifier, key: "ingestionIdentifier")
@@ -1457,7 +1457,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -1503,7 +1503,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
         }
@@ -1638,7 +1638,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             request.encodePath(self.ingestionIdentifier, key: "ingestionIdentifier")
@@ -1713,7 +1713,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             request.encodePath(self.ingestionIdentifier, key: "ingestionIdentifier")
@@ -1772,7 +1772,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -1856,7 +1856,7 @@ extension AppFabric {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
@@ -1882,7 +1882,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -1925,7 +1925,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appAuthorizationIdentifier, key: "appAuthorizationIdentifier")
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
@@ -1983,7 +1983,7 @@ extension AppFabric {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appBundleIdentifier, key: "appBundleIdentifier")
             try container.encode(self.destinationConfiguration, forKey: .destinationConfiguration)

@@ -101,7 +101,7 @@ public struct MachineLearning: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonML_20141212",
+            serviceShapeName: "AmazonML_20141212",
             serviceName: "MachineLearning",
             serviceIdentifier: "machinelearning",
             serviceProtocol: .json(version: "1.1"),

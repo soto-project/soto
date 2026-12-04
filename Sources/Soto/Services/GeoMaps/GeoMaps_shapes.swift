@@ -230,7 +230,7 @@ extension GeoMaps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.fontStack, key: "FontStack")
             request.encodePath(self.fontUnicodeRange, key: "FontUnicodeRange")
@@ -259,7 +259,7 @@ extension GeoMaps {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
@@ -289,7 +289,7 @@ extension GeoMaps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.colorScheme, key: "ColorScheme")
             request.encodePath(self.fileName, key: "FileName")
@@ -320,7 +320,7 @@ extension GeoMaps {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
@@ -398,7 +398,7 @@ extension GeoMaps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.boundedPositions, key: "bounded-positions")
             request.encodeQuery(self.boundingBox, key: "bounding-box")
@@ -470,7 +470,7 @@ extension GeoMaps {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
@@ -522,7 +522,7 @@ extension GeoMaps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.buildings, key: "buildings")
             request.encodeQuery(self.colorScheme, key: "color-scheme")
@@ -569,7 +569,7 @@ extension GeoMaps {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
@@ -605,7 +605,7 @@ extension GeoMaps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.additionalFeatures, key: "additional-features")
             request.encodeQuery(self.key, key: "key")
@@ -649,7 +649,7 @@ extension GeoMaps {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blob = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")

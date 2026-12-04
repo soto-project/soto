@@ -885,7 +885,7 @@ extension GeoPlaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
             try container.encodeIfPresent(self.biasPosition, forKey: .biasPosition)
@@ -939,7 +939,7 @@ extension GeoPlaces {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
             self.resultItems = try container.decodeIfPresent([AutocompleteResultItem].self, forKey: .resultItems)
@@ -1416,7 +1416,7 @@ extension GeoPlaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
             try container.encodeIfPresent(self.addressNamesMode, forKey: .addressNamesMode)
@@ -1478,7 +1478,7 @@ extension GeoPlaces {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
             self.resultItems = try container.decodeIfPresent([GeocodeResultItem].self, forKey: .resultItems)
@@ -1611,7 +1611,7 @@ extension GeoPlaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.additionalFeatures, key: "additional-features")
             request.encodeQuery(self.addressNamesMode, key: "address-names-mode")
@@ -1715,7 +1715,7 @@ extension GeoPlaces {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.accessPoints = try container.decodeIfPresent([AccessPoint].self, forKey: .accessPoints)
             self.accessRestrictions = try container.decodeIfPresent([AccessRestriction].self, forKey: .accessRestrictions)
@@ -2179,7 +2179,7 @@ extension GeoPlaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
             try container.encodeIfPresent(self.addressNamesMode, forKey: .addressNamesMode)
@@ -2239,7 +2239,7 @@ extension GeoPlaces {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
             self.resultItems = try container.decodeIfPresent([ReverseGeocodeResultItem].self, forKey: .resultItems)
@@ -2431,7 +2431,7 @@ extension GeoPlaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
             try container.encodeIfPresent(self.filter, forKey: .filter)
@@ -2492,7 +2492,7 @@ extension GeoPlaces {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
@@ -2672,7 +2672,7 @@ extension GeoPlaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
             try container.encodeIfPresent(self.biasPosition, forKey: .biasPosition)
@@ -2735,7 +2735,7 @@ extension GeoPlaces {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
@@ -3146,7 +3146,7 @@ extension GeoPlaces {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.additionalFeatures, forKey: .additionalFeatures)
             try container.encodeIfPresent(self.biasPosition, forKey: .biasPosition)
@@ -3205,7 +3205,7 @@ extension GeoPlaces {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.pricingBucket = try response.decodeHeader(String.self, key: "x-amz-geo-pricing-bucket")
             self.queryRefinements = try container.decodeIfPresent([QueryRefinement].self, forKey: .queryRefinements)

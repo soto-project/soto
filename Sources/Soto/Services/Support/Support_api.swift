@@ -115,7 +115,7 @@ public struct Support: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSSupport_20130415",
+            serviceShapeName: "AWSSupport_20130415",
             serviceName: "Support",
             serviceIdentifier: "support",
             serviceProtocol: .json(version: "1.1"),

@@ -100,7 +100,7 @@ public struct DeviceFarm: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "DeviceFarm_20150623",
+            serviceShapeName: "DeviceFarm_20150623",
             serviceName: "DeviceFarm",
             serviceIdentifier: "devicefarm",
             serviceProtocol: .json(version: "1.1"),

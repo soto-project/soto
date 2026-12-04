@@ -111,7 +111,7 @@ public struct LicenseManager: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSLicenseManager",
+            serviceShapeName: "AWSLicenseManager",
             serviceName: "LicenseManager",
             serviceIdentifier: "license-manager",
             serviceProtocol: .json(version: "1.1"),

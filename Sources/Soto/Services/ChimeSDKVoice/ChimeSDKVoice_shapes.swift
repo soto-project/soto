@@ -409,7 +409,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.e164PhoneNumbers, forKey: .e164PhoneNumbers)
             try container.encodeIfPresent(self.forceAssociate, forKey: .forceAssociate)
@@ -459,7 +459,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.e164PhoneNumbers, forKey: .e164PhoneNumbers)
             try container.encodeIfPresent(self.forceAssociate, forKey: .forceAssociate)
@@ -720,7 +720,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.capabilities, forKey: .capabilities)
             try container.encodeIfPresent(self.expiryMinutes, forKey: .expiryMinutes)
@@ -791,7 +791,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.argumentsMap, forKey: .argumentsMap)
             try container.encode(self.fromPhoneNumber, forKey: .fromPhoneNumber)
@@ -1193,7 +1193,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.phoneNumberId, key: "PhoneNumberId")
         }
@@ -1218,7 +1218,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.proxySessionId, key: "ProxySessionId")
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -1244,7 +1244,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sipMediaApplicationId, key: "SipMediaApplicationId")
         }
@@ -1266,7 +1266,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sipRuleId, key: "SipRuleId")
         }
@@ -1288,7 +1288,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -1310,7 +1310,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -1332,7 +1332,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorGroupId, key: "VoiceConnectorGroupId")
         }
@@ -1354,7 +1354,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -1376,7 +1376,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -1398,7 +1398,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -1420,7 +1420,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -1445,7 +1445,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.usernames, forKey: .usernames)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -1470,7 +1470,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -1492,7 +1492,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceProfileDomainId, key: "VoiceProfileDomainId")
         }
@@ -1516,7 +1516,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceProfileId, key: "VoiceProfileId")
         }
@@ -1543,7 +1543,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.e164PhoneNumbers, forKey: .e164PhoneNumbers)
             request.encodePath(self.voiceConnectorGroupId, key: "VoiceConnectorGroupId")
@@ -1588,7 +1588,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.e164PhoneNumbers, forKey: .e164PhoneNumbers)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -1718,7 +1718,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.phoneNumberOrderId, key: "PhoneNumberOrderId")
         }
@@ -1754,7 +1754,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.phoneNumberId, key: "PhoneNumberId")
         }
@@ -1812,7 +1812,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.proxySessionId, key: "ProxySessionId")
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -1852,7 +1852,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sipMediaApplicationId, key: "SipMediaApplicationId")
         }
@@ -1888,7 +1888,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sipMediaApplicationId, key: "SipMediaApplicationId")
         }
@@ -1924,7 +1924,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sipMediaApplicationId, key: "SipMediaApplicationId")
         }
@@ -1960,7 +1960,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sipRuleId, key: "SipRuleId")
         }
@@ -1999,7 +1999,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.speakerSearchTaskId, key: "SpeakerSearchTaskId")
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -2039,7 +2039,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2075,7 +2075,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2111,7 +2111,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorGroupId, key: "VoiceConnectorGroupId")
         }
@@ -2147,7 +2147,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2183,7 +2183,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2219,7 +2219,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2255,7 +2255,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2291,7 +2291,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2327,7 +2327,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2363,7 +2363,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2399,7 +2399,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceProfileDomainId, key: "VoiceProfileDomainId")
         }
@@ -2437,7 +2437,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceProfileId, key: "VoiceProfileId")
         }
@@ -2481,7 +2481,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.isCaller, key: "isCaller")
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -2552,7 +2552,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2610,7 +2610,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.filterName, key: "filter-name")
             request.encodeQuery(self.filterValue, key: "filter-value")
@@ -2665,7 +2665,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2714,7 +2714,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2763,7 +2763,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2808,7 +2808,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.productType, key: "product-type")
         }
@@ -2840,7 +2840,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceARN, key: "arn")
         }
@@ -2881,7 +2881,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -2923,7 +2923,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
         }
@@ -2962,7 +2962,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -3007,7 +3007,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -3055,7 +3055,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodeQuery(self.nextToken, key: "next-token")
@@ -3566,7 +3566,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.sipMediaApplicationAlexaSkillConfiguration, forKey: .sipMediaApplicationAlexaSkillConfiguration)
             request.encodePath(self.sipMediaApplicationId, key: "SipMediaApplicationId")
@@ -3609,7 +3609,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.sipMediaApplicationId, key: "SipMediaApplicationId")
             try container.encodeIfPresent(self.sipMediaApplicationLoggingConfiguration, forKey: .sipMediaApplicationLoggingConfiguration)
@@ -3651,7 +3651,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.emergencyCallingConfiguration, forKey: .emergencyCallingConfiguration)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -3697,7 +3697,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.contactCenterSystemTypes, forKey: .contactCenterSystemTypes)
             try container.encodeIfPresent(self.sessionBorderControllerTypes, forKey: .sessionBorderControllerTypes)
@@ -3741,7 +3741,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.loggingConfiguration, forKey: .loggingConfiguration)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -3783,7 +3783,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.origination, forKey: .origination)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -3835,7 +3835,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.defaultSessionExpiryMinutes, forKey: .defaultSessionExpiryMinutes)
             try container.encodeIfPresent(self.disabled, forKey: .disabled)
@@ -3889,7 +3889,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.streamingConfiguration, forKey: .streamingConfiguration)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -3932,7 +3932,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.credentials, forKey: .credentials)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -3960,7 +3960,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.termination, forKey: .termination)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -4013,7 +4013,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.phoneNumberId, key: "PhoneNumberId")
         }
@@ -4070,7 +4070,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.areaCode, key: "area-code")
             request.encodeQuery(self.city, key: "city")
@@ -4446,7 +4446,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.callLeg, forKey: .callLeg)
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
@@ -4507,7 +4507,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientRequestToken, forKey: .clientRequestToken)
             try container.encode(self.languageCode, forKey: .languageCode)
@@ -4557,7 +4557,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.speakerSearchTaskId, key: "SpeakerSearchTaskId")
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
@@ -4586,7 +4586,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.voiceConnectorId, key: "VoiceConnectorId")
             request.encodePath(self.voiceToneAnalysisTaskId, key: "VoiceToneAnalysisTaskId")
@@ -4862,7 +4862,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.callingName, forKey: .callingName)
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -4968,7 +4968,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.capabilities, forKey: .capabilities)
             try container.encodeIfPresent(self.expiryMinutes, forKey: .expiryMinutes)
@@ -5020,7 +5020,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.arguments, forKey: .arguments)
             request.encodePath(self.sipMediaApplicationId, key: "SipMediaApplicationId")
@@ -5068,7 +5068,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.endpoints, forKey: .endpoints)
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -5126,7 +5126,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.disabled, forKey: .disabled)
             try container.encode(self.name, forKey: .name)
@@ -5185,7 +5185,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.callDistributionType, forKey: .callDistributionType)
             try container.encode(self.name, forKey: .name)
@@ -5240,7 +5240,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.name, forKey: .name)
             try container.encode(self.requireEncryption, forKey: .requireEncryption)
@@ -5290,7 +5290,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -5340,7 +5340,7 @@ extension ChimeSDKVoice {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.speakerSearchTaskId, forKey: .speakerSearchTaskId)
             request.encodePath(self.voiceProfileId, key: "VoiceProfileId")

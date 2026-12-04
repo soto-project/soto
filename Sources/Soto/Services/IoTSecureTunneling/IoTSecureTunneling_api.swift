@@ -160,7 +160,7 @@ public struct IoTSecureTunneling: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "IoTSecuredTunneling",
+            serviceShapeName: "IoTSecuredTunneling",
             serviceName: "IoTSecureTunneling",
             serviceIdentifier: "api.tunneling.iot",
             signingName: "IoTSecuredTunneling",

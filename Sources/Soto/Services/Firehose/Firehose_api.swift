@@ -152,7 +152,7 @@ public struct Firehose: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Firehose_20150804",
+            serviceShapeName: "Firehose_20150804",
             serviceName: "Firehose",
             serviceIdentifier: "firehose",
             serviceProtocol: .json(version: "1.1"),

@@ -110,7 +110,7 @@ public struct DynamoDBStreams: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "DynamoDBStreams_20120810",
+            serviceShapeName: "DynamoDBStreams_20120810",
             serviceName: "DynamoDBStreams",
             serviceIdentifier: "streams.dynamodb",
             signingName: "dynamodb",

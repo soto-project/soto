@@ -1,4 +1,4 @@
-// swift-tools-version:6.2
+// swift-tools-version:6.3
 //===----------------------------------------------------------------------===//
 //
 // This source file is part of the Soto for AWS open source project
@@ -109,6 +109,7 @@ let package = Package(
         .library(name: "SotoCloudWatch", targets: ["SotoCloudWatch"]),
         .library(name: "SotoCloudWatchEvents", targets: ["SotoCloudWatchEvents"]),
         .library(name: "SotoCloudWatchLogs", targets: ["SotoCloudWatchLogs"]),
+        .library(name: "SotoCloudWatchOmni", targets: ["SotoCloudWatchOmni"]),
         .library(name: "SotoCodeArtifact", targets: ["SotoCodeArtifact"]),
         .library(name: "SotoCodeBuild", targets: ["SotoCodeBuild"]),
         .library(name: "SotoCodeCatalyst", targets: ["SotoCodeCatalyst"]),
@@ -184,6 +185,7 @@ let package = Package(
         .library(name: "SotoElementalInference", targets: ["SotoElementalInference"]),
         .library(name: "SotoEntityResolution", targets: ["SotoEntityResolution"]),
         .library(name: "SotoEventBridge", targets: ["SotoEventBridge"]),
+        .library(name: "SotoEventBridgeV2", targets: ["SotoEventBridgeV2"]),
         .library(name: "SotoEvs", targets: ["SotoEvs"]),
         .library(name: "SotoFIS", targets: ["SotoFIS"]),
         .library(name: "SotoFMS", targets: ["SotoFMS"]),
@@ -325,6 +327,7 @@ let package = Package(
         .library(name: "SotoPartnerCentralAccount", targets: ["SotoPartnerCentralAccount"]),
         .library(name: "SotoPartnerCentralBenefits", targets: ["SotoPartnerCentralBenefits"]),
         .library(name: "SotoPartnerCentralChannel", targets: ["SotoPartnerCentralChannel"]),
+        .library(name: "SotoPartnerCentralRevenueMeasurement", targets: ["SotoPartnerCentralRevenueMeasurement"]),
         .library(name: "SotoPartnerCentralSelling", targets: ["SotoPartnerCentralSelling"]),
         .library(name: "SotoPaymentCryptography", targets: ["SotoPaymentCryptography"]),
         .library(name: "SotoPaymentCryptographyData", targets: ["SotoPaymentCryptographyData"]),
@@ -952,6 +955,12 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .target(
+            name: "SotoCloudWatchOmni",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/CloudWatchOmni",
+            swiftSettings: swiftSettings
+        ),
+        .target(
             name: "SotoCodeArtifact",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/CodeArtifact",
@@ -1399,6 +1408,12 @@ let package = Package(
             name: "SotoEventBridge",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/EventBridge",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoEventBridgeV2",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/EventBridgeV2",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -2245,6 +2260,12 @@ let package = Package(
             name: "SotoPartnerCentralChannel",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/PartnerCentralChannel",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "SotoPartnerCentralRevenueMeasurement",
+            dependencies: [.product(name: "SotoCore", package: "soto-core")],
+            path: "./Sources/Soto/Services/PartnerCentralRevenueMeasurement",
             swiftSettings: swiftSettings
         ),
         .target(

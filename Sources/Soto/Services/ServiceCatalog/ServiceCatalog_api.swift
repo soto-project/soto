@@ -111,7 +111,7 @@ public struct ServiceCatalog: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWS242ServiceCatalogService",
+            serviceShapeName: "AWS242ServiceCatalogService",
             serviceName: "ServiceCatalog",
             serviceIdentifier: "servicecatalog",
             serviceProtocol: .json(version: "1.1"),

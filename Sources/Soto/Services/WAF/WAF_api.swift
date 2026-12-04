@@ -115,7 +115,7 @@ public struct WAF: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSWAF_20150824",
+            serviceShapeName: "AWSWAF_20150824",
             serviceName: "WAF",
             serviceIdentifier: "waf",
             serviceProtocol: .json(version: "1.1"),

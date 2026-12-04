@@ -117,7 +117,7 @@ public struct ACM: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "CertificateManager",
+            serviceShapeName: "CertificateManager",
             serviceName: "ACM",
             serviceIdentifier: "acm",
             serviceProtocol: .json(version: "1.1"),

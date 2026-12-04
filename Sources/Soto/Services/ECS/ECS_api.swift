@@ -111,7 +111,7 @@ public struct ECS: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonEC2ContainerServiceV20141113",
+            serviceShapeName: "AmazonEC2ContainerServiceV20141113",
             serviceName: "ECS",
             serviceIdentifier: "ecs",
             serviceProtocol: .json(version: "1.1"),

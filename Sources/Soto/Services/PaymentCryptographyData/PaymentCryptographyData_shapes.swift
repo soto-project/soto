@@ -1285,7 +1285,7 @@ extension PaymentCryptographyData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.cipherText, forKey: .cipherText)
             try container.encode(self.decryptionAttributes, forKey: .decryptionAttributes)
@@ -1742,7 +1742,7 @@ extension PaymentCryptographyData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.encryptionAttributes, forKey: .encryptionAttributes)
             request.encodePath(self.keyIdentifier, key: "KeyIdentifier")
@@ -2653,7 +2653,7 @@ extension PaymentCryptographyData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.cipherText, forKey: .cipherText)
             try container.encode(self.incomingEncryptionAttributes, forKey: .incomingEncryptionAttributes)

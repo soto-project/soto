@@ -100,7 +100,7 @@ public struct Odb: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Odb",
+            serviceShapeName: "Odb",
             serviceName: "Odb",
             serviceIdentifier: "odb",
             serviceProtocol: .json(version: "1.0"),

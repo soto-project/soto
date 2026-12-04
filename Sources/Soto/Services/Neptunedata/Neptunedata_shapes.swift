@@ -249,7 +249,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.queryId, key: "queryId")
         }
@@ -281,7 +281,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.loadId, key: "loadId")
         }
@@ -319,7 +319,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clean, key: "clean")
             request.encodePath(self.id, key: "id")
@@ -359,7 +359,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clean, key: "clean")
             request.encodePath(self.id, key: "id")
@@ -399,7 +399,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clean, key: "clean")
             request.encodePath(self.id, key: "id")
@@ -436,7 +436,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.queryId, key: "queryId")
             request.encodeQuery(self.silent, key: "silent")
@@ -675,7 +675,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clean, key: "clean")
             request.encodePath(self.id, key: "id")
@@ -715,7 +715,7 @@ extension Neptunedata {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.payload = try container.decodeIfPresent(DeleteStatisticsValueMap.self, forKey: .payload)
             self.status = try container.decodeIfPresent(String.self, forKey: .status)
@@ -744,7 +744,7 @@ extension Neptunedata {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.payload = try container.decodeIfPresent(DeleteStatisticsValueMap.self, forKey: .payload)
             self.status = try container.decodeIfPresent(String.self, forKey: .status)
@@ -922,7 +922,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.gremlinQuery, forKey: .gremlinQuery)
             request.encodeHeader(self.serializer, key: "accept")
@@ -1161,7 +1161,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.queryId, key: "queryId")
         }
@@ -1213,7 +1213,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.details, key: "details")
             request.encodeQuery(self.errors, key: "errors")
@@ -1261,7 +1261,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
             request.encodeQuery(self.neptuneIamRoleArn, key: "neptuneIamRoleArn")
@@ -1305,7 +1305,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
             request.encodeQuery(self.neptuneIamRoleArn, key: "neptuneIamRoleArn")
@@ -1353,7 +1353,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
             request.encodeQuery(self.neptuneIamRoleArn, key: "neptuneIamRoleArn")
@@ -1409,7 +1409,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
             request.encodeQuery(self.neptuneIamRoleArn, key: "neptuneIamRoleArn")
@@ -1458,7 +1458,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.queryId, key: "queryId")
         }
@@ -1528,7 +1528,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.commitNum, key: "commitNum")
             request.encodeHeader(self.encoding, key: "Accept-Encoding")
@@ -1580,7 +1580,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.mode, key: "mode")
         }
@@ -1601,7 +1601,7 @@ extension Neptunedata {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.payload = try container.decodeIfPresent(PropertygraphSummaryValueMap.self, forKey: .payload)
             self.statusCode = response.decodeStatus()
@@ -1622,7 +1622,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.mode, key: "mode")
         }
@@ -1643,7 +1643,7 @@ extension Neptunedata {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.payload = try container.decodeIfPresent(RDFGraphSummaryValueMap.self, forKey: .payload)
             self.statusCode = response.decodeStatus()
@@ -1694,7 +1694,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.commitNum, key: "commitNum")
             request.encodeHeader(self.encoding, key: "Accept-Encoding")
@@ -1900,7 +1900,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.includeWaiting, key: "includeWaiting")
         }
@@ -1943,7 +1943,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.includeQueuedLoads, key: "includeQueuedLoads")
             request.encodeQuery(self.limit, key: "limit")
@@ -1987,7 +1987,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxItems, key: "maxItems")
             request.encodeQuery(self.neptuneIamRoleArn, key: "neptuneIamRoleArn")
@@ -2027,7 +2027,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxItems, key: "maxItems")
             request.encodeQuery(self.neptuneIamRoleArn, key: "neptuneIamRoleArn")
@@ -2067,7 +2067,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxItems, key: "maxItems")
             request.encodeQuery(self.neptuneIamRoleArn, key: "neptuneIamRoleArn")
@@ -2107,7 +2107,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxItems, key: "maxItems")
             request.encodeQuery(self.neptuneIamRoleArn, key: "neptuneIamRoleArn")
@@ -2144,7 +2144,7 @@ extension Neptunedata {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.includeWaiting, key: "includeWaiting")
         }

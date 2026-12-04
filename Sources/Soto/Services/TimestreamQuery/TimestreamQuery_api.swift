@@ -103,7 +103,7 @@ public struct TimestreamQuery: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Timestream_20181101",
+            serviceShapeName: "Timestream_20181101",
             serviceName: "TimestreamQuery",
             serviceIdentifier: "query.timestream",
             signingName: "timestream",

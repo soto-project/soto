@@ -465,7 +465,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             try container.encode(self.libraryItemId, forKey: .libraryItemId)
@@ -493,7 +493,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appId, forKey: .appId)
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -588,7 +588,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.categories, forKey: .categories)
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -645,7 +645,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.categories, forKey: .categories)
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -676,7 +676,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.categories, forKey: .categories)
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -868,7 +868,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appId, forKey: .appId)
             try container.encode(self.appVersion, forKey: .appVersion)
@@ -965,7 +965,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appId, forKey: .appId)
             try container.encode(self.cardId, forKey: .cardId)
@@ -1042,7 +1042,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appDefinition, forKey: .appDefinition)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -1139,7 +1139,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             try container.encode(self.libraryItemId, forKey: .libraryItemId)
@@ -1167,7 +1167,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appId, forKey: .appId)
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -1195,7 +1195,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appId, key: "appId")
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -1243,7 +1243,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             try container.encode(self.libraryItemId, forKey: .libraryItemId)
@@ -1271,7 +1271,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appId, forKey: .appId)
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -1324,7 +1324,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             try container.encode(self.sessionId, forKey: .sessionId)
@@ -1542,7 +1542,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appId, key: "appId")
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -1637,7 +1637,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.appId, key: "appId")
             request.encodeQuery(self.appVersion, key: "appVersion")
@@ -1730,7 +1730,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             request.encodeQuery(self.sessionId, key: "sessionId")
@@ -1756,7 +1756,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             request.encodeQuery(self.sessionId, key: "sessionId")
@@ -1869,7 +1869,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appId, forKey: .appId)
             try container.encode(self.cardId, forKey: .cardId)
@@ -1921,7 +1921,7 @@ extension QApps {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
         }
 
@@ -2002,7 +2002,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
         }
@@ -2043,7 +2043,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.categoryId, key: "categoryId")
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -2092,7 +2092,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             request.encodeQuery(self.sessionId, key: "sessionId")
@@ -2147,7 +2147,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             request.encodeQuery(self.limit, key: "limit")
@@ -2191,7 +2191,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceARN, key: "resourceARN")
         }
@@ -2289,7 +2289,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             try container.encodeIfPresent(self.options, forKey: .options)
@@ -2633,7 +2633,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appId, forKey: .appId)
             try container.encode(self.appVersion, forKey: .appVersion)
@@ -2693,7 +2693,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             try container.encode(self.sessionId, forKey: .sessionId)
@@ -2766,7 +2766,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceARN, key: "resourceARN")
             try container.encode(self.tags, forKey: .tags)
@@ -2879,7 +2879,7 @@ extension QApps {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.quotaCode = try container.decode(String.self, forKey: .quotaCode)
             self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
@@ -2905,7 +2905,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceARN, key: "resourceARN")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -2947,7 +2947,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.categories, forKey: .categories)
             request.encodeHeader(self.instanceId, key: "instance-id")
@@ -2986,7 +2986,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             try container.encodeIfPresent(self.isVerified, forKey: .isVerified)
@@ -3089,7 +3089,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.appDefinition, forKey: .appDefinition)
             try container.encode(self.appId, forKey: .appId)
@@ -3193,7 +3193,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.appId, forKey: .appId)
             try container.encodeIfPresent(self.grantPermissions, forKey: .grantPermissions)
@@ -3252,7 +3252,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             try container.encode(self.sessionId, forKey: .sessionId)
@@ -3292,7 +3292,7 @@ extension QApps {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.instanceId, key: "instance-id")
             try container.encode(self.sessionId, forKey: .sessionId)

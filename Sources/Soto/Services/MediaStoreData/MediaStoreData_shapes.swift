@@ -68,7 +68,7 @@ extension MediaStoreData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.path, key: "Path")
         }
@@ -96,7 +96,7 @@ extension MediaStoreData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.path, key: "Path")
         }
@@ -133,7 +133,7 @@ extension MediaStoreData {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentLength = try response.decodeHeaderIfPresent(Int64.self, key: "Content-Length")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
@@ -157,7 +157,7 @@ extension MediaStoreData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.path, key: "Path")
             request.encodeHeader(self.range, key: "Range")
@@ -206,7 +206,7 @@ extension MediaStoreData {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
@@ -271,7 +271,7 @@ extension MediaStoreData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "MaxResults")
             request.encodeQuery(self.nextToken, key: "NextToken")
@@ -332,7 +332,7 @@ extension MediaStoreData {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodeHeader(self.cacheControl, key: "Cache-Control")

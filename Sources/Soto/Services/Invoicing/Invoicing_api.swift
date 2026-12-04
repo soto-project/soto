@@ -100,7 +100,7 @@ public struct Invoicing: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "Invoicing",
+            serviceShapeName: "Invoicing",
             serviceName: "Invoicing",
             serviceIdentifier: "invoicing",
             serviceProtocol: .json(version: "1.0"),

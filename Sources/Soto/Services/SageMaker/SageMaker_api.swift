@@ -141,7 +141,7 @@ public struct SageMaker: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "SageMaker",
+            serviceShapeName: "SageMaker",
             serviceName: "SageMaker",
             serviceIdentifier: "api.sagemaker",
             signingName: "sagemaker",

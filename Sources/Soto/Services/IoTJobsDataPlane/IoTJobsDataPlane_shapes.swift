@@ -124,7 +124,7 @@ extension IoTJobsDataPlane {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.executionNumber, key: "executionNumber")
             request.encodeQuery(self.includeJobDocument, key: "includeJobDocument")
@@ -166,7 +166,7 @@ extension IoTJobsDataPlane {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.thingName, key: "thingName")
         }
@@ -383,7 +383,7 @@ extension IoTJobsDataPlane {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.statusDetails, forKey: .statusDetails)
             try container.encodeIfPresent(self.stepTimeoutInMinutes, forKey: .stepTimeoutInMinutes)
@@ -471,7 +471,7 @@ extension IoTJobsDataPlane {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.executionNumber, forKey: .executionNumber)
             try container.encodeIfPresent(self.expectedVersion, forKey: .expectedVersion)

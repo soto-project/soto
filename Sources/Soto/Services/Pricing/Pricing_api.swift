@@ -100,7 +100,7 @@ public struct Pricing: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSPriceListService",
+            serviceShapeName: "AWSPriceListService",
             serviceName: "Pricing",
             serviceIdentifier: "api.pricing",
             signingName: "pricing",

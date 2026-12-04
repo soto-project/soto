@@ -352,7 +352,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.attendees, forKey: .attendees)
             request.encodePath(self.meetingId, key: "MeetingId")
@@ -406,7 +406,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.capabilities, forKey: .capabilities)
             try container.encode(self.excludedAttendeeIds, forKey: .excludedAttendeeIds)
@@ -497,7 +497,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.capabilities, forKey: .capabilities)
             try container.encode(self.externalUserId, forKey: .externalUserId)
@@ -765,7 +765,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attendeeId, key: "AttendeeId")
             request.encodePath(self.meetingId, key: "MeetingId")
@@ -789,7 +789,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meetingId, key: "MeetingId")
         }
@@ -963,7 +963,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attendeeId, key: "AttendeeId")
             request.encodePath(self.meetingId, key: "MeetingId")
@@ -1001,7 +1001,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meetingId, key: "MeetingId")
         }
@@ -1060,7 +1060,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "max-results")
             request.encodePath(self.meetingId, key: "MeetingId")
@@ -1105,7 +1105,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceARN, key: "arn")
         }
@@ -1355,7 +1355,7 @@ extension ChimeSDKMeetings {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.code = try container.decodeIfPresent(String.self, forKey: .code)
             self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
@@ -1381,7 +1381,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meetingId, key: "MeetingId")
             try container.encode(self.transcriptionConfiguration, forKey: .transcriptionConfiguration)
@@ -1407,7 +1407,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.meetingId, key: "MeetingId")
         }
@@ -1622,7 +1622,7 @@ extension ChimeSDKMeetings {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.attendeeId, key: "AttendeeId")
             try container.encode(self.capabilities, forKey: .capabilities)

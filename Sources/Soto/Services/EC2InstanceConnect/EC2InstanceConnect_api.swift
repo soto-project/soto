@@ -100,7 +100,7 @@ public struct EC2InstanceConnect: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSEC2InstanceConnectService",
+            serviceShapeName: "AWSEC2InstanceConnectService",
             serviceName: "EC2InstanceConnect",
             serviceIdentifier: "ec2-instance-connect",
             serviceProtocol: .json(version: "1.1"),

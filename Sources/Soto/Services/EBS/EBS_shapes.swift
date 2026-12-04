@@ -210,7 +210,7 @@ extension EBS {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.changedBlocksCount, key: "x-amz-ChangedBlocksCount")
             request.encodeHeader(self.checksum, key: "x-amz-Checksum")
@@ -261,7 +261,7 @@ extension EBS {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.blockIndex, key: "BlockIndex")
             request.encodeQuery(self.blockToken, key: "blockToken")
@@ -300,7 +300,7 @@ extension EBS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.blockData = try container.decode(AWSHTTPBody.self)
             self.checksum = try response.decodeHeaderIfPresent(String.self, key: "x-amz-Checksum")
@@ -333,7 +333,7 @@ extension EBS {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.firstSnapshotId, key: "firstSnapshotId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -408,7 +408,7 @@ extension EBS {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "pageToken")
@@ -489,7 +489,7 @@ extension EBS {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.blockData)
             request.encodePath(self.blockIndex, key: "BlockIndex")
@@ -527,7 +527,7 @@ extension EBS {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             self.checksum = try response.decodeHeaderIfPresent(String.self, key: "x-amz-Checksum")
             self.checksumAlgorithm = try response.decodeHeaderIfPresent(ChecksumAlgorithm.self, key: "x-amz-Checksum-Algorithm")
         }

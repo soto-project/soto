@@ -63,7 +63,7 @@ extension SagemakerJobRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeHeader(self.jobArn, key: "X-Amzn-SageMaker-Job-Arn")
@@ -108,7 +108,7 @@ extension SagemakerJobRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodeHeader(self.jobArn, key: "X-Amzn-SageMaker-Job-Arn")
@@ -140,7 +140,7 @@ extension SagemakerJobRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
@@ -167,7 +167,7 @@ extension SagemakerJobRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             try container.encode(self.body)
             request.encodeHeader(self.jobArn, key: "X-Amzn-SageMaker-Job-Arn")
@@ -199,7 +199,7 @@ extension SagemakerJobRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
@@ -229,7 +229,7 @@ extension SagemakerJobRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodeHeader(self.jobArn, key: "X-Amzn-SageMaker-Job-Arn")

@@ -4807,7 +4807,7 @@ extension DynamoDB {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeHeader(self.confirmRemoveSelfResourceAccess, key: "x-amz-confirm-remove-self-resource-access")
             try container.encodeIfPresent(self.expectedRevisionId, forKey: .expectedRevisionId)

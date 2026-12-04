@@ -100,7 +100,7 @@ public struct FraudDetector: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSHawksNestServiceFacade",
+            serviceShapeName: "AWSHawksNestServiceFacade",
             serviceName: "FraudDetector",
             serviceIdentifier: "frauddetector",
             serviceProtocol: .json(version: "1.1"),

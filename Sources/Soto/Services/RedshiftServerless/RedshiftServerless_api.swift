@@ -112,7 +112,7 @@ public struct RedshiftServerless: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "RedshiftServerless",
+            serviceShapeName: "RedshiftServerless",
             serviceName: "RedshiftServerless",
             serviceIdentifier: "redshift-serverless",
             serviceProtocol: .json(version: "1.1"),

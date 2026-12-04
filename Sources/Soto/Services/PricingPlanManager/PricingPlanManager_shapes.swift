@@ -77,7 +77,7 @@ extension PricingPlanManager {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.arn, forKey: .arn)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -110,7 +110,7 @@ extension PricingPlanManager {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.subscription = try container.decode(Subscription.self)
@@ -138,7 +138,7 @@ extension PricingPlanManager {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.arn, forKey: .arn)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -175,7 +175,7 @@ extension PricingPlanManager {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.subscription = try container.decode(Subscription.self)
@@ -200,7 +200,7 @@ extension PricingPlanManager {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.arn, forKey: .arn)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -233,7 +233,7 @@ extension PricingPlanManager {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.subscription = try container.decode(Subscription.self)
@@ -258,7 +258,7 @@ extension PricingPlanManager {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.arn, forKey: .arn)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -291,7 +291,7 @@ extension PricingPlanManager {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.subscription = try container.decode(Subscription.self)
@@ -368,7 +368,7 @@ extension PricingPlanManager {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.subscription = try container.decode(Subscription.self)
@@ -396,7 +396,7 @@ extension PricingPlanManager {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.arn, forKey: .arn)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -433,7 +433,7 @@ extension PricingPlanManager {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.subscription = try container.decode(Subscription.self)
@@ -474,7 +474,7 @@ extension PricingPlanManager {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.subscription = try container.decode(Subscription.self)
@@ -681,7 +681,7 @@ extension PricingPlanManager {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.arn, forKey: .arn)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -718,7 +718,7 @@ extension PricingPlanManager {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.eTag = try response.decodeHeader(String.self, key: "ETag")
             self.subscription = try container.decode(Subscription.self)

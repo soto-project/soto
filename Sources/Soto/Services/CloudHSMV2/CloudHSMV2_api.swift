@@ -133,7 +133,7 @@ public struct CloudHSMV2: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "BaldrApiService",
+            serviceShapeName: "BaldrApiService",
             serviceName: "CloudHSMV2",
             serviceIdentifier: "cloudhsmv2",
             signingName: "cloudhsm",

@@ -177,7 +177,7 @@ public struct KendraRanking: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSKendraRerankingFrontendService",
+            serviceShapeName: "AWSKendraRerankingFrontendService",
             serviceName: "KendraRanking",
             serviceIdentifier: "kendra-ranking",
             serviceProtocol: .json(version: "1.0"),

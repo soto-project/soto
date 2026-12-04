@@ -110,7 +110,7 @@ public struct Health: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSHealth_20160804",
+            serviceShapeName: "AWSHealth_20160804",
             serviceName: "Health",
             serviceIdentifier: "health",
             serviceProtocol: .json(version: "1.1"),

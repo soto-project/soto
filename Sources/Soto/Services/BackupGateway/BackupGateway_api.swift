@@ -100,7 +100,7 @@ public struct BackupGateway: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "BackupOnPremises_v20210101",
+            serviceShapeName: "BackupOnPremises_v20210101",
             serviceName: "BackupGateway",
             serviceIdentifier: "backup-gateway",
             serviceProtocol: .json(version: "1.0"),

@@ -107,7 +107,7 @@ public struct IdentityStore: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSIdentityStore",
+            serviceShapeName: "AWSIdentityStore",
             serviceName: "IdentityStore",
             serviceIdentifier: "identitystore",
             serviceProtocol: .json(version: "1.1"),

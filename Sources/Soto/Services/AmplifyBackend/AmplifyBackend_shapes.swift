@@ -444,7 +444,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -509,7 +509,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             try container.encodeIfPresent(self.backendEnvironmentName, forKey: .backendEnvironmentName)
@@ -687,7 +687,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             try container.encodeIfPresent(self.backendEnvironmentName, forKey: .backendEnvironmentName)
@@ -839,7 +839,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             try container.encodeIfPresent(self.backendManagerAppId, forKey: .backendManagerAppId)
@@ -959,7 +959,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             try container.encodeIfPresent(self.backendEnvironmentName, forKey: .backendEnvironmentName)
@@ -1032,7 +1032,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
         }
@@ -1085,7 +1085,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1149,7 +1149,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1208,7 +1208,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1270,7 +1270,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1323,7 +1323,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.sessionId, key: "SessionId")
@@ -1380,7 +1380,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1442,7 +1442,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1495,7 +1495,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1555,7 +1555,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1613,7 +1613,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1678,7 +1678,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             try container.encodeIfPresent(self.backendEnvironmentName, forKey: .backendEnvironmentName)
@@ -1743,7 +1743,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1820,7 +1820,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.sessionId, key: "SessionId")
@@ -1880,7 +1880,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -1951,7 +1951,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -2019,7 +2019,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -2147,7 +2147,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             try container.encodeIfPresent(self.cleanAmplifyApp, forKey: .cleanAmplifyApp)
@@ -2198,7 +2198,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
         }
@@ -2329,7 +2329,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -2502,7 +2502,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -2641,7 +2641,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             try container.encodeIfPresent(self.loginAuthConfig, forKey: .loginAuthConfig)
@@ -2700,7 +2700,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")
@@ -2776,7 +2776,7 @@ extension AmplifyBackend {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.appId, key: "AppId")
             request.encodePath(self.backendEnvironmentName, key: "BackendEnvironmentName")

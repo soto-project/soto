@@ -153,7 +153,7 @@ public struct CloudWatchEvents: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AWSEvents",
+            serviceShapeName: "AWSEvents",
             serviceName: "CloudWatchEvents",
             serviceIdentifier: "events",
             serviceProtocol: .json(version: "1.1"),

@@ -1165,7 +1165,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.administratorId, forKey: .administratorId)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -1203,7 +1203,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.invitationId, forKey: .invitationId)
@@ -1717,7 +1717,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.findingIds, forKey: .findingIds)
@@ -2821,7 +2821,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.action, forKey: .action)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -2909,7 +2909,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activate, forKey: .activate)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -2982,7 +2982,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -3087,7 +3087,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountDetails, forKey: .accountDetails)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -3162,7 +3162,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.destinationProperties, forKey: .destinationProperties)
@@ -3242,7 +3242,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.findingTypes, forKey: .findingTypes)
@@ -3298,7 +3298,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activate, forKey: .activate)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -3387,7 +3387,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activate, forKey: .activate)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -3475,7 +3475,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activate, forKey: .activate)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -3745,7 +3745,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.associationId, key: "AssociationId")
             request.encodePath(self.ruleId, key: "RuleId")
@@ -3780,7 +3780,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.mode, key: "mode")
             request.encodePath(self.ruleId, key: "RuleId")
@@ -3809,7 +3809,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
         }
@@ -3839,7 +3839,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.filterName, key: "FilterName")
@@ -3870,7 +3870,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.ipSetId, key: "IpSetId")
@@ -3935,7 +3935,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.malwareProtectionPlanId, key: "MalwareProtectionPlanId")
         }
@@ -3956,7 +3956,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountIds, forKey: .accountIds)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -4005,7 +4005,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.destinationId, key: "DestinationId")
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -4036,7 +4036,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.threatEntitySetId, key: "ThreatEntitySetId")
@@ -4067,7 +4067,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.threatIntelSetId, key: "ThreatIntelSetId")
@@ -4098,7 +4098,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.trustedEntitySetId, key: "TrustedEntitySetId")
@@ -4138,7 +4138,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.filterCriteria, forKey: .filterCriteria)
@@ -4197,7 +4197,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -4272,7 +4272,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.destinationId, key: "DestinationId")
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -4610,7 +4610,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
         }
@@ -4637,7 +4637,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
         }
@@ -4667,7 +4667,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountIds, forKey: .accountIds)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -5531,7 +5531,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
         }
@@ -5574,7 +5574,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.filterCriteria, forKey: .filterCriteria)
@@ -5620,7 +5620,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.associationId, key: "AssociationId")
             request.encodePath(self.ruleId, key: "RuleId")
@@ -5669,7 +5669,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.mode, key: "mode")
             request.encodePath(self.ruleId, key: "RuleId")
@@ -5708,7 +5708,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.ruleId, key: "RuleId")
         }
@@ -5746,7 +5746,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
         }
@@ -5827,7 +5827,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.filterName, key: "FilterName")
@@ -5903,7 +5903,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.findingIds, forKey: .findingIds)
@@ -5976,7 +5976,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.findingCriteria, forKey: .findingCriteria)
@@ -6035,7 +6035,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.ipSetId, key: "IpSetId")
@@ -6096,7 +6096,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.investigationId, key: "InvestigationId")
@@ -6151,7 +6151,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.malwareProtectionPlanId, key: "MalwareProtectionPlanId")
         }
@@ -6211,7 +6211,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.scanId, key: "ScanId")
         }
@@ -6349,7 +6349,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
         }
@@ -6390,7 +6390,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
         }
@@ -6430,7 +6430,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountIds, forKey: .accountIds)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -6483,7 +6483,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountIds, forKey: .accountIds)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -6550,7 +6550,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.accountIds, forKey: .accountIds)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -6603,7 +6603,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.threatEntitySetId, key: "ThreatEntitySetId")
@@ -6676,7 +6676,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.threatIntelSetId, key: "ThreatIntelSetId")
@@ -6737,7 +6737,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodePath(self.trustedEntitySetId, key: "TrustedEntitySetId")
@@ -6822,7 +6822,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -7259,7 +7259,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountIds, forKey: .accountIds)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -7778,7 +7778,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.filterCriteria, forKey: .filterCriteria)
@@ -7840,7 +7840,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.mode, key: "mode")
@@ -7893,7 +7893,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -7988,7 +7988,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8036,7 +8036,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8093,7 +8093,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.findingCriteria, forKey: .findingCriteria)
@@ -8152,7 +8152,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8206,7 +8206,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -8262,7 +8262,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8304,7 +8304,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.nextToken, key: "nextToken")
         }
@@ -8392,7 +8392,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.filterCriteria, forKey: .filterCriteria)
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8449,7 +8449,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8498,7 +8498,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8546,7 +8546,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8591,7 +8591,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
         }
@@ -8633,7 +8633,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8684,7 +8684,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -8735,7 +8735,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -11867,7 +11867,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountIds, forKey: .accountIds)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -11916,7 +11916,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountIds, forKey: .accountIds)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -11983,7 +11983,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -12159,7 +12159,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.findingIds, forKey: .findingIds)
@@ -12228,7 +12228,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.resourceArn, key: "ResourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -12268,7 +12268,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.associationId, key: "AssociationId")
             try container.encodeIfPresent(self.mode, forKey: .mode)
@@ -12312,7 +12312,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.excludeAccountIds, forKey: .excludeAccountIds)
             try container.encodeIfPresent(self.includeAccountIds, forKey: .includeAccountIds)
@@ -12379,7 +12379,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.dataSources, forKey: .dataSources)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -12430,7 +12430,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.action, forKey: .action)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -12490,7 +12490,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.comments, forKey: .comments)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -12544,7 +12544,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activate, forKey: .activate)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -12596,7 +12596,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.actions, forKey: .actions)
             request.encodePath(self.malwareProtectionPlanId, key: "MalwareProtectionPlanId")
@@ -12631,7 +12631,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.detectorId, key: "DetectorId")
             try container.encodeIfPresent(self.ebsSnapshotPreservation, forKey: .ebsSnapshotPreservation)
@@ -12682,7 +12682,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.accountIds, forKey: .accountIds)
             try container.encodeIfPresent(self.dataSources, forKey: .dataSources)
@@ -12754,7 +12754,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.autoEnable, forKey: .autoEnable)
             try container.encodeIfPresent(self.autoEnableOrganizationMembers, forKey: .autoEnableOrganizationMembers)
@@ -12814,7 +12814,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.destinationId, key: "DestinationId")
             try container.encodeIfPresent(self.destinationProperties, forKey: .destinationProperties)
@@ -12878,7 +12878,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activate, forKey: .activate)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -12937,7 +12937,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activate, forKey: .activate)
             request.encodePath(self.detectorId, key: "DetectorId")
@@ -12995,7 +12995,7 @@ extension GuardDuty {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.activate, forKey: .activate)
             request.encodePath(self.detectorId, key: "DetectorId")

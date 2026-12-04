@@ -2338,7 +2338,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "assetId")
             try container.encode(self.childAssetId, forKey: .childAssetId)
@@ -2423,7 +2423,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.alias, key: "alias")
             request.encodeQuery(self.assetId, key: "assetId")
@@ -2537,7 +2537,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.associateDataSegmentEntries, forKey: .associateDataSegmentEntries)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -2605,7 +2605,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.assetIds, forKey: .assetIds)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -2667,7 +2667,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodePath(self.datasetId, key: "datasetId")
@@ -2740,7 +2740,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodePath(self.datasetId, key: "datasetId")
@@ -2808,7 +2808,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.assetIds, forKey: .assetIds)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -3521,7 +3521,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "jobId")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -3577,7 +3577,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.pipelineExecutionId, key: "pipelineExecutionId")
             request.encodePath(self.pipelineName, key: "pipelineName")
@@ -3631,7 +3631,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.queryId, key: "queryId")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -4462,7 +4462,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.assetModelCompositeModelDescription, forKey: .assetModelCompositeModelDescription)
             try container.encodeIfPresent(self.assetModelCompositeModelExternalId, forKey: .assetModelCompositeModelExternalId)
@@ -5014,7 +5014,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.destinationS3Uri, forKey: .destinationS3Uri)
@@ -5186,7 +5186,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.jobConfiguration, forKey: .jobConfiguration)
@@ -5325,7 +5325,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.computations, forKey: .computations)
@@ -5625,7 +5625,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -6203,7 +6203,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPolicyId, key: "accessPolicyId")
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -6238,7 +6238,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -6285,7 +6285,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelCompositeModelId, key: "assetModelCompositeModelId")
             request.encodePath(self.assetModelId, key: "assetModelId")
@@ -6345,7 +6345,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelId, key: "assetModelId")
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -6414,7 +6414,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelId, key: "assetModelId")
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -6468,7 +6468,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "assetId")
             request.encodeQuery(self.clientToken, key: "clientToken")
@@ -6517,7 +6517,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.computationModelId, key: "computationModelId")
@@ -6562,7 +6562,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.dashboardId, key: "dashboardId")
@@ -6630,7 +6630,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.datasetId, key: "datasetId")
@@ -6676,7 +6676,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayId, key: "gatewayId")
         }
@@ -6703,7 +6703,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.pipelineName, key: "pipelineName")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -6748,7 +6748,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.portalId, key: "portalId")
@@ -6793,7 +6793,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.projectId, key: "projectId")
@@ -6828,7 +6828,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskName, key: "taskName")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -6882,7 +6882,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.alias, key: "alias")
             request.encodeQuery(self.assetId, key: "assetId")
@@ -6926,7 +6926,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.clientToken, key: "clientToken")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -6968,7 +6968,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPolicyId, key: "accessPolicyId")
         }
@@ -7030,7 +7030,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.actionId, key: "actionId")
         }
@@ -7091,7 +7091,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.id, key: "id")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -7172,7 +7172,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetCompositeModelId, key: "assetCompositeModelId")
             request.encodePath(self.assetId, key: "assetId")
@@ -7256,7 +7256,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelCompositeModelId, key: "assetModelCompositeModelId")
             request.encodePath(self.assetModelId, key: "assetModelId")
@@ -7343,7 +7343,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelId, key: "assetModelId")
             request.encodePath(self.interfaceAssetModelId, key: "interfaceAssetModelId")
@@ -7403,7 +7403,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelId, key: "assetModelId")
             request.encodeQuery(self.assetModelVersion, key: "assetModelVersion")
@@ -7475,7 +7475,7 @@ extension IoTSiteWise {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.assetModelArn = try container.decode(String.self, forKey: .assetModelArn)
             self.assetModelCompositeModels = try container.decodeIfPresent([AssetModelCompositeModel].self, forKey: .assetModelCompositeModels)
@@ -7527,7 +7527,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "assetId")
             request.encodePath(self.propertyId, key: "propertyId")
@@ -7592,7 +7592,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "assetId")
             request.encodeQuery(self.excludeProperties, key: "excludeProperties")
@@ -7682,7 +7682,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "jobId")
             request.encodeQuery(self.workspaceName, key: "workspaceName")
@@ -7778,7 +7778,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.computationModelId, key: "computationModelId")
             request.encodeQuery(self.resolveToResourceId, key: "resolveToResourceId")
@@ -7832,7 +7832,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.computationModelId, key: "computationModelId")
             request.encodeQuery(self.computationModelVersion, key: "computationModelVersion")
@@ -7912,7 +7912,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.dashboardId, key: "dashboardId")
         }
@@ -7981,7 +7981,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "jobId")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -8057,7 +8057,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetId, key: "datasetId")
             request.encodeQuery(self.datasetVersion, key: "datasetVersion")
@@ -8180,7 +8180,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.jobId, key: "jobId")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -8267,7 +8267,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.executionId, key: "executionId")
         }
@@ -8347,7 +8347,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.capabilityNamespace, key: "capabilityNamespace")
             request.encodePath(self.gatewayId, key: "gatewayId")
@@ -8401,7 +8401,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayId, key: "gatewayId")
         }
@@ -8467,7 +8467,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.workspaceName, key: "workspaceName")
         }
@@ -8517,7 +8517,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -8619,7 +8619,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.pipelineName, key: "pipelineName")
             request.encodeQuery(self.pipelineVersion, key: "version")
@@ -8701,7 +8701,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.portalId, key: "portalId")
         }
@@ -8803,7 +8803,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.projectId, key: "projectId")
         }
@@ -8868,7 +8868,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.queryId, key: "queryId")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -8933,7 +8933,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.searchId, key: "searchId")
             request.encodePath(self.workspaceName, key: "workspaceName")
@@ -9054,7 +9054,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.taskName, key: "taskName")
             request.encodeQuery(self.taskVersion, key: "version")
@@ -9141,7 +9141,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.alias, key: "alias")
             request.encodeQuery(self.assetId, key: "assetId")
@@ -9226,7 +9226,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.workspaceName, key: "workspaceName")
         }
@@ -9333,7 +9333,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "assetId")
             try container.encode(self.childAssetId, forKey: .childAssetId)
@@ -9418,7 +9418,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.alias, key: "alias")
             request.encodeQuery(self.assetId, key: "assetId")
@@ -10255,7 +10255,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aggregateTypes, key: "aggregateTypes")
             request.encodeQuery(self.assetId, key: "assetId")
@@ -10347,7 +10347,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assetId, key: "assetId")
             request.encodeQuery(self.endDate, key: "endDate")
@@ -10415,7 +10415,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assetId, key: "assetId")
             request.encodeQuery(self.propertyAlias, key: "propertyAlias")
@@ -10479,7 +10479,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.endTime, forKey: .endTime)
             try container.encodeIfPresent(self.formatSettings, forKey: .formatSettings)
@@ -10592,7 +10592,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assetId, key: "assetId")
             request.encodeQuery(self.endTimeInSeconds, key: "endTimeInSeconds")
@@ -10679,7 +10679,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -10746,7 +10746,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -11141,7 +11141,7 @@ extension IoTSiteWise {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSEventStream<ResponseStream>.self)
             self.conversationId = try response.decodeHeader(String.self, key: "x-amz-iotsitewise-assistant-conversation-id")
@@ -11245,7 +11245,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.iamArn, key: "iamArn")
             request.encodeQuery(self.identityId, key: "identityId")
@@ -11319,7 +11319,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -11377,7 +11377,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -11431,7 +11431,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelId, key: "assetModelId")
             request.encodeQuery(self.assetModelVersion, key: "assetModelVersion")
@@ -11494,7 +11494,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelId, key: "assetModelId")
             request.encodeQuery(self.assetModelVersion, key: "assetModelVersion")
@@ -11555,7 +11555,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assetModelTypes, key: "assetModelTypes")
             request.encodeQuery(self.assetModelVersion, key: "assetModelVersion")
@@ -11612,7 +11612,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "assetId")
             request.encodeQuery(self.filter, key: "filter")
@@ -11671,7 +11671,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "assetId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -11730,7 +11730,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.assetModelId, key: "assetModelId")
             request.encodeQuery(self.filter, key: "filter")
@@ -11792,7 +11792,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "assetId")
             request.encodeQuery(self.hierarchyId, key: "hierarchyId")
@@ -11855,7 +11855,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.filter, key: "filter")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -11911,7 +11911,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelId, key: "assetModelId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -12015,7 +12015,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.computationModelId, key: "computationModelId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -12070,7 +12070,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.computationModelType, key: "computationModelType")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -12122,7 +12122,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -12180,7 +12180,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetId, key: "datasetId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -12245,7 +12245,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetId, key: "datasetId")
             request.encodeQuery(self.datasetVersion, key: "datasetVersion")
@@ -12311,7 +12311,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.filter, key: "filter")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -12372,7 +12372,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.datasetType, key: "datasetType")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -12462,7 +12462,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.datasetId, key: "datasetId")
             request.encodeQuery(self.endDate, key: "endDate")
@@ -12548,7 +12548,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.actionType, key: "actionType")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -12610,7 +12610,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -12661,7 +12661,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.interfaceAssetModelId, key: "interfaceAssetModelId")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -12746,7 +12746,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.endTimeAfter, key: "endTimeAfter")
             request.encodeQuery(self.endTimeBefore, key: "endTimeBefore")
@@ -12809,7 +12809,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -12860,7 +12860,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -12911,7 +12911,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -12966,7 +12966,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -13024,7 +13024,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.filter, key: "filter")
             request.encodeQuery(self.maxResults, key: "maxResults")
@@ -13130,7 +13130,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.listSearchesFilters, forKey: .listSearchesFilters)
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
@@ -13186,7 +13186,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
         }
@@ -13229,7 +13229,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -13292,7 +13292,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.aliasPrefix, key: "aliasPrefix")
             request.encodeQuery(self.assetId, key: "assetId")
@@ -13356,7 +13356,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
@@ -14100,7 +14100,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetModelId, key: "assetModelId")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -14814,7 +14814,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.executionEnvironmentVariableOverrides, forKey: .executionEnvironmentVariableOverrides)
@@ -14878,7 +14878,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.queryStatement, forKey: .queryStatement)
@@ -14947,7 +14947,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.groupId, forKey: .groupId)
@@ -15020,7 +15020,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
             try container.encode(self.tags, forKey: .tags)
@@ -15381,7 +15381,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.resourceArn, key: "resourceArn")
             request.encodeQuery(self.tagKeys, key: "tagKeys")
@@ -15426,7 +15426,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessPolicyId, key: "accessPolicyId")
             try container.encode(self.accessPolicyIdentity, forKey: .accessPolicyIdentity)
@@ -15495,7 +15495,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.assetModelCompositeModelDescription, forKey: .assetModelCompositeModelDescription)
             try container.encodeIfPresent(self.assetModelCompositeModelExternalId, forKey: .assetModelCompositeModelExternalId)
@@ -15605,7 +15605,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.assetModelCompositeModels, forKey: .assetModelCompositeModels)
             try container.encodeIfPresent(self.assetModelDescription, forKey: .assetModelDescription)
@@ -15703,7 +15703,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.assetId, key: "assetId")
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -15760,7 +15760,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.assetDescription, forKey: .assetDescription)
             try container.encodeIfPresent(self.assetExternalId, forKey: .assetExternalId)
@@ -15838,7 +15838,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.computationModelConfiguration, forKey: .computationModelConfiguration)
@@ -15915,7 +15915,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.dashboardDefinition, forKey: .dashboardDefinition)
@@ -15984,7 +15984,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.datasetConfig, forKey: .datasetConfig)
@@ -16070,7 +16070,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.capabilityConfiguration, forKey: .capabilityConfiguration)
             try container.encode(self.capabilityNamespace, forKey: .capabilityNamespace)
@@ -16125,7 +16125,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.gatewayId, key: "gatewayId")
             try container.encode(self.gatewayName, forKey: .gatewayName)
@@ -16167,7 +16167,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.computations, forKey: .computations)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -16263,7 +16263,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.alarms, forKey: .alarms)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
@@ -16356,7 +16356,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.projectDescription, forKey: .projectDescription)
@@ -16409,7 +16409,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.taskConfiguration, forKey: .taskConfiguration)
@@ -16473,7 +16473,7 @@ extension IoTSiteWise {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.encryptionConfiguration, forKey: .encryptionConfiguration)

@@ -203,7 +203,7 @@ public struct ECR: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "AmazonEC2ContainerRegistry_V20150921",
+            serviceShapeName: "AmazonEC2ContainerRegistry_V20150921",
             serviceName: "ECR",
             serviceIdentifier: "api.ecr",
             signingName: "ecr",

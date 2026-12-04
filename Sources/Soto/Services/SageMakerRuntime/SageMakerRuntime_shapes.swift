@@ -110,7 +110,7 @@ extension SageMakerRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "X-Amzn-SageMaker-Accept")
             try container.encode(self.body)
@@ -172,7 +172,7 @@ extension SageMakerRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.failureLocation = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-SageMaker-FailureLocation")
             self.inferenceId = try container.decodeIfPresent(String.self, forKey: .inferenceId)
@@ -230,7 +230,7 @@ extension SageMakerRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "Accept")
             try container.encode(self.body)
@@ -308,7 +308,7 @@ extension SageMakerRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSHTTPBody.self)
             self.closedSessionId = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-SageMaker-Closed-Session-Id")
@@ -361,7 +361,7 @@ extension SageMakerRuntime {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.singleValueContainer()
             request.encodeHeader(self.accept, key: "X-Amzn-SageMaker-Accept")
             try container.encode(self.body)
@@ -424,7 +424,7 @@ extension SageMakerRuntime {
         }
 
         public init(from decoder: Decoder) throws {
-            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.body = try container.decode(AWSEventStream<ResponseStream>.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-SageMaker-Content-Type")

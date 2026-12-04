@@ -51,7 +51,7 @@ extension EKSAuth {
         }
 
         public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.clusterName, key: "clusterName")
             try container.encodeIfPresent(self.eksNodeName, forKey: .eksNodeName)

@@ -114,7 +114,7 @@ public struct StorageGateway: AWSService {
         self.client = client
         self.config = AWSServiceConfig(
             region: region,
-            amzTarget: "StorageGateway_20130630",
+            serviceShapeName: "StorageGateway_20130630",
             serviceName: "StorageGateway",
             serviceIdentifier: "storagegateway",
             serviceProtocol: .json(version: "1.1"),
