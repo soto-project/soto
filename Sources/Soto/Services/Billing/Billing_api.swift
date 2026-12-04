@@ -73,7 +73,15 @@ public struct Billing: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Billing"),
-                    StandardEndpointProvider()
+                    StandardPartitionEndpointProvider(
+                        endpointPatternType: .serviceRegionDNSSuffix,
+                            partitionEndpointSpecialCases: [
+                                .aws: [
+                                    .init(endpoint: "https://billing.us-east-1.api.aws", region: .useast1, dualStack: true),
+                                    .init(endpoint: "https://billing.us-east-1.api.aws", region: .useast1, dualStack: false),
+                                ],
+                        ]
+                    )
                 ),
                 middleware: middleware,
                 timeout: timeout,

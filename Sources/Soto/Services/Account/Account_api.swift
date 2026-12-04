@@ -73,16 +73,7 @@ public struct Account: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Account"),
-                    ClassicEndpointProvider(
-                        serviceEndpoints: [
-                            "aws-cn-global": "account.cn-northwest-1.amazonaws.com.cn",
-                            "aws-global": "account.us-east-1.amazonaws.com",
-                        ],
-                        partitionEndpoints: [
-                            .aws: (endpoint: "aws-global", region: .useast1),
-                            .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1),
-                        ],
-                    ),
+                    StandardPartitionEndpointProvider(endpointPatternType: .serviceRegionDNSSuffix)
                 ),
                 middleware: middleware,
                 timeout: timeout,

@@ -73,16 +73,19 @@ public struct CloudFront: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "CloudFront"),
-                    ClassicEndpointProvider(
-                        serviceEndpoints: [
-                            "aws-cn-global": "cloudfront.cn-northwest-1.amazonaws.com.cn",
-                            "aws-global": "cloudfront.amazonaws.com",
-                        ],
-                        partitionEndpoints: [
-                            .aws: (endpoint: "aws-global", region: .useast1),
-                            .awscn: (endpoint: "aws-cn-global", region: .cnnorthwest1),
-                        ],
-                    ),
+                    StandardPartitionEndpointProvider(
+                        endpointPatternType: .serviceDNSSuffix,
+                            partitionEndpointSpecialCases: [
+                                .aws: [
+                                    .init(endpoint: "https://cloudfront.global.api.aws", region: .useast1, dualStack: true),
+                                    .init(endpoint: "https://cloudfront-fips.global.api.aws", region: .useast1, dualStack: true, fips: true),
+                                ],
+                                .awscn: [
+                                    .init(endpoint: "https://cloudfront.cn-northwest-1.amazonaws.com.cn", region: .cnnorthwest1),
+                                    .init(endpoint: "https://cloudfront-fips.cn-northwest-1.amazonaws.com.cn", region: .cnnorthwest1, fips: true),
+                                ],
+                        ]
+                    )
                 ),
                 middleware: middleware,
                 timeout: timeout,

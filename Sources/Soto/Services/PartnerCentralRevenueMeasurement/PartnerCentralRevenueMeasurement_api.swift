@@ -73,7 +73,7 @@ public struct PartnerCentralRevenueMeasurement: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "PartnerCentral Revenue Measurement"),
-                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
+                    DualStackOnlyEndpointProvider(StandardPartitionEndpointProvider(endpointPatternType: .awsRecommended))
                 ),
                 middleware: middleware,
                 timeout: timeout,

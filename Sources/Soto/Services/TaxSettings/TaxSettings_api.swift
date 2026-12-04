@@ -73,14 +73,7 @@ public struct TaxSettings: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "TaxSettings"),
-                    ClassicEndpointProvider(
-                        serviceEndpoints: [
-                            "aws-global": "tax.us-east-1.amazonaws.com",
-                        ],
-                        partitionEndpoints: [
-                            .aws: (endpoint: "aws-global", region: .useast1),
-                        ],
-                    ),
+                    StandardPartitionEndpointProvider(endpointPatternType: .serviceRegionDNSSuffix)
                 ),
                 middleware: middleware,
                 timeout: timeout,

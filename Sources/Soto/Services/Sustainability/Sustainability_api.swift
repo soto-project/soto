@@ -73,7 +73,14 @@ public struct Sustainability: AWSService {
                 region: region, 
                 endpointProviders: .init(
                     .environment(sdkID: "Sustainability"),
-                    DualStackOnlyEndpointProvider(StandardEndpointProvider())
+                    DualStackOnlyEndpointProvider(StandardPartitionEndpointProvider(
+                        endpointPatternType: .awsRecommended,
+                            partitionEndpointSpecialCases: [
+                                .aws: [
+                                    .init(endpoint: "https://api.sustainability.{region}.{dualStackDnsSuffix}", region: .useast1, dualStack: true),
+                                ],
+                        ]
+                    ))
                 ),
                 middleware: middleware,
                 timeout: timeout,
