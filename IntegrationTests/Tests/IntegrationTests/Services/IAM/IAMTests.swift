@@ -110,7 +110,7 @@ struct IAMTests {
         }
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Localstack doesn't support policy simulation"))
+    @Test
     func testSimulatePolicy() async throws {
         let iam = IAM(client: AWSClientTrait.client)
         // put a policy on the user
@@ -146,7 +146,7 @@ struct IAMTests {
         }
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Localstack returns the wrong error"))
+    @Test
     func testError() async throws {
         let iam = IAM(client: AWSClientTrait.client)
         let error = await #expect(throws: IAMErrorType.self) {

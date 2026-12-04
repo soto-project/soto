@@ -1,30 +1,51 @@
-# run this with docker-compose -f docker/docker-compose.yml run test
-version: "3.3"
-
+# Run the integration tests against AWS Emulator with:
+#   docker compose -f docker/docker-compose.yml run --rm test
 services:
-  common: &common
-    build: .
+  emulator:
+    build: ./emulator
+    command: ["--telemetry", "off"]
+    mem_limit: 2g
     volumes:
-      - ..:/working
-    working_dir: /working
+      # the emulator writes its credentials and certificate here
+      - emulator-state:/home/emulator/.aws/emulator
+    healthcheck:
+      test: ["CMD", "curl", "--silent", "--fail", "--cacert", "/home/emulator/.aws/emulator/9297/ca.pem", "https://127.0.0.1:9297/__admin/health"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
 
   test:
-    <<: *common
-    build: .
-    volumes:
-      - ..:/working
-    working_dir: /working
+    image: swift:6.3
+    # share the network of the emulator, so that it is reachable as 127.0.0.1,
+    # the address in its certificate
+    network_mode: "service:emulator"
     depends_on:
-      - localstack
-    environment:
-      - LOCALSTACK_ENDPOINT=http://localstack:4566
-    command: /bin/bash -xcl "swift test --enable-test-discovery"
-
-  localstack:
-    image: localstack/localstack
+      emulator:
+        condition: service_healthy
     volumes:
-      - "/tmp/localstack:/tmp/localstack"
+      - ..:/soto
+      - emulator-state:/root/.aws/emulator:ro
+      # keeps the Linux build between runs, apart from a macOS .build folder
+      - test-build:/tmp/soto-build
+    environment:
+      - AWS_ENDPOINT_URL=https://127.0.0.1:9297
+    working_dir: /soto/IntegrationTests
+    command: swift test --scratch-path /tmp/soto-build
 
   shell:
-    <<: *common
+    image: swift:6.3
+    network_mode: "service:emulator"
+    depends_on:
+      emulator:
+        condition: service_healthy
+    volumes:
+      - ..:/soto
+      - emulator-state:/root/.aws/emulator:ro
+    environment:
+      - AWS_ENDPOINT_URL=https://127.0.0.1:9297
+    working_dir: /soto
     entrypoint: /bin/bash
+
+volumes:
+  emulator-state:
+  test-build:

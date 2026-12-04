@@ -1,18 +1,15 @@
-# run this with docker-compose -f docker/docker-compose.yml run test
-version: "3.3"
-
+# Extends docker/docker-compose.yml, which defines the emulator service
 services:
   app:
-    image: swift:5.8
-    volumes:
-      - ..:/workspace
+    image: swift:6.3
+    network_mode: "service:emulator"
     depends_on:
-      - localstack
+      emulator:
+        condition: service_healthy
+    volumes:
+      - ..:/workspace/soto
+      - emulator-state:/root/.aws/emulator:ro
+      - emulator-state:/home/vscode/.aws/emulator:ro
     environment:
-      - LOCALSTACK_ENDPOINT=http://localstack:4566
+      - AWS_ENDPOINT_URL=https://127.0.0.1:9297
     command: sleep infinity
-
-  localstack:
-    image: localstack/localstack
-    ports:
-      - "4566:4566"

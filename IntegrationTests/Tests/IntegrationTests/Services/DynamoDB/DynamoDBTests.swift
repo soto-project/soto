@@ -133,7 +133,7 @@ struct DynamoDBTests {
         }
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Localstack doesn't support dynamoDB endpoints"))
+    @Test
     func testDescribeEndpoints() async throws {
         let dynamoDB = DynamoDB(client: AWSClientTrait.client, region: .useast1)
         _ = try await dynamoDB.describeEndpoints()
