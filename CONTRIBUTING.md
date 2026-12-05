@@ -47,8 +47,7 @@ docker compose -f docker/docker-compose.yml run --rm test
 If you would like to test against real AWS services set the environment variable `AWS_TEST_USE_AWS` to `true`. The tests then create resources in the account your default credentials point to. The emulator does not cover everything. Tests it can't run are skipped when the emulator is used, and each skip says why.
 
 Other environment variables that affect testing include
-- `AWS_TEST_USE_AWS`: Set to `true` to run the tests against AWS instead of AWS Emulator.
-- `AWS_ENDPOINT_URL`: URL of AWS Emulator. SotoCore sends every request to it. The tests stop with an error if it is not set and `AWS_TEST_USE_AWS` is not `true`.
+- `AWS_ENDPOINT_URL` and `AWS_TEST_USE_AWS`: You set one of them. Set `AWS_ENDPOINT_URL` to the URL of AWS Emulator, `scripts/emulator.sh env` prints it. SotoCore sends every request to it. Set `AWS_TEST_USE_AWS` to `true` to run the tests against AWS instead. When neither is set the tests stop with an error, so they never reach AWS by accident.
 - `AWS_CA_BUNDLE`: The emulator uses a self-signed certificate. The tests trust the certificates in this file. The default is `~/.aws/emulator/9297/ca.pem`.
 - `AWS_SHARED_CREDENTIALS_FILE` and `AWS_CONFIG_FILE`: The emulator checks request signatures. It writes the keys it accepts to these files. The defaults are in `~/.aws/emulator/9297/`.
 - `AWS_LOG_LEVEL`: Sets log level of tests
