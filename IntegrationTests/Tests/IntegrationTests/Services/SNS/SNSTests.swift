@@ -52,8 +52,7 @@ struct SNSTests {
         }
     }
 
-    // disabled until we get valid topic arn's returned from Localstack
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Need Topic ARNs from localstack"))
+    @Test
     func testSetTopicAttributes() async throws {
         let sns = SNS(client: AWSClientTrait.client, region: .useast1)
         let name = TestEnvironment.generateResourceName()
@@ -72,7 +71,6 @@ struct SNSTests {
 
     @Test func testError() async throws {
         let sns = SNS(client: AWSClientTrait.client, region: .useast1)
-        guard !TestEnvironment.isUsingLocalstack else { return }
         let error = await #expect(throws: SNSErrorType.self) {
             _ = try await sns.getTopicAttributes(.init(topicArn: "arn:sns:invalid"))
         }

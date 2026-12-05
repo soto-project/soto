@@ -32,10 +32,10 @@ struct EC2Tests {
         _ = try await ec2.with(timeout: .seconds(120)).describeImages(imageRequest)
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Localstack returns unknown values"))
+    @Test
     func testDescribeInstanceTypes() async throws {
         try await testAsset {
-            let httpClient = HTTPClient()
+            let httpClient = TestEnvironment.makeHTTPClient()
             let awsClient = AWSClient(
                 credentialProvider: TestEnvironment.credentialProvider,
                 middleware: TestEnvironment.middlewares,
@@ -68,7 +68,7 @@ struct EC2Tests {
         _ = try await ec2.with(timeout: .seconds(120)).describeImages(imageRequest)
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Localstack returns the wrong error"))
+    @Test
     func testError() async throws {
         let ec2 = EC2(client: AWSClientTrait.client, region: .useast1)
         await #expect(throws: AWSResponseError(errorCode: "InvalidInstanceID.Malformed")) {

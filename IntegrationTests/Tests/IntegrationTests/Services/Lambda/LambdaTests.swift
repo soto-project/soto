@@ -137,7 +137,6 @@ struct LambdaTrait: TestScoping, SuiteTrait {
 }
 
 @Suite(
-    .disabled(if: TestEnvironment.isUsingLocalstack, "Lambda tests don't work with localstack"),
     .awsClient(),
     LambdaTrait()
 )
@@ -160,7 +159,7 @@ struct LambdaTests {
         #expect(payload == "\"hello world\"")
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Lambda tests don't work with localstack"))
+    @Test
     func testInvokeWithEventStream() async throws {
         let lambda = Lambda(client: AWSClientTrait.client, region: .euwest1)
         // invoke the Lambda function created by setUp()

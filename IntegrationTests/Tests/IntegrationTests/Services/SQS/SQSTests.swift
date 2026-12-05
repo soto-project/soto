@@ -84,7 +84,7 @@ struct SQSTests {
         }
     }
 
-    @Test(.disabled(if: TestEnvironment.isUsingLocalstack, "Get wrong error when using Localstack"))
+    @Test(.disabled(if: TestEnvironment.isUsingEmulator, "The emulator returns MissingRequiredParameterException instead of QueueDoesNotExist"))
     func testError() async throws {
         let sqs = SQS(client: AWSClientTrait.client, region: .useast1)
         let error = await #expect(throws: SQSErrorType.self) {

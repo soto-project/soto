@@ -7,10 +7,12 @@ on:
     - 7.x.x
     paths:
     - '**.swift'
+    - 'docker/emulator/version.env'
   pull_request:
     paths:
       - '**.swift'
       - '**.yml'
+      - 'docker/emulator/version.env'
   workflow_dispatch:
 
 concurrency:
@@ -18,9 +20,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  AWS_ACCESS_KEY_ID : ${{ secrets.AWS_ACCESS_KEY_ID }}
-  AWS_SECRET_ACCESS_KEY : ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-  AWS_ENDPOINT_URL : "http://localstack:4566"
   AWS_ENABLE_LOGGING : "true"
   AWS_LOG_LEVEL: "debug"
 
@@ -40,18 +39,40 @@ jobs:
         image:
           - swift:6.3
           - swift:6.4
-    services:
-      localstack:
-        image: localstack/localstack
-        env: 
-          LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
     container:
       image: ${{ matrix.image }}
-      env:
-        LOCALSTACK_ENDPOINT : "http://localstack:4566"
+    env:
+      EMULATOR_PORT: "9297"
     steps:
     - name: Checkout
       uses: actions/checkout@v7.0.1
+    - name: Install AWS Emulator
+      run: |
+        apt-get update
+        apt-get install -y curl
+        # the version and the SHA-256 of each package are in this file
+        . docker/emulator/version.env
+        ARCH="$(dpkg --print-architecture)"
+        EXPECTED="$(eval echo "\$DEB_SHA256_$(echo "$ARCH" | tr 'a-z' 'A-Z')")"
+        curl -fsSLo aws-emulator.deb "https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/aws-emulator_${EMULATOR_VERSION}-1_${ARCH}.deb"
+        echo "$EXPECTED  aws-emulator.deb" | sha256sum --check -
+        apt-get install -y ./aws-emulator.deb
+    - name: Start AWS Emulator
+      run: |
+        aws-emulator --telemetry off --port "$EMULATOR_PORT" > emulator.log 2>&1 &
+        EMULATOR_DIR="$HOME/.aws/emulator/$EMULATOR_PORT"
+        healthy=false
+        for _ in $(seq 1 60); do
+          if curl --silent --fail --cacert "$EMULATOR_DIR/ca.pem" "https://127.0.0.1:$EMULATOR_PORT/__admin/health"; then
+            healthy=true; break
+          fi
+          sleep 1
+        done
+        if [ "$healthy" != true ]; then cat emulator.log; exit 1; fi
+        echo "AWS_ENDPOINT_URL=https://127.0.0.1:$EMULATOR_PORT" >> "$GITHUB_ENV"
+        echo "AWS_CA_BUNDLE=$EMULATOR_DIR/ca.pem" >> "$GITHUB_ENV"
+        echo "AWS_SHARED_CREDENTIALS_FILE=$EMULATOR_DIR/emulator_credentials" >> "$GITHUB_ENV"
+        echo "AWS_CONFIG_FILE=$EMULATOR_DIR/config" >> "$GITHUB_ENV"
     - name: Test Resource Prefix
       # set AWS_TEST_RESOURCE_PREFIX environment variable to a random series of 8 letters
       run: |
@@ -61,3 +82,6 @@ jobs:
       run: |
         cd IntegrationTests
         swift test
+    - name: Emulator log
+      if: failure()
+      run: cat emulator.log

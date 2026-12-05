@@ -17,7 +17,6 @@ import SotoApiGatewayV2
 import Testing
 
 @Suite(
-    .disabled(if: TestEnvironment.isUsingLocalstack, "APIGatewayV2 tests don't work with localstack"),
     .awsClient()
 )
 struct APIGatewayV2Tests {

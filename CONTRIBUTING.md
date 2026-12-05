@@ -28,9 +28,28 @@ The main development branch of the repository is  `main`. Each major version rel
 
 ### Testing
 
-By default the Soto tests are setup to use [Localstack](https://github.com/localstack/localstack) for testing. This avoids hitting AWS services while testing. You need to run a localstack server locally to get this to work. As long as you have Docker this can be done by running the script `./scripts/localstack`. If you would like to test against real AWS services set the environment variable `AWS_DISABLE_LOCALSTACK` to `true`. Not all services are supported by Localstack and there are some discrepancies in error messages returned by Localstack and real AWS services. 
+The Soto integration tests in the `IntegrationTests` folder run against [AWS Emulator](https://github.com/aws/aws-emulator) by default. This avoids hitting AWS services while testing. AWS Emulator runs on Linux. On macOS and Windows you run it in a container. With Docker you can start it, with the version the CI uses, by running `./scripts/emulator.sh start`. Then point the tests at it and run them.
+
+```sh
+./scripts/emulator.sh start
+eval "$(./scripts/emulator.sh env)"
+cd IntegrationTests
+swift test
+../scripts/emulator.sh stop
+```
+
+You can also run the emulator and the tests together in containers.
+
+```sh
+docker compose -f docker/docker-compose.yml run --rm test
+```
+
+If you would like to test against real AWS services set the environment variable `AWS_TEST_USE_AWS` to `true`. The tests then create resources in the account your default credentials point to. The emulator does not cover everything. Tests it can't run are skipped when the emulator is used, and each skip says why.
 
 Other environment variables that affect testing include
+- `AWS_ENDPOINT_URL` and `AWS_TEST_USE_AWS`: You set one of them. Set `AWS_ENDPOINT_URL` to the URL of AWS Emulator, `scripts/emulator.sh env` prints it. SotoCore sends every request to it. Set `AWS_TEST_USE_AWS` to `true` to run the tests against AWS instead. When neither is set the tests stop with an error, so they never reach AWS by accident.
+- `AWS_CA_BUNDLE`: The emulator uses a self-signed certificate. The tests trust the certificates in this file. The default is `~/.aws/emulator/9297/ca.pem`.
+- `AWS_SHARED_CREDENTIALS_FILE` and `AWS_CONFIG_FILE`: The emulator checks request signatures. It writes the keys it accepts to these files. The defaults are in `~/.aws/emulator/9297/`.
 - `AWS_LOG_LEVEL`: Sets log level of tests
 - `AWS_ENABLE_LOGGING`: Log requests and responses sent and received by Soto.
 - `AWS_TEST_RESOURCE_PREFIX`: Prefix all resources created by your tests with this string. This means you can run tests hitting AWS services without worrying about clashing with someone else running tests.

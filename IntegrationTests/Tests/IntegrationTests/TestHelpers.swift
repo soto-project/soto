@@ -12,23 +12,63 @@
 //
 //===----------------------------------------------------------------------===//
 
+import AsyncHTTPClient
 import Dispatch
 import Foundation
 import Logging
 import NIOCore
+import NIOSSL
 import Testing
 
 @testable import SotoCore
 
 /// Provide various test environment variables
 enum TestEnvironment {
-    /// are we using Localstack to test. Also return use localstack if we are running a github action and don't have an access key if
-    static var isUsingLocalstack: Bool {
-        Environment["AWS_ENDPOINT_URL"] == "http://localhost:4566" || Environment["AWS_ENDPOINT_URL"] == "http://localstack:4566"
+    /// Are we testing against AWS Emulator. This is the default. Set `AWS_TEST_USE_AWS=true` to test against AWS.
+    ///
+    /// SotoCore sends the requests to the emulator when `AWS_ENDPOINT_URL` is set to its URL.
+    static var isUsingEmulator: Bool {
+        Environment["AWS_TEST_USE_AWS"] != "true"
     }
 
+    /// Folder where AWS Emulator writes its credentials and certificate for its default port
+    private static var emulatorDirectory: String {
+        "\(NSHomeDirectory())/.aws/emulator/9297"
+    }
+
+    /// Credentials for the service under test. The emulator checks request signatures. It writes the keys it
+    /// accepts to `AWS_SHARED_CREDENTIALS_FILE`, or to `~/.aws/emulator/9297/emulator_credentials` by default.
     static var credentialProvider: CredentialProviderFactory {
-        isUsingLocalstack ? .static(accessKeyId: "foo", secretAccessKey: "bar") : .default
+        guard self.isUsingEmulator else { return .default }
+        return .configFile(
+            credentialsFilePath: Environment["AWS_SHARED_CREDENTIALS_FILE"] ?? "\(emulatorDirectory)/emulator_credentials",
+            configFilePath: Environment["AWS_CONFIG_FILE"] ?? "\(emulatorDirectory)/config",
+            profile: "default"
+        )
+    }
+
+    /// Create an HTTP client for the tests. The emulator uses a self-signed certificate, so the client
+    /// trusts the certificates in `AWS_CA_BUNDLE`, or in `~/.aws/emulator/9297/ca.pem` by default.
+    static func makeHTTPClient() -> HTTPClient {
+        var tlsConfiguration = TLSConfiguration.makeClientConfiguration()
+        if self.isUsingEmulator {
+            tlsConfiguration.trustRoots = .file(Environment["AWS_CA_BUNDLE"] ?? "\(emulatorDirectory)/ca.pem")
+        }
+        return HTTPClient(
+            eventLoopGroupProvider: .singleton,
+            configuration: HTTPClient.Configuration(tlsConfiguration: tlsConfiguration)
+        )
+    }
+
+    /// HTTP client shared by all the tests
+    static let httpClient: HTTPClient = makeHTTPClient()
+
+    /// Error thrown when the tests would use the emulator but no endpoint is set
+    struct MissingEndpointError: Error, CustomStringConvertible {
+        var description: String {
+            "AWS_ENDPOINT_URL is not set. Start AWS Emulator with `scripts/emulator.sh start` and run "
+                + "`eval \"$(scripts/emulator.sh env)\"`, or set AWS_TEST_USE_AWS=true to test against AWS."
+        }
     }
 
     /// current list of middleware
@@ -90,11 +130,20 @@ struct AWSClientTrait: TestScoping, SuiteTrait, TestTrait {
         self.createClient = {
             var logger = Logger(label: $0)
             logger.logLevel = TestEnvironment.logLevel
-            return AWSClient(credentialProvider: credentialProvider, middleware: TestEnvironment.middlewares, logger: logger)
+            return AWSClient(
+                credentialProvider: credentialProvider,
+                middleware: TestEnvironment.middlewares,
+                httpClient: TestEnvironment.httpClient,
+                logger: logger
+            )
         }
     }
 
     func provideScope(for test: Test, testCase: Test.Case?, performing function: @concurrent @Sendable () async throws -> Void) async throws {
+        // never fall back to AWS when the emulator is expected
+        if TestEnvironment.isUsingEmulator, Environment["AWS_ENDPOINT_URL"] == nil {
+            throw TestEnvironment.MissingEndpointError()
+        }
         let client = self.createClient(test.name)
         do {
             try await AWSClientTrait.$_client.withValue(client) {
@@ -110,8 +159,8 @@ struct AWSClientTrait: TestScoping, SuiteTrait, TestTrait {
 
 extension SuiteTrait where Self == AWSClientTrait {
     static func awsClient(credentialProvider: CredentialProviderFactory = TestEnvironment.credentialProvider) -> AWSClientTrait {
-        if TestEnvironment.isUsingLocalstack {
-            print("Connecting to Localstack")
+        if TestEnvironment.isUsingEmulator {
+            print("Connecting to AWS Emulator")
         } else {
             print("Connecting to AWS")
         }
@@ -120,7 +169,7 @@ extension SuiteTrait where Self == AWSClientTrait {
 }
 
 extension TestTrait where Self == AWSClientTrait {
-    static func awsClient(credentialProvider: CredentialProviderFactory = .default) -> AWSClientTrait {
+    static func awsClient(credentialProvider: CredentialProviderFactory = TestEnvironment.credentialProvider) -> AWSClientTrait {
         AWSClientTrait(credentialProvider: credentialProvider)
     }
 }
