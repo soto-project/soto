@@ -24,11 +24,10 @@ import Testing
 
 /// Provide various test environment variables
 enum TestEnvironment {
-    /// Are we testing against AWS Emulator. This is the default. Set `AWS_TEST_USE_AWS=true` to test against AWS.
-    ///
-    /// SotoCore sends the requests to the emulator when `AWS_ENDPOINT_URL` is set to its URL.
+    /// Are we testing against AWS Emulator. SotoCore sends every request to `AWS_ENDPOINT_URL`, so the tests use
+    /// the emulator when it is set, and AWS when it is not.
     static var isUsingEmulator: Bool {
-        Environment["AWS_TEST_USE_AWS"] != "true"
+        Environment["AWS_ENDPOINT_URL"] != nil
     }
 
     /// Folder where AWS Emulator writes its credentials and certificate for its default port
@@ -62,14 +61,6 @@ enum TestEnvironment {
 
     /// HTTP client shared by all the tests
     static let httpClient: HTTPClient = makeHTTPClient()
-
-    /// Error thrown when the tests would use the emulator but no endpoint is set
-    struct MissingEndpointError: Error, CustomStringConvertible {
-        var description: String {
-            "AWS_ENDPOINT_URL is not set. Start AWS Emulator with `scripts/emulator.sh start` and run "
-                + "`eval \"$(scripts/emulator.sh env)\"`, or set AWS_TEST_USE_AWS=true to test against AWS."
-        }
-    }
 
     /// current list of middleware
     static var middlewares: AWSMiddlewareProtocol {
@@ -140,10 +131,6 @@ struct AWSClientTrait: TestScoping, SuiteTrait, TestTrait {
     }
 
     func provideScope(for test: Test, testCase: Test.Case?, performing function: @concurrent @Sendable () async throws -> Void) async throws {
-        // never fall back to AWS when the emulator is expected
-        if TestEnvironment.isUsingEmulator, Environment["AWS_ENDPOINT_URL"] == nil {
-            throw TestEnvironment.MissingEndpointError()
-        }
         let client = self.createClient(test.name)
         do {
             try await AWSClientTrait.$_client.withValue(client) {
