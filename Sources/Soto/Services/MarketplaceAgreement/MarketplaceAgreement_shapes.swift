@@ -34,6 +34,26 @@ extension MarketplaceAgreement {
         public var description: String { return self.rawValue }
     }
 
+    public enum AgreementApprovalPartyType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsOrganizationAdmin = "AWS_ORGANIZATION_ADMIN"
+        case requester = "REQUESTER"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgreementApprovalStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case approved = "APPROVED"
+        case cancelled = "CANCELLED"
+        case expired = "EXPIRED"
+        case pendingApproval = "PENDING_APPROVAL"
+        case rejected = "REJECTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgreementApprovalType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case buyerAgreementApproval = "BUYER_AGREEMENT_APPROVAL"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AgreementCancellationRequestReasonCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case alternativeProcurementChannel = "ALTERNATIVE_PROCUREMENT_CHANNEL"
         case buyerDissatisfaction = "BUYER_DISSATISFACTION"
@@ -77,6 +97,16 @@ extension MarketplaceAgreement {
         public var description: String { return self.rawValue }
     }
 
+    public enum AgreementRequestStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accepted = "ACCEPTED"
+        case approved = "APPROVED"
+        case cancelled = "CANCELLED"
+        case draft = "DRAFT"
+        case pendingApproval = "PENDING_APPROVAL"
+        case rejected = "REJECTED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AgreementStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "ACTIVE"
         case archived = "ARCHIVED"
@@ -87,6 +117,22 @@ extension MarketplaceAgreement {
         case rolledBack = "ROLLED_BACK"
         case superseded = "SUPERSEDED"
         case terminated = "TERMINATED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ApprovalRequirement: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notRequired = "NOT_REQUIRED"
+        case required = "REQUIRED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ApproverOutcomeStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case approved = "APPROVED"
+        case expired = "EXPIRED"
+        case pendingApproval = "PENDING_APPROVAL"
+        case queued = "QUEUED"
+        case rejected = "REJECTED"
+        case skipped = "SKIPPED"
         public var description: String { return self.rawValue }
     }
 
@@ -113,6 +159,11 @@ extension MarketplaceAgreement {
         case completed = "COMPLETED"
         case pending = "PENDING"
         case validationFailed = "VALIDATION_FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case acceptor = "ACCEPTOR"
         public var description: String { return self.rawValue }
     }
 
@@ -149,6 +200,12 @@ extension MarketplaceAgreement {
         public var description: String { return self.rawValue }
     }
 
+    public enum OfferVisibilityScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `private` = "PRIVATE"
+        case `public` = "PUBLIC"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PaymentRequestApprovalStrategy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case autoApproveOnExpiration = "AUTO_APPROVE_ON_EXPIRATION"
         case waitForApproval = "WAIT_FOR_APPROVAL"
@@ -167,9 +224,11 @@ extension MarketplaceAgreement {
 
     public enum ResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case agreement = "Agreement"
+        case agreementApproval = "AgreementApproval"
         case agreementCancellationRequest = "AgreementCancellationRequest"
         case agreementProposal = "AgreementProposal"
         case agreementRequest = "AgreementRequest"
+        case agreementRequestApprovalPlan = "AgreementRequestApprovalPlan"
         case billingAdjustmentRequest = "BillingAdjustmentRequest"
         case charge = "Charge"
         case invoice = "Invoice"
@@ -191,6 +250,7 @@ extension MarketplaceAgreement {
 
     public enum Timing: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case billingPeriod = "BILLING_PERIOD"
+        case notApplicable = "NOT_APPLICABLE"
         case onAcceptance = "ON_ACCEPTANCE"
         case scheduled = "SCHEDULED"
         public var description: String { return self.rawValue }
@@ -198,18 +258,26 @@ extension MarketplaceAgreement {
 
     public enum ValidationExceptionReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case billingAdjustmentsLimitExceeded = "BILLING_ADJUSTMENTS_LIMIT_EXCEEDED"
+        case closedAgreementApproval = "CLOSED_AGREEMENT_APPROVAL"
+        case closedAgreementRequest = "CLOSED_AGREEMENT_REQUEST"
         case duplicateAgreementInOrganization = "DUPLICATE_AGREEMENT_IN_ORGANIZATION"
         case duplicateCharges = "DUPLICATE_CHARGES"
+        case duplicatePlanReference = "DUPLICATE_PLAN_REFERENCE"
         case exceededMaximumAdjustmentAmount = "EXCEEDED_MAXIMUM_ADJUSTMENT_AMOUNT"
         case expiredAgreementProposal = "EXPIRED_AGREEMENT_PROPOSAL"
         case inactiveAgreement = "INACTIVE_AGREEMENT"
+        case incompatibleAgreementRequest = "INCOMPATIBLE_AGREEMENT_REQUEST"
         case incompatibleTerms = "INCOMPATIBLE_TERMS"
+        case invalidAcceptorContact = "INVALID_ACCEPTOR_CONTACT"
         case invalidAdjustmentAmount = "INVALID_ADJUSTMENT_AMOUNT"
+        case invalidAgreementApprovalId = "INVALID_AGREEMENT_APPROVAL_ID"
         case invalidAgreementCancellationRequestId = "INVALID_AGREEMENT_CANCELLATION_REQUEST_ID"
         case invalidAgreementId = "INVALID_AGREEMENT_ID"
         case invalidAgreementProposalIdentifier = "INVALID_AGREEMENT_PROPOSAL_IDENTIFIER"
         case invalidAgreementRequestId = "INVALID_AGREEMENT_REQUEST_ID"
         case invalidAgreementType = "INVALID_AGREEMENT_TYPE"
+        case invalidApprovalType = "INVALID_APPROVAL_TYPE"
+        case invalidApproverOutcomeIdToOverride = "INVALID_APPROVER_OUTCOME_ID_TO_OVERRIDE"
         case invalidCatalog = "INVALID_CATALOG"
         case invalidChargeAmount = "INVALID_CHARGE_AMOUNT"
         case invalidChargeId = "INVALID_CHARGE_ID"
@@ -226,9 +294,11 @@ extension MarketplaceAgreement {
         case invalidMaxResults = "INVALID_MAX_RESULTS"
         case invalidName = "INVALID_NAME"
         case invalidNextToken = "INVALID_NEXT_TOKEN"
+        case invalidNote = "INVALID_NOTE"
         case invalidPartyType = "INVALID_PARTY_TYPE"
         case invalidPaymentRequestId = "INVALID_PAYMENT_REQUEST_ID"
         case invalidPaymentRequestStatus = "INVALID_PAYMENT_REQUEST_STATUS"
+        case invalidPlanInputs = "INVALID_PLAN_INPUTS"
         case invalidPurchaseOrderReference = "INVALID_PURCHASE_ORDER_REFERENCE"
         case invalidPurchaseOrders = "INVALID_PURCHASE_ORDERS"
         case invalidReason = "INVALID_REASON"
@@ -237,6 +307,7 @@ extension MarketplaceAgreement {
         case invalidRequestedTermConfiguration = "INVALID_REQUESTED_TERM_CONFIGURATION"
         case invalidRequestedTermId = "INVALID_REQUESTED_TERM_ID"
         case invalidRequestedTerms = "INVALID_REQUESTED_TERMS"
+        case invalidResourceId = "INVALID_RESOURCE_ID"
         case invalidSortBy = "INVALID_SORT_BY"
         case invalidSortOrder = "INVALID_SORT_ORDER"
         case invalidSourceAgreementIdentifier = "INVALID_SOURCE_AGREEMENT_IDENTIFIER"
@@ -244,10 +315,12 @@ extension MarketplaceAgreement {
         case invalidTermId = "INVALID_TERM_ID"
         case missingAccountAddress = "MISSING_ACCOUNT_ADDRESS"
         case missingAdjustmentAmount = "MISSING_ADJUSTMENT_AMOUNT"
+        case missingAgreementApprovalId = "MISSING_AGREEMENT_APPROVAL_ID"
         case missingAgreementCancellationRequestId = "MISSING_AGREEMENT_CANCELLATION_REQUEST_ID"
         case missingAgreementId = "MISSING_AGREEMENT_ID"
         case missingAgreementProposalIdentifier = "MISSING_AGREEMENT_PROPOSAL_IDENTIFIER"
         case missingAgreementRequestId = "MISSING_AGREEMENT_REQUEST_ID"
+        case missingAwsLicenseManagerUserSubscriptionsSlr = "MISSING_AWS_LICENSE_MANAGER_USER_SUBSCRIPTIONS_SLR"
         case missingBillingAdjustmentRequestEntry = "MISSING_BILLING_ADJUSTMENT_REQUEST_ENTRY"
         case missingBillingAdjustments = "MISSING_BILLING_ADJUSTMENTS"
         case missingChargeAmount = "MISSING_CHARGE_AMOUNT"
@@ -261,8 +334,10 @@ extension MarketplaceAgreement {
         case missingInvoiceId = "MISSING_INVOICE_ID"
         case missingMandatoryTerms = "MISSING_MANDATORY_TERMS"
         case missingName = "MISSING_NAME"
+        case missingNote = "MISSING_NOTE"
         case missingPartyType = "MISSING_PARTY_TYPE"
         case missingPaymentRequestId = "MISSING_PAYMENT_REQUEST_ID"
+        case missingPlanInputs = "MISSING_PLAN_INPUTS"
         case missingPurchaseOrderReference = "MISSING_PURCHASE_ORDER_REFERENCE"
         case missingPurchaseOrders = "MISSING_PURCHASE_ORDERS"
         case missingReason = "MISSING_REASON"
@@ -270,11 +345,15 @@ extension MarketplaceAgreement {
         case missingRequestedTermConfiguration = "MISSING_REQUESTED_TERM_CONFIGURATION"
         case missingRequestedTermId = "MISSING_REQUESTED_TERM_ID"
         case missingRequestedTerms = "MISSING_REQUESTED_TERMS"
+        case missingSortBy = "MISSING_SORT_BY"
         case missingSourceAgreementIdentifier = "MISSING_SOURCE_AGREEMENT_IDENTIFIER"
         case missingTermId = "MISSING_TERM_ID"
         case missingUsageAgreement = "MISSING_USAGE_AGREEMENT"
         case multipleAgreementIds = "MULTIPLE_AGREEMENT_IDS"
         case other = "OTHER"
+        case pendingApprovalAgreementRequest = "PENDING_APPROVAL_AGREEMENT_REQUEST"
+        case queuedAgreementApproval = "QUEUED_AGREEMENT_APPROVAL"
+        case rejectedByAgreementApprovalPolicy = "REJECTED_BY_AGREEMENT_APPROVAL_POLICY"
         case supersededAgreementProposal = "SUPERSEDED_AGREEMENT_PROPOSAL"
         case unsupportedAccountPlan = "UNSUPPORTED_ACCOUNT_PLAN"
         case unsupportedAction = "UNSUPPORTED_ACTION"
@@ -289,7 +368,7 @@ extension MarketplaceAgreement {
         case configurableUpfrontPricingTerm(ConfigurableUpfrontPricingTerm)
         /// Defines a pre-paid pricing model where the customers are charged a fixed upfront amount.
         case fixedUpfrontPricingTerm(FixedUpfrontPricingTerm)
-        /// Defines a short-term free pricing model where the buyers aren’t charged anything within a specified limit.
+        /// Defines a short-term free pricing model where the buyers aren't charged anything within a specified limit.
         case freeTrialPricingTerm(FreeTrialPricingTerm)
         /// Defines the list of text agreements proposed to the acceptors. An example is the end user license agreement (EULA).
         case legalTerm(LegalTerm)
@@ -379,6 +458,177 @@ extension MarketplaceAgreement {
         }
     }
 
+    public enum AgreementRequestTerm: AWSDecodableShape, Sendable {
+        /// Enables you and your customers to move your existing agreements to AWS Marketplace. The customer won't be charged for product usage in AWS Marketplace because they already paid for the product outside of AWS Marketplace.
+        case byolPricingTerm(ByolPricingTerm)
+        /// Defines a prepaid payment model that allows buyers to configure the entitlements they want to purchase and the duration.
+        case configurableUpfrontPricingTerm(ConfigurableUpfrontPricingTerm)
+        /// Defines a pre-paid pricing model where the customers are charged a fixed upfront amount.
+        case fixedUpfrontPricingTerm(FixedUpfrontPricingTerm)
+        /// Defines a short-term free pricing model where the buyers aren't charged anything within a specified limit.
+        case freeTrialPricingTerm(FreeTrialPricingTerm)
+        /// Defines the list of text agreements proposed to the acceptors. An example is the end user license agreement (EULA).
+        case legalTerm(LegalTerm)
+        /// Defines the net payment due period for the agreement, specifying when payment is due after an invoice is issued.
+        case netPaymentTerm(NetPaymentTerm)
+        /// Defines an installment-based pricing model where customers are charged a fixed price on different dates during the agreement validity period. This is used most commonly for flexible payment schedule pricing.
+        case paymentScheduleTerm(PaymentScheduleTerm)
+        /// Defines a pricing model where customers are charged a fixed recurring price at the end of each billing period.
+        case recurringPaymentTerm(RecurringPaymentTerm)
+        /// Defines that on graceful expiration of the agreement (when the agreement ends on its pre-defined end date), a new agreement will be created using the accepted terms on the existing agreement. In other words, the agreement will be renewed. Presence of RenewalTerm in the offer document means that auto-renewal is allowed. The acceptor will have the option to accept or decline auto-renewal at the offer acceptance/agreement creation. The acceptor can also change this flag from True to False or False to True, within the limits set by LockoutPeriod and MaxRenewals. Setting the flag to True doesn't by itself guarantee that the agreement renews, because the proposer can also opt out.
+        case renewalTerm(RenewalTerm)
+        /// Defines the customer support available for the acceptors when they purchase the software.
+        case supportTerm(SupportTerm)
+        /// Defines a usage-based pricing model (typically, pay-as-you-go pricing), where the customers are charged based on product usage.
+        case usageBasedPricingTerm(UsageBasedPricingTerm)
+        /// Defines the conditions that will keep an agreement created from this offer valid.
+        case validityTerm(ValidityTerm)
+        /// Defines a payment model where sellers can submit variable payment requests up to a maximum charge amount, with configurable approval strategies and expiration timelines.
+        case variablePaymentTerm(VariablePaymentTerm)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .byolPricingTerm:
+                let value = try container.decode(ByolPricingTerm.self, forKey: .byolPricingTerm)
+                self = .byolPricingTerm(value)
+            case .configurableUpfrontPricingTerm:
+                let value = try container.decode(ConfigurableUpfrontPricingTerm.self, forKey: .configurableUpfrontPricingTerm)
+                self = .configurableUpfrontPricingTerm(value)
+            case .fixedUpfrontPricingTerm:
+                let value = try container.decode(FixedUpfrontPricingTerm.self, forKey: .fixedUpfrontPricingTerm)
+                self = .fixedUpfrontPricingTerm(value)
+            case .freeTrialPricingTerm:
+                let value = try container.decode(FreeTrialPricingTerm.self, forKey: .freeTrialPricingTerm)
+                self = .freeTrialPricingTerm(value)
+            case .legalTerm:
+                let value = try container.decode(LegalTerm.self, forKey: .legalTerm)
+                self = .legalTerm(value)
+            case .netPaymentTerm:
+                let value = try container.decode(NetPaymentTerm.self, forKey: .netPaymentTerm)
+                self = .netPaymentTerm(value)
+            case .paymentScheduleTerm:
+                let value = try container.decode(PaymentScheduleTerm.self, forKey: .paymentScheduleTerm)
+                self = .paymentScheduleTerm(value)
+            case .recurringPaymentTerm:
+                let value = try container.decode(RecurringPaymentTerm.self, forKey: .recurringPaymentTerm)
+                self = .recurringPaymentTerm(value)
+            case .renewalTerm:
+                let value = try container.decode(RenewalTerm.self, forKey: .renewalTerm)
+                self = .renewalTerm(value)
+            case .supportTerm:
+                let value = try container.decode(SupportTerm.self, forKey: .supportTerm)
+                self = .supportTerm(value)
+            case .usageBasedPricingTerm:
+                let value = try container.decode(UsageBasedPricingTerm.self, forKey: .usageBasedPricingTerm)
+                self = .usageBasedPricingTerm(value)
+            case .validityTerm:
+                let value = try container.decode(ValidityTerm.self, forKey: .validityTerm)
+                self = .validityTerm(value)
+            case .variablePaymentTerm:
+                let value = try container.decode(VariablePaymentTerm.self, forKey: .variablePaymentTerm)
+                self = .variablePaymentTerm(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case byolPricingTerm = "byolPricingTerm"
+            case configurableUpfrontPricingTerm = "configurableUpfrontPricingTerm"
+            case fixedUpfrontPricingTerm = "fixedUpfrontPricingTerm"
+            case freeTrialPricingTerm = "freeTrialPricingTerm"
+            case legalTerm = "legalTerm"
+            case netPaymentTerm = "netPaymentTerm"
+            case paymentScheduleTerm = "paymentScheduleTerm"
+            case recurringPaymentTerm = "recurringPaymentTerm"
+            case renewalTerm = "renewalTerm"
+            case supportTerm = "supportTerm"
+            case usageBasedPricingTerm = "usageBasedPricingTerm"
+            case validityTerm = "validityTerm"
+            case variablePaymentTerm = "variablePaymentTerm"
+        }
+    }
+
+    public enum Approver: AWSDecodableShape, Sendable {
+        /// The administrators of the buyer's AWS organization.
+        case awsOrganizationAdminApprover(AwsOrganizationAdminApprover)
+        /// An approver who is identified by an email address.
+        case emailApprover(EmailApprover)
+        /// A procurement system that approves through the buyer's procurement integration.
+        case procurementToolApprover(ProcurementToolApprover)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .awsOrganizationAdminApprover:
+                let value = try container.decode(AwsOrganizationAdminApprover.self, forKey: .awsOrganizationAdminApprover)
+                self = .awsOrganizationAdminApprover(value)
+            case .emailApprover:
+                let value = try container.decode(EmailApprover.self, forKey: .emailApprover)
+                self = .emailApprover(value)
+            case .procurementToolApprover:
+                let value = try container.decode(ProcurementToolApprover.self, forKey: .procurementToolApprover)
+                self = .procurementToolApprover(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsOrganizationAdminApprover = "awsOrganizationAdminApprover"
+            case emailApprover = "emailApprover"
+            case procurementToolApprover = "procurementToolApprover"
+        }
+    }
+
+    public enum ApproverOutcome: AWSDecodableShape, Sendable {
+        /// The decision of the administrators of the buyer's AWS organization.
+        case awsOrganizationApproverOutcome(AwsOrganizationApproverOutcome)
+        /// The decision of an approver who is identified by an email address.
+        case emailApproverOutcome(EmailApproverOutcome)
+        /// The decision of a procurement system.
+        case procurementToolApproverOutcome(ProcurementToolApproverOutcome)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .awsOrganizationApproverOutcome:
+                let value = try container.decode(AwsOrganizationApproverOutcome.self, forKey: .awsOrganizationApproverOutcome)
+                self = .awsOrganizationApproverOutcome(value)
+            case .emailApproverOutcome:
+                let value = try container.decode(EmailApproverOutcome.self, forKey: .emailApproverOutcome)
+                self = .emailApproverOutcome(value)
+            case .procurementToolApproverOutcome:
+                let value = try container.decode(ProcurementToolApproverOutcome.self, forKey: .procurementToolApproverOutcome)
+                self = .procurementToolApproverOutcome(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsOrganizationApproverOutcome = "awsOrganizationApproverOutcome"
+            case emailApproverOutcome = "emailApproverOutcome"
+            case procurementToolApproverOutcome = "procurementToolApproverOutcome"
+        }
+    }
+
     public enum PriceIncrease: AWSDecodableShape, Sendable {
         /// A fixed price increase percentage that is applied at each renewal.
         case fixedPercentage(FixedPercentage)
@@ -446,6 +696,28 @@ extension MarketplaceAgreement {
     }
 
     // MARK: Shapes
+
+    public struct AcceptAgreementApprovalInput: AWSEncodableShape {
+        /// The approval decision for an agreement approval that the buyer's organization requires.
+        public let buyerAgreementApprovalApproverInput: BuyerAgreementApprovalApproverInput?
+
+        @inlinable
+        public init(buyerAgreementApprovalApproverInput: BuyerAgreementApprovalApproverInput? = nil) {
+            self.buyerAgreementApprovalApproverInput = buyerAgreementApprovalApproverInput
+        }
+
+        public func validate(name: String) throws {
+            try self.buyerAgreementApprovalApproverInput?.validate(name: "\(name).buyerAgreementApprovalApproverInput")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case buyerAgreementApprovalApproverInput = "buyerAgreementApprovalApproverInput"
+        }
+    }
+
+    public struct AcceptAgreementApprovalOutput: AWSDecodableShape {
+        public init() {}
+    }
 
     public struct AcceptAgreementCancellationRequestInput: AWSEncodableShape {
         /// The unique identifier of the cancellation request to accept.
@@ -647,6 +919,52 @@ extension MarketplaceAgreement {
         }
     }
 
+    public struct AcceptorContact: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the company that the acceptor contact represents.
+        public let companyName: String
+        /// The ISO-3166 two-letter country code for the acceptor contact.
+        public let countryCode: String
+        /// The email address of the acceptor contact.
+        public let emailAddress: String
+        /// The first name of the acceptor contact.
+        public let firstName: String
+        /// The last name of the acceptor contact.
+        public let lastName: String
+
+        @inlinable
+        public init(companyName: String, countryCode: String, emailAddress: String, firstName: String, lastName: String) {
+            self.companyName = companyName
+            self.countryCode = countryCode
+            self.emailAddress = emailAddress
+            self.firstName = firstName
+            self.lastName = lastName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.companyName, name: "companyName", parent: name, max: 256)
+            try self.validate(self.companyName, name: "companyName", parent: name, min: 1)
+            try self.validate(self.companyName, name: "companyName", parent: name, pattern: "^(.)+$")
+            try self.validate(self.countryCode, name: "countryCode", parent: name, pattern: "^[A-Z]{2}$")
+            try self.validate(self.emailAddress, name: "emailAddress", parent: name, max: 255)
+            try self.validate(self.emailAddress, name: "emailAddress", parent: name, min: 1)
+            try self.validate(self.emailAddress, name: "emailAddress", parent: name, pattern: "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
+            try self.validate(self.firstName, name: "firstName", parent: name, max: 80)
+            try self.validate(self.firstName, name: "firstName", parent: name, min: 1)
+            try self.validate(self.firstName, name: "firstName", parent: name, pattern: "^(.)+$")
+            try self.validate(self.lastName, name: "lastName", parent: name, max: 80)
+            try self.validate(self.lastName, name: "lastName", parent: name, min: 1)
+            try self.validate(self.lastName, name: "lastName", parent: name, pattern: "^(.)+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case companyName = "companyName"
+            case countryCode = "countryCode"
+            case emailAddress = "emailAddress"
+            case firstName = "firstName"
+            case lastName = "lastName"
+        }
+    }
+
     public struct AccessDeniedException: AWSErrorShape {
         /// Description of the error.
         public let message: String?
@@ -666,6 +984,165 @@ extension MarketplaceAgreement {
             case message = "message"
             case reason = "reason"
             case requestId = "requestId"
+        }
+    }
+
+    public struct AgreementApprovalProposalSummary: AWSDecodableShape {
+        /// The unique identifier of the offer in AWS Marketplace.
+        public let offerId: String
+        /// A unique identifier for the offer set containing this offer.
+        public let offerSetId: String?
+        /// The list of resources involved in the agreement.
+        public let resources: [AgreementApprovalResource]?
+        /// The visibility of the offer. Valid values are PUBLIC and PRIVATE.
+        public let visibilityScope: OfferVisibilityScope
+
+        @inlinable
+        public init(offerId: String, offerSetId: String? = nil, resources: [AgreementApprovalResource]? = nil, visibilityScope: OfferVisibilityScope) {
+            self.offerId = offerId
+            self.offerSetId = offerSetId
+            self.resources = resources
+            self.visibilityScope = visibilityScope
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case offerId = "offerId"
+            case offerSetId = "offerSetId"
+            case resources = "resources"
+            case visibilityScope = "visibilityScope"
+        }
+    }
+
+    public struct AgreementApprovalProposer: AWSDecodableShape {
+        /// The AWS account ID of the proposer.
+        public let accountId: String
+        /// The legal name of the proposer.
+        public let legalName: String
+
+        @inlinable
+        public init(accountId: String, legalName: String) {
+            self.accountId = accountId
+            self.legalName = legalName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case legalName = "legalName"
+        }
+    }
+
+    public struct AgreementApprovalPurchaseOrder: AWSEncodableShape & AWSDecodableShape {
+        /// The unique identifier of the charge to associate the purchase order with. Use GetAgreementRequest to retrieve the charges of the agreement request.
+        public let chargeId: String
+        /// The purchase order reference to associate with the charge.
+        public let purchaseOrderReference: String?
+
+        @inlinable
+        public init(chargeId: String, purchaseOrderReference: String? = nil) {
+            self.chargeId = chargeId
+            self.purchaseOrderReference = purchaseOrderReference
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.chargeId, name: "chargeId", parent: name, max: 64)
+            try self.validate(self.chargeId, name: "chargeId", parent: name, min: 1)
+            try self.validate(self.chargeId, name: "chargeId", parent: name, pattern: "^ch-[a-zA-Z0-9]+$")
+            try self.validate(self.purchaseOrderReference, name: "purchaseOrderReference", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case chargeId = "chargeId"
+            case purchaseOrderReference = "purchaseOrderReference"
+        }
+    }
+
+    public struct AgreementApprovalRequester: AWSDecodableShape {
+        /// The AWS account ID of the requester, which is the buyer of the agreement request.
+        public let accountId: String
+
+        @inlinable
+        public init(accountId: String) {
+            self.accountId = accountId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+        }
+    }
+
+    public struct AgreementApprovalResource: AWSDecodableShape {
+        /// Whether the product is deployed on AWS (for example, DEPLOYED).
+        public let deployedOnAws: String?
+        /// The unique identifier of the resource.
+        public let id: String
+        /// The name of the product.
+        public let name: String
+        /// Type of the resource, which is the product (for example, SaaSProduct, AmiProduct, ContainerProduct).
+        public let type: String
+
+        @inlinable
+        public init(deployedOnAws: String? = nil, id: String, name: String, type: String) {
+            self.deployedOnAws = deployedOnAws
+            self.id = id
+            self.name = name
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deployedOnAws = "deployedOnAws"
+            case id = "id"
+            case name = "name"
+            case type = "type"
+        }
+    }
+
+    public struct AgreementApprovalSummary: AWSDecodableShape {
+        /// The unique identifier of the agreement approval.
+        public let agreementApprovalId: String
+        /// The unique identifier of the agreement request that the agreement approval is for.
+        public let agreementRequestId: String
+        /// The date and time by which the agreement approval must be completed.
+        public let approvalNeededBy: Date
+        /// The type of the agreement approval. The only value is BUYER_AGREEMENT_APPROVAL, an approval that the buyer's organization requires before the agreement request can be accepted.
+        public let approvalType: AgreementApprovalType
+        /// The date and time when the agreement approval was created.
+        public let createdAt: Date
+        /// The date and time when the agreement approval expires if it isn't approved or rejected.
+        public let expiresAt: Date?
+        /// The descriptive name of the agreement approval.
+        public let name: String
+        /// The date and time when approvers could start acting on the agreement approval.
+        public let startedAt: Date?
+        /// The current status of the agreement approval. Possible values include PENDING_APPROVAL, APPROVED, REJECTED, EXPIRED, and CANCELLED.
+        public let status: AgreementApprovalStatus
+        /// The date and time when the agreement approval was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(agreementApprovalId: String, agreementRequestId: String, approvalNeededBy: Date, approvalType: AgreementApprovalType, createdAt: Date, expiresAt: Date? = nil, name: String, startedAt: Date? = nil, status: AgreementApprovalStatus, updatedAt: Date) {
+            self.agreementApprovalId = agreementApprovalId
+            self.agreementRequestId = agreementRequestId
+            self.approvalNeededBy = approvalNeededBy
+            self.approvalType = approvalType
+            self.createdAt = createdAt
+            self.expiresAt = expiresAt
+            self.name = name
+            self.startedAt = startedAt
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementApprovalId = "agreementApprovalId"
+            case agreementRequestId = "agreementRequestId"
+            case approvalNeededBy = "approvalNeededBy"
+            case approvalType = "approvalType"
+            case createdAt = "createdAt"
+            case expiresAt = "expiresAt"
+            case name = "name"
+            case startedAt = "startedAt"
+            case status = "status"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -783,6 +1260,36 @@ extension MarketplaceAgreement {
         }
     }
 
+    public struct AgreementRequestSummary: AWSDecodableShape {
+        /// The unique identifier of the agreement that the agreement request is for.
+        public let agreementId: String?
+        /// The unique identifier of the agreement request.
+        public let agreementRequestId: String?
+        /// The type of agreement (for example, PurchaseAgreement).
+        public let agreementType: String?
+        /// A summary of the proposal received from the proposer.
+        public let proposalSummary: ProposalSummary?
+        /// The current status of the agreement request. Possible values include DRAFT, PENDING_APPROVAL, APPROVED, ACCEPTED, REJECTED, and CANCELLED.
+        public let status: AgreementRequestStatus?
+
+        @inlinable
+        public init(agreementId: String? = nil, agreementRequestId: String? = nil, agreementType: String? = nil, proposalSummary: ProposalSummary? = nil, status: AgreementRequestStatus? = nil) {
+            self.agreementId = agreementId
+            self.agreementRequestId = agreementRequestId
+            self.agreementType = agreementType
+            self.proposalSummary = proposalSummary
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementId = "agreementId"
+            case agreementRequestId = "agreementRequestId"
+            case agreementType = "agreementType"
+            case proposalSummary = "proposalSummary"
+            case status = "status"
+        }
+    }
+
     public struct AgreementViewSummary: AWSDecodableShape {
         /// The date and time that the agreement was accepted.
         public let acceptanceTime: Date?
@@ -792,7 +1299,7 @@ extension MarketplaceAgreement {
         public let agreementId: String?
         /// The type of agreement.
         public let agreementType: String?
-        /// The date and time when the agreement ends. The field is null for pay-as-you-go agreements, which don’t have end dates.
+        /// The date and time when the agreement ends. The field is null for pay-as-you-go agreements, which don't have end dates.
         public let endTime: Date?
         /// The reason why the agreement doesn't renew at its end date. The field is null when the agreement renews. More than one reason can apply to the same agreement. When that happens, the operation returns only one reason code, and PROPOSER_RENEW_OPTED_OUT takes precedence over all others. The EnableAutoRenew field reflects only the acceptor's preference, and doesn't reflect the other reasons an agreement might not renew. Reason codes include:    PROPOSER_RENEW_OPTED_OUT – The proposer opted out of renewing the agreement.    ACCEPTOR_RENEW_OPTED_OUT – The acceptor opted out of renewing the agreement.    NO_RENEWAL_TERM – The accepted terms of the agreement don't include a renewal term, which is required for an agreement to renew.    RENEWAL_LIMIT_EXHAUSTED – The agreement reached the maximum number of renewals allowed by its renewal term.
         public let endTimeBehaviorReasonCode: EndTimeBehaviorReasonCode?
@@ -800,6 +1307,10 @@ extension MarketplaceAgreement {
         public let endTimeBehaviorType: EndTimeBehaviorType?
         /// A list of entitlements associated with the agreement.
         public let entitlements: [Entitlement]?
+        /// The date and time when the free trial of the agreement ends. This field is present only when the agreement includes a free trial. For an agreement that includes both a free trial and usage-based pricing, the agreement converts to paid usage at this time.
+        public let freeTrialEndTime: Date?
+        /// The types of contact information on file for the agreement. For example, ACCEPTOR indicates that the acceptor's contact information is on file, which you can retrieve with GetAgreementContacts.
+        public let includesContactOfType: [ContactType]?
         /// The unique identifier of the very first agreement in a chain of related agreements, such as renewals or replacements. It stays the same across all agreements in that chain, which lets you trace an agreement back to the original. You can also use it as the InitialAgreementId filter value to return every agreement in the same chain.
         public let initialAgreementId: String?
         /// The date and time when the agreement was last updated. An agreement is updated when any of its attributes or accepted terms change. Amendments, renewals, and a party changing whether the agreement renews are all examples. Use the BeforeLastUpdateTime and AfterLastUpdateTime filters to search on this value, and LastUpdateTime as the SortBy value to sort by it. Sorting by LastUpdateTime is supported only when PartyType is Proposer.
@@ -814,7 +1325,7 @@ extension MarketplaceAgreement {
         public let status: AgreementStatus?
 
         @inlinable
-        public init(acceptanceTime: Date? = nil, acceptor: Acceptor? = nil, agreementId: String? = nil, agreementType: String? = nil, endTime: Date? = nil, endTimeBehaviorReasonCode: EndTimeBehaviorReasonCode? = nil, endTimeBehaviorType: EndTimeBehaviorType? = nil, entitlements: [Entitlement]? = nil, initialAgreementId: String? = nil, lastUpdateTime: Date? = nil, proposalSummary: ProposalSummary? = nil, proposer: Proposer? = nil, startTime: Date? = nil, status: AgreementStatus? = nil) {
+        public init(acceptanceTime: Date? = nil, acceptor: Acceptor? = nil, agreementId: String? = nil, agreementType: String? = nil, endTime: Date? = nil, endTimeBehaviorReasonCode: EndTimeBehaviorReasonCode? = nil, endTimeBehaviorType: EndTimeBehaviorType? = nil, entitlements: [Entitlement]? = nil, freeTrialEndTime: Date? = nil, includesContactOfType: [ContactType]? = nil, initialAgreementId: String? = nil, lastUpdateTime: Date? = nil, proposalSummary: ProposalSummary? = nil, proposer: Proposer? = nil, startTime: Date? = nil, status: AgreementStatus? = nil) {
             self.acceptanceTime = acceptanceTime
             self.acceptor = acceptor
             self.agreementId = agreementId
@@ -823,6 +1334,8 @@ extension MarketplaceAgreement {
             self.endTimeBehaviorReasonCode = endTimeBehaviorReasonCode
             self.endTimeBehaviorType = endTimeBehaviorType
             self.entitlements = entitlements
+            self.freeTrialEndTime = freeTrialEndTime
+            self.includesContactOfType = includesContactOfType
             self.initialAgreementId = initialAgreementId
             self.lastUpdateTime = lastUpdateTime
             self.proposalSummary = proposalSummary
@@ -840,12 +1353,58 @@ extension MarketplaceAgreement {
             case endTimeBehaviorReasonCode = "endTimeBehaviorReasonCode"
             case endTimeBehaviorType = "endTimeBehaviorType"
             case entitlements = "entitlements"
+            case freeTrialEndTime = "freeTrialEndTime"
+            case includesContactOfType = "includesContactOfType"
             case initialAgreementId = "initialAgreementId"
             case lastUpdateTime = "lastUpdateTime"
             case proposalSummary = "proposalSummary"
             case proposer = "proposer"
             case startTime = "startTime"
             case status = "status"
+        }
+    }
+
+    public struct AwsOrganizationAdminApprover: AWSDecodableShape {
+        /// The ID of the AWS organization.
+        public let organizationId: String
+
+        @inlinable
+        public init(organizationId: String) {
+            self.organizationId = organizationId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case organizationId = "organizationId"
+        }
+    }
+
+    public struct AwsOrganizationApproverOutcome: AWSDecodableShape {
+        /// The unique identifier of this approver in the agreement approval.
+        public let approverOutcomeId: String?
+        /// The note that the approver provided with the decision.
+        public let note: String?
+        /// The purchase order references that the approver provided with the decision.
+        public let purchaseOrders: [AgreementApprovalPurchaseOrder]?
+        /// The decision status of the approver. Possible values include QUEUED, PENDING_APPROVAL, APPROVED, REJECTED, EXPIRED, and SKIPPED.
+        public let status: ApproverOutcomeStatus
+        /// The date and time when the decision was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(approverOutcomeId: String? = nil, note: String? = nil, purchaseOrders: [AgreementApprovalPurchaseOrder]? = nil, status: ApproverOutcomeStatus, updatedAt: Date) {
+            self.approverOutcomeId = approverOutcomeId
+            self.note = note
+            self.purchaseOrders = purchaseOrders
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approverOutcomeId = "approverOutcomeId"
+            case note = "note"
+            case purchaseOrders = "purchaseOrders"
+            case status = "status"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -929,8 +1488,7 @@ extension MarketplaceAgreement {
             try self.validate(self.currencyCode, name: "currencyCode", parent: name, pattern: "^[A-Z]+$")
             try self.validate(self.description, name: "description", parent: name, max: 500)
             try self.validate(self.description, name: "description", parent: name, min: 1)
-            try self.validate(self.originalInvoiceId, name: "originalInvoiceId", parent: name, max: 255)
-            try self.validate(self.originalInvoiceId, name: "originalInvoiceId", parent: name, min: 1)
+            try self.validate(self.originalInvoiceId, name: "originalInvoiceId", parent: name, max: 1024)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1032,6 +1590,285 @@ extension MarketplaceAgreement {
         }
     }
 
+    public struct BuyerAgreementApproval: AWSDecodableShape {
+        /// The unique identifier of the agreement approval.
+        public let agreementApprovalId: String
+        /// The unique identifier of the agreement request that the agreement approval is for. Use GetAgreementRequest to retrieve the agreement request details.
+        public let agreementRequestId: String
+        /// The date and time by which the agreement approval must be completed.
+        public let approvalNeededBy: Date
+        /// The type of the agreement approval, which is BUYER_AGREEMENT_APPROVAL.
+        public let approvalType: AgreementApprovalType
+        /// The date and time when the agreement approval was created.
+        public let createdAt: Date
+        /// The date and time when the agreement approval expires if it isn't approved or rejected.
+        public let expiresAt: Date?
+        /// The approval levels, in the order they are evaluated. Approvers at a level can act only after the previous level is approved. Each level lists its approvers and the decision of each one.
+        public let levels: [BuyerAgreementApprovalLevel]
+        /// The descriptive name of the agreement approval.
+        public let name: String
+        /// The approval plan and the note that the requester provided in StartAgreementApprovals.
+        public let planInput: BuyerAgreementApprovalPlanInput
+        /// A summary of the proposal received from the proposer.
+        public let proposalSummary: AgreementApprovalProposalSummary
+        /// The details of the party proposing the agreement terms. This is commonly the seller for PurchaseAgreement.
+        public let proposer: AgreementApprovalProposer
+        /// The account that started the agreement approval.
+        public let requester: AgreementApprovalRequester
+        /// The date and time when approvers could start acting on the agreement approval.
+        public let startedAt: Date?
+        /// The current status of the agreement approval. Possible values include PENDING_APPROVAL, APPROVED, REJECTED, EXPIRED, and CANCELLED.
+        public let status: AgreementApprovalStatus
+        /// The date and time when the agreement approval was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(agreementApprovalId: String, agreementRequestId: String, approvalNeededBy: Date, approvalType: AgreementApprovalType, createdAt: Date, expiresAt: Date? = nil, levels: [BuyerAgreementApprovalLevel], name: String, planInput: BuyerAgreementApprovalPlanInput, proposalSummary: AgreementApprovalProposalSummary, proposer: AgreementApprovalProposer, requester: AgreementApprovalRequester, startedAt: Date? = nil, status: AgreementApprovalStatus, updatedAt: Date) {
+            self.agreementApprovalId = agreementApprovalId
+            self.agreementRequestId = agreementRequestId
+            self.approvalNeededBy = approvalNeededBy
+            self.approvalType = approvalType
+            self.createdAt = createdAt
+            self.expiresAt = expiresAt
+            self.levels = levels
+            self.name = name
+            self.planInput = planInput
+            self.proposalSummary = proposalSummary
+            self.proposer = proposer
+            self.requester = requester
+            self.startedAt = startedAt
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementApprovalId = "agreementApprovalId"
+            case agreementRequestId = "agreementRequestId"
+            case approvalNeededBy = "approvalNeededBy"
+            case approvalType = "approvalType"
+            case createdAt = "createdAt"
+            case expiresAt = "expiresAt"
+            case levels = "levels"
+            case name = "name"
+            case planInput = "planInput"
+            case proposalSummary = "proposalSummary"
+            case proposer = "proposer"
+            case requester = "requester"
+            case startedAt = "startedAt"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct BuyerAgreementApprovalApproverInput: AWSEncodableShape {
+        /// The unique identifier of the agreement approval to approve.
+        public let agreementApprovalId: String
+        /// The approverOutcomeId of the approver to decide on behalf of. You must be the management account or a delegated administrator of your AWS organization to set this field. Use GetAgreementApproval to retrieve the approverOutcomeId of each approver.
+        public let approverOutcomeIdToOverride: String?
+        /// An optional note that explains the decision (1-1000 characters).
+        public let note: String?
+        /// An optional list of purchase order references to associate with charges on the agreement request.
+        public let purchaseOrders: [AgreementApprovalPurchaseOrder]?
+
+        @inlinable
+        public init(agreementApprovalId: String, approverOutcomeIdToOverride: String? = nil, note: String? = nil, purchaseOrders: [AgreementApprovalPurchaseOrder]? = nil) {
+            self.agreementApprovalId = agreementApprovalId
+            self.approverOutcomeIdToOverride = approverOutcomeIdToOverride
+            self.note = note
+            self.purchaseOrders = purchaseOrders
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementApprovalId, name: "agreementApprovalId", parent: name, max: 64)
+            try self.validate(self.agreementApprovalId, name: "agreementApprovalId", parent: name, min: 1)
+            try self.validate(self.agreementApprovalId, name: "agreementApprovalId", parent: name, pattern: "^apr-[A-Za-z0-9]+$")
+            try self.validate(self.approverOutcomeIdToOverride, name: "approverOutcomeIdToOverride", parent: name, max: 64)
+            try self.validate(self.approverOutcomeIdToOverride, name: "approverOutcomeIdToOverride", parent: name, min: 1)
+            try self.validate(self.approverOutcomeIdToOverride, name: "approverOutcomeIdToOverride", parent: name, pattern: "^aprout-[A-Za-z0-9-]+$")
+            try self.validate(self.note, name: "note", parent: name, max: 1000)
+            try self.validate(self.note, name: "note", parent: name, min: 1)
+            try self.purchaseOrders?.forEach {
+                try $0.validate(name: "\(name).purchaseOrders[]")
+            }
+            try self.validate(self.purchaseOrders, name: "purchaseOrders", parent: name, max: 86)
+            try self.validate(self.purchaseOrders, name: "purchaseOrders", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementApprovalId = "agreementApprovalId"
+            case approverOutcomeIdToOverride = "approverOutcomeIdToOverride"
+            case note = "note"
+            case purchaseOrders = "purchaseOrders"
+        }
+    }
+
+    public struct BuyerAgreementApprovalCriteria: AWSDecodableShape {
+        /// The number of approvers in the group who must approve before the level is approved.
+        public let requiredApprovalCount: Int
+
+        @inlinable
+        public init(requiredApprovalCount: Int) {
+            self.requiredApprovalCount = requiredApprovalCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case requiredApprovalCount = "requiredApprovalCount"
+        }
+    }
+
+    public struct BuyerAgreementApprovalGroup: AWSDecodableShape {
+        /// The number of approvers in the group who must approve.
+        public let approvalCriteria: BuyerAgreementApprovalCriteria
+        /// The approvers in the group and the decision of each one.
+        public let approvers: [ApproverOutcome]
+
+        @inlinable
+        public init(approvalCriteria: BuyerAgreementApprovalCriteria, approvers: [ApproverOutcome]) {
+            self.approvalCriteria = approvalCriteria
+            self.approvers = approvers
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approvalCriteria = "approvalCriteria"
+            case approvers = "approvers"
+        }
+    }
+
+    public struct BuyerAgreementApprovalLevel: AWSDecodableShape {
+        /// The group of approvers at this level.
+        public let groups: [BuyerAgreementApprovalGroup]
+        /// The name of the level.
+        public let name: String?
+
+        @inlinable
+        public init(groups: [BuyerAgreementApprovalGroup], name: String? = nil) {
+            self.groups = groups
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groups = "groups"
+            case name = "name"
+        }
+    }
+
+    public struct BuyerAgreementApprovalPlan: AWSDecodableShape {
+        /// The approval levels of the plan, in the order they are evaluated. Approvers at a level can act only after the previous level is approved.
+        public let levels: [BuyerAgreementApprovalPlanLevel]
+        /// The name of the approval plan.
+        public let name: String?
+        /// The identifier of the approval plan. Pass it in StartAgreementApprovals to start an agreement approval for this plan.
+        public let planReference: String
+
+        @inlinable
+        public init(levels: [BuyerAgreementApprovalPlanLevel], name: String? = nil, planReference: String) {
+            self.levels = levels
+            self.name = name
+            self.planReference = planReference
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case levels = "levels"
+            case name = "name"
+            case planReference = "planReference"
+        }
+    }
+
+    public struct BuyerAgreementApprovalPlanGroup: AWSDecodableShape {
+        /// The number of approvers in the group who must approve.
+        public let approvalCriteria: BuyerAgreementApprovalCriteria
+        /// The approvers in the group.
+        public let approvers: [Approver]
+
+        @inlinable
+        public init(approvalCriteria: BuyerAgreementApprovalCriteria, approvers: [Approver]) {
+            self.approvalCriteria = approvalCriteria
+            self.approvers = approvers
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approvalCriteria = "approvalCriteria"
+            case approvers = "approvers"
+        }
+    }
+
+    public struct BuyerAgreementApprovalPlanInput: AWSEncodableShape & AWSDecodableShape {
+        /// The identifier of the approval plan. Use GetAgreementRequestApprovalPlans to retrieve the approval plans of the agreement request.
+        public let planReference: String
+        /// An optional note for the approvers, such as the business reason for the purchase (1-1000 characters).
+        public let requesterNote: String?
+
+        @inlinable
+        public init(planReference: String, requesterNote: String? = nil) {
+            self.planReference = planReference
+            self.requesterNote = requesterNote
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.planReference, name: "planReference", parent: name, max: 64)
+            try self.validate(self.planReference, name: "planReference", parent: name, min: 1)
+            try self.validate(self.planReference, name: "planReference", parent: name, pattern: "^aplan-[A-Za-z0-9]+$")
+            try self.validate(self.requesterNote, name: "requesterNote", parent: name, max: 1000)
+            try self.validate(self.requesterNote, name: "requesterNote", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case planReference = "planReference"
+            case requesterNote = "requesterNote"
+        }
+    }
+
+    public struct BuyerAgreementApprovalPlanLevel: AWSDecodableShape {
+        /// The group of approvers at this level.
+        public let groups: [BuyerAgreementApprovalPlanGroup]
+        /// The name of the level.
+        public let name: String?
+
+        @inlinable
+        public init(groups: [BuyerAgreementApprovalPlanGroup], name: String? = nil) {
+            self.groups = groups
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groups = "groups"
+            case name = "name"
+        }
+    }
+
+    public struct BuyerAgreementApprovalRejectionInput: AWSEncodableShape {
+        /// The unique identifier of the agreement approval to reject.
+        public let agreementApprovalId: String
+        /// The approverOutcomeId of the approver to decide on behalf of. You must be the management account or a delegated administrator of your AWS organization to set this field. Use GetAgreementApproval to retrieve the approverOutcomeId of each approver.
+        public let approverOutcomeIdToOverride: String?
+        /// The reason for the rejection.
+        public let note: String
+
+        @inlinable
+        public init(agreementApprovalId: String, approverOutcomeIdToOverride: String? = nil, note: String) {
+            self.agreementApprovalId = agreementApprovalId
+            self.approverOutcomeIdToOverride = approverOutcomeIdToOverride
+            self.note = note
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementApprovalId, name: "agreementApprovalId", parent: name, max: 64)
+            try self.validate(self.agreementApprovalId, name: "agreementApprovalId", parent: name, min: 1)
+            try self.validate(self.agreementApprovalId, name: "agreementApprovalId", parent: name, pattern: "^apr-[A-Za-z0-9]+$")
+            try self.validate(self.approverOutcomeIdToOverride, name: "approverOutcomeIdToOverride", parent: name, max: 64)
+            try self.validate(self.approverOutcomeIdToOverride, name: "approverOutcomeIdToOverride", parent: name, min: 1)
+            try self.validate(self.approverOutcomeIdToOverride, name: "approverOutcomeIdToOverride", parent: name, pattern: "^aprout-[A-Za-z0-9-]+$")
+            try self.validate(self.note, name: "note", parent: name, max: 1000)
+            try self.validate(self.note, name: "note", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementApprovalId = "agreementApprovalId"
+            case approverOutcomeIdToOverride = "approverOutcomeIdToOverride"
+            case note = "note"
+        }
+    }
+
     public struct ByolPricingTerm: AWSDecodableShape {
         /// The unique identifier for the term.
         public let id: String?
@@ -1047,6 +1884,20 @@ extension MarketplaceAgreement {
         private enum CodingKeys: String, CodingKey {
             case id = "id"
             case type = "type"
+        }
+    }
+
+    public struct CallerIdentity: AWSDecodableShape {
+        /// The ARN of the IAM principal that made the call.
+        public let principalArn: String
+
+        @inlinable
+        public init(principalArn: String) {
+            self.principalArn = principalArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principalArn = "principalArn"
         }
     }
 
@@ -1222,6 +2073,30 @@ extension MarketplaceAgreement {
         }
     }
 
+    public struct CancelAgreementRequestInput: AWSEncodableShape {
+        /// The unique identifier of the agreement request to cancel.
+        public let agreementRequestId: String
+
+        @inlinable
+        public init(agreementRequestId: String) {
+            self.agreementRequestId = agreementRequestId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, max: 64)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, min: 1)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, pattern: "^ar-[A-Za-z0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementRequestId = "agreementRequestId"
+        }
+    }
+
+    public struct CancelAgreementRequestOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct Charge: AWSDecodableShape {
         /// The unique identifier of the agreement that resulted in this charge.
         public let agreementId: String?
@@ -1265,7 +2140,7 @@ extension MarketplaceAgreement {
     }
 
     public struct ChargeSummary: AWSDecodableShape {
-        /// The three-letter currency code for all charges (e.g., USD).
+        /// The three-letter currency code for all charges (for example, USD).
         public let currencyCode: String?
         /// Provides an aggregated view of estimated tax information for the agreement.
         public let estimatedTaxes: EstimatedTaxes?
@@ -1311,7 +2186,7 @@ extension MarketplaceAgreement {
         public let id: String?
         /// A rate card defines the per unit rates for product dimensions.
         public let rateCards: [ConfigurableUpfrontRateCardItem]?
-        /// Category of selector.
+        /// Category of the term.
         public let type: String?
 
         @inlinable
@@ -1427,6 +2302,8 @@ extension MarketplaceAgreement {
     }
 
     public struct CreateAgreementRequestInput: AWSEncodableShape {
+        /// The contact information of the acceptor.  Don't provide this parameter if the intent is AMEND.
+        public let acceptorContact: AcceptorContact?
         /// The agreement proposal signed by the proposer. The proposal includes the requested resources and the terms that outline an agreement outcome.   This parameter is required if the intent is not AMEND.
         public let agreementProposalIdentifier: String?
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
@@ -1441,7 +2318,8 @@ extension MarketplaceAgreement {
         public let taxConfiguration: TaxConfiguration?
 
         @inlinable
-        public init(agreementProposalIdentifier: String? = nil, clientToken: String? = CreateAgreementRequestInput.idempotencyToken(), intent: Intent, requestedTerms: [RequestedTerm], sourceAgreementIdentifier: String? = nil, taxConfiguration: TaxConfiguration? = nil) {
+        public init(acceptorContact: AcceptorContact? = nil, agreementProposalIdentifier: String? = nil, clientToken: String? = CreateAgreementRequestInput.idempotencyToken(), intent: Intent, requestedTerms: [RequestedTerm], sourceAgreementIdentifier: String? = nil, taxConfiguration: TaxConfiguration? = nil) {
+            self.acceptorContact = acceptorContact
             self.agreementProposalIdentifier = agreementProposalIdentifier
             self.clientToken = clientToken
             self.intent = intent
@@ -1451,6 +2329,7 @@ extension MarketplaceAgreement {
         }
 
         public func validate(name: String) throws {
+            try self.acceptorContact?.validate(name: "\(name).acceptorContact")
             try self.validate(self.agreementProposalIdentifier, name: "agreementProposalIdentifier", parent: name, max: 64)
             try self.validate(self.agreementProposalIdentifier, name: "agreementProposalIdentifier", parent: name, min: 1)
             try self.validate(self.agreementProposalIdentifier, name: "agreementProposalIdentifier", parent: name, pattern: "^(at-|ap-)[A-Za-z0-9]+$")
@@ -1468,6 +2347,7 @@ extension MarketplaceAgreement {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceptorContact = "acceptorContact"
             case agreementProposalIdentifier = "agreementProposalIdentifier"
             case clientToken = "clientToken"
             case intent = "intent"
@@ -1480,18 +2360,34 @@ extension MarketplaceAgreement {
     public struct CreateAgreementRequestOutput: AWSDecodableShape {
         /// The unique identifier of the agreement request created. Use this identifier with AcceptAgreementRequest to accept the agreement.
         public let agreementRequestId: String?
+        /// The type of agreement (for example, PurchaseAgreement).
+        public let agreementType: String?
+        /// Indicates whether the agreement request requires approval before it can be accepted. Values are REQUIRED and NOT_REQUIRED.
+        public let approvalRequirement: ApprovalRequirement?
         /// Provides details of the charges associated with the agreement request. This is only applicable when a request is created for PurchaseAgreement.
         public let chargeSummary: ChargeSummary?
+        /// The date and time when the agreement request was created.
+        public let createdAt: Date?
+        /// The current status of the agreement request. Possible values include:    DRAFT – The agreement request has been created but not yet submitted for approval.    PENDING_APPROVAL – The agreement request is waiting for one or more approvers to decide.    APPROVED – All required approvals have been granted, but the agreement request wasn't accepted automatically. Call AcceptAgreementRequest to accept it. If the call fails, its error explains why.    ACCEPTED – The agreement request has been accepted and the resulting agreement has been created.    REJECTED – At least one approver rejected the agreement request. It won't proceed.    CANCELLED – The agreement request was cancelled before completion, by the acceptor or because the acceptor's account left its AWS organization.
+        public let status: AgreementRequestStatus?
 
         @inlinable
-        public init(agreementRequestId: String? = nil, chargeSummary: ChargeSummary? = nil) {
+        public init(agreementRequestId: String? = nil, agreementType: String? = nil, approvalRequirement: ApprovalRequirement? = nil, chargeSummary: ChargeSummary? = nil, createdAt: Date? = nil, status: AgreementRequestStatus? = nil) {
             self.agreementRequestId = agreementRequestId
+            self.agreementType = agreementType
+            self.approvalRequirement = approvalRequirement
             self.chargeSummary = chargeSummary
+            self.createdAt = createdAt
+            self.status = status
         }
 
         private enum CodingKeys: String, CodingKey {
             case agreementRequestId = "agreementRequestId"
+            case agreementType = "agreementType"
+            case approvalRequirement = "approvalRequirement"
             case chargeSummary = "chargeSummary"
+            case createdAt = "createdAt"
+            case status = "status"
         }
     }
 
@@ -1530,6 +2426,8 @@ extension MarketplaceAgreement {
         public let endTimeBehavior: EndTimeBehavior?
         /// The estimated cost of the agreement.
         public let estimatedCharges: EstimatedCharges?
+        /// The free trial details of the agreement. This field is present only when the agreement includes a free trial.
+        public let freeTrialSummary: FreeTrialSummary?
         /// The unique identifier of the very first agreement in a chain of related agreements, such as renewals or replacements. It stays the same across all agreements in that chain, which lets you trace an agreement back to the original. When an agreement isn't derived from another agreement, its InitialAgreementId is its own AgreementId.
         public let initialAgreementId: String?
         /// A summary of the proposal received from the proposer.
@@ -1542,7 +2440,7 @@ extension MarketplaceAgreement {
         public let status: AgreementStatus?
 
         @inlinable
-        public init(acceptanceTime: Date? = nil, acceptor: Acceptor? = nil, agreementId: String? = nil, agreementType: String? = nil, endTime: Date? = nil, endTimeBehavior: EndTimeBehavior? = nil, estimatedCharges: EstimatedCharges? = nil, initialAgreementId: String? = nil, proposalSummary: ProposalSummary? = nil, proposer: Proposer? = nil, startTime: Date? = nil, status: AgreementStatus? = nil) {
+        public init(acceptanceTime: Date? = nil, acceptor: Acceptor? = nil, agreementId: String? = nil, agreementType: String? = nil, endTime: Date? = nil, endTimeBehavior: EndTimeBehavior? = nil, estimatedCharges: EstimatedCharges? = nil, freeTrialSummary: FreeTrialSummary? = nil, initialAgreementId: String? = nil, proposalSummary: ProposalSummary? = nil, proposer: Proposer? = nil, startTime: Date? = nil, status: AgreementStatus? = nil) {
             self.acceptanceTime = acceptanceTime
             self.acceptor = acceptor
             self.agreementId = agreementId
@@ -1550,6 +2448,7 @@ extension MarketplaceAgreement {
             self.endTime = endTime
             self.endTimeBehavior = endTimeBehavior
             self.estimatedCharges = estimatedCharges
+            self.freeTrialSummary = freeTrialSummary
             self.initialAgreementId = initialAgreementId
             self.proposalSummary = proposalSummary
             self.proposer = proposer
@@ -1565,6 +2464,7 @@ extension MarketplaceAgreement {
             case endTime = "endTime"
             case endTimeBehavior = "endTimeBehavior"
             case estimatedCharges = "estimatedCharges"
+            case freeTrialSummary = "freeTrialSummary"
             case initialAgreementId = "initialAgreementId"
             case proposalSummary = "proposalSummary"
             case proposer = "proposer"
@@ -1599,7 +2499,7 @@ extension MarketplaceAgreement {
     }
 
     public struct DocumentItem: AWSDecodableShape {
-        /// Category of the document. Document types include:    CustomEula – A custom EULA provided by you as seller. A URL for a EULA stored in an accessible Amazon S3 bucket is required for this document type.    CustomDsa – A custom Data Subscription Agreement (DSA) provided by you as seller. A URL for a DSA stored in an accessible Amazon S3 bucket is required for this document type.    StandardEula – The Standard Contract for AWS Marketplace (SCMP). For more information about SCMP, see the AWS Marketplace Seller Guide. You don’t provide a URL for this type because it’s managed by AWS Marketplace.    StandardDsa – DSA for AWS Marketplace. For more information about the DSA, see the AWS Data Exchange User Guide. You don’t provide a URL for this type because it’s managed by AWS Marketplace.
+        /// Category of the document. Document types include:    CustomEula – A custom EULA provided by you as seller. A URL for a EULA stored in an accessible Amazon S3 bucket is required for this document type.    CustomDsa – A custom Data Subscription Agreement (DSA) provided by you as seller. A URL for a DSA stored in an accessible Amazon S3 bucket is required for this document type.    StandardEula – The Standard Contract for AWS Marketplace (SCMP). For more information about SCMP, see the AWS Marketplace Seller Guide. You don't provide a URL for this type because it's managed by AWS Marketplace.    StandardDsa – DSA for AWS Marketplace. For more information about the DSA, see the AWS Data Exchange User Guide. You don't provide a URL for this type because it's managed by AWS Marketplace.
         public let type: String?
         /// A URL to the legal document for buyers to read. Required when Type is CustomEula.
         public let url: String?
@@ -1617,6 +2517,66 @@ extension MarketplaceAgreement {
             case type = "type"
             case url = "url"
             case version = "version"
+        }
+    }
+
+    public struct EmailApprover: AWSDecodableShape {
+        /// The email address of the approver.
+        public let emailAddress: String
+        /// The name of the approver.
+        public let name: String?
+
+        @inlinable
+        public init(emailAddress: String, name: String? = nil) {
+            self.emailAddress = emailAddress
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case emailAddress = "emailAddress"
+            case name = "name"
+        }
+    }
+
+    public struct EmailApproverOutcome: AWSDecodableShape {
+        /// The unique identifier of this approver in the agreement approval. An administrator of the buyer's AWS organization passes it as approverOutcomeIdToOverride to decide on the approver's behalf.
+        public let approverOutcomeId: String?
+        /// The email address of the approver.
+        public let emailAddress: String
+        /// The name of the approver.
+        public let name: String?
+        /// The note that the approver provided with the decision.
+        public let note: String?
+        /// The identity that decided on the approver's behalf. This field is empty unless an administrator of the buyer's AWS organization decided for the approver.
+        public let overriddenBy: CallerIdentity?
+        /// The purchase order references that the approver provided with the decision.
+        public let purchaseOrders: [AgreementApprovalPurchaseOrder]?
+        /// The decision status of the approver. Possible values include QUEUED, PENDING_APPROVAL, APPROVED, REJECTED, EXPIRED, and SKIPPED.
+        public let status: ApproverOutcomeStatus
+        /// The date and time when the decision was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(approverOutcomeId: String? = nil, emailAddress: String, name: String? = nil, note: String? = nil, overriddenBy: CallerIdentity? = nil, purchaseOrders: [AgreementApprovalPurchaseOrder]? = nil, status: ApproverOutcomeStatus, updatedAt: Date) {
+            self.approverOutcomeId = approverOutcomeId
+            self.emailAddress = emailAddress
+            self.name = name
+            self.note = note
+            self.overriddenBy = overriddenBy
+            self.purchaseOrders = purchaseOrders
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approverOutcomeId = "approverOutcomeId"
+            case emailAddress = "emailAddress"
+            case name = "name"
+            case note = "note"
+            case overriddenBy = "overriddenBy"
+            case purchaseOrders = "purchaseOrders"
+            case status = "status"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -1701,17 +2661,20 @@ extension MarketplaceAgreement {
         public let estimatedTaxes: EstimatedTaxes?
         /// Unique identifier of the charge for a given agreement.
         public let id: String?
+        /// The purchase order reference associated with the charge, if any.
+        public let purchaseOrderReference: String?
         /// The date and time when the charge is due to be invoiced. This is available only when the charge date is known.
         public let time: Date?
         /// Indicates when the charge amount will be incurred. Values include ON_ACCEPTANCE (charged immediately when the agreement request is accepted), BILLING_PERIOD (charged on each billing period), and SCHEDULED (charged at a predetermined future date).
         public let timing: Timing?
 
         @inlinable
-        public init(amount: String? = nil, amountAfterTax: String? = nil, estimatedTaxes: EstimatedTaxes? = nil, id: String? = nil, time: Date? = nil, timing: Timing? = nil) {
+        public init(amount: String? = nil, amountAfterTax: String? = nil, estimatedTaxes: EstimatedTaxes? = nil, id: String? = nil, purchaseOrderReference: String? = nil, time: Date? = nil, timing: Timing? = nil) {
             self.amount = amount
             self.amountAfterTax = amountAfterTax
             self.estimatedTaxes = estimatedTaxes
             self.id = id
+            self.purchaseOrderReference = purchaseOrderReference
             self.time = time
             self.timing = timing
         }
@@ -1721,6 +2684,7 @@ extension MarketplaceAgreement {
             case amountAfterTax = "amountAfterTax"
             case estimatedTaxes = "estimatedTaxes"
             case id = "id"
+            case purchaseOrderReference = "purchaseOrderReference"
             case time = "time"
             case timing = "timing"
         }
@@ -1806,7 +2770,7 @@ extension MarketplaceAgreement {
     }
 
     public struct FreeTrialPricingTerm: AWSDecodableShape {
-        /// Duration of the free trial period (5–31 days).
+        /// Duration of the free trial period. The allowed duration depends on the product type. For SaaS products, the free trial lasts 7 to 90 days.
         public let duration: String?
         /// Entitlements granted to the acceptor of a free trial as part of an agreement execution.
         public let grants: [GrantItem]?
@@ -1828,6 +2792,54 @@ extension MarketplaceAgreement {
             case grants = "grants"
             case id = "id"
             case type = "type"
+        }
+    }
+
+    public struct FreeTrialSummary: AWSDecodableShape {
+        /// The date and time when the free trial ends. For an agreement that includes both a free trial and usage-based pricing, the agreement converts to paid usage at this time.
+        public let trialEndTime: Date?
+
+        @inlinable
+        public init(trialEndTime: Date? = nil) {
+            self.trialEndTime = trialEndTime
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case trialEndTime = "trialEndTime"
+        }
+    }
+
+    public struct GetAgreementApprovalInput: AWSEncodableShape {
+        /// The unique identifier of the agreement approval to retrieve.
+        public let agreementApprovalId: String
+
+        @inlinable
+        public init(agreementApprovalId: String) {
+            self.agreementApprovalId = agreementApprovalId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementApprovalId, name: "agreementApprovalId", parent: name, max: 64)
+            try self.validate(self.agreementApprovalId, name: "agreementApprovalId", parent: name, min: 1)
+            try self.validate(self.agreementApprovalId, name: "agreementApprovalId", parent: name, pattern: "^apr-[A-Za-z0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementApprovalId = "agreementApprovalId"
+        }
+    }
+
+    public struct GetAgreementApprovalOutput: AWSDecodableShape {
+        /// The details of the agreement approval, when it is a BUYER_AGREEMENT_APPROVAL.
+        public let buyerAgreementApproval: BuyerAgreementApproval?
+
+        @inlinable
+        public init(buyerAgreementApproval: BuyerAgreementApproval? = nil) {
+            self.buyerAgreementApproval = buyerAgreementApproval
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case buyerAgreementApproval = "buyerAgreementApproval"
         }
     }
 
@@ -1897,6 +2909,40 @@ extension MarketplaceAgreement {
             case status = "status"
             case statusMessage = "statusMessage"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetAgreementContactsInput: AWSEncodableShape {
+        /// The unique identifier of the agreement.
+        public let agreementId: String
+
+        @inlinable
+        public init(agreementId: String) {
+            self.agreementId = agreementId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementId, name: "agreementId", parent: name, max: 64)
+            try self.validate(self.agreementId, name: "agreementId", parent: name, min: 1)
+            try self.validate(self.agreementId, name: "agreementId", parent: name, pattern: "^[A-Za-z0-9_/-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementId = "agreementId"
+        }
+    }
+
+    public struct GetAgreementContactsOutput: AWSDecodableShape {
+        /// The contact information that the acceptor provided when creating the agreement.
+        public let acceptorContact: AcceptorContact?
+
+        @inlinable
+        public init(acceptorContact: AcceptorContact? = nil) {
+            self.acceptorContact = acceptorContact
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case acceptorContact = "acceptorContact"
         }
     }
 
@@ -2028,6 +3074,176 @@ extension MarketplaceAgreement {
             case status = "status"
             case statusMessage = "statusMessage"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetAgreementRequestApprovalPlansInput: AWSEncodableShape {
+        /// The unique identifier of the agreement request to retrieve the approval plans for.
+        public let agreementRequestId: String
+        /// The maximum number of approval plans to return in a single response (1-50). Default is 10.
+        public let maxResults: Int?
+        /// A token to specify where to start pagination.
+        public let nextToken: String?
+
+        @inlinable
+        public init(agreementRequestId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.agreementRequestId = agreementRequestId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, max: 64)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, min: 1)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, pattern: "^ar-[A-Za-z0-9]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[a-zA-Z0-9+/=_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementRequestId = "agreementRequestId"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct GetAgreementRequestApprovalPlansOutput: AWSDecodableShape {
+        /// An array of AgreementApprovalPlan objects, one for each approval plan that applies to the agreement request.
+        public let items: [AgreementApprovalPlan]
+        /// The token used for pagination. The field is null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [AgreementApprovalPlan], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct GetAgreementRequestInput: AWSEncodableShape {
+        /// The unique identifier of the agreement request.
+        public let agreementRequestId: String
+
+        @inlinable
+        public init(agreementRequestId: String) {
+            self.agreementRequestId = agreementRequestId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, max: 64)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, min: 1)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, pattern: "^ar-[A-Za-z0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementRequestId = "agreementRequestId"
+        }
+    }
+
+    public struct GetAgreementRequestOutput: AWSDecodableShape {
+        /// The unique identifier of the agreement that the agreement request is for.
+        public let agreementId: String?
+        /// The unique identifier of the agreement request.
+        public let agreementRequestId: String?
+        /// The type of agreement (for example, PurchaseAgreement).
+        public let agreementType: String?
+        /// Indicates whether the agreement request requires approval before it can be accepted. Values are REQUIRED and NOT_REQUIRED.
+        public let approvalRequirement: ApprovalRequirement?
+        /// Provides details of the charges associated with the agreement request. This is only applicable when a request is created for PurchaseAgreement.
+        public let chargeSummary: ChargeSummary?
+        /// The date and time when the agreement request was created.
+        public let createdAt: Date?
+        /// The purpose and desired outcome of the agreement request.    NEW – Creates a new agreement for terms in the request.    AMEND – Modifies an existing agreement with terms that are accepted in the request.    REPLACE – Creates a new agreement with accepted terms and replaces the existing agreement.
+        public let intent: Intent?
+        /// A summary of the proposal received from the proposer.
+        public let proposalSummary: ProposalSummary?
+        /// The details of the party proposing the agreement terms. This is commonly the seller for PurchaseAgreement.
+        public let proposer: Proposer?
+        /// The current status of the agreement request. Possible values include:    DRAFT – The agreement request has been created but not yet submitted for approval.    PENDING_APPROVAL – The agreement request is waiting for one or more approvers to decide.    APPROVED – All required approvals have been granted, but the agreement request wasn't accepted automatically. Call AcceptAgreementRequest to accept it. If the call fails, its error explains why.    ACCEPTED – The agreement request has been accepted and the resulting agreement has been created.    REJECTED – At least one approver rejected the agreement request. It won't proceed.    CANCELLED – The agreement request was cancelled before completion, by the acceptor or because the acceptor's account left its AWS organization.
+        public let status: AgreementRequestStatus?
+
+        @inlinable
+        public init(agreementId: String? = nil, agreementRequestId: String? = nil, agreementType: String? = nil, approvalRequirement: ApprovalRequirement? = nil, chargeSummary: ChargeSummary? = nil, createdAt: Date? = nil, intent: Intent? = nil, proposalSummary: ProposalSummary? = nil, proposer: Proposer? = nil, status: AgreementRequestStatus? = nil) {
+            self.agreementId = agreementId
+            self.agreementRequestId = agreementRequestId
+            self.agreementType = agreementType
+            self.approvalRequirement = approvalRequirement
+            self.chargeSummary = chargeSummary
+            self.createdAt = createdAt
+            self.intent = intent
+            self.proposalSummary = proposalSummary
+            self.proposer = proposer
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementId = "agreementId"
+            case agreementRequestId = "agreementRequestId"
+            case agreementType = "agreementType"
+            case approvalRequirement = "approvalRequirement"
+            case chargeSummary = "chargeSummary"
+            case createdAt = "createdAt"
+            case intent = "intent"
+            case proposalSummary = "proposalSummary"
+            case proposer = "proposer"
+            case status = "status"
+        }
+    }
+
+    public struct GetAgreementRequestTermsInput: AWSEncodableShape {
+        /// The unique identifier of the agreement request.
+        public let agreementRequestId: String
+        /// The maximum number of terms to return in the response.
+        public let maxResults: Int?
+        /// A token to specify where to start pagination.
+        public let nextToken: String?
+
+        @inlinable
+        public init(agreementRequestId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.agreementRequestId = agreementRequestId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, max: 64)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, min: 1)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, pattern: "^ar-[A-Za-z0-9]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 10)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[a-zA-Z0-9+/=_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementRequestId = "agreementRequestId"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct GetAgreementRequestTermsOutput: AWSDecodableShape {
+        /// The token used for pagination. The field is null if there are no more results.
+        public let nextToken: String?
+        /// The terms proposed for the agreement request. The terms are fixed when the agreement request is created.
+        public let terms: [AgreementRequestTerm]
+
+        @inlinable
+        public init(nextToken: String? = nil, terms: [AgreementRequestTerm]) {
+            self.nextToken = nextToken
+            self.terms = terms
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case terms = "terms"
         }
     }
 
@@ -2267,7 +3483,7 @@ extension MarketplaceAgreement {
     public struct LegalTerm: AWSDecodableShape {
         /// List of references to legal resources proposed to the buyers. An example is the EULA.
         public let documents: [DocumentItem]?
-        /// The unique identifer for the term.
+        /// The unique identifier for the term.
         public let id: String?
         /// Category of the term being updated.
         public let type: String?
@@ -2283,6 +3499,75 @@ extension MarketplaceAgreement {
             case documents = "documents"
             case id = "id"
             case type = "type"
+        }
+    }
+
+    public struct ListAgreementApprovalsInput: AWSEncodableShape {
+        /// An optional parameter to filter agreement approvals for a specific agreement request.
+        public let agreementRequestId: String?
+        /// An optional parameter to filter agreement approvals by type. The only valid value is BUYER_AGREEMENT_APPROVAL.
+        public let approvalType: AgreementApprovalType?
+        /// An optional parameter to filter agreement approvals by catalog (for example, AWSMarketplace).
+        public let catalog: String?
+        /// The maximum number of agreement approvals to return in a single response (1-50). Default is 20.
+        public let maxResults: Int?
+        /// A token to specify where to start pagination.
+        public let nextToken: String?
+        /// The party type for the agreement approvals. Required parameter. Use REQUESTER to list agreement approvals for agreement requests that you created, or AWS_ORGANIZATION_ADMIN to list agreement approvals as an AWS Organizations administrator.
+        public let partyType: AgreementApprovalPartyType
+        /// An optional parameter to filter agreement approvals by status. Valid values include PENDING_APPROVAL, APPROVED, REJECTED, EXPIRED, and CANCELLED. If you don't specify a status, agreement approvals of all statuses are returned.
+        public let status: AgreementApprovalStatus?
+
+        @inlinable
+        public init(agreementRequestId: String? = nil, approvalType: AgreementApprovalType? = nil, catalog: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, partyType: AgreementApprovalPartyType, status: AgreementApprovalStatus? = nil) {
+            self.agreementRequestId = agreementRequestId
+            self.approvalType = approvalType
+            self.catalog = catalog
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.partyType = partyType
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, max: 64)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, min: 1)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, pattern: "^ar-[A-Za-z0-9]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9.-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[a-zA-Z0-9+/=_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementRequestId = "agreementRequestId"
+            case approvalType = "approvalType"
+            case catalog = "catalog"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case partyType = "partyType"
+            case status = "status"
+        }
+    }
+
+    public struct ListAgreementApprovalsOutput: AWSDecodableShape {
+        /// An array of AgreementApprovalSummary objects containing summary information about each agreement approval.
+        public let items: [AgreementApprovalSummary]
+        /// The token used for pagination. The field is null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [AgreementApprovalSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
         }
     }
 
@@ -2577,6 +3862,67 @@ extension MarketplaceAgreement {
         }
     }
 
+    public struct ListAgreementRequestsInput: AWSEncodableShape {
+        /// An optional parameter to list agreement requests by catalog (for example, AWSMarketplace).
+        public let catalog: String?
+        /// The maximum number of agreement requests to return in a single response (1-50). Default is 20.
+        public let maxResults: Int?
+        /// A token to specify where to start pagination.
+        public let nextToken: String?
+        /// An optional parameter to list agreement requests for a specific resource, such as a product.
+        public let resourceId: String?
+        /// An optional parameter to list agreement requests by status. Valid values include DRAFT, PENDING_APPROVAL, APPROVED, ACCEPTED, REJECTED, and CANCELLED. If you don't specify a status, agreement requests of all statuses are returned.
+        public let status: AgreementRequestStatus?
+
+        @inlinable
+        public init(catalog: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, resourceId: String? = nil, status: AgreementRequestStatus? = nil) {
+            self.catalog = catalog
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.resourceId = resourceId
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9.-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[a-zA-Z0-9+/=_-]+$")
+            try self.validate(self.resourceId, name: "resourceId", parent: name, max: 64)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, min: 1)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^[A-Za-z0-9_/-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "catalog"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case resourceId = "resourceId"
+            case status = "status"
+        }
+    }
+
+    public struct ListAgreementRequestsOutput: AWSDecodableShape {
+        /// An array of AgreementRequestSummary objects containing summary information about each agreement request.
+        public let items: [AgreementRequestSummary]?
+        /// The token used for pagination. The field is null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [AgreementRequestSummary]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListBillingAdjustmentRequestsInput: AWSEncodableShape {
         /// The unique identifier of the agreement to list billing adjustment requests for.
         public let agreementId: String?
@@ -2808,7 +4154,7 @@ extension MarketplaceAgreement {
     public struct PricingCurrencyAmount: AWSDecodableShape {
         /// The monetary amount before tax.
         public let amount: String?
-        /// The 3-letter ISO 4217 currency code (e.g., USD, EUR, JPY).
+        /// The 3-letter ISO 4217 currency code (for example, USD, EUR, JPY).
         public let currencyCode: String?
         /// The maximum refundable amount as a string representation of a decimal number.
         public let maxAdjustmentAmount: String?
@@ -2824,6 +4170,58 @@ extension MarketplaceAgreement {
             case amount = "amount"
             case currencyCode = "currencyCode"
             case maxAdjustmentAmount = "maxAdjustmentAmount"
+        }
+    }
+
+    public struct ProcurementToolApprover: AWSDecodableShape {
+        /// The name of the procurement system.
+        public let name: String
+
+        @inlinable
+        public init(name: String) {
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+        }
+    }
+
+    public struct ProcurementToolApproverOutcome: AWSDecodableShape {
+        /// The unique identifier of this approver in the agreement approval. An administrator of the buyer's AWS organization passes it as approverOutcomeIdToOverride to decide on the approver's behalf.
+        public let approverOutcomeId: String?
+        /// The name of the procurement system.
+        public let name: String
+        /// The note that the approver provided with the decision.
+        public let note: String?
+        /// The identity that decided on the procurement system's behalf. This field is empty unless an administrator of the buyer's AWS organization decided for the procurement system.
+        public let overriddenBy: CallerIdentity?
+        /// The purchase order references that the approver provided with the decision.
+        public let purchaseOrders: [AgreementApprovalPurchaseOrder]?
+        /// The decision status of the approver. Possible values include QUEUED, PENDING_APPROVAL, APPROVED, REJECTED, EXPIRED, and SKIPPED.
+        public let status: ApproverOutcomeStatus
+        /// The date and time when the decision was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(approverOutcomeId: String? = nil, name: String, note: String? = nil, overriddenBy: CallerIdentity? = nil, purchaseOrders: [AgreementApprovalPurchaseOrder]? = nil, status: ApproverOutcomeStatus, updatedAt: Date) {
+            self.approverOutcomeId = approverOutcomeId
+            self.name = name
+            self.note = note
+            self.overriddenBy = overriddenBy
+            self.purchaseOrders = purchaseOrders
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approverOutcomeId = "approverOutcomeId"
+            case name = "name"
+            case note = "note"
+            case overriddenBy = "overriddenBy"
+            case purchaseOrders = "purchaseOrders"
+            case status = "status"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -2903,18 +4301,22 @@ extension MarketplaceAgreement {
     public struct RateCardItem: AWSDecodableShape {
         /// Dimension for which the given entitlement applies. Dimensions represent categories of capacity in a product and are specified when the product is listed in AWS Marketplace.
         public let dimensionKey: String?
-        /// Per unit price for the product dimension that’s used for calculating the amount to be charged.
+        /// Per unit price for the product dimension that's used for calculating the amount to be charged.
         public let price: String?
+        /// The per-Region price overrides for the product dimension. When a Regional price is present for an AWS Region, it replaces the default price. This field is absent when the offer doesn't define regional price overrides.
+        public let regionalPrices: [RegionalPrice]?
 
         @inlinable
-        public init(dimensionKey: String? = nil, price: String? = nil) {
+        public init(dimensionKey: String? = nil, price: String? = nil, regionalPrices: [RegionalPrice]? = nil) {
             self.dimensionKey = dimensionKey
             self.price = price
+            self.regionalPrices = regionalPrices
         }
 
         private enum CodingKeys: String, CodingKey {
             case dimensionKey = "dimensionKey"
             case price = "price"
+            case regionalPrices = "regionalPrices"
         }
     }
 
@@ -2946,6 +4348,46 @@ extension MarketplaceAgreement {
             case price = "price"
             case type = "type"
         }
+    }
+
+    public struct RegionalPrice: AWSDecodableShape {
+        /// The per unit price for the product dimension in the specified AWS Region.
+        public let price: String
+        /// The AWS Region that the price override applies to.
+        public let region: String
+
+        @inlinable
+        public init(price: String, region: String) {
+            self.price = price
+            self.region = region
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case price = "price"
+            case region = "region"
+        }
+    }
+
+    public struct RejectAgreementApprovalInput: AWSEncodableShape {
+        /// The rejection decision for an agreement approval that the buyer's organization requires.
+        public let buyerAgreementApprovalRejectionInput: BuyerAgreementApprovalRejectionInput?
+
+        @inlinable
+        public init(buyerAgreementApprovalRejectionInput: BuyerAgreementApprovalRejectionInput? = nil) {
+            self.buyerAgreementApprovalRejectionInput = buyerAgreementApprovalRejectionInput
+        }
+
+        public func validate(name: String) throws {
+            try self.buyerAgreementApprovalRejectionInput?.validate(name: "\(name).buyerAgreementApprovalRejectionInput")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case buyerAgreementApprovalRejectionInput = "buyerAgreementApprovalRejectionInput"
+        }
+    }
+
+    public struct RejectAgreementApprovalOutput: AWSDecodableShape {
+        public init() {}
     }
 
     public struct RejectAgreementCancellationRequestInput: AWSEncodableShape {
@@ -3266,7 +4708,7 @@ extension MarketplaceAgreement {
     public struct SearchAgreementsInput: AWSEncodableShape {
         /// The catalog in which the agreement was created.
         public let catalog: String?
-        /// The filter name and value pair used to return a specific list of results. The following filters are supported:    ResourceIdentifier – The unique identifier of the resource.    ResourceType – Type of the resource, which is the product (AmiProduct, ContainerProduct, SaaSProduct, ProfessionalServicesProduct, or MachineLearningProduct).    PartyType – The party type of the caller. Use Proposer or Acceptor.    AcceptorAccountId – The AWS account ID of the party accepting the agreement terms.    OfferId – The unique identifier of the offer in which the terms are registered in the agreement token.    Status – The current status of the agreement. Values include ACTIVE, CANCELLED, EXPIRED, RENEWED, REPLACED, and TERMINATED.    BeforeEndTime – A date used to filter agreements with a date before the endTime of an agreement.    AfterEndTime – A date used to filter agreements with a date after the endTime of an agreement.    BeforeStartTime – A date used to filter agreements with a date before the startTime of an agreement.    AfterStartTime – A date used to filter agreements with a date after the startTime of an agreement.    BeforeLastUpdateTime – A date used to filter agreements with a date before the lastUpdateTime of an agreement.    AfterLastUpdateTime – A date used to filter agreements with a date after the lastUpdateTime of an agreement.    AgreementType – The type of agreement. Supported value includes PurchaseAgreement.    OfferSetId – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.    EndTimeBehaviorType – What happens to the agreement when it reaches its end date. Values include RENEW, REPLACE, and EXPIRE.    EndTimeBehaviorReasonCode – The reason why the agreement doesn't renew at its end date. Values include PROPOSER_RENEW_OPTED_OUT, ACCEPTOR_RENEW_OPTED_OUT, NO_RENEWAL_TERM, and RENEWAL_LIMIT_EXHAUSTED.    InitialAgreementId – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.    LicenseArn – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.   A proposer can use any combination of the preceding filters along with AgreementType, which is required. The following filter combinations are supported when the PartyType is Acceptor:    AgreementType     AgreementType + Status     AgreementType + EndTime     AgreementType + Status + EndTime     AgreementType + ResourceIdentifier     AgreementType + ResourceIdentifier + EndTime     AgreementType + ResourceIdentifier + Status     AgreementType + ResourceIdentifier + Status + EndTime     AgreementType + ResourceType     AgreementType + ResourceType + EndTime     AgreementType + OfferId     AgreementType + OfferId + EndTime     AgreementType + OfferId + Status     AgreementType + OfferId + Status + EndTime     AgreementType + OfferSetId     AgreementType + OfferSetId + EndTime     AgreementType + OfferSetId + Status     AgreementType + OfferSetId + Status + EndTime     To filter by EndTime, you can use BeforeEndTime, AfterEndTime, or both.
+        /// The filter name and value pair used to return a specific list of results. The following filters are supported:    ResourceIdentifier – The unique identifier of the resource.    ResourceType – Type of the resource, which is the product (AmiProduct, ContainerProduct, SaaSProduct, ProfessionalServicesProduct, or MachineLearningProduct).    PartyType – The party type of the caller. Use Proposer or Acceptor.    AcceptorAccountId – The AWS account ID of the party accepting the agreement terms.    OfferId – The unique identifier of the offer in which the terms are registered in the agreement token.    Status – The current status of the agreement. Values include ACTIVE, CANCELLED, EXPIRED, RENEWED, REPLACED, and TERMINATED.    BeforeEndTime – A date used to filter agreements with a date before the endTime of an agreement.    AfterEndTime – A date used to filter agreements with a date after the endTime of an agreement.    BeforeStartTime – A date used to filter agreements with a date before the startTime of an agreement.    AfterStartTime – A date used to filter agreements with a date after the startTime of an agreement.    BeforeLastUpdateTime – A date used to filter agreements with a date before the lastUpdateTime of an agreement.    AfterLastUpdateTime – A date used to filter agreements with a date after the lastUpdateTime of an agreement.    AgreementType – The type of agreement. Supported value includes PurchaseAgreement.    OfferSetId – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.    EndTimeBehaviorType – What happens to the agreement when it reaches its end date. Values include RENEW, REPLACE, and EXPIRE.    EndTimeBehaviorReasonCode – The reason why the agreement doesn't renew at its end date. Values include PROPOSER_RENEW_OPTED_OUT, ACCEPTOR_RENEW_OPTED_OUT, NO_RENEWAL_TERM, and RENEWAL_LIMIT_EXHAUSTED.    InitialAgreementId – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.    LicenseArn – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.    IncludesContactOfType – The type of contact information on file for the agreement. Supported value includes ACCEPTOR.   A proposer can use any combination of the preceding filters along with AgreementType, which is required. The following filter combinations are supported when the PartyType is Acceptor:    AgreementType     AgreementType + Status     AgreementType + EndTime     AgreementType + Status + EndTime     AgreementType + ResourceIdentifier     AgreementType + ResourceIdentifier + EndTime     AgreementType + ResourceIdentifier + Status     AgreementType + ResourceIdentifier + Status + EndTime     AgreementType + ResourceType     AgreementType + ResourceType + EndTime     AgreementType + OfferId     AgreementType + OfferId + EndTime     AgreementType + OfferId + Status     AgreementType + OfferId + Status + EndTime     AgreementType + OfferSetId     AgreementType + OfferSetId + EndTime     AgreementType + OfferSetId + Status     AgreementType + OfferSetId + Status + EndTime     To filter by EndTime, you can use BeforeEndTime, AfterEndTime, or both.
         public let filters: [Filter]?
         /// The maximum number of agreements to return in the response.
         public let maxResults: Int?
@@ -3572,6 +5014,58 @@ extension MarketplaceAgreement {
         }
     }
 
+    public struct StartAgreementApprovalsInput: AWSEncodableShape {
+        /// The unique identifier of the agreement request to start approvals for.
+        public let agreementRequestId: String
+        /// The approval plans to start agreement approvals for.
+        public let planInputs: [AgreementApprovalPlanInput]
+        /// An optional list of purchase order references to associate with charges on the agreement request.
+        public let purchaseOrders: [AgreementApprovalPurchaseOrder]?
+
+        @inlinable
+        public init(agreementRequestId: String, planInputs: [AgreementApprovalPlanInput], purchaseOrders: [AgreementApprovalPurchaseOrder]? = nil) {
+            self.agreementRequestId = agreementRequestId
+            self.planInputs = planInputs
+            self.purchaseOrders = purchaseOrders
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, max: 64)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, min: 1)
+            try self.validate(self.agreementRequestId, name: "agreementRequestId", parent: name, pattern: "^ar-[A-Za-z0-9]+$")
+            try self.planInputs.forEach {
+                try $0.validate(name: "\(name).planInputs[]")
+            }
+            try self.validate(self.planInputs, name: "planInputs", parent: name, max: 10)
+            try self.validate(self.planInputs, name: "planInputs", parent: name, min: 1)
+            try self.purchaseOrders?.forEach {
+                try $0.validate(name: "\(name).purchaseOrders[]")
+            }
+            try self.validate(self.purchaseOrders, name: "purchaseOrders", parent: name, max: 86)
+            try self.validate(self.purchaseOrders, name: "purchaseOrders", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agreementRequestId = "agreementRequestId"
+            case planInputs = "planInputs"
+            case purchaseOrders = "purchaseOrders"
+        }
+    }
+
+    public struct StartAgreementApprovalsOutput: AWSDecodableShape {
+        /// An array of AgreementApprovalSummary objects, one for each agreement approval that was started.
+        public let approvalSummaries: [AgreementApprovalSummary]
+
+        @inlinable
+        public init(approvalSummaries: [AgreementApprovalSummary]) {
+            self.approvalSummaries = approvalSummaries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approvalSummaries = "approvalSummaries"
+        }
+    }
+
     public struct SupportTerm: AWSDecodableShape {
         /// The unique identifier for the term.
         public let id: String?
@@ -3759,11 +5253,11 @@ extension MarketplaceAgreement {
     }
 
     public struct ValidityTerm: AWSDecodableShape {
-        /// Defines the duration that the agreement remains active. If AgreementStartDate isn’t provided, the agreement duration is relative to the agreement signature time. The duration is represented in the ISO_8601 format.
+        /// Defines the duration that the agreement remains active. If AgreementStartDate isn't provided, the agreement duration is relative to the agreement signature time. The duration is represented in the ISO_8601 format.
         public let agreementDuration: String?
-        /// Defines the date when the agreement ends. The agreement ends at 23:59:59.999 UTC on the date provided. If AgreementEndDate isn’t provided, the agreement end date is determined by the validity of individual terms.
+        /// Defines the date when the agreement ends. The agreement ends at 23:59:59.999 UTC on the date provided. If AgreementEndDate isn't provided, the agreement end date is determined by the validity of individual terms.
         public let agreementEndDate: Date?
-        /// Defines the date when agreement starts. The agreement starts at 00:00:00.000 UTC on the date provided. If AgreementStartDate isn’t provided, the agreement start date is determined based on agreement signature time.
+        /// Defines the date when agreement starts. The agreement starts at 00:00:00.000 UTC on the date provided. If AgreementStartDate isn't provided, the agreement start date is determined based on agreement signature time.
         public let agreementStartDate: Date?
         /// The unique identifier for the term.
         public let id: String?
@@ -3819,7 +5313,7 @@ extension MarketplaceAgreement {
     }
 
     public struct VariablePaymentTermConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// Defines the duration after which a payment request is automatically approved if no further action is taken. This only applies when the payment request approval strategy is set to AUTO_APPROVE_ON_EXPIRATION. The duration is represented in the ISO_8601 format (e.g., P10D for 10 days).
+        /// Defines the duration after which a payment request is automatically approved if no further action is taken. This only applies when the payment request approval strategy is set to AUTO_APPROVE_ON_EXPIRATION. The duration is represented in the ISO_8601 format (for example, P10D for 10 days).
         public let expirationDuration: String?
         /// Defines the strategy for approving payment requests. Values include AUTO_APPROVE_ON_EXPIRATION and WAIT_FOR_APPROVAL
         public let paymentRequestApprovalStrategy: PaymentRequestApprovalStrategy
@@ -3837,6 +5331,38 @@ extension MarketplaceAgreement {
         private enum CodingKeys: String, CodingKey {
             case expirationDuration = "expirationDuration"
             case paymentRequestApprovalStrategy = "paymentRequestApprovalStrategy"
+        }
+    }
+
+    public struct AgreementApprovalPlan: AWSDecodableShape {
+        /// An approval plan that the buyer's organization requires.
+        public let buyerAgreementApprovalPlan: BuyerAgreementApprovalPlan?
+
+        @inlinable
+        public init(buyerAgreementApprovalPlan: BuyerAgreementApprovalPlan? = nil) {
+            self.buyerAgreementApprovalPlan = buyerAgreementApprovalPlan
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case buyerAgreementApprovalPlan = "buyerAgreementApprovalPlan"
+        }
+    }
+
+    public struct AgreementApprovalPlanInput: AWSEncodableShape {
+        /// An approval plan that the buyer's organization requires.
+        public let buyerAgreementApprovalPlanInput: BuyerAgreementApprovalPlanInput?
+
+        @inlinable
+        public init(buyerAgreementApprovalPlanInput: BuyerAgreementApprovalPlanInput? = nil) {
+            self.buyerAgreementApprovalPlanInput = buyerAgreementApprovalPlanInput
+        }
+
+        public func validate(name: String) throws {
+            try self.buyerAgreementApprovalPlanInput?.validate(name: "\(name).buyerAgreementApprovalPlanInput")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case buyerAgreementApprovalPlanInput = "buyerAgreementApprovalPlanInput"
         }
     }
 

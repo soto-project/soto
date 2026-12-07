@@ -38,7 +38,7 @@ import Foundation
 /// 			Global Accelerator provides a total of four addresses: two static IPv4 addresses and two static IPv6 addresses.
 /// 			With a standard accelerator for IPv4, instead of using the addresses that Global Accelerator provides, you can configure
 /// 			these entry points to be IPv4 addresses from your own IP address ranges that you bring to Global Accelerator (BYOIP).  For a standard accelerator,
-/// 	        they distribute incoming application traffic across multiple endpoint resources in multiple Amazon Web Services Regions , which increases
+/// 	        it distributes incoming application traffic across multiple endpoint resources in multiple Amazon Web Services Regions , which increases
 /// 			the availability of your applications. Endpoints for standard accelerators can be Network Load Balancers, Application Load Balancers,
 /// 	    	Amazon EC2 instances, or Elastic IP addresses that are located in one Amazon Web Services Region or multiple Amazon Web Services Regions. For custom routing
 /// 	        accelerators, you map traffic that arrives to the static IP addresses to specific Amazon EC2 servers in endpoints that
@@ -1515,7 +1515,7 @@ public struct GlobalAccelerator: AWSService {
     }
 
     /// Provides a complete mapping from the public accelerator IP address and port to destination EC2 instance
-    /// 		IP addresses and ports in the virtual public cloud (VPC) subnet endpoint for a custom routing accelerator.
+    /// 		IP addresses and ports in the virtual private cloud (VPC) subnet endpoint for a custom routing accelerator.
     /// 		For each subnet endpoint that you add, Global Accelerator creates a new static port mapping for the accelerator. The port
     /// 	    mappings don't change after Global Accelerator generates them, so you can retrieve and cache the full mapping on your servers.  If you remove a subnet from your accelerator, Global Accelerator removes (reclaims) the port mappings. If you add a subnet to  your accelerator, Global Accelerator creates new port mappings (the existing ones don't change). If you add or remove EC2 instances in your subnet, the port mappings don't change, because the mappings are created when you add the subnet to Global Accelerator. The mappings also include a flag for each destination denoting which destination IP addresses and
     /// 		ports are allowed or denied traffic.
@@ -1532,7 +1532,7 @@ public struct GlobalAccelerator: AWSService {
         )
     }
     /// Provides a complete mapping from the public accelerator IP address and port to destination EC2 instance
-    /// 		IP addresses and ports in the virtual public cloud (VPC) subnet endpoint for a custom routing accelerator.
+    /// 		IP addresses and ports in the virtual private cloud (VPC) subnet endpoint for a custom routing accelerator.
     /// 		For each subnet endpoint that you add, Global Accelerator creates a new static port mapping for the accelerator. The port
     /// 	    mappings don't change after Global Accelerator generates them, so you can retrieve and cache the full mapping on your servers.  If you remove a subnet from your accelerator, Global Accelerator removes (reclaims) the port mappings. If you add a subnet to  your accelerator, Global Accelerator creates new port mappings (the existing ones don't change). If you add or remove EC2 instances in your subnet, the port mappings don't change, because the mappings are created when you add the subnet to Global Accelerator. The mappings also include a flag for each destination denoting which destination IP addresses and
     /// 		ports are allowed or denied traffic.
@@ -1780,7 +1780,7 @@ public struct GlobalAccelerator: AWSService {
     /// Remove endpoints from an endpoint group.  The RemoveEndpoints API operation is the recommended option for removing endpoints. The alternative is to remove
     /// 			endpoints by updating an endpoint group by using the
     /// 			UpdateEndpointGroup
-    /// 			API operation. There are two advantages to using AddEndpoints to remove endpoints instead:   It's more convenient, because you only need to specify the endpoints that you want to remove. With the
+    /// 			API operation. There are two advantages to using RemoveEndpoints to remove endpoints instead:   It's more convenient, because you only need to specify the endpoints that you want to remove. With the
     /// 				UpdateEndpointGroup API operation, you must specify all of the endpoints in the
     /// 				endpoint group except the ones that you want to remove from the group.   It's faster, because Global Accelerator doesn't need to resolve any endpoints. With the
     /// 				UpdateEndpointGroup API operation, Global Accelerator must resolve all of the endpoints that
@@ -1800,7 +1800,7 @@ public struct GlobalAccelerator: AWSService {
     /// Remove endpoints from an endpoint group.  The RemoveEndpoints API operation is the recommended option for removing endpoints. The alternative is to remove
     /// 			endpoints by updating an endpoint group by using the
     /// 			UpdateEndpointGroup
-    /// 			API operation. There are two advantages to using AddEndpoints to remove endpoints instead:   It's more convenient, because you only need to specify the endpoints that you want to remove. With the
+    /// 			API operation. There are two advantages to using RemoveEndpoints to remove endpoints instead:   It's more convenient, because you only need to specify the endpoints that you want to remove. With the
     /// 				UpdateEndpointGroup API operation, you must specify all of the endpoints in the
     /// 				endpoint group except the ones that you want to remove from the group.   It's faster, because Global Accelerator doesn't need to resolve any endpoints. With the
     /// 				UpdateEndpointGroup API operation, Global Accelerator must resolve all of the endpoints that
@@ -1919,7 +1919,7 @@ public struct GlobalAccelerator: AWSService {
     /// Parameters:
     ///   - acceleratorArn: The Amazon Resource Name (ARN) of the accelerator to update.
     ///   - enabled: Indicates whether an accelerator is enabled. The value is true or false. The default value is true.  If the value is set to true, the accelerator cannot be deleted. If set to false, the accelerator can be deleted.
-    ///   - ipAddresses: The IP addresses for an accelerator.
+    ///   - ipAddresses: The IP addresses for an accelerator. Specify one or two IPv4 addresses. Do not include the /32 suffix. You can update IP addresses only for an accelerator that you created with at least one BYOIP address. You can't
     ///   - ipAddressType: The IP address type that an accelerator supports. For a standard accelerator, the value can be IPV4 or DUAL_STACK.
     ///   - name: The name of the accelerator. The name can have a maximum of 64 characters, must contain only alphanumeric characters,
     ///   - logger: Logger use during operation
@@ -2275,7 +2275,7 @@ public struct GlobalAccelerator: AWSService {
 extension GlobalAccelerator {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: GlobalAccelerator, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

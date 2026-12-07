@@ -25,6 +25,32 @@ import Foundation
 extension MarketplaceDeployment {
     // MARK: Enums
 
+    public enum DeliveryOptionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The Data as a Service delivery option.
+        case dataAsAService = "data-as-a-service"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DeploymentConfigurationJobErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The fulfillment URL isn't a valid absolute HTTPS URL, or it points to a network location that AWS Marketplace doesn't allow, such as a private or loopback address. Correct the fulfillment URL, and then start a new job. A new job with the same URL fails again.
+        case endpointInvalid = "ENDPOINT_INVALID"
+        /// AWS Marketplace couldn't reach the fulfillment URL when it validated the deployment configuration. The URL returned no HTTP response, for example because of a Domain Name System (DNS) failure, a refused connection, an untrusted or mismatched Transport Layer Security (TLS) certificate, or a timeout. Verify that the fulfillment URL is publicly reachable over HTTPS and responding, and then start a new job.
+        case fulfillmentUrlUnreachable = "FULFILLMENT_URL_UNREACHABLE"
+        /// An internal error occurred. Start a new job.
+        case internalError = "INTERNAL_ERROR"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DeploymentConfigurationJobStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The job failed. The active deployment configuration didn't change. For details, see errorCode and message.
+        case failed = "FAILED"
+        /// The job is running.
+        case inProgress = "IN_PROGRESS"
+        /// The job finished, and its configuration is now the active deployment configuration.
+        case succeeded = "SUCCEEDED"
+        public var description: String { return self.rawValue }
+    }
+
     // MARK: Shapes
 
     public struct ConflictException: AWSErrorShape {
@@ -41,6 +67,51 @@ extension MarketplaceDeployment {
         private enum CodingKeys: String, CodingKey {
             case message = "message"
             case resourceId = "resourceId"
+        }
+    }
+
+    public struct DataAsAServiceConfigurationDetail: AWSEncodableShape & AWSDecodableShape {
+        /// The HTTPS URL that AWS Marketplace redirects buyers to after they subscribe to the product. The value must be a valid URI that uses the HTTPS scheme. Maximum length: 2,048 characters.
+        public let fulfillmentUrl: String
+
+        @inlinable
+        public init(fulfillmentUrl: String) {
+            self.fulfillmentUrl = fulfillmentUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.fulfillmentUrl, name: "fulfillmentUrl", parent: name, max: 2048)
+            try self.validate(self.fulfillmentUrl, name: "fulfillmentUrl", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fulfillmentUrl = "fulfillmentUrl"
+        }
+    }
+
+    public struct DeploymentConfigurationJobSummary: AWSDecodableShape {
+        /// The deployment configuration submitted with the job.
+        public let configuration: DeploymentConfigurationDetail
+        /// The date and time when the job was created.
+        public let createdAt: Date
+        /// The unique identifier of the deployment configuration job.
+        public let jobId: String
+        /// The status of the deployment configuration job.
+        public let status: DeploymentConfigurationJobStatus
+
+        @inlinable
+        public init(configuration: DeploymentConfigurationDetail, createdAt: Date, jobId: String, status: DeploymentConfigurationJobStatus) {
+            self.configuration = configuration
+            self.createdAt = createdAt
+            self.jobId = jobId
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "configuration"
+            case createdAt = "createdAt"
+            case jobId = "jobId"
+            case status = "status"
         }
     }
 
@@ -70,8 +141,206 @@ extension MarketplaceDeployment {
         }
     }
 
+    public struct GetDeploymentConfigurationJobRequest: AWSEncodableShape {
+        /// The catalog related to the request. Fixed value: AWSMarketplace
+        public let catalog: String
+        /// The delivery option type of the deployment configuration.
+        public let deliveryOptionType: DeliveryOptionType
+        /// The unique identifier of the deployment configuration job.
+        public let jobId: String
+        /// The ID of the AWS Marketplace product, for example prod-1234567890abc.
+        public let productId: String
+
+        @inlinable
+        public init(catalog: String, deliveryOptionType: DeliveryOptionType, jobId: String, productId: String) {
+            self.catalog = catalog
+            self.deliveryOptionType = deliveryOptionType
+            self.jobId = jobId
+            self.productId = productId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.catalog, key: "catalog")
+            request.encodePath(self.deliveryOptionType, key: "deliveryOptionType")
+            request.encodePath(self.jobId, key: "jobId")
+            request.encodePath(self.productId, key: "productId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z_-]+$")
+            try self.validate(self.jobId, name: "jobId", parent: name, max: 64)
+            try self.validate(self.jobId, name: "jobId", parent: name, min: 1)
+            try self.validate(self.jobId, name: "jobId", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.productId, name: "productId", parent: name, max: 64)
+            try self.validate(self.productId, name: "productId", parent: name, min: 1)
+            try self.validate(self.productId, name: "productId", parent: name, pattern: "^[A-Za-z0-9_/-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetDeploymentConfigurationJobResponse: AWSDecodableShape {
+        /// The deployment configuration submitted with the job.
+        public let configuration: DeploymentConfigurationDetail
+        /// The Amazon Resource Name (ARN) of the deployment configuration. This field is present only when the job status is SUCCEEDED.
+        public let configurationArn: String?
+        /// The date and time when the job was created.
+        public let createdAt: Date
+        /// The date and time when the job reached the SUCCEEDED or FAILED status.
+        public let endedAt: Date?
+        /// The error code that describes why the job failed. This field is present only when the job status is FAILED.
+        public let errorCode: DeploymentConfigurationJobErrorCode?
+        /// The unique identifier of the deployment configuration job.
+        public let jobId: String
+        /// A message that describes why the job failed. This field is present only when the job status is FAILED.
+        public let message: String?
+        /// The status of the deployment configuration job.
+        public let status: DeploymentConfigurationJobStatus
+
+        @inlinable
+        public init(configuration: DeploymentConfigurationDetail, configurationArn: String? = nil, createdAt: Date, endedAt: Date? = nil, errorCode: DeploymentConfigurationJobErrorCode? = nil, jobId: String, message: String? = nil, status: DeploymentConfigurationJobStatus) {
+            self.configuration = configuration
+            self.configurationArn = configurationArn
+            self.createdAt = createdAt
+            self.endedAt = endedAt
+            self.errorCode = errorCode
+            self.jobId = jobId
+            self.message = message
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "configuration"
+            case configurationArn = "configurationArn"
+            case createdAt = "createdAt"
+            case endedAt = "endedAt"
+            case errorCode = "errorCode"
+            case jobId = "jobId"
+            case message = "message"
+            case status = "status"
+        }
+    }
+
+    public struct GetDeploymentConfigurationRequest: AWSEncodableShape {
+        /// The catalog related to the request. Fixed value: AWSMarketplace
+        public let catalog: String
+        /// The delivery option type of the deployment configuration.
+        public let deliveryOptionType: DeliveryOptionType
+        /// The ID of the AWS Marketplace product, for example prod-1234567890abc.
+        public let productId: String
+
+        @inlinable
+        public init(catalog: String, deliveryOptionType: DeliveryOptionType, productId: String) {
+            self.catalog = catalog
+            self.deliveryOptionType = deliveryOptionType
+            self.productId = productId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.catalog, key: "catalog")
+            request.encodePath(self.deliveryOptionType, key: "deliveryOptionType")
+            request.encodePath(self.productId, key: "productId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z_-]+$")
+            try self.validate(self.productId, name: "productId", parent: name, max: 64)
+            try self.validate(self.productId, name: "productId", parent: name, min: 1)
+            try self.validate(self.productId, name: "productId", parent: name, pattern: "^[A-Za-z0-9_/-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetDeploymentConfigurationResponse: AWSDecodableShape {
+        /// The active deployment configuration.
+        public let configuration: DeploymentConfigurationDetail
+
+        @inlinable
+        public init(configuration: DeploymentConfigurationDetail) {
+            self.configuration = configuration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "configuration"
+        }
+    }
+
+    public struct ListDeploymentConfigurationJobsRequest: AWSEncodableShape {
+        /// The catalog related to the request. Fixed value: AWSMarketplace
+        public let catalog: String
+        /// The delivery option type of the deployment configuration.
+        public let deliveryOptionType: DeliveryOptionType
+        /// The maximum number of jobs to return in a single page. Valid values are 1 through 100. The default is 20.
+        public let maxResults: Int?
+        /// The token for the next page of results. Use the value returned in the previous response.
+        public let nextToken: String?
+        /// The ID of the AWS Marketplace product, for example prod-1234567890abc.
+        public let productId: String
+
+        @inlinable
+        public init(catalog: String, deliveryOptionType: DeliveryOptionType, maxResults: Int? = nil, nextToken: String? = nil, productId: String) {
+            self.catalog = catalog
+            self.deliveryOptionType = deliveryOptionType
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.productId = productId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.catalog, key: "catalog")
+            request.encodePath(self.deliveryOptionType, key: "deliveryOptionType")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodePath(self.productId, key: "productId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z_-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.productId, name: "productId", parent: name, max: 64)
+            try self.validate(self.productId, name: "productId", parent: name, min: 1)
+            try self.validate(self.productId, name: "productId", parent: name, pattern: "^[A-Za-z0-9_/-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListDeploymentConfigurationJobsResponse: AWSDecodableShape {
+        /// A list of deployment configuration job summaries, ordered from newest to oldest.
+        public let jobs: [DeploymentConfigurationJobSummary]
+        /// The token for the next page of results. This value is absent when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(jobs: [DeploymentConfigurationJobSummary], nextToken: String? = nil) {
+            self.jobs = jobs
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case jobs = "jobs"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListTagsForResourceRequest: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) associated with the deployment parameter resource you want to list tags on.
+        /// The Amazon Resource Name (ARN) of the resource you want to list tags on.
         public let resourceArn: String
 
         @inlinable
@@ -109,7 +378,7 @@ extension MarketplaceDeployment {
         public let catalog: String
         /// The idempotency token for deployment parameters. A unique identifier for the new version.  This field is not required if you're calling using an AWS SDK. Otherwise, a clientToken must be provided with the request.
         public let clientToken: String?
-        /// The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secret Manager resource.
+        /// The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.
         public let deploymentParameter: DeploymentParameterInput
         /// The date when deployment parameters expire and are scheduled for deletion.
         public let expirationDate: Date?
@@ -201,6 +470,96 @@ extension MarketplaceDeployment {
         }
     }
 
+    public struct StartDeploymentConfigurationJobRequest: AWSEncodableShape {
+        /// The catalog related to the request. Fixed value: AWSMarketplace
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same input, the service returns the original job instead of starting a new one. If you reuse a token with different input, the request fails with a ConflictException.  This field is not required if you're calling using an AWS SDK. Otherwise, a clientToken must be provided with the request.
+        public let clientToken: String?
+        /// The deployment configuration to publish.
+        public let configuration: DeploymentConfigurationDetail
+        /// The delivery option type of the deployment configuration.
+        public let deliveryOptionType: DeliveryOptionType
+        /// The ID of the AWS Marketplace product, for example prod-1234567890abc.
+        public let productId: String
+        /// A map of key-value pairs, where each pair represents a tag to apply to the deployment configuration. Only the request that creates the deployment configuration can apply tags. If the deployment configuration already exists, a request that includes one or more tags fails with a ValidationException. To change tags on an existing deployment configuration, use TagResource and UntagResource.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = StartDeploymentConfigurationJobRequest.idempotencyToken(), configuration: DeploymentConfigurationDetail, deliveryOptionType: DeliveryOptionType, productId: String, tags: [String: String]? = nil) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.configuration = configuration
+            self.deliveryOptionType = deliveryOptionType
+            self.productId = productId
+            self.tags = tags
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.catalog, key: "catalog")
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encode(self.configuration, forKey: .configuration)
+            request.encodePath(self.deliveryOptionType, key: "deliveryOptionType")
+            request.encodePath(self.productId, key: "productId")
+            try container.encodeIfPresent(self.tags, forKey: .tags)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z_-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 32)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9/_+=.:@-]+$")
+            try self.configuration.validate(name: "\(name).configuration")
+            try self.validate(self.productId, name: "productId", parent: name, max: 64)
+            try self.validate(self.productId, name: "productId", parent: name, min: 1)
+            try self.validate(self.productId, name: "productId", parent: name, pattern: "^[A-Za-z0-9_/-]+$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9/_+=.:@-]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9/_+=.:@-]+$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case configuration = "configuration"
+            case tags = "tags"
+        }
+    }
+
+    public struct StartDeploymentConfigurationJobResponse: AWSDecodableShape {
+        /// The deployment configuration submitted with the job.
+        public let configuration: DeploymentConfigurationDetail
+        /// The date and time when the job was created.
+        public let createdAt: Date
+        /// The unique identifier of the deployment configuration job.
+        public let jobId: String
+        /// The status of the deployment configuration job. The value is IN_PROGRESS.
+        public let status: DeploymentConfigurationJobStatus
+
+        @inlinable
+        public init(configuration: DeploymentConfigurationDetail, createdAt: Date, jobId: String, status: DeploymentConfigurationJobStatus) {
+            self.configuration = configuration
+            self.createdAt = createdAt
+            self.jobId = jobId
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "configuration"
+            case createdAt = "createdAt"
+            case jobId = "jobId"
+            case status = "status"
+        }
+    }
+
     public struct TagResourceRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) associated with the resource you want to tag.
         public let resourceArn: String
@@ -269,6 +628,24 @@ extension MarketplaceDeployment {
         private enum CodingKeys: String, CodingKey {
             case fieldName = "fieldName"
             case message = "message"
+        }
+    }
+
+    public struct DeploymentConfigurationDetail: AWSEncodableShape & AWSDecodableShape {
+        /// The deployment configuration settings for the Data as a Service delivery option, including the fulfillment URL that AWS Marketplace redirects buyers to after they subscribe.
+        public let dataAsAService: DataAsAServiceConfigurationDetail?
+
+        @inlinable
+        public init(dataAsAService: DataAsAServiceConfigurationDetail? = nil) {
+            self.dataAsAService = dataAsAService
+        }
+
+        public func validate(name: String) throws {
+            try self.dataAsAService?.validate(name: "\(name).dataAsAService")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataAsAService = "dataAsAService"
         }
     }
 }

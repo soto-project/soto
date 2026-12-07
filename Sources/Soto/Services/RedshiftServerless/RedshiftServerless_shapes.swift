@@ -25,6 +25,19 @@ import Foundation
 extension RedshiftServerless {
     // MARK: Enums
 
+    public enum ExpressS3TableGranularity: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "account"
+        case workgroup = "workgroup"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum IdentityFederationMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `default` = "DEFAULT"
+        case federated = "FEDERATED"
+        case federatedWithGroups = "FEDERATED_WITH_GROUPS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum LakehouseIdcRegistration: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case associate = "Associate"
         case disassociate = "Disassociate"
@@ -220,7 +233,7 @@ extension RedshiftServerless {
     }
 
     public struct ConfigParameter: AWSEncodableShape & AWSDecodableShape {
-        /// The key of the parameter. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see Query monitoring metrics for Amazon Redshift Serverless.
+        /// The key of the parameter. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see Query monitoring metrics for Amazon Redshift Serverless.
         public let parameterKey: String?
         /// The value of the parameter to set.
         public let parameterValue: String?
@@ -407,6 +420,8 @@ extension RedshiftServerless {
         public let defaultIamRoleArn: String?
         /// A list of IAM roles to associate with the namespace.
         public let iamRoles: [String]?
+        /// The identity configuration for the namespace.
+        public let identityConfiguration: IdentityConfiguration?
         /// The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
         public let kmsKeyId: String?
         /// The types of logs the namespace can export. Available export types are userlog, connectionlog, and useractivitylog.
@@ -421,13 +436,14 @@ extension RedshiftServerless {
         public let tags: [Tag]?
 
         @inlinable
-        public init(adminPasswordSecretKmsKeyId: String? = nil, adminUsername: String? = nil, adminUserPassword: String? = nil, dbName: String? = nil, defaultIamRoleArn: String? = nil, iamRoles: [String]? = nil, kmsKeyId: String? = nil, logExports: [LogExport]? = nil, manageAdminPassword: Bool? = nil, namespaceName: String, redshiftIdcApplicationArn: String? = nil, tags: [Tag]? = nil) {
+        public init(adminPasswordSecretKmsKeyId: String? = nil, adminUsername: String? = nil, adminUserPassword: String? = nil, dbName: String? = nil, defaultIamRoleArn: String? = nil, iamRoles: [String]? = nil, identityConfiguration: IdentityConfiguration? = nil, kmsKeyId: String? = nil, logExports: [LogExport]? = nil, manageAdminPassword: Bool? = nil, namespaceName: String, redshiftIdcApplicationArn: String? = nil, tags: [Tag]? = nil) {
             self.adminPasswordSecretKmsKeyId = adminPasswordSecretKmsKeyId
             self.adminUsername = adminUsername
             self.adminUserPassword = adminUserPassword
             self.dbName = dbName
             self.defaultIamRoleArn = defaultIamRoleArn
             self.iamRoles = iamRoles
+            self.identityConfiguration = identityConfiguration
             self.kmsKeyId = kmsKeyId
             self.logExports = logExports
             self.manageAdminPassword = manageAdminPassword
@@ -437,6 +453,7 @@ extension RedshiftServerless {
         }
 
         public func validate(name: String) throws {
+            try self.identityConfiguration?.validate(name: "\(name).identityConfiguration")
             try self.validate(self.logExports, name: "logExports", parent: name, max: 16)
             try self.validate(self.namespaceName, name: "namespaceName", parent: name, max: 64)
             try self.validate(self.namespaceName, name: "namespaceName", parent: name, min: 3)
@@ -456,6 +473,7 @@ extension RedshiftServerless {
             case dbName = "dbName"
             case defaultIamRoleArn = "defaultIamRoleArn"
             case iamRoles = "iamRoles"
+            case identityConfiguration = "identityConfiguration"
             case kmsKeyId = "kmsKeyId"
             case logExports = "logExports"
             case manageAdminPassword = "manageAdminPassword"
@@ -517,6 +535,57 @@ extension RedshiftServerless {
 
         private enum CodingKeys: String, CodingKey {
             case reservation = "reservation"
+        }
+    }
+
+    public struct CreateRoleAssociationRequest: AWSEncodableShape {
+        /// The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon Web Services account as the caller.
+        public let principal: PrincipalInput
+        /// The case-sensitive system-defined role to associate the principal with. Valid values are sys:superuser, sys:operator, sys:dba, sys:secadmin, and sys:monitor. On the express configuration, sys:operator, sys:dba, and sys:superuser give the same permissions.
+        public let roleType: String
+        /// The Amazon Resource Name (ARN) of the default endpoint. Only express-default is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default, for example arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default.
+        public let targetArn: String
+
+        @inlinable
+        public init(principal: PrincipalInput, roleType: String, targetArn: String) {
+            self.principal = principal
+            self.roleType = roleType
+            self.targetArn = targetArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.roleType, name: "roleType", parent: name, max: 128)
+            try self.validate(self.roleType, name: "roleType", parent: name, min: 1)
+            try self.validate(self.targetArn, name: "targetArn", parent: name, max: 1011)
+            try self.validate(self.targetArn, name: "targetArn", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principal = "principal"
+            case roleType = "roleType"
+            case targetArn = "targetArn"
+        }
+    }
+
+    public struct CreateRoleAssociationResponse: AWSDecodableShape {
+        /// The associated principal, including its resolved unique ID.
+        public let principal: PrincipalOutput?
+        /// The system-defined role the principal is associated with.
+        public let roleType: String?
+        /// The Amazon Resource Name (ARN) of the default endpoint.
+        public let targetArn: String?
+
+        @inlinable
+        public init(principal: PrincipalOutput? = nil, roleType: String? = nil, targetArn: String? = nil) {
+            self.principal = principal
+            self.roleType = roleType
+            self.targetArn = targetArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principal = "principal"
+            case roleType = "roleType"
+            case targetArn = "targetArn"
         }
     }
 
@@ -767,7 +836,7 @@ extension RedshiftServerless {
     public struct CreateWorkgroupRequest: AWSEncodableShape {
         /// The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).
         public let baseCapacity: Int?
-        /// An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
+        /// An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
         public let configParameters: [ConfigParameter]?
         /// The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet.
         public let enhancedVpcRouting: Bool?
@@ -982,6 +1051,57 @@ extension RedshiftServerless {
 
     public struct DeleteResourcePolicyResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct DeleteRoleAssociationRequest: AWSEncodableShape {
+        /// The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need to exist when you delete the association.
+        public let principal: PrincipalInput
+        /// The case-sensitive system-defined role to remove the principal from. Valid values are sys:superuser, sys:operator, sys:dba, sys:secadmin, and sys:monitor.
+        public let roleType: String
+        /// The Amazon Resource Name (ARN) of the default endpoint. Only express-default is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default, for example arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default.
+        public let targetArn: String
+
+        @inlinable
+        public init(principal: PrincipalInput, roleType: String, targetArn: String) {
+            self.principal = principal
+            self.roleType = roleType
+            self.targetArn = targetArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.roleType, name: "roleType", parent: name, max: 128)
+            try self.validate(self.roleType, name: "roleType", parent: name, min: 1)
+            try self.validate(self.targetArn, name: "targetArn", parent: name, max: 1011)
+            try self.validate(self.targetArn, name: "targetArn", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principal = "principal"
+            case roleType = "roleType"
+            case targetArn = "targetArn"
+        }
+    }
+
+    public struct DeleteRoleAssociationResponse: AWSDecodableShape {
+        /// The principal from the request. If the request removed an existing association, the response includes its resolved unique ID. If no association existed, the response omits the resolved unique ID.
+        public let principal: PrincipalOutput?
+        /// The system-defined role specified in the request.
+        public let roleType: String?
+        /// The Amazon Resource Name (ARN) of the default endpoint.
+        public let targetArn: String?
+
+        @inlinable
+        public init(principal: PrincipalOutput? = nil, roleType: String? = nil, targetArn: String? = nil) {
+            self.principal = principal
+            self.roleType = roleType
+            self.targetArn = targetArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principal = "principal"
+            case roleType = "roleType"
+            case targetArn = "targetArn"
+        }
     }
 
     public struct DeleteScheduledActionRequest: AWSEncodableShape {
@@ -1208,6 +1328,74 @@ extension RedshiftServerless {
         }
     }
 
+    public struct ExpressConfiguration: AWSDecodableShape {
+        /// An array of parameters that are set for Amazon Redshift Serverless with express configuration. The response includes default values for parameters that you haven't set. Query monitoring rule parameters such as max_join_row_count are not returned when they are not set or are set to -1. The exception is max_query_execution_time, which defaults to 14400.
+        public let configParameters: [ConfigParameter]?
+        /// The name of the database. The value is always dev.
+        public let dbName: String?
+        /// The service-managed regional endpoint that you run queries against, in the form express-default.express.region.redshift-serverless.amazonaws.com. The port is always 5439.
+        public let endpoint: Endpoint?
+        /// The logging configuration of Amazon Redshift Serverless with express configuration: the audit logs exported to Amazon CloudWatch and the status of publishing system tables to Amazon S3 Tables.
+        public let loggingConfiguration: LoggingConfigurationStatus?
+        /// The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). The response omits this field when no maximum capacity is set. In that case, capacity scales up to 512 RPUs.
+        public let maxCapacity: Int?
+        /// The Amazon Resource Name (ARN) of the default endpoint, in the form arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default.
+        public let workgroupArn: String?
+        /// The name of the default endpoint. The value is always express-default.
+        public let workgroupName: String?
+
+        @inlinable
+        public init(configParameters: [ConfigParameter]? = nil, dbName: String? = nil, endpoint: Endpoint? = nil, loggingConfiguration: LoggingConfigurationStatus? = nil, maxCapacity: Int? = nil, workgroupArn: String? = nil, workgroupName: String? = nil) {
+            self.configParameters = configParameters
+            self.dbName = dbName
+            self.endpoint = endpoint
+            self.loggingConfiguration = loggingConfiguration
+            self.maxCapacity = maxCapacity
+            self.workgroupArn = workgroupArn
+            self.workgroupName = workgroupName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configParameters = "configParameters"
+            case dbName = "dbName"
+            case endpoint = "endpoint"
+            case loggingConfiguration = "loggingConfiguration"
+            case maxCapacity = "maxCapacity"
+            case workgroupArn = "workgroupArn"
+            case workgroupName = "workgroupName"
+        }
+    }
+
+    public struct ExpressS3TablePublishStatus: AWSDecodableShape {
+        ///  true when every current and future system table is published, rather than an explicit list of tables.
+        public let enabledAll: Bool?
+        /// A map of system table name to the time that table last received data, as an ISO-8601 timestamp. A table that hasn't been ingested yet is absent from the map. Use it to judge data freshness.
+        public let lastIngestionTimes: [String: String]?
+        /// The scope currently in effect: workgroup (Amazon Redshift Serverless with express configuration) or account (the Amazon Web Services account).
+        public let s3TableGranularity: ExpressS3TableGranularity?
+        /// The identifier of the namespace in the S3 table bucket that holds the published tables.
+        public let s3TableNamespace: String?
+        /// The system tables currently being published.
+        public let s3Tables: [String]?
+
+        @inlinable
+        public init(enabledAll: Bool? = nil, lastIngestionTimes: [String: String]? = nil, s3TableGranularity: ExpressS3TableGranularity? = nil, s3TableNamespace: String? = nil, s3Tables: [String]? = nil) {
+            self.enabledAll = enabledAll
+            self.lastIngestionTimes = lastIngestionTimes
+            self.s3TableGranularity = s3TableGranularity
+            self.s3TableNamespace = s3TableNamespace
+            self.s3Tables = s3Tables
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabledAll = "enabledAll"
+            case lastIngestionTimes = "lastIngestionTimes"
+            case s3TableGranularity = "s3TableGranularity"
+            case s3TableNamespace = "s3TableNamespace"
+            case s3Tables = "s3Tables"
+        }
+    }
+
     public struct GetCredentialsRequest: AWSEncodableShape {
         /// The custom domain name associated with the workgroup. The custom domain name or the workgroup name must be included in the request.
         public let customDomainName: String?
@@ -1347,6 +1535,24 @@ extension RedshiftServerless {
 
         private enum CodingKeys: String, CodingKey {
             case endpoint = "endpoint"
+        }
+    }
+
+    public struct GetExpressConfigurationRequest: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct GetExpressConfigurationResponse: AWSDecodableShape {
+        /// The configuration of Amazon Redshift Serverless with express configuration.
+        public let expressConfiguration: ExpressConfiguration
+
+        @inlinable
+        public init(expressConfiguration: ExpressConfiguration) {
+            self.expressConfiguration = expressConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expressConfiguration = "expressConfiguration"
         }
     }
 
@@ -1742,6 +1948,78 @@ extension RedshiftServerless {
         }
     }
 
+    public struct IamPrincipalInput: AWSEncodableShape {
+        /// The ARN of the IAM role or IAM user. The principal must be in the same account as the caller.
+        public let arn: String
+
+        @inlinable
+        public init(arn: String) {
+            self.arn = arn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+        }
+    }
+
+    public struct IamPrincipalOutput: AWSDecodableShape {
+        /// The ARN of the IAM role or IAM user.
+        public let arn: String
+        /// The unique ID that IAM assigned to the principal. Amazon Redshift looks up this ID from the principal ARN when it creates the association. Role IDs begin with AROA, and user IDs begin with AIDA. The association is tied to this ID. A deleted and recreated IAM principal with the same ARN doesn't inherit the previous principal's association. The response omits this field when an idempotent DeleteRoleAssociation request finds no existing association.
+        public let resolvedUniqueId: String?
+
+        @inlinable
+        public init(arn: String, resolvedUniqueId: String? = nil) {
+            self.arn = arn
+            self.resolvedUniqueId = resolvedUniqueId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case resolvedUniqueId = "resolvedUniqueId"
+        }
+    }
+
+    public struct IdentityConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The identity federation setting for the namespace, which controls how a TIP for IAM federated user's login is handled.
+        public let identityFederation: IdentityFederationSetting?
+        /// The system roles federation setting for the namespace, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.
+        public let systemRolesFederation: SystemRolesFederationSetting?
+
+        @inlinable
+        public init(identityFederation: IdentityFederationSetting? = nil, systemRolesFederation: SystemRolesFederationSetting? = nil) {
+            self.identityFederation = identityFederation
+            self.systemRolesFederation = systemRolesFederation
+        }
+
+        public func validate(name: String) throws {
+            try self.systemRolesFederation?.validate(name: "\(name).systemRolesFederation")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identityFederation = "identityFederation"
+            case systemRolesFederation = "systemRolesFederation"
+        }
+    }
+
+    public struct IdentityFederationSetting: AWSEncodableShape & AWSDecodableShape {
+        /// Whether the identity federation mode is inherited from the account. If false, the account-level mode is overridden for this namespace.
+        public let inherited: Bool?
+        /// The identity federation mode for the namespace, which determines how a TIP for IAM federated user's login is handled. Valid values are:    DEFAULT – Preserves existing IAM role-based access and records the IAM federated user's subject in STL_CONNECTION_LOG. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.    FEDERATED – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.    FEDERATED_WITH_GROUPS – Everything in FEDERATED. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.
+        public let mode: IdentityFederationMode?
+
+        @inlinable
+        public init(inherited: Bool? = nil, mode: IdentityFederationMode? = nil) {
+            self.inherited = inherited
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inherited = "inherited"
+            case mode = "mode"
+        }
+    }
+
     public struct ListCustomDomainAssociationsRequest: AWSEncodableShape {
         /// The custom domain name’s certificate Amazon resource name (ARN).
         public let customDomainCertificateArn: String?
@@ -2112,6 +2390,49 @@ extension RedshiftServerless {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "nextToken"
             case reservationsList = "reservationsList"
+        }
+    }
+
+    public struct ListRoleAssociationsRequest: AWSEncodableShape {
+        /// The case-sensitive system-defined role to list principals for. Valid values are sys:superuser, sys:operator, sys:dba, sys:secadmin, and sys:monitor. When omitted, returns all existing role associations for the target, grouped by role type.
+        public let roleType: String?
+        /// The Amazon Resource Name (ARN) of the default endpoint. Only express-default is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default, for example arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default.
+        public let targetArn: String
+
+        @inlinable
+        public init(roleType: String? = nil, targetArn: String) {
+            self.roleType = roleType
+            self.targetArn = targetArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.roleType, name: "roleType", parent: name, max: 128)
+            try self.validate(self.roleType, name: "roleType", parent: name, min: 1)
+            try self.validate(self.targetArn, name: "targetArn", parent: name, max: 1011)
+            try self.validate(self.targetArn, name: "targetArn", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case roleType = "roleType"
+            case targetArn = "targetArn"
+        }
+    }
+
+    public struct ListRoleAssociationsResponse: AWSDecodableShape {
+        /// The existing role associations, grouped by role type. The list is empty when no associations match the request.
+        public let roleAssociations: [RoleAssociationEntry]
+        /// The Amazon Resource Name (ARN) of the default endpoint.
+        public let targetArn: String?
+
+        @inlinable
+        public init(roleAssociations: [RoleAssociationEntry], targetArn: String? = nil) {
+            self.roleAssociations = roleAssociations
+            self.targetArn = targetArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case roleAssociations = "roleAssociations"
+            case targetArn = "targetArn"
         }
     }
 
@@ -2531,6 +2852,68 @@ extension RedshiftServerless {
         }
     }
 
+    public struct LoggingConfiguration: AWSEncodableShape {
+        /// The destination for the log data. Valid values:    cloudwatch - Exports audit logs to Amazon CloudWatch. This is the default.    s3table - Publishes system tables to Amazon S3 Tables.
+        public let logDestinationType: LogDestinationType?
+        /// The types of logs to export to Amazon CloudWatch. Available export types are userlog, connectionlog, and useractivitylog. Specify an empty list to stop exporting logs. Required when logDestinationType is cloudwatch or omitted. Can't be specified when logDestinationType is s3table.
+        public let logExports: [LogExport]?
+        /// Whether to enable or disable publishing system tables to Amazon S3 Tables. Valid values are Enable and Disable, and they are case-sensitive. When omitted, defaults to Enable. Valid only when logDestinationType is s3table.
+        public let s3TableAction: S3TableAction?
+        /// The scope of the Amazon S3 Tables destination. Valid only when logDestinationType is s3table. Valid values are case-sensitive:    workgroup - Scopes the published tables to Amazon Redshift Serverless with express configuration. This is the default.    account - Scopes the published tables to the Amazon Web Services account.
+        public let s3TableGranularity: ExpressS3TableGranularity?
+        /// The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys). Valid only when logDestinationType is s3table.
+        public let s3TableKmsKeyId: String?
+        /// The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with sys_ or the keyword all, in lowercase. Omitting this field, passing an empty list, or including all each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names. Valid only when logDestinationType is s3table.
+        public let s3TableNames: [String]?
+
+        @inlinable
+        public init(logDestinationType: LogDestinationType? = nil, logExports: [LogExport]? = nil, s3TableAction: S3TableAction? = nil, s3TableGranularity: ExpressS3TableGranularity? = nil, s3TableKmsKeyId: String? = nil, s3TableNames: [String]? = nil) {
+            self.logDestinationType = logDestinationType
+            self.logExports = logExports
+            self.s3TableAction = s3TableAction
+            self.s3TableGranularity = s3TableGranularity
+            self.s3TableKmsKeyId = s3TableKmsKeyId
+            self.s3TableNames = s3TableNames
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.logExports, name: "logExports", parent: name, max: 16)
+            try self.s3TableNames?.forEach {
+                try validate($0, name: "s3TableNames[]", parent: name, max: 128)
+                try validate($0, name: "s3TableNames[]", parent: name, min: 1)
+                try validate($0, name: "s3TableNames[]", parent: name, pattern: "^(all|sys_[a-z0-9_]+)$")
+            }
+            try self.validate(self.s3TableNames, name: "s3TableNames", parent: name, max: 256)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case logDestinationType = "logDestinationType"
+            case logExports = "logExports"
+            case s3TableAction = "s3TableAction"
+            case s3TableGranularity = "s3TableGranularity"
+            case s3TableKmsKeyId = "s3TableKmsKeyId"
+            case s3TableNames = "s3TableNames"
+        }
+    }
+
+    public struct LoggingConfigurationStatus: AWSDecodableShape {
+        /// The types of logs exported to Amazon CloudWatch for Amazon Redshift Serverless with express configuration. An empty list means no logs are exported.
+        public let logExports: [LogExport]?
+        /// The current status of publishing system tables to Amazon S3 Tables. This field is present only when publishing to S3 Tables is configured. An UpdateExpressConfiguration response includes it only when the request enables publishing to S3 Tables. To read the status after any other update, call GetExpressConfiguration.
+        public let s3TablePublishStatus: ExpressS3TablePublishStatus?
+
+        @inlinable
+        public init(logExports: [LogExport]? = nil, s3TablePublishStatus: ExpressS3TablePublishStatus? = nil) {
+            self.logExports = logExports
+            self.s3TablePublishStatus = s3TablePublishStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case logExports = "logExports"
+            case s3TablePublishStatus = "s3TablePublishStatus"
+        }
+    }
+
     public struct ManagedWorkgroupListItem: AWSDecodableShape {
         /// The creation date of the managed workgroup.
         public let creationDate: Date?
@@ -2578,6 +2961,8 @@ extension RedshiftServerless {
         public let defaultIamRoleArn: String?
         /// A list of IAM roles to associate with the namespace.
         public let iamRoles: [String]?
+        /// The identity configuration of the namespace.
+        public let identityConfiguration: IdentityConfiguration?
         /// The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
         public let kmsKeyId: String?
         /// The status of the lakehouse registration for the namespace. Indicates whether the namespace is successfully registered with Amazon Redshift federated permissions.
@@ -2596,7 +2981,7 @@ extension RedshiftServerless {
         public let status: NamespaceStatus?
 
         @inlinable
-        public init(adminPasswordSecretArn: String? = nil, adminPasswordSecretKmsKeyId: String? = nil, adminUsername: String? = nil, catalogArn: String? = nil, creationDate: Date? = nil, dbName: String? = nil, defaultIamRoleArn: String? = nil, iamRoles: [String]? = nil, kmsKeyId: String? = nil, lakehouseRegistrationStatus: String? = nil, logExports: [LogExport]? = nil, namespaceArn: String? = nil, namespaceId: String? = nil, namespaceName: String? = nil, s3TablePublishStatus: S3TablePublishStatus? = nil, status: NamespaceStatus? = nil) {
+        public init(adminPasswordSecretArn: String? = nil, adminPasswordSecretKmsKeyId: String? = nil, adminUsername: String? = nil, catalogArn: String? = nil, creationDate: Date? = nil, dbName: String? = nil, defaultIamRoleArn: String? = nil, iamRoles: [String]? = nil, identityConfiguration: IdentityConfiguration? = nil, kmsKeyId: String? = nil, lakehouseRegistrationStatus: String? = nil, logExports: [LogExport]? = nil, namespaceArn: String? = nil, namespaceId: String? = nil, namespaceName: String? = nil, s3TablePublishStatus: S3TablePublishStatus? = nil, status: NamespaceStatus? = nil) {
             self.adminPasswordSecretArn = adminPasswordSecretArn
             self.adminPasswordSecretKmsKeyId = adminPasswordSecretKmsKeyId
             self.adminUsername = adminUsername
@@ -2605,6 +2990,7 @@ extension RedshiftServerless {
             self.dbName = dbName
             self.defaultIamRoleArn = defaultIamRoleArn
             self.iamRoles = iamRoles
+            self.identityConfiguration = identityConfiguration
             self.kmsKeyId = kmsKeyId
             self.lakehouseRegistrationStatus = lakehouseRegistrationStatus
             self.logExports = logExports
@@ -2624,6 +3010,7 @@ extension RedshiftServerless {
             case dbName = "dbName"
             case defaultIamRoleArn = "defaultIamRoleArn"
             case iamRoles = "iamRoles"
+            case identityConfiguration = "identityConfiguration"
             case kmsKeyId = "kmsKeyId"
             case lakehouseRegistrationStatus = "lakehouseRegistrationStatus"
             case logExports = "logExports"
@@ -3108,6 +3495,24 @@ extension RedshiftServerless {
         }
     }
 
+    public struct RoleAssociationEntry: AWSDecodableShape {
+        /// The principals associated with the role type.
+        public let principals: [PrincipalOutput]
+        /// The system-defined role.
+        public let roleType: String
+
+        @inlinable
+        public init(principals: [PrincipalOutput], roleType: String) {
+            self.principals = principals
+            self.roleType = roleType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principals = "principals"
+            case roleType = "roleType"
+        }
+    }
+
     public struct S3TablePublishStatus: AWSDecodableShape {
         ///  true when the namespace is enrolled in every current and future system table rather than an explicit list of tables.
         public let enabledAll: Bool?
@@ -3360,6 +3765,32 @@ extension RedshiftServerless {
             case snapshotCopyConfigurationArn = "snapshotCopyConfigurationArn"
             case snapshotCopyConfigurationId = "snapshotCopyConfigurationId"
             case snapshotRetentionPeriod = "snapshotRetentionPeriod"
+        }
+    }
+
+    public struct SystemRolesFederationSetting: AWSEncodableShape & AWSDecodableShape {
+        /// Whether the system roles federation setting is inherited from the account. If false, the account-level setting is overridden for this namespace.
+        public let inherited: Bool?
+        /// The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see System-defined roles in the Amazon Redshift Database Developer Guide.
+        public let roles: [String]?
+
+        @inlinable
+        public init(inherited: Bool? = nil, roles: [String]? = nil) {
+            self.inherited = inherited
+            self.roles = roles
+        }
+
+        public func validate(name: String) throws {
+            try self.roles?.forEach {
+                try validate($0, name: "roles[]", parent: name, max: 64)
+                try validate($0, name: "roles[]", parent: name, min: 1)
+            }
+            try self.validate(self.roles, name: "roles", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inherited = "inherited"
+            case roles = "roles"
         }
     }
 
@@ -3649,6 +4080,46 @@ extension RedshiftServerless {
         }
     }
 
+    public struct UpdateExpressConfigurationRequest: AWSEncodableShape {
+        /// An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you leave out of the request keeps its current value. You can set the following parameters:    datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, and use_fips_ssl.   Query monitoring rules. To remove a rule, set its value to -1. Setting max_query_execution_time to -1 also removes its default limit. The rules and their valid ranges are as follows:    max_io_skew – 0–99    max_join_row_count – 0–999,999,999,999,999    max_nested_loop_join_row_count – 0–999,999,999,999,999    max_query_blocks_read – 0–1,048,575 (1 MB blocks)    max_query_execution_time – 0–86,399 seconds (default 14400)    max_query_queue_time – 0–86,399 seconds    max_query_temp_blocks_to_disk – 0–319,815,679 (1 MB blocks)    max_return_row_count – 0–999,999,999,999,999    max_scan_row_count – 0–999,999,999,999,999     The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration: wlm_json_configuration, require_ssl, max_query_cpu_time, max_query_cpu_usage_percent, and max_cpu_skew. TLS is always required.
+        public let configParameters: [ConfigParameter]?
+        /// The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3 Tables. You can change only one of the two in a single request.
+        public let loggingConfiguration: LoggingConfiguration?
+        /// The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify -1. Without a maximum capacity, capacity scales up to 512 RPUs.
+        public let maxCapacity: Int?
+
+        @inlinable
+        public init(configParameters: [ConfigParameter]? = nil, loggingConfiguration: LoggingConfiguration? = nil, maxCapacity: Int? = nil) {
+            self.configParameters = configParameters
+            self.loggingConfiguration = loggingConfiguration
+            self.maxCapacity = maxCapacity
+        }
+
+        public func validate(name: String) throws {
+            try self.loggingConfiguration?.validate(name: "\(name).loggingConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configParameters = "configParameters"
+            case loggingConfiguration = "loggingConfiguration"
+            case maxCapacity = "maxCapacity"
+        }
+    }
+
+    public struct UpdateExpressConfigurationResponse: AWSDecodableShape {
+        /// The updated configuration of Amazon Redshift Serverless with express configuration.
+        public let expressConfiguration: ExpressConfiguration
+
+        @inlinable
+        public init(expressConfiguration: ExpressConfiguration) {
+            self.expressConfiguration = expressConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expressConfiguration = "expressConfiguration"
+        }
+    }
+
     public struct UpdateLakehouseConfigurationRequest: AWSEncodableShape {
         /// The name of the Glue Data Catalog that will be associated with the namespace enabled with Amazon Redshift federated permissions. Pattern: ^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$
         public let catalogName: String?
@@ -3729,6 +4200,8 @@ extension RedshiftServerless {
         public let defaultIamRoleArn: String?
         /// A list of IAM roles to associate with the namespace. This parameter must be updated together with defaultIamRoleArn.
         public let iamRoles: [String]?
+        /// The identity configuration for the namespace.
+        public let identityConfiguration: IdentityConfiguration?
         /// The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
         public let kmsKeyId: String?
         /// The destination for the log data. Valid values are s3table and cloudwatch. Set this to s3table to manage Amazon S3 Tables system-table publishing for the namespace.
@@ -3749,12 +4222,13 @@ extension RedshiftServerless {
         public let s3TableNames: [String]?
 
         @inlinable
-        public init(adminPasswordSecretKmsKeyId: String? = nil, adminUsername: String? = nil, adminUserPassword: String? = nil, defaultIamRoleArn: String? = nil, iamRoles: [String]? = nil, kmsKeyId: String? = nil, logDestinationType: LogDestinationType? = nil, logExports: [LogExport]? = nil, manageAdminPassword: Bool? = nil, namespaceName: String, s3TableAction: S3TableAction? = nil, s3TableGranularity: S3TableGranularity? = nil, s3TableKmsKeyId: String? = nil, s3TableNames: [String]? = nil) {
+        public init(adminPasswordSecretKmsKeyId: String? = nil, adminUsername: String? = nil, adminUserPassword: String? = nil, defaultIamRoleArn: String? = nil, iamRoles: [String]? = nil, identityConfiguration: IdentityConfiguration? = nil, kmsKeyId: String? = nil, logDestinationType: LogDestinationType? = nil, logExports: [LogExport]? = nil, manageAdminPassword: Bool? = nil, namespaceName: String, s3TableAction: S3TableAction? = nil, s3TableGranularity: S3TableGranularity? = nil, s3TableKmsKeyId: String? = nil, s3TableNames: [String]? = nil) {
             self.adminPasswordSecretKmsKeyId = adminPasswordSecretKmsKeyId
             self.adminUsername = adminUsername
             self.adminUserPassword = adminUserPassword
             self.defaultIamRoleArn = defaultIamRoleArn
             self.iamRoles = iamRoles
+            self.identityConfiguration = identityConfiguration
             self.kmsKeyId = kmsKeyId
             self.logDestinationType = logDestinationType
             self.logExports = logExports
@@ -3767,6 +4241,7 @@ extension RedshiftServerless {
         }
 
         public func validate(name: String) throws {
+            try self.identityConfiguration?.validate(name: "\(name).identityConfiguration")
             try self.validate(self.logExports, name: "logExports", parent: name, max: 16)
             try self.validate(self.namespaceName, name: "namespaceName", parent: name, max: 64)
             try self.validate(self.namespaceName, name: "namespaceName", parent: name, min: 3)
@@ -3785,6 +4260,7 @@ extension RedshiftServerless {
             case adminUserPassword = "adminUserPassword"
             case defaultIamRoleArn = "defaultIamRoleArn"
             case iamRoles = "iamRoles"
+            case identityConfiguration = "identityConfiguration"
             case kmsKeyId = "kmsKeyId"
             case logDestinationType = "logDestinationType"
             case logExports = "logExports"
@@ -3994,7 +4470,7 @@ extension RedshiftServerless {
     public struct UpdateWorkgroupRequest: AWSEncodableShape {
         /// The new base data warehouse capacity in Redshift Processing Units (RPUs).
         public let baseCapacity: Int?
-        /// An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
+        /// An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
         public let configParameters: [ConfigParameter]?
         /// The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.
         public let enhancedVpcRouting: Bool?
@@ -4158,7 +4634,7 @@ extension RedshiftServerless {
     public struct Workgroup: AWSDecodableShape {
         /// The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).
         public let baseCapacity: Int?
-        /// An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
+        /// An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
         public let configParameters: [ConfigParameter]?
         /// The creation date of the workgroup.
         public let creationDate: Date?
@@ -4266,6 +4742,34 @@ extension RedshiftServerless {
             case workgroupId = "workgroupId"
             case workgroupName = "workgroupName"
             case workgroupVersion = "workgroupVersion"
+        }
+    }
+
+    public struct PrincipalInput: AWSEncodableShape {
+        /// An IAM role or IAM user.
+        public let iam: IamPrincipalInput?
+
+        @inlinable
+        public init(iam: IamPrincipalInput? = nil) {
+            self.iam = iam
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case iam = "iam"
+        }
+    }
+
+    public struct PrincipalOutput: AWSDecodableShape {
+        /// An IAM role or IAM user.
+        public let iam: IamPrincipalOutput?
+
+        @inlinable
+        public init(iam: IamPrincipalOutput? = nil) {
+            self.iam = iam
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case iam = "iam"
         }
     }
 

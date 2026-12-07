@@ -446,7 +446,7 @@ public struct Route53Resolver: AWSService {
         return try await self.createFirewallDomainList(input, logger: logger)
     }
 
-    /// Creates a single DNS Firewall rule in the specified rule group. The rule can use any one of the following match sources, and the chosen source must be supplied through the matching request field — they are mutually exclusive:    FirewallDomainListId — match a customer-managed or Amazon Web Services-managed domain list.    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    FirewallRuleType — match one of the rule-type variants returned by ListFirewallRuleTypes: FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, or PartnerThreatProtection. The PartnerThreatProtection variant requires an active Amazon Web Services Marketplace subscription to the named partner product.   For rules that require asynchronous provisioning (today, the PartnerThreatProtection rule type), the rule's Status begins at CREATING and transitions to COMPLETE once the rule is provisioned and the marketplace entitlement is verified. If provisioning fails, Status becomes CREATION_FAILED and StatusMessage contains a human-readable reason; the rule is then immutable and must be removed with DeleteFirewallRule.
+    /// Creates a single DNS Firewall rule in the specified rule group. The rule can use any one of the following match sources, and the chosen source must be supplied through the matching request field — they are mutually exclusive:    FirewallDomainListId — match a customer-managed or Amazon Web Services-managed domain list.    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    FirewallRuleType — match one of the rule-type variants: FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, PartnerThreatProtection, or AutoAllowlist. ListFirewallRuleTypes returns the first four. The PartnerThreatProtection variant requires an active Amazon Web Services Marketplace subscription to the named partner product.   For rules that require asynchronous provisioning (the PartnerThreatProtection and AutoAllowlist rule types), the rule's Status begins at CREATING and transitions to COMPLETE once the rule is provisioned: for PartnerThreatProtection, when the marketplace entitlement is verified, and for AutoAllowlist, when DNS Firewall has read the look-back window of every VPC that uses the rule group, which can take hours for a rule group that many VPCs use. If provisioning fails, Status becomes CREATION_FAILED and StatusMessage contains a human-readable reason; the rule is then immutable and must be removed with DeleteFirewallRule.
     @Sendable
     @inlinable
     public func createFirewallRule(_ input: CreateFirewallRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFirewallRuleResponse {
@@ -459,7 +459,7 @@ public struct Route53Resolver: AWSService {
             logger: logger
         )
     }
-    /// Creates a single DNS Firewall rule in the specified rule group. The rule can use any one of the following match sources, and the chosen source must be supplied through the matching request field — they are mutually exclusive:    FirewallDomainListId — match a customer-managed or Amazon Web Services-managed domain list.    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    FirewallRuleType — match one of the rule-type variants returned by ListFirewallRuleTypes: FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, or PartnerThreatProtection. The PartnerThreatProtection variant requires an active Amazon Web Services Marketplace subscription to the named partner product.   For rules that require asynchronous provisioning (today, the PartnerThreatProtection rule type), the rule's Status begins at CREATING and transitions to COMPLETE once the rule is provisioned and the marketplace entitlement is verified. If provisioning fails, Status becomes CREATION_FAILED and StatusMessage contains a human-readable reason; the rule is then immutable and must be removed with DeleteFirewallRule.
+    /// Creates a single DNS Firewall rule in the specified rule group. The rule can use any one of the following match sources, and the chosen source must be supplied through the matching request field — they are mutually exclusive:    FirewallDomainListId — match a customer-managed or Amazon Web Services-managed domain list.    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    FirewallRuleType — match one of the rule-type variants: FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, PartnerThreatProtection, or AutoAllowlist. ListFirewallRuleTypes returns the first four. The PartnerThreatProtection variant requires an active Amazon Web Services Marketplace subscription to the named partner product.   For rules that require asynchronous provisioning (the PartnerThreatProtection and AutoAllowlist rule types), the rule's Status begins at CREATING and transitions to COMPLETE once the rule is provisioned: for PartnerThreatProtection, when the marketplace entitlement is verified, and for AutoAllowlist, when DNS Firewall has read the look-back window of every VPC that uses the rule group, which can take hours for a rule group that many VPCs use. If provisioning fails, Status becomes CREATION_FAILED and StatusMessage contains a human-readable reason; the rule is then immutable and must be removed with DeleteFirewallRule.
     ///
     /// Parameters:
     ///   - action: The action that DNS Firewall should take on a DNS query when it matches one of the domains in the rule's domain list, or a threat in a DNS Firewall Advanced rule:    ALLOW - Permit the request to go through. Not available for DNS Firewall Advanced rules.    ALERT - Permit the request and send metrics and logs to Cloud Watch.    BLOCK - Disallow the request. This option requires additional details in the rule's BlockResponse.
@@ -473,7 +473,7 @@ public struct Route53Resolver: AWSService {
     ///   - firewallDomainListId: The ID of the domain list that you want to use in the rule. Can't be used together with DnsThreatProtecton.
     ///   - firewallDomainRedirectionAction: 			How you want the the rule to evaluate DNS redirection in the DNS redirection chain, such as CNAME or DNAME.
     ///   - firewallRuleGroupId: The unique identifier of the firewall rule group where you want to create the rule.
-    ///   - firewallRuleType: The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.   To enumerate the values supported in your account, call ListFirewallRuleTypes.
+    ///   - firewallRuleType: The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.    AutoAllowlist — automatically observe the domains that the VPCs associated with the rule group resolve, and allow the ones that you approve. See AutoAllowlistConfig.   To enumerate the values supported in your account, call ListFirewallRuleTypes. It doesn't return AutoAllowlist.
     ///   - name: A name that lets you identify the rule in the rule group.
     ///   - priority: The setting that determines the processing order of the rule in the rule group. DNS Firewall  processes the rules in a rule group by order of priority, starting from the lowest setting. You must specify a unique priority for each rule in a rule group.  To make it easier to insert rules later, leave space between the numbers, for example, use 100, 200, and so on. You  can change the priority setting for the rules in a rule group at any time.
     ///   - qtype: 			The DNS query type you want the rule to evaluate. Allowed values are;
@@ -1598,7 +1598,7 @@ public struct Route53Resolver: AWSService {
         return try await self.getResolverRulePolicy(input, logger: logger)
     }
 
-    /// Imports domain names from a file into a domain list, for use in a DNS firewall rule group.  Each domain specification in your domain list must satisfy the following
+    /// Imports domain names from a file into a domain list, for use in a DNS firewall rule group.  You can't import into an AutoAllowlist rule's managed domain list. To seed such a list, specify ImportFromFirewallDomainListId when you create the rule. Each domain specification in your domain list must satisfy the following
     /// 	requirements:    It can optionally start with * (asterisk).   With the exception of the optional starting asterisk, it must only contain 	   the following characters: A-Z, a-z, 	   0-9, - (hyphen).   It must be from 1-255 characters in length.
     @Sendable
     @inlinable
@@ -1612,7 +1612,7 @@ public struct Route53Resolver: AWSService {
             logger: logger
         )
     }
-    /// Imports domain names from a file into a domain list, for use in a DNS firewall rule group.  Each domain specification in your domain list must satisfy the following
+    /// Imports domain names from a file into a domain list, for use in a DNS firewall rule group.  You can't import into an AutoAllowlist rule's managed domain list. To seed such a list, specify ImportFromFirewallDomainListId when you create the rule. Each domain specification in your domain list must satisfy the following
     /// 	requirements:    It can optionally start with * (asterisk).   With the exception of the optional starting asterisk, it must only contain 	   the following characters: A-Z, a-z, 	   0-9, - (hyphen).   It must be from 1-255 characters in length.
     ///
     /// Parameters:
@@ -1734,6 +1734,50 @@ public struct Route53Resolver: AWSService {
         return try await self.listFirewallDomains(input, logger: logger)
     }
 
+    /// Retrieves the domains of an AutoAllowlist firewall rule. Only the owner of the rule group can call this operation. Results are paginated. Use MaxResults and NextToken to retrieve additional domains. Identify the rule by FirewallThreatProtectionId to get the domains that DNS Firewall observed in the VPCs that use the rule group, through a rule group association or through a Route 53 Profile that includes the rule group, including VPCs in other accounts. Each domain is returned with its DomainStatus and request counts. Use QueryOptions to filter and sort the results. Identify the rule's managed domain list by FirewallDomainListId to get the domains that the rule currently allows. For any other domain list, use ListFirewallDomains.
+    @Sendable
+    @inlinable
+    public func listFirewallRuleDomains(_ input: ListFirewallRuleDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallRuleDomainsResponse {
+        try await self.client.execute(
+            operation: "ListFirewallRuleDomains", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the domains of an AutoAllowlist firewall rule. Only the owner of the rule group can call this operation. Results are paginated. Use MaxResults and NextToken to retrieve additional domains. Identify the rule by FirewallThreatProtectionId to get the domains that DNS Firewall observed in the VPCs that use the rule group, through a rule group association or through a Route 53 Profile that includes the rule group, including VPCs in other accounts. Each domain is returned with its DomainStatus and request counts. Use QueryOptions to filter and sort the results. Identify the rule's managed domain list by FirewallDomainListId to get the domains that the rule currently allows. For any other domain list, use ListFirewallDomains.
+    ///
+    /// Parameters:
+    ///   - firewallDomainListId: The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows.
+    ///   - firewallRuleGroupId: The unique identifier of the firewall rule group that contains the rule.
+    ///   - firewallThreatProtectionId: The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains.
+    ///   - maxResults: The maximum number of domains that you want to return in a single call. If more domains remain than can be returned, the response includes a NextToken value that you can use in a subsequent call to get the next batch. The default is 100.
+    ///   - nextToken: For the first call to this operation, omit this value. If more domains remain than can be returned in a single call, the response includes a NextToken value. In your next call, specify that value to get the next batch of domains.
+    ///   - queryOptions: Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the OBSERVED domains sorted by TIME_ADDED in descending order. See ListFirewallRuleDomainsQueryOptions.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listFirewallRuleDomains(
+        firewallDomainListId: String? = nil,
+        firewallRuleGroupId: String,
+        firewallThreatProtectionId: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        queryOptions: ListFirewallRuleDomainsQueryOptions? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListFirewallRuleDomainsResponse {
+        let input = ListFirewallRuleDomainsRequest(
+            firewallDomainListId: firewallDomainListId, 
+            firewallRuleGroupId: firewallRuleGroupId, 
+            firewallThreatProtectionId: firewallThreatProtectionId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            queryOptions: queryOptions
+        )
+        return try await self.listFirewallRuleDomains(input, logger: logger)
+    }
+
     /// Retrieves the firewall rule group associations that you have defined. Each association enables DNS filtering for a VPC with one rule group.  A single call might return only a partial list of the associations. For information, see MaxResults.
     @Sendable
     @inlinable
@@ -1810,7 +1854,7 @@ public struct Route53Resolver: AWSService {
         return try await self.listFirewallRuleGroups(input, logger: logger)
     }
 
-    /// Retrieves the rule-type variants that can be used in the FirewallRuleType field of CreateFirewallRule and UpdateFirewallRule. Each returned FirewallRuleTypeDefinition identifies one variant + value combination — for example, FirewallAdvancedContentCategory + VIOLENCE_AND_HATE_SPEECH, or PartnerThreatProtection + a partner-managed feed. The supported RuleType filter values are FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, and PartnerThreatProtection. When a returned definition's variant requires an external subscription (currently only PartnerThreatProtection), the response also includes a SubscriptionInfo identifying the Amazon Web Services Marketplace product that backs it; absence of SubscriptionInfo means the variant is fully managed by Amazon Web Services and requires no separate subscription.
+    /// Retrieves the rule-type variants that can be used in the FirewallRuleType field of CreateFirewallRule and UpdateFirewallRule. Each returned FirewallRuleTypeDefinition identifies one variant + value combination — for example, FirewallAdvancedContentCategory + VIOLENCE_AND_HATE_SPEECH, or PartnerThreatProtection + a partner-managed feed. The supported RuleType filter values are FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, and PartnerThreatProtection. When a returned definition's variant requires an external subscription (currently only PartnerThreatProtection), the response also includes a SubscriptionInfo identifying the Amazon Web Services Marketplace product that backs it; absence of SubscriptionInfo means the variant is fully managed by Amazon Web Services and requires no separate subscription. This operation doesn't return the AutoAllowlist variant. Configure an AutoAllowlist rule with AutoAllowlistConfig.
     @Sendable
     @inlinable
     public func listFirewallRuleTypes(_ input: ListFirewallRuleTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallRuleTypesResponse {
@@ -1823,7 +1867,7 @@ public struct Route53Resolver: AWSService {
             logger: logger
         )
     }
-    /// Retrieves the rule-type variants that can be used in the FirewallRuleType field of CreateFirewallRule and UpdateFirewallRule. Each returned FirewallRuleTypeDefinition identifies one variant + value combination — for example, FirewallAdvancedContentCategory + VIOLENCE_AND_HATE_SPEECH, or PartnerThreatProtection + a partner-managed feed. The supported RuleType filter values are FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, and PartnerThreatProtection. When a returned definition's variant requires an external subscription (currently only PartnerThreatProtection), the response also includes a SubscriptionInfo identifying the Amazon Web Services Marketplace product that backs it; absence of SubscriptionInfo means the variant is fully managed by Amazon Web Services and requires no separate subscription.
+    /// Retrieves the rule-type variants that can be used in the FirewallRuleType field of CreateFirewallRule and UpdateFirewallRule. Each returned FirewallRuleTypeDefinition identifies one variant + value combination — for example, FirewallAdvancedContentCategory + VIOLENCE_AND_HATE_SPEECH, or PartnerThreatProtection + a partner-managed feed. The supported RuleType filter values are FirewallAdvancedContentCategory, FirewallAdvancedThreatCategory, DnsThreatProtection, and PartnerThreatProtection. When a returned definition's variant requires an external subscription (currently only PartnerThreatProtection), the response also includes a SubscriptionInfo identifying the Amazon Web Services Marketplace product that backs it; absence of SubscriptionInfo means the variant is fully managed by Amazon Web Services and requires no separate subscription. This operation doesn't return the AutoAllowlist variant. Configure an AutoAllowlist rule with AutoAllowlistConfig.
     ///
     /// Parameters:
     ///   - maxResults: The maximum number of objects that you want Resolver to return for this request. If more objects are available, in the response, Resolver provides a NextToken value that you can use in a subsequent call to get the next batch of objects.
@@ -1845,7 +1889,7 @@ public struct Route53Resolver: AWSService {
         return try await self.listFirewallRuleTypes(input, logger: logger)
     }
 
-    /// Retrieves the firewall rules that you have defined for the specified firewall rule group. DNS Firewall uses the rules in a rule group to filter DNS network traffic for a VPC. A single call might return only a partial list of the rules. For information, see MaxResults. For rules that require asynchronous provisioning, the response includes Status (see FirewallRuleStatus) and, on failure, StatusMessage with the reason.
+    /// Retrieves the firewall rules that you have defined for the specified firewall rule group. DNS Firewall uses the rules in a rule group to filter DNS network traffic for a VPC. A single call might return only a partial list of the rules. For information, see MaxResults. For rules that require asynchronous provisioning, the response includes Status (see FirewallRule) and, on failure, StatusMessage with the reason.
     @Sendable
     @inlinable
     public func listFirewallRules(_ input: ListFirewallRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFirewallRulesResponse {
@@ -1858,7 +1902,7 @@ public struct Route53Resolver: AWSService {
             logger: logger
         )
     }
-    /// Retrieves the firewall rules that you have defined for the specified firewall rule group. DNS Firewall uses the rules in a rule group to filter DNS network traffic for a VPC. A single call might return only a partial list of the rules. For information, see MaxResults. For rules that require asynchronous provisioning, the response includes Status (see FirewallRuleStatus) and, on failure, StatusMessage with the reason.
+    /// Retrieves the firewall rules that you have defined for the specified firewall rule group. DNS Firewall uses the rules in a rule group to filter DNS network traffic for a VPC. A single call might return only a partial list of the rules. For information, see MaxResults. For rules that require asynchronous provisioning, the response includes Status (see FirewallRule) and, on failure, StatusMessage with the reason.
     ///
     /// Parameters:
     ///   - action: Optional additional filter for the rules to retrieve. The action that DNS Firewall should take on a DNS query when it matches one of the domains in the rule's domain list, or a threat in a DNS Firewall Advanced rule:    ALLOW - Permit the request to go through. Not availabe for DNS Firewall Advanced rules.    ALERT - Permit the request to go through but send an alert to the logs.    BLOCK - Disallow the request. If this is specified, additional handling details are provided in the rule's BlockResponse setting.
@@ -2451,7 +2495,7 @@ public struct Route53Resolver: AWSService {
         return try await self.updateFirewallConfig(input, logger: logger)
     }
 
-    /// Updates the firewall domain list from an array of domain specifications.
+    /// Updates the firewall domain list from an array of domain specifications.  For an AutoAllowlist rule's managed domain list, use ADD to approve observed domains, REMOVE to stop allowing domains, unless a wildcard entry that's still on the list matches them, and DENY to dismiss observed domains. REPLACE and ImportFirewallDomains aren't supported for these lists. DNS Firewall throttles UpdateFirewallDomains requests based on both the request rate and the total number of domains across your requests.  Best Practice for Updating Domain Lists  If you only need to modify a subset of domains, use the ADD or REMOVE operations instead of REPLACE. With REPLACE, you send the complete list you want to end up with, and throttling counts every domain in that request, including domains that aren't changing, which can use up your available throttling capacity.
     @Sendable
     @inlinable
     public func updateFirewallDomains(_ input: UpdateFirewallDomainsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFirewallDomainsResponse {
@@ -2464,12 +2508,12 @@ public struct Route53Resolver: AWSService {
             logger: logger
         )
     }
-    /// Updates the firewall domain list from an array of domain specifications.
+    /// Updates the firewall domain list from an array of domain specifications.  For an AutoAllowlist rule's managed domain list, use ADD to approve observed domains, REMOVE to stop allowing domains, unless a wildcard entry that's still on the list matches them, and DENY to dismiss observed domains. REPLACE and ImportFirewallDomains aren't supported for these lists. DNS Firewall throttles UpdateFirewallDomains requests based on both the request rate and the total number of domains across your requests.  Best Practice for Updating Domain Lists  If you only need to modify a subset of domains, use the ADD or REMOVE operations instead of REPLACE. With REPLACE, you send the complete list you want to end up with, and throttling counts every domain in that request, including domains that aren't changing, which can use up your available throttling capacity.
     ///
     /// Parameters:
     ///   - domains: A list of domains to use in the update operation.  There is a limit of 1000 domains per request.  Each domain specification in your domain list must satisfy the following
     ///   - firewallDomainListId: The ID of the domain list whose domains you want to update.
-    ///   - operation: What you want DNS Firewall to do with the domains that you are providing:     ADD - Add the domains to the ones that are already in the domain list.     REMOVE - Search the domain list for the domains and remove them from the list.    REPLACE - Update the domain list to exactly match the list that you are providing.
+    ///   - operation: What you want DNS Firewall to do with the domains that you are providing:     ADD - Add the domains to the ones that are already in the domain list. For an AutoAllowlist rule's managed domain list, this also marks the observed domains as allowed.    REMOVE - Search the domain list for the domains and remove them from the list. For an AutoAllowlist rule's managed domain list, the rule no longer allows the removed domains, unless a wildcard entry that's still on the list matches them.    REPLACE - Update the domain list to exactly match the list that you are providing. Not supported for an AutoAllowlist rule's managed domain list.    DENY - For an AutoAllowlist rule's managed domain list only, mark the specified observed domains as denied so that they're no longer listed for review. If a domain is on the managed domain list, DENY also removes it from the list. Specify fully qualified domain names. Wildcards aren't accepted.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateFirewallDomains(
@@ -2512,7 +2556,7 @@ public struct Route53Resolver: AWSService {
     ///   - firewallDomainListId: The ID of the domain list to use in the rule.
     ///   - firewallDomainRedirectionAction: 			How you want the the rule to evaluate DNS redirection in the DNS redirection chain, such as CNAME or DNAME.
     ///   - firewallRuleGroupId: The unique identifier of the firewall rule group for the rule.
-    ///   - firewallRuleType: The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.   To enumerate the values supported in your account, call ListFirewallRuleTypes.
+    ///   - firewallRuleType: The rule type configuration for the firewall rule. This is a tagged union — set exactly one of its members. This setting is mutually exclusive with the top-level FirewallDomainListId and DnsThreatProtection fields. Use one of:    FirewallAdvancedContentCategory — match an Amazon Web Services-managed content category (for example, VIOLENCE_AND_HATE_SPEECH).    FirewallAdvancedThreatCategory — match an Amazon Web Services-managed advanced threat category (for example, PHISHING).    DnsThreatProtection — match a built-in DNS Firewall Advanced threat detector (DGA, DNS_TUNNELING, or DICTIONARY_DGA).    PartnerThreatProtection — match a third-party threat feed delivered through Amazon Web Services Marketplace. The selected partner must be an active subscription on the calling account.   To enumerate the values supported in your account, call ListFirewallRuleTypes. It doesn't return AutoAllowlist. You can't specify FirewallRuleType when you update an AutoAllowlist rule, even with its current values. InitialDataTimeframeHours and ImportFromFirewallDomainListId can't be changed. To change them, delete the rule and create a new one. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed.
     ///   - firewallThreatProtectionId: 			The DNS Firewall Advanced rule ID.
     ///   - name: The name of the rule.
     ///   - priority: The setting that determines the processing order of the rule in the rule group. DNS Firewall  processes the rules in a rule group by order of priority, starting from the lowest setting. You must specify a unique priority for each rule in a rule group.  To make it easier to insert rules later, leave space between the numbers, for example, use 100, 200, and so on. You  can change the priority setting for the rules in a rule group at any time.
@@ -2794,7 +2838,7 @@ public struct Route53Resolver: AWSService {
 extension Route53Resolver {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Route53Resolver, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -2907,6 +2951,52 @@ extension Route53Resolver {
             maxResults: maxResults
         )
         return self.listFirewallDomainsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listFirewallRuleDomains(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listFirewallRuleDomainsPaginator(
+        _ input: ListFirewallRuleDomainsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListFirewallRuleDomainsRequest, ListFirewallRuleDomainsResponse> {
+        return .init(
+            input: input,
+            command: self.listFirewallRuleDomains,
+            inputKey: \ListFirewallRuleDomainsRequest.nextToken,
+            outputKey: \ListFirewallRuleDomainsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listFirewallRuleDomains(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - firewallDomainListId: The ID of the AutoAllowlist rule's managed domain list. Provide this to list the domains that the rule currently allows.
+    ///   - firewallRuleGroupId: The unique identifier of the firewall rule group that contains the rule.
+    ///   - firewallThreatProtectionId: The threat protection ID that identifies an AutoAllowlist rule. Provide this to list an AutoAllowlist rule's domains.
+    ///   - maxResults: The maximum number of domains that you want to return in a single call. If more domains remain than can be returned, the response includes a NextToken value that you can use in a subsequent call to get the next batch. The default is 100.
+    ///   - queryOptions: Optional filters and sort order for the returned domains. If you don't specify this, the operation returns the OBSERVED domains sorted by TIME_ADDED in descending order. See ListFirewallRuleDomainsQueryOptions.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listFirewallRuleDomainsPaginator(
+        firewallDomainListId: String? = nil,
+        firewallRuleGroupId: String,
+        firewallThreatProtectionId: String? = nil,
+        maxResults: Int? = nil,
+        queryOptions: ListFirewallRuleDomainsQueryOptions? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListFirewallRuleDomainsRequest, ListFirewallRuleDomainsResponse> {
+        let input = ListFirewallRuleDomainsRequest(
+            firewallDomainListId: firewallDomainListId, 
+            firewallRuleGroupId: firewallRuleGroupId, 
+            firewallThreatProtectionId: firewallThreatProtectionId, 
+            maxResults: maxResults, 
+            queryOptions: queryOptions
+        )
+        return self.listFirewallRuleDomainsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listFirewallRuleGroupAssociations(_:logger:)``.
@@ -3476,6 +3566,20 @@ extension Route53Resolver.ListFirewallDomainsRequest: AWSPaginateToken {
             firewallDomainListId: self.firewallDomainListId,
             maxResults: self.maxResults,
             nextToken: token
+        )
+    }
+}
+
+extension Route53Resolver.ListFirewallRuleDomainsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Route53Resolver.ListFirewallRuleDomainsRequest {
+        return .init(
+            firewallDomainListId: self.firewallDomainListId,
+            firewallRuleGroupId: self.firewallRuleGroupId,
+            firewallThreatProtectionId: self.firewallThreatProtectionId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            queryOptions: self.queryOptions
         )
     }
 }

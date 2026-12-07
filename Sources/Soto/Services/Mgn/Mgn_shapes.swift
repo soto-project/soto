@@ -150,6 +150,18 @@ extension Mgn {
         public var description: String { return self.rawValue }
     }
 
+    public enum DefinitionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case migration = "MIGRATION"
+        case newNetwork = "NEW_NETWORK"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DeleteOnTermination: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EncryptionAlgorithm: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case sha256 = "SHA256"
         public var description: String { return self.rawValue }
@@ -226,6 +238,41 @@ extension Mgn {
         case startCutover = "START_CUTOVER"
         case startTest = "START_TEST"
         case terminate = "TERMINATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InsightLevel: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case construct = "CONSTRUCT"
+        case run = "RUN"
+        case segment = "SEGMENT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InsightProducerName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case analyze = "ANALYZE"
+        case codeGeneration = "CODE_GENERATION"
+        case deploy = "DEPLOY"
+        case deployedStacksDeletion = "DEPLOYED_STACKS_DELETION"
+        case mapping = "MAPPING"
+        case mappingUpdate = "MAPPING_UPDATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InsightProducerType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case api = "API"
+        case job = "JOB"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InsightType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case behaviorChange = "BEHAVIOR_CHANGE"
+        case context = "CONTEXT"
+        case error = "ERROR"
+        case excluded = "EXCLUDED"
+        case info = "INFO"
+        case intentGap = "INTENT_GAP"
+        case question = "QUESTION"
+        case warning = "WARNING"
         public var description: String { return self.rawValue }
     }
 
@@ -377,6 +424,12 @@ extension Mgn {
         public var description: String { return self.rawValue }
     }
 
+    public enum OutpostSnapshotLocation: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case outpost = "OUTPOST"
+        case region = "REGION"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PostLaunchActionExecutionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case failed = "FAILED"
         case inProgress = "IN_PROGRESS"
@@ -388,6 +441,28 @@ extension Mgn {
         case cutoverOnly = "CUTOVER_ONLY"
         case testAndCutover = "TEST_AND_CUTOVER"
         case testOnly = "TEST_ONLY"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RemoteSourceActionInvocationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cancelled = "CANCELLED"
+        case cancelling = "CANCELLING"
+        case delayed = "DELAYED"
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        case pending = "PENDING"
+        case stalled = "STALLED"
+        case success = "SUCCESS"
+        case timedOut = "TIMED_OUT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RemoteSourceActionJobStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case completed = "COMPLETED"
+        case failed = "FAILED"
+        case pending = "PENDING"
+        case running = "RUNNING"
+        case stalled = "STALLED"
         public var description: String { return self.rawValue }
     }
 
@@ -439,8 +514,10 @@ extension Mgn {
     public enum SourceEnvironment: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case awsDiscoveryCollector = "AWS_DISCOVERY_COLLECTOR"
         case ciscoAci = "CISCO_ACI"
+        case f5Bigip = "F5_BIGIP"
         case fortigateFirewall = "FORTIGATE_FIREWALL"
         case logicalModel = "LOGICAL_MODEL"
+        case migrationPlanningArtifacts = "MIGRATION_PLANNING_ARTIFACTS"
         case modelizeIt = "MODELIZE_IT"
         case nsx = "NSX"
         case paloAltoFirewall = "PALO_ALTO_FIREWALL"
@@ -495,8 +572,10 @@ extension Mgn {
     public enum VolumeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case gp2 = "gp2"
         case gp3 = "gp3"
+        case gp3a = "gp3a"
         case io1 = "io1"
         case io2 = "io2"
+        case io2a = "io2a"
         case sc1 = "sc1"
         case st1 = "st1"
         case standard = "standard"
@@ -523,7 +602,59 @@ extension Mgn {
         public var description: String { return self.rawValue }
     }
 
+    public enum OperationConfigurationUnion: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Behavioral configuration for a security group construct.
+        case securityGroup(SecurityGroupConfiguration)
+        /// Behavioral configuration for a security group rule construct.
+        case securityGroupRule(SecurityGroupRuleConfiguration)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .securityGroup:
+                let value = try container.decode(SecurityGroupConfiguration.self, forKey: .securityGroup)
+                self = .securityGroup(value)
+            case .securityGroupRule:
+                let value = try container.decode(SecurityGroupRuleConfiguration.self, forKey: .securityGroupRule)
+                self = .securityGroupRule(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .securityGroup(let value):
+                try container.encode(value, forKey: .securityGroup)
+            case .securityGroupRule(let value):
+                try container.encode(value, forKey: .securityGroupRule)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .securityGroup(let value):
+                try value.validate(name: "\(name).securityGroup")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case securityGroup = "securityGroup"
+            case securityGroupRule = "securityGroupRule"
+        }
+    }
+
     public enum OperationUnion: AWSEncodableShape, Sendable {
+        /// A create operation that adds a new construct to the segment, identified by the constructLogicalID on the parent construct entry.
+        case create(CreateOperation)
         /// A delete operation to remove a construct from the mapping.
         case delete(DeleteOperation)
         /// A merge operation to combine constructs from different segments.
@@ -532,10 +663,14 @@ extension Mgn {
         case split(SplitOperation)
         /// An update operation to modify construct properties.
         case update(UpdateOperation)
+        /// An update operation that modifies a construct using native property value types and behavioral configuration, with partial updates and property removal.
+        case updateV2(UpdateOperationV2)
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .create(let value):
+                try container.encode(value, forKey: .create)
             case .delete(let value):
                 try container.encode(value, forKey: .delete)
             case .merge(let value):
@@ -544,15 +679,62 @@ extension Mgn {
                 try container.encode(value, forKey: .split)
             case .update(let value):
                 try container.encode(value, forKey: .update)
+            case .updateV2(let value):
+                try container.encode(value, forKey: .updateV2)
             }
         }
 
         public func validate(name: String) throws {
             switch self {
+            case .create(let value):
+                try value.validate(name: "\(name).create")
             case .merge(let value):
                 try value.validate(name: "\(name).merge")
             case .split(let value):
                 try value.validate(name: "\(name).split")
+            case .update(let value):
+                try value.validate(name: "\(name).update")
+            case .updateV2(let value):
+                try value.validate(name: "\(name).updateV2")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case create = "create"
+            case delete = "delete"
+            case merge = "merge"
+            case split = "split"
+            case update = "update"
+            case updateV2 = "updateV2"
+        }
+    }
+
+    public enum SegmentOperation: AWSEncodableShape, Sendable {
+        /// A create operation to add a new segment.
+        case create(SegmentCreateOperation)
+        /// A delete operation to remove a segment from the mapping.
+        case delete(SegmentDeleteOperation)
+        /// An update operation to modify segment properties.
+        case update(SegmentUpdateOperation)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .create(let value):
+                try container.encode(value, forKey: .create)
+            case .delete(let value):
+                try container.encode(value, forKey: .delete)
+            case .update(let value):
+                try container.encode(value, forKey: .update)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .create(let value):
+                try value.validate(name: "\(name).create")
             case .update(let value):
                 try value.validate(name: "\(name).update")
             default:
@@ -561,9 +743,8 @@ extension Mgn {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case create = "create"
             case delete = "delete"
-            case merge = "merge"
-            case split = "split"
             case update = "update"
         }
     }
@@ -1122,6 +1303,8 @@ extension Mgn {
         /// Launch disposition.
         public let launchDisposition: LaunchDisposition?
         public let licensing: Licensing?
+        /// Launch configuration template map auto tagging key.
+        public let mapAutoTaggingKey: String?
         /// Launch configuration template map auto tagging MPE ID.
         public let mapAutoTaggingMpeID: String?
         /// Parameters encryption key.
@@ -1138,7 +1321,7 @@ extension Mgn {
         public let targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod?
 
         @inlinable
-        public init(associatePublicIpAddress: Bool? = nil, bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, enableMapAutoTagging: Bool? = nil, enableParametersEncryption: Bool? = nil, largeVolumeConf: LaunchTemplateDiskConf? = nil, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingMpeID: String? = nil, parametersEncryptionKey: String? = nil, postLaunchActions: PostLaunchActions? = nil, smallVolumeConf: LaunchTemplateDiskConf? = nil, smallVolumeMaxSize: Int64? = nil, tags: [String: String]? = nil, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
+        public init(associatePublicIpAddress: Bool? = nil, bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, enableMapAutoTagging: Bool? = nil, enableParametersEncryption: Bool? = nil, largeVolumeConf: LaunchTemplateDiskConf? = nil, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingKey: String? = nil, mapAutoTaggingMpeID: String? = nil, parametersEncryptionKey: String? = nil, postLaunchActions: PostLaunchActions? = nil, smallVolumeConf: LaunchTemplateDiskConf? = nil, smallVolumeMaxSize: Int64? = nil, tags: [String: String]? = nil, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
             self.associatePublicIpAddress = associatePublicIpAddress
             self.bootMode = bootMode
             self.copyPrivateIp = copyPrivateIp
@@ -1148,6 +1331,7 @@ extension Mgn {
             self.largeVolumeConf = largeVolumeConf
             self.launchDisposition = launchDisposition
             self.licensing = licensing
+            self.mapAutoTaggingKey = mapAutoTaggingKey
             self.mapAutoTaggingMpeID = mapAutoTaggingMpeID
             self.parametersEncryptionKey = parametersEncryptionKey
             self.postLaunchActions = postLaunchActions
@@ -1159,6 +1343,7 @@ extension Mgn {
 
         public func validate(name: String) throws {
             try self.largeVolumeConf?.validate(name: "\(name).largeVolumeConf")
+            try self.validate(self.mapAutoTaggingKey, name: "mapAutoTaggingKey", parent: name, max: 256)
             try self.validate(self.mapAutoTaggingMpeID, name: "mapAutoTaggingMpeID", parent: name, max: 256)
             try self.validate(self.parametersEncryptionKey, name: "parametersEncryptionKey", parent: name, max: 276)
             try self.validate(self.parametersEncryptionKey, name: "parametersEncryptionKey", parent: name, pattern: "^((arn:[\\w-]+:kms:([a-z]{2}-(gov-)?[a-z]+-\\d{1})?:(\\d{12})?:((alias|key)/[a-zA-Z0-9:/_-]{1,256}))|())$")
@@ -1182,6 +1367,7 @@ extension Mgn {
             case largeVolumeConf = "largeVolumeConf"
             case launchDisposition = "launchDisposition"
             case licensing = "licensing"
+            case mapAutoTaggingKey = "mapAutoTaggingKey"
             case mapAutoTaggingMpeID = "mapAutoTaggingMpeID"
             case parametersEncryptionKey = "parametersEncryptionKey"
             case postLaunchActions = "postLaunchActions"
@@ -1195,6 +1381,10 @@ extension Mgn {
     public struct CreateNetworkMigrationDefinitionRequest: AWSEncodableShape {
         /// A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when vpcProvisioningStrategy is set to USE_EXISTING.
         public let cidrMappings: [CidrMapping]?
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        public let clientToken: String?
+        /// Specifies the type of the definition. MIGRATION migrates an existing network. NEW_NETWORK designs a new network. If you omit this value, the definition type is MIGRATION.
+        public let definitionType: DefinitionType?
         /// A description of the network migration definition.
         public let description: String?
         /// The name of the network migration definition.
@@ -1215,8 +1405,10 @@ extension Mgn {
         public let vpcProvisioningStrategy: VpcProvisioningStrategy?
 
         @inlinable
-        public init(cidrMappings: [CidrMapping]? = nil, description: String? = nil, name: String, scopeTags: [String: String]? = nil, sourceConfigurations: [SourceConfiguration]? = nil, tags: [String: String]? = nil, targetDeployment: TargetDeployment? = nil, targetNetwork: TargetNetwork, targetS3Configuration: TargetS3Configuration, vpcProvisioningStrategy: VpcProvisioningStrategy? = nil) {
+        public init(cidrMappings: [CidrMapping]? = nil, clientToken: String? = CreateNetworkMigrationDefinitionRequest.idempotencyToken(), definitionType: DefinitionType? = nil, description: String? = nil, name: String, scopeTags: [String: String]? = nil, sourceConfigurations: [SourceConfiguration]? = nil, tags: [String: String]? = nil, targetDeployment: TargetDeployment? = nil, targetNetwork: TargetNetwork, targetS3Configuration: TargetS3Configuration, vpcProvisioningStrategy: VpcProvisioningStrategy? = nil) {
             self.cidrMappings = cidrMappings
+            self.clientToken = clientToken
+            self.definitionType = definitionType
             self.description = description
             self.name = name
             self.scopeTags = scopeTags
@@ -1233,6 +1425,7 @@ extension Mgn {
                 try $0.validate(name: "\(name).cidrMappings[]")
             }
             try self.validate(self.cidrMappings, name: "cidrMappings", parent: name, max: 50)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.description, name: "description", parent: name, max: 600)
             try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\x00]*$")
             try self.validate(self.name, name: "name", parent: name, max: 256)
@@ -1249,7 +1442,7 @@ extension Mgn {
             try self.sourceConfigurations?.forEach {
                 try $0.validate(name: "\(name).sourceConfigurations[]")
             }
-            try self.validate(self.sourceConfigurations, name: "sourceConfigurations", parent: name, max: 2)
+            try self.validate(self.sourceConfigurations, name: "sourceConfigurations", parent: name, max: 3)
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 256)
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
@@ -1261,6 +1454,8 @@ extension Mgn {
 
         private enum CodingKeys: String, CodingKey {
             case cidrMappings = "cidrMappings"
+            case clientToken = "clientToken"
+            case definitionType = "definitionType"
             case description = "description"
             case name = "name"
             case scopeTags = "scopeTags"
@@ -1270,6 +1465,148 @@ extension Mgn {
             case targetNetwork = "targetNetwork"
             case targetS3Configuration = "targetS3Configuration"
             case vpcProvisioningStrategy = "vpcProvisioningStrategy"
+        }
+    }
+
+    public struct CreateOperation: AWSEncodableShape {
+        /// The initial construct-type-specific behavioral configuration for the new construct.
+        public let configuration: OperationConfigurationUnion?
+        /// Whether the new construct is excluded from the migration.
+        public let excluded: Bool?
+        /// The name for the new construct.
+        public let name: String?
+        /// The properties of the new construct, using their native value types.
+        public let properties: [String: AWSDocument]?
+
+        @inlinable
+        public init(configuration: OperationConfigurationUnion? = nil, excluded: Bool? = nil, name: String? = nil, properties: [String: AWSDocument]? = nil) {
+            self.configuration = configuration
+            self.excluded = excluded
+            self.name = name
+            self.properties = properties
+        }
+
+        public func validate(name: String) throws {
+            try self.configuration?.validate(name: "\(name).configuration")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\s\\x00]( *[^\\s\\x00])*$")
+            try self.properties?.forEach {
+                try validate($0.key, name: "properties.key", parent: name, max: 128)
+                try validate($0.key, name: "properties.key", parent: name, min: 1)
+                try validate($0.key, name: "properties.key", parent: name, pattern: "^[A-Za-z][A-Za-z0-9]*$")
+            }
+            try self.validate(self.properties, name: "properties", parent: name, max: 20)
+            try self.validate(self.properties, name: "properties", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "configuration"
+            case excluded = "excluded"
+            case name = "name"
+            case properties = "properties"
+        }
+    }
+
+    public struct CreateRemoteSourceActionRequest: AWSEncodableShape {
+        /// Account ID.
+        public let accountID: String?
+        /// A description of the source action.
+        public let description: String?
+        /// The name of the source action.
+        public let name: String
+        /// The operating system of the source servers that the script runs on. Set to linux or windows to run the script only on source servers with that operating system, or all to run it on both.
+        public let operatingSystem: String?
+        /// AWS Systems Manager Parameter Store parameter name.
+        public let ssmParameterName: String
+        /// Tags to assign to the source action.
+        public let tags: [String: String]?
+        /// The maximum time, in seconds, that the script can run on each source server.
+        public let timeoutSeconds: Int?
+
+        @inlinable
+        public init(accountID: String? = nil, description: String? = nil, name: String, operatingSystem: String? = nil, ssmParameterName: String, tags: [String: String]? = nil, timeoutSeconds: Int? = nil) {
+            self.accountID = accountID
+            self.description = description
+            self.name = name
+            self.operatingSystem = operatingSystem
+            self.ssmParameterName = ssmParameterName
+            self.tags = tags
+            self.timeoutSeconds = timeoutSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.validate(self.description, name: "description", parent: name, max: 600)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\x00]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\s\\x00]( *[^\\s\\x00])*$")
+            try self.validate(self.operatingSystem, name: "operatingSystem", parent: name, pattern: "^(linux|windows|all)$")
+            try self.validate(self.ssmParameterName, name: "ssmParameterName", parent: name, max: 1011)
+            try self.validate(self.ssmParameterName, name: "ssmParameterName", parent: name, min: 1)
+            try self.validate(self.ssmParameterName, name: "ssmParameterName", parent: name, pattern: "^([A-Za-z0-9_\\.-])+$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.timeoutSeconds, name: "timeoutSeconds", parent: name, max: 5400)
+            try self.validate(self.timeoutSeconds, name: "timeoutSeconds", parent: name, min: 60)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case description = "description"
+            case name = "name"
+            case operatingSystem = "operatingSystem"
+            case ssmParameterName = "ssmParameterName"
+            case tags = "tags"
+            case timeoutSeconds = "timeoutSeconds"
+        }
+    }
+
+    public struct CreateRemoteSourceActionResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the source action.
+        public let arn: String?
+        /// A description of the source action.
+        public let description: String?
+        /// The name of the source action.
+        public let name: String?
+        /// The operating system of the source servers that the script runs on. Absent when the script runs on both Linux and Windows.
+        public let operatingSystem: String?
+        /// The unique identifier of the source action.
+        public let remoteSourceActionID: String?
+        /// AWS Systems Manager Parameter Store parameter name.
+        public let ssmParameterName: String?
+        /// Tags assigned to the source action.
+        public let tags: [String: String]?
+        /// The maximum time, in seconds, that the script can run on each source server.
+        public let timeoutSeconds: Int?
+
+        @inlinable
+        public init(arn: String? = nil, description: String? = nil, name: String? = nil, operatingSystem: String? = nil, remoteSourceActionID: String? = nil, ssmParameterName: String? = nil, tags: [String: String]? = nil, timeoutSeconds: Int? = nil) {
+            self.arn = arn
+            self.description = description
+            self.name = name
+            self.operatingSystem = operatingSystem
+            self.remoteSourceActionID = remoteSourceActionID
+            self.ssmParameterName = ssmParameterName
+            self.tags = tags
+            self.timeoutSeconds = timeoutSeconds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case description = "description"
+            case name = "name"
+            case operatingSystem = "operatingSystem"
+            case remoteSourceActionID = "remoteSourceActionID"
+            case ssmParameterName = "ssmParameterName"
+            case tags = "tags"
+            case timeoutSeconds = "timeoutSeconds"
         }
     }
 
@@ -1290,6 +1627,8 @@ extension Mgn {
         public let ebsEncryptionKeyArn: String?
         /// Request to configure the internet protocol to IPv4 or IPv6.
         public let internetProtocol: InternetProtocol?
+        /// Request to set the location of replication snapshots when the staging area subnet is on an AWS Outpost during Replication Settings template creation. Set to OUTPOST to keep replication snapshots on the Outpost, or REGION to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.
+        public let outpostSnapshotLocation: OutpostSnapshotLocation?
         /// Request to configure the Replication Server instance type during Replication Settings template creation.
         public let replicationServerInstanceType: String
         /// Request to configure the Replication Server Security group ID during Replication Settings template creation.
@@ -1310,7 +1649,7 @@ extension Mgn {
         public let useFipsEndpoint: Bool?
 
         @inlinable
-        public init(associateDefaultSecurityGroup: Bool, bandwidthThrottling: Int64 = 0, createPublicIP: Bool, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType, ebsEncryption: ReplicationConfigurationEbsEncryption, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, replicationServerInstanceType: String, replicationServersSecurityGroupsIDs: [String], stagingAreaSubnetId: String, stagingAreaTags: [String: String], storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, tags: [String: String]? = nil, useDedicatedReplicationServer: Bool, useFipsEndpoint: Bool? = nil) {
+        public init(associateDefaultSecurityGroup: Bool, bandwidthThrottling: Int64 = 0, createPublicIP: Bool, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType, ebsEncryption: ReplicationConfigurationEbsEncryption, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, outpostSnapshotLocation: OutpostSnapshotLocation? = nil, replicationServerInstanceType: String, replicationServersSecurityGroupsIDs: [String], stagingAreaSubnetId: String, stagingAreaTags: [String: String], storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, tags: [String: String]? = nil, useDedicatedReplicationServer: Bool, useFipsEndpoint: Bool? = nil) {
             self.associateDefaultSecurityGroup = associateDefaultSecurityGroup
             self.bandwidthThrottling = bandwidthThrottling
             self.createPublicIP = createPublicIP
@@ -1319,6 +1658,7 @@ extension Mgn {
             self.ebsEncryption = ebsEncryption
             self.ebsEncryptionKeyArn = ebsEncryptionKeyArn
             self.internetProtocol = internetProtocol
+            self.outpostSnapshotLocation = outpostSnapshotLocation
             self.replicationServerInstanceType = replicationServerInstanceType
             self.replicationServersSecurityGroupsIDs = replicationServersSecurityGroupsIDs
             self.stagingAreaSubnetId = stagingAreaSubnetId
@@ -1365,6 +1705,7 @@ extension Mgn {
             case ebsEncryption = "ebsEncryption"
             case ebsEncryptionKeyArn = "ebsEncryptionKeyArn"
             case internetProtocol = "internetProtocol"
+            case outpostSnapshotLocation = "outpostSnapshotLocation"
             case replicationServerInstanceType = "replicationServerInstanceType"
             case replicationServersSecurityGroupsIDs = "replicationServersSecurityGroupsIDs"
             case stagingAreaSubnetId = "stagingAreaSubnetId"
@@ -1454,9 +1795,11 @@ extension Mgn {
         public let replicatedDisks: [DataReplicationInfoReplicatedDisk]?
         /// Replication server instance ID.
         public let replicatorId: String?
+        /// The ARN of the AWS Outpost that hosts the staging area, when the staging area subnet is on an Outpost.
+        public let stagingOutpostArn: String?
 
         @inlinable
-        public init(dataReplicationError: DataReplicationError? = nil, dataReplicationInitiation: DataReplicationInitiation? = nil, dataReplicationState: DataReplicationState? = nil, etaDateTime: String? = nil, lagDuration: String? = nil, lastSnapshotDateTime: String? = nil, replicatedDisks: [DataReplicationInfoReplicatedDisk]? = nil, replicatorId: String? = nil) {
+        public init(dataReplicationError: DataReplicationError? = nil, dataReplicationInitiation: DataReplicationInitiation? = nil, dataReplicationState: DataReplicationState? = nil, etaDateTime: String? = nil, lagDuration: String? = nil, lastSnapshotDateTime: String? = nil, replicatedDisks: [DataReplicationInfoReplicatedDisk]? = nil, replicatorId: String? = nil, stagingOutpostArn: String? = nil) {
             self.dataReplicationError = dataReplicationError
             self.dataReplicationInitiation = dataReplicationInitiation
             self.dataReplicationState = dataReplicationState
@@ -1465,6 +1808,7 @@ extension Mgn {
             self.lastSnapshotDateTime = lastSnapshotDateTime
             self.replicatedDisks = replicatedDisks
             self.replicatorId = replicatorId
+            self.stagingOutpostArn = stagingOutpostArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1476,6 +1820,7 @@ extension Mgn {
             case lastSnapshotDateTime = "lastSnapshotDateTime"
             case replicatedDisks = "replicatedDisks"
             case replicatorId = "replicatorId"
+            case stagingOutpostArn = "stagingOutpostArn"
         }
     }
 
@@ -1680,6 +2025,37 @@ extension Mgn {
     }
 
     public struct DeleteOperation: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct DeleteRemoteSourceActionRequest: AWSEncodableShape {
+        /// Account ID.
+        public let accountID: String?
+        /// The unique identifier of the source action to delete.
+        public let remoteSourceActionID: String
+
+        @inlinable
+        public init(accountID: String? = nil, remoteSourceActionID: String) {
+            self.accountID = accountID
+            self.remoteSourceActionID = remoteSourceActionID
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.validate(self.remoteSourceActionID, name: "remoteSourceActionID", parent: name, max: 21)
+            try self.validate(self.remoteSourceActionID, name: "remoteSourceActionID", parent: name, min: 21)
+            try self.validate(self.remoteSourceActionID, name: "remoteSourceActionID", parent: name, pattern: "^rsa-[0-9a-zA-Z]{17}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case remoteSourceActionID = "remoteSourceActionID"
+        }
+    }
+
+    public struct DeleteRemoteSourceActionResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -2564,6 +2940,59 @@ extension Mgn {
         }
     }
 
+    public struct GetLaunchConfigurationDefaultsRequest: AWSEncodableShape {
+        /// Request to get the launch configuration defaults by Account ID.
+        public let accountID: String?
+        /// Request to get the launch configuration defaults by Source Server ID.
+        public let sourceServerID: String
+
+        @inlinable
+        public init(accountID: String? = nil, sourceServerID: String) {
+            self.accountID = accountID
+            self.sourceServerID = sourceServerID
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.validate(self.sourceServerID, name: "sourceServerID", parent: name, max: 19)
+            try self.validate(self.sourceServerID, name: "sourceServerID", parent: name, min: 19)
+            try self.validate(self.sourceServerID, name: "sourceServerID", parent: name, pattern: "^s-[0-9a-zA-Z]{17}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case sourceServerID = "sourceServerID"
+        }
+    }
+
+    public struct GetLaunchConfigurationDefaultsResponse: AWSDecodableShape {
+        /// Volume configuration for disks larger than smallVolumeMaxSize. Omitted when none of its fields is set.
+        public let largeVolumeConfiguration: SourceServerVolumeConfiguration?
+        /// Volume configuration for disks up to smallVolumeMaxSize. Omitted when none of its fields is set.
+        public let smallVolumeConfiguration: SourceServerVolumeConfiguration?
+        /// Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. 0 means every disk uses the large one.
+        public let smallVolumeMaxSize: Int64?
+        /// Source Server ID of the launch configuration defaults.
+        public let sourceServerID: String?
+
+        @inlinable
+        public init(largeVolumeConfiguration: SourceServerVolumeConfiguration? = nil, smallVolumeConfiguration: SourceServerVolumeConfiguration? = nil, smallVolumeMaxSize: Int64? = nil, sourceServerID: String? = nil) {
+            self.largeVolumeConfiguration = largeVolumeConfiguration
+            self.smallVolumeConfiguration = smallVolumeConfiguration
+            self.smallVolumeMaxSize = smallVolumeMaxSize
+            self.sourceServerID = sourceServerID
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case largeVolumeConfiguration = "largeVolumeConfiguration"
+            case smallVolumeConfiguration = "smallVolumeConfiguration"
+            case smallVolumeMaxSize = "smallVolumeMaxSize"
+            case sourceServerID = "sourceServerID"
+        }
+    }
+
     public struct GetLaunchConfigurationRequest: AWSEncodableShape {
         /// Request to get Launch Configuration information by Account ID.
         public let accountID: String?
@@ -2951,6 +3380,28 @@ extension Mgn {
         public init() {}
     }
 
+    public struct InsightMessage: AWSDecodableShape {
+        /// A stable identifier for the kind of insight.
+        public let code: String?
+        /// The human-readable insight message.
+        public let message: String?
+        /// The topic that the insight relates to.
+        public let topic: String?
+
+        @inlinable
+        public init(code: String? = nil, message: String? = nil, topic: String? = nil) {
+            self.code = code
+            self.message = message
+            self.topic = topic
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "code"
+            case message = "message"
+            case topic = "topic"
+        }
+    }
+
     public struct InternalServerException: AWSErrorShape {
         public let message: String
         /// The server encountered an unexpected condition that prevented it from fulfilling the request. The request will be retried again after x seconds.
@@ -3151,6 +3602,8 @@ extension Mgn {
         public let launchDisposition: LaunchDisposition?
         /// Launch configuration OS licensing.
         public let licensing: Licensing?
+        /// Map auto tagging key.
+        public let mapAutoTaggingKey: String?
         /// Map auto tagging MPE ID.
         public let mapAutoTaggingMpeID: String?
         /// Launch configuration name.
@@ -3162,7 +3615,7 @@ extension Mgn {
         public let targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod?
 
         @inlinable
-        public init(bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, ec2LaunchTemplateID: String? = nil, enableMapAutoTagging: Bool? = nil, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingMpeID: String? = nil, name: String? = nil, postLaunchActions: PostLaunchActions? = nil, sourceServerID: String? = nil, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
+        public init(bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, ec2LaunchTemplateID: String? = nil, enableMapAutoTagging: Bool? = nil, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingKey: String? = nil, mapAutoTaggingMpeID: String? = nil, name: String? = nil, postLaunchActions: PostLaunchActions? = nil, sourceServerID: String? = nil, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
             self.bootMode = bootMode
             self.copyPrivateIp = copyPrivateIp
             self.copyTags = copyTags
@@ -3170,6 +3623,7 @@ extension Mgn {
             self.enableMapAutoTagging = enableMapAutoTagging
             self.launchDisposition = launchDisposition
             self.licensing = licensing
+            self.mapAutoTaggingKey = mapAutoTaggingKey
             self.mapAutoTaggingMpeID = mapAutoTaggingMpeID
             self.name = name
             self.postLaunchActions = postLaunchActions
@@ -3185,6 +3639,7 @@ extension Mgn {
             case enableMapAutoTagging = "enableMapAutoTagging"
             case launchDisposition = "launchDisposition"
             case licensing = "licensing"
+            case mapAutoTaggingKey = "mapAutoTaggingKey"
             case mapAutoTaggingMpeID = "mapAutoTaggingMpeID"
             case name = "name"
             case postLaunchActions = "postLaunchActions"
@@ -3217,6 +3672,8 @@ extension Mgn {
         /// Launch disposition.
         public let launchDisposition: LaunchDisposition?
         public let licensing: Licensing?
+        /// Launch configuration template map auto tagging key.
+        public let mapAutoTaggingKey: String?
         /// Launch configuration template map auto tagging MPE ID.
         public let mapAutoTaggingMpeID: String?
         /// Parameters encryption key.
@@ -3233,7 +3690,7 @@ extension Mgn {
         public let targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod?
 
         @inlinable
-        public init(arn: String? = nil, associatePublicIpAddress: Bool? = nil, bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, ec2LaunchTemplateID: String? = nil, enableMapAutoTagging: Bool? = nil, enableParametersEncryption: Bool? = nil, largeVolumeConf: LaunchTemplateDiskConf? = nil, launchConfigurationTemplateID: String, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingMpeID: String? = nil, parametersEncryptionKey: String? = nil, postLaunchActions: PostLaunchActions? = nil, smallVolumeConf: LaunchTemplateDiskConf? = nil, smallVolumeMaxSize: Int64? = nil, tags: [String: String]? = nil, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
+        public init(arn: String? = nil, associatePublicIpAddress: Bool? = nil, bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, ec2LaunchTemplateID: String? = nil, enableMapAutoTagging: Bool? = nil, enableParametersEncryption: Bool? = nil, largeVolumeConf: LaunchTemplateDiskConf? = nil, launchConfigurationTemplateID: String, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingKey: String? = nil, mapAutoTaggingMpeID: String? = nil, parametersEncryptionKey: String? = nil, postLaunchActions: PostLaunchActions? = nil, smallVolumeConf: LaunchTemplateDiskConf? = nil, smallVolumeMaxSize: Int64? = nil, tags: [String: String]? = nil, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
             self.arn = arn
             self.associatePublicIpAddress = associatePublicIpAddress
             self.bootMode = bootMode
@@ -3246,6 +3703,7 @@ extension Mgn {
             self.launchConfigurationTemplateID = launchConfigurationTemplateID
             self.launchDisposition = launchDisposition
             self.licensing = licensing
+            self.mapAutoTaggingKey = mapAutoTaggingKey
             self.mapAutoTaggingMpeID = mapAutoTaggingMpeID
             self.parametersEncryptionKey = parametersEncryptionKey
             self.postLaunchActions = postLaunchActions
@@ -3268,6 +3726,7 @@ extension Mgn {
             case launchConfigurationTemplateID = "launchConfigurationTemplateID"
             case launchDisposition = "launchDisposition"
             case licensing = "licensing"
+            case mapAutoTaggingKey = "mapAutoTaggingKey"
             case mapAutoTaggingMpeID = "mapAutoTaggingMpeID"
             case parametersEncryptionKey = "parametersEncryptionKey"
             case postLaunchActions = "postLaunchActions"
@@ -3300,7 +3759,7 @@ extension Mgn {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.iops, name: "iops", parent: name, max: 64000)
+            try self.validate(self.iops, name: "iops", parent: name, max: 80000)
             try self.validate(self.iops, name: "iops", parent: name, min: 100)
             try self.validate(self.throughput, name: "throughput", parent: name, max: 2000)
             try self.validate(self.throughput, name: "throughput", parent: name, min: 125)
@@ -4670,6 +5129,106 @@ extension Mgn {
         }
     }
 
+    public struct ListNetworkMigrationInsightsFilters: AWSEncodableShape {
+        /// The insight types to include in the results.
+        public let insightTypes: [InsightType]?
+
+        @inlinable
+        public init(insightTypes: [InsightType]? = nil) {
+            self.insightTypes = insightTypes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.insightTypes, name: "insightTypes", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case insightTypes = "insightTypes"
+        }
+    }
+
+    public struct ListNetworkMigrationInsightsRequest: AWSEncodableShape {
+        /// The unique identifier of the construct to narrow the results to.
+        public let constructID: String?
+        /// Filters to apply when listing insights.
+        public let filters: ListNetworkMigrationInsightsFilters?
+        /// The maximum number of results to return in a single call.
+        public let maxResults: Int?
+        /// The unique identifier of the network migration definition.
+        public let networkMigrationDefinitionID: String
+        /// The unique identifier of the network migration execution to narrow the results to.
+        public let networkMigrationExecutionID: String?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The identifier of the job or API request to narrow the results to.
+        public let producerID: String?
+        /// The unique identifier of the segment to narrow the results to.
+        public let segmentID: String?
+
+        @inlinable
+        public init(constructID: String? = nil, filters: ListNetworkMigrationInsightsFilters? = nil, maxResults: Int? = nil, networkMigrationDefinitionID: String, networkMigrationExecutionID: String? = nil, nextToken: String? = nil, producerID: String? = nil, segmentID: String? = nil) {
+            self.constructID = constructID
+            self.filters = filters
+            self.maxResults = maxResults
+            self.networkMigrationDefinitionID = networkMigrationDefinitionID
+            self.networkMigrationExecutionID = networkMigrationExecutionID
+            self.nextToken = nextToken
+            self.producerID = producerID
+            self.segmentID = segmentID
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.constructID, name: "constructID", parent: name, max: 36)
+            try self.validate(self.constructID, name: "constructID", parent: name, min: 36)
+            try self.validate(self.constructID, name: "constructID", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.networkMigrationDefinitionID, name: "networkMigrationDefinitionID", parent: name, max: 21)
+            try self.validate(self.networkMigrationDefinitionID, name: "networkMigrationDefinitionID", parent: name, min: 21)
+            try self.validate(self.networkMigrationDefinitionID, name: "networkMigrationDefinitionID", parent: name, pattern: "^nmd-[0-9a-zA-Z]{17}$")
+            try self.validate(self.networkMigrationExecutionID, name: "networkMigrationExecutionID", parent: name, max: 36)
+            try self.validate(self.networkMigrationExecutionID, name: "networkMigrationExecutionID", parent: name, min: 36)
+            try self.validate(self.networkMigrationExecutionID, name: "networkMigrationExecutionID", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.producerID, name: "producerID", parent: name, max: 128)
+            try self.validate(self.producerID, name: "producerID", parent: name, min: 1)
+            try self.validate(self.producerID, name: "producerID", parent: name, pattern: "^[0-9a-zA-Z-]+$")
+            try self.validate(self.segmentID, name: "segmentID", parent: name, max: 36)
+            try self.validate(self.segmentID, name: "segmentID", parent: name, min: 36)
+            try self.validate(self.segmentID, name: "segmentID", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case constructID = "constructID"
+            case filters = "filters"
+            case maxResults = "maxResults"
+            case networkMigrationDefinitionID = "networkMigrationDefinitionID"
+            case networkMigrationExecutionID = "networkMigrationExecutionID"
+            case nextToken = "nextToken"
+            case producerID = "producerID"
+            case segmentID = "segmentID"
+        }
+    }
+
+    public struct ListNetworkMigrationInsightsResponse: AWSDecodableShape {
+        /// A list of network migration insights.
+        public let items: [NetworkMigrationInsight]?
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [NetworkMigrationInsight]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListNetworkMigrationMapperSegmentConstructsFilters: AWSEncodableShape {
         /// A list of construct IDs to filter by.
         public let constructIDs: [String]?
@@ -4690,8 +5249,8 @@ extension Mgn {
             }
             try self.validate(self.constructIDs, name: "constructIDs", parent: name, max: 10)
             try self.constructTypes?.forEach {
-                try validate($0, name: "constructTypes[]", parent: name, max: 24)
-                try validate($0, name: "constructTypes[]", parent: name, pattern: "^AWS::([A-Z\\d]){2,10}::[a-zA-Z\\d]{2,30}$")
+                try validate($0, name: "constructTypes[]", parent: name, max: 64)
+                try validate($0, name: "constructTypes[]", parent: name, pattern: "^AWS::([A-Z\\d]){2,10}::[a-zA-Z\\d]{2,47}$")
             }
             try self.validate(self.constructTypes, name: "constructTypes", parent: name, max: 10)
         }
@@ -4705,6 +5264,10 @@ extension Mgn {
     public struct ListNetworkMigrationMapperSegmentConstructsRequest: AWSEncodableShape {
         /// Filters to apply when listing constructs, such as construct type or ID.
         public let filters: ListNetworkMigrationMapperSegmentConstructsFilters?
+        /// Whether to return construct-type-specific behavioral configuration.
+        public let includeConfiguration: Bool?
+        /// Whether to return construct properties using their native value types.
+        public let includeEnrichedProperties: Bool?
         /// The maximum number of results to return in a single call.
         public let maxResults: Int?
         /// The unique identifier of the network migration definition.
@@ -4717,8 +5280,10 @@ extension Mgn {
         public let segmentID: String
 
         @inlinable
-        public init(filters: ListNetworkMigrationMapperSegmentConstructsFilters? = nil, maxResults: Int? = nil, networkMigrationDefinitionID: String, networkMigrationExecutionID: String, nextToken: String? = nil, segmentID: String) {
+        public init(filters: ListNetworkMigrationMapperSegmentConstructsFilters? = nil, includeConfiguration: Bool? = nil, includeEnrichedProperties: Bool? = nil, maxResults: Int? = nil, networkMigrationDefinitionID: String, networkMigrationExecutionID: String, nextToken: String? = nil, segmentID: String) {
             self.filters = filters
+            self.includeConfiguration = includeConfiguration
+            self.includeEnrichedProperties = includeEnrichedProperties
             self.maxResults = maxResults
             self.networkMigrationDefinitionID = networkMigrationDefinitionID
             self.networkMigrationExecutionID = networkMigrationExecutionID
@@ -4744,6 +5309,8 @@ extension Mgn {
 
         private enum CodingKeys: String, CodingKey {
             case filters = "filters"
+            case includeConfiguration = "includeConfiguration"
+            case includeEnrichedProperties = "includeEnrichedProperties"
             case maxResults = "maxResults"
             case networkMigrationDefinitionID = "networkMigrationDefinitionID"
             case networkMigrationExecutionID = "networkMigrationExecutionID"
@@ -5012,6 +5579,315 @@ extension Mgn {
 
         @inlinable
         public init(items: [NetworkMigrationMappingJobDetails]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListRemoteSourceActionInvocationResultsRequest: AWSEncodableShape {
+        /// Account ID.
+        public let accountID: String?
+        /// The maximum number of results to return in a single call.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The unique identifier of the source server to list invocation results for.
+        public let sourceServerID: String
+
+        @inlinable
+        public init(accountID: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, sourceServerID: String) {
+            self.accountID = accountID
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sourceServerID = sourceServerID
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.sourceServerID, name: "sourceServerID", parent: name, max: 19)
+            try self.validate(self.sourceServerID, name: "sourceServerID", parent: name, min: 19)
+            try self.validate(self.sourceServerID, name: "sourceServerID", parent: name, pattern: "^s-[0-9a-zA-Z]{17}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case sourceServerID = "sourceServerID"
+        }
+    }
+
+    public struct ListRemoteSourceActionInvocationResultsResponse: AWSDecodableShape {
+        /// A list of source action invocation results.
+        public let items: [RemoteSourceActionInvocationResult]?
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [RemoteSourceActionInvocationResult]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListRemoteSourceActionInvocationsRequest: AWSEncodableShape {
+        /// Account ID.
+        public let accountID: String?
+        /// Filters to apply when listing invocations, such as source server or status.
+        public let filters: ListRemoteSourceActionInvocationsRequestFilters?
+        /// The maximum number of results to return in a single call.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The unique identifier of the job to list invocations for.
+        public let remoteSourceActionJobID: String
+
+        @inlinable
+        public init(accountID: String? = nil, filters: ListRemoteSourceActionInvocationsRequestFilters? = nil, maxResults: Int? = nil, nextToken: String? = nil, remoteSourceActionJobID: String) {
+            self.accountID = accountID
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.remoteSourceActionJobID = remoteSourceActionJobID
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.remoteSourceActionJobID, name: "remoteSourceActionJobID", parent: name, max: 24)
+            try self.validate(self.remoteSourceActionJobID, name: "remoteSourceActionJobID", parent: name, min: 24)
+            try self.validate(self.remoteSourceActionJobID, name: "remoteSourceActionJobID", parent: name, pattern: "^rsajob-[0-9a-zA-Z]{17}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case filters = "filters"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case remoteSourceActionJobID = "remoteSourceActionJobID"
+        }
+    }
+
+    public struct ListRemoteSourceActionInvocationsRequestFilters: AWSEncodableShape {
+        /// A list of source action ARNs to filter by.
+        public let remoteSourceActionArns: [String]?
+        /// A list of source server ARNs to filter by.
+        public let sourceServerArns: [String]?
+        /// A list of invocation statuses to filter by.
+        public let statuses: [RemoteSourceActionInvocationStatus]?
+
+        @inlinable
+        public init(remoteSourceActionArns: [String]? = nil, sourceServerArns: [String]? = nil, statuses: [RemoteSourceActionInvocationStatus]? = nil) {
+            self.remoteSourceActionArns = remoteSourceActionArns
+            self.sourceServerArns = sourceServerArns
+            self.statuses = statuses
+        }
+
+        public func validate(name: String) throws {
+            try self.remoteSourceActionArns?.forEach {
+                try validate($0, name: "remoteSourceActionArns[]", parent: name, max: 100)
+                try validate($0, name: "remoteSourceActionArns[]", parent: name, min: 20)
+                try validate($0, name: "remoteSourceActionArns[]", parent: name, pattern: "^arn:[\\w-]+:mgn:([a-z]{2}-(gov-)?[a-z]+-\\d{1})?:(\\d{12})?:remote-source-action\\/(rsa-[0-9a-zA-Z]{17})$")
+            }
+            try self.validate(self.remoteSourceActionArns, name: "remoteSourceActionArns", parent: name, max: 1)
+            try self.sourceServerArns?.forEach {
+                try validate($0, name: "sourceServerArns[]", parent: name, max: 100)
+                try validate($0, name: "sourceServerArns[]", parent: name, min: 20)
+                try validate($0, name: "sourceServerArns[]", parent: name, pattern: "^arn:[\\w-]+:mgn:([a-z]{2}-(gov-)?[a-z]+-\\d{1})?:(\\d{12})?:source-server\\/(s-[0-9a-zA-Z]{17})$")
+            }
+            try self.validate(self.sourceServerArns, name: "sourceServerArns", parent: name, max: 200)
+            try self.validate(self.statuses, name: "statuses", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case remoteSourceActionArns = "remoteSourceActionArns"
+            case sourceServerArns = "sourceServerArns"
+            case statuses = "statuses"
+        }
+    }
+
+    public struct ListRemoteSourceActionInvocationsResponse: AWSDecodableShape {
+        /// A list of source action invocations.
+        public let items: [RemoteSourceActionInvocation]?
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [RemoteSourceActionInvocation]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListRemoteSourceActionJobsRequest: AWSEncodableShape {
+        /// Account ID.
+        public let accountID: String?
+        /// Filters to apply when listing source action jobs.
+        public let filters: ListRemoteSourceActionJobsRequestFilters?
+        /// The maximum number of results to return in a single call.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(accountID: String? = nil, filters: ListRemoteSourceActionJobsRequestFilters? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.accountID = accountID
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case filters = "filters"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListRemoteSourceActionJobsRequestFilters: AWSEncodableShape {
+        /// A list of job IDs to filter by.
+        public let remoteSourceActionJobIDs: [String]?
+
+        @inlinable
+        public init(remoteSourceActionJobIDs: [String]? = nil) {
+            self.remoteSourceActionJobIDs = remoteSourceActionJobIDs
+        }
+
+        public func validate(name: String) throws {
+            try self.remoteSourceActionJobIDs?.forEach {
+                try validate($0, name: "remoteSourceActionJobIDs[]", parent: name, max: 24)
+                try validate($0, name: "remoteSourceActionJobIDs[]", parent: name, min: 24)
+                try validate($0, name: "remoteSourceActionJobIDs[]", parent: name, pattern: "^rsajob-[0-9a-zA-Z]{17}$")
+            }
+            try self.validate(self.remoteSourceActionJobIDs, name: "remoteSourceActionJobIDs", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case remoteSourceActionJobIDs = "remoteSourceActionJobIDs"
+        }
+    }
+
+    public struct ListRemoteSourceActionJobsResponse: AWSDecodableShape {
+        /// A list of source action jobs.
+        public let items: [RemoteSourceActionJob]?
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [RemoteSourceActionJob]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListRemoteSourceActionsRequest: AWSEncodableShape {
+        /// Account ID.
+        public let accountID: String?
+        /// Filters to apply when listing source actions.
+        public let filters: ListRemoteSourceActionsRequestFilters?
+        /// The maximum number of results to return in a single call.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(accountID: String? = nil, filters: ListRemoteSourceActionsRequestFilters? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.accountID = accountID
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case filters = "filters"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListRemoteSourceActionsRequestFilters: AWSEncodableShape {
+        /// A list of source action IDs to filter by.
+        public let remoteSourceActionIDs: [String]?
+
+        @inlinable
+        public init(remoteSourceActionIDs: [String]? = nil) {
+            self.remoteSourceActionIDs = remoteSourceActionIDs
+        }
+
+        public func validate(name: String) throws {
+            try self.remoteSourceActionIDs?.forEach {
+                try validate($0, name: "remoteSourceActionIDs[]", parent: name, max: 21)
+                try validate($0, name: "remoteSourceActionIDs[]", parent: name, min: 21)
+                try validate($0, name: "remoteSourceActionIDs[]", parent: name, pattern: "^rsa-[0-9a-zA-Z]{17}$")
+            }
+            try self.validate(self.remoteSourceActionIDs, name: "remoteSourceActionIDs", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case remoteSourceActionIDs = "remoteSourceActionIDs"
+        }
+    }
+
+    public struct ListRemoteSourceActionsResponse: AWSDecodableShape {
+        /// A list of source actions.
+        public let items: [RemoteSourceAction]?
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [RemoteSourceAction]? = nil, nextToken: String? = nil) {
             self.items = items
             self.nextToken = nextToken
         }
@@ -5620,6 +6496,8 @@ extension Mgn {
         public let cidrMappings: [CidrMapping]?
         /// The timestamp when the network migration definition was created.
         public let createdAt: Date?
+        /// Specifies the type of the definition. MIGRATION migrates an existing network. NEW_NETWORK designs a new network.
+        public let definitionType: DefinitionType?
         /// A description of the network migration definition.
         public let description: String?
         /// The name of the network migration definition.
@@ -5644,10 +6522,11 @@ extension Mgn {
         public let vpcProvisioningStrategy: VpcProvisioningStrategy?
 
         @inlinable
-        public init(arn: String? = nil, cidrMappings: [CidrMapping]? = nil, createdAt: Date? = nil, description: String? = nil, name: String? = nil, networkMigrationDefinitionID: String? = nil, scopeTags: [String: String]? = nil, sourceConfigurations: [SourceConfiguration]? = nil, tags: [String: String]? = nil, targetDeployment: TargetDeployment? = nil, targetNetwork: TargetNetwork? = nil, targetS3Configuration: TargetS3Configuration? = nil, updatedAt: Date? = nil, vpcProvisioningStrategy: VpcProvisioningStrategy? = nil) {
+        public init(arn: String? = nil, cidrMappings: [CidrMapping]? = nil, createdAt: Date? = nil, definitionType: DefinitionType? = nil, description: String? = nil, name: String? = nil, networkMigrationDefinitionID: String? = nil, scopeTags: [String: String]? = nil, sourceConfigurations: [SourceConfiguration]? = nil, tags: [String: String]? = nil, targetDeployment: TargetDeployment? = nil, targetNetwork: TargetNetwork? = nil, targetS3Configuration: TargetS3Configuration? = nil, updatedAt: Date? = nil, vpcProvisioningStrategy: VpcProvisioningStrategy? = nil) {
             self.arn = arn
             self.cidrMappings = cidrMappings
             self.createdAt = createdAt
+            self.definitionType = definitionType
             self.description = description
             self.name = name
             self.networkMigrationDefinitionID = networkMigrationDefinitionID
@@ -5665,6 +6544,7 @@ extension Mgn {
             case arn = "arn"
             case cidrMappings = "cidrMappings"
             case createdAt = "createdAt"
+            case definitionType = "definitionType"
             case description = "description"
             case name = "name"
             case networkMigrationDefinitionID = "networkMigrationDefinitionID"
@@ -5682,6 +6562,8 @@ extension Mgn {
     public struct NetworkMigrationDefinitionSummary: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the network migration definition.
         public let arn: String?
+        /// The type of the network migration definition.
+        public let definitionType: DefinitionType?
         /// The name of the network migration definition.
         public let name: String?
         /// The unique identifier of the network migration definition.
@@ -5694,8 +6576,9 @@ extension Mgn {
         public let tags: [String: String]?
 
         @inlinable
-        public init(arn: String? = nil, name: String? = nil, networkMigrationDefinitionID: String? = nil, scopeTags: [String: String]? = nil, sourceEnvironment: SourceEnvironment? = nil, tags: [String: String]? = nil) {
+        public init(arn: String? = nil, definitionType: DefinitionType? = nil, name: String? = nil, networkMigrationDefinitionID: String? = nil, scopeTags: [String: String]? = nil, sourceEnvironment: SourceEnvironment? = nil, tags: [String: String]? = nil) {
             self.arn = arn
+            self.definitionType = definitionType
             self.name = name
             self.networkMigrationDefinitionID = networkMigrationDefinitionID
             self.scopeTags = scopeTags
@@ -5705,6 +6588,7 @@ extension Mgn {
 
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
+            case definitionType = "definitionType"
             case name = "name"
             case networkMigrationDefinitionID = "networkMigrationDefinitionID"
             case scopeTags = "scopeTags"
@@ -5849,6 +6733,64 @@ extension Mgn {
         }
     }
 
+    public struct NetworkMigrationInsight: AWSDecodableShape {
+        /// The unique identifier of the construct the insight relates to; absent for run-level and segment-level insights.
+        public let constructID: String?
+        /// The timestamp when the insight was created.
+        public let createdAt: Date?
+        /// The unique identifier of the insight.
+        public let insightID: String?
+        /// The level that the insight applies to: the run, a segment, or a construct.
+        public let insightLevel: InsightLevel?
+        /// The content of the insight.
+        public let insightMessage: InsightMessage?
+        /// The type of the insight.
+        public let insightType: InsightType?
+        /// The unique identifier of the network migration definition the insight belongs to.
+        public let networkMigrationDefinitionID: String?
+        /// The unique identifier of the network migration execution the insight belongs to.
+        public let networkMigrationExecutionID: String?
+        /// The identifier of the job or API request that produced the insight.
+        public let producerID: String?
+        /// The job type or API name that produced the insight.
+        public let producerName: InsightProducerName?
+        /// Whether the insight was produced by a job or by an API request.
+        public let producerType: InsightProducerType?
+        /// The unique identifier of the segment the insight relates to; absent for run-level insights.
+        public let segmentID: String?
+
+        @inlinable
+        public init(constructID: String? = nil, createdAt: Date? = nil, insightID: String? = nil, insightLevel: InsightLevel? = nil, insightMessage: InsightMessage? = nil, insightType: InsightType? = nil, networkMigrationDefinitionID: String? = nil, networkMigrationExecutionID: String? = nil, producerID: String? = nil, producerName: InsightProducerName? = nil, producerType: InsightProducerType? = nil, segmentID: String? = nil) {
+            self.constructID = constructID
+            self.createdAt = createdAt
+            self.insightID = insightID
+            self.insightLevel = insightLevel
+            self.insightMessage = insightMessage
+            self.insightType = insightType
+            self.networkMigrationDefinitionID = networkMigrationDefinitionID
+            self.networkMigrationExecutionID = networkMigrationExecutionID
+            self.producerID = producerID
+            self.producerName = producerName
+            self.producerType = producerType
+            self.segmentID = segmentID
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case constructID = "constructID"
+            case createdAt = "createdAt"
+            case insightID = "insightID"
+            case insightLevel = "insightLevel"
+            case insightMessage = "insightMessage"
+            case insightType = "insightType"
+            case networkMigrationDefinitionID = "networkMigrationDefinitionID"
+            case networkMigrationExecutionID = "networkMigrationExecutionID"
+            case producerID = "producerID"
+            case producerName = "producerName"
+            case producerType = "producerType"
+            case segmentID = "segmentID"
+        }
+    }
+
     public struct NetworkMigrationMapperSegment: AWSDecodableShape {
         /// The checksum of the segment data for integrity verification.
         public let checksum: Checksum?
@@ -5920,6 +6862,8 @@ extension Mgn {
     }
 
     public struct NetworkMigrationMapperSegmentConstruct: AWSDecodableShape {
+        /// The construct-type-specific behavioral configuration. Returned by Get, and by List when includeConfiguration is true.
+        public let configuration: OperationConfigurationUnion?
         /// The unique identifier of the construct.
         public let constructID: String?
         /// The type of the construct, such as VPC, subnet, security group, or route table.
@@ -5928,6 +6872,8 @@ extension Mgn {
         public let createdAt: Date?
         /// A description of the construct.
         public let description: String?
+        /// The construct properties using their native value types. Returned by Get, and by List when includeEnrichedProperties is true.
+        public let enrichedProperties: [String: AWSDocument]?
         /// Whether this construct is excluded from the migration.
         public let excluded: Bool?
         /// The logical identifier for the construct in the infrastructure code.
@@ -5940,11 +6886,13 @@ extension Mgn {
         public let updatedAt: Date?
 
         @inlinable
-        public init(constructID: String? = nil, constructType: String? = nil, createdAt: Date? = nil, description: String? = nil, excluded: Bool? = nil, logicalID: String? = nil, name: String? = nil, properties: [String: String]? = nil, updatedAt: Date? = nil) {
+        public init(configuration: OperationConfigurationUnion? = nil, constructID: String? = nil, constructType: String? = nil, createdAt: Date? = nil, description: String? = nil, enrichedProperties: [String: AWSDocument]? = nil, excluded: Bool? = nil, logicalID: String? = nil, name: String? = nil, properties: [String: String]? = nil, updatedAt: Date? = nil) {
+            self.configuration = configuration
             self.constructID = constructID
             self.constructType = constructType
             self.createdAt = createdAt
             self.description = description
+            self.enrichedProperties = enrichedProperties
             self.excluded = excluded
             self.logicalID = logicalID
             self.name = name
@@ -5953,10 +6901,12 @@ extension Mgn {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case configuration = "configuration"
             case constructID = "constructID"
             case constructType = "constructType"
             case createdAt = "createdAt"
             case description = "description"
+            case enrichedProperties = "enrichedProperties"
             case excluded = "excluded"
             case logicalID = "logicalID"
             case name = "name"
@@ -6369,6 +7319,162 @@ extension Mgn {
         }
     }
 
+    public struct RemoteSourceAction: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the source action.
+        public let arn: String?
+        /// A description of the source action.
+        public let description: String?
+        /// The name of the source action.
+        public let name: String?
+        /// The operating system of the source servers that the script runs on. Absent when the script runs on both Linux and Windows.
+        public let operatingSystem: String?
+        /// The unique identifier of the source action.
+        public let remoteSourceActionID: String?
+        /// AWS Systems Manager Parameter Store parameter name.
+        public let ssmParameterName: String?
+        /// Tags assigned to the source action.
+        public let tags: [String: String]?
+        /// The maximum time, in seconds, that the script can run on each source server.
+        public let timeoutSeconds: Int?
+
+        @inlinable
+        public init(arn: String? = nil, description: String? = nil, name: String? = nil, operatingSystem: String? = nil, remoteSourceActionID: String? = nil, ssmParameterName: String? = nil, tags: [String: String]? = nil, timeoutSeconds: Int? = nil) {
+            self.arn = arn
+            self.description = description
+            self.name = name
+            self.operatingSystem = operatingSystem
+            self.remoteSourceActionID = remoteSourceActionID
+            self.ssmParameterName = ssmParameterName
+            self.tags = tags
+            self.timeoutSeconds = timeoutSeconds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case description = "description"
+            case name = "name"
+            case operatingSystem = "operatingSystem"
+            case remoteSourceActionID = "remoteSourceActionID"
+            case ssmParameterName = "ssmParameterName"
+            case tags = "tags"
+            case timeoutSeconds = "timeoutSeconds"
+        }
+    }
+
+    public struct RemoteSourceActionInvocation: AWSDecodableShape {
+        /// The timestamp when the command finished.
+        public let endedAt: Date?
+        /// The ARN of the source action.
+        public let remoteSourceActionArn: String?
+        /// The ARN of the source server.
+        public let sourceServerArn: String?
+        /// The ID of the AWS Systems Manager command that runs the source action on the connector.
+        public let ssmCommandInvocationID: String?
+        /// The timestamp when the command started running.
+        public let startedAt: Date?
+        /// The current status of the invocation.
+        public let status: RemoteSourceActionInvocationStatus?
+
+        @inlinable
+        public init(endedAt: Date? = nil, remoteSourceActionArn: String? = nil, sourceServerArn: String? = nil, ssmCommandInvocationID: String? = nil, startedAt: Date? = nil, status: RemoteSourceActionInvocationStatus? = nil) {
+            self.endedAt = endedAt
+            self.remoteSourceActionArn = remoteSourceActionArn
+            self.sourceServerArn = sourceServerArn
+            self.ssmCommandInvocationID = ssmCommandInvocationID
+            self.startedAt = startedAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endedAt = "endedAt"
+            case remoteSourceActionArn = "remoteSourceActionArn"
+            case sourceServerArn = "sourceServerArn"
+            case ssmCommandInvocationID = "ssmCommandInvocationID"
+            case startedAt = "startedAt"
+            case status = "status"
+        }
+    }
+
+    public struct RemoteSourceActionInvocationResult: AWSDecodableShape {
+        /// The ID of the account that owns the connector that ran the source action.
+        public let connectorOwnerAccountID: String?
+        /// The timestamp when the command finished.
+        public let endedAt: Date?
+        /// The unique identifier of the source action.
+        public let remoteSourceActionID: String?
+        /// The timestamp when the command started running.
+        public let startedAt: Date?
+        /// The status of the latest invocation.
+        public let status: RemoteSourceActionInvocationStatus?
+
+        @inlinable
+        public init(connectorOwnerAccountID: String? = nil, endedAt: Date? = nil, remoteSourceActionID: String? = nil, startedAt: Date? = nil, status: RemoteSourceActionInvocationStatus? = nil) {
+            self.connectorOwnerAccountID = connectorOwnerAccountID
+            self.endedAt = endedAt
+            self.remoteSourceActionID = remoteSourceActionID
+            self.startedAt = startedAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectorOwnerAccountID = "connectorOwnerAccountID"
+            case endedAt = "endedAt"
+            case remoteSourceActionID = "remoteSourceActionID"
+            case startedAt = "startedAt"
+            case status = "status"
+        }
+    }
+
+    public struct RemoteSourceActionJob: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the job.
+        public let arn: String?
+        /// The ARN of the connector that runs the job.
+        public let connectorArn: String?
+        /// The timestamp when the job completed or failed.
+        public let endedAt: Date?
+        /// The ARNs of the source actions that the job runs.
+        public let remoteSourceActionArns: [String]?
+        /// The unique identifier of the job.
+        public let remoteSourceActionJobID: String?
+        /// The ARNs of the source servers that the job runs on.
+        public let sourceServerArns: [String]?
+        /// The timestamp when the job started running.
+        public let startedAt: Date?
+        /// The current status of the job.
+        public let status: RemoteSourceActionJobStatus?
+        /// The reason the job failed.
+        public let statusReason: String?
+        /// Tags assigned to the job.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(arn: String? = nil, connectorArn: String? = nil, endedAt: Date? = nil, remoteSourceActionArns: [String]? = nil, remoteSourceActionJobID: String? = nil, sourceServerArns: [String]? = nil, startedAt: Date? = nil, status: RemoteSourceActionJobStatus? = nil, statusReason: String? = nil, tags: [String: String]? = nil) {
+            self.arn = arn
+            self.connectorArn = connectorArn
+            self.endedAt = endedAt
+            self.remoteSourceActionArns = remoteSourceActionArns
+            self.remoteSourceActionJobID = remoteSourceActionJobID
+            self.sourceServerArns = sourceServerArns
+            self.startedAt = startedAt
+            self.status = status
+            self.statusReason = statusReason
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case connectorArn = "connectorArn"
+            case endedAt = "endedAt"
+            case remoteSourceActionArns = "remoteSourceActionArns"
+            case remoteSourceActionJobID = "remoteSourceActionJobID"
+            case sourceServerArns = "sourceServerArns"
+            case startedAt = "startedAt"
+            case status = "status"
+            case statusReason = "statusReason"
+            case tags = "tags"
+        }
+    }
+
     public struct RemoveSourceServerActionRequest: AWSEncodableShape {
         /// Source server post migration account ID.
         public let accountID: String?
@@ -6457,6 +7563,8 @@ extension Mgn {
         public let internetProtocol: InternetProtocol?
         /// Replication Configuration name.
         public let name: String?
+        /// Indicates the location of replication snapshots when the staging area subnet is on an AWS Outpost. OUTPOST keeps replication snapshots on the Outpost, and REGION stores them in the AWS Region.
+        public let outpostSnapshotLocation: OutpostSnapshotLocation?
         /// Replication Configuration replicated disks.
         public let replicatedDisks: [ReplicationConfigurationReplicatedDisk]?
         /// Replication Configuration Replication Server instance type.
@@ -6479,7 +7587,7 @@ extension Mgn {
         public let useFipsEndpoint: Bool?
 
         @inlinable
-        public init(associateDefaultSecurityGroup: Bool? = nil, bandwidthThrottling: Int64? = nil, createPublicIP: Bool? = nil, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting? = nil, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType? = nil, ebsEncryption: ReplicationConfigurationEbsEncryption? = nil, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, name: String? = nil, replicatedDisks: [ReplicationConfigurationReplicatedDisk]? = nil, replicationServerInstanceType: String? = nil, replicationServersSecurityGroupsIDs: [String]? = nil, sourceServerID: String? = nil, stagingAreaSubnetId: String? = nil, stagingAreaTags: [String: String]? = nil, storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, useDedicatedReplicationServer: Bool? = nil, useFipsEndpoint: Bool? = nil) {
+        public init(associateDefaultSecurityGroup: Bool? = nil, bandwidthThrottling: Int64? = nil, createPublicIP: Bool? = nil, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting? = nil, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType? = nil, ebsEncryption: ReplicationConfigurationEbsEncryption? = nil, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, name: String? = nil, outpostSnapshotLocation: OutpostSnapshotLocation? = nil, replicatedDisks: [ReplicationConfigurationReplicatedDisk]? = nil, replicationServerInstanceType: String? = nil, replicationServersSecurityGroupsIDs: [String]? = nil, sourceServerID: String? = nil, stagingAreaSubnetId: String? = nil, stagingAreaTags: [String: String]? = nil, storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, useDedicatedReplicationServer: Bool? = nil, useFipsEndpoint: Bool? = nil) {
             self.associateDefaultSecurityGroup = associateDefaultSecurityGroup
             self.bandwidthThrottling = bandwidthThrottling
             self.createPublicIP = createPublicIP
@@ -6489,6 +7597,7 @@ extension Mgn {
             self.ebsEncryptionKeyArn = ebsEncryptionKeyArn
             self.internetProtocol = internetProtocol
             self.name = name
+            self.outpostSnapshotLocation = outpostSnapshotLocation
             self.replicatedDisks = replicatedDisks
             self.replicationServerInstanceType = replicationServerInstanceType
             self.replicationServersSecurityGroupsIDs = replicationServersSecurityGroupsIDs
@@ -6511,6 +7620,7 @@ extension Mgn {
             case ebsEncryptionKeyArn = "ebsEncryptionKeyArn"
             case internetProtocol = "internetProtocol"
             case name = "name"
+            case outpostSnapshotLocation = "outpostSnapshotLocation"
             case replicatedDisks = "replicatedDisks"
             case replicationServerInstanceType = "replicationServerInstanceType"
             case replicationServersSecurityGroupsIDs = "replicationServersSecurityGroupsIDs"
@@ -6579,6 +7689,8 @@ extension Mgn {
         public let ebsEncryptionKeyArn: String?
         /// Replication Configuration template internet protocol.
         public let internetProtocol: InternetProtocol?
+        /// Indicates the location of replication snapshots in the Replication Configuration template when the staging area subnet is on an AWS Outpost. OUTPOST keeps replication snapshots on the Outpost, and REGION stores them in the AWS Region.
+        public let outpostSnapshotLocation: OutpostSnapshotLocation?
         /// Replication Configuration template ID.
         public let replicationConfigurationTemplateID: String
         /// Replication Configuration template server instance type.
@@ -6601,7 +7713,7 @@ extension Mgn {
         public let useFipsEndpoint: Bool?
 
         @inlinable
-        public init(arn: String? = nil, associateDefaultSecurityGroup: Bool? = nil, bandwidthThrottling: Int64? = nil, createPublicIP: Bool? = nil, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting? = nil, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType? = nil, ebsEncryption: ReplicationConfigurationEbsEncryption? = nil, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, replicationConfigurationTemplateID: String, replicationServerInstanceType: String? = nil, replicationServersSecurityGroupsIDs: [String]? = nil, stagingAreaSubnetId: String? = nil, stagingAreaTags: [String: String]? = nil, storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, tags: [String: String]? = nil, useDedicatedReplicationServer: Bool? = nil, useFipsEndpoint: Bool? = nil) {
+        public init(arn: String? = nil, associateDefaultSecurityGroup: Bool? = nil, bandwidthThrottling: Int64? = nil, createPublicIP: Bool? = nil, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting? = nil, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType? = nil, ebsEncryption: ReplicationConfigurationEbsEncryption? = nil, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, outpostSnapshotLocation: OutpostSnapshotLocation? = nil, replicationConfigurationTemplateID: String, replicationServerInstanceType: String? = nil, replicationServersSecurityGroupsIDs: [String]? = nil, stagingAreaSubnetId: String? = nil, stagingAreaTags: [String: String]? = nil, storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, tags: [String: String]? = nil, useDedicatedReplicationServer: Bool? = nil, useFipsEndpoint: Bool? = nil) {
             self.arn = arn
             self.associateDefaultSecurityGroup = associateDefaultSecurityGroup
             self.bandwidthThrottling = bandwidthThrottling
@@ -6611,6 +7723,7 @@ extension Mgn {
             self.ebsEncryption = ebsEncryption
             self.ebsEncryptionKeyArn = ebsEncryptionKeyArn
             self.internetProtocol = internetProtocol
+            self.outpostSnapshotLocation = outpostSnapshotLocation
             self.replicationConfigurationTemplateID = replicationConfigurationTemplateID
             self.replicationServerInstanceType = replicationServerInstanceType
             self.replicationServersSecurityGroupsIDs = replicationServersSecurityGroupsIDs
@@ -6633,6 +7746,7 @@ extension Mgn {
             case ebsEncryption = "ebsEncryption"
             case ebsEncryptionKeyArn = "ebsEncryptionKeyArn"
             case internetProtocol = "internetProtocol"
+            case outpostSnapshotLocation = "outpostSnapshotLocation"
             case replicationConfigurationTemplateID = "replicationConfigurationTemplateID"
             case replicationServerInstanceType = "replicationServerInstanceType"
             case replicationServersSecurityGroupsIDs = "replicationServersSecurityGroupsIDs"
@@ -6773,6 +7887,173 @@ extension Mgn {
             case s3Bucket = "s3Bucket"
             case s3BucketOwner = "s3BucketOwner"
             case s3Key = "s3Key"
+        }
+    }
+
+    public struct SecurityGroupAssociations: AWSEncodableShape & AWSDecodableShape {
+        /// The CIDR ranges associated with the security group. A provided list replaces the stored list; an empty list clears it, and omitting the field leaves it unchanged.
+        public let cidrs: [String]?
+        /// The user-provided identifiers of the source machines associated with the security group.
+        public let userProvidedIDs: [String]?
+        /// The UUIDs of the source machines associated with the security group.
+        public let vmUUIDs: [String]?
+
+        @inlinable
+        public init(cidrs: [String]? = nil, userProvidedIDs: [String]? = nil, vmUUIDs: [String]? = nil) {
+            self.cidrs = cidrs
+            self.userProvidedIDs = userProvidedIDs
+            self.vmUUIDs = vmUUIDs
+        }
+
+        public func validate(name: String) throws {
+            try self.cidrs?.forEach {
+                try validate($0, name: "cidrs[]", parent: name, pattern: "^([0-9]{1,3}\\.){3}[0-9]{1,3}/[0-9]{1,2}$")
+            }
+            try self.validate(self.cidrs, name: "cidrs", parent: name, max: 10)
+            try self.userProvidedIDs?.forEach {
+                try validate($0, name: "userProvidedIDs[]", parent: name, max: 256)
+                try validate($0, name: "userProvidedIDs[]", parent: name, min: 1)
+                try validate($0, name: "userProvidedIDs[]", parent: name, pattern: "^[^\\s\\x00]( *[^\\s\\x00])*$")
+            }
+            try self.validate(self.userProvidedIDs, name: "userProvidedIDs", parent: name, max: 100)
+            try self.vmUUIDs?.forEach {
+                try validate($0, name: "vmUUIDs[]", parent: name, max: 256)
+                try validate($0, name: "vmUUIDs[]", parent: name, min: 1)
+                try validate($0, name: "vmUUIDs[]", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            }
+            try self.validate(self.vmUUIDs, name: "vmUUIDs", parent: name, max: 100)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cidrs = "cidrs"
+            case userProvidedIDs = "userProvidedIDs"
+            case vmUUIDs = "vmUUIDs"
+        }
+    }
+
+    public struct SecurityGroupConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The CIDR ranges and machine identifiers that associate source machines with the security group. Each list provided replaces the stored list rather than merging into it.
+        public let associations: SecurityGroupAssociations?
+
+        @inlinable
+        public init(associations: SecurityGroupAssociations? = nil) {
+            self.associations = associations
+        }
+
+        public func validate(name: String) throws {
+            try self.associations?.validate(name: "\(name).associations")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associations = "associations"
+        }
+    }
+
+    public struct SecurityGroupRuleConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Whether automatic conversion of CIDR-based sources and destinations to security group references applies to this rule.
+        public let enableReferencing: Bool?
+
+        @inlinable
+        public init(enableReferencing: Bool? = nil) {
+            self.enableReferencing = enableReferencing
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enableReferencing = "enableReferencing"
+        }
+    }
+
+    public struct SegmentCreateOperation: AWSEncodableShape {
+        /// A description of the new segment.
+        public let description: String?
+        /// The name of the new segment.
+        public let name: String
+        /// Scope tags for the new segment.
+        public let scopeTags: [String: String]?
+        /// The target AWS account for the new segment.
+        public let targetAccount: String?
+
+        @inlinable
+        public init(description: String? = nil, name: String, scopeTags: [String: String]? = nil, targetAccount: String? = nil) {
+            self.description = description
+            self.name = name
+            self.scopeTags = scopeTags
+            self.targetAccount = targetAccount
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 600)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\x00]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\s\\x00]( *[^\\s\\x00])*$")
+            try self.scopeTags?.forEach {
+                try validate($0.key, name: "scopeTags.key", parent: name, max: 128)
+                try validate($0.key, name: "scopeTags.key", parent: name, min: 1)
+                try validate($0.key, name: "scopeTags.key", parent: name, pattern: "^(?!aws:)[a-zA-Z0-9\\s+\\-=._:/@]*$")
+                try validate($0.value, name: "scopeTags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "scopeTags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9\\s+\\-=._:/@]*$")
+            }
+            try self.validate(self.scopeTags, name: "scopeTags", parent: name, max: 40)
+            try self.validate(self.targetAccount, name: "targetAccount", parent: name, max: 12)
+            try self.validate(self.targetAccount, name: "targetAccount", parent: name, min: 12)
+            try self.validate(self.targetAccount, name: "targetAccount", parent: name, pattern: "[0-9]{12,}")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case name = "name"
+            case scopeTags = "scopeTags"
+            case targetAccount = "targetAccount"
+        }
+    }
+
+    public struct SegmentDeleteOperation: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct SegmentUpdateOperation: AWSEncodableShape {
+        /// The updated description for the segment.
+        public let description: String?
+        /// The updated name for the segment.
+        public let name: String?
+        /// The updated scope tags for the segment.
+        public let scopeTags: [String: String]?
+        /// The updated target AWS account for the segment.
+        public let targetAccount: String?
+
+        @inlinable
+        public init(description: String? = nil, name: String? = nil, scopeTags: [String: String]? = nil, targetAccount: String? = nil) {
+            self.description = description
+            self.name = name
+            self.scopeTags = scopeTags
+            self.targetAccount = targetAccount
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 600)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\x00]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\s\\x00]( *[^\\s\\x00])*$")
+            try self.scopeTags?.forEach {
+                try validate($0.key, name: "scopeTags.key", parent: name, max: 128)
+                try validate($0.key, name: "scopeTags.key", parent: name, min: 1)
+                try validate($0.key, name: "scopeTags.key", parent: name, pattern: "^(?!aws:)[a-zA-Z0-9\\s+\\-=._:/@]*$")
+                try validate($0.value, name: "scopeTags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "scopeTags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9\\s+\\-=._:/@]*$")
+            }
+            try self.validate(self.scopeTags, name: "scopeTags", parent: name, max: 40)
+            try self.validate(self.targetAccount, name: "targetAccount", parent: name, max: 12)
+            try self.validate(self.targetAccount, name: "targetAccount", parent: name, min: 12)
+            try self.validate(self.targetAccount, name: "targetAccount", parent: name, pattern: "[0-9]{12,}")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case name = "name"
+            case scopeTags = "scopeTags"
+            case targetAccount = "targetAccount"
         }
     }
 
@@ -7077,6 +8358,45 @@ extension Mgn {
         private enum CodingKeys: String, CodingKey {
             case connectorArn = "connectorArn"
             case credentialsSecretArn = "credentialsSecretArn"
+        }
+    }
+
+    public struct SourceServerVolumeConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether the volume is deleted when the launched instance terminates.
+        public let deleteOnTermination: DeleteOnTermination?
+        /// Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.
+        public let iops: Int64?
+        /// Throughput in MiB/s, for gp3 and gp3a volumes only.
+        public let throughput: Int64?
+        /// Provisioned rate for volume initialization, in MiB/s.
+        public let volumeInitializationRate: Int64?
+        /// EBS volume type.
+        public let volumeType: VolumeType?
+
+        @inlinable
+        public init(deleteOnTermination: DeleteOnTermination? = nil, iops: Int64? = nil, throughput: Int64? = nil, volumeInitializationRate: Int64? = nil, volumeType: VolumeType? = nil) {
+            self.deleteOnTermination = deleteOnTermination
+            self.iops = iops
+            self.throughput = throughput
+            self.volumeInitializationRate = volumeInitializationRate
+            self.volumeType = volumeType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.iops, name: "iops", parent: name, max: 80000)
+            try self.validate(self.iops, name: "iops", parent: name, min: 100)
+            try self.validate(self.throughput, name: "throughput", parent: name, max: 2000)
+            try self.validate(self.throughput, name: "throughput", parent: name, min: 125)
+            try self.validate(self.volumeInitializationRate, name: "volumeInitializationRate", parent: name, max: 300)
+            try self.validate(self.volumeInitializationRate, name: "volumeInitializationRate", parent: name, min: 100)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deleteOnTermination = "deleteOnTermination"
+            case iops = "iops"
+            case throughput = "throughput"
+            case volumeInitializationRate = "volumeInitializationRate"
+            case volumeType = "volumeType"
         }
     }
 
@@ -7574,39 +8894,53 @@ extension Mgn {
 
     public struct StartNetworkMigrationMappingUpdateConstruct: AWSEncodableShape {
         /// The ID of the construct to update.
-        public let constructID: String
+        public let constructID: String?
+        /// The logical identifier for a construct created by a create operation; other operations identify the construct by constructID. Other entries in the same request can reference the new construct as {"Ref": "&lt;constructLogicalID&gt;"}.
+        public let constructLogicalID: String?
         /// The type of the construct.
         public let constructType: String
         /// The operation to perform on the construct.
         public let operation: OperationUnion?
         /// The ID of the segment containing the construct.
-        public let segmentID: String
+        public let segmentID: String?
+        /// The identifier of a segment created in the same request that this construct belongs to. Use it instead of segmentID for a new segment.
+        public let segmentLogicalID: String?
 
         @inlinable
-        public init(constructID: String, constructType: String, operation: OperationUnion? = nil, segmentID: String) {
+        public init(constructID: String? = nil, constructLogicalID: String? = nil, constructType: String, operation: OperationUnion? = nil, segmentID: String? = nil, segmentLogicalID: String? = nil) {
             self.constructID = constructID
+            self.constructLogicalID = constructLogicalID
             self.constructType = constructType
             self.operation = operation
             self.segmentID = segmentID
+            self.segmentLogicalID = segmentLogicalID
         }
 
         public func validate(name: String) throws {
             try self.validate(self.constructID, name: "constructID", parent: name, max: 36)
             try self.validate(self.constructID, name: "constructID", parent: name, min: 36)
             try self.validate(self.constructID, name: "constructID", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
-            try self.validate(self.constructType, name: "constructType", parent: name, max: 24)
-            try self.validate(self.constructType, name: "constructType", parent: name, pattern: "^AWS::([A-Z\\d]){2,10}::[a-zA-Z\\d]{2,30}$")
+            try self.validate(self.constructLogicalID, name: "constructLogicalID", parent: name, max: 255)
+            try self.validate(self.constructLogicalID, name: "constructLogicalID", parent: name, min: 1)
+            try self.validate(self.constructLogicalID, name: "constructLogicalID", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9]*$")
+            try self.validate(self.constructType, name: "constructType", parent: name, max: 64)
+            try self.validate(self.constructType, name: "constructType", parent: name, pattern: "^AWS::([A-Z\\d]){2,10}::[a-zA-Z\\d]{2,47}$")
             try self.operation?.validate(name: "\(name).operation")
             try self.validate(self.segmentID, name: "segmentID", parent: name, max: 36)
             try self.validate(self.segmentID, name: "segmentID", parent: name, min: 36)
             try self.validate(self.segmentID, name: "segmentID", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.segmentLogicalID, name: "segmentLogicalID", parent: name, max: 255)
+            try self.validate(self.segmentLogicalID, name: "segmentLogicalID", parent: name, min: 1)
+            try self.validate(self.segmentLogicalID, name: "segmentLogicalID", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9-]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case constructID = "constructID"
+            case constructLogicalID = "constructLogicalID"
             case constructType = "constructType"
             case operation = "operation"
             case segmentID = "segmentID"
+            case segmentLogicalID = "segmentLogicalID"
         }
     }
 
@@ -7668,21 +9002,28 @@ extension Mgn {
     }
 
     public struct StartNetworkMigrationMappingUpdateSegment: AWSEncodableShape {
+        /// The operation to perform on the segment.
+        public let operation: SegmentOperation?
         /// The updated scope tags for the segment.
         public let scopeTags: [String: String]?
         /// The ID of the segment to update.
-        public let segmentID: String
+        public let segmentID: String?
+        /// An identifier that you choose for a segment created by this request. You can use it in other constructs in the same request to refer to the new segment.
+        public let segmentLogicalID: String?
         /// The updated target AWS account for the segment.
         public let targetAccount: String?
 
         @inlinable
-        public init(scopeTags: [String: String]? = nil, segmentID: String, targetAccount: String? = nil) {
+        public init(operation: SegmentOperation? = nil, scopeTags: [String: String]? = nil, segmentID: String? = nil, segmentLogicalID: String? = nil, targetAccount: String? = nil) {
+            self.operation = operation
             self.scopeTags = scopeTags
             self.segmentID = segmentID
+            self.segmentLogicalID = segmentLogicalID
             self.targetAccount = targetAccount
         }
 
         public func validate(name: String) throws {
+            try self.operation?.validate(name: "\(name).operation")
             try self.scopeTags?.forEach {
                 try validate($0.key, name: "scopeTags.key", parent: name, max: 128)
                 try validate($0.key, name: "scopeTags.key", parent: name, min: 1)
@@ -7694,15 +9035,96 @@ extension Mgn {
             try self.validate(self.segmentID, name: "segmentID", parent: name, max: 36)
             try self.validate(self.segmentID, name: "segmentID", parent: name, min: 36)
             try self.validate(self.segmentID, name: "segmentID", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.segmentLogicalID, name: "segmentLogicalID", parent: name, max: 64)
+            try self.validate(self.segmentLogicalID, name: "segmentLogicalID", parent: name, pattern: "^nmd[a-zA-Z0-9]+$")
             try self.validate(self.targetAccount, name: "targetAccount", parent: name, max: 12)
             try self.validate(self.targetAccount, name: "targetAccount", parent: name, min: 12)
             try self.validate(self.targetAccount, name: "targetAccount", parent: name, pattern: "[0-9]{12,}")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case operation = "operation"
             case scopeTags = "scopeTags"
             case segmentID = "segmentID"
+            case segmentLogicalID = "segmentLogicalID"
             case targetAccount = "targetAccount"
+        }
+    }
+
+    public struct StartRemoteSourceActionJobRequest: AWSEncodableShape {
+        /// Account ID.
+        public let accountID: String?
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        public let clientToken: String?
+        /// The ARN of the connector that runs the source actions.
+        public let connectorArn: String
+        /// The ARNs of the source actions to run.
+        public let remoteSourceActionArns: [String]
+        /// The ARNs of the source servers to run the source actions on.
+        public let sourceServerArns: [String]
+        /// Tags to assign to the job.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(accountID: String? = nil, clientToken: String? = StartRemoteSourceActionJobRequest.idempotencyToken(), connectorArn: String, remoteSourceActionArns: [String], sourceServerArns: [String], tags: [String: String]? = nil) {
+            self.accountID = accountID
+            self.clientToken = clientToken
+            self.connectorArn = connectorArn
+            self.remoteSourceActionArns = remoteSourceActionArns
+            self.sourceServerArns = sourceServerArns
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.connectorArn, name: "connectorArn", parent: name, max: 100)
+            try self.validate(self.connectorArn, name: "connectorArn", parent: name, min: 27)
+            try self.validate(self.connectorArn, name: "connectorArn", parent: name, pattern: "^arn:[\\w-]+:mgn:([a-z]{2}-(gov-)?[a-z]+-\\d{1})?:(\\d{12})?:connector\\/(connector-[0-9a-zA-Z]{17})$")
+            try self.remoteSourceActionArns.forEach {
+                try validate($0, name: "remoteSourceActionArns[]", parent: name, max: 100)
+                try validate($0, name: "remoteSourceActionArns[]", parent: name, min: 20)
+                try validate($0, name: "remoteSourceActionArns[]", parent: name, pattern: "^arn:[\\w-]+:mgn:([a-z]{2}-(gov-)?[a-z]+-\\d{1})?:(\\d{12})?:remote-source-action\\/(rsa-[0-9a-zA-Z]{17})$")
+            }
+            try self.validate(self.remoteSourceActionArns, name: "remoteSourceActionArns", parent: name, max: 1)
+            try self.validate(self.remoteSourceActionArns, name: "remoteSourceActionArns", parent: name, min: 1)
+            try self.sourceServerArns.forEach {
+                try validate($0, name: "sourceServerArns[]", parent: name, max: 100)
+                try validate($0, name: "sourceServerArns[]", parent: name, min: 20)
+                try validate($0, name: "sourceServerArns[]", parent: name, pattern: "^arn:[\\w-]+:mgn:([a-z]{2}-(gov-)?[a-z]+-\\d{1})?:(\\d{12})?:source-server\\/(s-[0-9a-zA-Z]{17})$")
+            }
+            try self.validate(self.sourceServerArns, name: "sourceServerArns", parent: name, max: 100)
+            try self.validate(self.sourceServerArns, name: "sourceServerArns", parent: name, min: 1)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case clientToken = "clientToken"
+            case connectorArn = "connectorArn"
+            case remoteSourceActionArns = "remoteSourceActionArns"
+            case sourceServerArns = "sourceServerArns"
+            case tags = "tags"
+        }
+    }
+
+    public struct StartRemoteSourceActionJobResponse: AWSDecodableShape {
+        /// The job that was started.
+        public let remoteSourceActionJob: RemoteSourceActionJob?
+
+        @inlinable
+        public init(remoteSourceActionJob: RemoteSourceActionJob? = nil) {
+            self.remoteSourceActionJob = remoteSourceActionJob
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case remoteSourceActionJob = "remoteSourceActionJob"
         }
     }
 
@@ -8340,6 +9762,74 @@ extension Mgn {
         }
     }
 
+    public struct UpdateLaunchConfigurationDefaultsRequest: AWSEncodableShape {
+        /// Request to update the launch configuration defaults by Account ID.
+        public let accountID: String?
+        /// Volume configuration for disks larger than smallVolumeMaxSize. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, {}, clears all of them.
+        public let largeVolumeConfiguration: SourceServerVolumeConfiguration?
+        /// Volume configuration for disks up to smallVolumeMaxSize. If you omit it, the current one is kept. If you send it, it replaces the current one: fields you omit are cleared, and an empty configuration, {}, clears all of them.
+        public let smallVolumeConfiguration: SourceServerVolumeConfiguration?
+        /// Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. 0 means every disk uses the large one. If you omit it, the current value is kept.
+        public let smallVolumeMaxSize: Int64?
+        /// Request to update the launch configuration defaults by Source Server ID.
+        public let sourceServerID: String
+
+        @inlinable
+        public init(accountID: String? = nil, largeVolumeConfiguration: SourceServerVolumeConfiguration? = nil, smallVolumeConfiguration: SourceServerVolumeConfiguration? = nil, smallVolumeMaxSize: Int64? = nil, sourceServerID: String) {
+            self.accountID = accountID
+            self.largeVolumeConfiguration = largeVolumeConfiguration
+            self.smallVolumeConfiguration = smallVolumeConfiguration
+            self.smallVolumeMaxSize = smallVolumeMaxSize
+            self.sourceServerID = sourceServerID
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.largeVolumeConfiguration?.validate(name: "\(name).largeVolumeConfiguration")
+            try self.smallVolumeConfiguration?.validate(name: "\(name).smallVolumeConfiguration")
+            try self.validate(self.smallVolumeMaxSize, name: "smallVolumeMaxSize", parent: name, min: 0)
+            try self.validate(self.sourceServerID, name: "sourceServerID", parent: name, max: 19)
+            try self.validate(self.sourceServerID, name: "sourceServerID", parent: name, min: 19)
+            try self.validate(self.sourceServerID, name: "sourceServerID", parent: name, pattern: "^s-[0-9a-zA-Z]{17}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case largeVolumeConfiguration = "largeVolumeConfiguration"
+            case smallVolumeConfiguration = "smallVolumeConfiguration"
+            case smallVolumeMaxSize = "smallVolumeMaxSize"
+            case sourceServerID = "sourceServerID"
+        }
+    }
+
+    public struct UpdateLaunchConfigurationDefaultsResponse: AWSDecodableShape {
+        /// Volume configuration for disks larger than smallVolumeMaxSize. Omitted when none of its fields is set.
+        public let largeVolumeConfiguration: SourceServerVolumeConfiguration?
+        /// Volume configuration for disks up to smallVolumeMaxSize. Omitted when none of its fields is set.
+        public let smallVolumeConfiguration: SourceServerVolumeConfiguration?
+        /// Disks up to this size, in GiB, use the small volume configuration, and larger disks use the large one. 0 means every disk uses the large one.
+        public let smallVolumeMaxSize: Int64?
+        /// Source Server ID of the launch configuration defaults.
+        public let sourceServerID: String?
+
+        @inlinable
+        public init(largeVolumeConfiguration: SourceServerVolumeConfiguration? = nil, smallVolumeConfiguration: SourceServerVolumeConfiguration? = nil, smallVolumeMaxSize: Int64? = nil, sourceServerID: String? = nil) {
+            self.largeVolumeConfiguration = largeVolumeConfiguration
+            self.smallVolumeConfiguration = smallVolumeConfiguration
+            self.smallVolumeMaxSize = smallVolumeMaxSize
+            self.sourceServerID = sourceServerID
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case largeVolumeConfiguration = "largeVolumeConfiguration"
+            case smallVolumeConfiguration = "smallVolumeConfiguration"
+            case smallVolumeMaxSize = "smallVolumeMaxSize"
+            case sourceServerID = "sourceServerID"
+        }
+    }
+
     public struct UpdateLaunchConfigurationRequest: AWSEncodableShape {
         /// Update Launch configuration Account ID.
         public let accountID: String?
@@ -8355,6 +9845,8 @@ extension Mgn {
         public let launchDisposition: LaunchDisposition?
         /// Update Launch configuration licensing request.
         public let licensing: Licensing?
+        /// Launch configuration map auto tagging key.
+        public let mapAutoTaggingKey: String?
         /// Launch configuration map auto tagging MPE ID.
         public let mapAutoTaggingMpeID: String?
         /// Update Launch configuration name request.
@@ -8366,7 +9858,7 @@ extension Mgn {
         public let targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod?
 
         @inlinable
-        public init(accountID: String? = nil, bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, enableMapAutoTagging: Bool? = nil, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingMpeID: String? = nil, name: String? = nil, postLaunchActions: PostLaunchActions? = nil, sourceServerID: String, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
+        public init(accountID: String? = nil, bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, enableMapAutoTagging: Bool? = nil, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingKey: String? = nil, mapAutoTaggingMpeID: String? = nil, name: String? = nil, postLaunchActions: PostLaunchActions? = nil, sourceServerID: String, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
             self.accountID = accountID
             self.bootMode = bootMode
             self.copyPrivateIp = copyPrivateIp
@@ -8374,6 +9866,7 @@ extension Mgn {
             self.enableMapAutoTagging = enableMapAutoTagging
             self.launchDisposition = launchDisposition
             self.licensing = licensing
+            self.mapAutoTaggingKey = mapAutoTaggingKey
             self.mapAutoTaggingMpeID = mapAutoTaggingMpeID
             self.name = name
             self.postLaunchActions = postLaunchActions
@@ -8385,6 +9878,7 @@ extension Mgn {
             try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
             try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
             try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.validate(self.mapAutoTaggingKey, name: "mapAutoTaggingKey", parent: name, max: 256)
             try self.validate(self.mapAutoTaggingMpeID, name: "mapAutoTaggingMpeID", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, max: 128)
             try self.postLaunchActions?.validate(name: "\(name).postLaunchActions")
@@ -8401,6 +9895,7 @@ extension Mgn {
             case enableMapAutoTagging = "enableMapAutoTagging"
             case launchDisposition = "launchDisposition"
             case licensing = "licensing"
+            case mapAutoTaggingKey = "mapAutoTaggingKey"
             case mapAutoTaggingMpeID = "mapAutoTaggingMpeID"
             case name = "name"
             case postLaunchActions = "postLaunchActions"
@@ -8429,6 +9924,8 @@ extension Mgn {
         /// Launch disposition.
         public let launchDisposition: LaunchDisposition?
         public let licensing: Licensing?
+        /// Launch configuration template map auto tagging key.
+        public let mapAutoTaggingKey: String?
         /// Launch configuration template map auto tagging MPE ID.
         public let mapAutoTaggingMpeID: String?
         /// Parameters encryption key.
@@ -8443,7 +9940,7 @@ extension Mgn {
         public let targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod?
 
         @inlinable
-        public init(associatePublicIpAddress: Bool? = nil, bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, enableMapAutoTagging: Bool? = nil, enableParametersEncryption: Bool? = nil, largeVolumeConf: LaunchTemplateDiskConf? = nil, launchConfigurationTemplateID: String, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingMpeID: String? = nil, parametersEncryptionKey: String? = nil, postLaunchActions: PostLaunchActions? = nil, smallVolumeConf: LaunchTemplateDiskConf? = nil, smallVolumeMaxSize: Int64? = nil, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
+        public init(associatePublicIpAddress: Bool? = nil, bootMode: BootMode? = nil, copyPrivateIp: Bool? = nil, copyTags: Bool? = nil, enableMapAutoTagging: Bool? = nil, enableParametersEncryption: Bool? = nil, largeVolumeConf: LaunchTemplateDiskConf? = nil, launchConfigurationTemplateID: String, launchDisposition: LaunchDisposition? = nil, licensing: Licensing? = nil, mapAutoTaggingKey: String? = nil, mapAutoTaggingMpeID: String? = nil, parametersEncryptionKey: String? = nil, postLaunchActions: PostLaunchActions? = nil, smallVolumeConf: LaunchTemplateDiskConf? = nil, smallVolumeMaxSize: Int64? = nil, targetInstanceTypeRightSizingMethod: TargetInstanceTypeRightSizingMethod? = nil) {
             self.associatePublicIpAddress = associatePublicIpAddress
             self.bootMode = bootMode
             self.copyPrivateIp = copyPrivateIp
@@ -8454,6 +9951,7 @@ extension Mgn {
             self.launchConfigurationTemplateID = launchConfigurationTemplateID
             self.launchDisposition = launchDisposition
             self.licensing = licensing
+            self.mapAutoTaggingKey = mapAutoTaggingKey
             self.mapAutoTaggingMpeID = mapAutoTaggingMpeID
             self.parametersEncryptionKey = parametersEncryptionKey
             self.postLaunchActions = postLaunchActions
@@ -8467,6 +9965,7 @@ extension Mgn {
             try self.validate(self.launchConfigurationTemplateID, name: "launchConfigurationTemplateID", parent: name, max: 21)
             try self.validate(self.launchConfigurationTemplateID, name: "launchConfigurationTemplateID", parent: name, min: 21)
             try self.validate(self.launchConfigurationTemplateID, name: "launchConfigurationTemplateID", parent: name, pattern: "^lct-[0-9a-zA-Z]{17}$")
+            try self.validate(self.mapAutoTaggingKey, name: "mapAutoTaggingKey", parent: name, max: 256)
             try self.validate(self.mapAutoTaggingMpeID, name: "mapAutoTaggingMpeID", parent: name, max: 256)
             try self.validate(self.parametersEncryptionKey, name: "parametersEncryptionKey", parent: name, max: 2048)
             try self.validate(self.parametersEncryptionKey, name: "parametersEncryptionKey", parent: name, min: 20)
@@ -8486,6 +9985,7 @@ extension Mgn {
             case launchConfigurationTemplateID = "launchConfigurationTemplateID"
             case launchDisposition = "launchDisposition"
             case licensing = "licensing"
+            case mapAutoTaggingKey = "mapAutoTaggingKey"
             case mapAutoTaggingMpeID = "mapAutoTaggingMpeID"
             case parametersEncryptionKey = "parametersEncryptionKey"
             case postLaunchActions = "postLaunchActions"
@@ -8498,6 +9998,8 @@ extension Mgn {
     public struct UpdateNetworkMigrationDefinitionRequest: AWSEncodableShape {
         /// The updated list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when vpcProvisioningStrategy is set to USE_EXISTING.
         public let cidrMappings: [CidrMapping]?
+        /// The updated type of the network migration definition.
+        public let definitionType: DefinitionType?
         /// The updated description of the network migration definition.
         public let description: String?
         /// The updated name of the network migration definition.
@@ -8518,8 +10020,9 @@ extension Mgn {
         public let vpcProvisioningStrategy: VpcProvisioningStrategy?
 
         @inlinable
-        public init(cidrMappings: [CidrMapping]? = nil, description: String? = nil, name: String? = nil, networkMigrationDefinitionID: String, scopeTags: [String: String]? = nil, sourceConfigurations: [SourceConfiguration]? = nil, targetDeployment: TargetDeployment? = nil, targetNetwork: TargetNetworkUpdate? = nil, targetS3Configuration: TargetS3ConfigurationUpdate? = nil, vpcProvisioningStrategy: VpcProvisioningStrategy? = nil) {
+        public init(cidrMappings: [CidrMapping]? = nil, definitionType: DefinitionType? = nil, description: String? = nil, name: String? = nil, networkMigrationDefinitionID: String, scopeTags: [String: String]? = nil, sourceConfigurations: [SourceConfiguration]? = nil, targetDeployment: TargetDeployment? = nil, targetNetwork: TargetNetworkUpdate? = nil, targetS3Configuration: TargetS3ConfigurationUpdate? = nil, vpcProvisioningStrategy: VpcProvisioningStrategy? = nil) {
             self.cidrMappings = cidrMappings
+            self.definitionType = definitionType
             self.description = description
             self.name = name
             self.networkMigrationDefinitionID = networkMigrationDefinitionID
@@ -8555,13 +10058,14 @@ extension Mgn {
             try self.sourceConfigurations?.forEach {
                 try $0.validate(name: "\(name).sourceConfigurations[]")
             }
-            try self.validate(self.sourceConfigurations, name: "sourceConfigurations", parent: name, max: 2)
+            try self.validate(self.sourceConfigurations, name: "sourceConfigurations", parent: name, max: 3)
             try self.targetNetwork?.validate(name: "\(name).targetNetwork")
             try self.targetS3Configuration?.validate(name: "\(name).targetS3Configuration")
         }
 
         private enum CodingKeys: String, CodingKey {
             case cidrMappings = "cidrMappings"
+            case definitionType = "definitionType"
             case description = "description"
             case name = "name"
             case networkMigrationDefinitionID = "networkMigrationDefinitionID"
@@ -8640,7 +10144,7 @@ extension Mgn {
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\s\\x00]( *[^\\s\\x00])*$")
             try self.properties?.forEach {
-                try validate($0.key, name: "properties.key", parent: name, max: 24)
+                try validate($0.key, name: "properties.key", parent: name, max: 128)
                 try validate($0.value, name: "properties[\"\($0.key)\"]", parent: name, max: 65536)
             }
             try self.validate(self.properties, name: "properties", parent: name, max: 20)
@@ -8650,6 +10154,157 @@ extension Mgn {
             case excluded = "excluded"
             case name = "name"
             case properties = "properties"
+        }
+    }
+
+    public struct UpdateOperationV2: AWSEncodableShape {
+        /// Construct-type-specific behavioral configuration to apply, such as security group associations or security group rule referencing.
+        public let configuration: OperationConfigurationUnion?
+        /// Whether to exclude this construct from the migration.
+        public let excluded: Bool?
+        /// The updated name for the construct.
+        public let name: String?
+        /// The properties to set or overwrite on the construct, using their native value types; omitted keys are unchanged.
+        public let properties: [String: AWSDocument]?
+        /// The property keys to remove from the construct.
+        public let propertiesToDelete: [String]?
+
+        @inlinable
+        public init(configuration: OperationConfigurationUnion? = nil, excluded: Bool? = nil, name: String? = nil, properties: [String: AWSDocument]? = nil, propertiesToDelete: [String]? = nil) {
+            self.configuration = configuration
+            self.excluded = excluded
+            self.name = name
+            self.properties = properties
+            self.propertiesToDelete = propertiesToDelete
+        }
+
+        public func validate(name: String) throws {
+            try self.configuration?.validate(name: "\(name).configuration")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\s\\x00]( *[^\\s\\x00])*$")
+            try self.properties?.forEach {
+                try validate($0.key, name: "properties.key", parent: name, max: 128)
+                try validate($0.key, name: "properties.key", parent: name, min: 1)
+                try validate($0.key, name: "properties.key", parent: name, pattern: "^[A-Za-z][A-Za-z0-9]*$")
+            }
+            try self.validate(self.properties, name: "properties", parent: name, max: 20)
+            try self.validate(self.properties, name: "properties", parent: name, min: 1)
+            try self.propertiesToDelete?.forEach {
+                try validate($0, name: "propertiesToDelete[]", parent: name, max: 128)
+                try validate($0, name: "propertiesToDelete[]", parent: name, min: 1)
+                try validate($0, name: "propertiesToDelete[]", parent: name, pattern: "^[A-Za-z][A-Za-z0-9]*$")
+            }
+            try self.validate(self.propertiesToDelete, name: "propertiesToDelete", parent: name, max: 20)
+            try self.validate(self.propertiesToDelete, name: "propertiesToDelete", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "configuration"
+            case excluded = "excluded"
+            case name = "name"
+            case properties = "properties"
+            case propertiesToDelete = "propertiesToDelete"
+        }
+    }
+
+    public struct UpdateRemoteSourceActionRequest: AWSEncodableShape {
+        /// Account ID.
+        public let accountID: String?
+        /// The updated description of the source action.
+        public let description: String?
+        /// The updated name of the source action.
+        public let name: String?
+        /// The updated operating system of the source servers that the script runs on. Set to linux or windows to run the script only on source servers with that operating system, or all to run it on both.
+        public let operatingSystem: String?
+        /// The unique identifier of the source action to update.
+        public let remoteSourceActionID: String
+        /// AWS Systems Manager Parameter Store parameter name.
+        public let ssmParameterName: String?
+        /// The updated maximum time, in seconds, that the script can run on each source server.
+        public let timeoutSeconds: Int?
+
+        @inlinable
+        public init(accountID: String? = nil, description: String? = nil, name: String? = nil, operatingSystem: String? = nil, remoteSourceActionID: String, ssmParameterName: String? = nil, timeoutSeconds: Int? = nil) {
+            self.accountID = accountID
+            self.description = description
+            self.name = name
+            self.operatingSystem = operatingSystem
+            self.remoteSourceActionID = remoteSourceActionID
+            self.ssmParameterName = ssmParameterName
+            self.timeoutSeconds = timeoutSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountID, name: "accountID", parent: name, max: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, min: 12)
+            try self.validate(self.accountID, name: "accountID", parent: name, pattern: "[0-9]{12,}")
+            try self.validate(self.description, name: "description", parent: name, max: 600)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\x00]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\s\\x00]( *[^\\s\\x00])*$")
+            try self.validate(self.operatingSystem, name: "operatingSystem", parent: name, pattern: "^(linux|windows|all)$")
+            try self.validate(self.remoteSourceActionID, name: "remoteSourceActionID", parent: name, max: 21)
+            try self.validate(self.remoteSourceActionID, name: "remoteSourceActionID", parent: name, min: 21)
+            try self.validate(self.remoteSourceActionID, name: "remoteSourceActionID", parent: name, pattern: "^rsa-[0-9a-zA-Z]{17}$")
+            try self.validate(self.ssmParameterName, name: "ssmParameterName", parent: name, max: 1011)
+            try self.validate(self.ssmParameterName, name: "ssmParameterName", parent: name, min: 1)
+            try self.validate(self.ssmParameterName, name: "ssmParameterName", parent: name, pattern: "^([A-Za-z0-9_\\.-])+$")
+            try self.validate(self.timeoutSeconds, name: "timeoutSeconds", parent: name, max: 5400)
+            try self.validate(self.timeoutSeconds, name: "timeoutSeconds", parent: name, min: 60)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountID = "accountID"
+            case description = "description"
+            case name = "name"
+            case operatingSystem = "operatingSystem"
+            case remoteSourceActionID = "remoteSourceActionID"
+            case ssmParameterName = "ssmParameterName"
+            case timeoutSeconds = "timeoutSeconds"
+        }
+    }
+
+    public struct UpdateRemoteSourceActionResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the source action.
+        public let arn: String?
+        /// A description of the source action.
+        public let description: String?
+        /// The name of the source action.
+        public let name: String?
+        /// The operating system of the source servers that the script runs on. Absent when the script runs on both Linux and Windows.
+        public let operatingSystem: String?
+        /// The unique identifier of the source action.
+        public let remoteSourceActionID: String?
+        /// AWS Systems Manager Parameter Store parameter name.
+        public let ssmParameterName: String?
+        /// Tags assigned to the source action.
+        public let tags: [String: String]?
+        /// The maximum time, in seconds, that the script can run on each source server.
+        public let timeoutSeconds: Int?
+
+        @inlinable
+        public init(arn: String? = nil, description: String? = nil, name: String? = nil, operatingSystem: String? = nil, remoteSourceActionID: String? = nil, ssmParameterName: String? = nil, tags: [String: String]? = nil, timeoutSeconds: Int? = nil) {
+            self.arn = arn
+            self.description = description
+            self.name = name
+            self.operatingSystem = operatingSystem
+            self.remoteSourceActionID = remoteSourceActionID
+            self.ssmParameterName = ssmParameterName
+            self.tags = tags
+            self.timeoutSeconds = timeoutSeconds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case description = "description"
+            case name = "name"
+            case operatingSystem = "operatingSystem"
+            case remoteSourceActionID = "remoteSourceActionID"
+            case ssmParameterName = "ssmParameterName"
+            case tags = "tags"
+            case timeoutSeconds = "timeoutSeconds"
         }
     }
 
@@ -8674,6 +10329,8 @@ extension Mgn {
         public let internetProtocol: InternetProtocol?
         /// Update replication configuration name request.
         public let name: String?
+        /// Updates the location of replication snapshots when the staging area subnet is on an AWS Outpost. Set to OUTPOST to keep replication snapshots on the Outpost, or REGION to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.
+        public let outpostSnapshotLocation: OutpostSnapshotLocation?
         /// Update replication configuration replicated disks request.
         public let replicatedDisks: [ReplicationConfigurationReplicatedDisk]?
         /// Update replication configuration Replication Server instance type request.
@@ -8696,7 +10353,7 @@ extension Mgn {
         public let useFipsEndpoint: Bool?
 
         @inlinable
-        public init(accountID: String? = nil, associateDefaultSecurityGroup: Bool? = nil, bandwidthThrottling: Int64? = nil, createPublicIP: Bool? = nil, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting? = nil, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType? = nil, ebsEncryption: ReplicationConfigurationEbsEncryption? = nil, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, name: String? = nil, replicatedDisks: [ReplicationConfigurationReplicatedDisk]? = nil, replicationServerInstanceType: String? = nil, replicationServersSecurityGroupsIDs: [String]? = nil, sourceServerID: String, stagingAreaSubnetId: String? = nil, stagingAreaTags: [String: String]? = nil, storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, useDedicatedReplicationServer: Bool? = nil, useFipsEndpoint: Bool? = nil) {
+        public init(accountID: String? = nil, associateDefaultSecurityGroup: Bool? = nil, bandwidthThrottling: Int64? = nil, createPublicIP: Bool? = nil, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting? = nil, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType? = nil, ebsEncryption: ReplicationConfigurationEbsEncryption? = nil, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, name: String? = nil, outpostSnapshotLocation: OutpostSnapshotLocation? = nil, replicatedDisks: [ReplicationConfigurationReplicatedDisk]? = nil, replicationServerInstanceType: String? = nil, replicationServersSecurityGroupsIDs: [String]? = nil, sourceServerID: String, stagingAreaSubnetId: String? = nil, stagingAreaTags: [String: String]? = nil, storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, useDedicatedReplicationServer: Bool? = nil, useFipsEndpoint: Bool? = nil) {
             self.accountID = accountID
             self.associateDefaultSecurityGroup = associateDefaultSecurityGroup
             self.bandwidthThrottling = bandwidthThrottling
@@ -8707,6 +10364,7 @@ extension Mgn {
             self.ebsEncryptionKeyArn = ebsEncryptionKeyArn
             self.internetProtocol = internetProtocol
             self.name = name
+            self.outpostSnapshotLocation = outpostSnapshotLocation
             self.replicatedDisks = replicatedDisks
             self.replicationServerInstanceType = replicationServerInstanceType
             self.replicationServersSecurityGroupsIDs = replicationServersSecurityGroupsIDs
@@ -8762,6 +10420,7 @@ extension Mgn {
             case ebsEncryptionKeyArn = "ebsEncryptionKeyArn"
             case internetProtocol = "internetProtocol"
             case name = "name"
+            case outpostSnapshotLocation = "outpostSnapshotLocation"
             case replicatedDisks = "replicatedDisks"
             case replicationServerInstanceType = "replicationServerInstanceType"
             case replicationServersSecurityGroupsIDs = "replicationServersSecurityGroupsIDs"
@@ -8794,6 +10453,8 @@ extension Mgn {
         public let ebsEncryptionKeyArn: String?
         /// Update replication configuration template internet protocol request.
         public let internetProtocol: InternetProtocol?
+        /// Updates the location of replication snapshots in the Replication Configuration template when the staging area subnet is on an AWS Outpost. Set to OUTPOST to keep replication snapshots on the Outpost, or REGION to store them in the AWS Region. Required when the staging area subnet is on an Outpost, and not allowed otherwise.
+        public let outpostSnapshotLocation: OutpostSnapshotLocation?
         /// Update replication configuration template template ID request.
         public let replicationConfigurationTemplateID: String
         /// Update replication configuration template Replication Server instance type request.
@@ -8814,7 +10475,7 @@ extension Mgn {
         public let useFipsEndpoint: Bool?
 
         @inlinable
-        public init(arn: String? = nil, associateDefaultSecurityGroup: Bool? = nil, bandwidthThrottling: Int64? = nil, createPublicIP: Bool? = nil, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting? = nil, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType? = nil, ebsEncryption: ReplicationConfigurationEbsEncryption? = nil, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, replicationConfigurationTemplateID: String, replicationServerInstanceType: String? = nil, replicationServersSecurityGroupsIDs: [String]? = nil, stagingAreaSubnetId: String? = nil, stagingAreaTags: [String: String]? = nil, storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, useDedicatedReplicationServer: Bool? = nil, useFipsEndpoint: Bool? = nil) {
+        public init(arn: String? = nil, associateDefaultSecurityGroup: Bool? = nil, bandwidthThrottling: Int64? = nil, createPublicIP: Bool? = nil, dataPlaneRouting: ReplicationConfigurationDataPlaneRouting? = nil, defaultLargeStagingDiskType: ReplicationConfigurationDefaultLargeStagingDiskType? = nil, ebsEncryption: ReplicationConfigurationEbsEncryption? = nil, ebsEncryptionKeyArn: String? = nil, internetProtocol: InternetProtocol? = nil, outpostSnapshotLocation: OutpostSnapshotLocation? = nil, replicationConfigurationTemplateID: String, replicationServerInstanceType: String? = nil, replicationServersSecurityGroupsIDs: [String]? = nil, stagingAreaSubnetId: String? = nil, stagingAreaTags: [String: String]? = nil, storageConfiguration: StorageConfiguration? = nil, storeSnapshotOnLocalZone: Bool? = nil, useDedicatedReplicationServer: Bool? = nil, useFipsEndpoint: Bool? = nil) {
             self.arn = arn
             self.associateDefaultSecurityGroup = associateDefaultSecurityGroup
             self.bandwidthThrottling = bandwidthThrottling
@@ -8824,6 +10485,7 @@ extension Mgn {
             self.ebsEncryption = ebsEncryption
             self.ebsEncryptionKeyArn = ebsEncryptionKeyArn
             self.internetProtocol = internetProtocol
+            self.outpostSnapshotLocation = outpostSnapshotLocation
             self.replicationConfigurationTemplateID = replicationConfigurationTemplateID
             self.replicationServerInstanceType = replicationServerInstanceType
             self.replicationServersSecurityGroupsIDs = replicationServersSecurityGroupsIDs
@@ -8871,6 +10533,7 @@ extension Mgn {
             case ebsEncryption = "ebsEncryption"
             case ebsEncryptionKeyArn = "ebsEncryptionKeyArn"
             case internetProtocol = "internetProtocol"
+            case outpostSnapshotLocation = "outpostSnapshotLocation"
             case replicationConfigurationTemplateID = "replicationConfigurationTemplateID"
             case replicationServerInstanceType = "replicationServerInstanceType"
             case replicationServersSecurityGroupsIDs = "replicationServersSecurityGroupsIDs"

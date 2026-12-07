@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS QuickSight service.
 ///
-/// Amazon Quick API Reference Amazon Quick Sight is a fully managed, serverless business intelligence service for the Amazon Web Services Cloud that makes it easy to extend data and insights to every user in your organization. This API reference contains documentation for a programming interface that you can use to manage Amazon Quick Sight.
+/// Quick API Reference Amazon Quick Sight is a fully managed, serverless business intelligence service for the Amazon Web Services Cloud that makes it easy to extend data and insights to every user in your organization. This API reference contains documentation for a programming interface that you can use to manage Amazon Quick Sight.
 public struct QuickSight: AWSService {
     // MARK: Member variables
 
@@ -146,6 +146,41 @@ public struct QuickSight: AWSService {
         return try await self.batchDeleteKnowledgeBase(input, logger: logger)
     }
 
+    /// Removes a governance policy from multiple Amazon Quick Sight principals in a single request. A principal that doesn't have the policy is reported as a success. Each entry succeeds or fails independently. Check the Errors list in the response for entries that failed.
+    @Sendable
+    @inlinable
+    public func batchDeletePolicyAssignmentByPolicy(_ input: BatchDeletePolicyAssignmentByPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchDeletePolicyAssignmentByPolicyResponse {
+        try await self.client.execute(
+            operation: "BatchDeletePolicyAssignmentByPolicy", 
+            path: "/governance-policy-mgmt/accounts/{AccountId}/policy-assignments/batch-delete", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes a governance policy from multiple Amazon Quick Sight principals in a single request. A principal that doesn't have the policy is reported as a success. Each entry succeeds or fails independently. Check the Errors list in the response for entries that failed.
+    ///
+    /// Parameters:
+    ///   - accountId: The ID of the Amazon Web Services account that contains the policy and the principals.
+    ///   - policyArn: The ARN of the policy to remove. For each principal, the operation removes the assignment only if the principal currently has this policy.
+    ///   - principalArns: A list of 1–50 principal ARNs to remove the policy from. Each ARN must be unique within the request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchDeletePolicyAssignmentByPolicy(
+        accountId: String,
+        policyArn: String,
+        principalArns: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchDeletePolicyAssignmentByPolicyResponse {
+        let input = BatchDeletePolicyAssignmentByPolicyRequest(
+            accountId: accountId, 
+            policyArn: policyArn, 
+            principalArns: principalArns
+        )
+        return try await self.batchDeletePolicyAssignmentByPolicy(input, logger: logger)
+    }
+
     /// Deletes reviewed answers for Q Topic.
     @Sendable
     @inlinable
@@ -216,6 +251,41 @@ public struct QuickSight: AWSService {
         return try await self.batchDescribeUserLimits(input, logger: logger)
     }
 
+    /// Assigns a governance policy to multiple Amazon Quick Sight principals in a single request. If a principal already has a policy of the same type, this operation replaces it. Each entry succeeds or fails independently. Check the Errors list in the response for entries that failed.
+    @Sendable
+    @inlinable
+    public func batchPutPolicyAssignmentByPolicy(_ input: BatchPutPolicyAssignmentByPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchPutPolicyAssignmentByPolicyResponse {
+        try await self.client.execute(
+            operation: "BatchPutPolicyAssignmentByPolicy", 
+            path: "/governance-policy-mgmt/accounts/{AccountId}/policy-assignments/batch-put", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Assigns a governance policy to multiple Amazon Quick Sight principals in a single request. If a principal already has a policy of the same type, this operation replaces it. Each entry succeeds or fails independently. Check the Errors list in the response for entries that failed.
+    ///
+    /// Parameters:
+    ///   - accountId: The ID of the Amazon Web Services account that contains the policy and the principals.
+    ///   - assignments: A list of 1–50 principals to assign the policy to. Each principal ARN must be unique within the request.
+    ///   - policyArn: The ARN of the policy to assign.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchPutPolicyAssignmentByPolicy(
+        accountId: String,
+        assignments: [PutAssignmentEntry],
+        policyArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchPutPolicyAssignmentByPolicyResponse {
+        let input = BatchPutPolicyAssignmentByPolicyRequest(
+            accountId: accountId, 
+            assignments: assignments, 
+            policyArn: policyArn
+        )
+        return try await self.batchPutPolicyAssignmentByPolicy(input, logger: logger)
+    }
+
     /// Cancels an ongoing ingestion of data into SPICE.
     @Sendable
     @inlinable
@@ -249,6 +319,97 @@ public struct QuickSight: AWSService {
             ingestionId: ingestionId
         )
         return try await self.cancelIngestion(input, logger: logger)
+    }
+
+    /// Creates an access control application in an Amazon Quick Sight account. You use an access control application to define how an external client signs in to Quick Sight with OAuth 2.0. To connect a client to Quick Sight through an inbound connector, associate the access control application with the connector by using the UpdateInboundConnectorApplicationAssociations operation.
+    @Sendable
+    @inlinable
+    public func createAccessControlApplication(_ input: CreateAccessControlApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessControlApplicationResponse {
+        try await self.client.execute(
+            operation: "CreateAccessControlApplication", 
+            path: "/accounts/{AwsAccountId}/access-control-applications", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an access control application in an Amazon Quick Sight account. You use an access control application to define how an external client signs in to Quick Sight with OAuth 2.0. To connect a client to Quick Sight through an inbound connector, associate the access control application with the connector by using the UpdateInboundConnectorApplicationAssociations operation.
+    ///
+    /// Parameters:
+    ///   - applicationId: The ID for the access control application. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. Quick Sight reserves IDs that start with quick-aca- for the access control application of the Quick Sight desktop application. To create one, the ID must be quick-aca- followed by your Amazon Web Services account ID and the namespace, separated by a hyphen. For example, quick-aca-111122223333-default. In addition, QuickAuthenticationType must be QUICK_MANAGED_PUBLIC_AUTH_CODE with http://localhost:18080 as the only redirect URI, and IdpAuthorizingType must be IDC_AUTH_CODE or QUICK_MANAGED_AUTH_CODE.
+    ///   - authenticationType: The authentication protocol that the access control application uses.
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - description: The description of the access control application.
+    ///   - idpAuthorizingConfiguration: The identity provider configuration of the access control application.
+    ///   - name: The name of the access control application.
+    ///   - namespace: The Quick Sight namespace for the access control application.
+    ///   - quickAuthenticationConfiguration: The Quick Sight authentication configuration of the access control application. You provide redirect URIs, and Quick Sight generates the client ID.
+    ///   - tags: The tags to assign to the access control application.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createAccessControlApplication(
+        applicationId: String,
+        authenticationType: AccessControlApplicationAuthenticationType,
+        awsAccountId: String,
+        description: String? = nil,
+        idpAuthorizingConfiguration: IdpAuthorizingConfigInput,
+        name: String,
+        namespace: String,
+        quickAuthenticationConfiguration: QuickAuthenticationConfigInput,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateAccessControlApplicationResponse {
+        let input = CreateAccessControlApplicationRequest(
+            applicationId: applicationId, 
+            authenticationType: authenticationType, 
+            awsAccountId: awsAccountId, 
+            description: description, 
+            idpAuthorizingConfiguration: idpAuthorizingConfiguration, 
+            name: name, 
+            namespace: namespace, 
+            quickAuthenticationConfiguration: quickAuthenticationConfiguration, 
+            tags: tags
+        )
+        return try await self.createAccessControlApplication(input, logger: logger)
+    }
+
+    /// Creates a client secret for an access control application. An access control application can have up to two client secrets, so that you can rotate a secret without downtime. Provide the Amazon Web Services Secrets Manager (Secrets Manager) secret ARN for each Region where the client secret, issued by your identity provider (IdP), is stored.
+    @Sendable
+    @inlinable
+    public func createAccessControlApplicationSecret(_ input: CreateAccessControlApplicationSecretRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAccessControlApplicationSecretResponse {
+        try await self.client.execute(
+            operation: "CreateAccessControlApplicationSecret", 
+            path: "/accounts/{AwsAccountId}/access-control-applications/{ApplicationId}/client-secrets", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a client secret for an access control application. An access control application can have up to two client secrets, so that you can rotate a secret without downtime. Provide the Amazon Web Services Secrets Manager (Secrets Manager) secret ARN for each Region where the client secret, issued by your identity provider (IdP), is stored.
+    ///
+    /// Parameters:
+    ///   - applicationId: The ID of the access control application.
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - clientSecretConfiguration: The source of the client secret, which is your IdP, and the Amazon Web Services Secrets Manager ARNs of the secret.
+    ///   - description: A description of the client secret, for example rotation-june-2026. If you don't provide a description, the client secret has no description.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createAccessControlApplicationSecret(
+        applicationId: String,
+        awsAccountId: String,
+        clientSecretConfiguration: ClientSecretConfiguration,
+        description: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateAccessControlApplicationSecretResponse {
+        let input = CreateAccessControlApplicationSecretRequest(
+            applicationId: applicationId, 
+            awsAccountId: awsAccountId, 
+            clientSecretConfiguration: clientSecretConfiguration, 
+            description: description
+        )
+        return try await self.createAccessControlApplicationSecret(input, logger: logger)
     }
 
     /// Creates Amazon Quick Sight customizations. Currently, you can add a custom default theme by using the CreateAccountCustomization or UpdateAccountCustomization API operation. To further customize Amazon Quick Sight by removing Amazon Quick Sight sample assets and videos for all new users, see Customizing Quick Sight in the Amazon Quick Sight User Guide.  You can create customizations for your Amazon Web Services account or, if you specify a namespace, for a Quick Sight namespace instead. Customizations that apply to a namespace always override customizations that apply to an Amazon Web Services account. To find out which customizations apply, use the DescribeAccountCustomization API operation. Before you use the CreateAccountCustomization API operation to add a theme as the namespace default, make sure that you first share the theme with the namespace. If you don't share it with the namespace, the theme isn't visible to your users even if you make it the default theme. To check if the theme is shared, view the current permissions by using the  DescribeThemePermissions  API operation. To share the theme, grant permissions by using the  UpdateThemePermissions  API operation.
@@ -776,6 +937,7 @@ public struct QuickSight: AWSService {
     ///   - physicalTableMap: Declares the physical tables that are available in the underlying data sources.
     ///   - semanticModelConfiguration: The semantic model configuration for the dataset. This configuration defines how the prepared
     ///   - tags: Contains a map of the key-value pairs for the resource tag or tags assigned to the
+    ///   - unmaterializedCalculatedColumns: A list of unmaterialized calculated columns for the dataset. These columns are computed
     ///   - useAs: The usage of the dataset. RLS_RULES must be specified for RLS permission
     ///   - logger: Logger use during operation
     @inlinable
@@ -796,6 +958,7 @@ public struct QuickSight: AWSService {
         physicalTableMap: [String: PhysicalTable],
         semanticModelConfiguration: SemanticModelConfiguration? = nil,
         tags: [Tag]? = nil,
+        unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]? = nil,
         useAs: DataSetUseAs? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateDataSetResponse {
@@ -816,6 +979,7 @@ public struct QuickSight: AWSService {
             physicalTableMap: physicalTableMap, 
             semanticModelConfiguration: semanticModelConfiguration, 
             tags: tags, 
+            unmaterializedCalculatedColumns: unmaterializedCalculatedColumns, 
             useAs: useAs
         )
         return try await self.createDataSet(input, logger: logger)
@@ -1192,6 +1356,50 @@ public struct QuickSight: AWSService {
         return try await self.createIAMPolicyAssignment(input, logger: logger)
     }
 
+    /// Creates an inbound connector in a Quick Sight account. An inbound connector is the endpoint that an external client, such as the Quick Sight desktop application, uses to reach Quick Sight in your account. Your users authenticate through the access control applications that are associated with the connector. To manage these associations, use UpdateInboundConnectorApplicationAssociations. An account can have one QUICK_DESKTOP inbound connector in each Region.
+    @Sendable
+    @inlinable
+    public func createInboundConnector(_ input: CreateInboundConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateInboundConnectorResponse {
+        try await self.client.execute(
+            operation: "CreateInboundConnector", 
+            path: "/accounts/{AwsAccountId}/inbound-connectors", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an inbound connector in a Quick Sight account. An inbound connector is the endpoint that an external client, such as the Quick Sight desktop application, uses to reach Quick Sight in your account. Your users authenticate through the access control applications that are associated with the connector. To manage these associations, use UpdateInboundConnectorApplicationAssociations. An account can have one QUICK_DESKTOP inbound connector in each Region.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - description: The description of the inbound connector.
+    ///   - inboundConnectorConfiguration: The configuration of the inbound connector.
+    ///   - inboundConnectorId: The ID for the inbound connector. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. For a QUICK_DESKTOP inbound connector, the ID must be ibc-desktop- followed by your Amazon Web Services account ID and the Region that you call, separated by a hyphen. For example, ibc-desktop-111122223333-us-east-1. Quick Sight reserves IDs that start with ibc-desktop- for QUICK_DESKTOP inbound connectors.
+    ///   - name: The name of the inbound connector.
+    ///   - tags: The tags to assign to the inbound connector.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createInboundConnector(
+        awsAccountId: String,
+        description: String? = nil,
+        inboundConnectorConfiguration: InboundConnectorConfig,
+        inboundConnectorId: String,
+        name: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateInboundConnectorResponse {
+        let input = CreateInboundConnectorRequest(
+            awsAccountId: awsAccountId, 
+            description: description, 
+            inboundConnectorConfiguration: inboundConnectorConfiguration, 
+            inboundConnectorId: inboundConnectorId, 
+            name: name, 
+            tags: tags
+        )
+        return try await self.createInboundConnector(input, logger: logger)
+    }
+
     /// Creates and starts a new SPICE ingestion for a dataset. You can manually refresh datasets in
     /// 			an Enterprise edition account 32 times in a 24-hour period. You can manually refresh
     /// 			datasets in a Standard edition account 8 times in a 24-hour period. Each 24-hour period
@@ -1297,6 +1505,50 @@ public struct QuickSight: AWSService {
             tags: tags
         )
         return try await self.createKnowledgeBase(input, logger: logger)
+    }
+
+    /// Creates a schedule that periodically refreshes an Amazon Quick Sight knowledge base at the frequency that you specify. A knowledge base can have only one refresh schedule. If the knowledge base already has a refresh schedule, the request fails with a LimitExceededException.
+    @Sendable
+    @inlinable
+    public func createKnowledgeBaseRefreshSchedule(_ input: CreateKnowledgeBaseRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateKnowledgeBaseRefreshScheduleResponse {
+        try await self.client.execute(
+            operation: "CreateKnowledgeBaseRefreshSchedule", 
+            path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}/kb-refresh-schedules", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a schedule that periodically refreshes an Amazon Quick Sight knowledge base at the frequency that you specify. A knowledge base can have only one refresh schedule. If the knowledge base already has a refresh schedule, the request fails with a LimitExceededException.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the knowledge base.
+    ///   - knowledgeBaseId: The unique identifier for the knowledge base.
+    ///   - scheduleFrequency: The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs.
+    ///   - scheduleId: A unique identifier for the knowledge base refresh schedule.
+    ///   - startTime: The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify a value, the schedule becomes active immediately, and the first refresh runs at the next scheduled time.
+    ///   - state: The state that you want the refresh schedule to have when you create it. If you don't specify a state, the schedule is created in the ENABLED state. A schedule that isn't ENABLED doesn't run refreshes.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createKnowledgeBaseRefreshSchedule(
+        awsAccountId: String,
+        knowledgeBaseId: String,
+        scheduleFrequency: KnowledgeBaseRefreshFrequency,
+        scheduleId: String,
+        startTime: Date? = nil,
+        state: ScheduleState? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateKnowledgeBaseRefreshScheduleResponse {
+        let input = CreateKnowledgeBaseRefreshScheduleRequest(
+            awsAccountId: awsAccountId, 
+            knowledgeBaseId: knowledgeBaseId, 
+            scheduleFrequency: scheduleFrequency, 
+            scheduleId: scheduleId, 
+            startTime: startTime, 
+            state: state
+        )
+        return try await self.createKnowledgeBaseRefreshSchedule(input, logger: logger)
     }
 
     /// Creates a limits profile that defines resource usage limits for Amazon Quick Sight users.
@@ -1923,6 +2175,76 @@ public struct QuickSight: AWSService {
             vpcConnectionId: vpcConnectionId
         )
         return try await self.createVPCConnection(input, logger: logger)
+    }
+
+    /// Deletes an access control application. You can't delete an access control application that is associated with an inbound connector whose status is ENABLED. If another update to the same application is in progress, Quick Sight returns a ConflictException. Retry the request.
+    @Sendable
+    @inlinable
+    public func deleteAccessControlApplication(_ input: DeleteAccessControlApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessControlApplicationResponse {
+        try await self.client.execute(
+            operation: "DeleteAccessControlApplication", 
+            path: "/accounts/{AwsAccountId}/access-control-applications", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an access control application. You can't delete an access control application that is associated with an inbound connector whose status is ENABLED. If another update to the same application is in progress, Quick Sight returns a ConflictException. Retry the request.
+    ///
+    /// Parameters:
+    ///   - applicationId: The ID of the access control application to delete.
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - idcApplicationArn: The ARN of an IAM Identity Center application that Quick Sight created for an access control application that has already been deleted. Provide this ARN to clean up the IAM Identity Center application.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAccessControlApplication(
+        applicationId: String? = nil,
+        awsAccountId: String,
+        idcApplicationArn: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAccessControlApplicationResponse {
+        let input = DeleteAccessControlApplicationRequest(
+            applicationId: applicationId, 
+            awsAccountId: awsAccountId, 
+            idcApplicationArn: idcApplicationArn
+        )
+        return try await self.deleteAccessControlApplication(input, logger: logger)
+    }
+
+    /// Deletes a client secret from an access control application.
+    @Sendable
+    @inlinable
+    public func deleteAccessControlApplicationSecret(_ input: DeleteAccessControlApplicationSecretRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccessControlApplicationSecretResponse {
+        try await self.client.execute(
+            operation: "DeleteAccessControlApplicationSecret", 
+            path: "/accounts/{AwsAccountId}/access-control-applications/{ApplicationId}/client-secrets/{ClientSecretId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a client secret from an access control application.
+    ///
+    /// Parameters:
+    ///   - applicationId: The ID of the access control application.
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - clientSecretId: The ID of the client secret.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAccessControlApplicationSecret(
+        applicationId: String,
+        awsAccountId: String,
+        clientSecretId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAccessControlApplicationSecretResponse {
+        let input = DeleteAccessControlApplicationSecretRequest(
+            applicationId: applicationId, 
+            awsAccountId: awsAccountId, 
+            clientSecretId: clientSecretId
+        )
+        return try await self.deleteAccessControlApplicationSecret(input, logger: logger)
     }
 
     /// Unapplies a custom permissions profile from an account.
@@ -2710,6 +3032,38 @@ public struct QuickSight: AWSService {
         return try await self.deleteIdentityPropagationConfig(input, logger: logger)
     }
 
+    /// Deletes an inbound connector. You must disable the connector before you can delete it. When you delete a connector, Quick Sight doesn't delete the access control applications that are associated with it.
+    @Sendable
+    @inlinable
+    public func deleteInboundConnector(_ input: DeleteInboundConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteInboundConnectorResponse {
+        try await self.client.execute(
+            operation: "DeleteInboundConnector", 
+            path: "/accounts/{AwsAccountId}/inbound-connectors/{InboundConnectorId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an inbound connector. You must disable the connector before you can delete it. When you delete a connector, Quick Sight doesn't delete the access control applications that are associated with it.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - inboundConnectorId: The ID of the inbound connector.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteInboundConnector(
+        awsAccountId: String,
+        inboundConnectorId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteInboundConnectorResponse {
+        let input = DeleteInboundConnectorRequest(
+            awsAccountId: awsAccountId, 
+            inboundConnectorId: inboundConnectorId
+        )
+        return try await self.deleteInboundConnector(input, logger: logger)
+    }
+
     /// Deletes a knowledge base.
     @Sendable
     @inlinable
@@ -2740,6 +3094,41 @@ public struct QuickSight: AWSService {
             knowledgeBaseId: knowledgeBaseId
         )
         return try await self.deleteKnowledgeBase(input, logger: logger)
+    }
+
+    /// Deletes the refresh schedule for an Amazon Quick Sight knowledge base. Delete the schedule when you no longer want the knowledge base to refresh automatically.
+    @Sendable
+    @inlinable
+    public func deleteKnowledgeBaseRefreshSchedule(_ input: DeleteKnowledgeBaseRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteKnowledgeBaseRefreshScheduleResponse {
+        try await self.client.execute(
+            operation: "DeleteKnowledgeBaseRefreshSchedule", 
+            path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}/kb-refresh-schedules/{ScheduleId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the refresh schedule for an Amazon Quick Sight knowledge base. Delete the schedule when you no longer want the knowledge base to refresh automatically.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the knowledge base.
+    ///   - knowledgeBaseId: The unique identifier for the knowledge base.
+    ///   - scheduleId: The unique identifier for the refresh schedule to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteKnowledgeBaseRefreshSchedule(
+        awsAccountId: String,
+        knowledgeBaseId: String,
+        scheduleId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteKnowledgeBaseRefreshScheduleResponse {
+        let input = DeleteKnowledgeBaseRefreshScheduleRequest(
+            awsAccountId: awsAccountId, 
+            knowledgeBaseId: knowledgeBaseId, 
+            scheduleId: scheduleId
+        )
+        return try await self.deleteKnowledgeBaseRefreshSchedule(input, logger: logger)
     }
 
     /// Deletes a limits profile.
@@ -2836,6 +3225,44 @@ public struct QuickSight: AWSService {
             oAuthClientApplicationId: oAuthClientApplicationId
         )
         return try await self.deleteOAuthClientApplication(input, logger: logger)
+    }
+
+    /// Removes a governance policy from an Amazon Quick Sight principal. If the principal doesn't have the specified policy, the request succeeds and makes no change. If the principal has a different policy of the same type, the request fails with a ConflictException.
+    @Sendable
+    @inlinable
+    public func deletePolicyAssignment(_ input: DeletePolicyAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePolicyAssignmentResponse {
+        try await self.client.execute(
+            operation: "DeletePolicyAssignment", 
+            path: "/governance-policy-mgmt/accounts/{AccountId}/policy-assignments", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes a governance policy from an Amazon Quick Sight principal. If the principal doesn't have the specified policy, the request succeeds and makes no change. If the principal has a different policy of the same type, the request fails with a ConflictException.
+    ///
+    /// Parameters:
+    ///   - accountId: The ID of the Amazon Web Services account that contains the principal.
+    ///   - policyArn: The ARN of the policy to remove. The operation removes the assignment only if the principal currently has this policy.
+    ///   - principalArn: The ARN of the user, group, or account to remove the policy from.
+    ///   - revision: The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a ConflictException. If you don't specify a value, the operation doesn't check the revision.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deletePolicyAssignment(
+        accountId: String,
+        policyArn: String,
+        principalArn: String,
+        revision: Int64? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeletePolicyAssignmentResponse {
+        let input = DeletePolicyAssignmentRequest(
+            accountId: accountId, 
+            policyArn: policyArn, 
+            principalArn: principalArn, 
+            revision: revision
+        )
+        return try await self.deletePolicyAssignment(input, logger: logger)
     }
 
     /// Deletes a refresh schedule from a dataset.
@@ -3362,6 +3789,38 @@ public struct QuickSight: AWSService {
             vpcConnectionId: vpcConnectionId
         )
         return try await self.deleteVPCConnection(input, logger: logger)
+    }
+
+    /// Describes an access control application. The response includes client secret metadata, but never client secret values.
+    @Sendable
+    @inlinable
+    public func describeAccessControlApplication(_ input: DescribeAccessControlApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAccessControlApplicationResponse {
+        try await self.client.execute(
+            operation: "DescribeAccessControlApplication", 
+            path: "/accounts/{AwsAccountId}/access-control-applications/{ApplicationId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes an access control application. The response includes client secret metadata, but never client secret values.
+    ///
+    /// Parameters:
+    ///   - applicationId: The ID of the access control application.
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeAccessControlApplication(
+        applicationId: String,
+        awsAccountId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeAccessControlApplicationResponse {
+        let input = DescribeAccessControlApplicationRequest(
+            applicationId: applicationId, 
+            awsAccountId: awsAccountId
+        )
+        return try await self.describeAccessControlApplication(input, logger: logger)
     }
 
     /// Describes the custom permissions profile that is applied to an account.
@@ -4735,6 +5194,38 @@ public struct QuickSight: AWSService {
         return try await self.describeIAMPolicyAssignment(input, logger: logger)
     }
 
+    /// Describes an inbound connector.
+    @Sendable
+    @inlinable
+    public func describeInboundConnector(_ input: DescribeInboundConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeInboundConnectorResponse {
+        try await self.client.execute(
+            operation: "DescribeInboundConnector", 
+            path: "/accounts/{AwsAccountId}/inbound-connectors/{InboundConnectorId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes an inbound connector.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - inboundConnectorId: The ID of the inbound connector.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeInboundConnector(
+        awsAccountId: String,
+        inboundConnectorId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeInboundConnectorResponse {
+        let input = DescribeInboundConnectorRequest(
+            awsAccountId: awsAccountId, 
+            inboundConnectorId: inboundConnectorId
+        )
+        return try await self.describeInboundConnector(input, logger: logger)
+    }
+
     /// Describes a SPICE ingestion.
     @Sendable
     @inlinable
@@ -4893,6 +5384,41 @@ public struct QuickSight: AWSService {
             knowledgeBaseId: knowledgeBaseId
         )
         return try await self.describeKnowledgeBasePermissions(input, logger: logger)
+    }
+
+    /// Describes the refresh schedule for an Amazon Quick Sight knowledge base, including the schedule's frequency, start time, and state.
+    @Sendable
+    @inlinable
+    public func describeKnowledgeBaseRefreshSchedule(_ input: DescribeKnowledgeBaseRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeKnowledgeBaseRefreshScheduleResponse {
+        try await self.client.execute(
+            operation: "DescribeKnowledgeBaseRefreshSchedule", 
+            path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}/kb-refresh-schedules/{ScheduleId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the refresh schedule for an Amazon Quick Sight knowledge base, including the schedule's frequency, start time, and state.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the knowledge base.
+    ///   - knowledgeBaseId: The unique identifier for the knowledge base.
+    ///   - scheduleId: The unique identifier for the refresh schedule.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeKnowledgeBaseRefreshSchedule(
+        awsAccountId: String,
+        knowledgeBaseId: String,
+        scheduleId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeKnowledgeBaseRefreshScheduleResponse {
+        let input = DescribeKnowledgeBaseRefreshScheduleRequest(
+            awsAccountId: awsAccountId, 
+            knowledgeBaseId: knowledgeBaseId, 
+            scheduleId: scheduleId
+        )
+        return try await self.describeKnowledgeBaseRefreshSchedule(input, logger: logger)
     }
 
     /// Describes the properties of an existing limits profile.
@@ -5082,6 +5608,35 @@ public struct QuickSight: AWSService {
             scheduleId: scheduleId
         )
         return try await self.describeRefreshSchedule(input, logger: logger)
+    }
+
+    /// Describes the service role configuration for your Amazon Quick Sight account. Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is registered (the home Region).
+    @Sendable
+    @inlinable
+    public func describeResourcePermissions(_ input: DescribeResourcePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeResourcePermissionsResponse {
+        try await self.client.execute(
+            operation: "DescribeResourcePermissions", 
+            path: "/accounts/{AwsAccountId}/account-resource-permissions", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the service role configuration for your Amazon Quick Sight account. Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is registered (the home Region).
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account whose service role configuration you want to describe.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeResourcePermissions(
+        awsAccountId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeResourcePermissionsResponse {
+        let input = DescribeResourcePermissionsRequest(
+            awsAccountId: awsAccountId
+        )
+        return try await self.describeResourcePermissions(input, logger: logger)
     }
 
     /// Describes all custom permissions that are  mapped to a role.
@@ -5737,7 +6292,7 @@ public struct QuickSight: AWSService {
         return try await self.describeVPCConnection(input, logger: logger)
     }
 
-    /// Generates an embed URL that you can use to embed an Amazon Quick dashboard or visual in your website, without having to register any reader users. Before you use this action, make sure that you have configured the dashboards and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Amazon Quick.   For more information, see Embedded Analytics in the Amazon Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
+    /// Generates an embed URL that you can use to embed an Quick dashboard or visual in your website, without having to register any reader users. Before you use this action, make sure that you have configured the dashboards and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Quick.   For more information, see Embedded Analytics in the Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Quick Developer Portal.
     @Sendable
     @inlinable
     public func generateEmbedUrlForAnonymousUser(_ input: GenerateEmbedUrlForAnonymousUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateEmbedUrlForAnonymousUserResponse {
@@ -5750,16 +6305,16 @@ public struct QuickSight: AWSService {
             logger: logger
         )
     }
-    /// Generates an embed URL that you can use to embed an Amazon Quick dashboard or visual in your website, without having to register any reader users. Before you use this action, make sure that you have configured the dashboards and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Amazon Quick.   For more information, see Embedded Analytics in the Amazon Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
+    /// Generates an embed URL that you can use to embed an Quick dashboard or visual in your website, without having to register any reader users. Before you use this action, make sure that you have configured the dashboards and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Quick.   For more information, see Embedded Analytics in the Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Quick Developer Portal.
     ///
     /// Parameters:
     ///   - allowedDomains: The domains that you want to add to the allow list for access to the generated URL that is then embedded. This optional parameter overrides the static domains that are configured in the Manage Quick Sight menu in the Amazon Quick Sight console. Instead, it allows only the domains that you include in this parameter. You can list up to three domains or subdomains in each API call. To include all subdomains under a specific domain to the allow list, use *. For example, https://*.sapp.amazon.com includes all subdomains under https://sapp.amazon.com.
     ///   - authorizedResourceArns: The Amazon Resource Names (ARNs) for the Quick Sight resources that the user is authorized to access during the lifetime of the session. If you choose Dashboard embedding experience, pass the list of dashboard ARNs in the account that you want the user to be able to view. If you want to make changes to the theme of your embedded content, pass a list of theme ARNs that the anonymous users need access to. Currently, you can pass up to 25 theme ARNs in each API call.
     ///   - awsAccountId: The ID for the Amazon Web Services account that contains the dashboard that you're embedding.
     ///   - experienceConfiguration: The configuration of the experience that you are embedding.
-    ///   - namespace: The Amazon Quick Sight namespace that the anonymous user virtually belongs to. If you are not using an Amazon Quick custom namespace, set this to default.
+    ///   - namespace: The Amazon Quick Sight namespace that the anonymous user virtually belongs to. If you are not using an Quick custom namespace, set this to default.
     ///   - sessionLifetimeInMinutes: How many minutes the session is valid. The session lifetime must be in [15-600] minutes range.
-    ///   - sessionTags: Session tags are user-specified strings that identify a session in your application. You can use these tags to implement row-level security (RLS) controls. Before you use the SessionTags parameter, make sure that you have configured the relevant datasets using the DataSet$RowLevelPermissionTagConfiguration parameter so that session tags can be used to provide row-level security. When using SessionTags in GenerateEmbedUrlForAnonymousUser,   Treat SessionTags as security credentials. Do not expose SessionTags to end users or client-side code.   Implement server-side controls. Ensure that SessionTags are set exclusively by your trusted backend services, not by parameters that end users can modify.   Protect SessionTags from enumeration. Ensure that users in one tenant cannot discover or guess sessionTag values belonging to other tenants.   Review your architecture. If downstream customers or partners are allowed to call the GenerateEmbedUrlForAnonymousUser API directly, evaluate whether those parties could specify sessionTag values for tenants they should not access.   Besides, these are not the tags used for the Amazon Web Services resource tagging feature. For more information, see Using Row-Level Security (RLS) with Tags in the Amazon Quick User Guide.
+    ///   - sessionTags: Session tags are user-specified strings that identify a session in your application. You can use these tags to implement row-level security (RLS) controls. Before you use the SessionTags parameter, make sure that you have configured the relevant datasets using the DataSet$RowLevelPermissionTagConfiguration parameter so that session tags can be used to provide row-level security. When using SessionTags in GenerateEmbedUrlForAnonymousUser,   Treat SessionTags as security credentials. Do not expose SessionTags to end users or client-side code.   Implement server-side controls. Ensure that SessionTags are set exclusively by your trusted backend services, not by parameters that end users can modify.   Protect SessionTags from enumeration. Ensure that users in one tenant cannot discover or guess sessionTag values belonging to other tenants.   Review your architecture. If downstream customers or partners are allowed to call the GenerateEmbedUrlForAnonymousUser API directly, evaluate whether those parties could specify sessionTag values for tenants they should not access.   Besides, these are not the tags used for the Amazon Web Services resource tagging feature. For more information, see Using Row-Level Security (RLS) with Tags in the Quick User Guide.
     ///   - logger: Logger use during operation
     @inlinable
     public func generateEmbedUrlForAnonymousUser(
@@ -5784,7 +6339,7 @@ public struct QuickSight: AWSService {
         return try await self.generateEmbedUrlForAnonymousUser(input, logger: logger)
     }
 
-    /// Generates an embed URL that you can use to embed an Amazon Quick experience in your website. This action can be used for any type of user registered in an Amazon Quick account. Before you use this action, make sure that you have configured the relevant Amazon Quick resource and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Amazon Quick.   For more information, see Embedded Analytics in the Amazon Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
+    /// Generates an embed URL that you can use to embed an Quick experience in your website. This action can be used for any type of user registered in an Quick account. Before you use this action, make sure that you have configured the relevant Quick resource and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Quick.   For more information, see Embedded Analytics in the Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Quick Developer Portal.
     @Sendable
     @inlinable
     public func generateEmbedUrlForRegisteredUser(_ input: GenerateEmbedUrlForRegisteredUserRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateEmbedUrlForRegisteredUserResponse {
@@ -5797,7 +6352,7 @@ public struct QuickSight: AWSService {
             logger: logger
         )
     }
-    /// Generates an embed URL that you can use to embed an Amazon Quick experience in your website. This action can be used for any type of user registered in an Amazon Quick account. Before you use this action, make sure that you have configured the relevant Amazon Quick resource and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Amazon Quick.   For more information, see Embedded Analytics in the Amazon Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
+    /// Generates an embed URL that you can use to embed an Quick experience in your website. This action can be used for any type of user registered in an Quick account. Before you use this action, make sure that you have configured the relevant Quick resource and permissions. The following rules apply to the generated URL:   It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.   The URL validity period should not be confused with the actual session lifetime that can be customized using the  SessionLifetimeInMinutes parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.   You are charged only when the URL is used or there is interaction with Quick.   For more information, see Embedded Analytics in the Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Quick Developer Portal.
     ///
     /// Parameters:
     ///   - allowedDomains: The domains that you want to add to the allow list for access to the generated URL that is then embedded. This optional parameter overrides the static domains that are configured in the Manage Quick Sight menu in the Amazon Quick Sight console. Instead, it allows only the domains that you include in this parameter. You can list up to three domains or subdomains in each API call. To include all subdomains under a specific domain to the allow list, use *. For example, https://*.sapp.amazon.com includes all subdomains under https://sapp.amazon.com.
@@ -5863,7 +6418,7 @@ public struct QuickSight: AWSService {
         return try await self.generateEmbedUrlForRegisteredUserWithIdentity(input, logger: logger)
     }
 
-    /// Generates a temporary session URL and authorization code(bearer token) that you can use to embed an Amazon Quick Sight read-only dashboard in your website or application. Before you use this command, make sure that you have configured the dashboards and permissions.  Currently, you can use GetDashboardEmbedURL only from the server, not from the user's browser. The following rules apply to the generated URL:   They must be used together.   They can be used one time only.   They are valid for 5 minutes after you run this command.   You are charged only when the URL is used or there is interaction with Quick.   The resulting user session is valid for 15 minutes (default) up to 10 hours (maximum). You can use the optional SessionLifetimeInMinutes parameter to customize session duration.   For more information, see Embedding Analytics Using GetDashboardEmbedUrl in the Amazon Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
+    /// Generates a temporary session URL and authorization code(bearer token) that you can use to embed an Amazon Quick Sight read-only dashboard in your website or application. Before you use this command, make sure that you have configured the dashboards and permissions.  Currently, you can use GetDashboardEmbedURL only from the server, not from the user's browser. The following rules apply to the generated URL:   They must be used together.   They can be used one time only.   They are valid for 5 minutes after you run this command.   You are charged only when the URL is used or there is interaction with Quick.   The resulting user session is valid for 15 minutes (default) up to 10 hours (maximum). You can use the optional SessionLifetimeInMinutes parameter to customize session duration.   For more information, see Embedding Analytics Using GetDashboardEmbedUrl in the Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Quick Developer Portal.
     @Sendable
     @inlinable
     public func getDashboardEmbedUrl(_ input: GetDashboardEmbedUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDashboardEmbedUrlResponse {
@@ -5876,7 +6431,7 @@ public struct QuickSight: AWSService {
             logger: logger
         )
     }
-    /// Generates a temporary session URL and authorization code(bearer token) that you can use to embed an Amazon Quick Sight read-only dashboard in your website or application. Before you use this command, make sure that you have configured the dashboards and permissions.  Currently, you can use GetDashboardEmbedURL only from the server, not from the user's browser. The following rules apply to the generated URL:   They must be used together.   They can be used one time only.   They are valid for 5 minutes after you run this command.   You are charged only when the URL is used or there is interaction with Quick.   The resulting user session is valid for 15 minutes (default) up to 10 hours (maximum). You can use the optional SessionLifetimeInMinutes parameter to customize session duration.   For more information, see Embedding Analytics Using GetDashboardEmbedUrl in the Amazon Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
+    /// Generates a temporary session URL and authorization code(bearer token) that you can use to embed an Amazon Quick Sight read-only dashboard in your website or application. Before you use this command, make sure that you have configured the dashboards and permissions.  Currently, you can use GetDashboardEmbedURL only from the server, not from the user's browser. The following rules apply to the generated URL:   They must be used together.   They can be used one time only.   They are valid for 5 minutes after you run this command.   You are charged only when the URL is used or there is interaction with Quick.   The resulting user session is valid for 15 minutes (default) up to 10 hours (maximum). You can use the optional SessionLifetimeInMinutes parameter to customize session duration.   For more information, see Embedding Analytics Using GetDashboardEmbedUrl in the Quick User Guide. For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Quick Developer Portal.
     ///
     /// Parameters:
     ///   - additionalDashboardIds: A list of one or more dashboard IDs that you want anonymous users to have tempporary access to. Currently, the IdentityType parameter must be set to ANONYMOUS because other identity types authenticate as Quick or IAM users. For example, if you set "--dashboard-id dash_id1 --dashboard-id dash_id2 dash_id3 identity-type ANONYMOUS", the session can access all three dashboards.
@@ -5888,7 +6443,7 @@ public struct QuickSight: AWSService {
     ///   - sessionLifetimeInMinutes: How many minutes the session is valid. The session lifetime must be 15-600 minutes.
     ///   - statePersistenceEnabled: Adds persistence of state for the user session in an embedded dashboard. Persistence applies to the sheet and the parameter settings. These are control settings that the dashboard subscriber (Amazon Quick Sight reader) chooses while viewing the dashboard. If this is set to TRUE, the settings are the same when the subscriber reopens the same dashboard URL. The state is stored in Amazon Quick Sight, not in a browser cookie. If this is set to FALSE, the state of the user session is not persisted. The default is FALSE.
     ///   - undoRedoDisabled: Remove the undo/redo button on the embedded dashboard. The default is FALSE, which enables the undo/redo button.
-    ///   - userArn: The Amazon Quick user's Amazon Resource Name (ARN), for use with QUICKSIGHT identity type. You can use this for any Amazon Quick users in your account (readers, authors, or admins) authenticated as one of the following:   Active Directory (AD) users or group members   Invited nonfederated users   IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation.   Omit this parameter for users in the third group – IAM users and IAM role-based sessions.
+    ///   - userArn: The Quick user's Amazon Resource Name (ARN), for use with QUICKSIGHT identity type. You can use this for any Quick users in your account (readers, authors, or admins) authenticated as one of the following:   Active Directory (AD) users or group members   Invited nonfederated users   IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation.   Omit this parameter for users in the third group – IAM users and IAM role-based sessions.
     ///   - logger: Logger use during operation
     @inlinable
     public func getDashboardEmbedUrl(
@@ -6024,7 +6579,42 @@ public struct QuickSight: AWSService {
         return try await self.getIdentityContext(input, logger: logger)
     }
 
-    /// Generates a session URL and authorization code that you can use to embed the Amazon Amazon Quick Sight console in your web server code. Use GetSessionEmbedUrl where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who access an embedded Amazon Quick Sight console need belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the  UpdateUser API operation. Use  RegisterUser API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the Amazon Quick User Guide:    Embedding Analytics     Customizing Access to the Amazon Quick Console
+    /// Describes the policy of the specified type that an Amazon Quick Sight principal has. If the principal has no policy of that type, the response contains no policy details.
+    @Sendable
+    @inlinable
+    public func getPolicyAssignment(_ input: GetPolicyAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPolicyAssignmentResponse {
+        try await self.client.execute(
+            operation: "GetPolicyAssignment", 
+            path: "/governance-policy-mgmt/accounts/{AccountId}/policy-assignments", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the policy of the specified type that an Amazon Quick Sight principal has. If the principal has no policy of that type, the response contains no policy details.
+    ///
+    /// Parameters:
+    ///   - accountId: The ID of the Amazon Web Services account that contains the principal.
+    ///   - policyType: The type of policy to describe. Choose one of the following values:    LIMITS_PROFILE – A limits profile that sets resource usage limits.    CUSTOM_PERMISSIONS – A custom permissions profile that restricts the capabilities available to a principal.
+    ///   - principalArn: The ARN of the user, group, or account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getPolicyAssignment(
+        accountId: String,
+        policyType: PolicyType,
+        principalArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetPolicyAssignmentResponse {
+        let input = GetPolicyAssignmentRequest(
+            accountId: accountId, 
+            policyType: policyType, 
+            principalArn: principalArn
+        )
+        return try await self.getPolicyAssignment(input, logger: logger)
+    }
+
+    /// Generates a session URL and authorization code that you can use to embed the Amazon Amazon Quick Sight console in your web server code. Use GetSessionEmbedUrl where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who access an embedded Amazon Quick Sight console need belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the  UpdateUser API operation. Use  RegisterUser API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the Quick User Guide:    Embedding Analytics     Customizing Access to the Quick Console
     @Sendable
     @inlinable
     public func getSessionEmbedUrl(_ input: GetSessionEmbedUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSessionEmbedUrlResponse {
@@ -6037,13 +6627,13 @@ public struct QuickSight: AWSService {
             logger: logger
         )
     }
-    /// Generates a session URL and authorization code that you can use to embed the Amazon Amazon Quick Sight console in your web server code. Use GetSessionEmbedUrl where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who access an embedded Amazon Quick Sight console need belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the  UpdateUser API operation. Use  RegisterUser API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the Amazon Quick User Guide:    Embedding Analytics     Customizing Access to the Amazon Quick Console
+    /// Generates a session URL and authorization code that you can use to embed the Amazon Amazon Quick Sight console in your web server code. Use GetSessionEmbedUrl where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who access an embedded Amazon Quick Sight console need belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the  UpdateUser API operation. Use  RegisterUser API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the Quick User Guide:    Embedding Analytics     Customizing Access to the Quick Console
     ///
     /// Parameters:
     ///   - awsAccountId: The ID for the Amazon Web Services account associated with your Amazon Quick Sight subscription.
     ///   - entryPoint: The URL you use to access the embedded session. The entry point URL is constrained to the following paths:    /start     /start/analyses     /start/dashboards     /start/favorites     /dashboards/DashboardId - where DashboardId is the actual ID key from the Amazon Quick Sight console URL of the dashboard    /analyses/AnalysisId - where AnalysisId is the actual ID key from the Amazon Quick Sight console URL of the analysis
     ///   - sessionLifetimeInMinutes: How many minutes the session is valid. The session lifetime must be 15-600 minutes.
-    ///   - userArn: The Amazon Quick user's Amazon Resource Name (ARN), for use with QUICKSIGHT identity type. You can use this for any type of Amazon Quick users in your account (readers, authors, or admins). They need to be authenticated as one of the following:   Active Directory (AD) users or group members   Invited nonfederated users   IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation   Omit this parameter for users in the third group, IAM users and IAM role-based sessions.
+    ///   - userArn: The Quick user's Amazon Resource Name (ARN), for use with QUICKSIGHT identity type. You can use this for any type of Quick users in your account (readers, authors, or admins). They need to be authenticated as one of the following:   Active Directory (AD) users or group members   Invited nonfederated users   IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation   Omit this parameter for users in the third group, IAM users and IAM role-based sessions.
     ///   - logger: Logger use during operation
     @inlinable
     public func getSessionEmbedUrl(
@@ -6060,6 +6650,44 @@ public struct QuickSight: AWSService {
             userArn: userArn
         )
         return try await self.getSessionEmbedUrl(input, logger: logger)
+    }
+
+    /// Lists the access control applications in a Quick Sight account in the current Amazon Web Services Region. You can filter the results by namespace. Quick Sight paginates the results. To retrieve additional results, use the NextToken parameter.
+    @Sendable
+    @inlinable
+    public func listAccessControlApplications(_ input: ListAccessControlApplicationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAccessControlApplicationsResponse {
+        try await self.client.execute(
+            operation: "ListAccessControlApplications", 
+            path: "/accounts/{AwsAccountId}/access-control-applications", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the access control applications in a Quick Sight account in the current Amazon Web Services Region. You can filter the results by namespace. Quick Sight paginates the results. To retrieve additional results, use the NextToken parameter.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - maxResults: The maximum number of results to return. The default is 100.
+    ///   - namespace: The namespace to filter by. If you don't specify a namespace, access control applications in all namespaces are returned.
+    ///   - nextToken: The token for the next set of results, or null if there are no more results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAccessControlApplications(
+        awsAccountId: String,
+        maxResults: Int? = nil,
+        namespace: String? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAccessControlApplicationsResponse {
+        let input = ListAccessControlApplicationsRequest(
+            awsAccountId: awsAccountId, 
+            maxResults: maxResults, 
+            namespace: namespace, 
+            nextToken: nextToken
+        )
+        return try await self.listAccessControlApplications(input, logger: logger)
     }
 
     /// Lists all action connectors in the specified Amazon Web Services account. Returns summary information for each connector including its name, type, creation time, and status.
@@ -6914,6 +7542,82 @@ public struct QuickSight: AWSService {
         return try await self.listIdentityPropagationConfigs(input, logger: logger)
     }
 
+    /// Lists the access control applications that are associated with an inbound connector. Quick Sight paginates the results. To retrieve additional results, use the NextToken parameter.
+    @Sendable
+    @inlinable
+    public func listInboundConnectorApplicationAssociations(_ input: ListInboundConnectorApplicationAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInboundConnectorApplicationAssociationsResponse {
+        try await self.client.execute(
+            operation: "ListInboundConnectorApplicationAssociations", 
+            path: "/accounts/{AwsAccountId}/inbound-connectors/{InboundConnectorId}/associations", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the access control applications that are associated with an inbound connector. Quick Sight paginates the results. To retrieve additional results, use the NextToken parameter.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - inboundConnectorId: The ID of the inbound connector.
+    ///   - maxResults: The maximum number of results to return. The default is 100.
+    ///   - nextToken: The token for the next set of results, or null if there are no more results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listInboundConnectorApplicationAssociations(
+        awsAccountId: String,
+        inboundConnectorId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListInboundConnectorApplicationAssociationsResponse {
+        let input = ListInboundConnectorApplicationAssociationsRequest(
+            awsAccountId: awsAccountId, 
+            inboundConnectorId: inboundConnectorId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listInboundConnectorApplicationAssociations(input, logger: logger)
+    }
+
+    /// Lists the inbound connectors in a Quick Sight account. You can filter the results by connector type. Quick Sight paginates the results. To retrieve additional results, use the NextToken parameter.
+    @Sendable
+    @inlinable
+    public func listInboundConnectors(_ input: ListInboundConnectorsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInboundConnectorsResponse {
+        try await self.client.execute(
+            operation: "ListInboundConnectors", 
+            path: "/accounts/{AwsAccountId}/inbound-connectors", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the inbound connectors in a Quick Sight account. You can filter the results by connector type. Quick Sight paginates the results. To retrieve additional results, use the NextToken parameter.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - maxResults: The maximum number of results to return. The default is 100.
+    ///   - nextToken: The token for the next set of results, or null if there are no more results.
+    ///   - type: The inbound connector type to filter by.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listInboundConnectors(
+        awsAccountId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        type: [InboundConnectorType]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListInboundConnectorsResponse {
+        let input = ListInboundConnectorsRequest(
+            awsAccountId: awsAccountId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            type: type
+        )
+        return try await self.listInboundConnectors(input, logger: logger)
+    }
+
     /// Lists the history of SPICE ingestions for a dataset. Limited to 5 TPS per user and 25 TPS per account.
     @Sendable
     @inlinable
@@ -6950,6 +7654,44 @@ public struct QuickSight: AWSService {
             nextToken: nextToken
         )
         return try await self.listIngestions(input, logger: logger)
+    }
+
+    /// Lists the refresh schedules for an Amazon Quick Sight knowledge base. Currently, a knowledge base can have only one refresh schedule, so the list contains at most one schedule. Results are paginated. To retrieve the next page of results, use the NextToken value from the previous response.
+    @Sendable
+    @inlinable
+    public func listKnowledgeBaseRefreshSchedules(_ input: ListKnowledgeBaseRefreshSchedulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListKnowledgeBaseRefreshSchedulesResponse {
+        try await self.client.execute(
+            operation: "ListKnowledgeBaseRefreshSchedules", 
+            path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}/kb-refresh-schedules", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the refresh schedules for an Amazon Quick Sight knowledge base. Currently, a knowledge base can have only one refresh schedule, so the list contains at most one schedule. Results are paginated. To retrieve the next page of results, use the NextToken value from the previous response.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the knowledge base.
+    ///   - knowledgeBaseId: The unique identifier for the knowledge base.
+    ///   - maxResults: The maximum number of results to return in a single page. Valid values are 1 through 100. If you don't specify a value, the default is 25.
+    ///   - nextToken: The token for the next set of results. If you don't specify a value, the request returns the first page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listKnowledgeBaseRefreshSchedules(
+        awsAccountId: String,
+        knowledgeBaseId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListKnowledgeBaseRefreshSchedulesResponse {
+        let input = ListKnowledgeBaseRefreshSchedulesRequest(
+            awsAccountId: awsAccountId, 
+            knowledgeBaseId: knowledgeBaseId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listKnowledgeBaseRefreshSchedules(input, logger: logger)
     }
 
     /// Lists all knowledge bases in an Amazon QuickSight account.
@@ -7093,6 +7835,47 @@ public struct QuickSight: AWSService {
             nextToken: nextToken
         )
         return try await self.listOAuthClientApplications(input, logger: logger)
+    }
+
+    /// Lists the Amazon Quick Sight principals that have a governance policy. This operation returns paginated results. A page can contain fewer results than MaxResults, or none, and still include a NextToken. Continue to call the operation until the response doesn't include a NextToken. We recommend that you use pagination to make sure that the operation returns quickly and successfully. Results are eventually consistent and might not reflect recent changes. If the policy has no assignments, the response contains an empty Principals list. If the policy doesn't exist, the request fails with a ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func listPrincipalsForPolicy(_ input: ListPrincipalsForPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPrincipalsForPolicyResponse {
+        try await self.client.execute(
+            operation: "ListPrincipalsForPolicy", 
+            path: "/governance-policy-mgmt/accounts/{AccountId}/policy-assignments/by-policy", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the Amazon Quick Sight principals that have a governance policy. This operation returns paginated results. A page can contain fewer results than MaxResults, or none, and still include a NextToken. Continue to call the operation until the response doesn't include a NextToken. We recommend that you use pagination to make sure that the operation returns quickly and successfully. Results are eventually consistent and might not reflect recent changes. If the policy has no assignments, the response contains an empty Principals list. If the policy doesn't exist, the request fails with a ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - accountId: The ID of the Amazon Web Services account that contains the policy.
+    ///   - maxResults: The maximum number of results to return in a single call. Valid range is 1–100. If you don't specify a value, the operation returns up to 100 results.
+    ///   - nextToken: The token returned by a previous call. Use it to get the next page of results.
+    ///   - policyArn: The ARN of the policy.
+    ///   - principalType: An optional filter that limits the results to principals of the specified type. If you don't specify a value, the operation returns principals of all types. You can specify one of the following values:    USER – An Amazon Quick Sight user.    GROUP – An Amazon Quick Sight group.    ACCOUNT – The Amazon Quick Sight account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listPrincipalsForPolicy(
+        accountId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        policyArn: String,
+        principalType: PrincipalType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListPrincipalsForPolicyResponse {
+        let input = ListPrincipalsForPolicyRequest(
+            accountId: accountId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            policyArn: policyArn, 
+            principalType: principalType
+        )
+        return try await self.listPrincipalsForPolicy(input, logger: logger)
     }
 
     /// Lists the refresh schedules of a dataset. Each dataset can have up to 5 schedules.
@@ -7898,6 +8681,47 @@ public struct QuickSight: AWSService {
             dataSetRefreshProperties: dataSetRefreshProperties
         )
         return try await self.putDataSetRefreshProperties(input, logger: logger)
+    }
+
+    /// Assigns a governance policy to an Amazon Quick Sight principal. A principal can have one policy of each policy type. If the principal already has a policy of the same type, this operation replaces it. To make the change conditional, specify ExistingPolicyArn, Revision, or both. If the current assignment doesn't match, the request fails with a ConflictException and makes no change. If the principal already has the specified policy, the request succeeds and makes no change.
+    @Sendable
+    @inlinable
+    public func putPolicyAssignment(_ input: PutPolicyAssignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPolicyAssignmentResponse {
+        try await self.client.execute(
+            operation: "PutPolicyAssignment", 
+            path: "/governance-policy-mgmt/accounts/{AccountId}/policy-assignments", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Assigns a governance policy to an Amazon Quick Sight principal. A principal can have one policy of each policy type. If the principal already has a policy of the same type, this operation replaces it. To make the change conditional, specify ExistingPolicyArn, Revision, or both. If the current assignment doesn't match, the request fails with a ConflictException and makes no change. If the principal already has the specified policy, the request succeeds and makes no change.
+    ///
+    /// Parameters:
+    ///   - accountId: The ID of the Amazon Web Services account that contains the policy and the principal.
+    ///   - existingPolicyArn: The ARN of the policy that you expect the principal to have before this request. If the principal has a different policy of the same type, or no policy of that type, the request fails with a ConflictException and makes no change. If you don't specify a value, the operation doesn't check the existing assignment.
+    ///   - policyArn: The Amazon Resource Name (ARN) of the policy to assign.
+    ///   - principalArn: The ARN of the user, group, or account to assign the policy to.
+    ///   - revision: The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a ConflictException. If you don't specify a value, the operation doesn't check the revision.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putPolicyAssignment(
+        accountId: String,
+        existingPolicyArn: String? = nil,
+        policyArn: String,
+        principalArn: String,
+        revision: Int64? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutPolicyAssignmentResponse {
+        let input = PutPolicyAssignmentRequest(
+            accountId: accountId, 
+            existingPolicyArn: existingPolicyArn, 
+            policyArn: policyArn, 
+            principalArn: principalArn, 
+            revision: revision
+        )
+        return try await self.putPolicyAssignment(input, logger: logger)
     }
 
     /// Creates an Amazon Quick Sight user whose identity is associated with the Identity and Access Management (IAM) identity or role specified in the request. When you register a new user from the Quick Sight API, Quick Sight generates a registration URL. The user accesses this registration URL to create their account. Quick Sight doesn't send a registration email to users who are registered from the Quick Sight API. If you want new users to receive a registration email, then add those users in the Quick Sight console. For more information on registering a new user in the Quick Sight console, see  Inviting users to access Quick Sight.
@@ -8849,6 +9673,94 @@ public struct QuickSight: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
+    /// Updates an access control application. You can change its name, description, status, IdP settings such as the client ID and issuer URL, and its Quick Sight authentication settings such as redirect URIs. You can't change the IdpAuthorizingType, the QuickAuthenticationType, or the trusted token issuer after the application is created. To manage client secrets, use CreateAccessControlApplicationSecret, UpdateAccessControlApplicationSecret, and DeleteAccessControlApplicationSecret.
+    @Sendable
+    @inlinable
+    public func updateAccessControlApplication(_ input: UpdateAccessControlApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessControlApplicationResponse {
+        try await self.client.execute(
+            operation: "UpdateAccessControlApplication", 
+            path: "/accounts/{AwsAccountId}/access-control-applications/{ApplicationId}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an access control application. You can change its name, description, status, IdP settings such as the client ID and issuer URL, and its Quick Sight authentication settings such as redirect URIs. You can't change the IdpAuthorizingType, the QuickAuthenticationType, or the trusted token issuer after the application is created. To manage client secrets, use CreateAccessControlApplicationSecret, UpdateAccessControlApplicationSecret, and DeleteAccessControlApplicationSecret.
+    ///
+    /// Parameters:
+    ///   - applicationId: The ID of the access control application.
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - description: The new description of the access control application.
+    ///   - idpAuthorizingConfiguration: The identity provider settings to update, such as the client ID and issuer URL. You can't change the IdpAuthorizingType or the trusted token issuer. To manage client secrets, use the client secret operations.
+    ///   - name: The new name of the access control application.
+    ///   - quickAuthenticationConfiguration: The Quick Sight authentication settings to update, such as redirect URIs. You can't change the QuickAuthenticationType.
+    ///   - status: The new status of the access control application.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateAccessControlApplication(
+        applicationId: String,
+        awsAccountId: String,
+        description: String? = nil,
+        idpAuthorizingConfiguration: IdpAuthorizingConfigUpdateInput? = nil,
+        name: String? = nil,
+        quickAuthenticationConfiguration: QuickAuthenticationConfigInput? = nil,
+        status: AccessControlApplicationStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateAccessControlApplicationResponse {
+        let input = UpdateAccessControlApplicationRequest(
+            applicationId: applicationId, 
+            awsAccountId: awsAccountId, 
+            description: description, 
+            idpAuthorizingConfiguration: idpAuthorizingConfiguration, 
+            name: name, 
+            quickAuthenticationConfiguration: quickAuthenticationConfiguration, 
+            status: status
+        )
+        return try await self.updateAccessControlApplication(input, logger: logger)
+    }
+
+    /// Updates the Amazon Web Services Secrets Manager secret ARNs of an IdP-provided client secret. You can add, replace, or remove the ARN for a Region, but you can't remove the last remaining Region. To remove it, delete the client secret.
+    @Sendable
+    @inlinable
+    public func updateAccessControlApplicationSecret(_ input: UpdateAccessControlApplicationSecretRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAccessControlApplicationSecretResponse {
+        try await self.client.execute(
+            operation: "UpdateAccessControlApplicationSecret", 
+            path: "/accounts/{AwsAccountId}/access-control-applications/{ApplicationId}/client-secrets/{ClientSecretId}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the Amazon Web Services Secrets Manager secret ARNs of an IdP-provided client secret. You can add, replace, or remove the ARN for a Region, but you can't remove the last remaining Region. To remove it, delete the client secret.
+    ///
+    /// Parameters:
+    ///   - applicationId: The ID of the access control application.
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - clientSecretId: The ID of the client secret.
+    ///   - removeRegionalSecretManagerArns: The Regions whose ARNs to remove. You can't remove the last remaining Region. To remove it, delete the client secret instead.
+    ///   - updateRegionalSecretManagerArns: The Region ARNs to add or replace. The Region in each ARN must match its key.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateAccessControlApplicationSecret(
+        applicationId: String,
+        awsAccountId: String,
+        clientSecretId: String,
+        removeRegionalSecretManagerArns: [String]? = nil,
+        updateRegionalSecretManagerArns: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateAccessControlApplicationSecretResponse {
+        let input = UpdateAccessControlApplicationSecretRequest(
+            applicationId: applicationId, 
+            awsAccountId: awsAccountId, 
+            clientSecretId: clientSecretId, 
+            removeRegionalSecretManagerArns: removeRegionalSecretManagerArns, 
+            updateRegionalSecretManagerArns: updateRegionalSecretManagerArns
+        )
+        return try await self.updateAccessControlApplicationSecret(input, logger: logger)
+    }
+
     /// Applies a custom permissions profile to an account.
     @Sendable
     @inlinable
@@ -9719,6 +10631,7 @@ public struct QuickSight: AWSService {
     ///   - performanceConfiguration: The configuration for the performance optimization of the dataset that contains a
     ///   - physicalTableMap: Declares the physical tables that are available in the underlying data sources.
     ///   - semanticModelConfiguration: The semantic model configuration for the dataset. This configuration defines how the prepared
+    ///   - unmaterializedCalculatedColumns: A list of unmaterialized calculated columns for the dataset. These columns are computed
     ///   - logger: Logger use during operation
     @inlinable
     public func updateDataSet(
@@ -9735,6 +10648,7 @@ public struct QuickSight: AWSService {
         performanceConfiguration: PerformanceConfiguration? = nil,
         physicalTableMap: [String: PhysicalTable],
         semanticModelConfiguration: SemanticModelConfiguration? = nil,
+        unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateDataSetResponse {
         let input = UpdateDataSetRequest(
@@ -9750,7 +10664,8 @@ public struct QuickSight: AWSService {
             name: name, 
             performanceConfiguration: performanceConfiguration, 
             physicalTableMap: physicalTableMap, 
-            semanticModelConfiguration: semanticModelConfiguration
+            semanticModelConfiguration: semanticModelConfiguration, 
+            unmaterializedCalculatedColumns: unmaterializedCalculatedColumns
         )
         return try await self.updateDataSet(input, logger: logger)
     }
@@ -10238,6 +11153,88 @@ public struct QuickSight: AWSService {
         return try await self.updateIdentityPropagationConfig(input, logger: logger)
     }
 
+    /// Updates an inbound connector. You can change its name, description, status, and configuration. You can't change the connector type after the connector is created.
+    @Sendable
+    @inlinable
+    public func updateInboundConnector(_ input: UpdateInboundConnectorRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInboundConnectorResponse {
+        try await self.client.execute(
+            operation: "UpdateInboundConnector", 
+            path: "/accounts/{AwsAccountId}/inbound-connectors/{InboundConnectorId}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an inbound connector. You can change its name, description, status, and configuration. You can't change the connector type after the connector is created.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - description: The new description of the inbound connector.
+    ///   - inboundConnectorConfiguration: The new configuration of the inbound connector. You can't change the InboundConnectorType.
+    ///   - inboundConnectorId: The ID of the inbound connector.
+    ///   - inboundConnectorStatus: The new status of the inbound connector.
+    ///   - name: The new name of the inbound connector.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateInboundConnector(
+        awsAccountId: String,
+        description: String? = nil,
+        inboundConnectorConfiguration: InboundConnectorConfig? = nil,
+        inboundConnectorId: String,
+        inboundConnectorStatus: InboundConnectorStatus? = nil,
+        name: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateInboundConnectorResponse {
+        let input = UpdateInboundConnectorRequest(
+            awsAccountId: awsAccountId, 
+            description: description, 
+            inboundConnectorConfiguration: inboundConnectorConfiguration, 
+            inboundConnectorId: inboundConnectorId, 
+            inboundConnectorStatus: inboundConnectorStatus, 
+            name: name
+        )
+        return try await self.updateInboundConnector(input, logger: logger)
+    }
+
+    /// Associates access control applications with an inbound connector, disassociates them from it, or both. You can add up to 20 associations and remove up to 20 associations in each request. An inbound connector supports up to 6,000 associations.
+    @Sendable
+    @inlinable
+    public func updateInboundConnectorApplicationAssociations(_ input: UpdateInboundConnectorApplicationAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateInboundConnectorApplicationAssociationsResponse {
+        try await self.client.execute(
+            operation: "UpdateInboundConnectorApplicationAssociations", 
+            path: "/accounts/{AwsAccountId}/inbound-connectors/{InboundConnectorId}/associations", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates access control applications with an inbound connector, disassociates them from it, or both. You can add up to 20 associations and remove up to 20 associations in each request. An inbound connector supports up to 6,000 associations.
+    ///
+    /// Parameters:
+    ///   - associateAccessControlApplications: The ARNs of up to 20 access control applications to associate with the inbound connector. ARNs that are already associated are ignored.
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - disassociateAccessControlApplications: The ARNs of up to 20 access control applications to disassociate from the inbound connector. ARNs that aren't associated are ignored.
+    ///   - inboundConnectorId: The ID of the inbound connector.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateInboundConnectorApplicationAssociations(
+        associateAccessControlApplications: [String]? = nil,
+        awsAccountId: String,
+        disassociateAccessControlApplications: [String]? = nil,
+        inboundConnectorId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateInboundConnectorApplicationAssociationsResponse {
+        let input = UpdateInboundConnectorApplicationAssociationsRequest(
+            associateAccessControlApplications: associateAccessControlApplications, 
+            awsAccountId: awsAccountId, 
+            disassociateAccessControlApplications: disassociateAccessControlApplications, 
+            inboundConnectorId: inboundConnectorId
+        )
+        return try await self.updateInboundConnectorApplicationAssociations(input, logger: logger)
+    }
+
     /// Updates the content and status of IP rules. Traffic from a source is allowed when the source satisfies either the IpRestrictionRule, VpcIdRestrictionRule, or VpcEndpointIdRestrictionRule. To use this operation, you must provide the entire map of rules. You can use the DescribeIpRestriction operation to get the current rule map.
     @Sendable
     @inlinable
@@ -10397,6 +11394,50 @@ public struct QuickSight: AWSService {
             revokePermissions: revokePermissions
         )
         return try await self.updateKnowledgeBasePermissions(input, logger: logger)
+    }
+
+    /// Updates the refresh schedule for an Amazon Quick Sight knowledge base. Use this operation to change how often the knowledge base refreshes, or to enable or disable the schedule. Specify the schedule by its ScheduleId. The operation changes only the fields that you provide. Any field that you omit keeps its existing value.
+    @Sendable
+    @inlinable
+    public func updateKnowledgeBaseRefreshSchedule(_ input: UpdateKnowledgeBaseRefreshScheduleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateKnowledgeBaseRefreshScheduleResponse {
+        try await self.client.execute(
+            operation: "UpdateKnowledgeBaseRefreshSchedule", 
+            path: "/v1/accounts/{AwsAccountId}/knowledge-bases/{KnowledgeBaseId}/kb-refresh-schedules/{ScheduleId}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the refresh schedule for an Amazon Quick Sight knowledge base. Use this operation to change how often the knowledge base refreshes, or to enable or disable the schedule. Specify the schedule by its ScheduleId. The operation changes only the fields that you provide. Any field that you omit keeps its existing value.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the knowledge base.
+    ///   - knowledgeBaseId: The unique identifier for the knowledge base.
+    ///   - scheduleFrequency: The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs. If you don't specify this parameter, the schedule keeps its existing frequency.
+    ///   - scheduleId: The unique identifier for the refresh schedule to update.
+    ///   - startTime: The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify this parameter, the schedule keeps its existing start time.
+    ///   - state: The state of the refresh schedule. A schedule that isn't ENABLED doesn't run refreshes. If you don't specify this parameter, the schedule keeps its existing state.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateKnowledgeBaseRefreshSchedule(
+        awsAccountId: String,
+        knowledgeBaseId: String,
+        scheduleFrequency: KnowledgeBaseRefreshFrequency? = nil,
+        scheduleId: String,
+        startTime: Date? = nil,
+        state: ScheduleState? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateKnowledgeBaseRefreshScheduleResponse {
+        let input = UpdateKnowledgeBaseRefreshScheduleRequest(
+            awsAccountId: awsAccountId, 
+            knowledgeBaseId: knowledgeBaseId, 
+            scheduleFrequency: scheduleFrequency, 
+            scheduleId: scheduleId, 
+            startTime: startTime, 
+            state: state
+        )
+        return try await self.updateKnowledgeBaseRefreshSchedule(input, logger: logger)
     }
 
     /// Updates the properties of an existing limits profile.
@@ -10625,6 +11666,41 @@ public struct QuickSight: AWSService {
             schedule: schedule
         )
         return try await self.updateRefreshSchedule(input, logger: logger)
+    }
+
+    /// Updates the service role configuration that Amazon Quick Sight uses to access resources in your Amazon Web Services account. To use this operation, you must have the quicksight:UpdateResourcePermissions and iam:PassRole permissions. Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is registered (the home Region). You can switch from a role managed by Amazon Quick Sight to a customer-managed role, or replace one customer-managed role with another. You can't use this operation to switch back to a role managed by Amazon Quick Sight.
+    @Sendable
+    @inlinable
+    public func updateResourcePermissions(_ input: UpdateResourcePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateResourcePermissionsResponse {
+        try await self.client.execute(
+            operation: "UpdateResourcePermissions", 
+            path: "/accounts/{AwsAccountId}/account-resource-permissions", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the service role configuration that Amazon Quick Sight uses to access resources in your Amazon Web Services account. To use this operation, you must have the quicksight:UpdateResourcePermissions and iam:PassRole permissions. Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is registered (the home Region). You can switch from a role managed by Amazon Quick Sight to a customer-managed role, or replace one customer-managed role with another. You can't use this operation to switch back to a role managed by Amazon Quick Sight.
+    ///
+    /// Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account whose service role configuration you want to update.
+    ///   - customerManagedRoleArn: The ARN of the customer-managed role that you want Amazon Quick Sight to use. To use this operation, you must have the iam:PassRole permission for the role. Configure the role as follows:   The role must belong to the Amazon Web Services account specified by AwsAccountId.   Configure the role trust policy to allow the Amazon Quick Sight service principal to call sts:AssumeRole.   Attach a permissions policy that allows access to the resources that you want Amazon Quick Sight to use.   To use features that rely on session tags, configure the role trust policy to allow the Amazon Quick Sight service principal to call sts:TagSession.   If the role doesn't exist or its trust policy doesn't allow sts:AssumeRole, the request returns an AccessDeniedException. When you call this operation, Amazon Quick Sight attempts to assume the role with session tags and records whether the attempt succeeds. If you later add or remove sts:TagSession from the trust policy, call this operation again with the same role ARN to refresh the stored capability.
+    ///   - roleType: The type of service role that you want Amazon Quick Sight to use. The only supported value for this operation is CUSTOMER_MANAGED. Requests that specify QUICKSIGHT_MANAGED are rejected.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateResourcePermissions(
+        awsAccountId: String,
+        customerManagedRoleArn: String,
+        roleType: ServiceRoleType,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateResourcePermissionsResponse {
+        let input = UpdateResourcePermissionsRequest(
+            awsAccountId: awsAccountId, 
+            customerManagedRoleArn: customerManagedRoleArn, 
+            roleType: roleType
+        )
+        return try await self.updateResourcePermissions(input, logger: logger)
     }
 
     /// Updates the custom permissions that are associated with a role.
@@ -11469,7 +12545,7 @@ public struct QuickSight: AWSService {
 extension QuickSight {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: QuickSight, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -11563,6 +12639,46 @@ extension QuickSight {
             namespace: namespace
         )
         return self.describeFolderResolvedPermissionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAccessControlApplications(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAccessControlApplicationsPaginator(
+        _ input: ListAccessControlApplicationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAccessControlApplicationsRequest, ListAccessControlApplicationsResponse> {
+        return .init(
+            input: input,
+            command: self.listAccessControlApplications,
+            inputKey: \ListAccessControlApplicationsRequest.nextToken,
+            outputKey: \ListAccessControlApplicationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAccessControlApplications(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - maxResults: The maximum number of results to return. The default is 100.
+    ///   - namespace: The namespace to filter by. If you don't specify a namespace, access control applications in all namespaces are returned.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAccessControlApplicationsPaginator(
+        awsAccountId: String,
+        maxResults: Int? = nil,
+        namespace: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAccessControlApplicationsRequest, ListAccessControlApplicationsResponse> {
+        let input = ListAccessControlApplicationsRequest(
+            awsAccountId: awsAccountId, 
+            maxResults: maxResults, 
+            namespace: namespace
+        )
+        return self.listAccessControlApplicationsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listActionConnectors(_:logger:)``.
@@ -12369,6 +13485,86 @@ extension QuickSight {
         return self.listIAMPolicyAssignmentsForUserPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listInboundConnectorApplicationAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInboundConnectorApplicationAssociationsPaginator(
+        _ input: ListInboundConnectorApplicationAssociationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListInboundConnectorApplicationAssociationsRequest, ListInboundConnectorApplicationAssociationsResponse> {
+        return .init(
+            input: input,
+            command: self.listInboundConnectorApplicationAssociations,
+            inputKey: \ListInboundConnectorApplicationAssociationsRequest.nextToken,
+            outputKey: \ListInboundConnectorApplicationAssociationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listInboundConnectorApplicationAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - inboundConnectorId: The ID of the inbound connector.
+    ///   - maxResults: The maximum number of results to return. The default is 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInboundConnectorApplicationAssociationsPaginator(
+        awsAccountId: String,
+        inboundConnectorId: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListInboundConnectorApplicationAssociationsRequest, ListInboundConnectorApplicationAssociationsResponse> {
+        let input = ListInboundConnectorApplicationAssociationsRequest(
+            awsAccountId: awsAccountId, 
+            inboundConnectorId: inboundConnectorId, 
+            maxResults: maxResults
+        )
+        return self.listInboundConnectorApplicationAssociationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listInboundConnectors(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInboundConnectorsPaginator(
+        _ input: ListInboundConnectorsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListInboundConnectorsRequest, ListInboundConnectorsResponse> {
+        return .init(
+            input: input,
+            command: self.listInboundConnectors,
+            inputKey: \ListInboundConnectorsRequest.nextToken,
+            outputKey: \ListInboundConnectorsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listInboundConnectors(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the Quick Sight account.
+    ///   - maxResults: The maximum number of results to return. The default is 100.
+    ///   - type: The inbound connector type to filter by.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInboundConnectorsPaginator(
+        awsAccountId: String,
+        maxResults: Int? = nil,
+        type: [InboundConnectorType]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListInboundConnectorsRequest, ListInboundConnectorsResponse> {
+        let input = ListInboundConnectorsRequest(
+            awsAccountId: awsAccountId, 
+            maxResults: maxResults, 
+            type: type
+        )
+        return self.listInboundConnectorsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listIngestions(_:logger:)``.
     ///
     /// - Parameters:
@@ -12407,6 +13603,46 @@ extension QuickSight {
             maxResults: maxResults
         )
         return self.listIngestionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listKnowledgeBaseRefreshSchedules(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listKnowledgeBaseRefreshSchedulesPaginator(
+        _ input: ListKnowledgeBaseRefreshSchedulesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListKnowledgeBaseRefreshSchedulesRequest, ListKnowledgeBaseRefreshSchedulesResponse> {
+        return .init(
+            input: input,
+            command: self.listKnowledgeBaseRefreshSchedules,
+            inputKey: \ListKnowledgeBaseRefreshSchedulesRequest.nextToken,
+            outputKey: \ListKnowledgeBaseRefreshSchedulesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listKnowledgeBaseRefreshSchedules(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - awsAccountId: The ID of the Amazon Web Services account that contains the knowledge base.
+    ///   - knowledgeBaseId: The unique identifier for the knowledge base.
+    ///   - maxResults: The maximum number of results to return in a single page. Valid values are 1 through 100. If you don't specify a value, the default is 25.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listKnowledgeBaseRefreshSchedulesPaginator(
+        awsAccountId: String,
+        knowledgeBaseId: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListKnowledgeBaseRefreshSchedulesRequest, ListKnowledgeBaseRefreshSchedulesResponse> {
+        let input = ListKnowledgeBaseRefreshSchedulesRequest(
+            awsAccountId: awsAccountId, 
+            knowledgeBaseId: knowledgeBaseId, 
+            maxResults: maxResults
+        )
+        return self.listKnowledgeBaseRefreshSchedulesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listKnowledgeBases(_:logger:)``.
@@ -12558,6 +13794,49 @@ extension QuickSight {
             maxResults: maxResults
         )
         return self.listOAuthClientApplicationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listPrincipalsForPolicy(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPrincipalsForPolicyPaginator(
+        _ input: ListPrincipalsForPolicyRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListPrincipalsForPolicyRequest, ListPrincipalsForPolicyResponse> {
+        return .init(
+            input: input,
+            command: self.listPrincipalsForPolicy,
+            inputKey: \ListPrincipalsForPolicyRequest.nextToken,
+            outputKey: \ListPrincipalsForPolicyResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listPrincipalsForPolicy(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - accountId: The ID of the Amazon Web Services account that contains the policy.
+    ///   - maxResults: The maximum number of results to return in a single call. Valid range is 1–100. If you don't specify a value, the operation returns up to 100 results.
+    ///   - policyArn: The ARN of the policy.
+    ///   - principalType: An optional filter that limits the results to principals of the specified type. If you don't specify a value, the operation returns principals of all types. You can specify one of the following values:    USER – An Amazon Quick Sight user.    GROUP – An Amazon Quick Sight group.    ACCOUNT – The Amazon Quick Sight account.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPrincipalsForPolicyPaginator(
+        accountId: String,
+        maxResults: Int? = nil,
+        policyArn: String,
+        principalType: PrincipalType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListPrincipalsForPolicyRequest, ListPrincipalsForPolicyResponse> {
+        let input = ListPrincipalsForPolicyRequest(
+            accountId: accountId, 
+            maxResults: maxResults, 
+            policyArn: policyArn, 
+            principalType: principalType
+        )
+        return self.listPrincipalsForPolicyPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listRoleMemberships(_:logger:)``.
@@ -13507,6 +14786,18 @@ extension QuickSight.DescribeFolderResolvedPermissionsRequest: AWSPaginateToken 
     }
 }
 
+extension QuickSight.ListAccessControlApplicationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> QuickSight.ListAccessControlApplicationsRequest {
+        return .init(
+            awsAccountId: self.awsAccountId,
+            maxResults: self.maxResults,
+            namespace: self.namespace,
+            nextToken: token
+        )
+    }
+}
+
 extension QuickSight.ListActionConnectorsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListActionConnectorsRequest {
@@ -13747,12 +15038,48 @@ extension QuickSight.ListIAMPolicyAssignmentsRequest: AWSPaginateToken {
     }
 }
 
+extension QuickSight.ListInboundConnectorApplicationAssociationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> QuickSight.ListInboundConnectorApplicationAssociationsRequest {
+        return .init(
+            awsAccountId: self.awsAccountId,
+            inboundConnectorId: self.inboundConnectorId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension QuickSight.ListInboundConnectorsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> QuickSight.ListInboundConnectorsRequest {
+        return .init(
+            awsAccountId: self.awsAccountId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            type: self.type
+        )
+    }
+}
+
 extension QuickSight.ListIngestionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> QuickSight.ListIngestionsRequest {
         return .init(
             awsAccountId: self.awsAccountId,
             dataSetId: self.dataSetId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension QuickSight.ListKnowledgeBaseRefreshSchedulesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> QuickSight.ListKnowledgeBaseRefreshSchedulesRequest {
+        return .init(
+            awsAccountId: self.awsAccountId,
+            knowledgeBaseId: self.knowledgeBaseId,
             maxResults: self.maxResults,
             nextToken: token
         )
@@ -13800,6 +15127,19 @@ extension QuickSight.ListOAuthClientApplicationsRequest: AWSPaginateToken {
             awsAccountId: self.awsAccountId,
             maxResults: self.maxResults,
             nextToken: token
+        )
+    }
+}
+
+extension QuickSight.ListPrincipalsForPolicyRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> QuickSight.ListPrincipalsForPolicyRequest {
+        return .init(
+            accountId: self.accountId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            policyArn: self.policyArn,
+            principalType: self.principalType
         )
     }
 }

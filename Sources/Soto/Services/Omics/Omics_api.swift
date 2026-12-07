@@ -3568,13 +3568,16 @@ public struct Omics: AWSService {
     ///   - cacheBehavior: The cache behavior for the run. You specify this value if you want to override the default behavior for the cache. You had set the default value when you created the cache. For more information, see Run cache behavior in the Amazon Web Services HealthOmics User Guide.
     ///   - cacheId: Identifier of the cache associated with this run. If you don't specify a cache ID, no task outputs are cached for this run.
     ///   - configurationName: Optional configuration name to use for the workflow run.
-    ///   - engineSettings: Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles).
+    ///   - engineSettings: Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration).
     ///   - logLevel: A log level for the run.
     ///   - name: A name for the run. This is recommended to view and organize runs in the Amazon Web Services HealthOmics console and CloudWatch logs.
     ///   - networkingMode: Optional configuration for run networking behavior. If not specified, this will default to RESTRICTED.
     ///   - outputUri: An output S3 URI for the run. The S3 bucket must be in the same region as the workflow. The role ARN must have permission to write to this S3 bucket.
-    ///   - parameters: Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation.
+    ///   - outputUriPrefixMode: You can control the path prefixes that the service adds beneath outputUri. If you don't specify a value, the service uses SERVICE_DEFINED, which adds a run-specific prefix.
+    ///   - parameters: Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation. To supply the parameters in a file in S3 instead, use parametersUri. Specify either parameters or parametersUri, not both.
+    ///   - parametersUri: The S3 URI of a JSON file that contains the run parameters. Use this field instead of parameters when your parameters are too large for the request. Specify either parameters or parametersUri, not both. Amazon Web Services HealthOmics validates the file after StartRun returns. If the file isn't valid, Amazon Web Services HealthOmics fails the run with the failure reason INVALID_RUN_PARAMETERS. For more information about permissions, limits, and other requirements, see Amazon Web Services HealthOmics run inputs and Amazon Web Services HealthOmics service quotas in the Amazon Web Services HealthOmics User Guide.
     ///   - priority: Use the run priority (highest: 1) to establish the order of runs in a run group when you start a run. If multiple runs share the same priority, the run that was initiated first will have the higher priority. Runs that do not belong to a run group can be assigned a priority. The priorities of these runs are ranked among other runs that are not in a run group. For more information, see Run priority in the Amazon Web Services HealthOmics User Guide.
+    ///   - requesterPaysEnabled: Specifies whether the workflow run that this request starts can read inputs from Amazon S3 buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is false.
     ///   - requestId: An idempotency token used to dedupe retry requests so that duplicate runs are not created.
     ///   - retentionMode: The retention mode for the run. The default value is RETAIN.  Amazon Web Services HealthOmics stores a fixed number of runs that are available to the console and API. In the default mode (RETAIN), you need to remove runs manually when the number of run exceeds the maximum. If you set the retention mode to REMOVE, Amazon Web Services HealthOmics automatically removes runs (that have mode set to REMOVE) when the number of run exceeds the maximum. All run logs are available in CloudWatch logs, if you need information about a run that is no longer available to the API. For more information about retention mode, see Specifying run retention mode in the Amazon Web Services HealthOmics User Guide.
     ///   - roleArn: A service role for the run. The roleArn requires access to Amazon Web Services HealthOmics, S3, Cloudwatch logs, and EC2. An example roleArn is arn:aws:iam::123456789012:role/omics-service-role-serviceRole-W8O1XMPL7QZ. In this example, the Amazon Web Services account ID is 123456789012 and the role name is omics-service-role-serviceRole-W8O1XMPL7QZ.
@@ -3600,8 +3603,11 @@ public struct Omics: AWSService {
         name: String? = nil,
         networkingMode: NetworkingMode? = nil,
         outputUri: String,
+        outputUriPrefixMode: RunOutputUriPrefixMode? = nil,
         parameters: AWSDocument? = nil,
+        parametersUri: String? = nil,
         priority: Int? = nil,
+        requesterPaysEnabled: Bool? = nil,
         requestId: String = StartRunRequest.idempotencyToken(),
         retentionMode: RunRetentionMode? = nil,
         roleArn: String,
@@ -3627,8 +3633,11 @@ public struct Omics: AWSService {
             name: name, 
             networkingMode: networkingMode, 
             outputUri: outputUri, 
+            outputUriPrefixMode: outputUriPrefixMode, 
             parameters: parameters, 
+            parametersUri: parametersUri, 
             priority: priority, 
+            requesterPaysEnabled: requesterPaysEnabled, 
             requestId: requestId, 
             retentionMode: retentionMode, 
             roleArn: roleArn, 
@@ -4167,7 +4176,7 @@ public struct Omics: AWSService {
 extension Omics {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Omics, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

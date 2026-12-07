@@ -176,8 +176,11 @@ public struct Invoicing: AWSService {
     ///   - buyerIdentifier: The unique identifier for the buyer in the procurement portal.
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
     ///   - contacts: List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.
+    ///   - einvoiceDeliveryEmail: The production email address that receives customer invoices for Zip.
     ///   - einvoiceDeliveryEnabled: Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.
     ///   - einvoiceDeliveryPreference: Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.
+    ///   - marketplacePunchOutEnabled: Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.
+    ///   - marketplacePunchOutPreference: The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when MarketplacePunchOutEnabled is true.
     ///   - procurementPortalInstanceEndpoint: The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
     ///   - procurementPortalName: The name of the procurement portal.
     ///   - procurementPortalSharedSecret: The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.
@@ -185,7 +188,7 @@ public struct Invoicing: AWSService {
     ///   - resourceTags: The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value.
     ///   - selector: 
     ///   - supplierDomain: The domain identifier for the supplier in the procurement portal.
-    ///   - supplierIdentifier: The unique identifier for the supplier in the procurement portal.
+    ///   - supplierIdentifier: Specifies the supplier identifier in the procurement portal. The value depends on the portal:   For Coupa, specify a free-form value.   For all other portals, call ListProcurementPortals to get the portal identifier, and then call ListProcurementPortalSuppliers. Use the exact SupplierIdentifier that the operation returns for the appropriate environment.
     ///   - testEnvPreference: Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.
     ///   - logger: Logger use during operation
     @inlinable
@@ -194,8 +197,11 @@ public struct Invoicing: AWSService {
         buyerIdentifier: String,
         clientToken: String? = CreateProcurementPortalPreferenceRequest.idempotencyToken(),
         contacts: [Contact],
+        einvoiceDeliveryEmail: String? = nil,
         einvoiceDeliveryEnabled: Bool,
         einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil,
+        marketplacePunchOutEnabled: Bool? = nil,
+        marketplacePunchOutPreference: MarketplacePunchOutPreference? = nil,
         procurementPortalInstanceEndpoint: String? = nil,
         procurementPortalName: ProcurementPortalName,
         procurementPortalSharedSecret: String? = nil,
@@ -212,8 +218,11 @@ public struct Invoicing: AWSService {
             buyerIdentifier: buyerIdentifier, 
             clientToken: clientToken, 
             contacts: contacts, 
+            einvoiceDeliveryEmail: einvoiceDeliveryEmail, 
             einvoiceDeliveryEnabled: einvoiceDeliveryEnabled, 
             einvoiceDeliveryPreference: einvoiceDeliveryPreference, 
+            marketplacePunchOutEnabled: marketplacePunchOutEnabled, 
+            marketplacePunchOutPreference: marketplacePunchOutPreference, 
             procurementPortalInstanceEndpoint: procurementPortalInstanceEndpoint, 
             procurementPortalName: procurementPortalName, 
             procurementPortalSharedSecret: procurementPortalSharedSecret, 
@@ -489,7 +498,7 @@ public struct Invoicing: AWSService {
         return try await self.listProcurementPortalPreferences(input, logger: logger)
     }
 
-    /// Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.
+    /// Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.
     @Sendable
     @inlinable
     public func listProcurementPortalSuppliers(_ input: ListProcurementPortalSuppliersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProcurementPortalSuppliersResponse {
@@ -502,7 +511,7 @@ public struct Invoicing: AWSService {
             logger: logger
         )
     }
-    /// Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.
+    /// Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.
     ///
     /// Parameters:
     ///   - maxResults: The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value. Default is 100.
@@ -605,6 +614,8 @@ public struct Invoicing: AWSService {
     ///   - contacts: Updated list of contact information for portal administrators and technical contacts.
     ///   - einvoiceDeliveryEnabled: Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.
     ///   - einvoiceDeliveryPreference: Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.
+    ///   - marketplacePunchOutEnabled: Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.
+    ///   - marketplacePunchOutPreference: The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when MarketplacePunchOutEnabled is true.
     ///   - procurementPortalInstanceEndpoint: The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
     ///   - procurementPortalPreferenceArn: The Amazon Resource Name (ARN) of the procurement portal preference to update.
     ///   - procurementPortalSharedSecret: The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.
@@ -618,6 +629,8 @@ public struct Invoicing: AWSService {
         contacts: [Contact],
         einvoiceDeliveryEnabled: Bool,
         einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil,
+        marketplacePunchOutEnabled: Bool? = nil,
+        marketplacePunchOutPreference: MarketplacePunchOutPreference? = nil,
         procurementPortalInstanceEndpoint: String? = nil,
         procurementPortalPreferenceArn: String,
         procurementPortalSharedSecret: String? = nil,
@@ -631,6 +644,8 @@ public struct Invoicing: AWSService {
             contacts: contacts, 
             einvoiceDeliveryEnabled: einvoiceDeliveryEnabled, 
             einvoiceDeliveryPreference: einvoiceDeliveryPreference, 
+            marketplacePunchOutEnabled: marketplacePunchOutEnabled, 
+            marketplacePunchOutPreference: marketplacePunchOutPreference, 
             procurementPortalInstanceEndpoint: procurementPortalInstanceEndpoint, 
             procurementPortalPreferenceArn: procurementPortalPreferenceArn, 
             procurementPortalSharedSecret: procurementPortalSharedSecret, 
@@ -861,7 +876,7 @@ public struct Invoicing: AWSService {
 extension Invoicing {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Invoicing, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

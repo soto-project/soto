@@ -452,6 +452,8 @@ extension EKS {
         case controlPlaneEgressMode = "ControlPlaneEgressMode"
         case deletionProtection = "DeletionProtection"
         case desiredSize = "DesiredSize"
+        case disabledServices = "DisabledServices"
+        case enableCrossNamespace = "EnableCrossNamespace"
         case encryptionConfig = "EncryptionConfig"
         case endpointPrivateAccess = "EndpointPrivateAccess"
         case endpointPublicAccess = "EndpointPublicAccess"
@@ -650,6 +652,51 @@ extension EKS {
         private enum CodingKeys: String, CodingKey {
             case namespaces = "namespaces"
             case type = "type"
+        }
+    }
+
+    public struct AckConfigRequest: AWSEncodableShape {
+        /// A list of ACK service names whose controllers are turned off for this capability, for example s3, ec2, and iam. Resources of a disabled service aren't reconciled until you re-enable the service. To keep all services enabled, omit this field or specify an empty list. An unrecognized service name is accepted and stored but turns nothing off, and DescribeCapability returns the list exactly as you supplied it. For more information, see ACK capability configuration options in the Amazon EKS User Guide.
+        public let disabledServices: [String]?
+        /// Specifies whether ACK controllers resolve resource references to resources in a different Kubernetes namespace. Set this value to true to allow references to resolve to resources in another namespace. If you don't specify this value, or you omit the ack configuration entirely, the capability is created with this value set to false and references must remain within the same namespace.
+        public let enableCrossNamespace: Bool?
+
+        @inlinable
+        public init(disabledServices: [String]? = nil, enableCrossNamespace: Bool? = nil) {
+            self.disabledServices = disabledServices
+            self.enableCrossNamespace = enableCrossNamespace
+        }
+
+        public func validate(name: String) throws {
+            try self.disabledServices?.forEach {
+                try validate($0, name: "disabledServices[]", parent: name, max: 63)
+                try validate($0, name: "disabledServices[]", parent: name, min: 1)
+                try validate($0, name: "disabledServices[]", parent: name, pattern: "^[a-z][a-z0-9]*$")
+            }
+            try self.validate(self.disabledServices, name: "disabledServices", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case disabledServices = "disabledServices"
+            case enableCrossNamespace = "enableCrossNamespace"
+        }
+    }
+
+    public struct AckConfigResponse: AWSDecodableShape {
+        /// The list of ACK service names whose controllers are turned off for this capability. Existing custom resource definitions remain installed, and resources of a disabled service aren't reconciled until the service is re-enabled.
+        public let disabledServices: [String]?
+        /// Indicates whether ACK controllers resolve resource references to resources in a different Kubernetes namespace. This value reflects the setting that's in effect, and is false if you never specified a value. Capabilities that were using cross-namespace references before this setting became available have this value set to true, so their behavior is unchanged.
+        public let enableCrossNamespace: Bool?
+
+        @inlinable
+        public init(disabledServices: [String]? = nil, enableCrossNamespace: Bool? = nil) {
+            self.disabledServices = disabledServices
+            self.enableCrossNamespace = enableCrossNamespace
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case disabledServices = "disabledServices"
+            case enableCrossNamespace = "enableCrossNamespace"
         }
     }
 
@@ -1499,33 +1546,42 @@ extension EKS {
     }
 
     public struct CapabilityConfigurationRequest: AWSEncodableShape {
+        /// Configuration settings specific to ACK (Amazon Web Services Controllers for Kubernetes) capabilities. This field is only used when creating or updating an ACK capability.
+        public let ack: AckConfigRequest?
         /// Configuration settings specific to Argo CD capabilities. This field is only used when creating or updating an Argo CD capability.
         public let argoCd: ArgoCdConfigRequest?
 
         @inlinable
-        public init(argoCd: ArgoCdConfigRequest? = nil) {
+        public init(ack: AckConfigRequest? = nil, argoCd: ArgoCdConfigRequest? = nil) {
+            self.ack = ack
             self.argoCd = argoCd
         }
 
         public func validate(name: String) throws {
+            try self.ack?.validate(name: "\(name).ack")
             try self.argoCd?.validate(name: "\(name).argoCd")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case ack = "ack"
             case argoCd = "argoCd"
         }
     }
 
     public struct CapabilityConfigurationResponse: AWSDecodableShape {
+        /// Configuration settings for an ACK (Amazon Web Services Controllers for Kubernetes) capability, including the cross-namespace reference setting and the list of disabled services.
+        public let ack: AckConfigResponse?
         /// Configuration settings for an Argo CD capability, including the server URL and other Argo CD-specific settings.
         public let argoCd: ArgoCdConfigResponse?
 
         @inlinable
-        public init(argoCd: ArgoCdConfigResponse? = nil) {
+        public init(ack: AckConfigResponse? = nil, argoCd: ArgoCdConfigResponse? = nil) {
+            self.ack = ack
             self.argoCd = argoCd
         }
 
         private enum CodingKeys: String, CodingKey {
+            case ack = "ack"
             case argoCd = "argoCd"
         }
     }
@@ -2243,6 +2299,20 @@ extension EKS {
         }
     }
 
+    public struct CrdManagementConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Indicates if Gateway API CRD management is enabled on your EKS Auto Mode cluster. If CRD management is enabled, EKS Auto Mode will create and update the Gateway API CRDs in your EKS Auto Mode cluster.
+        public let managed: Bool?
+
+        @inlinable
+        public init(managed: Bool? = nil) {
+            self.managed = managed
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case managed = "managed"
+        }
+    }
+
     public struct CreateAccessConfigRequest: AWSEncodableShape {
         /// The desired authentication mode for the cluster. If you create a cluster by using the EKS API, Amazon Web Services SDKs, or CloudFormation, the default is CONFIG_MAP. If you create the cluster by using the Amazon Web Services Management Console, the default value is API_AND_CONFIG_MAP.
         public let authenticationMode: AuthenticationMode?
@@ -2269,11 +2339,11 @@ extension EKS {
         public let clusterName: String
         /// The value for name that you've specified for kind: Group as a subject in a Kubernetes RoleBinding or ClusterRoleBinding object. Amazon EKS doesn't confirm that the value for name exists in any bindings on your cluster. You can specify one or more names. Kubernetes authorizes the principalArn of the access entry to access any cluster objects that you've specified in a Kubernetes Role or ClusterRole object that is also specified in a binding's roleRef. For more information about creating Kubernetes RoleBinding, ClusterRoleBinding, Role, or ClusterRole objects, see Using RBAC Authorization in the Kubernetes documentation. If you want Amazon EKS to authorize the principalArn (instead of, or in addition to Kubernetes authorizing the principalArn), you can associate one or more access policies to the access entry using AssociateAccessPolicy. If you associate any access policies, the principalARN has all permissions assigned in the associated access policies and all permissions in any Kubernetes Role or ClusterRole objects that the group names are bound to.
         public let kubernetesGroups: [String]?
-        /// The ARN of the IAM principal for the AccessEntry. You can specify one ARN for each access entry. You can't specify the same ARN in more than one access entry. This value can't be changed after access entry creation. The valid principals differ depending on the type of the access entry in the type field. For STANDARD access entries, you can use every IAM principal type. For nodes (EC2 (for EKS Auto Mode), EC2_LINUX, EC2_WINDOWS, FARGATE_LINUX, and HYBRID_LINUX), the only valid ARN is IAM roles.  You can't use the STS session principal type with access entries because this is a temporary principal for each session and not a permanent identity that can be assigned permissions.  IAM best practices recommend using IAM roles with temporary credentials, rather than IAM users with long-term credentials.
+        /// The ARN of the IAM principal for the AccessEntry. You can specify one ARN for each access entry. You can't specify the same ARN in more than one access entry. This value can't be changed after access entry creation. The valid principals differ depending on the type of the access entry in the type field. For STANDARD access entries, you can use every IAM principal type. For nodes (EC2, EC2_LINUX, EC2_WINDOWS, FARGATE_LINUX, and HYBRID_LINUX), the only valid ARN is IAM roles.  You can't use the STS session principal type with access entries because this is a temporary principal for each session and not a permanent identity that can be assigned permissions.  IAM best practices recommend using IAM roles with temporary credentials, rather than IAM users with long-term credentials.
         public let principalArn: String
         /// Metadata that assists with categorization and organization. Each tag consists of a key and an optional value. You define both. Tags don't propagate to any other cluster or Amazon Web Services resources.
         public let tags: [String: String]?
-        /// The type of the new access entry. Valid values are STANDARD, FARGATE_LINUX, EC2_LINUX, EC2_WINDOWS, EC2 (for EKS Auto Mode), HYBRID_LINUX, and HYPERPOD_LINUX.  If the principalArn is for an IAM role that's used for self-managed Amazon EC2 nodes, specify EC2_LINUX or EC2_WINDOWS. Amazon EKS grants the necessary permissions to the node for you. If the principalArn is for any other purpose, specify STANDARD. If you don't specify a value, Amazon EKS sets the value to STANDARD. If you have the access mode of the cluster set to API_AND_CONFIG_MAP, it's unnecessary to create access entries for IAM roles used with Fargate profiles or managed Amazon EC2 nodes, because Amazon EKS creates entries in the aws-auth ConfigMap for the roles. You can't change this value once you've created the access entry. If you set the value to EC2_LINUX or EC2_WINDOWS, you can't specify values for kubernetesGroups, or associate an AccessPolicy to the access entry.
+        /// The type of the new access entry. Valid values are STANDARD, FARGATE_LINUX, EC2_LINUX, EC2_WINDOWS, EC2, HYBRID_LINUX, and HYPERPOD_LINUX.  If the principalArn is for an IAM role that's used for self-managed Amazon EC2 nodes, specify EC2_LINUX or EC2_WINDOWS. Amazon EKS grants the necessary permissions to the node for you. If the principalArn is for any other purpose, specify STANDARD. If you don't specify a value, Amazon EKS sets the value to STANDARD. If you have the access mode of the cluster set to API_AND_CONFIG_MAP, it's unnecessary to create access entries for IAM roles used with Fargate profiles or managed Amazon EC2 nodes, because Amazon EKS creates entries in the aws-auth ConfigMap for the roles. You can't change this value once you've created the access entry. If you set the value to EC2_LINUX or EC2_WINDOWS, you can't specify values for kubernetesGroups, or associate an AccessPolicy to the access entry.
         public let type: String?
         /// The username to authenticate to Kubernetes with. We recommend not specifying a username and letting Amazon EKS specify it for you. For more information about the value Amazon EKS specifies for you, or constraints before specifying your own username, see Creating access entries in the Amazon EKS User Guide.
         public let username: String?
@@ -2994,9 +3064,11 @@ extension EKS {
         public let tags: [String: String]?
         /// The Amazon Resource Name (ARN) of the target IAM role to associate with the service account. This role is assumed by using the EKS Pod Identity association role, then the credentials for this role are injected into the Pod. When you run applications on Amazon EKS, your application might need to access Amazon Web Services resources from a different role that exists in the same or different Amazon Web Services account. For example, your application running in “Account A” might need to access resources, such as Amazon S3 buckets in “Account B” or within “Account A” itself. You can create a association to access Amazon Web Services resources in “Account B” by creating two IAM roles: a role in “Account A” and a role in “Account B” (which can be the same or different account), each with the necessary trust and permission policies. After you provide these roles in the IAM role and Target IAM role fields, EKS will perform role chaining to ensure your application gets the required permissions. This means Role A will assume Role B, allowing your Pods to securely access resources like S3 buckets in the target account.
         public let targetRoleArn: String?
+        /// The workload identity configuration for the association. Workload identity gives each workload a SPIFFE ID in addition to the permissions that the IAM role grants. By default, the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no additional configuration. It can also be delivered as an X.509 certificate or a JWT. Workload identity applies only to Pods that are created after it's enabled. To enable workload identity, set enabled to true and provide templateArn and providerArn. You can't enable workload identity on an association that also sets targetRoleArn. You create the workload identity template, its policy, and the IAM Workload Identity Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust policy of the IAM role in roleArn must also allow the sts:SetContext action in addition to sts:AssumeRole. EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads that use this association fail.
+        public let workloadIdentityConfig: WorkloadIdentityConfigRequest?
 
         @inlinable
-        public init(clientRequestToken: String? = CreatePodIdentityAssociationRequest.idempotencyToken(), clusterName: String, disableSessionTags: Bool? = nil, namespace: String, policy: String? = nil, roleArn: String, serviceAccount: String, tags: [String: String]? = nil, targetRoleArn: String? = nil) {
+        public init(clientRequestToken: String? = CreatePodIdentityAssociationRequest.idempotencyToken(), clusterName: String, disableSessionTags: Bool? = nil, namespace: String, policy: String? = nil, roleArn: String, serviceAccount: String, tags: [String: String]? = nil, targetRoleArn: String? = nil, workloadIdentityConfig: WorkloadIdentityConfigRequest? = nil) {
             self.clientRequestToken = clientRequestToken
             self.clusterName = clusterName
             self.disableSessionTags = disableSessionTags
@@ -3006,6 +3078,7 @@ extension EKS {
             self.serviceAccount = serviceAccount
             self.tags = tags
             self.targetRoleArn = targetRoleArn
+            self.workloadIdentityConfig = workloadIdentityConfig
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -3020,6 +3093,7 @@ extension EKS {
             try container.encode(self.serviceAccount, forKey: .serviceAccount)
             try container.encodeIfPresent(self.tags, forKey: .tags)
             try container.encodeIfPresent(self.targetRoleArn, forKey: .targetRoleArn)
+            try container.encodeIfPresent(self.workloadIdentityConfig, forKey: .workloadIdentityConfig)
         }
 
         public func validate(name: String) throws {
@@ -3041,6 +3115,7 @@ extension EKS {
             case serviceAccount = "serviceAccount"
             case tags = "tags"
             case targetRoleArn = "targetRoleArn"
+            case workloadIdentityConfig = "workloadIdentityConfig"
         }
     }
 
@@ -4317,14 +4392,18 @@ extension EKS {
     public struct ElasticLoadBalancing: AWSEncodableShape & AWSDecodableShape {
         /// Indicates if the load balancing capability is enabled on your EKS Auto Mode cluster. If the load balancing capability is enabled, EKS Auto Mode will create and delete load balancers in your Amazon Web Services account.
         public let enabled: Bool?
+        /// Indicates the current configuration of the Kubernetes Gateway API for the load balancing capability on your EKS Auto Mode cluster. For more information, see EKS Auto Mode load balancing capability in the Amazon EKS User Guide.
+        public let gatewayApi: GatewayApiConfiguration?
 
         @inlinable
-        public init(enabled: Bool? = nil) {
+        public init(enabled: Bool? = nil, gatewayApi: GatewayApiConfiguration? = nil) {
             self.enabled = enabled
+            self.gatewayApi = gatewayApi
         }
 
         private enum CodingKeys: String, CodingKey {
             case enabled = "enabled"
+            case gatewayApi = "gatewayApi"
         }
     }
 
@@ -4504,6 +4583,20 @@ extension EKS {
         private enum CodingKeys: String, CodingKey {
             case labels = "labels"
             case namespace = "namespace"
+        }
+    }
+
+    public struct GatewayApiConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Indicates the current configuration of Gateway API custom resource definition (CRD) management on your EKS Auto Mode cluster. For example, if CRD management is enabled or disabled.
+        public let crds: CrdManagementConfiguration?
+
+        @inlinable
+        public init(crds: CrdManagementConfiguration? = nil) {
+            self.crds = crds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case crds = "crds"
         }
     }
 
@@ -6554,9 +6647,11 @@ extension EKS {
         public let tags: [String: String]?
         /// The Amazon Resource Name (ARN) of the target IAM role to associate with the service account. This role is assumed by using the EKS Pod Identity association role, then the credentials for this role are injected into the Pod.
         public let targetRoleArn: String?
+        /// The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires.
+        public let workloadIdentityConfig: WorkloadIdentityConfigResponse?
 
         @inlinable
-        public init(associationArn: String? = nil, associationId: String? = nil, clusterName: String? = nil, createdAt: Date? = nil, disableSessionTags: Bool? = nil, externalId: String? = nil, modifiedAt: Date? = nil, namespace: String? = nil, ownerArn: String? = nil, policy: String? = nil, roleArn: String? = nil, serviceAccount: String? = nil, tags: [String: String]? = nil, targetRoleArn: String? = nil) {
+        public init(associationArn: String? = nil, associationId: String? = nil, clusterName: String? = nil, createdAt: Date? = nil, disableSessionTags: Bool? = nil, externalId: String? = nil, modifiedAt: Date? = nil, namespace: String? = nil, ownerArn: String? = nil, policy: String? = nil, roleArn: String? = nil, serviceAccount: String? = nil, tags: [String: String]? = nil, targetRoleArn: String? = nil, workloadIdentityConfig: WorkloadIdentityConfigResponse? = nil) {
             self.associationArn = associationArn
             self.associationId = associationId
             self.clusterName = clusterName
@@ -6571,6 +6666,7 @@ extension EKS {
             self.serviceAccount = serviceAccount
             self.tags = tags
             self.targetRoleArn = targetRoleArn
+            self.workloadIdentityConfig = workloadIdentityConfig
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -6588,6 +6684,7 @@ extension EKS {
             case serviceAccount = "serviceAccount"
             case tags = "tags"
             case targetRoleArn = "targetRoleArn"
+            case workloadIdentityConfig = "workloadIdentityConfig"
         }
     }
 
@@ -7398,6 +7495,33 @@ extension EKS {
         }
     }
 
+    public struct UpdateAckConfig: AWSEncodableShape {
+        /// An updated list of ACK service names whose controllers are turned off for this capability. This list replaces the previous list instead of merging with it, so specify the complete set of services that you want turned off. If you omit this field, the previous list is unchanged. To turn all services back on, specify an empty list.
+        public let disabledServices: [String]?
+        /// Specifies whether ACK controllers resolve resource references to resources in a different Kubernetes namespace. Set this value to false to require references to remain within the same namespace, or true to allow cross-namespace references. If you omit this field, the current value is unchanged.
+        public let enableCrossNamespace: Bool?
+
+        @inlinable
+        public init(disabledServices: [String]? = nil, enableCrossNamespace: Bool? = nil) {
+            self.disabledServices = disabledServices
+            self.enableCrossNamespace = enableCrossNamespace
+        }
+
+        public func validate(name: String) throws {
+            try self.disabledServices?.forEach {
+                try validate($0, name: "disabledServices[]", parent: name, max: 63)
+                try validate($0, name: "disabledServices[]", parent: name, min: 1)
+                try validate($0, name: "disabledServices[]", parent: name, pattern: "^[a-z][a-z0-9]*$")
+            }
+            try self.validate(self.disabledServices, name: "disabledServices", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case disabledServices = "disabledServices"
+            case enableCrossNamespace = "enableCrossNamespace"
+        }
+    }
+
     public struct UpdateAddonRequest: AWSEncodableShape {
         /// The name of the add-on. The name must match one of the names returned by  ListAddons .
         public let addonName: String
@@ -7492,15 +7616,23 @@ extension EKS {
     }
 
     public struct UpdateCapabilityConfiguration: AWSEncodableShape {
+        /// Configuration updates specific to ACK (Amazon Web Services Controllers for Kubernetes) capabilities.
+        public let ack: UpdateAckConfig?
         /// Configuration updates specific to Argo CD capabilities.
         public let argoCd: UpdateArgoCdConfig?
 
         @inlinable
-        public init(argoCd: UpdateArgoCdConfig? = nil) {
+        public init(ack: UpdateAckConfig? = nil, argoCd: UpdateArgoCdConfig? = nil) {
+            self.ack = ack
             self.argoCd = argoCd
         }
 
+        public func validate(name: String) throws {
+            try self.ack?.validate(name: "\(name).ack")
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case ack = "ack"
             case argoCd = "argoCd"
         }
     }
@@ -7538,6 +7670,10 @@ extension EKS {
             try container.encodeIfPresent(self.configuration, forKey: .configuration)
             try container.encodeIfPresent(self.deletePropagationPolicy, forKey: .deletePropagationPolicy)
             try container.encodeIfPresent(self.roleArn, forKey: .roleArn)
+        }
+
+        public func validate(name: String) throws {
+            try self.configuration?.validate(name: "\(name).configuration")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -7974,9 +8110,11 @@ extension EKS {
         public let roleArn: String?
         /// The Amazon Resource Name (ARN) of the target IAM role to associate with the service account. This role is assumed by using the EKS Pod Identity association role, then the credentials for this role are injected into the Pod. When you run applications on Amazon EKS, your application might need to access Amazon Web Services resources from a different role that exists in the same or different Amazon Web Services account. For example, your application running in “Account A” might need to access resources, such as buckets in “Account B” or within “Account A” itself. You can create a association to access Amazon Web Services resources in “Account B” by creating two IAM roles: a role in “Account A” and a role in “Account B” (which can be the same or different account), each with the necessary trust and permission policies. After you provide these roles in the IAM role and Target IAM role fields, EKS will perform role chaining to ensure your application gets the required permissions. This means Role A will assume Role B, allowing your Pods to securely access resources like S3 buckets in the target account.
         public let targetRoleArn: String?
+        /// The workload identity configuration to change on the association. Omit a member to keep its current value. To change the template or provider, provide both ARNs, even if only one changes. Changing the ARNs doesn't change enabled.    Enable: Set enabled to true. Provide templateArn and providerArn unless the association already has them. The trust policy of the IAM role must allow sts:SetContext. Workload identity applies only to Pods that are created after it's enabled. Recreate existing Pods to have them receive the identity.    Disable: Set enabled to false. The association keeps its ARNs, so you can enable workload identity again without providing them.    Clear the ARNs: Set templateArn and providerArn to an empty string. You can do this only while workload identity is disabled, or in the same request that disables it.   You can't use targetRoleArn while workload identity is enabled. To switch to workload identity, set enabled to true and clear targetRoleArn in the same request. To switch back, set enabled to false and set targetRoleArn in the same request. Changes to workload identity can take several hours to take effect. Workloads that are already running might continue to receive new workload identities until their current session expires, and identities that were already issued remain valid until they expire.
+        public let workloadIdentityConfig: WorkloadIdentityConfigRequest?
 
         @inlinable
-        public init(associationId: String, clientRequestToken: String? = UpdatePodIdentityAssociationRequest.idempotencyToken(), clusterName: String, disableSessionTags: Bool? = nil, policy: String? = nil, roleArn: String? = nil, targetRoleArn: String? = nil) {
+        public init(associationId: String, clientRequestToken: String? = UpdatePodIdentityAssociationRequest.idempotencyToken(), clusterName: String, disableSessionTags: Bool? = nil, policy: String? = nil, roleArn: String? = nil, targetRoleArn: String? = nil, workloadIdentityConfig: WorkloadIdentityConfigRequest? = nil) {
             self.associationId = associationId
             self.clientRequestToken = clientRequestToken
             self.clusterName = clusterName
@@ -7984,6 +8122,7 @@ extension EKS {
             self.policy = policy
             self.roleArn = roleArn
             self.targetRoleArn = targetRoleArn
+            self.workloadIdentityConfig = workloadIdentityConfig
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -7996,6 +8135,7 @@ extension EKS {
             try container.encodeIfPresent(self.policy, forKey: .policy)
             try container.encodeIfPresent(self.roleArn, forKey: .roleArn)
             try container.encodeIfPresent(self.targetRoleArn, forKey: .targetRoleArn)
+            try container.encodeIfPresent(self.workloadIdentityConfig, forKey: .workloadIdentityConfig)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -8004,6 +8144,7 @@ extension EKS {
             case policy = "policy"
             case roleArn = "roleArn"
             case targetRoleArn = "targetRoleArn"
+            case workloadIdentityConfig = "workloadIdentityConfig"
         }
     }
 
@@ -8201,6 +8342,50 @@ extension EKS {
             case minSize = "minSize"
             case poolState = "poolState"
             case reuseOnScaleIn = "reuseOnScaleIn"
+        }
+    }
+
+    public struct WorkloadIdentityConfigRequest: AWSEncodableShape {
+        /// Whether workload identity is enabled for the association. This value is required when you include workloadIdentityConfig in a create request. When you update an association, omit this value to keep the current value.
+        public let enabled: Bool?
+        /// The Amazon Resource Name (ARN) of the IAM Workload Identity Provider to use for the association. The provider is the authority that issues the workload's identity context. It can be in the same Amazon Web Services account as the cluster, or it can be an organization-level provider. Provide providerArn and templateArn together.
+        public let providerArn: String?
+        /// The Amazon Resource Name (ARN) of the IAM workload identity template to use for the association. The template defines how attested facts about the workload, such as its Kubernetes namespace, service account, and Pod, are rendered into the workload's SPIFFE ID. The template's policy defines the attestation that a Pod must satisfy to receive a workload identity. The template must be in the same Amazon Web Services account as the cluster. Provide templateArn and providerArn together.
+        public let templateArn: String?
+
+        @inlinable
+        public init(enabled: Bool? = nil, providerArn: String? = nil, templateArn: String? = nil) {
+            self.enabled = enabled
+            self.providerArn = providerArn
+            self.templateArn = templateArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "enabled"
+            case providerArn = "providerArn"
+            case templateArn = "templateArn"
+        }
+    }
+
+    public struct WorkloadIdentityConfigResponse: AWSDecodableShape {
+        /// Whether workload identity is enabled for the association. When this value is false, the templateArn and providerArn values, if present, aren't in effect.
+        public let enabled: Bool?
+        /// The Amazon Resource Name (ARN) of the IAM Workload Identity Provider that's stored on the association.
+        public let providerArn: String?
+        /// The Amazon Resource Name (ARN) of the IAM workload identity template that's stored on the association.
+        public let templateArn: String?
+
+        @inlinable
+        public init(enabled: Bool? = nil, providerArn: String? = nil, templateArn: String? = nil) {
+            self.enabled = enabled
+            self.providerArn = providerArn
+            self.templateArn = templateArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "enabled"
+            case providerArn = "providerArn"
+            case templateArn = "templateArn"
         }
     }
 

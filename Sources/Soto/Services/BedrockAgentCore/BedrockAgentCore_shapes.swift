@@ -45,6 +45,25 @@ extension BedrockAgentCore {
         public var description: String { return self.rawValue }
     }
 
+    public enum AgentInsightArchiveStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case archived = "ARCHIVED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AgentInsightCustomerMetadataStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "AVAILABLE"
+        case customerKeyUnavailable = "CUSTOMER_KEY_UNAVAILABLE"
+        case unavailable = "UNAVAILABLE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AmountMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case exact = "EXACT"
+        case upto = "UPTO"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AutomationStreamStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disabled = "DISABLED"
         case enabled = "ENABLED"
@@ -95,6 +114,15 @@ extension BedrockAgentCore {
         public var description: String { return self.rawValue }
     }
 
+    public enum BuyerApprovalStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case buyerApprovalConfirmed = "BUYER_APPROVAL_CONFIRMED"
+        case buyerApprovalExpired = "BUYER_APPROVAL_EXPIRED"
+        case buyerApprovalInProgress = "BUYER_APPROVAL_IN_PROGRESS"
+        case buyerApprovalRejected = "BUYER_APPROVAL_REJECTED"
+        case buyerApprovalRequired = "BUYER_APPROVAL_REQUIRED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum CapacityProviderSessionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "Active"
         case deleted = "Deleted"
@@ -102,6 +130,23 @@ extension BedrockAgentCore {
         case deprovisioning = "Deprovisioning"
         case provisioning = "Provisioning"
         case stopped = "Stopped"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum CaptureStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Capture acknowledged by the provider but not yet confirmed (PayPal "PENDING", Amazon Pay "Pending"). Not counted in the intent's capturedAmount until it settles.
+        case capturePending = "CAPTURE_PENDING"
+        /// Funds captured.
+        case captured = "CAPTURED"
+        /// Capture failed.
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum CaptureStrategy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case future = "FUTURE"
+        case instant = "INSTANT"
+        case setup = "SETUP"
         public var description: String { return self.rawValue }
     }
 
@@ -148,6 +193,20 @@ extension BedrockAgentCore {
         public var description: String { return self.rawValue }
     }
 
+    public enum DatasetGenerationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The generation finished and added its examples to the dataset's draft.
+        case completed = "COMPLETED"
+        /// The generation finished, but some sessions failed. See errorDetails for the errors.
+        case completedWithErrors = "COMPLETED_WITH_ERRORS"
+        /// The generation record is being deleted.
+        case deleting = "DELETING"
+        /// The generation failed. See failureReason for the reason.
+        case failed = "FAILED"
+        /// The generation is running.
+        case inProgress = "IN_PROGRESS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DescriptorType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case a2a = "A2A"
         case agentSkills = "AGENT_SKILLS"
@@ -168,6 +227,33 @@ extension BedrockAgentCore {
 
     public enum ExtractionMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case skip = "SKIP"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FindingTargetType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case spanId = "SPAN_ID"
+        case spanName = "SPAN_NAME"
+        case traceId = "TRACE_ID"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum GenerationFilterOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case contains = "Contains"
+        case equals = "Equals"
+        case greaterThan = "GreaterThan"
+        case greaterThanOrEqual = "GreaterThanOrEqual"
+        case lessThan = "LessThan"
+        case lessThanOrEqual = "LessThanOrEqual"
+        case notContains = "NotContains"
+        case notEquals = "NotEquals"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum GroundTruthField: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The agent's final response.
+        case expectedResponse = "expected_response"
+        /// The sequence of tool calls the agent made.
+        case expectedTrajectory = "expected_trajectory"
         public var description: String { return self.rawValue }
     }
 
@@ -250,6 +336,11 @@ extension BedrockAgentCore {
         public var description: String { return self.rawValue }
     }
 
+    public enum InsightType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failure = "FAILURE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum InsightsFailureCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case codingDependencyIssues = "coding-use-case-specific-failure-types-category-dependency-issues"
         case codingEdgeCaseOversights = "coding-use-case-specific-failure-types-category-edge-case-oversights"
@@ -290,6 +381,18 @@ extension BedrockAgentCore {
 
     public enum InstrumentBalanceToken: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case usdc = "USDC"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum JwkEllipticCurve: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case p256 = "P-256"
+        case p384 = "P-384"
+        case p521 = "P-521"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum JwkKeyType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ec = "EC"
         public var description: String { return self.rawValue }
     }
 
@@ -348,6 +451,12 @@ extension BedrockAgentCore {
         public var description: String { return self.rawValue }
     }
 
+    public enum PayPalEnvironmentType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case live = "LIVE"
+        case sandbox = "SANDBOX"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PaymentHttpMethodType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case delete = "DELETE"
         case get = "GET"
@@ -371,6 +480,46 @@ extension BedrockAgentCore {
         public var description: String { return self.rawValue }
     }
 
+    public enum PaymentIntentCurrency: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case eur = "EUR"
+        case usd = "USD"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PaymentIntentStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Funds have been authorized (held) but not yet captured (FUTURE capture strategy).
+        case authorized = "AUTHORIZED"
+        /// Payment intent has been cancelled (abandoned before authorization, or authorization voided).
+        case cancelled = "CANCELLED"
+        /// Funds have been captured.
+        case captured = "CAPTURED"
+        /// Payment intent has been created.
+        case created = "CREATED"
+        /// The payment failed (decline, authorization expiry, or terminal error).
+        case failed = "FAILED"
+        /// Payment intent has been initiated with a partner.
+        case initiated = "INITIATED"
+        /// Part of the authorized funds has been captured; further captures may follow. For SETUP
+        /// (save-and-reuse), part of the UPTO ceiling has been charged off-session; further charges may
+        /// follow until the ceiling is reached.
+        case partiallyCaptured = "PARTIALLY_CAPTURED"
+        /// SETUP (save-and-reuse): the first off-session charge against the saved method was declined.
+        /// Terminal. A later declined charge fails without changing a PARTIALLY_CAPTURED intent.
+        case paymentDeclined = "PAYMENT_DECLINED"
+        /// SETUP (save-and-reuse): the first off-session charge needs the buyer to authenticate again.
+        /// Terminal. A later charge that needs authentication fails without changing a PARTIALLY_CAPTURED
+        /// intent.
+        case reauthRequired = "REAUTH_REQUIRED"
+        /// SETUP (save-and-reuse): the buyer abandoned or failed the hosted save. Terminal.
+        case saveFailed = "SAVE_FAILED"
+        /// SETUP (save-and-reuse): the Stripe-hosted setup Checkout Session was created at
+        /// InitiatePaymentIntent and is waiting for the buyer to save a payment method.
+        case savePending = "SAVE_PENDING"
+        /// SETUP (save-and-reuse): a payment method was saved and can be charged off-session later.
+        case saved = "SAVED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PaymentSessionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "ACTIVE"
         case deleted = "DELETED"
@@ -384,6 +533,7 @@ extension BedrockAgentCore {
     }
 
     public enum PaymentType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsBillingX402 = "AWS_BILLING_X402"
         case cryptoX402 = "CRYPTO_X402"
         case mpp = "MPP"
         public var description: String { return self.rawValue }
@@ -411,6 +561,115 @@ extension BedrockAgentCore {
         public var description: String { return self.rawValue }
     }
 
+    public enum RecordExpiryAction: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case remove = "REMOVE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RedactionIdentifier: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case address = "ADDRESS"
+        case awsSecretKey = "AWS_SECRET_KEY"
+        case bankAccountNumberDe = "BANK_ACCOUNT_NUMBER_DE"
+        case bankAccountNumberEs = "BANK_ACCOUNT_NUMBER_ES"
+        case bankAccountNumberFr = "BANK_ACCOUNT_NUMBER_FR"
+        case bankAccountNumberGb = "BANK_ACCOUNT_NUMBER_GB"
+        case bankAccountNumberIt = "BANK_ACCOUNT_NUMBER_IT"
+        case bankAccountNumberUs = "BANK_ACCOUNT_NUMBER_US"
+        case cepCodeBr = "CEP_CODE_BR"
+        case cnpjBr = "CNPJ_BR"
+        case cpfCodeBr = "CPF_CODE_BR"
+        case creditCardExpiration = "CREDIT_CARD_EXPIRATION"
+        case creditCardMagneticStripe = "CREDIT_CARD_MAGNETIC_STRIPE"
+        case creditCardNumber = "CREDIT_CARD_NUMBER"
+        case creditCardSecurityCode = "CREDIT_CARD_SECURITY_CODE"
+        case dateOfBirth = "DATE_OF_BIRTH"
+        case driversLicenseAt = "DRIVERS_LICENSE_AT"
+        case driversLicenseAu = "DRIVERS_LICENSE_AU"
+        case driversLicenseBe = "DRIVERS_LICENSE_BE"
+        case driversLicenseBg = "DRIVERS_LICENSE_BG"
+        case driversLicenseCa = "DRIVERS_LICENSE_CA"
+        case driversLicenseCy = "DRIVERS_LICENSE_CY"
+        case driversLicenseCz = "DRIVERS_LICENSE_CZ"
+        case driversLicenseDe = "DRIVERS_LICENSE_DE"
+        case driversLicenseDk = "DRIVERS_LICENSE_DK"
+        case driversLicenseEe = "DRIVERS_LICENSE_EE"
+        case driversLicenseEs = "DRIVERS_LICENSE_ES"
+        case driversLicenseFi = "DRIVERS_LICENSE_FI"
+        case driversLicenseFr = "DRIVERS_LICENSE_FR"
+        case driversLicenseGb = "DRIVERS_LICENSE_GB"
+        case driversLicenseGr = "DRIVERS_LICENSE_GR"
+        case driversLicenseHr = "DRIVERS_LICENSE_HR"
+        case driversLicenseHu = "DRIVERS_LICENSE_HU"
+        case driversLicenseIe = "DRIVERS_LICENSE_IE"
+        case driversLicenseIt = "DRIVERS_LICENSE_IT"
+        case driversLicenseLt = "DRIVERS_LICENSE_LT"
+        case driversLicenseLu = "DRIVERS_LICENSE_LU"
+        case driversLicenseLv = "DRIVERS_LICENSE_LV"
+        case driversLicenseMt = "DRIVERS_LICENSE_MT"
+        case driversLicenseNl = "DRIVERS_LICENSE_NL"
+        case driversLicensePl = "DRIVERS_LICENSE_PL"
+        case driversLicensePt = "DRIVERS_LICENSE_PT"
+        case driversLicenseRo = "DRIVERS_LICENSE_RO"
+        case driversLicenseSe = "DRIVERS_LICENSE_SE"
+        case driversLicenseSi = "DRIVERS_LICENSE_SI"
+        case driversLicenseSk = "DRIVERS_LICENSE_SK"
+        case driversLicenseUs = "DRIVERS_LICENSE_US"
+        case drugEnforcementAgencyNumberUs = "DRUG_ENFORCEMENT_AGENCY_NUMBER_US"
+        case electoralRollNumberGb = "ELECTORAL_ROLL_NUMBER_GB"
+        case emailAddress = "EMAIL_ADDRESS"
+        case healthInsuranceCardNumberEu = "HEALTH_INSURANCE_CARD_NUMBER_EU"
+        case healthInsuranceClaimNumberUs = "HEALTH_INSURANCE_CLAIM_NUMBER_US"
+        case healthInsuranceNumberFr = "HEALTH_INSURANCE_NUMBER_FR"
+        case healthcareProcedureCodeUs = "HEALTHCARE_PROCEDURE_CODE_US"
+        case individualTaxIdentificationNumberUs = "INDIVIDUAL_TAX_IDENTIFICATION_NUMBER_US"
+        case inseeCodeFr = "INSEE_CODE_FR"
+        case ipAddress = "IP_ADDRESS"
+        case latLong = "LAT_LONG"
+        case medicareBeneficiaryNumberUs = "MEDICARE_BENEFICIARY_NUMBER_US"
+        case name = "NAME"
+        case nationalDrugCodeUs = "NATIONAL_DRUG_CODE_US"
+        case nationalIdentificationNumberDe = "NATIONAL_IDENTIFICATION_NUMBER_DE"
+        case nationalIdentificationNumberEs = "NATIONAL_IDENTIFICATION_NUMBER_ES"
+        case nationalIdentificationNumberIt = "NATIONAL_IDENTIFICATION_NUMBER_IT"
+        case nationalInsuranceNumberGb = "NATIONAL_INSURANCE_NUMBER_GB"
+        case nationalProviderIdUs = "NATIONAL_PROVIDER_ID_US"
+        case nhsNumberGb = "NHS_NUMBER_GB"
+        case nieNumberEs = "NIE_NUMBER_ES"
+        case nifNumberEs = "NIF_NUMBER_ES"
+        case openSshPrivateKey = "OPEN_SSH_PRIVATE_KEY"
+        case passportNumberCa = "PASSPORT_NUMBER_CA"
+        case passportNumberDe = "PASSPORT_NUMBER_DE"
+        case passportNumberEs = "PASSPORT_NUMBER_ES"
+        case passportNumberFr = "PASSPORT_NUMBER_FR"
+        case passportNumberGb = "PASSPORT_NUMBER_GB"
+        case passportNumberIt = "PASSPORT_NUMBER_IT"
+        case passportNumberUs = "PASSPORT_NUMBER_US"
+        case permanentResidenceNumberCa = "PERMANENT_RESIDENCE_NUMBER_CA"
+        case personalHealthNumberCa = "PERSONAL_HEALTH_NUMBER_CA"
+        case pgpPrivateKey = "PGP_PRIVATE_KEY"
+        case phoneNumberBr = "PHONE_NUMBER_BR"
+        case phoneNumberDe = "PHONE_NUMBER_DE"
+        case phoneNumberEs = "PHONE_NUMBER_ES"
+        case phoneNumberFr = "PHONE_NUMBER_FR"
+        case phoneNumberGb = "PHONE_NUMBER_GB"
+        case phoneNumberIt = "PHONE_NUMBER_IT"
+        case phoneNumberUs = "PHONE_NUMBER_US"
+        case pkcsPrivateKey = "PKCS_PRIVATE_KEY"
+        case postalCodeCa = "POSTAL_CODE_CA"
+        case puttyPrivateKey = "PUTTY_PRIVATE_KEY"
+        case rgNumberBr = "RG_NUMBER_BR"
+        case socialInsuranceNumberCa = "SOCIAL_INSURANCE_NUMBER_CA"
+        case ssnEs = "SSN_ES"
+        case ssnUs = "SSN_US"
+        case taxIdDe = "TAX_ID_DE"
+        case taxIdEs = "TAX_ID_ES"
+        case taxIdFr = "TAX_ID_FR"
+        case taxIdGb = "TAX_ID_GB"
+        case vehicleIdentificationNumber = "VEHICLE_IDENTIFICATION_NUMBER"
+        case zipCodeUs = "ZIP_CODE_US"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RegistryRecordStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case approved = "APPROVED"
         case deprecated = "DEPRECATED"
@@ -426,6 +685,20 @@ extension BedrockAgentCore {
         public var description: String { return self.rawValue }
     }
 
+    public enum ResultAggregation: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Matches when every result has the label.
+        case allMatch = "AllMatch"
+        /// Matches when at least one result has the label.
+        case anyMatch = "AnyMatch"
+        /// Uses the highest score.
+        case max = "Max"
+        /// Uses the average score.
+        case mean = "Mean"
+        /// Uses the lowest score.
+        case min = "Min"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ResultDestination: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case dedicatedLogGroup = "DEDICATED_LOG_GROUP"
         case sourceLogGroup = "SOURCE_LOG_GROUP"
@@ -437,6 +710,14 @@ extension BedrockAgentCore {
         case other = "OTHER"
         case tool = "TOOL"
         case user = "USER"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ScenarioType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// A conversation driven by a simulated user, described by an actor profile, an initial input and a maximum number of turns.
+        case dynamic = "DYNAMIC"
+        /// A fixed list of turns, with an optional expected response and expected trajectory.
+        case fixed = "FIXED"
         public var description: String { return self.rawValue }
     }
 
@@ -943,6 +1224,126 @@ extension BedrockAgentCore {
         }
     }
 
+    public enum GenerationFilterValue: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// A Boolean value.
+        case booleanValue(Bool)
+        /// A numeric value.
+        case doubleValue(Double)
+        /// A string value.
+        case stringValue(String)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .booleanValue:
+                let value = try container.decode(Bool.self, forKey: .booleanValue)
+                self = .booleanValue(value)
+            case .doubleValue:
+                let value = try container.decode(Double.self, forKey: .doubleValue)
+                self = .doubleValue(value)
+            case .stringValue:
+                let value = try container.decode(String.self, forKey: .stringValue)
+                self = .stringValue(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .booleanValue(let value):
+                try container.encode(value, forKey: .booleanValue)
+            case .doubleValue(let value):
+                try container.encode(value, forKey: .doubleValue)
+            case .stringValue(let value):
+                try container.encode(value, forKey: .stringValue)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .stringValue(let value):
+                try self.validate(value, name: "stringValue", parent: name, max: 1024)
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case booleanValue = "booleanValue"
+            case doubleValue = "doubleValue"
+            case stringValue = "stringValue"
+        }
+    }
+
+    public enum GenerationSelection: AWSEncodableShape, Sendable {
+        /// Conditions that a session must meet to be selected.
+        case filters(GenerationFilters)
+        /// The sessions and traces to use.
+        case identifiers(GenerationIdentifiers)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .filters(let value):
+                try container.encode(value, forKey: .filters)
+            case .identifiers(let value):
+                try container.encode(value, forKey: .identifiers)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .filters(let value):
+                try value.validate(name: "\(name).filters")
+            case .identifiers(let value):
+                try value.validate(name: "\(name).identifiers")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "filters"
+            case identifiers = "identifiers"
+        }
+    }
+
+    public enum GenerationSelectionRecord: AWSDecodableShape, Sendable {
+        /// The filters the generation was started with.
+        case filters(GenerationFilters)
+        /// The number of session and trace IDs the generation was started with.
+        case identifiers(GenerationIdentifierCounts)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .filters:
+                let value = try container.decode(GenerationFilters.self, forKey: .filters)
+                self = .filters(value)
+            case .identifiers:
+                let value = try container.decode(GenerationIdentifierCounts.self, forKey: .identifiers)
+                self = .identifiers(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "filters"
+            case identifiers = "identifiers"
+        }
+    }
+
     public enum HarnessContentBlock: AWSEncodableShape, Sendable {
         /// Model reasoning content.
         case reasoningContent(HarnessReasoningContentBlock)
@@ -1073,7 +1474,7 @@ extension BedrockAgentCore {
         case awsIam
         /// No authentication.
         case none
-        /// OAuth 2.0 authentication via AgentCore Identity.
+        /// OAuth 2.0 authentication via AgentCore Identity. The AUTHORIZATION_CODE grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when defaultReturnUrl is specified.
         case oauth(OAuthCredentialProvider)
 
         public func encode(to encoder: Encoder) throws {
@@ -1208,8 +1609,30 @@ extension BedrockAgentCore {
         }
     }
 
+    public enum HarnessRemoteMcpOutboundAuth: AWSEncodableShape, Sendable {
+        /// Sign requests to the remote MCP server with Signature Version 4 (SigV4) using the harness execution role. If you don't specify a Region, the harness Region is used.
+        case awsIam(IamCredentialProvider)
+        /// No authentication.
+        case none
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .awsIam(let value):
+                try container.encode(value, forKey: .awsIam)
+            case .none:
+                try container.encode([String: String](), forKey: .none)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsIam = "awsIam"
+            case none = "none"
+        }
+    }
+
     public enum HarnessSkill: AWSEncodableShape, Sendable {
-        /// AWS Skills baked into the Harness's underlying Runtime.
+        /// Amazon Web Services Skills baked into the Harness's underlying Runtime.
         case awsSkills(HarnessSkillAwsSkillsSource)
         /// A git repository containing the skill.
         case git(HarnessSkillGitSource)
@@ -1804,6 +2227,8 @@ extension BedrockAgentCore {
     }
 
     public enum PaymentInput: AWSEncodableShape, Sendable {
+        /// Input for an Amazon Web Services Billing x402 payment, which pays an Amazon Web Services Marketplace seller's quote and charges it to the Amazon Web Services account that owns the payment manager.
+        case awsBillingX402(AwsBillingX402PaymentInput)
         /// Input for a crypto X402 payment.
         case cryptoX402(CryptoX402PaymentInput)
         case mpp(MppPaymentInput)
@@ -1811,6 +2236,8 @@ extension BedrockAgentCore {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .awsBillingX402(let value):
+                try container.encode(value, forKey: .awsBillingX402)
             case .cryptoX402(let value):
                 try container.encode(value, forKey: .cryptoX402)
             case .mpp(let value):
@@ -1820,6 +2247,8 @@ extension BedrockAgentCore {
 
         public func validate(name: String) throws {
             switch self {
+            case .awsBillingX402(let value):
+                try value.validate(name: "\(name).awsBillingX402")
             case .cryptoX402(let value):
                 try value.validate(name: "\(name).cryptoX402")
             case .mpp(let value):
@@ -1828,12 +2257,15 @@ extension BedrockAgentCore {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case awsBillingX402 = "awsBillingX402"
             case cryptoX402 = "cryptoX402"
             case mpp = "mpp"
         }
     }
 
     public enum PaymentOutput: AWSDecodableShape, Sendable {
+        /// Output from an Amazon Web Services Billing x402 payment.
+        case awsBillingX402(AwsBillingX402PaymentOutput)
         /// Output from a crypto X402 payment.
         case cryptoX402(CryptoX402PaymentOutput)
         case mpp(MppPaymentOutput)
@@ -1848,6 +2280,9 @@ extension BedrockAgentCore {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .awsBillingX402:
+                let value = try container.decode(AwsBillingX402PaymentOutput.self, forKey: .awsBillingX402)
+                self = .awsBillingX402(value)
             case .cryptoX402:
                 let value = try container.decode(CryptoX402PaymentOutput.self, forKey: .cryptoX402)
                 self = .cryptoX402(value)
@@ -1858,6 +2293,7 @@ extension BedrockAgentCore {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case awsBillingX402 = "awsBillingX402"
             case cryptoX402 = "cryptoX402"
             case mpp = "mpp"
         }
@@ -1866,16 +2302,24 @@ extension BedrockAgentCore {
     public enum PaymentTokenRequestInput: AWSEncodableShape, Sendable {
         /// The Coinbase CDP token request.
         case coinbaseCdpTokenRequest(CoinbaseCdpTokenRequestInput)
+        /// Request for a short-lived PayPal OAuth2 access token.
+        case payPalTokenRequest(PayPalTokenRequestInput)
         /// The Stripe Privy token request.
         case stripePrivyTokenRequest(StripePrivyTokenRequestInput)
+        /// Request for the Stripe restricted key that the credential provider stores.
+        case stripeTokenRequest(StripeTokenRequestInput)
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
             case .coinbaseCdpTokenRequest(let value):
                 try container.encode(value, forKey: .coinbaseCdpTokenRequest)
+            case .payPalTokenRequest(let value):
+                try container.encode(value, forKey: .payPalTokenRequest)
             case .stripePrivyTokenRequest(let value):
                 try container.encode(value, forKey: .stripePrivyTokenRequest)
+            case .stripeTokenRequest(let value):
+                try container.encode(value, forKey: .stripeTokenRequest)
             }
         }
 
@@ -1885,20 +2329,28 @@ extension BedrockAgentCore {
                 try value.validate(name: "\(name).coinbaseCdpTokenRequest")
             case .stripePrivyTokenRequest(let value):
                 try value.validate(name: "\(name).stripePrivyTokenRequest")
+            default:
+                break
             }
         }
 
         private enum CodingKeys: String, CodingKey {
             case coinbaseCdpTokenRequest = "coinbaseCdpTokenRequest"
+            case payPalTokenRequest = "payPalTokenRequest"
             case stripePrivyTokenRequest = "stripePrivyTokenRequest"
+            case stripeTokenRequest = "stripeTokenRequest"
         }
     }
 
     public enum PaymentTokenResponseOutput: AWSDecodableShape, Sendable {
         /// The Coinbase CDP token response.
         case coinbaseCdpTokenResponse(CoinbaseCdpTokenResponseOutput)
+        /// The short-lived PayPal OAuth2 access token and the environment it is valid in.
+        case payPalTokenResponse(PayPalTokenResponseOutput)
         /// The Stripe Privy token response.
         case stripePrivyTokenResponse(StripePrivyTokenResponseOutput)
+        /// The Stripe restricted key that the credential provider stores.
+        case stripeTokenResponse(StripeTokenResponseOutput)
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -1913,15 +2365,23 @@ extension BedrockAgentCore {
             case .coinbaseCdpTokenResponse:
                 let value = try container.decode(CoinbaseCdpTokenResponseOutput.self, forKey: .coinbaseCdpTokenResponse)
                 self = .coinbaseCdpTokenResponse(value)
+            case .payPalTokenResponse:
+                let value = try container.decode(PayPalTokenResponseOutput.self, forKey: .payPalTokenResponse)
+                self = .payPalTokenResponse(value)
             case .stripePrivyTokenResponse:
                 let value = try container.decode(StripePrivyTokenResponseOutput.self, forKey: .stripePrivyTokenResponse)
                 self = .stripePrivyTokenResponse(value)
+            case .stripeTokenResponse:
+                let value = try container.decode(StripeTokenResponseOutput.self, forKey: .stripeTokenResponse)
+                self = .stripeTokenResponse(value)
             }
         }
 
         private enum CodingKeys: String, CodingKey {
             case coinbaseCdpTokenResponse = "coinbaseCdpTokenResponse"
+            case payPalTokenResponse = "payPalTokenResponse"
             case stripePrivyTokenResponse = "stripePrivyTokenResponse"
+            case stripeTokenResponse = "stripeTokenResponse"
         }
     }
 
@@ -2003,6 +2463,37 @@ extension BedrockAgentCore {
         private enum CodingKeys: String, CodingKey {
             case systemPromptRecommendationResult = "systemPromptRecommendationResult"
             case toolDescriptionRecommendationResult = "toolDescriptionRecommendationResult"
+        }
+    }
+
+    public enum RecordExpirySpecification: AWSEncodableShape, Sendable {
+        /// The action to apply to the existing record expiry configuration. Set to REMOVE to remove a previously configured expiry so that the records no longer expire. This value does not apply when creating records.
+        case action(RecordExpiryAction)
+        /// The duration, in days, after which the records in this request expire. The minimum is 31 days.
+        case recordExpiryDurationDays(Int)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .action(let value):
+                try container.encode(value, forKey: .action)
+            case .recordExpiryDurationDays(let value):
+                try container.encode(value, forKey: .recordExpiryDurationDays)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .recordExpiryDurationDays(let value):
+                try self.validate(value, name: "recordExpiryDurationDays", parent: name, min: 31)
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "action"
+            case recordExpiryDurationDays = "recordExpiryDurationDays"
         }
     }
 
@@ -2154,6 +2645,66 @@ extension BedrockAgentCore {
         private enum CodingKeys: String, CodingKey {
             case efsConfiguration = "efsConfiguration"
             case s3FilesConfiguration = "s3FilesConfiguration"
+        }
+    }
+
+    public enum TraceSourceConfig: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Reads sessions, with their evaluation results, from a batch evaluation.
+        case batchEvaluation(BatchEvaluationSourceConfig)
+        /// Reads sessions from CloudWatch Logs log groups.
+        case cloudWatchLogs(CloudWatchLogsSourceConfig)
+        /// Reads sessions, with their evaluation results, from an online evaluation configuration.
+        case onlineEvaluation(OnlineEvaluationSourceConfig)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .batchEvaluation:
+                let value = try container.decode(BatchEvaluationSourceConfig.self, forKey: .batchEvaluation)
+                self = .batchEvaluation(value)
+            case .cloudWatchLogs:
+                let value = try container.decode(CloudWatchLogsSourceConfig.self, forKey: .cloudWatchLogs)
+                self = .cloudWatchLogs(value)
+            case .onlineEvaluation:
+                let value = try container.decode(OnlineEvaluationSourceConfig.self, forKey: .onlineEvaluation)
+                self = .onlineEvaluation(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .batchEvaluation(let value):
+                try container.encode(value, forKey: .batchEvaluation)
+            case .cloudWatchLogs(let value):
+                try container.encode(value, forKey: .cloudWatchLogs)
+            case .onlineEvaluation(let value):
+                try container.encode(value, forKey: .onlineEvaluation)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .cloudWatchLogs(let value):
+                try value.validate(name: "\(name).cloudWatchLogs")
+            case .onlineEvaluation(let value):
+                try value.validate(name: "\(name).onlineEvaluation")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case batchEvaluation = "batchEvaluation"
+            case cloudWatchLogs = "cloudWatchLogs"
+            case onlineEvaluation = "onlineEvaluation"
         }
     }
 
@@ -2346,6 +2897,108 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct AgentCoreRuntimeInvocation: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the agent runtime endpoint to invoke. Specify an endpoint in the same account and Region as the batch evaluation. The service requires the endpoint and its agent runtime version to be ready. The agent runtime must use the HTTP protocol and IAM inbound authorization.
+        public let agentRuntimeEndpointArn: String
+        /// A JSON object template for the request payload sent to the agent for each turn. The template must contain the placeholder {{turn.input}} exactly once, as the complete value of a JSON string and not as a field name. The service replaces the placeholder with the input of the turn. If the input isn't a string, the service inserts it as a JSON value. If you don't specify a template, the service uses {"prompt": "{{turn.input}}"}.
+        public let requestTemplate: String?
+
+        @inlinable
+        public init(agentRuntimeEndpointArn: String, requestTemplate: String? = nil) {
+            self.agentRuntimeEndpointArn = agentRuntimeEndpointArn
+            self.requestTemplate = requestTemplate
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentRuntimeEndpointArn, name: "agentRuntimeEndpointArn", parent: name, pattern: "^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10}/runtime-endpoint/[a-zA-Z][a-zA-Z0-9_]{0,47}$")
+            try self.validate(self.requestTemplate, name: "requestTemplate", parent: name, max: 10240)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentRuntimeEndpointArn = "agentRuntimeEndpointArn"
+            case requestTemplate = "requestTemplate"
+        }
+    }
+
+    public struct AgentCoreRuntimeInvocationDetails: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the agent runtime endpoint that the batch evaluation invoked.
+        public let agentRuntimeEndpointArn: String
+        /// The version of the agent runtime that the endpoint pointed to when the batch evaluation started. If you update the endpoint after the batch evaluation starts, each later turn uses the version that the endpoint points to when the turn runs.
+        public let agentRuntimeVersion: String
+        /// The request payload template that the batch evaluation used for each turn. If the request didn't specify a template, this is the default template.
+        public let requestTemplate: String?
+
+        @inlinable
+        public init(agentRuntimeEndpointArn: String, agentRuntimeVersion: String, requestTemplate: String? = nil) {
+            self.agentRuntimeEndpointArn = agentRuntimeEndpointArn
+            self.agentRuntimeVersion = agentRuntimeVersion
+            self.requestTemplate = requestTemplate
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentRuntimeEndpointArn = "agentRuntimeEndpointArn"
+            case agentRuntimeVersion = "agentRuntimeVersion"
+            case requestTemplate = "requestTemplate"
+        }
+    }
+
+    public struct AgentInsightSummary: AWSDecodableShape {
+        /// The number of sessions affected by the insight pattern.
+        public let affectedSessionCount: Int?
+        /// The unique identifier of the Agent Insight.
+        public let agentInsightId: String
+        /// The application that the Agent Insight belongs to.
+        public let applicationName: String
+        /// Specifies whether the Agent Insight is active or archived. Valid values:    ACTIVE - The insight is currently active.    ARCHIVED - The insight has been archived.
+        public let archiveStatus: AgentInsightArchiveStatus
+        /// The Batch Evaluation that produced this Insight, when applicable.
+        public let batchEvaluationId: String?
+        /// The date and time when the Agent Insight was first created.
+        public let createdAt: Date
+        /// Specifies whether customer-encrypted metadata is available for the Agent Insight.
+        public let customerMetadataStatus: AgentInsightCustomerMetadataStatus
+        /// A generated description of the Agent Insight that explains the detected pattern and its observed behavior across sessions.
+        public let description: String
+        /// The most recent date and time when the insight pattern was observed.
+        public let lastSeenAt: Date?
+        /// A generated display label for the Agent Insight. This is a human-readable summary of the detected pattern, not an identifier.
+        public let name: String
+        public let type: InsightType
+        /// The date and time when the Agent Insight was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(affectedSessionCount: Int? = nil, agentInsightId: String, applicationName: String, archiveStatus: AgentInsightArchiveStatus, batchEvaluationId: String? = nil, createdAt: Date, customerMetadataStatus: AgentInsightCustomerMetadataStatus, description: String, lastSeenAt: Date? = nil, name: String, type: InsightType, updatedAt: Date) {
+            self.affectedSessionCount = affectedSessionCount
+            self.agentInsightId = agentInsightId
+            self.applicationName = applicationName
+            self.archiveStatus = archiveStatus
+            self.batchEvaluationId = batchEvaluationId
+            self.createdAt = createdAt
+            self.customerMetadataStatus = customerMetadataStatus
+            self.description = description
+            self.lastSeenAt = lastSeenAt
+            self.name = name
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case affectedSessionCount = "affectedSessionCount"
+            case agentInsightId = "agentInsightId"
+            case applicationName = "applicationName"
+            case archiveStatus = "archiveStatus"
+            case batchEvaluationId = "batchEvaluationId"
+            case createdAt = "createdAt"
+            case customerMetadataStatus = "customerMetadataStatus"
+            case description = "description"
+            case lastSeenAt = "lastSeenAt"
+            case name = "name"
+            case type = "type"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct AgentSkillsDescriptor: AWSDecodableShape {
         ///  The structured skill definition with a schema version and content.
         public let skillDefinition: SkillDefinition?
@@ -2376,9 +3029,96 @@ extension BedrockAgentCore {
             self.value = value
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 40)
+            try self.validate(self.value, name: "value", parent: name, min: 1)
+            try self.validate(self.value, name: "value", parent: name, pattern: "^-?(0|[1-9][0-9]{0,17})(\\.[0-9]{1,18})?$")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case currency = "currency"
             case value = "value"
+        }
+    }
+
+    public struct AuthorizePaymentIntentRequest: AWSEncodableShape {
+        /// The agent name associated with this request, used for observability.
+        public let agentName: String?
+        /// Idempotency token to ensure request uniqueness.
+        public let clientToken: String?
+        /// Optional callback result returned by the payment partner after browser interaction.
+        /// Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.
+        public let partnerCallbackResult: String?
+        /// The ID of the payment intent to authorize (must be in INITIATED status).
+        public let paymentIntentId: String
+        /// The ARN of the payment manager that owns this payment intent.
+        public let paymentManagerArn: String
+        /// The user ID associated with this payment intent.
+        public let userId: String?
+
+        @inlinable
+        public init(agentName: String? = nil, clientToken: String? = AuthorizePaymentIntentRequest.idempotencyToken(), partnerCallbackResult: String? = nil, paymentIntentId: String, paymentManagerArn: String, userId: String? = nil) {
+            self.agentName = agentName
+            self.clientToken = clientToken
+            self.partnerCallbackResult = partnerCallbackResult
+            self.paymentIntentId = paymentIntentId
+            self.paymentManagerArn = paymentManagerArn
+            self.userId = userId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeHeader(self.agentName, key: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name")
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.partnerCallbackResult, forKey: .partnerCallbackResult)
+            try container.encode(self.paymentIntentId, forKey: .paymentIntentId)
+            try container.encode(self.paymentManagerArn, forKey: .paymentManagerArn)
+            request.encodeHeader(self.userId, key: "X-Amzn-Bedrock-AgentCore-Payments-User-Id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentName, name: "agentName", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.partnerCallbackResult, name: "partnerCallbackResult", parent: name, max: 4096)
+            try self.validate(self.partnerCallbackResult, name: "partnerCallbackResult", parent: name, min: 1)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, max: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, min: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, pattern: "^payment-intent-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
+            try self.validate(self.userId, name: "userId", parent: name, max: 120)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case partnerCallbackResult = "partnerCallbackResult"
+            case paymentIntentId = "paymentIntentId"
+            case paymentManagerArn = "paymentManagerArn"
+        }
+    }
+
+    public struct AuthorizePaymentIntentResponse: AWSDecodableShape {
+        /// The capture created when captureStrategy=INSTANT (funds captured at authorization).
+        public let capture: Capture?
+        /// The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for INSTANT). For INSTANT,
+        /// if the provider accepted the capture but has not settled it (capture status CAPTURE_PENDING),
+        /// the intent stays INITIATED; call AuthorizePaymentIntent again to refresh it.
+        /// Its partnerAuthorizationReference carries the provider authorization reference.
+        public let paymentIntent: PaymentIntent
+
+        @inlinable
+        public init(capture: Capture? = nil, paymentIntent: PaymentIntent) {
+            self.capture = capture
+            self.paymentIntent = paymentIntent
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case capture = "capture"
+            case paymentIntent = "paymentIntent"
         }
     }
 
@@ -2433,6 +3173,66 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct AwsBillingPaymentOptions: AWSEncodableShape {
+        /// The agent's public key for Demonstrating Proof of Possession (DPoP), as described in RFC 9449. If you specify a key, the payment token is bound to it, and the seller can verify that the token is presented by the holder of the matching private key. If you don't specify a key, the payment token isn't bound to a key.
+        public let dpopJwk: DpopJwk?
+
+        @inlinable
+        public init(dpopJwk: DpopJwk? = nil) {
+            self.dpopJwk = dpopJwk
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dpopJwk = "dpopJwk"
+        }
+    }
+
+    public struct AwsBillingX402PaymentInput: AWSEncodableShape {
+        /// Optional settings for the Amazon Web Services Billing payment.
+        public let options: AwsBillingPaymentOptions?
+        /// The seller's x402 payment requirement for Amazon Web Services Billing, passed unchanged as a JSON object. The service reads the seller-signed quote token from extra.quoteToken and returns a ValidationException if it is missing or invalid. Any change to the quote token invalidates its signature.
+        public let payload: AWSDocument
+        /// The x402 protocol version of the seller's HTTP 402 response, from its x402Version field. For example, 2.
+        public let version: String
+
+        @inlinable
+        public init(options: AwsBillingPaymentOptions? = nil, payload: AWSDocument, version: String) {
+            self.options = options
+            self.payload = payload
+            self.version = version
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.version, name: "version", parent: name, max: 10)
+            try self.validate(self.version, name: "version", parent: name, min: 1)
+            try self.validate(self.version, name: "version", parent: name, pattern: "^[0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case options = "options"
+            case payload = "payload"
+            case version = "version"
+        }
+    }
+
+    public struct AwsBillingX402PaymentOutput: AWSDecodableShape {
+        /// The payment token, a signed JSON Web Token (JWT). Include it when you retry your request to the seller. Treat the payment token as a credential: don't log or share it.
+        public let paymentToken: String
+        /// The x402 protocol version. This is the same value as the version in the request.
+        public let version: String
+
+        @inlinable
+        public init(paymentToken: String, version: String) {
+            self.paymentToken = paymentToken
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case paymentToken = "paymentToken"
+            case version = "version"
+        }
+    }
+
     public struct BasicAuth: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret containing proxy credentials. The secret must be a JSON object with username and password string fields that meet validation requirements. The caller must have secretsmanager:GetSecretValue permission for this ARN. Example secret format: {"username": "proxy_user", "password": "secure_password"}
         public let secretArn: String
@@ -2456,13 +3256,16 @@ extension BedrockAgentCore {
         public let clientToken: String?
         /// The unique ID of the memory resource where records will be created.
         public let memoryId: String
+        /// The record expiry (long-term memory time-to-live) applied to every record created by this request. Set recordExpiryDurationDays to the number of days after which the records expire. Only the expiry provided here is applied; the records' strategy association has no effect on their expiry. If you do not provide this value, the records do not expire. The REMOVE action does not apply when creating records.
+        public let recordExpirySpecification: RecordExpirySpecification?
         /// A list of memory record creation inputs to be processed in the batch operation.
         public let records: [MemoryRecordCreateInput]
 
         @inlinable
-        public init(clientToken: String? = BatchCreateMemoryRecordsInput.idempotencyToken(), memoryId: String, records: [MemoryRecordCreateInput]) {
+        public init(clientToken: String? = BatchCreateMemoryRecordsInput.idempotencyToken(), memoryId: String, recordExpirySpecification: RecordExpirySpecification? = nil, records: [MemoryRecordCreateInput]) {
             self.clientToken = clientToken
             self.memoryId = memoryId
+            self.recordExpirySpecification = recordExpirySpecification
             self.records = records
         }
 
@@ -2471,12 +3274,14 @@ extension BedrockAgentCore {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodePath(self.memoryId, key: "memoryId")
+            try container.encodeIfPresent(self.recordExpirySpecification, forKey: .recordExpirySpecification)
             try container.encode(self.records, forKey: .records)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.memoryId, name: "memoryId", parent: name, min: 12)
             try self.validate(self.memoryId, name: "memoryId", parent: name, pattern: "^(arn:(aws|aws-cn|aws-us-gov):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:memory/)?[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$")
+            try self.recordExpirySpecification?.validate(name: "\(name).recordExpirySpecification")
             try self.records.forEach {
                 try $0.validate(name: "\(name).records[]")
             }
@@ -2485,6 +3290,7 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case clientToken = "clientToken"
+            case recordExpirySpecification = "recordExpirySpecification"
             case records = "records"
         }
     }
@@ -2555,6 +3361,20 @@ extension BedrockAgentCore {
         private enum CodingKeys: String, CodingKey {
             case failedRecords = "failedRecords"
             case successfulRecords = "successfulRecords"
+        }
+    }
+
+    public struct BatchEvaluationSourceConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the batch evaluation.
+        public let batchEvaluationArn: String
+
+        @inlinable
+        public init(batchEvaluationArn: String) {
+            self.batchEvaluationArn = batchEvaluationArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case batchEvaluationArn = "batchEvaluationArn"
         }
     }
 
@@ -2633,12 +3453,15 @@ extension BedrockAgentCore {
     public struct BatchUpdateMemoryRecordsInput: AWSEncodableShape {
         /// The unique ID of the memory resource where records will be updated.
         public let memoryId: String
+        /// The record expiry (long-term memory time-to-live) applied to every record updated by this request. Set recordExpiryDurationDays to configure or overwrite the number of days after which the records expire, or set action to REMOVE to clear a previously configured expiry so that the records no longer expire. When you do not provide this value, the service determines each record's expiry from its current state:   If the record already has an expiry configured, the service resets and reapplies the expiry based on the last applied recordExpiryDurationDays.   If the record does not have an expiry configured, no expiry is applied and the record remains non-expiring. This is the outcome regardless of whether the record's strategy configures an expiry.   Providing an explicit recordExpiryDurationDays always takes precedence: it overwrites an existing expiry, or sets one on a record that previously had none.
+        public let recordExpirySpecification: RecordExpirySpecification?
         /// A list of memory record update inputs to be processed in the batch operation.
         public let records: [MemoryRecordUpdateInput]
 
         @inlinable
-        public init(memoryId: String, records: [MemoryRecordUpdateInput]) {
+        public init(memoryId: String, recordExpirySpecification: RecordExpirySpecification? = nil, records: [MemoryRecordUpdateInput]) {
             self.memoryId = memoryId
+            self.recordExpirySpecification = recordExpirySpecification
             self.records = records
         }
 
@@ -2646,12 +3469,14 @@ extension BedrockAgentCore {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.memoryId, key: "memoryId")
+            try container.encodeIfPresent(self.recordExpirySpecification, forKey: .recordExpirySpecification)
             try container.encode(self.records, forKey: .records)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.memoryId, name: "memoryId", parent: name, min: 12)
             try self.validate(self.memoryId, name: "memoryId", parent: name, pattern: "^(arn:(aws|aws-cn|aws-us-gov):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:memory/)?[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$")
+            try self.recordExpirySpecification?.validate(name: "\(name).recordExpirySpecification")
             try self.records.forEach {
                 try $0.validate(name: "\(name).records[]")
             }
@@ -2659,6 +3484,7 @@ extension BedrockAgentCore {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case recordExpirySpecification = "recordExpirySpecification"
             case records = "records"
         }
     }
@@ -2834,6 +3660,188 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct CancelPaymentIntentRequest: AWSEncodableShape {
+        /// The agent name associated with this request, used for observability.
+        public let agentName: String?
+        /// Idempotency token to ensure request uniqueness.
+        public let clientToken: String?
+        /// The ID of the payment intent to cancel.
+        public let paymentIntentId: String
+        /// The ARN of the payment manager that owns this payment intent.
+        public let paymentManagerArn: String
+        /// The user ID associated with this payment intent.
+        public let userId: String?
+
+        @inlinable
+        public init(agentName: String? = nil, clientToken: String? = CancelPaymentIntentRequest.idempotencyToken(), paymentIntentId: String, paymentManagerArn: String, userId: String? = nil) {
+            self.agentName = agentName
+            self.clientToken = clientToken
+            self.paymentIntentId = paymentIntentId
+            self.paymentManagerArn = paymentManagerArn
+            self.userId = userId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeHeader(self.agentName, key: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name")
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encode(self.paymentIntentId, forKey: .paymentIntentId)
+            try container.encode(self.paymentManagerArn, forKey: .paymentManagerArn)
+            request.encodeHeader(self.userId, key: "X-Amzn-Bedrock-AgentCore-Payments-User-Id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentName, name: "agentName", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, max: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, min: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, pattern: "^payment-intent-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
+            try self.validate(self.userId, name: "userId", parent: name, max: 120)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case paymentIntentId = "paymentIntentId"
+            case paymentManagerArn = "paymentManagerArn"
+        }
+    }
+
+    public struct CancelPaymentIntentResponse: AWSDecodableShape {
+        /// The updated payment intent (status CANCELLED).
+        public let paymentIntent: PaymentIntent
+
+        @inlinable
+        public init(paymentIntent: PaymentIntent) {
+            self.paymentIntent = paymentIntent
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case paymentIntent = "paymentIntent"
+        }
+    }
+
+    public struct Capture: AWSDecodableShape {
+        /// The amount captured.
+        public let captureAmount: PaymentIntentAmount
+        /// The AgentCore identifier for this capture.
+        public let captureId: String
+        /// The timestamp when this capture was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture id).
+        public let partnerCaptureReference: String?
+        /// The status of this capture.
+        public let status: CaptureStatus
+        /// The timestamp when this capture was last updated.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(captureAmount: PaymentIntentAmount, captureId: String, createdAt: Date, partnerCaptureReference: String? = nil, status: CaptureStatus, updatedAt: Date) {
+            self.captureAmount = captureAmount
+            self.captureId = captureId
+            self.createdAt = createdAt
+            self.partnerCaptureReference = partnerCaptureReference
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case captureAmount = "captureAmount"
+            case captureId = "captureId"
+            case createdAt = "createdAt"
+            case partnerCaptureReference = "partnerCaptureReference"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct CapturePaymentIntentRequest: AWSEncodableShape {
+        /// The agent name associated with this request, used for observability.
+        public let agentName: String?
+        /// The amount to capture. Omit to capture the remaining authorized amount.
+        public let captureAmount: PaymentIntentAmount?
+        /// Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically.
+        /// An intent can be captured more than once (partial captures), so the service cannot tell a
+        /// retry from a new capture on its own: the token is what makes them distinguishable. Reuse the
+        /// same clientToken when retrying the same capture (the original result is returned and the
+        /// provider is not charged again); a new clientToken always requests a new capture.
+        public let clientToken: String?
+        /// The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
+        public let paymentIntentId: String
+        /// The ARN of the payment manager that owns this payment intent.
+        public let paymentManagerArn: String
+        /// The user ID associated with this payment intent.
+        public let userId: String?
+
+        @inlinable
+        public init(agentName: String? = nil, captureAmount: PaymentIntentAmount? = nil, clientToken: String? = CapturePaymentIntentRequest.idempotencyToken(), paymentIntentId: String, paymentManagerArn: String, userId: String? = nil) {
+            self.agentName = agentName
+            self.captureAmount = captureAmount
+            self.clientToken = clientToken
+            self.paymentIntentId = paymentIntentId
+            self.paymentManagerArn = paymentManagerArn
+            self.userId = userId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeHeader(self.agentName, key: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name")
+            try container.encodeIfPresent(self.captureAmount, forKey: .captureAmount)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encode(self.paymentIntentId, forKey: .paymentIntentId)
+            try container.encode(self.paymentManagerArn, forKey: .paymentManagerArn)
+            request.encodeHeader(self.userId, key: "X-Amzn-Bedrock-AgentCore-Payments-User-Id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentName, name: "agentName", parent: name, max: 256)
+            try self.captureAmount?.validate(name: "\(name).captureAmount")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, max: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, min: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, pattern: "^payment-intent-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
+            try self.validate(self.userId, name: "userId", parent: name, max: 120)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case captureAmount = "captureAmount"
+            case clientToken = "clientToken"
+            case paymentIntentId = "paymentIntentId"
+            case paymentManagerArn = "paymentManagerArn"
+        }
+    }
+
+    public struct CapturePaymentIntentResponse: AWSDecodableShape {
+        /// The capture that was created.
+        public let capture: Capture
+        /// The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED; capturedAmount rolled up).
+        public let paymentIntent: PaymentIntent
+
+        @inlinable
+        public init(capture: Capture, paymentIntent: PaymentIntent) {
+            self.capture = capture
+            self.paymentIntent = paymentIntent
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case capture = "capture"
+            case paymentIntent = "paymentIntent"
+        }
+    }
+
     public struct Certificate: AWSEncodableShape & AWSDecodableShape {
         /// The location of the certificate.
         public let location: CertificateLocation
@@ -2965,6 +3973,58 @@ extension BedrockAgentCore {
             case logGroupNamePrefixes = "logGroupNamePrefixes"
             case logGroupNames = "logGroupNames"
             case serviceNames = "serviceNames"
+        }
+    }
+
+    public struct CloudWatchLogsSourceConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The end of the time window to read sessions from. The default is the time the generation starts.
+        public let endTime: Date?
+        /// Prefixes of the names of the log groups to read, from 1 to 5. You can't specify this together with logGroupNames.
+        public let logGroupNamePrefixes: [String]?
+        /// The names of the log groups to read, from 1 to 5. You can't specify this together with logGroupNamePrefixes.
+        public let logGroupNames: [String]?
+        /// The service name of the agent, which matches the service.name resource attribute in its traces. Specify exactly one.
+        public let serviceNames: [String]
+        /// The start of the time window to read sessions from. The default is 7 days before endTime.
+        public let startTime: Date?
+
+        @inlinable
+        public init(endTime: Date? = nil, logGroupNamePrefixes: [String]? = nil, logGroupNames: [String]? = nil, serviceNames: [String], startTime: Date? = nil) {
+            self.endTime = endTime
+            self.logGroupNamePrefixes = logGroupNamePrefixes
+            self.logGroupNames = logGroupNames
+            self.serviceNames = serviceNames
+            self.startTime = startTime
+        }
+
+        public func validate(name: String) throws {
+            try self.logGroupNamePrefixes?.forEach {
+                try validate($0, name: "logGroupNamePrefixes[]", parent: name, max: 512)
+                try validate($0, name: "logGroupNamePrefixes[]", parent: name, min: 1)
+                try validate($0, name: "logGroupNamePrefixes[]", parent: name, pattern: "^[.\\-_/#A-Za-z0-9]+$")
+            }
+            try self.validate(self.logGroupNamePrefixes, name: "logGroupNamePrefixes", parent: name, max: 5)
+            try self.validate(self.logGroupNamePrefixes, name: "logGroupNamePrefixes", parent: name, min: 1)
+            try self.logGroupNames?.forEach {
+                try validate($0, name: "logGroupNames[]", parent: name, pattern: "^[.\\-_/#A-Za-z0-9]+$")
+            }
+            try self.validate(self.logGroupNames, name: "logGroupNames", parent: name, max: 5)
+            try self.validate(self.logGroupNames, name: "logGroupNames", parent: name, min: 1)
+            try self.serviceNames.forEach {
+                try validate($0, name: "serviceNames[]", parent: name, max: 256)
+                try validate($0, name: "serviceNames[]", parent: name, min: 1)
+                try validate($0, name: "serviceNames[]", parent: name, pattern: "^[a-zA-Z0-9._-]+$")
+            }
+            try self.validate(self.serviceNames, name: "serviceNames", parent: name, max: 1)
+            try self.validate(self.serviceNames, name: "serviceNames", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endTime = "endTime"
+            case logGroupNamePrefixes = "logGroupNamePrefixes"
+            case logGroupNames = "logGroupNames"
+            case serviceNames = "serviceNames"
+            case startTime = "startTime"
         }
     }
 
@@ -3506,6 +4566,92 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct CreateBuyerApprovalUrlRequest: AWSEncodableShape {
+        /// The agent name associated with this request, used for observability.
+        public let agentName: String?
+        /// Idempotency token used to replay the original created URL response.
+        public let clientToken: String?
+        /// The exact origin that is permitted to embed the Buyer Approval widget.
+        public let parentOrigin: String
+        /// The ID of the payment intent whose current version requires approval.
+        public let paymentIntentId: String
+        /// The ARN of the payment manager that owns this payment intent.
+        public let paymentManagerArn: String
+        /// The user ID associated with this payment intent.
+        public let userId: String?
+
+        @inlinable
+        public init(agentName: String? = nil, clientToken: String? = CreateBuyerApprovalUrlRequest.idempotencyToken(), parentOrigin: String, paymentIntentId: String, paymentManagerArn: String, userId: String? = nil) {
+            self.agentName = agentName
+            self.clientToken = clientToken
+            self.parentOrigin = parentOrigin
+            self.paymentIntentId = paymentIntentId
+            self.paymentManagerArn = paymentManagerArn
+            self.userId = userId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeHeader(self.agentName, key: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name")
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encode(self.parentOrigin, forKey: .parentOrigin)
+            try container.encode(self.paymentIntentId, forKey: .paymentIntentId)
+            try container.encode(self.paymentManagerArn, forKey: .paymentManagerArn)
+            request.encodeHeader(self.userId, key: "X-Amzn-Bedrock-AgentCore-Payments-User-Id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentName, name: "agentName", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.parentOrigin, name: "parentOrigin", parent: name, max: 2048)
+            try self.validate(self.parentOrigin, name: "parentOrigin", parent: name, min: 1)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, max: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, min: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, pattern: "^payment-intent-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
+            try self.validate(self.userId, name: "userId", parent: name, max: 120)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case parentOrigin = "parentOrigin"
+            case paymentIntentId = "paymentIntentId"
+            case paymentManagerArn = "paymentManagerArn"
+        }
+    }
+
+    public struct CreateBuyerApprovalUrlResponse: AWSDecodableShape {
+        /// The URL that opens buyer approval for the payment intent.
+        public let buyerApprovalUrl: String
+        /// Deadline for the first redemption of this URL.
+        @CustomCoding<ISO8601DateCoder>
+        public var expiresAt: Date
+        /// The ID of the payment intent the buyer approval URL is for.
+        public let paymentIntentId: String
+        /// The version of the payment intent that the buyer approves through this URL.
+        public let paymentIntentVersion: Int
+
+        @inlinable
+        public init(buyerApprovalUrl: String, expiresAt: Date, paymentIntentId: String, paymentIntentVersion: Int) {
+            self.buyerApprovalUrl = buyerApprovalUrl
+            self.expiresAt = expiresAt
+            self.paymentIntentId = paymentIntentId
+            self.paymentIntentVersion = paymentIntentVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case buyerApprovalUrl = "buyerApprovalUrl"
+            case expiresAt = "expiresAt"
+            case paymentIntentId = "paymentIntentId"
+            case paymentIntentVersion = "paymentIntentVersion"
+        }
+    }
+
     public struct CreateEventInput: AWSEncodableShape {
         /// The identifier of the actor associated with this event. An actor represents an entity that participates in sessions and generates events.
         public let actorId: String
@@ -3650,7 +4796,7 @@ extension BedrockAgentCore {
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, max: 211)
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, min: 12)
-            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$")
+            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$")
             try self.paymentInstrumentDetails.validate(name: "\(name).paymentInstrumentDetails")
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
@@ -3678,6 +4824,83 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case paymentInstrument = "paymentInstrument"
+        }
+    }
+
+    public struct CreatePaymentIntentRequest: AWSEncodableShape {
+        /// The agent name associated with this request, used for observability.
+        public let agentName: String?
+        /// The capture timing strategy (INSTANT | FUTURE).
+        public let captureStrategy: CaptureStrategy
+        /// The checkout details for this payment intent including line items and total amount.
+        public let checkoutDetails: PaymentIntentCheckoutDetails
+        /// Idempotency token to ensure request uniqueness.
+        public let clientToken: String?
+        /// The connector used for this payment intent.
+        public let paymentConnectorId: String
+        /// The ARN of the payment manager that owns this payment intent.
+        public let paymentManagerArn: String
+        /// The user ID associated with this payment intent.
+        public let userId: String?
+
+        @inlinable
+        public init(agentName: String? = nil, captureStrategy: CaptureStrategy, checkoutDetails: PaymentIntentCheckoutDetails, clientToken: String? = CreatePaymentIntentRequest.idempotencyToken(), paymentConnectorId: String, paymentManagerArn: String, userId: String? = nil) {
+            self.agentName = agentName
+            self.captureStrategy = captureStrategy
+            self.checkoutDetails = checkoutDetails
+            self.clientToken = clientToken
+            self.paymentConnectorId = paymentConnectorId
+            self.paymentManagerArn = paymentManagerArn
+            self.userId = userId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeHeader(self.agentName, key: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name")
+            try container.encode(self.captureStrategy, forKey: .captureStrategy)
+            try container.encode(self.checkoutDetails, forKey: .checkoutDetails)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encode(self.paymentConnectorId, forKey: .paymentConnectorId)
+            try container.encode(self.paymentManagerArn, forKey: .paymentManagerArn)
+            request.encodeHeader(self.userId, key: "X-Amzn-Bedrock-AgentCore-Payments-User-Id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentName, name: "agentName", parent: name, max: 256)
+            try self.checkoutDetails.validate(name: "\(name).checkoutDetails")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, max: 211)
+            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, min: 12)
+            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$")
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
+            try self.validate(self.userId, name: "userId", parent: name, max: 120)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case captureStrategy = "captureStrategy"
+            case checkoutDetails = "checkoutDetails"
+            case clientToken = "clientToken"
+            case paymentConnectorId = "paymentConnectorId"
+            case paymentManagerArn = "paymentManagerArn"
+        }
+    }
+
+    public struct CreatePaymentIntentResponse: AWSDecodableShape {
+        /// The payment intent that you created.
+        public let paymentIntent: PaymentIntent
+
+        @inlinable
+        public init(paymentIntent: PaymentIntent) {
+            self.paymentIntent = paymentIntent
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case paymentIntent = "paymentIntent"
         }
     }
 
@@ -3721,6 +4944,7 @@ extension BedrockAgentCore {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.limits?.validate(name: "\(name).limits")
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
@@ -3795,6 +5019,24 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct CustomDataIdentifier: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the custom data identifier. It can't be the same as the name of a managed data identifier.
+        public let name: String
+        /// The regular expression that matches the data to mask. Lookahead and lookbehind aren't supported.
+        public let regex: String
+
+        @inlinable
+        public init(name: String, regex: String) {
+            self.name = name
+            self.regex = regex
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case regex = "regex"
+        }
+    }
+
     public struct CustomDescriptor: AWSDecodableShape {
         ///  The inline content of the custom descriptor.
         public let inlineContent: String?
@@ -3806,6 +5048,132 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case inlineContent = "inlineContent"
+        }
+    }
+
+    public struct DatasetDetails: AWSDecodableShape {
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The version of the dataset that the batch evaluation ran. If the request didn't specify a version, this is the latest published version when the batch evaluation started.
+        public let datasetVersion: String
+
+        @inlinable
+        public init(datasetId: String, datasetVersion: String) {
+            self.datasetId = datasetId
+            self.datasetVersion = datasetVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case datasetId = "datasetId"
+            case datasetVersion = "datasetVersion"
+        }
+    }
+
+    public struct DatasetExecutionConfig: AWSEncodableShape {
+        /// Specifies the agent runtime endpoint and the request template that the batch evaluation uses to invoke the agent for each scenario in the dataset.
+        public let agentInvocation: AgentInvocationConfig
+        /// The dataset whose scenarios are sent to the agent. The dataset must use the predefined evaluation schema, and the version that runs must contain between 1 and 1,000 scenarios.
+        public let dataset: DatasetSource
+
+        @inlinable
+        public init(agentInvocation: AgentInvocationConfig, dataset: DatasetSource) {
+            self.agentInvocation = agentInvocation
+            self.dataset = dataset
+        }
+
+        public func validate(name: String) throws {
+            try self.agentInvocation.validate(name: "\(name).agentInvocation")
+            try self.dataset.validate(name: "\(name).dataset")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentInvocation = "agentInvocation"
+            case dataset = "dataset"
+        }
+    }
+
+    public struct DatasetExecutionDetails: AWSDecodableShape {
+        /// The agent that the batch evaluation invoked.
+        public let agentInvocation: AgentInvocationDetails
+        /// The dataset and the version of it that the batch evaluation ran.
+        public let dataset: DatasetDetails
+
+        @inlinable
+        public init(agentInvocation: AgentInvocationDetails, dataset: DatasetDetails) {
+            self.agentInvocation = agentInvocation
+            self.dataset = dataset
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentInvocation = "agentInvocation"
+            case dataset = "dataset"
+        }
+    }
+
+    public struct DatasetGenerationSummary: AWSDecodableShape {
+        /// The time at which the dataset generation finished. Present only when the generation has finished.
+        public let completedAt: Date?
+        /// The time at which the dataset generation started.
+        public let createdAt: Date
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The description of the dataset generation.
+        public let description: String?
+        /// The unique identifier of the dataset generation.
+        public let generationId: String
+        /// The name of the dataset generation.
+        public let name: String
+        /// The type of scenario the generation produces.
+        public let scenarioType: ScenarioType
+        /// The status of the dataset generation.
+        public let status: DatasetGenerationStatus
+
+        @inlinable
+        public init(completedAt: Date? = nil, createdAt: Date, datasetId: String, description: String? = nil, generationId: String, name: String, scenarioType: ScenarioType, status: DatasetGenerationStatus) {
+            self.completedAt = completedAt
+            self.createdAt = createdAt
+            self.datasetId = datasetId
+            self.description = description
+            self.generationId = generationId
+            self.name = name
+            self.scenarioType = scenarioType
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case completedAt = "completedAt"
+            case createdAt = "createdAt"
+            case datasetId = "datasetId"
+            case description = "description"
+            case generationId = "generationId"
+            case name = "name"
+            case scenarioType = "scenarioType"
+            case status = "status"
+        }
+    }
+
+    public struct DatasetSource: AWSEncodableShape {
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The number of a published version of the dataset. You can't run the DRAFT version. If you don't specify a version, the batch evaluation uses the latest published version.
+        public let datasetVersion: String?
+
+        @inlinable
+        public init(datasetId: String, datasetVersion: String? = nil) {
+            self.datasetId = datasetId
+            self.datasetVersion = datasetVersion
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,110}$")
+            try self.validate(self.datasetVersion, name: "datasetVersion", parent: name, max: 19)
+            try self.validate(self.datasetVersion, name: "datasetVersion", parent: name, min: 1)
+            try self.validate(self.datasetVersion, name: "datasetVersion", parent: name, pattern: "^(DRAFT|[0-9]{1,19})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case datasetId = "datasetId"
+            case datasetVersion = "datasetVersion"
         }
     }
 
@@ -3950,6 +5318,51 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct DeleteDatasetGenerationRequest: AWSEncodableShape {
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The unique identifier of the dataset generation.
+        public let generationId: String
+
+        @inlinable
+        public init(datasetId: String, generationId: String) {
+            self.datasetId = datasetId
+            self.generationId = generationId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.datasetId, key: "datasetId")
+            request.encodePath(self.generationId, key: "generationId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,110}$")
+            try self.validate(self.generationId, name: "generationId", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteDatasetGenerationResponse: AWSDecodableShape {
+        /// The unique identifier of the dataset generation.
+        public let generationId: String
+        /// The status of the dataset generation.
+        public let status: DatasetGenerationStatus
+
+        @inlinable
+        public init(generationId: String, status: DatasetGenerationStatus) {
+            self.generationId = generationId
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case generationId = "generationId"
+            case status = "status"
+        }
+    }
+
     public struct DeleteEventInput: AWSEncodableShape {
         /// The identifier of the actor associated with the event to delete.
         public let actorId: String
@@ -4087,10 +5500,10 @@ extension BedrockAgentCore {
         public func validate(name: String) throws {
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, max: 211)
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, min: 12)
-            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$")
-            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, max: 34)
+            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$")
+            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, max: 35)
             try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, min: 34)
-            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, pattern: "^payment-instrument-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, pattern: "^(payment-instrument-[0-9a-zA-Z-]{15}|aws\\.agentcorepayments\\.awsbilling\\.v1)$")
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
@@ -4234,6 +5647,67 @@ extension BedrockAgentCore {
             case agentSkills = "agentSkills"
             case custom = "custom"
             case mcp = "mcp"
+        }
+    }
+
+    public struct DomainFilter: AWSEncodableShape {
+        /// The domains to never return results from.
+        public let exclude: [String]?
+        /// The domains to return results from. Results from other domains are not returned.
+        public let include: [String]?
+
+        @inlinable
+        public init(exclude: [String]? = nil, include: [String]? = nil) {
+            self.exclude = exclude
+            self.include = include
+        }
+
+        public func validate(name: String) throws {
+            try self.exclude?.forEach {
+                try validate($0, name: "exclude[]", parent: name, max: 253)
+                try validate($0, name: "exclude[]", parent: name, min: 1)
+                try validate($0, name: "exclude[]", parent: name, pattern: "^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$")
+            }
+            try self.validate(self.exclude, name: "exclude", parent: name, max: 100)
+            try self.validate(self.exclude, name: "exclude", parent: name, min: 1)
+            try self.include?.forEach {
+                try validate($0, name: "include[]", parent: name, max: 253)
+                try validate($0, name: "include[]", parent: name, min: 1)
+                try validate($0, name: "include[]", parent: name, pattern: "^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$")
+            }
+            try self.validate(self.include, name: "include", parent: name, max: 100)
+            try self.validate(self.include, name: "include", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case exclude = "exclude"
+            case include = "include"
+        }
+    }
+
+    public struct DpopJwk: AWSEncodableShape {
+        /// The elliptic curve of the key.
+        public let crv: JwkEllipticCurve
+        /// The key type. The only valid value is EC.
+        public let kty: JwkKeyType
+        /// The x-coordinate of the elliptic curve point, base64url-encoded.
+        public let x: String
+        /// The y-coordinate of the elliptic curve point, base64url-encoded.
+        public let y: String
+
+        @inlinable
+        public init(crv: JwkEllipticCurve, kty: JwkKeyType, x: String, y: String) {
+            self.crv = crv
+            self.kty = kty
+            self.x = x
+            self.y = y
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case crv = "crv"
+            case kty = "kty"
+            case x = "x"
+            case y = "y"
         }
     }
 
@@ -4458,6 +5932,8 @@ extension BedrockAgentCore {
         public let errorCode: String?
         ///  The error message describing what went wrong if the evaluation failed. Provides detailed information about evaluation failures to help diagnose and resolve issues with evaluator configuration or input data.
         public let errorMessage: String?
+        ///  The name of the dimension that this result scores. This field is set only on results produced by an evaluator that uses a multi-dimensional rating scale, where each dimension is scored independently. For evaluators with a single rating scale, this field is absent.
+        public let evaluationDimensionName: String?
         ///  The Amazon Resource Name (ARN) of the evaluator used to generate this result. For custom evaluators, this is the full ARN; for built-in evaluators, this follows the pattern Builtin.{EvaluatorName}.
         public let evaluatorArn: String
         ///  The unique identifier of the evaluator that produced this result. This matches the evaluatorId provided in the evaluation request and can be used to identify which evaluator generated specific results.
@@ -4476,10 +5952,11 @@ extension BedrockAgentCore {
         public let value: Double?
 
         @inlinable
-        public init(context: Context, errorCode: String? = nil, errorMessage: String? = nil, evaluatorArn: String, evaluatorId: String, evaluatorName: String, explanation: String? = nil, ignoredReferenceInputFields: [String]? = nil, label: String? = nil, tokenUsage: TokenUsage? = nil, value: Double? = nil) {
+        public init(context: Context, errorCode: String? = nil, errorMessage: String? = nil, evaluationDimensionName: String? = nil, evaluatorArn: String, evaluatorId: String, evaluatorName: String, explanation: String? = nil, ignoredReferenceInputFields: [String]? = nil, label: String? = nil, tokenUsage: TokenUsage? = nil, value: Double? = nil) {
             self.context = context
             self.errorCode = errorCode
             self.errorMessage = errorMessage
+            self.evaluationDimensionName = evaluationDimensionName
             self.evaluatorArn = evaluatorArn
             self.evaluatorId = evaluatorId
             self.evaluatorName = evaluatorName
@@ -4494,6 +5971,7 @@ extension BedrockAgentCore {
             case context = "context"
             case errorCode = "errorCode"
             case errorMessage = "errorMessage"
+            case evaluationDimensionName = "evaluationDimensionName"
             case evaluatorArn = "evaluatorArn"
             case evaluatorId = "evaluatorId"
             case evaluatorName = "evaluatorName"
@@ -4522,6 +6000,44 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case evaluatorId = "evaluatorId"
+        }
+    }
+
+    public struct EvaluatorFilter: AWSEncodableShape & AWSDecodableShape {
+        /// How to combine the evaluator's per-trace or per-span results into one result for the session. Required for an evaluator that scores traces or spans. Don't specify it for an evaluator that scores sessions.
+        public let aggregation: ResultAggregation?
+        /// The dimension of the evaluator's result to compare. Required for an evaluator that scores more than one dimension. Don't specify it for any other evaluator.
+        public let evaluationDimensionName: String?
+        /// The unique identifier of the evaluator whose result to compare.
+        public let evaluatorId: String
+        /// How to compare the evaluation result with value.
+        public let `operator`: GenerationFilterOperator
+        /// The value to compare the evaluation result with. Use doubleValue for a score and stringValue for a label. booleanValue isn't supported.
+        public let value: GenerationFilterValue
+
+        @inlinable
+        public init(aggregation: ResultAggregation? = nil, evaluationDimensionName: String? = nil, evaluatorId: String, operator: GenerationFilterOperator, value: GenerationFilterValue) {
+            self.aggregation = aggregation
+            self.evaluationDimensionName = evaluationDimensionName
+            self.evaluatorId = evaluatorId
+            self.`operator` = `operator`
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.evaluationDimensionName, name: "evaluationDimensionName", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9_]{0,47}$")
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, max: 111)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, min: 1)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, pattern: "^(Builtin\\.[a-zA-Z0-9._-]+|ThirdParty\\.[a-zA-Z0-9_-]+\\.[a-zA-Z0-9_-]+|[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10})$")
+            try self.value.validate(name: "\(name).value")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aggregation = "aggregation"
+            case evaluationDimensionName = "evaluationDimensionName"
+            case evaluatorId = "evaluatorId"
+            case `operator` = "operator"
+            case value = "value"
         }
     }
 
@@ -4562,6 +6078,8 @@ extension BedrockAgentCore {
     }
 
     public struct EvaluatorSummary: AWSDecodableShape {
+        /// The name of the dimension that this summary covers. This field is set only for evaluators that use a multi-dimensional rating scale, where each dimension is summarized separately. For single-scale evaluators, this field is not set.
+        public let evaluationDimensionName: String?
         /// The unique identifier of the evaluator.
         public let evaluatorId: String?
         /// The aggregated statistics for this evaluator.
@@ -4572,7 +6090,8 @@ extension BedrockAgentCore {
         public let totalFailed: Int?
 
         @inlinable
-        public init(evaluatorId: String? = nil, statistics: EvaluatorStatistics? = nil, totalEvaluated: Int? = nil, totalFailed: Int? = nil) {
+        public init(evaluationDimensionName: String? = nil, evaluatorId: String? = nil, statistics: EvaluatorStatistics? = nil, totalEvaluated: Int? = nil, totalFailed: Int? = nil) {
+            self.evaluationDimensionName = evaluationDimensionName
             self.evaluatorId = evaluatorId
             self.statistics = statistics
             self.totalEvaluated = totalEvaluated
@@ -4580,6 +6099,7 @@ extension BedrockAgentCore {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case evaluationDimensionName = "evaluationDimensionName"
             case evaluatorId = "evaluatorId"
             case statistics = "statistics"
             case totalEvaluated = "totalEvaluated"
@@ -5012,6 +6532,197 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct GenerationAttributeFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The attribute key.
+        public let key: String
+        /// How to compare the attribute with value.
+        public let `operator`: GenerationFilterOperator
+        /// The value to compare the attribute with.
+        public let value: GenerationFilterValue
+
+        @inlinable
+        public init(key: String, operator: GenerationFilterOperator, value: GenerationFilterValue) {
+            self.key = key
+            self.`operator` = `operator`
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.value.validate(name: "\(name).value")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "key"
+            case `operator` = "operator"
+            case value = "value"
+        }
+    }
+
+    public struct GenerationErrorDetail: AWSDecodableShape {
+        /// The number of sessions and traces that failed with this error code. Absent for a generation that finished before failures were counted by code. In that case, sessionIds is a sample.
+        public let count: Int?
+        /// The error code, for example ACCESS_DENIED or EXPIRED_CREDENTIALS. New codes can be added.
+        public let errorCode: String?
+        /// A description of the error.
+        public let errorMessage: String?
+        /// Up to 10 of the sessions that failed with this error code. Each entry is a session ID, or the ID of a trace named in the request.
+        public let sessionIds: [String]?
+
+        @inlinable
+        public init(count: Int? = nil, errorCode: String? = nil, errorMessage: String? = nil, sessionIds: [String]? = nil) {
+            self.count = count
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.sessionIds = sessionIds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "count"
+            case errorCode = "errorCode"
+            case errorMessage = "errorMessage"
+            case sessionIds = "sessionIds"
+        }
+    }
+
+    public struct GenerationFilters: AWSEncodableShape & AWSDecodableShape {
+        /// Attribute conditions, up to 5. A session must meet all of them. An attribute on a span matches when any span in the session meets the condition.
+        public let attributeFilters: [GenerationAttributeFilter]?
+        /// Conditions on evaluation results, up to 10. A session must meet all of them. You can use these only with an onlineEvaluation or batchEvaluation source. A cloudWatchLogs source has no evaluation results.
+        public let evaluatorFilters: [EvaluatorFilter]?
+        /// The range of turns a session can have. For example, set max to 1 for single-turn sessions only, or min to 2 for multi-turn sessions only. Sessions with more than 100 turns are never selected.
+        public let turnCount: TurnCountRange?
+
+        @inlinable
+        public init(attributeFilters: [GenerationAttributeFilter]? = nil, evaluatorFilters: [EvaluatorFilter]? = nil, turnCount: TurnCountRange? = nil) {
+            self.attributeFilters = attributeFilters
+            self.evaluatorFilters = evaluatorFilters
+            self.turnCount = turnCount
+        }
+
+        public func validate(name: String) throws {
+            try self.attributeFilters?.forEach {
+                try $0.validate(name: "\(name).attributeFilters[]")
+            }
+            try self.validate(self.attributeFilters, name: "attributeFilters", parent: name, max: 5)
+            try self.evaluatorFilters?.forEach {
+                try $0.validate(name: "\(name).evaluatorFilters[]")
+            }
+            try self.validate(self.evaluatorFilters, name: "evaluatorFilters", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributeFilters = "attributeFilters"
+            case evaluatorFilters = "evaluatorFilters"
+            case turnCount = "turnCount"
+        }
+    }
+
+    public struct GenerationIdentifierCounts: AWSDecodableShape {
+        /// The number of session IDs in the request.
+        public let sessionIdCount: Int?
+        /// The number of trace IDs in the request.
+        public let traceIdCount: Int?
+
+        @inlinable
+        public init(sessionIdCount: Int? = nil, traceIdCount: Int? = nil) {
+            self.sessionIdCount = sessionIdCount
+            self.traceIdCount = traceIdCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sessionIdCount = "sessionIdCount"
+            case traceIdCount = "traceIdCount"
+        }
+    }
+
+    public struct GenerationIdentifiers: AWSEncodableShape {
+        /// The IDs of the sessions to use, up to 25.
+        public let sessionIds: [String]?
+        /// The IDs of the traces to use, up to 25.
+        public let traceIds: [String]?
+
+        @inlinable
+        public init(sessionIds: [String]? = nil, traceIds: [String]? = nil) {
+            self.sessionIds = sessionIds
+            self.traceIds = traceIds
+        }
+
+        public func validate(name: String) throws {
+            try self.sessionIds?.forEach {
+                try validate($0, name: "sessionIds[]", parent: name, max: 100)
+                try validate($0, name: "sessionIds[]", parent: name, min: 1)
+                try validate($0, name: "sessionIds[]", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9-_]*$")
+            }
+            try self.validate(self.sessionIds, name: "sessionIds", parent: name, max: 25)
+            try self.traceIds?.forEach {
+                try validate($0, name: "traceIds[]", parent: name, max: 32)
+                try validate($0, name: "traceIds[]", parent: name, min: 32)
+            }
+            try self.validate(self.traceIds, name: "traceIds", parent: name, max: 25)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sessionIds = "sessionIds"
+            case traceIds = "traceIds"
+        }
+    }
+
+    public struct GenerationResults: AWSDecodableShape {
+        /// The number of added examples that have reference fields.
+        public let examplesWithGroundTruth: Int?
+        /// The number of examples added to the dataset's draft.
+        public let examplesWritten: Int?
+        /// The number of scenarios left out as duplicates, of each other or of examples already in the draft.
+        public let scenariosDeduplicated: Int?
+        /// The number of scenarios generated.
+        public let scenariosGenerated: Int?
+        /// The number of sessions dropped because of an error. See errorDetails for the errors.
+        public let sessionsFailed: Int?
+        /// The number of sessions that matched the filters or were named in the request, before sampling. This includes sessions that later failed.
+        public let sessionsMatched: Int?
+        /// The number of sessions left after sampling.
+        public let sessionsSelected: Int?
+        /// The number of sessions left out because an evaluator filter had no result to compare, either because the session wasn't evaluated yet or because the evaluation failed.
+        public let sessionsUnscored: Int?
+
+        @inlinable
+        public init(examplesWithGroundTruth: Int? = nil, examplesWritten: Int? = nil, scenariosDeduplicated: Int? = nil, scenariosGenerated: Int? = nil, sessionsFailed: Int? = nil, sessionsMatched: Int? = nil, sessionsSelected: Int? = nil, sessionsUnscored: Int? = nil) {
+            self.examplesWithGroundTruth = examplesWithGroundTruth
+            self.examplesWritten = examplesWritten
+            self.scenariosDeduplicated = scenariosDeduplicated
+            self.scenariosGenerated = scenariosGenerated
+            self.sessionsFailed = sessionsFailed
+            self.sessionsMatched = sessionsMatched
+            self.sessionsSelected = sessionsSelected
+            self.sessionsUnscored = sessionsUnscored
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case examplesWithGroundTruth = "examplesWithGroundTruth"
+            case examplesWritten = "examplesWritten"
+            case scenariosDeduplicated = "scenariosDeduplicated"
+            case scenariosGenerated = "scenariosGenerated"
+            case sessionsFailed = "sessionsFailed"
+            case sessionsMatched = "sessionsMatched"
+            case sessionsSelected = "sessionsSelected"
+            case sessionsUnscored = "sessionsUnscored"
+        }
+    }
+
+    public struct GenerationSamplingConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum number of scenarios to generate, from 1 to 1,000. The default is 100. The generation produces at most one scenario for each selected session. The dataset's draft examples plus this value can't be more than 1,000.
+        public let maxScenarios: Int?
+
+        @inlinable
+        public init(maxScenarios: Int? = nil) {
+            self.maxScenarios = maxScenarios
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxScenarios = "maxScenarios"
+        }
+    }
+
     public struct GetABTestRequest: AWSEncodableShape {
         /// The unique identifier of the A/B test to retrieve.
         public let abTestId: String
@@ -5177,6 +6888,101 @@ extension BedrockAgentCore {
         private enum CodingKeys: CodingKey {}
     }
 
+    public struct GetAgentInsightRequest: AWSEncodableShape {
+        /// The unique identifier of the Agent Insight to retrieve.
+        public let agentInsightId: String
+        /// The application that the Agent Insight belongs to.
+        public let applicationName: String
+
+        @inlinable
+        public init(agentInsightId: String, applicationName: String) {
+            self.agentInsightId = agentInsightId
+            self.applicationName = applicationName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.agentInsightId, key: "agentInsightId")
+            request.encodeQuery(self.applicationName, key: "applicationName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentInsightId, name: "agentInsightId", parent: name, max: 64)
+            try self.validate(self.agentInsightId, name: "agentInsightId", parent: name, min: 1)
+            try self.validate(self.agentInsightId, name: "agentInsightId", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.applicationName, name: "applicationName", parent: name, max: 256)
+            try self.validate(self.applicationName, name: "applicationName", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetAgentInsightResponse: AWSDecodableShape {
+        /// The number of sessions affected by the insight pattern.
+        public let affectedSessionCount: Int?
+        /// The unique identifier of the Agent Insight.
+        public let agentInsightId: String
+        /// The application that the Agent Insight belongs to.
+        public let applicationName: String
+        /// Specifies whether the Agent Insight is active or archived. Valid values:    ACTIVE - The insight is currently active.    ARCHIVED - The insight has been archived.
+        public let archiveStatus: AgentInsightArchiveStatus
+        /// The Batch Evaluation that produced this Insight, when applicable.
+        public let batchEvaluationId: String?
+        /// The date and time when the Agent Insight was first created.
+        public let createdAt: Date
+        /// Specifies whether customer-encrypted metadata is available for the Agent Insight.
+        public let customerMetadataStatus: AgentInsightCustomerMetadataStatus
+        /// A generated description of the Agent Insight that explains the detected pattern and its observed behavior across sessions.
+        public let description: String
+        /// The most recent date and time when the insight pattern was observed.
+        public let lastSeenAt: Date?
+        /// A generated display label for the Agent Insight. This is a human-readable summary of the detected pattern, not an identifier.
+        public let name: String
+        /// The root causes identified for the Agent Insight, each with an explanation, an affected session count, an optional suggested fix, and sample sessions that illustrate the root cause.
+        public let rootCauses: [InsightRootCause]?
+        /// A list of sample sessions that illustrate the Agent Insight, including per-session findings that point to the relevant spans or traces.
+        public let sampleSessions: [SampleSession]?
+        public let type: InsightType
+        /// The date and time when the Agent Insight was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(affectedSessionCount: Int? = nil, agentInsightId: String, applicationName: String, archiveStatus: AgentInsightArchiveStatus, batchEvaluationId: String? = nil, createdAt: Date, customerMetadataStatus: AgentInsightCustomerMetadataStatus, description: String, lastSeenAt: Date? = nil, name: String, rootCauses: [InsightRootCause]? = nil, sampleSessions: [SampleSession]? = nil, type: InsightType, updatedAt: Date) {
+            self.affectedSessionCount = affectedSessionCount
+            self.agentInsightId = agentInsightId
+            self.applicationName = applicationName
+            self.archiveStatus = archiveStatus
+            self.batchEvaluationId = batchEvaluationId
+            self.createdAt = createdAt
+            self.customerMetadataStatus = customerMetadataStatus
+            self.description = description
+            self.lastSeenAt = lastSeenAt
+            self.name = name
+            self.rootCauses = rootCauses
+            self.sampleSessions = sampleSessions
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case affectedSessionCount = "affectedSessionCount"
+            case agentInsightId = "agentInsightId"
+            case applicationName = "applicationName"
+            case archiveStatus = "archiveStatus"
+            case batchEvaluationId = "batchEvaluationId"
+            case createdAt = "createdAt"
+            case customerMetadataStatus = "customerMetadataStatus"
+            case description = "description"
+            case lastSeenAt = "lastSeenAt"
+            case name = "name"
+            case rootCauses = "rootCauses"
+            case sampleSessions = "sampleSessions"
+            case type = "type"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct GetBatchEvaluationRequest: AWSEncodableShape {
         /// The unique identifier of the batch evaluation to retrieve.
         public let batchEvaluationId: String
@@ -5208,6 +7014,8 @@ extension BedrockAgentCore {
         public let batchEvaluationName: String
         /// The timestamp when the batch evaluation was created.
         public let createdAt: Date
+        /// The details of the dataset and agent that the batch evaluation ran, including the dataset version and agent runtime version that the service resolved when the batch evaluation started. This field is present only if the batch evaluation was started with a datasetExecutionConfig.
+        public let datasetExecutionDetails: DatasetExecutionDetails?
         /// The data source configuration specifying where agent traces are pulled from.
         public let dataSourceConfig: DataSourceConfig?
         /// The description of the batch evaluation.
@@ -5222,6 +7030,8 @@ extension BedrockAgentCore {
         public let executionSummaryResult: ExecutionSummaryClusteringResultContent?
         /// The failure analysis results from insights, containing categorized failure clusters with root causes and recommendations.
         public let failureAnalysisResult: FailureAnalysisResultContent?
+        /// The insights generated when the batch evaluation includes the Builtin.FailureAnalysis evaluator. Each insight groups related failures found across the evaluated sessions. An empty list means that no failures were found. If the analysis fails, this field is omitted and errorDetails describes the error.
+        public let insightResults: [InsightResult]?
         /// The list of insight analyses applied during the batch evaluation.
         public let insights: [Insight]?
         /// The ARN of the KMS key used to encrypt evaluation data.
@@ -5236,11 +7046,12 @@ extension BedrockAgentCore {
         public let userIntentResult: UserIntentClusteringResultContent?
 
         @inlinable
-        public init(batchEvaluationArn: String, batchEvaluationId: String, batchEvaluationName: String, createdAt: Date, dataSourceConfig: DataSourceConfig? = nil, description: String? = nil, errorDetails: [String]? = nil, evaluationResults: EvaluationJobResults? = nil, evaluators: [Evaluator]? = nil, executionSummaryResult: ExecutionSummaryClusteringResultContent? = nil, failureAnalysisResult: FailureAnalysisResultContent? = nil, insights: [Insight]? = nil, kmsKeyArn: String? = nil, outputConfig: OutputConfig? = nil, status: BatchEvaluationStatus, updatedAt: Date? = nil, userIntentResult: UserIntentClusteringResultContent? = nil) {
+        public init(batchEvaluationArn: String, batchEvaluationId: String, batchEvaluationName: String, createdAt: Date, datasetExecutionDetails: DatasetExecutionDetails? = nil, dataSourceConfig: DataSourceConfig? = nil, description: String? = nil, errorDetails: [String]? = nil, evaluationResults: EvaluationJobResults? = nil, evaluators: [Evaluator]? = nil, executionSummaryResult: ExecutionSummaryClusteringResultContent? = nil, failureAnalysisResult: FailureAnalysisResultContent? = nil, insightResults: [InsightResult]? = nil, insights: [Insight]? = nil, kmsKeyArn: String? = nil, outputConfig: OutputConfig? = nil, status: BatchEvaluationStatus, updatedAt: Date? = nil, userIntentResult: UserIntentClusteringResultContent? = nil) {
             self.batchEvaluationArn = batchEvaluationArn
             self.batchEvaluationId = batchEvaluationId
             self.batchEvaluationName = batchEvaluationName
             self.createdAt = createdAt
+            self.datasetExecutionDetails = datasetExecutionDetails
             self.dataSourceConfig = dataSourceConfig
             self.description = description
             self.errorDetails = errorDetails
@@ -5248,6 +7059,7 @@ extension BedrockAgentCore {
             self.evaluators = evaluators
             self.executionSummaryResult = executionSummaryResult
             self.failureAnalysisResult = failureAnalysisResult
+            self.insightResults = insightResults
             self.insights = insights
             self.kmsKeyArn = kmsKeyArn
             self.outputConfig = outputConfig
@@ -5261,6 +7073,7 @@ extension BedrockAgentCore {
             case batchEvaluationId = "batchEvaluationId"
             case batchEvaluationName = "batchEvaluationName"
             case createdAt = "createdAt"
+            case datasetExecutionDetails = "datasetExecutionDetails"
             case dataSourceConfig = "dataSourceConfig"
             case description = "description"
             case errorDetails = "errorDetails"
@@ -5268,6 +7081,7 @@ extension BedrockAgentCore {
             case evaluators = "evaluators"
             case executionSummaryResult = "executionSummaryResult"
             case failureAnalysisResult = "failureAnalysisResult"
+            case insightResults = "insightResults"
             case insights = "insights"
             case kmsKeyArn = "kmsKeyArn"
             case outputConfig = "outputConfig"
@@ -5447,6 +7261,99 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct GetDatasetGenerationRequest: AWSEncodableShape {
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The unique identifier of the dataset generation.
+        public let generationId: String
+
+        @inlinable
+        public init(datasetId: String, generationId: String) {
+            self.datasetId = datasetId
+            self.generationId = generationId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.datasetId, key: "datasetId")
+            request.encodePath(self.generationId, key: "generationId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,110}$")
+            try self.validate(self.generationId, name: "generationId", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetDatasetGenerationResponse: AWSDecodableShape {
+        /// The time at which the dataset generation finished. Present only when the generation has finished.
+        public let completedAt: Date?
+        /// The time at which the dataset generation started.
+        public let createdAt: Date
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The description of the dataset generation.
+        public let description: String?
+        /// The errors the generation hit, grouped by error code. The list holds the 10 most frequent error codes, most frequent first.
+        public let errorDetails: [GenerationErrorDetail]?
+        /// The reason the dataset generation failed. Present only when the status is FAILED.
+        public let failureReason: String?
+        /// The unique identifier of the dataset generation.
+        public let generationId: String
+        /// Counts of the sessions, scenarios and examples the generation has processed.
+        public let generationResults: GenerationResults?
+        /// The name of the dataset generation.
+        public let name: String
+        /// A summary of what redaction found. Present only when the generation was started with redaction.
+        public let redactionSummary: RedactionSummary?
+        /// The type of scenario the generation produces. This is the value from the request, or DYNAMIC if the request didn't specify one.
+        public let scenarioType: ScenarioType
+        /// The source the generation was started with, including the resolved time window. If you selected sessions and traces by ID, the response gives the number of IDs instead of the IDs.
+        public let source: GenerationSourceRecord?
+        /// The status of the dataset generation.
+        public let status: DatasetGenerationStatus
+        /// The time at which the dataset generation last changed status.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(completedAt: Date? = nil, createdAt: Date, datasetId: String, description: String? = nil, errorDetails: [GenerationErrorDetail]? = nil, failureReason: String? = nil, generationId: String, generationResults: GenerationResults? = nil, name: String, redactionSummary: RedactionSummary? = nil, scenarioType: ScenarioType, source: GenerationSourceRecord? = nil, status: DatasetGenerationStatus, updatedAt: Date? = nil) {
+            self.completedAt = completedAt
+            self.createdAt = createdAt
+            self.datasetId = datasetId
+            self.description = description
+            self.errorDetails = errorDetails
+            self.failureReason = failureReason
+            self.generationId = generationId
+            self.generationResults = generationResults
+            self.name = name
+            self.redactionSummary = redactionSummary
+            self.scenarioType = scenarioType
+            self.source = source
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case completedAt = "completedAt"
+            case createdAt = "createdAt"
+            case datasetId = "datasetId"
+            case description = "description"
+            case errorDetails = "errorDetails"
+            case failureReason = "failureReason"
+            case generationId = "generationId"
+            case generationResults = "generationResults"
+            case name = "name"
+            case redactionSummary = "redactionSummary"
+            case scenarioType = "scenarioType"
+            case source = "source"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct GetEventInput: AWSEncodableShape {
         /// The identifier of the actor associated with the event.
         public let actorId: String
@@ -5597,10 +7504,10 @@ extension BedrockAgentCore {
             try self.validate(self.agentName, name: "agentName", parent: name, max: 256)
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, max: 211)
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, min: 12)
-            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$")
-            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, max: 34)
+            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$")
+            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, max: 35)
             try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, min: 34)
-            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, pattern: "^payment-instrument-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, pattern: "^(payment-instrument-[0-9a-zA-Z-]{15}|aws\\.agentcorepayments\\.awsbilling\\.v1)$")
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
@@ -5669,10 +7576,10 @@ extension BedrockAgentCore {
             try self.validate(self.agentName, name: "agentName", parent: name, max: 256)
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, max: 211)
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, min: 12)
-            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$")
-            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, max: 34)
+            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$")
+            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, max: 35)
             try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, min: 34)
-            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, pattern: "^payment-instrument-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, pattern: "^(payment-instrument-[0-9a-zA-Z-]{15}|aws\\.agentcorepayments\\.awsbilling\\.v1)$")
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
@@ -5697,6 +7604,64 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case paymentInstrument = "paymentInstrument"
+        }
+    }
+
+    public struct GetPaymentIntentRequest: AWSEncodableShape {
+        /// The agent name associated with this request, used for observability.
+        public let agentName: String?
+        /// The ID of the payment intent to retrieve.
+        public let paymentIntentId: String
+        /// The ARN of the payment manager that owns this payment intent.
+        public let paymentManagerArn: String
+        /// The user ID associated with this payment intent.
+        public let userId: String?
+
+        @inlinable
+        public init(agentName: String? = nil, paymentIntentId: String, paymentManagerArn: String, userId: String? = nil) {
+            self.agentName = agentName
+            self.paymentIntentId = paymentIntentId
+            self.paymentManagerArn = paymentManagerArn
+            self.userId = userId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeHeader(self.agentName, key: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name")
+            try container.encode(self.paymentIntentId, forKey: .paymentIntentId)
+            try container.encode(self.paymentManagerArn, forKey: .paymentManagerArn)
+            request.encodeHeader(self.userId, key: "X-Amzn-Bedrock-AgentCore-Payments-User-Id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentName, name: "agentName", parent: name, max: 256)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, max: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, min: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, pattern: "^payment-intent-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
+            try self.validate(self.userId, name: "userId", parent: name, max: 120)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case paymentIntentId = "paymentIntentId"
+            case paymentManagerArn = "paymentManagerArn"
+        }
+    }
+
+    public struct GetPaymentIntentResponse: AWSDecodableShape {
+        /// The requested payment intent.
+        public let paymentIntent: PaymentIntent
+
+        @inlinable
+        public init(paymentIntent: PaymentIntent) {
+            self.paymentIntent = paymentIntent
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case paymentIntent = "paymentIntent"
         }
     }
 
@@ -6146,6 +8111,33 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case workloadAccessToken = "workloadAccessToken"
+        }
+    }
+
+    public struct GroundTruthConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The reference fields to copy. Values are copied from the session as observed, not generated.
+        public let fields: [GroundTruthField]
+        /// Evaluator conditions that a selected session must also meet to have reference fields copied. If you don't specify these, the generation uses the evaluator filters from selection. If the selection names sessions and traces by ID, every selected session gets reference fields. Specify an empty list to give every selected session reference fields. You can't specify quality filters with a cloudWatchLogs source.
+        public let qualityFilters: [EvaluatorFilter]?
+
+        @inlinable
+        public init(fields: [GroundTruthField], qualityFilters: [EvaluatorFilter]? = nil) {
+            self.fields = fields
+            self.qualityFilters = qualityFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.fields, name: "fields", parent: name, max: 2)
+            try self.validate(self.fields, name: "fields", parent: name, min: 1)
+            try self.qualityFilters?.forEach {
+                try $0.validate(name: "\(name).qualityFilters[]")
+            }
+            try self.validate(self.qualityFilters, name: "qualityFilters", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fields = "fields"
+            case qualityFilters = "qualityFilters"
         }
     }
 
@@ -6613,12 +8605,15 @@ extension BedrockAgentCore {
     public struct HarnessRemoteMcpConfig: AWSEncodableShape {
         /// Custom headers to include when connecting to the remote MCP server.
         public let headers: [String: String]?
+        /// How the harness authenticates to this MCP server. Defaults to no authentication.
+        public let outboundAuth: HarnessRemoteMcpOutboundAuth?
         /// URL of the MCP endpoint.
         public let url: String
 
         @inlinable
-        public init(headers: [String: String]? = nil, url: String) {
+        public init(headers: [String: String]? = nil, outboundAuth: HarnessRemoteMcpOutboundAuth? = nil, url: String) {
             self.headers = headers
+            self.outboundAuth = outboundAuth
             self.url = url
         }
 
@@ -6635,6 +8630,7 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case headers = "headers"
+            case outboundAuth = "outboundAuth"
             case url = "url"
         }
     }
@@ -6951,6 +8947,24 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct IamCredentialProvider: AWSEncodableShape {
+        /// The Amazon Web Services Region used for SigV4 signing. If not specified, defaults to the Region of the resource that makes the request.
+        public let region: String?
+        /// The name of the Amazon Web Services service used for SigV4 signing. This value identifies the service to authenticate with when sending requests to the target endpoint.
+        public let service: String
+
+        @inlinable
+        public init(region: String? = nil, service: String) {
+            self.region = region
+            self.service = service
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case region = "region"
+            case service = "service"
+        }
+    }
+
     public struct IngestDataInput: AWSEncodableShape {
         /// The identifier of the actor associated with this content. An actor represents an entity that participates in sessions and generates content.
         public let actorId: String
@@ -7035,6 +9049,91 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case sessionId = "sessionId"
+        }
+    }
+
+    public struct InitiatePaymentIntentRequest: AWSEncodableShape {
+        /// The agent name associated with this request, used for observability.
+        public let agentName: String?
+        /// Idempotency token to ensure request uniqueness.
+        public let clientToken: String?
+        /// The ID of the payment intent to initiate.
+        public let paymentIntentId: String
+        /// The ARN of the payment manager that owns this payment intent.
+        public let paymentManagerArn: String
+        /// The user ID associated with this payment intent.
+        public let userId: String?
+
+        @inlinable
+        public init(agentName: String? = nil, clientToken: String? = InitiatePaymentIntentRequest.idempotencyToken(), paymentIntentId: String, paymentManagerArn: String, userId: String? = nil) {
+            self.agentName = agentName
+            self.clientToken = clientToken
+            self.paymentIntentId = paymentIntentId
+            self.paymentManagerArn = paymentManagerArn
+            self.userId = userId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeHeader(self.agentName, key: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name")
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encode(self.paymentIntentId, forKey: .paymentIntentId)
+            try container.encode(self.paymentManagerArn, forKey: .paymentManagerArn)
+            request.encodeHeader(self.userId, key: "X-Amzn-Bedrock-AgentCore-Payments-User-Id")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentName, name: "agentName", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, max: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, min: 30)
+            try self.validate(self.paymentIntentId, name: "paymentIntentId", parent: name, pattern: "^payment-intent-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
+            try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
+            try self.validate(self.userId, name: "userId", parent: name, max: 120)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case paymentIntentId = "paymentIntentId"
+            case paymentManagerArn = "paymentManagerArn"
+        }
+    }
+
+    public struct InitiatePaymentIntentResponse: AWSDecodableShape {
+        /// Partner intent data needed for frontend rendering (stringified JSON or encrypted string).
+        /// For the SETUP capture strategy (save-and-reuse), this carries the Stripe-hosted Checkout
+        /// Session URL the buyer opens to save a payment method with no charge — the setup Checkout
+        /// Session is created here, during InitiatePaymentIntent, not at CreatePaymentIntent.
+        public let partnerIntentData: AWSDocument
+        /// The partner reference identifier needed for frontend rendering.
+        public let partnerIntentReference: String
+        /// The ID of the payment connector that was initiated.
+        public let paymentConnectorId: String
+        /// The ID of the payment intent that was initiated.
+        public let paymentIntentId: String
+        /// The ARN of the payment manager.
+        public let paymentManagerArn: String
+
+        @inlinable
+        public init(partnerIntentData: AWSDocument, partnerIntentReference: String, paymentConnectorId: String, paymentIntentId: String, paymentManagerArn: String) {
+            self.partnerIntentData = partnerIntentData
+            self.partnerIntentReference = partnerIntentReference
+            self.paymentConnectorId = paymentConnectorId
+            self.paymentIntentId = paymentIntentId
+            self.paymentManagerArn = paymentManagerArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case partnerIntentData = "partnerIntentData"
+            case partnerIntentReference = "partnerIntentReference"
+            case paymentConnectorId = "paymentConnectorId"
+            case paymentIntentId = "paymentIntentId"
+            case paymentManagerArn = "paymentManagerArn"
         }
     }
 
@@ -7128,6 +9227,74 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case insightId = "insightId"
+        }
+    }
+
+    public struct InsightResult: AWSDecodableShape {
+        /// The number of distinct sessions affected by the insight.
+        public let affectedSessionCount: Int?
+        /// The timestamp when the insight was generated.
+        public let createdAt: Date
+        /// A description of the failure pattern that the insight represents.
+        public let description: String
+        /// A generated label for the insight. The name is not an identifier and can differ between batch evaluations.
+        public let name: String
+        /// The root causes identified for the insight.
+        public let rootCauses: [InsightRootCause]?
+        /// A sample of up to 10 sessions affected by the insight. Returned only when the insight has no root causes. Otherwise, sample sessions are returned for each root cause.
+        public let sampleSessions: [SampleSession]?
+        /// The type of insight. FAILURE indicates a group of related failures.
+        public let type: InsightType
+
+        @inlinable
+        public init(affectedSessionCount: Int? = nil, createdAt: Date, description: String, name: String, rootCauses: [InsightRootCause]? = nil, sampleSessions: [SampleSession]? = nil, type: InsightType) {
+            self.affectedSessionCount = affectedSessionCount
+            self.createdAt = createdAt
+            self.description = description
+            self.name = name
+            self.rootCauses = rootCauses
+            self.sampleSessions = sampleSessions
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case affectedSessionCount = "affectedSessionCount"
+            case createdAt = "createdAt"
+            case description = "description"
+            case name = "name"
+            case rootCauses = "rootCauses"
+            case sampleSessions = "sampleSessions"
+            case type = "type"
+        }
+    }
+
+    public struct InsightRootCause: AWSDecodableShape {
+        /// The number of distinct sessions affected by the root cause. A session can be affected by more than one root cause of the same insight.
+        public let affectedSessionCount: Int?
+        /// An explanation of how the root cause leads to the failures in the insight.
+        public let explanation: String
+        /// A generated label for the root cause.
+        public let name: String
+        /// A sample of up to 10 sessions affected by the root cause.
+        public let sampleSessions: [SampleSession]?
+        /// A suggested change to the agent that addresses the root cause.
+        public let suggestedFix: String?
+
+        @inlinable
+        public init(affectedSessionCount: Int? = nil, explanation: String, name: String, sampleSessions: [SampleSession]? = nil, suggestedFix: String? = nil) {
+            self.affectedSessionCount = affectedSessionCount
+            self.explanation = explanation
+            self.name = name
+            self.sampleSessions = sampleSessions
+            self.suggestedFix = suggestedFix
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case affectedSessionCount = "affectedSessionCount"
+            case explanation = "explanation"
+            case name = "name"
+            case sampleSessions = "sampleSessions"
+            case suggestedFix = "suggestedFix"
         }
     }
 
@@ -7410,6 +9577,8 @@ extension BedrockAgentCore {
         public let response: AWSHTTPBody
         /// The identifier of the runtime session.
         public let runtimeSessionId: String?
+        /// The HTTPS endpoint that addresses this runtime session directly. This value is returned only when the agent runtime is configured with allowed ports and direct runtime access is available for the session. If this value is not present, use InvokeAgentRuntime to communicate with the session.
+        public let sessionEndpointUrl: String?
         /// The HTTP status code of the response. A status code of 200 indicates a successful operation. Other status codes indicate various error conditions.
         public let statusCode: Int?
         /// The trace identifier for request tracking.
@@ -7420,13 +9589,14 @@ extension BedrockAgentCore {
         public let traceState: String?
 
         @inlinable
-        public init(baggage: String? = nil, contentType: String, mcpProtocolVersion: String? = nil, mcpSessionId: String? = nil, response: AWSHTTPBody, runtimeSessionId: String? = nil, statusCode: Int? = nil, traceId: String? = nil, traceParent: String? = nil, traceState: String? = nil) {
+        public init(baggage: String? = nil, contentType: String, mcpProtocolVersion: String? = nil, mcpSessionId: String? = nil, response: AWSHTTPBody, runtimeSessionId: String? = nil, sessionEndpointUrl: String? = nil, statusCode: Int? = nil, traceId: String? = nil, traceParent: String? = nil, traceState: String? = nil) {
             self.baggage = baggage
             self.contentType = contentType
             self.mcpProtocolVersion = mcpProtocolVersion
             self.mcpSessionId = mcpSessionId
             self.response = response
             self.runtimeSessionId = runtimeSessionId
+            self.sessionEndpointUrl = sessionEndpointUrl
             self.statusCode = statusCode
             self.traceId = traceId
             self.traceParent = traceParent
@@ -7442,6 +9612,7 @@ extension BedrockAgentCore {
             self.mcpSessionId = try response.decodeHeaderIfPresent(String.self, key: "Mcp-Session-Id")
             self.response = try container.decode(AWSHTTPBody.self)
             self.runtimeSessionId = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-Bedrock-AgentCore-Runtime-Session-Id")
+            self.sessionEndpointUrl = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-Bedrock-AgentCore-Runtime-Session-Endpoint-Url")
             self.statusCode = response.decodeStatus()
             self.traceId = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-Trace-Id")
             self.traceParent = try response.decodeHeaderIfPresent(String.self, key: "traceparent")
@@ -7718,6 +9889,67 @@ extension BedrockAgentCore {
         private enum CodingKeys: CodingKey {}
     }
 
+    public struct InvokeWebSearchInput: AWSEncodableShape {
+        /// The filters to apply to the search results.
+        public let filters: WebSearchFilters?
+        /// The maximum number of results to return. Defaults to 25.
+        public let maxResults: Int?
+        /// The text to search for.
+        public let searchQuery: String
+        ///  userLocation may allow for Web Search results to be refined for that location. This is done by supplying a country. The field is optional. The value is checked against assigned ISO 3166-1 alpha-2 codes, so unassigned and user-assigned codes such as UK and XK, empty or whitespace-only values are rejected. An omitted value is treated as absent. Without location, as a fallback Web Search may use your query to localize results or default to en_US.
+        public let userLocation: WebSearchUserLocation?
+        /// The identifier of the web search tool to invoke. The Amazon Web Services-managed web search tool is web-search.v1.
+        public let webSearchId: String
+
+        @inlinable
+        public init(filters: WebSearchFilters? = nil, maxResults: Int? = nil, searchQuery: String, userLocation: WebSearchUserLocation? = nil, webSearchId: String) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.searchQuery = searchQuery
+            self.userLocation = userLocation
+            self.webSearchId = webSearchId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.filters, forKey: .filters)
+            try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
+            try container.encode(self.searchQuery, forKey: .searchQuery)
+            try container.encodeIfPresent(self.userLocation, forKey: .userLocation)
+            request.encodePath(self.webSearchId, key: "webSearchId")
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.validate(name: "\(name).filters")
+            try self.userLocation?.validate(name: "\(name).userLocation")
+            try self.validate(self.webSearchId, name: "webSearchId", parent: name, max: 100)
+            try self.validate(self.webSearchId, name: "webSearchId", parent: name, min: 1)
+            try self.validate(self.webSearchId, name: "webSearchId", parent: name, pattern: "^[a-z0-9]+([.-][a-z0-9]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "filters"
+            case maxResults = "maxResults"
+            case searchQuery = "searchQuery"
+            case userLocation = "userLocation"
+        }
+    }
+
+    public struct InvokeWebSearchOutput: AWSDecodableShape {
+        /// The search results, in ranked order.
+        public let results: [WebSearchResult]
+
+        @inlinable
+        public init(results: [WebSearchResult]) {
+            self.results = results
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case results = "results"
+        }
+    }
+
     public struct KeyPressArguments: AWSEncodableShape {
         /// The key name to press (for example, enter, tab, escape).
         public let key: String
@@ -7981,6 +10213,67 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct ListAgentInsightsRequest: AWSEncodableShape {
+        /// Filters the results to Agent Insights for an application.
+        public let applicationName: String?
+        /// Filters the results by archive status.
+        public let archiveStatus: AgentInsightArchiveStatus?
+        /// Filters the results to Agent Insights produced by a batch evaluation.
+        public let batchEvaluationId: String?
+        /// The maximum number of Agent Insight summaries to return in one response. If you don't specify a value, the operation returns up to 50 summaries.
+        public let maxResults: Int?
+        /// A token to specify where to start paginating the results. This token is returned in a previous response.
+        public let nextToken: String?
+
+        @inlinable
+        public init(applicationName: String? = nil, archiveStatus: AgentInsightArchiveStatus? = nil, batchEvaluationId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.applicationName = applicationName
+            self.archiveStatus = archiveStatus
+            self.batchEvaluationId = batchEvaluationId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.applicationName, key: "applicationName")
+            request.encodeQuery(self.archiveStatus, key: "archiveStatus")
+            request.encodeQuery(self.batchEvaluationId, key: "batchEvaluationId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applicationName, name: "applicationName", parent: name, max: 256)
+            try self.validate(self.applicationName, name: "applicationName", parent: name, min: 1)
+            try self.validate(self.batchEvaluationId, name: "batchEvaluationId", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListAgentInsightsResponse: AWSDecodableShape {
+        /// The Agent Insight summaries.
+        public let agentInsights: [AgentInsightSummary]
+        /// A token to use to retrieve the next page of results. This value is present only when additional results are available.
+        public let nextToken: String?
+
+        @inlinable
+        public init(agentInsights: [AgentInsightSummary], nextToken: String? = nil) {
+            self.agentInsights = agentInsights
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentInsights = "agentInsights"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListBatchEvaluationsRequest: AWSEncodableShape {
         /// The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the nextToken field when making another request to return the next batch of results.
         public let maxResults: Int?
@@ -8141,6 +10434,54 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct ListDatasetGenerationsRequest: AWSEncodableShape {
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The maximum number of results to return in the response. The default is 20. If the total number of results is greater than this value, use the token returned in the response in the nextToken field when making another request to return the next batch of results.
+        public let maxResults: Int?
+        /// If the total number of results is greater than the maxResults value provided in the request, enter the token returned in the nextToken field in the response in this field to return the next batch of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(datasetId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.datasetId = datasetId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.datasetId, key: "datasetId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,110}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListDatasetGenerationsResponse: AWSDecodableShape {
+        /// The dataset generations.
+        public let datasetGenerations: [DatasetGenerationSummary]
+        /// If the total number of results is greater than the maxResults value provided in the request, use this token when making another request in the nextToken field to return the next batch of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(datasetGenerations: [DatasetGenerationSummary], nextToken: String? = nil) {
+            self.datasetGenerations = datasetGenerations
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case datasetGenerations = "datasetGenerations"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListEventsInput: AWSEncodableShape {
         /// The identifier of the actor for which to list events.
         public let actorId: String
@@ -8286,7 +10627,7 @@ extension BedrockAgentCore {
         public let memoryStrategyId: String?
         /// A list of metadata filter expressions to scope the returned memory records.
         public let metadataFilters: [MemoryMetadataFilterExpression]?
-        /// The namespace prefix to filter memory records by. Returns all memory records in namespaces that start with the provided prefix. Either namespace or namespacePath is required.
+        /// The exact namespace to filter memory records by. Returns all memory records that matches the provided namespace. Either namespace or namespacePath is required.
         public let namespace: String?
         /// Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either namespace or namespacePath is required.
         public let namespacePath: String?
@@ -8407,7 +10748,7 @@ extension BedrockAgentCore {
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S*$")
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, max: 211)
             try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, min: 12)
-            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$")
+            try self.validate(self.paymentConnectorId, name: "paymentConnectorId", parent: name, pattern: "^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$")
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
@@ -8701,6 +11042,8 @@ extension BedrockAgentCore {
         public let content: MemoryContent
         /// The timestamp when the memory record was created.
         public let createdAt: Date
+        /// The timestamp at which the memory record expires and becomes eligible for deletion. This value is set when a record expiry (long-term memory time-to-live) applies to the record, either from the strategy the record belongs to or from a record expiry provided on the batch request that created or updated it. If the record has no expiry configured, this value is not present and the record does not expire.
+        public let expiresAt: Date?
         /// The unique identifier of the memory record.
         public let memoryRecordId: String
         /// The identifier of the memory strategy associated with this record.
@@ -8709,24 +11052,30 @@ extension BedrockAgentCore {
         public let metadata: [String: MemoryRecordMetadataValue]?
         /// The namespaces associated with this memory record. Namespaces help organize and categorize memory records.
         public let namespaces: [String]
+        /// The timestamp based on which the memory record was ingested. This reflects the time of the source content that the record was derived from, which can differ from createdAt, the time the record itself was written.
+        public let timestamp: Date?
 
         @inlinable
-        public init(content: MemoryContent, createdAt: Date, memoryRecordId: String, memoryStrategyId: String, metadata: [String: MemoryRecordMetadataValue]? = nil, namespaces: [String]) {
+        public init(content: MemoryContent, createdAt: Date, expiresAt: Date? = nil, memoryRecordId: String, memoryStrategyId: String, metadata: [String: MemoryRecordMetadataValue]? = nil, namespaces: [String], timestamp: Date? = nil) {
             self.content = content
             self.createdAt = createdAt
+            self.expiresAt = expiresAt
             self.memoryRecordId = memoryRecordId
             self.memoryStrategyId = memoryStrategyId
             self.metadata = metadata
             self.namespaces = namespaces
+            self.timestamp = timestamp
         }
 
         private enum CodingKeys: String, CodingKey {
             case content = "content"
             case createdAt = "createdAt"
+            case expiresAt = "expiresAt"
             case memoryRecordId = "memoryRecordId"
             case memoryStrategyId = "memoryStrategyId"
             case metadata = "metadata"
             case namespaces = "namespaces"
+            case timestamp = "timestamp"
         }
     }
 
@@ -8859,9 +11208,11 @@ extension BedrockAgentCore {
         public let namespaces: [String]
         /// The relevance score of the memory record when returned as part of a search result. Higher values indicate greater relevance to the search query.
         public let score: Double?
+        /// The timestamp based on which the memory record was ingested. This reflects the time of the source content that the record was derived from, which can differ from createdAt, the time the record itself was written.
+        public let timestamp: Date?
 
         @inlinable
-        public init(content: MemoryContent, createdAt: Date, memoryRecordId: String, memoryStrategyId: String, metadata: [String: MemoryRecordMetadataValue]? = nil, namespaces: [String], score: Double? = nil) {
+        public init(content: MemoryContent, createdAt: Date, memoryRecordId: String, memoryStrategyId: String, metadata: [String: MemoryRecordMetadataValue]? = nil, namespaces: [String], score: Double? = nil, timestamp: Date? = nil) {
             self.content = content
             self.createdAt = createdAt
             self.memoryRecordId = memoryRecordId
@@ -8869,6 +11220,7 @@ extension BedrockAgentCore {
             self.metadata = metadata
             self.namespaces = namespaces
             self.score = score
+            self.timestamp = timestamp
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -8879,6 +11231,7 @@ extension BedrockAgentCore {
             case metadata = "metadata"
             case namespaces = "namespaces"
             case score = "score"
+            case timestamp = "timestamp"
         }
     }
 
@@ -8946,6 +11299,31 @@ extension BedrockAgentCore {
             case namespaces = "namespaces"
             case sourceNamespaces = "sourceNamespaces"
             case timestamp = "timestamp"
+        }
+    }
+
+    public struct Merchant: AWSEncodableShape & AWSDecodableShape {
+        /// The merchant name. The widget shows it to the buyer on the Trusted Surface.
+        public let name: String
+        /// The optional website URL. The widget shows it so the buyer can confirm the payee.
+        public let website: String?
+
+        @inlinable
+        public init(name: String, website: String? = nil) {
+            self.name = name
+            self.website = website
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.website, name: "website", parent: name, max: 2048)
+            try self.validate(self.website, name: "website", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case website = "website"
         }
     }
 
@@ -9299,6 +11677,32 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct OnlineEvaluationSourceConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The end of the time window to read sessions from. The default is the time the generation starts.
+        public let endTime: Date?
+        /// The Amazon Resource Name (ARN) of the online evaluation configuration.
+        public let onlineEvaluationConfigArn: String
+        /// The start of the time window to read sessions from. The default is 7 days before endTime.
+        public let startTime: Date?
+
+        @inlinable
+        public init(endTime: Date? = nil, onlineEvaluationConfigArn: String, startTime: Date? = nil) {
+            self.endTime = endTime
+            self.onlineEvaluationConfigArn = onlineEvaluationConfigArn
+            self.startTime = startTime
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.onlineEvaluationConfigArn, name: "onlineEvaluationConfigArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:online-evaluation-config\\/[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endTime = "endTime"
+            case onlineEvaluationConfigArn = "onlineEvaluationConfigArn"
+            case startTime = "startTime"
+        }
+    }
+
     public struct OnlineEvaluationTraceConfig: AWSEncodableShape & AWSDecodableShape {
         /// The end time of the time range. Only sessions evaluated before this timestamp are included.
         public let endTime: Date
@@ -9322,6 +11726,39 @@ extension BedrockAgentCore {
             case endTime = "endTime"
             case onlineEvaluationConfigArn = "onlineEvaluationConfigArn"
             case startTime = "startTime"
+        }
+    }
+
+    public struct PayPalTokenRequestInput: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct PayPalTokenResponseOutput: AWSDecodableShape {
+        /// Bearer credential for the Authorization header. A short-lived OAuth2 access token minted
+        /// from the merchant's clientId/clientSecret. The caller applies it as
+        /// `Authorization: Bearer `.
+        public let bearerToken: String
+        /// The provider's PayPal environment. The bearer is valid only against this environment's API:
+        /// https://api-m.paypal.com for LIVE, https://api-m.sandbox.paypal.com for SANDBOX.
+        public let environment: PayPalEnvironmentType?
+        /// Space-delimited OAuth2 scopes granted to the token, when PayPal returns them.
+        public let scope: String?
+        /// Unix timestamp (seconds) when the bearer token expires.
+        public let tokenExpiry: Int64?
+
+        @inlinable
+        public init(bearerToken: String, environment: PayPalEnvironmentType? = nil, scope: String? = nil, tokenExpiry: Int64? = nil) {
+            self.bearerToken = bearerToken
+            self.environment = environment
+            self.scope = scope
+            self.tokenExpiry = tokenExpiry
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bearerToken = "bearerToken"
+            case environment = "environment"
+            case scope = "scope"
+            case tokenExpiry = "tokenExpiry"
         }
     }
 
@@ -9414,6 +11851,220 @@ extension BedrockAgentCore {
             case status = "status"
             case updatedAt = "updatedAt"
             case userId = "userId"
+        }
+    }
+
+    public struct PaymentIntent: AWSDecodableShape {
+        /// The amount held at Authorize (for FUTURE); normally equal to checkoutDetails.totalAmount.
+        public let authorizedAmount: PaymentIntentAmount?
+        /// Buyer Approval state for the current PaymentIntent version.
+        public let buyerApprovalStatus: BuyerApprovalStatus
+        /// The cumulative amount captured across all captures (aggregate roll-up).
+        public let capturedAmount: PaymentIntentAmount?
+        /// The captures created against this intent (populated on Get). Empty until first capture.
+        public let captures: [Capture]?
+        /// The capture timing strategy for this intent (INSTANT | FUTURE). Set at CreatePaymentIntent.
+        public let captureStrategy: CaptureStrategy?
+        /// The checkout details for this payment intent.
+        public let checkoutDetails: PaymentIntentCheckoutDetails
+        /// The timestamp when this payment intent was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The provider authorization reference produced at Authorize (Stripe pi_, PayPal authorization_id,
+        /// Amazon Pay chargeId). Consumed by CapturePaymentIntent and CancelPaymentIntent.
+        public let partnerAuthorizationReference: String?
+        /// The PSP session reference created by InitiatePaymentIntent.
+        public let partnerIntentReference: String?
+        /// The single connector selected when this payment intent was created.
+        public let paymentConnectorId: String
+        /// The unique identifier for this payment intent.
+        public let paymentIntentId: String
+        /// The ARN of the payment manager that owns this payment intent.
+        public let paymentManagerArn: String
+        /// The current status of this payment intent.
+        public let status: PaymentIntentStatus
+        /// The timestamp when this payment intent was last updated.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+        /// The immutable version represented by this response.
+        public let version: Int
+
+        @inlinable
+        public init(authorizedAmount: PaymentIntentAmount? = nil, buyerApprovalStatus: BuyerApprovalStatus, capturedAmount: PaymentIntentAmount? = nil, captures: [Capture]? = nil, captureStrategy: CaptureStrategy? = nil, checkoutDetails: PaymentIntentCheckoutDetails, createdAt: Date, partnerAuthorizationReference: String? = nil, partnerIntentReference: String? = nil, paymentConnectorId: String, paymentIntentId: String, paymentManagerArn: String, status: PaymentIntentStatus, updatedAt: Date, version: Int) {
+            self.authorizedAmount = authorizedAmount
+            self.buyerApprovalStatus = buyerApprovalStatus
+            self.capturedAmount = capturedAmount
+            self.captures = captures
+            self.captureStrategy = captureStrategy
+            self.checkoutDetails = checkoutDetails
+            self.createdAt = createdAt
+            self.partnerAuthorizationReference = partnerAuthorizationReference
+            self.partnerIntentReference = partnerIntentReference
+            self.paymentConnectorId = paymentConnectorId
+            self.paymentIntentId = paymentIntentId
+            self.paymentManagerArn = paymentManagerArn
+            self.status = status
+            self.updatedAt = updatedAt
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case authorizedAmount = "authorizedAmount"
+            case buyerApprovalStatus = "buyerApprovalStatus"
+            case capturedAmount = "capturedAmount"
+            case captures = "captures"
+            case captureStrategy = "captureStrategy"
+            case checkoutDetails = "checkoutDetails"
+            case createdAt = "createdAt"
+            case partnerAuthorizationReference = "partnerAuthorizationReference"
+            case partnerIntentReference = "partnerIntentReference"
+            case paymentConnectorId = "paymentConnectorId"
+            case paymentIntentId = "paymentIntentId"
+            case paymentManagerArn = "paymentManagerArn"
+            case status = "status"
+            case updatedAt = "updatedAt"
+            case version = "version"
+        }
+    }
+
+    public struct PaymentIntentAmount: AWSEncodableShape & AWSDecodableShape {
+        /// The currency code for this amount.
+        public let currency: PaymentIntentCurrency
+        /// The numeric value of the amount.
+        public let value: String
+
+        @inlinable
+        public init(currency: PaymentIntentCurrency, value: String) {
+            self.currency = currency
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 40)
+            try self.validate(self.value, name: "value", parent: name, min: 1)
+            try self.validate(self.value, name: "value", parent: name, pattern: "^-?(0|[1-9][0-9]{0,17})(\\.[0-9]{1,18})?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case currency = "currency"
+            case value = "value"
+        }
+    }
+
+    public struct PaymentIntentAmountBreakdown: AWSEncodableShape & AWSDecodableShape {
+        /// The discount applied to the order, as a positive amount that is subtracted from the total.
+        public let discount: PaymentIntentAmount?
+        /// The shipping charge for the order.
+        public let shipping: PaymentIntentAmount?
+        /// The tax charged on the order.
+        public let tax: PaymentIntentAmount?
+
+        @inlinable
+        public init(discount: PaymentIntentAmount? = nil, shipping: PaymentIntentAmount? = nil, tax: PaymentIntentAmount? = nil) {
+            self.discount = discount
+            self.shipping = shipping
+            self.tax = tax
+        }
+
+        public func validate(name: String) throws {
+            try self.discount?.validate(name: "\(name).discount")
+            try self.shipping?.validate(name: "\(name).shipping")
+            try self.tax?.validate(name: "\(name).tax")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case discount = "discount"
+            case shipping = "shipping"
+            case tax = "tax"
+        }
+    }
+
+    public struct PaymentIntentCheckoutDetails: AWSEncodableShape & AWSDecodableShape {
+        /// The shipping, tax and discount that make up `totalAmount` alongside the line items.
+        /// Optional; absent means none of them apply.
+        public let amountBreakdown: PaymentIntentAmountBreakdown?
+        /// How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO treats
+        /// totalAmount as a ceiling for the save-and-reuse flow: off-session charges accumulate up to it,
+        /// and the service rejects any charge that would take the total above it. Optional; absent means
+        /// EXACT, so existing callers are unaffected.
+        public let amountMode: AmountMode?
+        /// The line items included in this payment intent. When present, the service requires
+        /// the sum of `amount` × `quantity` across them, plus `amountBreakdown.shipping` and
+        /// `amountBreakdown.tax`, minus `amountBreakdown.discount`, to equal `totalAmount`, or,
+        /// for a SETUP intent whose `totalAmount` is an UPTO ceiling, not to exceed it.
+        public let lineItems: [PaymentLineItem]?
+        /// The merchant (payee) that receives this payment. The service copies it into the
+        /// Payment Mandate `payee` when the buyer confirms, so the payee is trusted server
+        /// state — the agent does not supply it at authorization.
+        public let merchant: Merchant
+        /// The merchant's reference identifier. The service sends it to the payment provider. Optional.
+        public let referenceId: String?
+        /// The URL to redirect to after payment selection.
+        public let returnUrl: String?
+        /// The total amount for this payment intent.
+        public let totalAmount: PaymentIntentAmount
+
+        @inlinable
+        public init(amountBreakdown: PaymentIntentAmountBreakdown? = nil, amountMode: AmountMode? = nil, lineItems: [PaymentLineItem]? = nil, merchant: Merchant, referenceId: String? = nil, returnUrl: String? = nil, totalAmount: PaymentIntentAmount) {
+            self.amountBreakdown = amountBreakdown
+            self.amountMode = amountMode
+            self.lineItems = lineItems
+            self.merchant = merchant
+            self.referenceId = referenceId
+            self.returnUrl = returnUrl
+            self.totalAmount = totalAmount
+        }
+
+        public func validate(name: String) throws {
+            try self.amountBreakdown?.validate(name: "\(name).amountBreakdown")
+            try self.lineItems?.forEach {
+                try $0.validate(name: "\(name).lineItems[]")
+            }
+            try self.validate(self.lineItems, name: "lineItems", parent: name, max: 100)
+            try self.merchant.validate(name: "\(name).merchant")
+            try self.validate(self.referenceId, name: "referenceId", parent: name, max: 127)
+            try self.validate(self.referenceId, name: "referenceId", parent: name, min: 1)
+            try self.validate(self.returnUrl, name: "returnUrl", parent: name, max: 2048)
+            try self.validate(self.returnUrl, name: "returnUrl", parent: name, min: 1)
+            try self.totalAmount.validate(name: "\(name).totalAmount")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case amountBreakdown = "amountBreakdown"
+            case amountMode = "amountMode"
+            case lineItems = "lineItems"
+            case merchant = "merchant"
+            case referenceId = "referenceId"
+            case returnUrl = "returnUrl"
+            case totalAmount = "totalAmount"
+        }
+    }
+
+    public struct PaymentLineItem: AWSEncodableShape & AWSDecodableShape {
+        /// The unit price of one item. The line total is `amount` × `quantity`.
+        public let amount: PaymentIntentAmount
+        /// The quantity of this line item. Defaults to 1 if not specified.
+        public let quantity: Int
+        /// The SKU identifier for this line item.
+        public let sku: String
+
+        @inlinable
+        public init(amount: PaymentIntentAmount, quantity: Int, sku: String) {
+            self.amount = amount
+            self.quantity = quantity
+            self.sku = sku
+        }
+
+        public func validate(name: String) throws {
+            try self.amount.validate(name: "\(name).amount")
+            try self.validate(self.sku, name: "sku", parent: name, max: 256)
+            try self.validate(self.sku, name: "sku", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case amount = "amount"
+            case quantity = "quantity"
+            case sku = "sku"
         }
     }
 
@@ -9529,7 +12180,7 @@ extension BedrockAgentCore {
         public let clientToken: String?
         /// The payment input details specific to the payment type.
         public let paymentInput: PaymentInput
-        /// The ID of the payment instrument to use.
+        /// The ID of the payment instrument to use. For the CRYPTO_X402 and MPP payment types, specify the ID of a payment instrument that you created. For the AWS_BILLING_X402 payment type, specify the service-managed instrument ID aws.agentcorepayments.awsbilling.v1. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.
         public let paymentInstrumentId: String
         /// The ARN of the payment manager.
         public let paymentManagerArn: String
@@ -9571,9 +12222,9 @@ extension BedrockAgentCore {
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
             try self.paymentInput.validate(name: "\(name).paymentInput")
-            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, max: 34)
+            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, max: 35)
             try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, min: 34)
-            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, pattern: "^payment-instrument-[0-9a-zA-Z-]{15}$")
+            try self.validate(self.paymentInstrumentId, name: "paymentInstrumentId", parent: name, pattern: "^(payment-instrument-[0-9a-zA-Z-]{15}|aws\\.agentcorepayments\\.awsbilling\\.v1)$")
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, max: 2048)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, min: 66)
             try self.validate(self.paymentManagerArn, name: "paymentManagerArn", parent: name, pattern: "^arn:(aws|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$")
@@ -9597,7 +12248,7 @@ extension BedrockAgentCore {
         /// The timestamp when the payment was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
-        /// The ID of the payment instrument used.
+        /// The ID of the payment instrument used. For the AWS_BILLING_X402 payment type, this is the service-managed instrument ID aws.agentcorepayments.awsbilling.v1.
         public let paymentInstrumentId: String
         /// The ARN of the payment manager.
         public let paymentManagerArn: String
@@ -9687,6 +12338,26 @@ extension BedrockAgentCore {
         private enum CodingKeys: String, CodingKey {
             case bypass = "bypass"
             case proxies = "proxies"
+        }
+    }
+
+    public struct PublishedDateFilter: AWSEncodableShape {
+        /// The earliest publication time of the results, inclusive.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var publishedAfter: Date?
+        /// The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example 2026-01-31T23:59:59Z.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var publishedBefore: Date?
+
+        @inlinable
+        public init(publishedAfter: Date? = nil, publishedBefore: Date? = nil) {
+            self.publishedAfter = publishedAfter
+            self.publishedBefore = publishedBefore
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case publishedAfter = "publishedAfter"
+            case publishedBefore = "publishedBefore"
         }
     }
 
@@ -9785,6 +12456,46 @@ extension BedrockAgentCore {
             case status = "status"
             case type = "type"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct RedactionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Custom data identifiers to apply, up to 10. You can use custom identifiers without any managed identifiers.
+        public let customDataIdentifiers: [CustomDataIdentifier]?
+        /// The managed data identifiers to apply. These match the CloudWatch Logs managed data identifiers.
+        public let identifiers: [RedactionIdentifier]?
+
+        @inlinable
+        public init(customDataIdentifiers: [CustomDataIdentifier]? = nil, identifiers: [RedactionIdentifier]? = nil) {
+            self.customDataIdentifiers = customDataIdentifiers
+            self.identifiers = identifiers
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifiers, name: "identifiers", parent: name, max: 100)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case customDataIdentifiers = "customDataIdentifiers"
+            case identifiers = "identifiers"
+        }
+    }
+
+    public struct RedactionSummary: AWSDecodableShape {
+        /// The number of matches for each data identifier.
+        public let findingCounts: [String: Int]?
+        /// The number of scenarios scanned for sensitive data.
+        public let scenariosScanned: Int?
+
+        @inlinable
+        public init(findingCounts: [String: Int]? = nil, scenariosScanned: Int? = nil) {
+            self.findingCounts = findingCounts
+            self.scenariosScanned = scenariosScanned
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case findingCounts = "findingCounts"
+            case scenariosScanned = "scenariosScanned"
         }
     }
 
@@ -9914,7 +12625,7 @@ extension BedrockAgentCore {
         public let maxResults: Int?
         /// The identifier of the AgentCore Memory resource from which to retrieve memory records.
         public let memoryId: String
-        /// The namespace prefix to filter memory records by. Searches for memory records in namespaces that start with the provided prefix. Either namespace or namespacePath is required.
+        /// The exact namespace to filter memory records by. Searches for memory records that matches the provided namespace value. Either namespace or namespacePath is required.
         public let namespace: String?
         /// Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either namespace or namespacePath is required.
         public let namespacePath: String?
@@ -10083,6 +12794,28 @@ extension BedrockAgentCore {
             case bucket = "bucket"
             case prefix = "prefix"
             case versionId = "versionId"
+        }
+    }
+
+    public struct SampleSession: AWSDecodableShape {
+        /// The failures found in the session that belong to the insight or root cause, up to 10.
+        public let findings: [SessionFinding]?
+        /// The latest timestamp observed for the session in the batch evaluation input.
+        public let lastSeenAt: Date?
+        /// The unique identifier of the session.
+        public let sessionId: String
+
+        @inlinable
+        public init(findings: [SessionFinding]? = nil, lastSeenAt: Date? = nil, sessionId: String) {
+            self.findings = findings
+            self.lastSeenAt = lastSeenAt
+            self.sessionId = sessionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case findings = "findings"
+            case lastSeenAt = "lastSeenAt"
+            case sessionId = "sessionId"
         }
     }
 
@@ -10333,6 +13066,24 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct ServiceUnavailableException: AWSErrorShape {
+        /// A message that describes the error.
+        public let message: String
+        /// The number of seconds to wait before you retry the request.
+        public let retryAfterSeconds: Int?
+
+        @inlinable
+        public init(message: String, retryAfterSeconds: Int? = nil) {
+            self.message = message
+            self.retryAfterSeconds = retryAfterSeconds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+            case retryAfterSeconds = "retryAfterSeconds"
+        }
+    }
+
     public struct SessionFilter: AWSEncodableShape {
         /// The event filter condition to apply. Use this to filter sessions based on event presence.
         public let eventFilter: EventFilterCondition?
@@ -10365,6 +13116,36 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct SessionFinding: AWSDecodableShape {
+        /// The category of the failure.
+        public let category: String?
+        /// The confidence that the finding is a failure, from 0 to 1.
+        public let confidence: Double?
+        /// A description of the failure.
+        public let description: String
+        /// The identifier or name of the location in the session where the failure was found, interpreted according to targetType.
+        public let targetId: String?
+        /// The type of location that targetId refers to.
+        public let targetType: FindingTargetType?
+
+        @inlinable
+        public init(category: String? = nil, confidence: Double? = nil, description: String, targetId: String? = nil, targetType: FindingTargetType? = nil) {
+            self.category = category
+            self.confidence = confidence
+            self.description = description
+            self.targetId = targetId
+            self.targetType = targetType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case category = "category"
+            case confidence = "confidence"
+            case description = "description"
+            case targetId = "targetId"
+            case targetType = "targetType"
+        }
+    }
+
     public struct SessionLimits: AWSEncodableShape & AWSDecodableShape {
         /// The maximum amount that can be spent in the session.
         public let maxSpendAmount: Amount
@@ -10372,6 +13153,10 @@ extension BedrockAgentCore {
         @inlinable
         public init(maxSpendAmount: Amount) {
             self.maxSpendAmount = maxSpendAmount
+        }
+
+        public func validate(name: String) throws {
+            try self.maxSpendAmount.validate(name: "\(name).maxSpendAmount")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -10517,6 +13302,8 @@ extension BedrockAgentCore {
         public let batchEvaluationName: String
         /// A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
         public let clientToken: String?
+        /// The configuration for running the scenarios in a dataset against an agent before evaluating the resulting sessions. When you specify this field, the batch evaluation runs each scenario in the dataset against the agent. It then evaluates the sessions that the agent produces. You must also specify evaluators and a dataSourceConfig that uses cloudWatchLogs. Configure cloudWatchLogs with the service name and log groups that the agent uses for its traces. You can't specify insights or an onlineEvaluationConfigSource data source with this field.
+        public let datasetExecutionConfig: DatasetExecutionConfig?
         /// The data source configuration that specifies where to pull agent session traces from for evaluation.
         public let dataSourceConfig: DataSourceConfig
         /// The description of the batch evaluation.
@@ -10534,9 +13321,10 @@ extension BedrockAgentCore {
         public let tags: [String: String]?
 
         @inlinable
-        public init(batchEvaluationName: String, clientToken: String? = StartBatchEvaluationRequest.idempotencyToken(), dataSourceConfig: DataSourceConfig, description: String? = nil, evaluationMetadata: EvaluationMetadata? = nil, evaluators: [Evaluator]? = nil, insights: [Insight]? = nil, kmsKeyArn: String? = nil, outputConfig: OutputConfig? = nil, tags: [String: String]? = nil) {
+        public init(batchEvaluationName: String, clientToken: String? = StartBatchEvaluationRequest.idempotencyToken(), datasetExecutionConfig: DatasetExecutionConfig? = nil, dataSourceConfig: DataSourceConfig, description: String? = nil, evaluationMetadata: EvaluationMetadata? = nil, evaluators: [Evaluator]? = nil, insights: [Insight]? = nil, kmsKeyArn: String? = nil, outputConfig: OutputConfig? = nil, tags: [String: String]? = nil) {
             self.batchEvaluationName = batchEvaluationName
             self.clientToken = clientToken
+            self.datasetExecutionConfig = datasetExecutionConfig
             self.dataSourceConfig = dataSourceConfig
             self.description = description
             self.evaluationMetadata = evaluationMetadata
@@ -10552,6 +13340,7 @@ extension BedrockAgentCore {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.datasetExecutionConfig?.validate(name: "\(name).datasetExecutionConfig")
             try self.dataSourceConfig.validate(name: "\(name).dataSourceConfig")
             try self.validate(self.description, name: "description", parent: name, max: 200)
             try self.evaluationMetadata?.validate(name: "\(name).evaluationMetadata")
@@ -10579,6 +13368,7 @@ extension BedrockAgentCore {
         private enum CodingKeys: String, CodingKey {
             case batchEvaluationName = "batchEvaluationName"
             case clientToken = "clientToken"
+            case datasetExecutionConfig = "datasetExecutionConfig"
             case dataSourceConfig = "dataSourceConfig"
             case description = "description"
             case evaluationMetadata = "evaluationMetadata"
@@ -10864,6 +13654,90 @@ extension BedrockAgentCore {
             case codeInterpreterIdentifier = "codeInterpreterIdentifier"
             case createdAt = "createdAt"
             case sessionId = "sessionId"
+        }
+    }
+
+    public struct StartDatasetGenerationRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
+        public let clientToken: String?
+        /// The unique identifier of the dataset to add the generated examples to. The dataset must be ACTIVE.
+        public let datasetId: String
+        /// A description of the dataset generation.
+        public let description: String?
+        /// The name of the dataset generation. The generation ID starts with this name.
+        public let name: String
+        /// The type of scenario to generate. If you don't specify a value, the generation produces DYNAMIC scenarios.
+        public let scenarioType: ScenarioType?
+        /// Where the generation reads sessions from, and how it selects, samples, labels and redacts them.
+        public let source: GenerationSource
+
+        @inlinable
+        public init(clientToken: String? = StartDatasetGenerationRequest.idempotencyToken(), datasetId: String, description: String? = nil, name: String, scenarioType: ScenarioType? = nil, source: GenerationSource) {
+            self.clientToken = clientToken
+            self.datasetId = datasetId
+            self.description = description
+            self.name = name
+            self.scenarioType = scenarioType
+            self.source = source
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            request.encodePath(self.datasetId, key: "datasetId")
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encode(self.name, forKey: .name)
+            try container.encodeIfPresent(self.scenarioType, forKey: .scenarioType)
+            try container.encode(self.source, forKey: .source)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,110}$")
+            try self.validate(self.description, name: "description", parent: name, max: 200)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$")
+            try self.source.validate(name: "\(name).source")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case description = "description"
+            case name = "name"
+            case scenarioType = "scenarioType"
+            case source = "source"
+        }
+    }
+
+    public struct StartDatasetGenerationResponse: AWSDecodableShape {
+        /// The time at which the dataset generation started.
+        public let createdAt: Date
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The unique identifier of the dataset generation.
+        public let generationId: String
+        /// The name of the dataset generation.
+        public let name: String
+        /// The status of the dataset generation.
+        public let status: DatasetGenerationStatus
+
+        @inlinable
+        public init(createdAt: Date, datasetId: String, generationId: String, name: String, status: DatasetGenerationStatus) {
+            self.createdAt = createdAt
+            self.datasetId = datasetId
+            self.generationId = generationId
+            self.name = name
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case datasetId = "datasetId"
+            case generationId = "generationId"
+            case name = "name"
+            case status = "status"
         }
     }
 
@@ -11325,6 +14199,31 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct StripeTokenRequestInput: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct StripeTokenResponseOutput: AWSDecodableShape {
+        /// Bearer credential for the Authorization header. A merchant-created restricted key
+        /// (rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as
+        /// `Authorization: Bearer `.
+        public let bearerToken: String
+        /// Stripe publishable key (pk_live_* or pk_test_*). Present only when one is stored on the
+        /// provider. Public by design, so the caller returns it to the browser for the Payment Element.
+        public let publishableKey: String?
+
+        @inlinable
+        public init(bearerToken: String, publishableKey: String? = nil) {
+            self.bearerToken = bearerToken
+            self.publishableKey = publishableKey
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bearerToken = "bearerToken"
+            case publishableKey = "publishableKey"
+        }
+    }
+
     public struct SubscriptionRequiredException: AWSErrorShape {
         public let message: String
         /// The name of the product that requires a Marketplace subscription.
@@ -11775,6 +14674,91 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct TraceGenerationRecord: AWSDecodableShape {
+        /// The reference fields the generation copies into the examples. If the request didn't specify quality filters, the filters the generation applies are returned here.
+        public let groundTruth: GroundTruthConfig?
+        /// The sensitive data the generation masks in the examples.
+        public let redactionConfiguration: RedactionConfiguration?
+        /// How many scenarios the generation produces.
+        public let sampling: GenerationSamplingConfig?
+        /// How the generation chooses sessions. Filters are returned as submitted, with the resolved maximum turn count. Session and trace IDs are returned as counts. If this is absent, the request had no selection.
+        public let selection: GenerationSelectionRecord?
+        /// Where the generation reads sessions from, including the resolved time window.
+        public let sourceConfig: TraceSourceConfig?
+
+        @inlinable
+        public init(groundTruth: GroundTruthConfig? = nil, redactionConfiguration: RedactionConfiguration? = nil, sampling: GenerationSamplingConfig? = nil, selection: GenerationSelectionRecord? = nil, sourceConfig: TraceSourceConfig? = nil) {
+            self.groundTruth = groundTruth
+            self.redactionConfiguration = redactionConfiguration
+            self.sampling = sampling
+            self.selection = selection
+            self.sourceConfig = sourceConfig
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groundTruth = "groundTruth"
+            case redactionConfiguration = "redactionConfiguration"
+            case sampling = "sampling"
+            case selection = "selection"
+            case sourceConfig = "sourceConfig"
+        }
+    }
+
+    public struct TraceGenerationSource: AWSEncodableShape {
+        /// Reference fields to copy from the sessions into the examples. If you don't specify this, the examples have no reference fields.
+        public let groundTruth: GroundTruthConfig?
+        /// Sensitive data to mask in the examples. If you don't specify this, nothing is redacted.
+        public let redactionConfiguration: RedactionConfiguration?
+        /// How many scenarios to generate from the selected sessions.
+        public let sampling: GenerationSamplingConfig?
+        /// How to choose sessions from the source. If you don't specify a selection, the generation uses every session in the source and time window that has at most 100 turns.
+        public let selection: GenerationSelection?
+        /// Where to read the sessions from.
+        public let sourceConfig: TraceSourceConfig
+
+        @inlinable
+        public init(groundTruth: GroundTruthConfig? = nil, redactionConfiguration: RedactionConfiguration? = nil, sampling: GenerationSamplingConfig? = nil, selection: GenerationSelection? = nil, sourceConfig: TraceSourceConfig) {
+            self.groundTruth = groundTruth
+            self.redactionConfiguration = redactionConfiguration
+            self.sampling = sampling
+            self.selection = selection
+            self.sourceConfig = sourceConfig
+        }
+
+        public func validate(name: String) throws {
+            try self.groundTruth?.validate(name: "\(name).groundTruth")
+            try self.redactionConfiguration?.validate(name: "\(name).redactionConfiguration")
+            try self.selection?.validate(name: "\(name).selection")
+            try self.sourceConfig.validate(name: "\(name).sourceConfig")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groundTruth = "groundTruth"
+            case redactionConfiguration = "redactionConfiguration"
+            case sampling = "sampling"
+            case selection = "selection"
+            case sourceConfig = "sourceConfig"
+        }
+    }
+
+    public struct TurnCountRange: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum number of turns. The default is 100.
+        public let max: Int?
+        /// The minimum number of turns.
+        public let min: Int?
+
+        @inlinable
+        public init(max: Int? = nil, min: Int? = nil) {
+            self.max = max
+            self.min = min
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case max = "max"
+            case min = "min"
+        }
+    }
+
     public struct UpdateABTestRequest: AWSEncodableShape {
         /// The unique identifier of the A/B test to update.
         public let abTestId: String
@@ -11880,6 +14864,64 @@ extension BedrockAgentCore {
             case abTestId = "abTestId"
             case executionStatus = "executionStatus"
             case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct UpdateAgentInsightRequest: AWSEncodableShape {
+        /// The unique identifier of the Agent Insight to update.
+        public let agentInsightId: String
+        /// The application that the Agent Insight belongs to.
+        public let applicationName: String
+        /// The archive status to apply to the Agent Insight. Valid values:    ACTIVE - Marks the insight as active.    ARCHIVED - Marks the insight as archived.
+        public let archiveStatus: AgentInsightArchiveStatus
+
+        @inlinable
+        public init(agentInsightId: String, applicationName: String, archiveStatus: AgentInsightArchiveStatus) {
+            self.agentInsightId = agentInsightId
+            self.applicationName = applicationName
+            self.archiveStatus = archiveStatus
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.agentInsightId, key: "agentInsightId")
+            request.encodeQuery(self.applicationName, key: "applicationName")
+            try container.encode(self.archiveStatus, forKey: .archiveStatus)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentInsightId, name: "agentInsightId", parent: name, max: 64)
+            try self.validate(self.agentInsightId, name: "agentInsightId", parent: name, min: 1)
+            try self.validate(self.agentInsightId, name: "agentInsightId", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.applicationName, name: "applicationName", parent: name, max: 256)
+            try self.validate(self.applicationName, name: "applicationName", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archiveStatus = "archiveStatus"
+        }
+    }
+
+    public struct UpdateAgentInsightResponse: AWSDecodableShape {
+        /// The unique identifier of the updated Agent Insight.
+        public let agentInsightId: String
+        /// The archive status of the updated Agent Insight. Valid values:    ACTIVE - The insight is active.    ARCHIVED - The insight is archived.
+        public let archiveStatus: AgentInsightArchiveStatus
+        /// The date and time when the Agent Insight was updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(agentInsightId: String, archiveStatus: AgentInsightArchiveStatus, updatedAt: Date) {
+            self.agentInsightId = agentInsightId
+            self.archiveStatus = archiveStatus
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentInsightId = "agentInsightId"
+            case archiveStatus = "archiveStatus"
             case updatedAt = "updatedAt"
         }
     }
@@ -12168,6 +15210,107 @@ extension BedrockAgentCore {
         }
     }
 
+    public struct WebSearchFilters: AWSEncodableShape {
+        /// The domains to include in or exclude from the results.
+        public let domainFilter: DomainFilter?
+        /// The publication time range of the results.
+        public let publishedDateFilter: PublishedDateFilter?
+
+        @inlinable
+        public init(domainFilter: DomainFilter? = nil, publishedDateFilter: PublishedDateFilter? = nil) {
+            self.domainFilter = domainFilter
+            self.publishedDateFilter = publishedDateFilter
+        }
+
+        public func validate(name: String) throws {
+            try self.domainFilter?.validate(name: "\(name).domainFilter")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainFilter = "domainFilter"
+            case publishedDateFilter = "publishedDateFilter"
+        }
+    }
+
+    public struct WebSearchResult: AWSDecodableShape {
+        /// The time the page was published. This field is absent when the publication time is not known.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var publishedAt: Date?
+        /// A text extract from the page.
+        public let text: String
+        /// The title of the page.
+        public let title: String?
+        /// The URL of the page.
+        public let url: String?
+
+        @inlinable
+        public init(publishedAt: Date? = nil, text: String, title: String? = nil, url: String? = nil) {
+            self.publishedAt = publishedAt
+            self.text = text
+            self.title = title
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case publishedAt = "publishedAt"
+            case text = "text"
+            case title = "title"
+            case url = "url"
+        }
+    }
+
+    public struct WebSearchUserLocation: AWSEncodableShape {
+        /// The two-letter ISO 3166-1 alpha-2 country code. The code is case-insensitive.
+        public let country: String?
+
+        @inlinable
+        public init(country: String? = nil) {
+            self.country = country
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.country, name: "country", parent: name, max: 2)
+            try self.validate(self.country, name: "country", parent: name, min: 2)
+            try self.validate(self.country, name: "country", parent: name, pattern: "^[A-Za-z]{2}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case country = "country"
+        }
+    }
+
+    public struct AgentInvocationConfig: AWSEncodableShape {
+        /// The configuration for invoking an agent hosted on AgentCore Runtime.
+        public let agentCoreRuntime: AgentCoreRuntimeInvocation?
+
+        @inlinable
+        public init(agentCoreRuntime: AgentCoreRuntimeInvocation? = nil) {
+            self.agentCoreRuntime = agentCoreRuntime
+        }
+
+        public func validate(name: String) throws {
+            try self.agentCoreRuntime?.validate(name: "\(name).agentCoreRuntime")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentCoreRuntime = "agentCoreRuntime"
+        }
+    }
+
+    public struct AgentInvocationDetails: AWSDecodableShape {
+        /// The details of the agent hosted on AgentCore Runtime that the batch evaluation invoked.
+        public let agentCoreRuntime: AgentCoreRuntimeInvocationDetails?
+
+        @inlinable
+        public init(agentCoreRuntime: AgentCoreRuntimeInvocationDetails? = nil) {
+            self.agentCoreRuntime = agentCoreRuntime
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentCoreRuntime = "agentCoreRuntime"
+        }
+    }
+
     public struct CertificateLocation: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon Web Services Secrets Manager location of the certificate.
         public let secretsManager: SecretsManagerLocation?
@@ -12297,6 +15440,38 @@ extension BedrockAgentCore {
 
         private enum CodingKeys: String, CodingKey {
             case messagesList = "messagesList"
+        }
+    }
+
+    public struct GenerationSource: AWSEncodableShape {
+        /// Generates examples from your agent's traces.
+        public let traceGeneration: TraceGenerationSource?
+
+        @inlinable
+        public init(traceGeneration: TraceGenerationSource? = nil) {
+            self.traceGeneration = traceGeneration
+        }
+
+        public func validate(name: String) throws {
+            try self.traceGeneration?.validate(name: "\(name).traceGeneration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case traceGeneration = "traceGeneration"
+        }
+    }
+
+    public struct GenerationSourceRecord: AWSDecodableShape {
+        /// The trace source the generation was started with.
+        public let traceGeneration: TraceGenerationRecord?
+
+        @inlinable
+        public init(traceGeneration: TraceGenerationRecord? = nil) {
+            self.traceGeneration = traceGeneration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case traceGeneration = "traceGeneration"
         }
     }
 
@@ -12585,6 +15760,7 @@ public struct BedrockAgentCoreErrorType: AWSErrorType {
         case runtimeClientError = "RuntimeClientError"
         case serviceException = "ServiceException"
         case serviceQuotaExceededException = "ServiceQuotaExceededException"
+        case serviceUnavailableException = "ServiceUnavailableException"
         case subscriptionRequiredException = "SubscriptionRequiredException"
         case throttledException = "ThrottledException"
         case throttlingException = "ThrottlingException"
@@ -12630,6 +15806,8 @@ public struct BedrockAgentCoreErrorType: AWSErrorType {
     public static var serviceException: Self { .init(.serviceException) }
     /// The exception that occurs when the request would cause a service quota to be exceeded. Review your service quotas and either reduce your request rate or request a quota increase.
     public static var serviceQuotaExceededException: Self { .init(.serviceQuotaExceededException) }
+    /// The service can't handle the request right now. Retry the request. If the response includes retryAfterSeconds, wait that many seconds before you retry.
+    public static var serviceUnavailableException: Self { .init(.serviceUnavailableException) }
     /// Returned when you attempt a wallet operation against a Coinbase Marketplace connector whose account does not hold an active Marketplace subscription and is not within the legacy exception period. Subscribe to the Marketplace listing before you retry the operation.
     public static var subscriptionRequiredException: Self { .init(.subscriptionRequiredException) }
     /// The request was denied due to request throttling. Reduce the frequency of requests and try again.
@@ -12644,6 +15822,7 @@ public struct BedrockAgentCoreErrorType: AWSErrorType {
 
 extension BedrockAgentCoreErrorType: AWSServiceErrorType {
     public static let errorCodeMap: [String: AWSErrorShape.Type] = [
+        "ServiceUnavailableException": BedrockAgentCore.ServiceUnavailableException.self,
         "SubscriptionRequiredException": BedrockAgentCore.SubscriptionRequiredException.self,
         "ValidationException": BedrockAgentCore.ValidationException.self
     ]

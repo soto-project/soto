@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS APIGateway service.
 ///
-/// Amazon API Gateway Amazon API Gateway helps developers deliver robust, secure, and scalable mobile and web application back ends. API Gateway allows developers to securely connect mobile and web applications to APIs that run on Lambda, Amazon EC2, or other publicly addressable web services that are hosted outside of AWS.
+/// Amazon API Gateway Amazon API Gateway helps developers deliver robust, secure, and scalable mobile and web application back ends. API Gateway allows developers to securely connect mobile and web applications to APIs that run on Lambda, Amazon EC2, or other publicly addressable web services that are hosted outside of Amazon Web Services.
 public struct APIGateway: AWSService {
     // MARK: Member variables
 
@@ -196,16 +196,17 @@ public struct APIGateway: AWSService {
     /// Adds a new Authorizer resource to an existing RestApi resource.
     ///
     /// Parameters:
-    ///   - authorizerCredentials: Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, specify null.
-    ///   - authorizerResultTtlInSeconds: The TTL in seconds of cached authorizer results. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway will cache authorizer responses. If this field is not set, the default value is 300. The maximum value is 3600, or 1 hour.
-    ///   - authorizerUri: Specifies the authorizer's Uniform Resource Identifier (URI). For TOKEN or REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:{account_id}:function:{lambda_function_name}/invocations. In general, the URI has this form  arn:aws:apigateway:{region}:lambda:path/{service_api}, where {region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations.
+    ///   - authorizerCredentials: Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, specify null. This property is not supported for JWT authorizers.
+    ///   - authorizerResultTtlInSeconds: The TTL in seconds of cached authorizer results. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway will cache authorizer responses. If this field is not set, the default value is 300. The maximum value is 3600, or 1 hour. This property is not supported for JWT authorizers.
+    ///   - authorizerUri: Specifies the authorizer's Uniform Resource Identifier (URI). For TOKEN or REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:{account_id}:function:{lambda_function_name}/invocations. In general, the URI has this form  arn:aws:apigateway:{region}:lambda:path/{service_api}, where {region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations. This property is not supported for JWT authorizers.
     ///   - authType: Optional customer-defined field, used in OpenAPI imports and exports without functional impact.
-    ///   - identitySource: The identity source for which authorization is requested. For a TOKEN or COGNITO_USER_POOLS authorizer, this is required and specifies the request header mapping expression for the custom header holding the authorization token submitted by the client. For example, if the token header name is Auth, the header mapping expression is method.request.header.Auth. For the REQUEST authorizer, this is required when authorization caching is enabled. The value is a comma-separated string of one or more mapping expressions of the specified request parameters. For example, if an Auth header, a Name query string parameter are defined as identity sources, this value is method.request.header.Auth, method.request.querystring.Name. These parameters will be used to derive the authorization caching key and to perform runtime validation of the REQUEST authorizer by verifying all of the identity-related request parameters are present, not null and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function, otherwise, it returns a 401 Unauthorized response without calling the Lambda function. The valid value is a string of comma-separated mapping expressions of the specified request parameters. When the authorization caching is not enabled, this property is optional.
-    ///   - identityValidationExpression: A validation expression for the incoming identity token. For TOKEN authorizers, this value is a regular expression. For COGNITO_USER_POOLS authorizers, API Gateway will match the aud field of the incoming token from the client against the specified regular expression. It will invoke the authorizer's Lambda function when there is a match. Otherwise, it will return a 401 Unauthorized response without calling the Lambda function. The validation expression does not apply to the REQUEST authorizer.
+    ///   - identitySource: The identity source for which authorization is requested. For a TOKEN or COGNITO_USER_POOLS authorizer, this is required and specifies the request header mapping expression for the custom header holding the authorization token submitted by the client. For example, if the token header name is Auth, the header mapping expression is method.request.header.Auth. For the REQUEST authorizer, this is required when authorization caching is enabled. The value is a comma-separated string of one or more mapping expressions of the specified request parameters. For example, if an Auth header, a Name query string parameter are defined as identity sources, this value is method.request.header.Auth, method.request.querystring.Name. These parameters will be used to derive the authorization caching key and to perform runtime validation of the REQUEST authorizer by verifying all of the identity-related request parameters are present, not null and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function, otherwise, it returns a 401 Unauthorized response without calling the Lambda function. The valid value is a string of comma-separated mapping expressions of the specified request parameters. When the authorization caching is not enabled, this property is optional. For a JWT authorizer, this is required and must be a single request-header mapping expression, method.request.header., for example, method.request.header.Authorization. Query string parameters are not supported, and there is no default.
+    ///   - identityValidationExpression: A validation expression for the incoming identity token. For TOKEN authorizers, this value is a regular expression. For COGNITO_USER_POOLS authorizers, API Gateway will match the aud field of the incoming token from the client against the specified regular expression. It will invoke the authorizer's Lambda function when there is a match. Otherwise, it will return a 401 Unauthorized response without calling the Lambda function. The validation expression does not apply to the REQUEST or JWT authorizer.
+    ///   - jwtConfiguration: The configuration for a JWT authorizer. Required for JWT authorizers.
     ///   - name: The name of the authorizer.
-    ///   - providerARNs: A list of the Amazon Cognito user pool ARNs for the COGNITO_USER_POOLS authorizer. Each element is of this format: arn:aws:cognito-idp:{region}:{account_id}:userpool/{user_pool_id}. For a TOKEN or REQUEST authorizer, this is not defined.
+    ///   - providerARNs: A list of the Amazon Cognito user pool ARNs for the COGNITO_USER_POOLS authorizer. Each element is of this format: arn:aws:cognito-idp:{region}:{account_id}:userpool/{user_pool_id}. For a TOKEN or REQUEST authorizer, this is not defined. This property is not supported for JWT authorizers.
     ///   - restApiId: The string identifier of the associated RestApi.
-    ///   - type: The authorizer type. Valid values are TOKEN for a Lambda function using a single authorization token submitted in a custom header, REQUEST for a Lambda function using incoming request parameters, and COGNITO_USER_POOLS for using an Amazon Cognito user pool.
+    ///   - type: The authorizer type. Valid values are TOKEN for a Lambda function using a single authorization token submitted in a custom header, REQUEST for a Lambda function using incoming request parameters, COGNITO_USER_POOLS for using an Amazon Cognito user pool, and JWT for using a native JWT authorizer with the trusted issuers, audiences, and signing algorithms that you declare.
     ///   - logger: Logger use during operation
     @inlinable
     public func createAuthorizer(
@@ -215,6 +216,7 @@ public struct APIGateway: AWSService {
         authType: String? = nil,
         identitySource: String? = nil,
         identityValidationExpression: String? = nil,
+        jwtConfiguration: JwtConfigurationInput? = nil,
         name: String,
         providerARNs: [String]? = nil,
         restApiId: String,
@@ -228,6 +230,7 @@ public struct APIGateway: AWSService {
             authType: authType, 
             identitySource: identitySource, 
             identityValidationExpression: identityValidationExpression, 
+            jwtConfiguration: jwtConfiguration, 
             name: name, 
             providerARNs: providerARNs, 
             restApiId: restApiId, 
@@ -1123,7 +1126,7 @@ public struct APIGateway: AWSService {
         return try await self.deleteDomainName(input, logger: logger)
     }
 
-    ///  Deletes the DomainNameAccessAssociation resource. Only the AWS account that created the DomainNameAccessAssociation resource can delete it. To stop an access association source in another AWS account from accessing your private custom domain name, use the RejectDomainNameAccessAssociation operation.
+    ///  Deletes the DomainNameAccessAssociation resource. Only the Amazon Web Services account that created the DomainNameAccessAssociation resource can delete it. To stop an access association source in another Amazon Web Services account from accessing your private custom domain name, use the RejectDomainNameAccessAssociation operation.
     @Sendable
     @inlinable
     public func deleteDomainNameAccessAssociation(_ input: DeleteDomainNameAccessAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -1136,7 +1139,7 @@ public struct APIGateway: AWSService {
             logger: logger
         )
     }
-    ///  Deletes the DomainNameAccessAssociation resource. Only the AWS account that created the DomainNameAccessAssociation resource can delete it. To stop an access association source in another AWS account from accessing your private custom domain name, use the RejectDomainNameAccessAssociation operation.
+    ///  Deletes the DomainNameAccessAssociation resource. Only the Amazon Web Services account that created the DomainNameAccessAssociation resource can delete it. To stop an access association source in another Amazon Web Services account from accessing your private custom domain name, use the RejectDomainNameAccessAssociation operation.
     ///
     /// Parameters:
     ///   - domainNameAccessAssociationArn:  The ARN of the domain name access association resource.
@@ -2239,7 +2242,7 @@ public struct APIGateway: AWSService {
     /// Parameters:
     ///   - limit: The maximum number of returned results per page. The default value is 25 and the maximum value is 500.
     ///   - position: The current pagination position in the paged result set.
-    ///   - resourceOwner:  The owner of the domain name access association. Use SELF to only list the domain name access associations owned by your own account. Use OTHER_ACCOUNTS to list the domain name access associations with your private custom domain names that are owned by other AWS accounts.
+    ///   - resourceOwner:  The owner of the domain name access association. Use SELF to only list the domain name access associations owned by your own account. Use OTHER_ACCOUNTS to list the domain name access associations with your private custom domain names that are owned by other Amazon Web Services accounts.
     ///   - logger: Logger use during operation
     @inlinable
     public func getDomainNameAccessAssociations(
@@ -3458,7 +3461,7 @@ public struct APIGateway: AWSService {
     ///   - credentials: Specifies whether credentials are required for a put integration.
     ///   - httpMethod: Specifies the HTTP method for the integration.
     ///   - integrationHttpMethod: The HTTP method for the integration.
-    ///   - integrationTarget: The ALB or NLB listener to send the request to.
+    ///   - integrationTarget: The ALB or NLB ARN to send the request to.
     ///   - passthroughBehavior: Specifies the pass-through behavior for incoming requests based on the Content-Type header in the request, and the available mapping templates specified as the requestTemplates property on the Integration resource. There are three valid values:  WHEN_NO_MATCH, WHEN_NO_TEMPLATES, and NEVER.
     ///   - requestParameters: A key-value map specifying request parameters that are passed from the method request to the back end. The key is an integration request parameter name and the associated value is a method request parameter value or static value that must be enclosed within single quotes and pre-encoded as required by the back end. The method request parameter value must match the pattern of  method.request.{location}.{name}, where location is querystring, path, or header and name must be a valid and unique method request parameter name.
     ///   - requestTemplates: Represents a map of Velocity templates that are applied on the request payload based on the value of the Content-Type header sent by the client. The content type value is the key in this map, and the template (as a String) is the value.
@@ -3584,8 +3587,8 @@ public struct APIGateway: AWSService {
     ///
     /// Parameters:
     ///   - apiKeyRequired: Specifies whether the method required a valid ApiKey.
-    ///   - authorizationScopes: A list of authorization scopes configured on the method. The scopes are used with a COGNITO_USER_POOLS authorizer to authorize the method invocation. The authorization works by matching the method scopes against the scopes parsed from the access token in the incoming request. The method invocation is authorized if any method scopes matches a claimed scope in the access token. Otherwise, the invocation is not authorized. When the method scope is configured, the client must provide an access token instead of an identity token for authorization purposes.
-    ///   - authorizationType: The method's authorization type. Valid values are NONE for open access, AWS_IAM for using AWS IAM permissions, CUSTOM for using a custom authorizer, or COGNITO_USER_POOLS for using a Cognito user pool.
+    ///   - authorizationScopes: A list of authorization scopes configured on the method. The scopes are used with a COGNITO_USER_POOLS authorizer to authorize the method invocation. The authorization works by matching the method scopes against the scopes parsed from the access token in the incoming request. The method invocation is authorized if any method scopes matches a claimed scope in the access token. Otherwise, the invocation is not authorized. When the method scope is configured, the client must provide an access token instead of an identity token for authorization purposes. The scopes are also used with a JWT authorizer. When scopes are configured, the scope (or scp) claim of the token must contain at least one of the configured scopes.
+    ///   - authorizationType: The method's authorization type. Valid values are NONE for open access, AWS_IAM for using Amazon Web Services IAM permissions, CUSTOM for using a custom authorizer, COGNITO_USER_POOLS for using a Cognito user pool, or JWT for using a JWT authorizer.
     ///   - authorizerId: Specifies the identifier of an Authorizer to use on this Method, if the type is CUSTOM or COGNITO_USER_POOLS. The authorizer identifier is generated by API Gateway when you created the authorizer.
     ///   - httpMethod: Specifies the method request's HTTP method type.
     ///   - operationName: A human-friendly operation identifier for the method. For example, you can assign the operationName of ListPets for the GET /pets method in the PetStore example.
@@ -3689,7 +3692,7 @@ public struct APIGateway: AWSService {
     ///   - body: The PUT request body containing external API definitions. Currently, only OpenAPI definition JSON/YAML files are supported. The maximum size of the API definition file is 6MB.
     ///   - failOnWarnings: A query parameter to indicate whether to rollback the API update (true) or not (false) when a warning is encountered. The default value is false.
     ///   - mode: The mode query parameter to specify the update mode. Valid values are "merge" and "overwrite". By default, the update mode is "merge".
-    ///   - parameters: Custom header parameters as part of the request. For example, to exclude DocumentationParts from an imported API, set ignore=documentation as a parameters value, as in the AWS CLI command of aws apigateway import-rest-api --parameters ignore=documentation --body 'file:///path/to/imported-api-body.json'.
+    ///   - parameters: Custom header parameters as part of the request. For example, to exclude DocumentationParts from an imported API, set ignore=documentation as a parameters value, as in the CLI command of aws apigateway import-rest-api --parameters ignore=documentation --body 'file:///path/to/imported-api-body.json'.
     ///   - restApiId: The string identifier of the associated RestApi.
     ///   - logger: Logger use during operation
     @inlinable
@@ -3711,7 +3714,7 @@ public struct APIGateway: AWSService {
         return try await self.putRestApi(input, logger: logger)
     }
 
-    /// Rejects a domain name access association with a private custom domain name. To reject a domain name access association with an access association source in another AWS account, use this operation. To remove a domain name access association with an access association source in your own account, use the DeleteDomainNameAccessAssociation operation.
+    /// Rejects a domain name access association with a private custom domain name. To reject a domain name access association with an access association source in another Amazon Web Services account, use this operation. To remove a domain name access association with an access association source in your own account, use the DeleteDomainNameAccessAssociation operation.
     @Sendable
     @inlinable
     public func rejectDomainNameAccessAssociation(_ input: RejectDomainNameAccessAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -3724,7 +3727,7 @@ public struct APIGateway: AWSService {
             logger: logger
         )
     }
-    /// Rejects a domain name access association with a private custom domain name. To reject a domain name access association with an access association source in another AWS account, use this operation. To remove a domain name access association with an access association source in your own account, use the DeleteDomainNameAccessAssociation operation.
+    /// Rejects a domain name access association with a private custom domain name. To reject a domain name access association with an access association source in another Amazon Web Services account, use this operation. To remove a domain name access association with an access association source in your own account, use the DeleteDomainNameAccessAssociation operation.
     ///
     /// Parameters:
     ///   - domainNameAccessAssociationArn: The ARN of the domain name access association resource.
@@ -3971,7 +3974,7 @@ public struct APIGateway: AWSService {
         return try await self.updateApiKey(input, logger: logger)
     }
 
-    /// Updates an existing Authorizer resource.
+    /// Updates an existing Authorizer resource. For a JWT authorizer, the only JWT patch operation is replace on the path /jwtConfiguration. Its value is the complete configuration as a JSON string in the JwtConfigurationInput shape. This replaces the entire configuration; nothing from the previous configuration is retained. A replace operation on the path /type is supported in both directions.
     @Sendable
     @inlinable
     public func updateAuthorizer(_ input: UpdateAuthorizerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> Authorizer {
@@ -3984,7 +3987,7 @@ public struct APIGateway: AWSService {
             logger: logger
         )
     }
-    /// Updates an existing Authorizer resource.
+    /// Updates an existing Authorizer resource. For a JWT authorizer, the only JWT patch operation is replace on the path /jwtConfiguration. Its value is the complete configuration as a JSON string in the JwtConfigurationInput shape. This replaces the entire configuration; nothing from the previous configuration is retained. A replace operation on the path /type is supported in both directions.
     ///
     /// Parameters:
     ///   - authorizerId: The identifier of the Authorizer resource.
@@ -4684,7 +4687,7 @@ public struct APIGateway: AWSService {
 extension APIGateway {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: APIGateway, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

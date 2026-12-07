@@ -102,6 +102,7 @@ extension ComputeOptimizer {
     }
 
     public enum EBSMetricName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case volumeConsumedBytes = "VolumeConsumedBytes"
         case volumeIopsExceeded = "VolumeIOPSExceeded"
         case volumeReadBytesPerSecond = "VolumeReadBytesPerSecond"
         case volumeReadOpsPerSecond = "VolumeReadOpsPerSecond"
@@ -323,6 +324,7 @@ extension ComputeOptimizer {
         case utilizationMetricsPacketsInFromSourceMaximum = "UtilizationMetricsPacketsInFromSourceMaximum"
         case utilizationMetricsSetTypeCmdsSum = "UtilizationMetricsSetTypeCmdsSum"
         case utilizationMetricsUserConnectedSum = "UtilizationMetricsUserConnectedSum"
+        case utilizationMetricsVolumeConsumedBytesMaximum = "UtilizationMetricsVolumeConsumedBytesMaximum"
         case utilizationMetricsVolumeReadOpsPerSecondMaximum = "UtilizationMetricsVolumeReadOpsPerSecondMaximum"
         case utilizationMetricsVolumeWriteOpsPerSecondMaximum = "UtilizationMetricsVolumeWriteOpsPerSecondMaximum"
         public var description: String { return self.rawValue }
@@ -581,6 +583,7 @@ extension ComputeOptimizer {
         case recommendationOptionsSavingsOpportunityPercentage = "RecommendationOptionsSavingsOpportunityPercentage"
         case rootVolume = "RootVolume"
         case tags = "Tags"
+        case utilizationMetricsVolumeConsumedBytesMaximum = "UtilizationMetricsVolumeConsumedBytesMaximum"
         case utilizationMetricsVolumeIopsExceededMaximum = "UtilizationMetricsVolumeIOPSExceededMaximum"
         case utilizationMetricsVolumeReadBytesPerSecondMaximum = "UtilizationMetricsVolumeReadBytesPerSecondMaximum"
         case utilizationMetricsVolumeReadOpsPerSecondMaximum = "UtilizationMetricsVolumeReadOpsPerSecondMaximum"
@@ -680,6 +683,7 @@ extension ComputeOptimizer {
         case packetsInFromSource = "PacketsInFromSource"
         case setTypeCmds = "SetTypeCmds"
         case userConnected = "UserConnected"
+        case volumeConsumedBytes = "VolumeConsumedBytes"
         case volumeReadOpsPerSecond = "VolumeReadOpsPerSecond"
         case volumeWriteOpsPerSecond = "VolumeWriteOpsPerSecond"
         public var description: String { return self.rawValue }
@@ -1610,7 +1614,7 @@ extension ComputeOptimizer {
     }
 
     public struct EBSUtilizationMetric: AWSDecodableShape {
-        /// The name of the utilization metric. The following utilization metrics are available:    VolumeReadOpsPerSecond - The completed read operations per second from the volume in a specified period of time. Unit: Count    VolumeWriteOpsPerSecond - The completed write operations per second to the volume in a specified period of time. Unit: Count    VolumeReadBytesPerSecond - The bytes read per second from the volume in a specified period of time. Unit: Bytes    VolumeWriteBytesPerSecond - The bytes written to the volume in a specified period of time. Unit: Bytes    VolumeIOPSExceeded - Indicates whether the volume's provisioned IOPS performance was exceeded in a specified period of time. A value of 1 means the provisioned IOPS were exceeded; a value of 0 means they were not. Unit: None    VolumeThroughputExceeded - Indicates whether the volume's provisioned throughput performance was exceeded in a specified period of time. A value of 1 means the provisioned throughput was exceeded; a value of 0 means it was not. Unit: None
+        /// The name of the utilization metric. The following utilization metrics are available:    VolumeReadOpsPerSecond - The completed read operations per second from the volume in a specified period of time. Unit: Count    VolumeWriteOpsPerSecond - The completed write operations per second to the volume in a specified period of time. Unit: Count    VolumeReadBytesPerSecond - The bytes read per second from the volume in a specified period of time. Unit: Bytes    VolumeWriteBytesPerSecond - The bytes written to the volume in a specified period of time. Unit: Bytes    VolumeIOPSExceeded - Indicates whether the volume's provisioned IOPS performance was exceeded in a specified period of time. A value of 1 means the provisioned IOPS were exceeded; a value of 0 means they were not. Unit: None    VolumeThroughputExceeded - Indicates whether the volume's provisioned throughput performance was exceeded in a specified period of time. A value of 1 means the provisioned throughput was exceeded; a value of 0 means it was not. Unit: None    VolumeConsumedBytes - The peak bytes consumed on the volume in a specified period of time. Unit: Bytes
         public let name: EBSMetricName?
         /// The statistic of the utilization metric. The Compute Optimizer API, Command Line Interface (CLI), and SDKs return utilization metrics using only the Maximum statistic, which is the highest value observed during the specified period. The Compute Optimizer console displays graphs for some utilization metrics using the Average statistic, which is the value of Sum / SampleCount during the specified period. For more information, see Viewing resource recommendations in the Compute Optimizer User Guide. You can also get averaged utilization metric data for your resources using Amazon CloudWatch. For more information, see the Amazon CloudWatch User Guide.
         public let statistic: MetricStatistic?
@@ -5100,7 +5104,7 @@ extension ComputeOptimizer {
         public let volumeBurstThroughput: Int?
         /// The size of the volume, in GiB.
         public let volumeSize: Int?
-        /// The volume type. The volume types can be the following:   General Purpose SSD gp2 and gp3    Provisioned IOPS SSD io1, io2, and io2 Block Express    Throughput Optimized HDD st1    Cold HDD sc1    Magnetic volumes standard
+        /// The volume type. The volume types can be the following:   General Purpose SSD gp2, gp3, and gp3a    Provisioned IOPS SSD io1, io2, io2 Block Express, and io2a    Throughput Optimized HDD st1    Cold HDD sc1    Magnetic volumes standard
         public let volumeType: String?
 
         @inlinable
@@ -5134,7 +5138,7 @@ extension ComputeOptimizer {
         public let currentPerformanceRisk: CurrentPerformanceRisk?
         ///  Describes the effective recommendation preferences for Amazon EBS volume.
         public let effectiveRecommendationPreferences: EBSEffectiveRecommendationPreferences?
-        /// The finding classification of the volume. Findings for volumes include:     NotOptimized —A volume is considered not optimized when Compute Optimizer identifies a recommendation that can provide better performance for your workload.     Optimized —An volume is considered optimized when Compute Optimizer determines that the volume is correctly provisioned to run your workload based on the chosen volume type. For optimized resources, Compute Optimizer might recommend a new generation volume type.
+        /// The finding classification of the volume. Findings for volumes include:    NotOptimized - A volume is considered not optimized when Compute Optimizer identifies a recommendation that can provide better performance or cost for your workload. If the top recommendation for a volume is gp3a or io2a, the finding is NotOptimized.     Optimized —An volume is considered optimized when Compute Optimizer determines that the volume is correctly provisioned to run your workload based on the chosen volume type. For optimized resources, Compute Optimizer might recommend a new generation volume type.
         public let finding: EBSFinding?
         /// The timestamp of when the volume recommendation was last generated.
         public let lastRefreshTimestamp: Date?

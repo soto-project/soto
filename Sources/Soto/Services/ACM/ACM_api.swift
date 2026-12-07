@@ -374,6 +374,89 @@ public struct ACM: AWSService {
         return try await self.deleteCertificate(input, logger: logger)
     }
 
+    /// Deletes an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. ACM applies
+    /// the rules of its DeleteCertificate operation, including when it cannot delete a certificate. For details, see
+    /// DeleteCertificate in the AWS Certificate Manager API Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see RenewMemberCertificate.
+    @Sendable
+    @inlinable
+    public func deleteMemberCertificate(_ input: DeleteMemberCertificateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMemberCertificateOutput {
+        try await self.client.execute(
+            operation: "DeleteMemberCertificate", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. ACM applies
+    /// the rules of its DeleteCertificate operation, including when it cannot delete a certificate. For details, see
+    /// DeleteCertificate in the AWS Certificate Manager API Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see RenewMemberCertificate.
+    ///
+    /// Parameters:
+    ///   - certificateArn: The ARN of the certificate to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteMemberCertificate(
+        certificateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteMemberCertificateOutput {
+        let input = DeleteMemberCertificateInput(
+            certificateArn: certificateArn
+        )
+        return try await self.deleteMemberCertificate(input, logger: logger)
+    }
+
+    /// Deletes a private certificate authority (CA) in a member account of the caller's organization. AWS Private
+    /// Certificate Authority (AWS Private CA) applies the rules of its DeleteCertificateAuthority operation, including
+    /// which CA states can be deleted and how long a deleted CA can be restored. For details, see
+    /// DeleteCertificateAuthority in the AWS Private CA API Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see UpdateMemberCertificateAuthority.
+    @Sendable
+    @inlinable
+    public func deleteMemberCertificateAuthority(_ input: DeleteMemberCertificateAuthorityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMemberCertificateAuthorityOutput {
+        try await self.client.execute(
+            operation: "DeleteMemberCertificateAuthority", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a private certificate authority (CA) in a member account of the caller's organization. AWS Private
+    /// Certificate Authority (AWS Private CA) applies the rules of its DeleteCertificateAuthority operation, including
+    /// which CA states can be deleted and how long a deleted CA can be restored. For details, see
+    /// DeleteCertificateAuthority in the AWS Private CA API Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see UpdateMemberCertificateAuthority.
+    ///
+    /// Parameters:
+    ///   - certificateAuthorityArn: The ARN of the certificate authority to delete.
+    ///   - permanentDeletionTimeInDays: How many days the deleted certificate authority can be restored, 7 to 30. If you omit it, AWS Private
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteMemberCertificateAuthority(
+        certificateAuthorityArn: String,
+        permanentDeletionTimeInDays: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteMemberCertificateAuthorityOutput {
+        let input = DeleteMemberCertificateAuthorityInput(
+            certificateAuthorityArn: certificateAuthorityArn, 
+            permanentDeletionTimeInDays: permanentDeletionTimeInDays
+        )
+        return try await self.deleteMemberCertificateAuthority(input, logger: logger)
+    }
+
     /// Returns detailed metadata about the specified ACME account, including its status, public key thumbprint, and associated external account binding.
     @Sendable
     @inlinable
@@ -625,6 +708,115 @@ public struct ACM: AWSService {
         return try await self.getCertificate(input, logger: logger)
     }
 
+    /// Returns the organization's configuration for Certificate inventory for organizations. The certificate inventory is
+    /// the set of certificates observed in the organization's accounts. The configuration says which Regions and accounts
+    /// are collected, how long data is kept, and whether collection is on. It also shows how far setup has progressed, the
+    /// organization's AWS Certificate Manager (ACM) plan (Essentials or Pro), and whether Certificate actions for
+    /// organizations are on. Certificate actions are the operations that act on certificates and certificate
+    /// authorities in the organization's member accounts.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition. Before the first PutInventoryConfiguration call, the operation returns
+    /// ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func getInventoryConfiguration(_ input: GetInventoryConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInventoryConfigurationOutput {
+        try await self.client.execute(
+            operation: "GetInventoryConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the organization's configuration for Certificate inventory for organizations. The certificate inventory is
+    /// the set of certificates observed in the organization's accounts. The configuration says which Regions and accounts
+    /// are collected, how long data is kept, and whether collection is on. It also shows how far setup has progressed, the
+    /// organization's AWS Certificate Manager (ACM) plan (Essentials or Pro), and whether Certificate actions for
+    /// organizations are on. Certificate actions are the operations that act on certificates and certificate
+    /// authorities in the organization's member accounts.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition. Before the first PutInventoryConfiguration call, the operation returns
+    /// ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getInventoryConfiguration(
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetInventoryConfigurationOutput {
+        let input = GetInventoryConfigurationInput(
+        )
+        return try await self.getInventoryConfiguration(input, logger: logger)
+    }
+
+    /// Returns certificate counts from Certificate inventory for organizations, broken down by the requested aggregates. The
+    /// certificate inventory is the set of certificates observed in the organization's accounts. An aggregate groups the
+    /// count by one property, such as Region or key algorithm. Every aggregate except EXPIRY_WINDOW is
+    /// ranked: it lists groups largest first and omits empty groups.
+    /// The counts are precomputed, so the response and each aggregate result carry their own UpdatedAt, which can be
+    /// earlier than the request. For a count under any other filter, use SearchInventory, whose TotalCount is computed at
+    /// query time.
+    /// Each aggregate is computed on its own, so one aggregate can be FAILED while the others are COMPLETE. Before the
+    /// first PutInventoryConfiguration call, and while ProvisioningStatus is ENABLING, the counts might not be computed
+    /// yet. Until they are, CertificateCount is 0 and UpdatedAt is absent. Ranked aggregates are COMPLETE with an empty
+    /// Groups list. EXPIRY_WINDOW is FAILED until the first daily EXPIRY_WINDOW computation has run. While Status is
+    /// DISABLED, retained data is served until retention removes it.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition. GetInventoryInsights does not return ResourceNotFoundException. Before the first
+    /// PutInventoryConfiguration call, only the management account can call it; a delegated administrator receives
+    /// AccessDeniedException.
+    /// A repeated aggregate returns ValidationException. An entry that selects no aggregate, or more than one, also returns
+    /// ValidationException.
+    @Sendable
+    @inlinable
+    public func getInventoryInsights(_ input: GetInventoryInsightsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetInventoryInsightsOutput {
+        try await self.client.execute(
+            operation: "GetInventoryInsights", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns certificate counts from Certificate inventory for organizations, broken down by the requested aggregates. The
+    /// certificate inventory is the set of certificates observed in the organization's accounts. An aggregate groups the
+    /// count by one property, such as Region or key algorithm. Every aggregate except EXPIRY_WINDOW is
+    /// ranked: it lists groups largest first and omits empty groups.
+    /// The counts are precomputed, so the response and each aggregate result carry their own UpdatedAt, which can be
+    /// earlier than the request. For a count under any other filter, use SearchInventory, whose TotalCount is computed at
+    /// query time.
+    /// Each aggregate is computed on its own, so one aggregate can be FAILED while the others are COMPLETE. Before the
+    /// first PutInventoryConfiguration call, and while ProvisioningStatus is ENABLING, the counts might not be computed
+    /// yet. Until they are, CertificateCount is 0 and UpdatedAt is absent. Ranked aggregates are COMPLETE with an empty
+    /// Groups list. EXPIRY_WINDOW is FAILED until the first daily EXPIRY_WINDOW computation has run. While Status is
+    /// DISABLED, retained data is served until retention removes it.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition. GetInventoryInsights does not return ResourceNotFoundException. Before the first
+    /// PutInventoryConfiguration call, only the management account can call it; a delegated administrator receives
+    /// AccessDeniedException.
+    /// A repeated aggregate returns ValidationException. An entry that selects no aggregate, or more than one, also returns
+    /// ValidationException.
+    ///
+    /// Parameters:
+    ///   - requestedAggregates: The aggregates to return, 0 to 25 entries. CertificateCount is always returned and needs no entry, so an empty
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getInventoryInsights(
+        requestedAggregates: [InventoryAggregateRequest],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetInventoryInsightsOutput {
+        let input = GetInventoryInsightsInput(
+            requestedAggregates: requestedAggregates
+        )
+        return try await self.getInventoryInsights(input, logger: logger)
+    }
+
     /// Imports a certificate into Certificate Manager (ACM) to use with services that are integrated with ACM. Note that integrated services allow only certificate types and keys they support to be associated with their resources. Further, their support differs depending on whether the certificate is imported into IAM or into ACM. For more information, see the documentation for each service. For more information about importing certificates into ACM, see Importing Certificates in the Certificate Manager User Guide.   ACM does not provide managed renewal for certificates that you import.  Note the following guidelines when importing third party certificates:   You must enter the private key that matches the certificate you are importing.   The private key must be unencrypted. You cannot import a private key that is protected by a password or a passphrase.   The private key must be no larger than 5 KB (5,120 bytes).   The certificate, private key, and certificate chain must be PEM-encoded.   The current time must be between the Not Before and Not After certificate fields.   The Issuer field must not be empty.   The OCSP authority URL, if present, must not exceed 1000 characters.   To import a new certificate, omit the CertificateArn argument. Include this argument only when you want to replace a previously imported certificate.   When you import a certificate by using the CLI, you must specify the certificate, the certificate chain, and the private key by their file names preceded by fileb://. For example, you can specify a certificate saved in the C:\temp folder as fileb://C:\temp\certificate_to_import.pem. If you are making an HTTP or HTTPS Query request, include these arguments as BLOBs.    When you import a certificate by using an SDK, you must specify the certificate, the certificate chain, and the private key files in the manner required by the programming language you're using.    The cryptographic algorithm of an imported certificate must match the algorithm of the signing CA. For example, if the signing CA key type is RSA, then the certificate key type must also be RSA.   This operation returns the Amazon Resource Name (ARN) of the imported certificate.
     @Sendable
     @inlinable
@@ -838,7 +1030,7 @@ public struct ACM: AWSService {
         return try await self.listCertificateDomainValidations(input, logger: logger)
     }
 
-    /// Retrieves a list of certificate ARNs and domain names. You can request that only certificates that match a specific status be listed. You can also filter by specific attributes of the certificate. Default filtering returns only RSA_2048 certificates. For more information, see Filters.  By default, this action does not return certificates with a CertificateKeyPairOrigin of ACME. To include ACME certificates, specify ACME in the CertificateKeyPairOrigins filter.
+    /// Retrieves a list of certificate ARNs and domain names. You can request that only certificates that match a specific status be listed. You can also filter by specific attributes of the certificate. Default filtering returns only RSA_2048 certificates. For more information, see Filters.  By default, this action does not return certificates with a CertificateKeyPairOrigin of ACME. To include ACME certificates, specify ACME in the CertificateKeyPairOrigins filter.   By default, this action does not return certificates with a RootHierarchyType of N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED. To list only Amazon N2 certificates, specify one or both of these values in the RootHierarchyTypes filter.
     @Sendable
     @inlinable
     public func listCertificates(_ input: ListCertificatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificatesResponse {
@@ -851,7 +1043,7 @@ public struct ACM: AWSService {
             logger: logger
         )
     }
-    /// Retrieves a list of certificate ARNs and domain names. You can request that only certificates that match a specific status be listed. You can also filter by specific attributes of the certificate. Default filtering returns only RSA_2048 certificates. For more information, see Filters.  By default, this action does not return certificates with a CertificateKeyPairOrigin of ACME. To include ACME certificates, specify ACME in the CertificateKeyPairOrigins filter.
+    /// Retrieves a list of certificate ARNs and domain names. You can request that only certificates that match a specific status be listed. You can also filter by specific attributes of the certificate. Default filtering returns only RSA_2048 certificates. For more information, see Filters.  By default, this action does not return certificates with a CertificateKeyPairOrigin of ACME. To include ACME certificates, specify ACME in the CertificateKeyPairOrigins filter.   By default, this action does not return certificates with a RootHierarchyType of N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED. To list only Amazon N2 certificates, specify one or both of these values in the RootHierarchyTypes filter.
     ///
     /// Parameters:
     ///   - certificateKeyPairOrigins: Filter the certificate list by certificate key pair origin. Specify one or more CertificateKeyPairOrigin values. Default filtering returns only certificates with key pair origin of AWS_MANAGED and CUSTOMER_PROVIDED.
@@ -859,6 +1051,7 @@ public struct ACM: AWSService {
     ///   - includes: Filter the certificate list. For more information, see the Filters structure.
     ///   - maxItems: Use this parameter when paginating results to specify the maximum number of items to return in the response. If additional items exist beyond the number you specify, the NextToken element is sent in the response. Use this NextToken value in a subsequent request to retrieve additional items.
     ///   - nextToken: Use this parameter only when paginating results and only in a subsequent request after you receive a response with truncated results. Set it to the value of NextToken from the response you just received.
+    ///   - rootHierarchyTypes: Filter the certificate list by root hierarchy type. Specify one or more RootHierarchyType values. By default, this action does not return certificates with a RootHierarchyType of N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED. To list only Amazon N2 certificates, specify one or both of these values in the RootHierarchyTypes filter.
     ///   - sortBy: Specifies the field to sort results by. If you specify SortBy, you must also specify SortOrder.
     ///   - sortOrder: Specifies the order of sorted results. If you specify SortOrder, you must also specify SortBy.
     ///   - logger: Logger use during operation
@@ -869,6 +1062,7 @@ public struct ACM: AWSService {
         includes: Filters? = nil,
         maxItems: Int? = nil,
         nextToken: String? = nil,
+        rootHierarchyTypes: [RootHierarchyType]? = nil,
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -879,10 +1073,207 @@ public struct ACM: AWSService {
             includes: includes, 
             maxItems: maxItems, 
             nextToken: nextToken, 
+            rootHierarchyTypes: rootHierarchyTypes, 
             sortBy: sortBy, 
             sortOrder: sortOrder
         )
         return try await self.listCertificates(input, logger: logger)
+    }
+
+    /// Lists the open findings for one certificate. Returns one page of findings and the total number of findings.
+    /// A finding says that a certificate series has a problem you can fix, and how severe it is. A series is the set of
+    /// certificates that one AWS Certificate Manager (ACM) certificate holds across renewals and reimports. A certificate's
+    /// findings are the open findings of every series in which it is a current certificate. A rule that passes or does not apply produces no
+    /// finding, so a certificate with no problems returns an empty list.
+    /// Findings are sorted by severity, highest first, and then by RuleId in alphabetical order. Ties are broken in a fixed
+    /// order that is unique to each finding, so paging returns every finding at least once. A finding can change while you
+    /// page, for example when its severity rises. Then it is returned again, with its new values, at the top of a later
+    /// page. Its FindingId does not change, so you can replace the copy you already have.
+    /// To read the next page, repeat the request with the NextToken from the previous response. Keep the same
+    /// CertificateIdentifier and Severity. A NextToken from a request with a different CertificateIdentifier or Severity
+    /// returns ValidationException.
+    /// Every response also reports the certificate's HighestFindingSeverity. It is NOT_EVALUATED until the certificate's
+    /// findings have been evaluated.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition.
+    /// The operation returns ResourceNotFoundException in two cases, each with its own message:
+    /// - The inventory is not configured: no PutInventoryConfiguration call has run.
+    /// - The inventory has no certificate with the identifier.
+    /// Do not match on the message to tell the cases apart. GetInventoryConfiguration says whether the inventory is
+    /// configured.
+    /// Before the first PutInventoryConfiguration call, only the management account can call it; a delegated administrator
+    /// receives AccessDeniedException.
+    @Sendable
+    @inlinable
+    public func listInventoryFindings(_ input: ListInventoryFindingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInventoryFindingsOutput {
+        try await self.client.execute(
+            operation: "ListInventoryFindings", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the open findings for one certificate. Returns one page of findings and the total number of findings.
+    /// A finding says that a certificate series has a problem you can fix, and how severe it is. A series is the set of
+    /// certificates that one AWS Certificate Manager (ACM) certificate holds across renewals and reimports. A certificate's
+    /// findings are the open findings of every series in which it is a current certificate. A rule that passes or does not apply produces no
+    /// finding, so a certificate with no problems returns an empty list.
+    /// Findings are sorted by severity, highest first, and then by RuleId in alphabetical order. Ties are broken in a fixed
+    /// order that is unique to each finding, so paging returns every finding at least once. A finding can change while you
+    /// page, for example when its severity rises. Then it is returned again, with its new values, at the top of a later
+    /// page. Its FindingId does not change, so you can replace the copy you already have.
+    /// To read the next page, repeat the request with the NextToken from the previous response. Keep the same
+    /// CertificateIdentifier and Severity. A NextToken from a request with a different CertificateIdentifier or Severity
+    /// returns ValidationException.
+    /// Every response also reports the certificate's HighestFindingSeverity. It is NOT_EVALUATED until the certificate's
+    /// findings have been evaluated.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition.
+    /// The operation returns ResourceNotFoundException in two cases, each with its own message:
+    /// - The inventory is not configured: no PutInventoryConfiguration call has run.
+    /// - The inventory has no certificate with the identifier.
+    /// Do not match on the message to tell the cases apart. GetInventoryConfiguration says whether the inventory is
+    /// configured.
+    /// Before the first PutInventoryConfiguration call, only the management account can call it; a delegated administrator
+    /// receives AccessDeniedException.
+    ///
+    /// Parameters:
+    ///   - certificateIdentifier: The identifier of the certificate whose findings to list, as SearchInventory returns it.
+    ///   - maxResults: The maximum number of findings to return, 1 to 100. Defaults to 25.
+    ///   - nextToken: The NextToken from the previous response, to read the next page.
+    ///   - severity: Return only findings of this severity. Omit it to return findings of every severity.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listInventoryFindings(
+        certificateIdentifier: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        severity: FindingSeverity? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListInventoryFindingsOutput {
+        let input = ListInventoryFindingsInput(
+            certificateIdentifier: certificateIdentifier, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            severity: severity
+        )
+        return try await self.listInventoryFindings(input, logger: logger)
+    }
+
+    /// Lists the resources that one certificate maps to: AWS Certificate Manager certificates, AWS Private Certificate
+    /// Authority (AWS Private CA) certificates, and AWS Private CA certificate authorities. Returns one page of related
+    /// resources and the total number of related resources.
+    /// Related resources are sorted by ResourceArn, in ascending order. To read the next page, repeat the request with the
+    /// NextToken from the previous response and the same CertificateIdentifier. A NextToken from a request for a different
+    /// certificate returns ValidationException.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition.
+    /// The operation returns ResourceNotFoundException before the first PutInventoryConfiguration call. Until then, only
+    /// the management account can call it; a delegated administrator receives AccessDeniedException. It also returns
+    /// ResourceNotFoundException when the inventory has no certificate with the identifier.
+    @Sendable
+    @inlinable
+    public func listInventoryRelatedResources(_ input: ListInventoryRelatedResourcesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInventoryRelatedResourcesOutput {
+        try await self.client.execute(
+            operation: "ListInventoryRelatedResources", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the resources that one certificate maps to: AWS Certificate Manager certificates, AWS Private Certificate
+    /// Authority (AWS Private CA) certificates, and AWS Private CA certificate authorities. Returns one page of related
+    /// resources and the total number of related resources.
+    /// Related resources are sorted by ResourceArn, in ascending order. To read the next page, repeat the request with the
+    /// NextToken from the previous response and the same CertificateIdentifier. A NextToken from a request for a different
+    /// certificate returns ValidationException.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition.
+    /// The operation returns ResourceNotFoundException before the first PutInventoryConfiguration call. Until then, only
+    /// the management account can call it; a delegated administrator receives AccessDeniedException. It also returns
+    /// ResourceNotFoundException when the inventory has no certificate with the identifier.
+    ///
+    /// Parameters:
+    ///   - certificateIdentifier: The identifier of the certificate whose related resources to list, as SearchInventory returns it.
+    ///   - maxResults: The maximum number of related resources to return, 1 to 100. Defaults to 25.
+    ///   - nextToken: The NextToken from the previous response, to read the next page.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listInventoryRelatedResources(
+        certificateIdentifier: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListInventoryRelatedResourcesOutput {
+        let input = ListInventoryRelatedResourcesInput(
+            certificateIdentifier: certificateIdentifier, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listInventoryRelatedResources(input, logger: logger)
+    }
+
+    /// Lists the places where one certificate was observed in use, such as load balancers and Amazon CloudFront
+    /// distributions. Returns one page of usages and the total number of usages.
+    /// Usages are sorted by target, in ascending order. To read the next page, repeat the request with the NextToken from
+    /// the previous response and the same CertificateIdentifier. A NextToken from a request for a different certificate
+    /// returns ValidationException.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition.
+    /// The operation returns ResourceNotFoundException before the first PutInventoryConfiguration call. Until then, only
+    /// the management account can call it; a delegated administrator receives AccessDeniedException. It also returns
+    /// ResourceNotFoundException when the inventory has no certificate with the identifier.
+    @Sendable
+    @inlinable
+    public func listInventoryUsages(_ input: ListInventoryUsagesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListInventoryUsagesOutput {
+        try await self.client.execute(
+            operation: "ListInventoryUsages", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the places where one certificate was observed in use, such as load balancers and Amazon CloudFront
+    /// distributions. Returns one page of usages and the total number of usages.
+    /// Usages are sorted by target, in ascending order. To read the next page, repeat the request with the NextToken from
+    /// the previous response and the same CertificateIdentifier. A NextToken from a request for a different certificate
+    /// returns ValidationException.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition.
+    /// The operation returns ResourceNotFoundException before the first PutInventoryConfiguration call. Until then, only
+    /// the management account can call it; a delegated administrator receives AccessDeniedException. It also returns
+    /// ResourceNotFoundException when the inventory has no certificate with the identifier.
+    ///
+    /// Parameters:
+    ///   - certificateIdentifier: The identifier of the certificate whose usages to list, as SearchInventory returns it.
+    ///   - maxResults: The maximum number of usages to return, 1 to 100. Defaults to 25.
+    ///   - nextToken: The NextToken from the previous response, to read the next page.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listInventoryUsages(
+        certificateIdentifier: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListInventoryUsagesOutput {
+        let input = ListInventoryUsagesInput(
+            certificateIdentifier: certificateIdentifier, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listInventoryUsages(input, logger: logger)
     }
 
     /// Lists the tags that have been applied to the ACM certificate. Use the certificate's Amazon Resource Name (ARN) to specify the certificate. To add a tag to an ACM certificate, use the AddTagsToCertificate action. To delete a tag, use the RemoveTagsFromCertificate action.   This action applies only to the certificate resource type. For all other ACM resource types, use ListTagsForResource instead.
@@ -975,6 +1366,149 @@ public struct ACM: AWSService {
         return try await self.putAccountConfiguration(input, logger: logger)
     }
 
+    /// Sets the organization's configuration for Certificate inventory for organizations, and returns it. The certificate
+    /// inventory is the set of certificates observed in the organization's accounts.
+    /// The first call with Status ENABLED creates the configuration. The Region of that call becomes the home Region, and
+    /// later calls must be made there. Setup in the organization's accounts continues after the call returns. To follow it,
+    /// read ProvisioningStatus with GetInventoryConfiguration.
+    /// The caller must be the organization's management account or its delegated administrator in AWS Organizations.
+    /// Otherwise, the operation returns AccessDeniedException. The first call starts the organization's AWS Certificate
+    /// Manager (ACM) plan (Essentials or Pro), so only the management account can make it. A delegated administrator can
+    /// make later calls as soon as it is registered.
+    /// The call does not require that AWS Organizations trusted access is on, that all features are enabled in the
+    /// organization, or that a delegated administrator is registered. Setup requires them. If a requirement is not met,
+    /// GetInventoryConfiguration shows ProvisioningStatus FAILED, with a reason code and a message.
+    /// The operation returns ConflictException for these calls:
+    /// - A first call with Status DISABLED.
+    /// - A call from a Region other than the home Region.
+    /// - A call while a previous change is still being set up, unless it repeats the stored configuration.
+    /// DataRetentionDays is not kept when you omit it. A call without it sets retention to 90 days, even if a different
+    /// value is stored.
+    /// LifecycleManagement turns Certificate actions for organizations on or off. Certificate actions are the operations
+    /// that act on certificates and certificate authorities in the organization's member accounts. Omit LifecycleManagement
+    /// to keep the stored value. The first call can turn certificate actions on, and no registered delegated administrator
+    /// is needed. Status DISABLED also turns certificate actions off. Turning them on while Status is DISABLED returns
+    /// ValidationException. To follow setup in the member accounts, read LifecycleManagement.ProvisioningStatus with
+    /// GetInventoryConfiguration.
+    /// ExpiryNotification sets certificate expiry notifications. Omit it to keep the stored setting, or set Enabled to
+    /// false to turn notifications off. With Enabled true, Channel and TopicArn are required. The topic must be a standard
+    /// (non-FIFO) Amazon SNS topic in the management account and the home Region. It must also be in the partition of the
+    /// endpoint you call. Otherwise, the operation returns ValidationException. Each save with Enabled true verifies the
+    /// topic again after the call returns. To follow it, read LastDeliveryStatus with GetInventoryConfiguration.
+    /// A call that repeats the stored configuration returns it, even while a previous change is still being set up. To
+    /// retry a failed setup, repeat the call with Status ENABLED after ProvisioningStatus is FAILED. With
+    /// ExpiryNotification Enabled true, a repeated call also verifies the topic again.
+    /// InventoryTier names the organization's ACM plan: Essentials or Pro. It is optional. Omit it to keep the current
+    /// plan. While the organization has no plan, such as on the first call, a call with Status ENABLED must name one.
+    /// Otherwise, it returns ValidationException. With Status ENABLED, the named plan is the plan to subscribe to. The
+    /// first plan and a higher plan take effect immediately. A lower plan takes effect at the end of the billing period.
+    /// With Status DISABLED, InventoryTier is ignored. Certificate actions turn off immediately. The plan ends at the end
+    /// of the billing period, and collection stays on until then. Repeating the DISABLED call before then does not change
+    /// the plan again. If the organization has no plan, a DISABLED call turns collection off immediately.
+    /// Until the plan ends, a Status ENABLED call that omits InventoryTier leaves the end in place. To read the scheduled
+    /// end, use InventoryTierConfiguration.ScheduledChange in GetInventoryConfiguration. A call that names the ending plan
+    /// returns ConflictException. A call that names the other plan replaces the scheduled end with that plan. A scheduled
+    /// downgrade cannot be taken back either. While one is scheduled, a call that names the plan in effect returns
+    /// ConflictException.
+    /// Only the management account can start, change, or end the plan. A delegated administrator call that would do so
+    /// returns AccessDeniedException. A delegated administrator call succeeds when it omits InventoryTier or names the plan
+    /// last requested. While the plan is scheduled to end, there is no requested plan, so a delegated administrator call
+    /// that names any plan returns AccessDeniedException. The response does not include the plan. Read
+    /// InventoryTierConfiguration with GetInventoryConfiguration, which can take a few seconds to show a change.
+    @Sendable
+    @inlinable
+    public func putInventoryConfiguration(_ input: PutInventoryConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutInventoryConfigurationOutput {
+        try await self.client.execute(
+            operation: "PutInventoryConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets the organization's configuration for Certificate inventory for organizations, and returns it. The certificate
+    /// inventory is the set of certificates observed in the organization's accounts.
+    /// The first call with Status ENABLED creates the configuration. The Region of that call becomes the home Region, and
+    /// later calls must be made there. Setup in the organization's accounts continues after the call returns. To follow it,
+    /// read ProvisioningStatus with GetInventoryConfiguration.
+    /// The caller must be the organization's management account or its delegated administrator in AWS Organizations.
+    /// Otherwise, the operation returns AccessDeniedException. The first call starts the organization's AWS Certificate
+    /// Manager (ACM) plan (Essentials or Pro), so only the management account can make it. A delegated administrator can
+    /// make later calls as soon as it is registered.
+    /// The call does not require that AWS Organizations trusted access is on, that all features are enabled in the
+    /// organization, or that a delegated administrator is registered. Setup requires them. If a requirement is not met,
+    /// GetInventoryConfiguration shows ProvisioningStatus FAILED, with a reason code and a message.
+    /// The operation returns ConflictException for these calls:
+    /// - A first call with Status DISABLED.
+    /// - A call from a Region other than the home Region.
+    /// - A call while a previous change is still being set up, unless it repeats the stored configuration.
+    /// DataRetentionDays is not kept when you omit it. A call without it sets retention to 90 days, even if a different
+    /// value is stored.
+    /// LifecycleManagement turns Certificate actions for organizations on or off. Certificate actions are the operations
+    /// that act on certificates and certificate authorities in the organization's member accounts. Omit LifecycleManagement
+    /// to keep the stored value. The first call can turn certificate actions on, and no registered delegated administrator
+    /// is needed. Status DISABLED also turns certificate actions off. Turning them on while Status is DISABLED returns
+    /// ValidationException. To follow setup in the member accounts, read LifecycleManagement.ProvisioningStatus with
+    /// GetInventoryConfiguration.
+    /// ExpiryNotification sets certificate expiry notifications. Omit it to keep the stored setting, or set Enabled to
+    /// false to turn notifications off. With Enabled true, Channel and TopicArn are required. The topic must be a standard
+    /// (non-FIFO) Amazon SNS topic in the management account and the home Region. It must also be in the partition of the
+    /// endpoint you call. Otherwise, the operation returns ValidationException. Each save with Enabled true verifies the
+    /// topic again after the call returns. To follow it, read LastDeliveryStatus with GetInventoryConfiguration.
+    /// A call that repeats the stored configuration returns it, even while a previous change is still being set up. To
+    /// retry a failed setup, repeat the call with Status ENABLED after ProvisioningStatus is FAILED. With
+    /// ExpiryNotification Enabled true, a repeated call also verifies the topic again.
+    /// InventoryTier names the organization's ACM plan: Essentials or Pro. It is optional. Omit it to keep the current
+    /// plan. While the organization has no plan, such as on the first call, a call with Status ENABLED must name one.
+    /// Otherwise, it returns ValidationException. With Status ENABLED, the named plan is the plan to subscribe to. The
+    /// first plan and a higher plan take effect immediately. A lower plan takes effect at the end of the billing period.
+    /// With Status DISABLED, InventoryTier is ignored. Certificate actions turn off immediately. The plan ends at the end
+    /// of the billing period, and collection stays on until then. Repeating the DISABLED call before then does not change
+    /// the plan again. If the organization has no plan, a DISABLED call turns collection off immediately.
+    /// Until the plan ends, a Status ENABLED call that omits InventoryTier leaves the end in place. To read the scheduled
+    /// end, use InventoryTierConfiguration.ScheduledChange in GetInventoryConfiguration. A call that names the ending plan
+    /// returns ConflictException. A call that names the other plan replaces the scheduled end with that plan. A scheduled
+    /// downgrade cannot be taken back either. While one is scheduled, a call that names the plan in effect returns
+    /// ConflictException.
+    /// Only the management account can start, change, or end the plan. A delegated administrator call that would do so
+    /// returns AccessDeniedException. A delegated administrator call succeeds when it omits InventoryTier or names the plan
+    /// last requested. While the plan is scheduled to end, there is no requested plan, so a delegated administrator call
+    /// that names any plan returns AccessDeniedException. The response does not include the plan. Read
+    /// InventoryTierConfiguration with GetInventoryConfiguration, which can take a few seconds to show a change.
+    ///
+    /// Parameters:
+    ///   - accountScope: The accounts to collect from.
+    ///   - dataRetentionDays: How many days inventory data is kept, 90 to 365. When omitted, retention is set to 90 days, even if a
+    ///   - expiryNotification: Certificate expiry notifications. Omit it to keep the stored setting. Set Enabled to false to turn notifications
+    ///   - inventoryTier: The organization's ACM plan: Essentials or Pro. This API calls the ACM plan the inventory tier. Omit it to keep
+    ///   - lifecycleManagement: Turns Certificate actions for organizations on or off. Certificate actions are the operations that act on
+    ///   - regionalScope: The Regions to collect from.
+    ///   - status: ENABLED turns collection on. DISABLED turns collection off and keeps an existing configuration.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putInventoryConfiguration(
+        accountScope: AccountScope,
+        dataRetentionDays: Int? = nil,
+        expiryNotification: InventoryExpiryNotification? = nil,
+        inventoryTier: InventoryTier? = nil,
+        lifecycleManagement: LifecycleManagement? = nil,
+        regionalScope: RegionalScope,
+        status: InventoryStatus,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutInventoryConfigurationOutput {
+        let input = PutInventoryConfigurationInput(
+            accountScope: accountScope, 
+            dataRetentionDays: dataRetentionDays, 
+            expiryNotification: expiryNotification, 
+            inventoryTier: inventoryTier, 
+            lifecycleManagement: lifecycleManagement, 
+            regionalScope: regionalScope, 
+            status: status
+        )
+        return try await self.putInventoryConfiguration(input, logger: logger)
+    }
+
     /// Remove one or more tags from an ACM certificate. A tag consists of a key-value pair. If you do not specify the value portion of the tag when calling this function, the tag will be removed regardless of value. If you specify a value, the tag is removed only if it is associated with the specified value.   This action applies only to the certificate resource type. For all other ACM resource types, use UntagResource instead.  To add tags to a certificate, use the AddTagsToCertificate action. To view all of the tags that have been applied to a specific ACM certificate, use the ListTagsForCertificate action.
     @Sendable
     @inlinable
@@ -1036,6 +1570,89 @@ public struct ACM: AWSService {
         return try await self.renewCertificate(input, logger: logger)
     }
 
+    /// Renews an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. ACM applies
+    /// the rules of its RenewCertificate operation, including which certificates it can renew. For details, see
+    /// RenewCertificate in the AWS Certificate Manager API Reference.
+    /// The caller must be the organization's management account or its delegated administrator. The operation acts in the
+    /// member account and Region that the certificate ARN names. It returns AccessDeniedException in these cases, and,
+    /// except where noted, the message names the unmet condition:
+    /// - The caller's account is not in an organization, or the organization is not active in AWS Certificate Manager.
+    /// - The caller is neither the management account nor the delegated administrator.
+    /// - The certificate is in the caller's own account. Call the ACM operation in that account instead.
+    /// - The organization has no certificate inventory configuration.
+    /// - Certificate actions for organizations are turned off. Certificate actions are the operations that act on certificates and certificate authorities in member accounts. Turn them on with LifecycleManagement in PutInventoryConfiguration.
+    /// - The certificate's Region is outside the RegionalScope of the configuration.
+    /// - The certificate's account is not an active member of the organization, or is outside the AccountScope of the configuration.
+    /// - The Regions enabled for the certificate's account are not recorded yet.
+    /// - AWS Certificate Manager is not authorized to act in the certificate's account, because the account is not in the organization or access setup there has not finished.
+    /// If member operations are not available in the Region you call, the operation returns AccessDeniedException with the
+    /// message Unauthorized, before any of the checks above. An ARN that is malformed, does not name an ACM certificate, is
+    /// in another partition, or names an unknown Region also returns AccessDeniedException with the message Unauthorized. A
+    /// call outside the organization's home Region returns ResourceNotFoundException, and the message names the home
+    /// Region. A certificate ARN whose Region is not enabled for its account, or where ACM is not available, returns
+    /// ValidationException. A certificate ARN that is too long for the operation to act on, even within the length limit of
+    /// CertificateArn, also returns ValidationException.
+    /// Errors that ACM returns in the member account are returned as these errors:
+    /// - ResourceNotFoundException: ACM did not find the certificate.
+    /// - ConflictException: ACM reports a conflict, such as a certificate state that does not allow the change.
+    /// - ValidationException: ACM rejects the request, or reports that a quota is reached.
+    /// - ThrottlingException: ACM throttles the call.
+    /// Any other error returns InternalServerException.
+    @Sendable
+    @inlinable
+    public func renewMemberCertificate(_ input: RenewMemberCertificateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RenewMemberCertificateOutput {
+        try await self.client.execute(
+            operation: "RenewMemberCertificate", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Renews an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. ACM applies
+    /// the rules of its RenewCertificate operation, including which certificates it can renew. For details, see
+    /// RenewCertificate in the AWS Certificate Manager API Reference.
+    /// The caller must be the organization's management account or its delegated administrator. The operation acts in the
+    /// member account and Region that the certificate ARN names. It returns AccessDeniedException in these cases, and,
+    /// except where noted, the message names the unmet condition:
+    /// - The caller's account is not in an organization, or the organization is not active in AWS Certificate Manager.
+    /// - The caller is neither the management account nor the delegated administrator.
+    /// - The certificate is in the caller's own account. Call the ACM operation in that account instead.
+    /// - The organization has no certificate inventory configuration.
+    /// - Certificate actions for organizations are turned off. Certificate actions are the operations that act on certificates and certificate authorities in member accounts. Turn them on with LifecycleManagement in PutInventoryConfiguration.
+    /// - The certificate's Region is outside the RegionalScope of the configuration.
+    /// - The certificate's account is not an active member of the organization, or is outside the AccountScope of the configuration.
+    /// - The Regions enabled for the certificate's account are not recorded yet.
+    /// - AWS Certificate Manager is not authorized to act in the certificate's account, because the account is not in the organization or access setup there has not finished.
+    /// If member operations are not available in the Region you call, the operation returns AccessDeniedException with the
+    /// message Unauthorized, before any of the checks above. An ARN that is malformed, does not name an ACM certificate, is
+    /// in another partition, or names an unknown Region also returns AccessDeniedException with the message Unauthorized. A
+    /// call outside the organization's home Region returns ResourceNotFoundException, and the message names the home
+    /// Region. A certificate ARN whose Region is not enabled for its account, or where ACM is not available, returns
+    /// ValidationException. A certificate ARN that is too long for the operation to act on, even within the length limit of
+    /// CertificateArn, also returns ValidationException.
+    /// Errors that ACM returns in the member account are returned as these errors:
+    /// - ResourceNotFoundException: ACM did not find the certificate.
+    /// - ConflictException: ACM reports a conflict, such as a certificate state that does not allow the change.
+    /// - ValidationException: ACM rejects the request, or reports that a quota is reached.
+    /// - ThrottlingException: ACM throttles the call.
+    /// Any other error returns InternalServerException.
+    ///
+    /// Parameters:
+    ///   - certificateArn: The ARN of the certificate to renew.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func renewMemberCertificate(
+        certificateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RenewMemberCertificateOutput {
+        let input = RenewMemberCertificateInput(
+            certificateArn: certificateArn
+        )
+        return try await self.renewMemberCertificate(input, logger: logger)
+    }
+
     /// Requests an ACM certificate for use with other Amazon Web Services services. To request an ACM certificate, you must specify a fully qualified domain name (FQDN) in the DomainName parameter. You can also specify additional FQDNs in the SubjectAlternativeNames parameter.  If you are requesting a private certificate, domain validation is not required. If you are requesting a public certificate, each domain name that you specify must be validated to verify that you own or control the domain. You can use DNS validation or email validation. We recommend that you use DNS validation.  ACM behavior differs from the RFC 6125 specification of the certificate validation process. ACM first checks for a Subject Alternative Name, and, if it finds one, ignores the common name (CN).  After successful completion of the RequestCertificate action, there is a delay of several seconds before you can retrieve information about the new certificate.
     @Sendable
     @inlinable
@@ -1053,12 +1670,14 @@ public struct ACM: AWSService {
     ///
     /// Parameters:
     ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) of the private certificate authority (CA) that will be used to issue the certificate. If you do not provide an ARN and you are trying to request a private certificate, ACM will attempt to issue a public certificate. For more information about private CAs, see the Amazon Web Services Private Certificate Authority user guide. The ARN must have the following form:   arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012
+    ///   - certificateUsage: The Extended Key Usage profile of the certificate. You can specify this parameter only when RootHierarchyType is N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED. If you specify CertificateUsage with any other root hierarchy type, or without RootHierarchyType, the request fails with a ValidationException.    CLIENT_AND_SERVER_AUTH authenticates both the client and the server. Valid for both N2 root hierarchy types.    CLIENT_AUTH_ONLY authenticates only the client. Valid only for N2_AMAZON_MANAGED.   Default: CLIENT_AND_SERVER_AUTH
     ///   - domainName: Fully qualified domain name (FQDN), such as www.example.com, that you want to secure with an ACM certificate. Use an asterisk (*) to create a wildcard certificate that protects several sites in the same domain. For example, *.example.com protects www.example.com, site.example.com, and images.example.com.  In compliance with RFC 5280, the length of the domain name (technically, the Common Name) that you provide cannot exceed 64 octets (characters), including periods. To add a longer domain name, specify it in the Subject Alternative Name field, which supports names up to 253 octets in length.
     ///   - domainValidationOptions: The domain name that you want ACM to use to send you emails so that you can validate domain ownership.
     ///   - idempotencyToken: Customer chosen string that can be used to distinguish between calls to RequestCertificate. Idempotency tokens time out after one hour. Therefore, if you call RequestCertificate multiple times with the same idempotency token within one hour, ACM recognizes that you are requesting only one certificate and will issue only one. If you change the idempotency token for each call, ACM recognizes that you are requesting multiple certificates.
     ///   - keyAlgorithm: Specifies the algorithm of the public and private key pair that your certificate uses to encrypt data. RSA is the default key algorithm for ACM certificates. Elliptic Curve Digital Signature Algorithm (ECDSA) keys are smaller, offering security comparable to RSA keys but with greater computing efficiency. However, ECDSA is not supported by all network clients. Some Amazon Web Services services may require RSA keys, or only support ECDSA keys of a particular size, while others allow the use of either RSA and ECDSA keys to ensure that compatibility is not broken. Check the requirements for the Amazon Web Services service where you plan to deploy your certificate. For more information about selecting an algorithm, see Key algorithms.  Algorithms supported for an ACM certificate request include:     RSA_2048     EC_prime256v1     EC_secp384r1    Other listed algorithms are for imported certificates only.    When you request a private PKI certificate signed by a CA from Amazon Web Services Private CA, the specified signing algorithm family (RSA or ECDSA) must match the algorithm family of the CA's secret key.  Default: RSA_2048
     ///   - managedBy: Identifies the Amazon Web Services service that manages the certificate issued by ACM.
-    ///   - options: You can use this parameter to specify whether to export your certificate. Certificate transparency logging opt-out is no longer available. All public certificates are recorded in a certificate transparency log. For more information, see Certificate Transparency Logging. You can export public ACM certificates to use with Amazon Web Services services as well as outside the Amazon Web Services Cloud. For more information, see Certificate Manager exportable public certificate.
+    ///   - options: You can use this parameter to specify whether to export your certificate. Certificate transparency logging opt-out is no longer available. ACM records all public certificates other than Amazon N2 certificates in a certificate transparency log. For more information, see Certificate Transparency Logging. You can export public ACM certificates to use with Amazon Web Services services as well as outside the Amazon Web Services Cloud. For more information, see Certificate Manager exportable public certificate.
+    ///   - rootHierarchyType: The root hierarchy from which ACM issues the certificate. Specify one of the following values to request an Amazon N2 certificate:    N2_AMAZON_MANAGED – An Amazon N2 certificate that chains to an Amazon N2 root. The maximum validity period, which is also the default, is 395 days.    N2_SFG2_AMAZON_MANAGED – An Amazon N2 certificate that chains to an Amazon N2 root cross-signed by Starfield G2. The maximum validity period, which is also the default, is 98 days.   You cannot specify RootHierarchyType together with CertificateAuthorityArn. If you omit this parameter, ACM issues a standard public certificate. A request that specifies any value other than N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED fails with a ValidationException. An Amazon N2 certificate request must specify a ValidationMethod of DNS. Amazon N2 certificates are not recorded in a certificate transparency log. A request for a validity period longer than the maximum fails with a ValidationException.  Algorithms supported for an N2 certificate request include:     RSA_2048     EC_prime256v1     EC_secp384r1
     ///   - subjectAlternativeNames: Additional FQDNs to be included in the Subject Alternative Name extension of the ACM certificate. For example, add the name www.example.net to a certificate for which the DomainName field is www.example.com if users can reach your site by using either name. The maximum number of domain names that you can add to an ACM certificate is 100. However, the initial quota is 10 domain names. If you need more than 10 names, you must request a quota increase. For more information, see Quotas.  The maximum length of a SAN DNS name is 253 octets. The name is made up of multiple labels separated by periods. No label can be longer than 63 octets. Consider the following examples:     (63 octets).(63 octets).(63 octets).(61 octets) is legal because the total length is 253 octets (63+1+63+1+63+1+61) and no label exceeds 63 octets.    (64 octets).(63 octets).(63 octets).(61 octets) is not legal because the total length exceeds 253 octets (64+1+63+1+63+1+61) and the first label exceeds 63 octets.    (63 octets).(63 octets).(63 octets).(62 octets) is not legal because the total length of the DNS name (63+1+63+1+63+1+62) exceeds 253 octets.
     ///   - tags: One or more resource tags to associate with the certificate.
     ///   - validationMethod: The method you want to use if you are requesting a public certificate to validate that you own or control domain. You can validate with DNS or validate with email. We recommend that you use DNS validation.
@@ -1066,12 +1685,14 @@ public struct ACM: AWSService {
     @inlinable
     public func requestCertificate(
         certificateAuthorityArn: String? = nil,
+        certificateUsage: CertificateUsage? = nil,
         domainName: String,
         domainValidationOptions: [DomainValidationOption]? = nil,
         idempotencyToken: String? = nil,
         keyAlgorithm: KeyAlgorithm? = nil,
         managedBy: CertificateManagedBy? = nil,
         options: CertificateOptions? = nil,
+        rootHierarchyType: RootHierarchyType? = nil,
         subjectAlternativeNames: [String]? = nil,
         tags: [Tag]? = nil,
         validationMethod: ValidationMethod? = nil,
@@ -1079,12 +1700,14 @@ public struct ACM: AWSService {
     ) async throws -> RequestCertificateResponse {
         let input = RequestCertificateRequest(
             certificateAuthorityArn: certificateAuthorityArn, 
+            certificateUsage: certificateUsage, 
             domainName: domainName, 
             domainValidationOptions: domainValidationOptions, 
             idempotencyToken: idempotencyToken, 
             keyAlgorithm: keyAlgorithm, 
             managedBy: managedBy, 
             options: options, 
+            rootHierarchyType: rootHierarchyType, 
             subjectAlternativeNames: subjectAlternativeNames, 
             tags: tags, 
             validationMethod: validationMethod
@@ -1125,6 +1748,47 @@ public struct ACM: AWSService {
             validationDomain: validationDomain
         )
         return try await self.resendValidationEmail(input, logger: logger)
+    }
+
+    /// Restores a deleted private certificate authority (CA) in a member account of the caller's organization. AWS Private
+    /// Certificate Authority (AWS Private CA) applies the rules of its RestoreCertificateAuthority operation, including
+    /// which CAs can be restored and until when. For details, see RestoreCertificateAuthority in the AWS Private CA API
+    /// Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see UpdateMemberCertificateAuthority.
+    @Sendable
+    @inlinable
+    public func restoreMemberCertificateAuthority(_ input: RestoreMemberCertificateAuthorityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreMemberCertificateAuthorityOutput {
+        try await self.client.execute(
+            operation: "RestoreMemberCertificateAuthority", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Restores a deleted private certificate authority (CA) in a member account of the caller's organization. AWS Private
+    /// Certificate Authority (AWS Private CA) applies the rules of its RestoreCertificateAuthority operation, including
+    /// which CAs can be restored and until when. For details, see RestoreCertificateAuthority in the AWS Private CA API
+    /// Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see UpdateMemberCertificateAuthority.
+    ///
+    /// Parameters:
+    ///   - certificateAuthorityArn: The ARN of the certificate authority to restore.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func restoreMemberCertificateAuthority(
+        certificateAuthorityArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RestoreMemberCertificateAuthorityOutput {
+        let input = RestoreMemberCertificateAuthorityInput(
+            certificateAuthorityArn: certificateAuthorityArn
+        )
+        return try await self.restoreMemberCertificateAuthority(input, logger: logger)
     }
 
     /// Revokes an ACME account, preventing it from requesting or revoking certificates. This operation is irreversible.
@@ -1220,6 +1884,93 @@ public struct ACM: AWSService {
         return try await self.revokeCertificate(input, logger: logger)
     }
 
+    /// Revokes an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization, and returns
+    /// the ARN of the revoked certificate. ACM applies the rules of its RevokeCertificate operation, including which
+    /// certificates it can revoke. For details, see RevokeCertificate in the AWS Certificate Manager API Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see RenewMemberCertificate.
+    @Sendable
+    @inlinable
+    public func revokeMemberCertificate(_ input: RevokeMemberCertificateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeMemberCertificateOutput {
+        try await self.client.execute(
+            operation: "RevokeMemberCertificate", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Revokes an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization, and returns
+    /// the ARN of the revoked certificate. ACM applies the rules of its RevokeCertificate operation, including which
+    /// certificates it can revoke. For details, see RevokeCertificate in the AWS Certificate Manager API Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see RenewMemberCertificate.
+    ///
+    /// Parameters:
+    ///   - certificateArn: The ARN of the certificate to revoke.
+    ///   - revocationReason: Why the certificate is revoked.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func revokeMemberCertificate(
+        certificateArn: String,
+        revocationReason: AcmRevocationReason,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RevokeMemberCertificateOutput {
+        let input = RevokeMemberCertificateInput(
+            certificateArn: certificateArn, 
+            revocationReason: revocationReason
+        )
+        return try await self.revokeMemberCertificate(input, logger: logger)
+    }
+
+    /// Revokes a certificate that a private certificate authority (CA) in a member account of the caller's organization
+    /// issued. AWS Private Certificate Authority (AWS Private CA) applies the rules of its RevokeCertificate operation,
+    /// including which certificates it can revoke. For details, see RevokeCertificate in the AWS Private CA API Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see UpdateMemberCertificateAuthority.
+    @Sendable
+    @inlinable
+    public func revokeMemberIssuedCertificate(_ input: RevokeMemberIssuedCertificateInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RevokeMemberIssuedCertificateOutput {
+        try await self.client.execute(
+            operation: "RevokeMemberIssuedCertificate", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Revokes a certificate that a private certificate authority (CA) in a member account of the caller's organization
+    /// issued. AWS Private Certificate Authority (AWS Private CA) applies the rules of its RevokeCertificate operation,
+    /// including which certificates it can revoke. For details, see RevokeCertificate in the AWS Private CA API Reference.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see UpdateMemberCertificateAuthority.
+    ///
+    /// Parameters:
+    ///   - certificateAuthorityArn: The ARN of the certificate authority that issued the certificate.
+    ///   - certificateSerial: The serial number of the certificate to revoke.
+    ///   - revocationReason: Why the certificate is revoked.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func revokeMemberIssuedCertificate(
+        certificateAuthorityArn: String,
+        certificateSerial: String,
+        revocationReason: PrivateCaRevocationReason,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RevokeMemberIssuedCertificateOutput {
+        let input = RevokeMemberIssuedCertificateInput(
+            certificateAuthorityArn: certificateAuthorityArn, 
+            certificateSerial: certificateSerial, 
+            revocationReason: revocationReason
+        )
+        return try await self.revokeMemberIssuedCertificate(input, logger: logger)
+    }
+
     /// Retrieves a list of certificates matching search criteria. You can filter certificates by X.509 attributes and ACM specific properties like certificate status, type and renewal eligibility. This operation provides more flexible filtering than ListCertificates by supporting complex filter statements.
     @Sendable
     @inlinable
@@ -1259,6 +2010,73 @@ public struct ACM: AWSService {
             sortOrder: sortOrder
         )
         return try await self.searchCertificates(input, logger: logger)
+    }
+
+    /// Searches Certificate inventory for organizations and returns one page of certificates, with the number that match.
+    /// The certificate inventory is the set of certificates observed in the organization's accounts.
+    /// Filter combines typed predicates with And, Or, and Not. Omit it to search every certificate. These limits apply:
+    /// - An And or Or list holds 1 to 15 statements.
+    /// - Statements nest at most 3 levels deep. Filter itself is level 1, and each statement inside an And, Or, or Not is one level deeper. For example, an And of Not statements that each hold a predicate is 3 levels deep.
+    /// - A filter holds at most 20 predicates in total.
+    /// Results are sorted by NotAfter, latest first, unless SortBy and SortOrder say otherwise. To read the next page,
+    /// repeat the request with the NextToken from the previous response. Keep the same Filter, SortBy, and SortOrder. A
+    /// NextToken from a search with a different Filter, SortBy, or SortOrder returns ValidationException.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition. Before the first PutInventoryConfiguration call, the operation returns
+    /// ResourceNotFoundException. Until then, only the management account can call it; a delegated administrator receives
+    /// AccessDeniedException.
+    @Sendable
+    @inlinable
+    public func searchInventory(_ input: SearchInventoryInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchInventoryOutput {
+        try await self.client.execute(
+            operation: "SearchInventory", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Searches Certificate inventory for organizations and returns one page of certificates, with the number that match.
+    /// The certificate inventory is the set of certificates observed in the organization's accounts.
+    /// Filter combines typed predicates with And, Or, and Not. Omit it to search every certificate. These limits apply:
+    /// - An And or Or list holds 1 to 15 statements.
+    /// - Statements nest at most 3 levels deep. Filter itself is level 1, and each statement inside an And, Or, or Not is one level deeper. For example, an And of Not statements that each hold a predicate is 3 levels deep.
+    /// - A filter holds at most 20 predicates in total.
+    /// Results are sorted by NotAfter, latest first, unless SortBy and SortOrder say otherwise. To read the next page,
+    /// repeat the request with the NextToken from the previous response. Keep the same Filter, SortBy, and SortOrder. A
+    /// NextToken from a search with a different Filter, SortBy, or SortOrder returns ValidationException.
+    /// The caller must be the organization's management account or its delegated administrator. If the caller's account is
+    /// not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The
+    /// message names the unmet condition. Before the first PutInventoryConfiguration call, the operation returns
+    /// ResourceNotFoundException. Until then, only the management account can call it; a delegated administrator receives
+    /// AccessDeniedException.
+    ///
+    /// Parameters:
+    ///   - filter: Which certificates to return. Omit it to return every certificate.
+    ///   - maxResults: The maximum number of certificates to return, 1 to 100. Defaults to 25.
+    ///   - nextToken: The NextToken from the previous response, to read the next page.
+    ///   - sortBy: The field to sort by. Defaults to NOT_AFTER.
+    ///   - sortOrder: The sort direction. Defaults to DESCENDING.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func searchInventory(
+        filter: InventoryFilterStatement? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sortBy: SortField? = nil,
+        sortOrder: InventorySortOrder? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SearchInventoryOutput {
+        let input = SearchInventoryInput(
+            filter: filter, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sortBy: sortBy, 
+            sortOrder: sortOrder
+        )
+        return try await self.searchInventory(input, logger: logger)
     }
 
     /// Adds one or more tags to an ACM resource. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a key and an optional value.  Use this action for all ACM resource types except the certificate resource type. For certificate resources, use AddTagsToCertificate instead.  To remove one or more tags, use the UntagResource action. To view all of the tags that have been applied to a resource, use the ListTagsForResource action.
@@ -1426,12 +2244,157 @@ public struct ACM: AWSService {
         )
         return try await self.updateCertificateOptions(input, logger: logger)
     }
+
+    /// Updates the status or the revocation configuration of a private certificate authority (CA) in a member account of
+    /// the caller's organization. AWS Private Certificate Authority (AWS Private CA) applies the rules of its
+    /// UpdateCertificateAuthority operation, including which status changes and revocation settings it accepts. For
+    /// details, see UpdateCertificateAuthority in the AWS Private CA API Reference.
+    /// A parameter you omit is not sent to AWS Private CA, so that setting is unchanged. AWS Private CA writes CRLs to the
+    /// Amazon S3 bucket named by S3BucketName in its own CrlConfiguration, which you set with AWS Private CA in the member
+    /// account.
+    /// The caller must be the organization's management account or its delegated administrator. The operation acts in the
+    /// member account and Region that the certificate authority ARN names. It returns AccessDeniedException in these cases,
+    /// and, except where noted, the message names the unmet condition:
+    /// - The caller's account is not in an organization, or the organization is not active in AWS Certificate Manager.
+    /// - The caller is neither the management account nor the delegated administrator.
+    /// - The certificate authority is in the caller's own account. Call the AWS Private CA operation in that account instead.
+    /// - The organization has no certificate inventory configuration.
+    /// - Certificate actions for organizations are turned off. Certificate actions are the operations that act on certificates and certificate authorities in member accounts. Turn them on with LifecycleManagement in PutInventoryConfiguration.
+    /// - The certificate authority's Region is outside the RegionalScope of the configuration.
+    /// - The certificate authority's account is not an active member of the organization, or is outside the AccountScope of the configuration.
+    /// - The Regions enabled for the certificate authority's account are not recorded yet.
+    /// - AWS Certificate Manager is not authorized to act in the certificate authority's account, because the account is not in the organization or access setup there has not finished.
+    /// If member operations are not available in the Region you call, the operation returns AccessDeniedException with the
+    /// message Unauthorized, before any of the checks above. An ARN that is malformed, does not name an AWS Private CA
+    /// certificate authority, is in another partition, or names an unknown Region also returns AccessDeniedException with
+    /// the message Unauthorized. A call outside the organization's home Region returns ResourceNotFoundException, and the
+    /// message names the home Region. A certificate authority ARN whose Region is not enabled for its account, or where AWS
+    /// Private CA is not available, returns ValidationException. A certificate authority ARN that is too long for the
+    /// operation to act on, even within the length limit of CertificateAuthorityArn, also returns ValidationException.
+    /// Errors that AWS Private CA returns in the member account are returned as these errors:
+    /// - ResourceNotFoundException: AWS Private CA did not find the certificate authority.
+    /// - ConflictException: AWS Private CA reports a conflict, such as a certificate authority state that does not allow the change.
+    /// - ValidationException: AWS Private CA rejects the request, or reports that a quota is reached.
+    /// - ThrottlingException: AWS Private CA throttles the call.
+    /// Any other error returns InternalServerException.
+    @Sendable
+    @inlinable
+    public func updateMemberCertificateAuthority(_ input: UpdateMemberCertificateAuthorityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMemberCertificateAuthorityOutput {
+        try await self.client.execute(
+            operation: "UpdateMemberCertificateAuthority", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the status or the revocation configuration of a private certificate authority (CA) in a member account of
+    /// the caller's organization. AWS Private Certificate Authority (AWS Private CA) applies the rules of its
+    /// UpdateCertificateAuthority operation, including which status changes and revocation settings it accepts. For
+    /// details, see UpdateCertificateAuthority in the AWS Private CA API Reference.
+    /// A parameter you omit is not sent to AWS Private CA, so that setting is unchanged. AWS Private CA writes CRLs to the
+    /// Amazon S3 bucket named by S3BucketName in its own CrlConfiguration, which you set with AWS Private CA in the member
+    /// account.
+    /// The caller must be the organization's management account or its delegated administrator. The operation acts in the
+    /// member account and Region that the certificate authority ARN names. It returns AccessDeniedException in these cases,
+    /// and, except where noted, the message names the unmet condition:
+    /// - The caller's account is not in an organization, or the organization is not active in AWS Certificate Manager.
+    /// - The caller is neither the management account nor the delegated administrator.
+    /// - The certificate authority is in the caller's own account. Call the AWS Private CA operation in that account instead.
+    /// - The organization has no certificate inventory configuration.
+    /// - Certificate actions for organizations are turned off. Certificate actions are the operations that act on certificates and certificate authorities in member accounts. Turn them on with LifecycleManagement in PutInventoryConfiguration.
+    /// - The certificate authority's Region is outside the RegionalScope of the configuration.
+    /// - The certificate authority's account is not an active member of the organization, or is outside the AccountScope of the configuration.
+    /// - The Regions enabled for the certificate authority's account are not recorded yet.
+    /// - AWS Certificate Manager is not authorized to act in the certificate authority's account, because the account is not in the organization or access setup there has not finished.
+    /// If member operations are not available in the Region you call, the operation returns AccessDeniedException with the
+    /// message Unauthorized, before any of the checks above. An ARN that is malformed, does not name an AWS Private CA
+    /// certificate authority, is in another partition, or names an unknown Region also returns AccessDeniedException with
+    /// the message Unauthorized. A call outside the organization's home Region returns ResourceNotFoundException, and the
+    /// message names the home Region. A certificate authority ARN whose Region is not enabled for its account, or where AWS
+    /// Private CA is not available, returns ValidationException. A certificate authority ARN that is too long for the
+    /// operation to act on, even within the length limit of CertificateAuthorityArn, also returns ValidationException.
+    /// Errors that AWS Private CA returns in the member account are returned as these errors:
+    /// - ResourceNotFoundException: AWS Private CA did not find the certificate authority.
+    /// - ConflictException: AWS Private CA reports a conflict, such as a certificate authority state that does not allow the change.
+    /// - ValidationException: AWS Private CA rejects the request, or reports that a quota is reached.
+    /// - ThrottlingException: AWS Private CA throttles the call.
+    /// Any other error returns InternalServerException.
+    ///
+    /// Parameters:
+    ///   - certificateAuthorityArn: The ARN of the certificate authority to update.
+    ///   - revocationConfiguration: The revocation configuration to set. If you omit it, the configuration is unchanged.
+    ///   - status: The status to set. If you omit it, the status is unchanged. AWS Private Certificate Authority (AWS Private CA)
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateMemberCertificateAuthority(
+        certificateAuthorityArn: String,
+        revocationConfiguration: PrivateCaRevocationConfiguration? = nil,
+        status: PrivateCaCertificateAuthorityStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateMemberCertificateAuthorityOutput {
+        let input = UpdateMemberCertificateAuthorityInput(
+            certificateAuthorityArn: certificateAuthorityArn, 
+            revocationConfiguration: revocationConfiguration, 
+            status: status
+        )
+        return try await self.updateMemberCertificateAuthority(input, logger: logger)
+    }
+
+    /// Updates the options of an AWS Certificate Manager (ACM) certificate in a member account of the caller's
+    /// organization. ACM applies the rules of its UpdateCertificateOptions operation, including which options can change
+    /// after a certificate is created. For details, see UpdateCertificateOptions in the AWS Certificate Manager API
+    /// Reference.
+    /// An option you omit is not sent to ACM, so it is unchanged. A request that sets neither Export nor ValidationMethod
+    /// returns ValidationException.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see RenewMemberCertificate.
+    @Sendable
+    @inlinable
+    public func updateMemberCertificateOptions(_ input: UpdateMemberCertificateOptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMemberCertificateOptionsOutput {
+        try await self.client.execute(
+            operation: "UpdateMemberCertificateOptions", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the options of an AWS Certificate Manager (ACM) certificate in a member account of the caller's
+    /// organization. ACM applies the rules of its UpdateCertificateOptions operation, including which options can change
+    /// after a certificate is created. For details, see UpdateCertificateOptions in the AWS Certificate Manager API
+    /// Reference.
+    /// An option you omit is not sent to ACM, so it is unchanged. A request that sets neither Export nor ValidationMethod
+    /// returns ValidationException.
+    /// The caller must be the organization's management account or its delegated administrator, Certificate actions for
+    /// organizations must be on, and the call must be made in the organization's home Region. For every check and error,
+    /// see RenewMemberCertificate.
+    ///
+    /// Parameters:
+    ///   - certificateArn: The ARN of the certificate to update.
+    ///   - options: The options to set. Set at least one. An option you omit is not sent to ACM, so it is unchanged.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateMemberCertificateOptions(
+        certificateArn: String,
+        options: AcmCertificateOptions,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateMemberCertificateOptionsOutput {
+        let input = UpdateMemberCertificateOptionsInput(
+            certificateArn: certificateArn, 
+            options: options
+        )
+        return try await self.updateMemberCertificateOptions(input, logger: logger)
+    }
 }
 
 extension ACM {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: ACM, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1648,6 +2611,7 @@ extension ACM {
     ///   - certificateStatuses: Filter the certificate list by status value.
     ///   - includes: Filter the certificate list. For more information, see the Filters structure.
     ///   - maxItems: Use this parameter when paginating results to specify the maximum number of items to return in the response. If additional items exist beyond the number you specify, the NextToken element is sent in the response. Use this NextToken value in a subsequent request to retrieve additional items.
+    ///   - rootHierarchyTypes: Filter the certificate list by root hierarchy type. Specify one or more RootHierarchyType values. By default, this action does not return certificates with a RootHierarchyType of N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED. To list only Amazon N2 certificates, specify one or both of these values in the RootHierarchyTypes filter.
     ///   - sortBy: Specifies the field to sort results by. If you specify SortBy, you must also specify SortOrder.
     ///   - sortOrder: Specifies the order of sorted results. If you specify SortOrder, you must also specify SortBy.
     ///   - logger: Logger used for logging
@@ -1657,6 +2621,7 @@ extension ACM {
         certificateStatuses: [CertificateStatus]? = nil,
         includes: Filters? = nil,
         maxItems: Int? = nil,
+        rootHierarchyTypes: [RootHierarchyType]? = nil,
         sortBy: SortBy? = nil,
         sortOrder: SortOrder? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -1666,10 +2631,125 @@ extension ACM {
             certificateStatuses: certificateStatuses, 
             includes: includes, 
             maxItems: maxItems, 
+            rootHierarchyTypes: rootHierarchyTypes, 
             sortBy: sortBy, 
             sortOrder: sortOrder
         )
         return self.listCertificatesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listInventoryFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInventoryFindingsPaginator(
+        _ input: ListInventoryFindingsInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListInventoryFindingsInput, ListInventoryFindingsOutput> {
+        return .init(
+            input: input,
+            command: self.listInventoryFindings,
+            inputKey: \ListInventoryFindingsInput.nextToken,
+            outputKey: \ListInventoryFindingsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listInventoryFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - certificateIdentifier: The identifier of the certificate whose findings to list, as SearchInventory returns it.
+    ///   - maxResults: The maximum number of findings to return, 1 to 100. Defaults to 25.
+    ///   - severity: Return only findings of this severity. Omit it to return findings of every severity.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInventoryFindingsPaginator(
+        certificateIdentifier: String,
+        maxResults: Int? = nil,
+        severity: FindingSeverity? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListInventoryFindingsInput, ListInventoryFindingsOutput> {
+        let input = ListInventoryFindingsInput(
+            certificateIdentifier: certificateIdentifier, 
+            maxResults: maxResults, 
+            severity: severity
+        )
+        return self.listInventoryFindingsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listInventoryRelatedResources(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInventoryRelatedResourcesPaginator(
+        _ input: ListInventoryRelatedResourcesInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListInventoryRelatedResourcesInput, ListInventoryRelatedResourcesOutput> {
+        return .init(
+            input: input,
+            command: self.listInventoryRelatedResources,
+            inputKey: \ListInventoryRelatedResourcesInput.nextToken,
+            outputKey: \ListInventoryRelatedResourcesOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listInventoryRelatedResources(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - certificateIdentifier: The identifier of the certificate whose related resources to list, as SearchInventory returns it.
+    ///   - maxResults: The maximum number of related resources to return, 1 to 100. Defaults to 25.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInventoryRelatedResourcesPaginator(
+        certificateIdentifier: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListInventoryRelatedResourcesInput, ListInventoryRelatedResourcesOutput> {
+        let input = ListInventoryRelatedResourcesInput(
+            certificateIdentifier: certificateIdentifier, 
+            maxResults: maxResults
+        )
+        return self.listInventoryRelatedResourcesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listInventoryUsages(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInventoryUsagesPaginator(
+        _ input: ListInventoryUsagesInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListInventoryUsagesInput, ListInventoryUsagesOutput> {
+        return .init(
+            input: input,
+            command: self.listInventoryUsages,
+            inputKey: \ListInventoryUsagesInput.nextToken,
+            outputKey: \ListInventoryUsagesOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listInventoryUsages(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - certificateIdentifier: The identifier of the certificate whose usages to list, as SearchInventory returns it.
+    ///   - maxResults: The maximum number of usages to return, 1 to 100. Defaults to 25.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInventoryUsagesPaginator(
+        certificateIdentifier: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListInventoryUsagesInput, ListInventoryUsagesOutput> {
+        let input = ListInventoryUsagesInput(
+            certificateIdentifier: certificateIdentifier, 
+            maxResults: maxResults
+        )
+        return self.listInventoryUsagesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``searchCertificates(_:logger:)``.
@@ -1713,6 +2793,49 @@ extension ACM {
             sortOrder: sortOrder
         )
         return self.searchCertificatesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``searchInventory(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func searchInventoryPaginator(
+        _ input: SearchInventoryInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<SearchInventoryInput, SearchInventoryOutput> {
+        return .init(
+            input: input,
+            command: self.searchInventory,
+            inputKey: \SearchInventoryInput.nextToken,
+            outputKey: \SearchInventoryOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``searchInventory(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filter: Which certificates to return. Omit it to return every certificate.
+    ///   - maxResults: The maximum number of certificates to return, 1 to 100. Defaults to 25.
+    ///   - sortBy: The field to sort by. Defaults to NOT_AFTER.
+    ///   - sortOrder: The sort direction. Defaults to DESCENDING.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func searchInventoryPaginator(
+        filter: InventoryFilterStatement? = nil,
+        maxResults: Int? = nil,
+        sortBy: SortField? = nil,
+        sortOrder: InventorySortOrder? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<SearchInventoryInput, SearchInventoryOutput> {
+        let input = SearchInventoryInput(
+            filter: filter, 
+            maxResults: maxResults, 
+            sortBy: sortBy, 
+            sortOrder: sortOrder
+        )
+        return self.searchInventoryPaginator(input, logger: logger)
     }
 }
 
@@ -1779,8 +2902,43 @@ extension ACM.ListCertificatesRequest: AWSPaginateToken {
             includes: self.includes,
             maxItems: self.maxItems,
             nextToken: token,
+            rootHierarchyTypes: self.rootHierarchyTypes,
             sortBy: self.sortBy,
             sortOrder: self.sortOrder
+        )
+    }
+}
+
+extension ACM.ListInventoryFindingsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ACM.ListInventoryFindingsInput {
+        return .init(
+            certificateIdentifier: self.certificateIdentifier,
+            maxResults: self.maxResults,
+            nextToken: token,
+            severity: self.severity
+        )
+    }
+}
+
+extension ACM.ListInventoryRelatedResourcesInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ACM.ListInventoryRelatedResourcesInput {
+        return .init(
+            certificateIdentifier: self.certificateIdentifier,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension ACM.ListInventoryUsagesInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ACM.ListInventoryUsagesInput {
+        return .init(
+            certificateIdentifier: self.certificateIdentifier,
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }
@@ -1790,6 +2948,19 @@ extension ACM.SearchCertificatesRequest: AWSPaginateToken {
     public func usingPaginationToken(_ token: String) -> ACM.SearchCertificatesRequest {
         return .init(
             filterStatement: self.filterStatement,
+            maxResults: self.maxResults,
+            nextToken: token,
+            sortBy: self.sortBy,
+            sortOrder: self.sortOrder
+        )
+    }
+}
+
+extension ACM.SearchInventoryInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ACM.SearchInventoryInput {
+        return .init(
+            filter: self.filter,
             maxResults: self.maxResults,
             nextToken: token,
             sortBy: self.sortBy,

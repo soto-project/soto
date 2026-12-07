@@ -605,6 +605,41 @@ public struct S3Vectors: AWSService {
         return try await self.listVectors(input, logger: logger)
     }
 
+    /// Updates the default index mode for a vector bucket. The updated default applies to vector indexes that you create after the request succeeds. The operation doesn't change existing vector indexes. To specify the vector bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).  Permissions  You must have the s3vectors:PutVectorBucketDefaultIndexMode permission to use this operation.
+    @Sendable
+    @inlinable
+    public func putVectorBucketDefaultIndexMode(_ input: PutVectorBucketDefaultIndexModeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutVectorBucketDefaultIndexModeOutput {
+        try await self.client.execute(
+            operation: "PutVectorBucketDefaultIndexMode", 
+            path: "/PutVectorBucketDefaultIndexMode", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the default index mode for a vector bucket. The updated default applies to vector indexes that you create after the request succeeds. The operation doesn't change existing vector indexes. To specify the vector bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).  Permissions  You must have the s3vectors:PutVectorBucketDefaultIndexMode permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - defaultIndexMode: The default mode to assign to new vector indexes in the vector bucket. This change doesn't affect existing vector indexes.
+    ///   - vectorBucketArn: The Amazon Resource Name (ARN) of the vector bucket to update.
+    ///   - vectorBucketName: The name of the vector bucket to update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putVectorBucketDefaultIndexMode(
+        defaultIndexMode: IndexMode,
+        vectorBucketArn: String? = nil,
+        vectorBucketName: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutVectorBucketDefaultIndexModeOutput {
+        let input = PutVectorBucketDefaultIndexModeInput(
+            defaultIndexMode: defaultIndexMode, 
+            vectorBucketArn: vectorBucketArn, 
+            vectorBucketName: vectorBucketName
+        )
+        return try await self.putVectorBucketDefaultIndexMode(input, logger: logger)
+    }
+
     /// Creates a bucket policy for a vector bucket. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:PutVectorBucketPolicy permission to use this operation.
     @Sendable
     @inlinable
@@ -678,7 +713,7 @@ public struct S3Vectors: AWSService {
         return try await self.putVectors(input, logger: logger)
     }
 
-    /// Performs an approximate nearest neighbor search query in a vector index using a query vector. By default, it returns the keys of approximate nearest neighbors. You can optionally include the computed distance (between the query vector and each vector in the response) and metadata of each vector in the response. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:QueryVectors permission to use this operation. Additional permissions are required based on the request parameters you specify:   With only s3vectors:QueryVectors permission, you can retrieve vector keys of approximate nearest neighbors and computed distances between these vectors. This permission is sufficient only when you don't set any metadata filters and don't request metadata (by keeping the returnMetadata parameter set to false or not specified).   If you specify a metadata filter or set returnMetadata to true, you must have both s3vectors:QueryVectors and s3vectors:GetVectors permissions. The request fails with a 403 Forbidden error if you request metadata filtering or metadata without the s3vectors:GetVectors permission.
+    /// Returns matching vector keys from a vector index ranked by vector similarity, full-text relevance, or both. Specify queryVector to perform a vector search, specify queryTexts to perform a full-text search, or specify both to perform a hybrid search. Full-text search ranks results using BM25. Hybrid search combines the vector and full-text rankings using Reciprocal Rank Fusion (RRF). Amazon S3 Vectors ranks results by distance for a vector-only search, by BM25 score for a full-text-only search, and by RRF score for a hybrid search. You can optionally include computed distances, relevance scores, and vector metadata in the response. Full-text and hybrid searches require a vector index in ENHANCED mode. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:QueryVectors permission to use this operation. Additional permissions are required based on the request parameters you specify:   With only s3vectors:QueryVectors permission, you can retrieve vector keys of approximate nearest neighbors and computed distances between these vectors. This permission is sufficient only when you don't set queryTexts, don't set any metadata filters, and don't request metadata (by keeping the returnMetadata parameter set to false or not specified).   To use queryTexts, a metadata filter, or returnMetadata set to true with this operation, you must have both the s3vectors:QueryVectors and s3vectors:GetVectors permissions. If you use any of these options without the s3vectors:GetVectors permission, Amazon S3 Vectors returns an AccessDeniedException.
     @Sendable
     @inlinable
     public func queryVectors(_ input: QueryVectorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> QueryVectorsOutput {
@@ -691,16 +726,19 @@ public struct S3Vectors: AWSService {
             logger: logger
         )
     }
-    /// Performs an approximate nearest neighbor search query in a vector index using a query vector. By default, it returns the keys of approximate nearest neighbors. You can optionally include the computed distance (between the query vector and each vector in the response) and metadata of each vector in the response. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:QueryVectors permission to use this operation. Additional permissions are required based on the request parameters you specify:   With only s3vectors:QueryVectors permission, you can retrieve vector keys of approximate nearest neighbors and computed distances between these vectors. This permission is sufficient only when you don't set any metadata filters and don't request metadata (by keeping the returnMetadata parameter set to false or not specified).   If you specify a metadata filter or set returnMetadata to true, you must have both s3vectors:QueryVectors and s3vectors:GetVectors permissions. The request fails with a 403 Forbidden error if you request metadata filtering or metadata without the s3vectors:GetVectors permission.
+    /// Returns matching vector keys from a vector index ranked by vector similarity, full-text relevance, or both. Specify queryVector to perform a vector search, specify queryTexts to perform a full-text search, or specify both to perform a hybrid search. Full-text search ranks results using BM25. Hybrid search combines the vector and full-text rankings using Reciprocal Rank Fusion (RRF). Amazon S3 Vectors ranks results by distance for a vector-only search, by BM25 score for a full-text-only search, and by RRF score for a hybrid search. You can optionally include computed distances, relevance scores, and vector metadata in the response. Full-text and hybrid searches require a vector index in ENHANCED mode. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN).   Permissions  You must have the s3vectors:QueryVectors permission to use this operation. Additional permissions are required based on the request parameters you specify:   With only s3vectors:QueryVectors permission, you can retrieve vector keys of approximate nearest neighbors and computed distances between these vectors. This permission is sufficient only when you don't set queryTexts, don't set any metadata filters, and don't request metadata (by keeping the returnMetadata parameter set to false or not specified).   To use queryTexts, a metadata filter, or returnMetadata set to true with this operation, you must have both the s3vectors:QueryVectors and s3vectors:GetVectors permissions. If you use any of these options without the s3vectors:GetVectors permission, Amazon S3 Vectors returns an AccessDeniedException.
     ///
     /// Parameters:
     ///   - filter: Metadata filter to apply during the query. For more information about metadata keys, see Metadata filtering in the Amazon S3 User Guide.
     ///   - indexArn: The ARN of the vector index that you want to query.
     ///   - indexName: The name of the vector index that you want to query.
     ///   - nextToken: Pagination token from a previous request. The value of this field is empty for an initial request.
-    ///   - queryVector: The query vector. Ensure that the query vector has the same dimension as the dimension of the vector index that's being queried. For example, if your vector index contains vectors with 384 dimensions, your query vector must also have 384 dimensions.
+    ///   - queryMode: The mode to use to process the query. If you don't specify a query mode, the operation uses the mode that's currently configured for the vector index. Valid values:    CLASSIC - Applies metadata filters during the vector search. You can't specify CLASSIC for an ENHANCED index.    ENHANCED - Applies metadata filters before the vector search.
+    ///   - queryTexts: Full-text queries for searchable metadata keys. Omit queryVector to run a full-text-only search, or provide both fields to run a hybrid search. Each entry must target a distinct searchable metadata key.
+    ///   - queryVector: The query vector for vector similarity search. The query vector must have the same dimension as the vector index. For example, if the vector index has 384 dimensions, the query vector must also have 384 dimensions. You can omit this parameter when you supply queryTexts to perform a full-text-only search. A request must include queryVector, queryTexts, or both.
     ///   - returnDistance: Indicates whether to include the computed distance in the response. The default value is false.
     ///   - returnMetadata: Indicates whether to include metadata in the response. The default value is false.
+    ///   - returnScores: Indicates whether to include relevance scores in the response. Full-text-only results can include BM25 scores. Hybrid results can also include a Reciprocal Rank Fusion (RRF) score and vector distance. This setting doesn't add scores to vector-only requests. The default value is false.
     ///   - topK: The number of results to return for each query.
     ///   - vectorBucketName: The name of the vector bucket that contains the vector index.
     ///   - logger: Logger use during operation
@@ -710,9 +748,12 @@ public struct S3Vectors: AWSService {
         indexArn: String? = nil,
         indexName: String? = nil,
         nextToken: String? = nil,
-        queryVector: VectorData,
+        queryMode: IndexMode? = nil,
+        queryTexts: [QueryText]? = nil,
+        queryVector: VectorData? = nil,
         returnDistance: Bool? = nil,
         returnMetadata: Bool? = nil,
+        returnScores: Bool? = nil,
         topK: Int,
         vectorBucketName: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -722,9 +763,12 @@ public struct S3Vectors: AWSService {
             indexArn: indexArn, 
             indexName: indexName, 
             nextToken: nextToken, 
+            queryMode: queryMode, 
+            queryTexts: queryTexts, 
             queryVector: queryVector, 
             returnDistance: returnDistance, 
             returnMetadata: returnMetadata, 
+            returnScores: returnScores, 
             topK: topK, 
             vectorBucketName: vectorBucketName
         )
@@ -794,12 +838,91 @@ public struct S3Vectors: AWSService {
         )
         return try await self.untagResource(input, logger: logger)
     }
+
+    /// Updates the mode for an existing vector index. You can set the mode to ENHANCED for any vector index. You can set the mode to CLASSIC only for a vector index in a vector bucket created before September 30, 2026. This operation doesn't change the default index mode of the vector bucket or the mode of other vector indexes. Specify the vector index by using its Amazon Resource Name (ARN) or both the vector bucket name and vector index name.  Permissions  You must have the s3vectors:UpdateIndexMode permission to use this operation.
+    @Sendable
+    @inlinable
+    public func updateIndexMode(_ input: UpdateIndexModeInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateIndexModeOutput {
+        try await self.client.execute(
+            operation: "UpdateIndexMode", 
+            path: "/UpdateIndexMode", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the mode for an existing vector index. You can set the mode to ENHANCED for any vector index. You can set the mode to CLASSIC only for a vector index in a vector bucket created before September 30, 2026. This operation doesn't change the default index mode of the vector bucket or the mode of other vector indexes. Specify the vector index by using its Amazon Resource Name (ARN) or both the vector bucket name and vector index name.  Permissions  You must have the s3vectors:UpdateIndexMode permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - indexArn: The Amazon Resource Name (ARN) of the vector index to update.
+    ///   - indexMode: The new mode for the vector index. Valid values:    CLASSIC - Applies metadata filters during the vector search. You can specify CLASSIC only for a vector index in a vector bucket created before September 30, 2026.    ENHANCED - Applies metadata filters before the vector search.
+    ///   - indexName: The name of the vector index to update.
+    ///   - vectorBucketName: The name of the vector bucket that contains the vector index.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateIndexMode(
+        indexArn: String? = nil,
+        indexMode: IndexMode,
+        indexName: String? = nil,
+        vectorBucketName: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateIndexModeOutput {
+        let input = UpdateIndexModeInput(
+            indexArn: indexArn, 
+            indexMode: indexMode, 
+            indexName: indexName, 
+            vectorBucketName: vectorBucketName
+        )
+        return try await self.updateIndexMode(input, logger: logger)
+    }
+
+    /// Adds or deletes text search configurations on a vector index. Specify either add or delete, but not both. The vector index must be in ENHANCED mode.  Permissions  You must have the s3vectors:UpdateMetadataConfiguration permission to use this operation.
+    @Sendable
+    @inlinable
+    public func updateMetadataConfiguration(_ input: UpdateMetadataConfigurationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateMetadataConfigurationOutput {
+        try await self.client.execute(
+            operation: "UpdateMetadataConfiguration", 
+            path: "/UpdateMetadataConfiguration", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds or deletes text search configurations on a vector index. Specify either add or delete, but not both. The vector index must be in ENHANCED mode.  Permissions  You must have the s3vectors:UpdateMetadataConfiguration permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - add: Text search configurations to add to the vector index.
+    ///   - delete: Text search configurations to delete from the vector index.
+    ///   - indexArn: The Amazon Resource Name (ARN) of the vector index to update.
+    ///   - indexName: The name of the vector index to update.
+    ///   - vectorBucketName: The name of the vector bucket that contains the vector index.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateMetadataConfiguration(
+        add: MetadataConfigurationAdd? = nil,
+        delete: MetadataConfigurationDelete? = nil,
+        indexArn: String? = nil,
+        indexName: String? = nil,
+        vectorBucketName: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateMetadataConfigurationOutput {
+        let input = UpdateMetadataConfigurationInput(
+            add: add, 
+            delete: delete, 
+            indexArn: indexArn, 
+            indexName: indexName, 
+            vectorBucketName: vectorBucketName
+        )
+        return try await self.updateMetadataConfiguration(input, logger: logger)
+    }
 }
 
 extension S3Vectors {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: S3Vectors, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -968,9 +1091,12 @@ extension S3Vectors {
     ///   - filter: Metadata filter to apply during the query. For more information about metadata keys, see Metadata filtering in the Amazon S3 User Guide.
     ///   - indexArn: The ARN of the vector index that you want to query.
     ///   - indexName: The name of the vector index that you want to query.
-    ///   - queryVector: The query vector. Ensure that the query vector has the same dimension as the dimension of the vector index that's being queried. For example, if your vector index contains vectors with 384 dimensions, your query vector must also have 384 dimensions.
+    ///   - queryMode: The mode to use to process the query. If you don't specify a query mode, the operation uses the mode that's currently configured for the vector index. Valid values:    CLASSIC - Applies metadata filters during the vector search. You can't specify CLASSIC for an ENHANCED index.    ENHANCED - Applies metadata filters before the vector search.
+    ///   - queryTexts: Full-text queries for searchable metadata keys. Omit queryVector to run a full-text-only search, or provide both fields to run a hybrid search. Each entry must target a distinct searchable metadata key.
+    ///   - queryVector: The query vector for vector similarity search. The query vector must have the same dimension as the vector index. For example, if the vector index has 384 dimensions, the query vector must also have 384 dimensions. You can omit this parameter when you supply queryTexts to perform a full-text-only search. A request must include queryVector, queryTexts, or both.
     ///   - returnDistance: Indicates whether to include the computed distance in the response. The default value is false.
     ///   - returnMetadata: Indicates whether to include metadata in the response. The default value is false.
+    ///   - returnScores: Indicates whether to include relevance scores in the response. Full-text-only results can include BM25 scores. Hybrid results can also include a Reciprocal Rank Fusion (RRF) score and vector distance. This setting doesn't add scores to vector-only requests. The default value is false.
     ///   - topK: The number of results to return for each query.
     ///   - vectorBucketName: The name of the vector bucket that contains the vector index.
     ///   - logger: Logger used for logging
@@ -979,9 +1105,12 @@ extension S3Vectors {
         filter: AWSDocument? = nil,
         indexArn: String? = nil,
         indexName: String? = nil,
-        queryVector: VectorData,
+        queryMode: IndexMode? = nil,
+        queryTexts: [QueryText]? = nil,
+        queryVector: VectorData? = nil,
         returnDistance: Bool? = nil,
         returnMetadata: Bool? = nil,
+        returnScores: Bool? = nil,
         topK: Int,
         vectorBucketName: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -990,9 +1119,12 @@ extension S3Vectors {
             filter: filter, 
             indexArn: indexArn, 
             indexName: indexName, 
+            queryMode: queryMode, 
+            queryTexts: queryTexts, 
             queryVector: queryVector, 
             returnDistance: returnDistance, 
             returnMetadata: returnMetadata, 
+            returnScores: returnScores, 
             topK: topK, 
             vectorBucketName: vectorBucketName
         )
@@ -1049,9 +1181,12 @@ extension S3Vectors.QueryVectorsInput: AWSPaginateToken {
             indexArn: self.indexArn,
             indexName: self.indexName,
             nextToken: token,
+            queryMode: self.queryMode,
+            queryTexts: self.queryTexts,
             queryVector: self.queryVector,
             returnDistance: self.returnDistance,
             returnMetadata: self.returnMetadata,
+            returnScores: self.returnScores,
             topK: self.topK,
             vectorBucketName: self.vectorBucketName
         )

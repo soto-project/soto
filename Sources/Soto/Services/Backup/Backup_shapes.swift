@@ -90,8 +90,15 @@ extension Backup {
         case copyJobStarted = "COPY_JOB_STARTED"
         case copyJobSuccessful = "COPY_JOB_SUCCESSFUL"
         case eksBackupObjectFailed = "EKS_BACKUP_OBJECT_FAILED"
+        case eksRestoreModificationFailed = "EKS_RESTORE_MODIFICATION_FAILED"
+        case eksRestoreModificationSuccess = "EKS_RESTORE_MODIFICATION_SUCCESS"
         case eksRestoreObjectFailed = "EKS_RESTORE_OBJECT_FAILED"
         case eksRestoreObjectSkipped = "EKS_RESTORE_OBJECT_SKIPPED"
+        case logBackupCapturing = "LOG_BACKUP_CAPTURING"
+        case logBackupNotCapturing = "LOG_BACKUP_NOT_CAPTURING"
+        case logBackupPending = "LOG_BACKUP_PENDING"
+        case logBackupRangeBreak = "LOG_BACKUP_RANGE_BREAK"
+        case logBackupUnknown = "LOG_BACKUP_UNKNOWN"
         case recoveryPointIndexCompleted = "RECOVERY_POINT_INDEX_COMPLETED"
         case recoveryPointIndexDeleted = "RECOVERY_POINT_INDEX_DELETED"
         case recoveryPointIndexingFailed = "RECOVERY_POINT_INDEXING_FAILED"
@@ -164,6 +171,7 @@ extension Backup {
 
     public enum LifecycleDeleteAfterEvent: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case deleteAfterCopy = "DELETE_AFTER_COPY"
+        case deleteAfterNextBackup = "DELETE_AFTER_NEXT_BACKUP"
         public var description: String { return self.rawValue }
     }
 
@@ -322,6 +330,7 @@ extension Backup {
 
     public enum VaultType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case backupVault = "BACKUP_VAULT"
+        case localBackupVault = "LOCAL_BACKUP_VAULT"
         case logicallyAirGappedBackupVault = "LOGICALLY_AIR_GAPPED_BACKUP_VAULT"
         case restoreAccessBackupVault = "RESTORE_ACCESS_BACKUP_VAULT"
         public var description: String { return self.rawValue }
@@ -496,7 +505,7 @@ extension Backup {
         public let statusMessage: String?
         /// The lock state of the backup vault. For logically air-gapped vaults, this indicates whether the vault is locked in compliance mode. Valid values include LOCKED and UNLOCKED.
         public let vaultLockState: String?
-        /// The type of backup vault where the recovery point is stored. Valid values are BACKUP_VAULT for standard backup vaults and LOGICALLY_AIR_GAPPED_BACKUP_VAULT for logically air-gapped vaults.
+        /// The type of backup vault where the recovery point is stored. Valid values are BACKUP_VAULT for standard backup vaults, LOGICALLY_AIR_GAPPED_BACKUP_VAULT for logically air-gapped vaults, and LOCAL_BACKUP_VAULT for local backup vaults on a backup appliance.
         public let vaultType: String?
 
         @inlinable
@@ -748,6 +757,8 @@ extension Backup {
         public let indexActions: [IndexAction]?
         /// The lifecycle defines when a protected resource is transitioned to cold storage and when it expires. Backup transitions and expires backups automatically according to the lifecycle that you define.  Backups transitioned to cold storage must be stored in cold storage for a minimum of 90 days. Therefore, the “retention” setting must be 90 days greater than the “transition to cold after days” setting. The “transition to cold after days” setting cannot be changed after a backup has been transitioned to cold.  Resource types that can transition to cold storage are listed in the Feature availability  by resource table. Backup ignores this expression for other resource types.
         public let lifecycle: Lifecycle?
+        /// Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.
+        public let localBackupConfiguration: LocalBackupConfiguration?
         /// The tags that are assigned to resources that are associated with this rule when restored from backup.
         public let recoveryPointTags: [String: String]?
         /// Uniquely identifies a rule that is used to schedule the backup of a selection of resources.
@@ -768,12 +779,13 @@ extension Backup {
         public let targetLogicallyAirGappedBackupVaultArn: String?
 
         @inlinable
-        public init(completionWindowMinutes: Int64? = nil, copyActions: [CopyAction]? = nil, enableContinuousBackup: Bool? = nil, indexActions: [IndexAction]? = nil, lifecycle: Lifecycle? = nil, recoveryPointTags: [String: String]? = nil, ruleId: String? = nil, ruleName: String, scanActions: [ScanAction]? = nil, scheduleExpression: String? = nil, scheduleExpressionTimezone: String? = nil, startWindowMinutes: Int64? = nil, targetBackupVaultName: String, targetLogicallyAirGappedBackupVaultArn: String? = nil) {
+        public init(completionWindowMinutes: Int64? = nil, copyActions: [CopyAction]? = nil, enableContinuousBackup: Bool? = nil, indexActions: [IndexAction]? = nil, lifecycle: Lifecycle? = nil, localBackupConfiguration: LocalBackupConfiguration? = nil, recoveryPointTags: [String: String]? = nil, ruleId: String? = nil, ruleName: String, scanActions: [ScanAction]? = nil, scheduleExpression: String? = nil, scheduleExpressionTimezone: String? = nil, startWindowMinutes: Int64? = nil, targetBackupVaultName: String, targetLogicallyAirGappedBackupVaultArn: String? = nil) {
             self.completionWindowMinutes = completionWindowMinutes
             self.copyActions = copyActions
             self.enableContinuousBackup = enableContinuousBackup
             self.indexActions = indexActions
             self.lifecycle = lifecycle
+            self.localBackupConfiguration = localBackupConfiguration
             self.recoveryPointTags = recoveryPointTags
             self.ruleId = ruleId
             self.ruleName = ruleName
@@ -791,6 +803,7 @@ extension Backup {
             case enableContinuousBackup = "EnableContinuousBackup"
             case indexActions = "IndexActions"
             case lifecycle = "Lifecycle"
+            case localBackupConfiguration = "LocalBackupConfiguration"
             case recoveryPointTags = "RecoveryPointTags"
             case ruleId = "RuleId"
             case ruleName = "RuleName"
@@ -814,6 +827,8 @@ extension Backup {
         public let indexActions: [IndexAction]?
         /// The lifecycle defines when a protected resource is transitioned to cold storage and when it expires. Backup will transition and expire backups automatically according to the lifecycle that you define.  Backups transitioned to cold storage must be stored in cold storage for a minimum of 90 days. Therefore, the “retention” setting must be 90 days greater than the “transition to cold after days” setting. The “transition to cold after days” setting cannot be changed after a backup has been transitioned to cold storage. Resource types that can transition to cold storage are listed in the Feature availability  by resource table. Backup ignores this expression for other resource types. This parameter has a maximum value of 100 years (36,500 days).
         public let lifecycle: Lifecycle?
+        /// Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting. If you don't specify this setting, local backups are copied to the target backup vault of the rule and are retained in the local backup vault for the number of days in the rule's Lifecycle. For snapshot backups, Backup also deletes a local backup earlier if a newer backup of the same resource exists in the local backup vault and the copy to the target backup vault has completed successfully.
+        public let localBackupConfiguration: LocalBackupConfiguration?
         /// The tags to assign to the resources.
         public let recoveryPointTags: [String: String]?
         /// A display name for a backup rule. Must contain 1 to 50 alphanumeric or '-_.' characters.
@@ -832,12 +847,13 @@ extension Backup {
         public let targetLogicallyAirGappedBackupVaultArn: String?
 
         @inlinable
-        public init(completionWindowMinutes: Int64? = nil, copyActions: [CopyAction]? = nil, enableContinuousBackup: Bool? = nil, indexActions: [IndexAction]? = nil, lifecycle: Lifecycle? = nil, recoveryPointTags: [String: String]? = nil, ruleName: String, scanActions: [ScanAction]? = nil, scheduleExpression: String? = nil, scheduleExpressionTimezone: String? = nil, startWindowMinutes: Int64? = nil, targetBackupVaultName: String, targetLogicallyAirGappedBackupVaultArn: String? = nil) {
+        public init(completionWindowMinutes: Int64? = nil, copyActions: [CopyAction]? = nil, enableContinuousBackup: Bool? = nil, indexActions: [IndexAction]? = nil, lifecycle: Lifecycle? = nil, localBackupConfiguration: LocalBackupConfiguration? = nil, recoveryPointTags: [String: String]? = nil, ruleName: String, scanActions: [ScanAction]? = nil, scheduleExpression: String? = nil, scheduleExpressionTimezone: String? = nil, startWindowMinutes: Int64? = nil, targetBackupVaultName: String, targetLogicallyAirGappedBackupVaultArn: String? = nil) {
             self.completionWindowMinutes = completionWindowMinutes
             self.copyActions = copyActions
             self.enableContinuousBackup = enableContinuousBackup
             self.indexActions = indexActions
             self.lifecycle = lifecycle
+            self.localBackupConfiguration = localBackupConfiguration
             self.recoveryPointTags = recoveryPointTags
             self.ruleName = ruleName
             self.scanActions = scanActions
@@ -862,6 +878,7 @@ extension Backup {
             case enableContinuousBackup = "EnableContinuousBackup"
             case indexActions = "IndexActions"
             case lifecycle = "Lifecycle"
+            case localBackupConfiguration = "LocalBackupConfiguration"
             case recoveryPointTags = "RecoveryPointTags"
             case ruleName = "RuleName"
             case scanActions = "ScanActions"
@@ -946,6 +963,8 @@ extension Backup {
     }
 
     public struct BackupVaultListMember: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.
+        public let applianceArn: String?
         /// An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault.
         public let backupVaultArn: String?
         /// The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.
@@ -974,7 +993,8 @@ extension Backup {
         public let vaultType: VaultType?
 
         @inlinable
-        public init(backupVaultArn: String? = nil, backupVaultName: String? = nil, creationDate: Date? = nil, creatorRequestId: String? = nil, encryptionKeyArn: String? = nil, encryptionKeyType: EncryptionKeyType? = nil, lockDate: Date? = nil, locked: Bool? = nil, maxRetentionDays: Int64? = nil, minRetentionDays: Int64? = nil, numberOfRecoveryPoints: Int64? = nil, vaultState: VaultState? = nil, vaultType: VaultType? = nil) {
+        public init(applianceArn: String? = nil, backupVaultArn: String? = nil, backupVaultName: String? = nil, creationDate: Date? = nil, creatorRequestId: String? = nil, encryptionKeyArn: String? = nil, encryptionKeyType: EncryptionKeyType? = nil, lockDate: Date? = nil, locked: Bool? = nil, maxRetentionDays: Int64? = nil, minRetentionDays: Int64? = nil, numberOfRecoveryPoints: Int64? = nil, vaultState: VaultState? = nil, vaultType: VaultType? = nil) {
+            self.applianceArn = applianceArn
             self.backupVaultArn = backupVaultArn
             self.backupVaultName = backupVaultName
             self.creationDate = creationDate
@@ -991,6 +1011,7 @@ extension Backup {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case applianceArn = "ApplianceArn"
             case backupVaultArn = "BackupVaultArn"
             case backupVaultName = "BackupVaultName"
             case creationDate = "CreationDate"
@@ -1725,6 +1746,71 @@ extension Backup {
             case recoveryPointSelection = "RecoveryPointSelection"
             case status = "Status"
             case title = "Title"
+        }
+    }
+
+    public struct CreateLocalBackupVaultInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the backup appliance to associate with the local backup vault. The appliance must be activated and exist in the same account and Region. You cannot create a local backup vault for an appliance that is pending activation or being deleted.
+        public let applianceArn: String
+        /// The name of the local backup vault. The local backup vault represents, in the Amazon Web Services Cloud, the backup storage on the backup appliance. Recovery points in a local backup vault are stored on the appliance, not in the Amazon Web Services Cloud. Backup vault names are unique to the account used to create them and the Amazon Web Services Region where they are created. They consist of letters, numbers, and hyphens.
+        public let backupVaultName: String
+        /// The tags to assign to the local backup vault.
+        public let backupVaultTags: [String: String]?
+        /// A unique string that identifies the request and allows failed requests to be retried without the risk of running the operation twice. This parameter is optional. If used, this parameter must contain 1 to 50 alphanumeric or '-_.' characters.
+        public let creatorRequestId: String?
+        /// The ARN of the customer managed KMS key that is used to encrypt backups in the local backup vault; for example, arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab. A local backup vault can't use an Amazon Web Services owned key. You can't change the key after the vault is created.
+        public let encryptionKeyArn: String
+
+        @inlinable
+        public init(applianceArn: String, backupVaultName: String, backupVaultTags: [String: String]? = nil, creatorRequestId: String? = CreateLocalBackupVaultInput.idempotencyToken(), encryptionKeyArn: String) {
+            self.applianceArn = applianceArn
+            self.backupVaultName = backupVaultName
+            self.backupVaultTags = backupVaultTags
+            self.creatorRequestId = creatorRequestId
+            self.encryptionKeyArn = encryptionKeyArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.applianceArn, forKey: .applianceArn)
+            request.encodePath(self.backupVaultName, key: "BackupVaultName")
+            try container.encodeIfPresent(self.backupVaultTags, forKey: .backupVaultTags)
+            try container.encodeIfPresent(self.creatorRequestId, forKey: .creatorRequestId)
+            try container.encode(self.encryptionKeyArn, forKey: .encryptionKeyArn)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.backupVaultName, name: "backupVaultName", parent: name, pattern: "^[a-zA-Z0-9\\-\\_]{2,50}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applianceArn = "ApplianceArn"
+            case backupVaultTags = "BackupVaultTags"
+            case creatorRequestId = "CreatorRequestId"
+            case encryptionKeyArn = "EncryptionKeyArn"
+        }
+    }
+
+    public struct CreateLocalBackupVaultOutput: AWSDecodableShape {
+        /// An Amazon Resource Name (ARN) that uniquely identifies the local backup vault; for example, arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault.
+        public let backupVaultArn: String?
+        /// The name of the local backup vault. Backup vault names are unique to the account used to create them and the Region where they are created.
+        public let backupVaultName: String?
+        /// The date and time when the local backup vault was created. This value is in Unix format, Coordinated Universal Time (UTC), and accurate to milliseconds. For example, the value 1516925490.087 represents Friday, January 26, 2018 12:11:30.087 AM.
+        public let creationDate: Date?
+
+        @inlinable
+        public init(backupVaultArn: String? = nil, backupVaultName: String? = nil, creationDate: Date? = nil) {
+            self.backupVaultArn = backupVaultArn
+            self.backupVaultName = backupVaultName
+            self.creationDate = creationDate
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case backupVaultArn = "BackupVaultArn"
+            case backupVaultName = "BackupVaultName"
+            case creationDate = "CreationDate"
         }
     }
 
@@ -2556,6 +2642,8 @@ extension Backup {
         public let isEncrypted: Bool?
         /// This returns the boolean value that a backup job is a parent (composite) job.
         public let isParent: Bool?
+        /// A code that gives more detail about the progress of a running backup job. For example, for log backups of resources that you register with a backup appliance, this code shows the log capture status of the job.
+        public let jobStatusCode: String?
         /// The job count for the specified  message category. Example strings may include AccessDenied, SUCCESS, AGGREGATE_ALL, and INVALIDPARAMETERS. View Monitoring for a list of accepted MessageCategory strings.
         public let messageCategory: String?
         /// This returns the number of child (nested) backup jobs.
@@ -2581,11 +2669,11 @@ extension Backup {
         public let statusMessage: String?
         /// The lock state of the backup vault. For logically air-gapped vaults, this indicates whether the vault is locked in compliance mode. Valid values include LOCKED and UNLOCKED.
         public let vaultLockState: String?
-        /// The type of backup vault where the recovery point is stored. Valid values are BACKUP_VAULT for standard backup vaults and LOGICALLY_AIR_GAPPED_BACKUP_VAULT for logically air-gapped vaults.
+        /// The type of backup vault where the recovery point is stored. Valid values are BACKUP_VAULT for standard backup vaults, LOGICALLY_AIR_GAPPED_BACKUP_VAULT for logically air-gapped vaults, and LOCAL_BACKUP_VAULT for local backup vaults on a backup appliance.
         public let vaultType: String?
 
         @inlinable
-        public init(accountId: String? = nil, backupJobId: String? = nil, backupOptions: [String: String]? = nil, backupSizeInBytes: Int64? = nil, backupType: String? = nil, backupVaultArn: String? = nil, backupVaultName: String? = nil, bytesTransferred: Int64? = nil, childJobsInState: [BackupJobState: Int64]? = nil, completionDate: Date? = nil, createdBy: RecoveryPointCreator? = nil, creationDate: Date? = nil, encryptionKeyArn: String? = nil, expectedCompletionDate: Date? = nil, iamRoleArn: String? = nil, initiationDate: Date? = nil, isEncrypted: Bool? = nil, isParent: Bool? = nil, messageCategory: String? = nil, numberOfChildJobs: Int64? = nil, parentJobId: String? = nil, percentDone: String? = nil, recoveryPointArn: String? = nil, recoveryPointLifecycle: Lifecycle? = nil, resourceArn: String? = nil, resourceName: String? = nil, resourceType: String? = nil, startBy: Date? = nil, state: BackupJobState? = nil, statusMessage: String? = nil, vaultLockState: String? = nil, vaultType: String? = nil) {
+        public init(accountId: String? = nil, backupJobId: String? = nil, backupOptions: [String: String]? = nil, backupSizeInBytes: Int64? = nil, backupType: String? = nil, backupVaultArn: String? = nil, backupVaultName: String? = nil, bytesTransferred: Int64? = nil, childJobsInState: [BackupJobState: Int64]? = nil, completionDate: Date? = nil, createdBy: RecoveryPointCreator? = nil, creationDate: Date? = nil, encryptionKeyArn: String? = nil, expectedCompletionDate: Date? = nil, iamRoleArn: String? = nil, initiationDate: Date? = nil, isEncrypted: Bool? = nil, isParent: Bool? = nil, jobStatusCode: String? = nil, messageCategory: String? = nil, numberOfChildJobs: Int64? = nil, parentJobId: String? = nil, percentDone: String? = nil, recoveryPointArn: String? = nil, recoveryPointLifecycle: Lifecycle? = nil, resourceArn: String? = nil, resourceName: String? = nil, resourceType: String? = nil, startBy: Date? = nil, state: BackupJobState? = nil, statusMessage: String? = nil, vaultLockState: String? = nil, vaultType: String? = nil) {
             self.accountId = accountId
             self.backupJobId = backupJobId
             self.backupOptions = backupOptions
@@ -2604,6 +2692,7 @@ extension Backup {
             self.initiationDate = initiationDate
             self.isEncrypted = isEncrypted
             self.isParent = isParent
+            self.jobStatusCode = jobStatusCode
             self.messageCategory = messageCategory
             self.numberOfChildJobs = numberOfChildJobs
             self.parentJobId = parentJobId
@@ -2639,6 +2728,7 @@ extension Backup {
             case initiationDate = "InitiationDate"
             case isEncrypted = "IsEncrypted"
             case isParent = "IsParent"
+            case jobStatusCode = "JobStatusCode"
             case messageCategory = "MessageCategory"
             case numberOfChildJobs = "NumberOfChildJobs"
             case parentJobId = "ParentJobId"
@@ -2679,6 +2769,8 @@ extension Backup {
     }
 
     public struct DescribeBackupVaultOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.
+        public let applianceArn: String?
         /// An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault.
         public let backupVaultArn: String?
         /// The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Region where they are created.
@@ -2715,7 +2807,8 @@ extension Backup {
         public let vaultType: VaultType?
 
         @inlinable
-        public init(backupVaultArn: String? = nil, backupVaultName: String? = nil, creationDate: Date? = nil, creatorRequestId: String? = nil, encryptionKeyArn: String? = nil, encryptionKeyType: EncryptionKeyType? = nil, latestMpaApprovalTeamUpdate: LatestMpaApprovalTeamUpdate? = nil, lockDate: Date? = nil, locked: Bool? = nil, maxRetentionDays: Int64? = nil, minRetentionDays: Int64? = nil, mpaApprovalTeamArn: String? = nil, mpaSessionArn: String? = nil, numberOfRecoveryPoints: Int64? = nil, sourceBackupVaultArn: String? = nil, vaultState: VaultState? = nil, vaultType: VaultType? = nil) {
+        public init(applianceArn: String? = nil, backupVaultArn: String? = nil, backupVaultName: String? = nil, creationDate: Date? = nil, creatorRequestId: String? = nil, encryptionKeyArn: String? = nil, encryptionKeyType: EncryptionKeyType? = nil, latestMpaApprovalTeamUpdate: LatestMpaApprovalTeamUpdate? = nil, lockDate: Date? = nil, locked: Bool? = nil, maxRetentionDays: Int64? = nil, minRetentionDays: Int64? = nil, mpaApprovalTeamArn: String? = nil, mpaSessionArn: String? = nil, numberOfRecoveryPoints: Int64? = nil, sourceBackupVaultArn: String? = nil, vaultState: VaultState? = nil, vaultType: VaultType? = nil) {
+            self.applianceArn = applianceArn
             self.backupVaultArn = backupVaultArn
             self.backupVaultName = backupVaultName
             self.creationDate = creationDate
@@ -2736,6 +2829,7 @@ extension Backup {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case applianceArn = "ApplianceArn"
             case backupVaultArn = "BackupVaultArn"
             case backupVaultName = "BackupVaultName"
             case creationDate = "CreationDate"
@@ -3104,17 +3198,21 @@ extension Backup {
     public struct DescribeRegionSettingsOutput: AWSDecodableShape {
         /// Returns whether Backup fully manages the backups for a resource type. For the benefits of full Backup management, see Full Backup  management. For a list of resource types and whether each supports full Backup management,  see the Feature availability by resource table. If "DynamoDB":false, you can enable full Backup management for DynamoDB backup by enabling  Backup's advanced DynamoDB backup features.
         public let resourceTypeManagementPreference: [String: Bool]?
+        /// Specifies whether you have opted in to incremental backups for each resource type in the Region. When you opt in, each backup captures only the changes made since your previous backup. Incremental backup opt-in is currently available for Amazon DynamoDB. Consider opting in if your resources are large and change infrequently, because incremental backups can reduce your backup storage and backup time. To opt in, use the UpdateRegionSettings API. For a list of the Backup features that each resource type supports, see Feature availability by resource.
+        public let resourceTypeOptInIncremental: [String: Bool]?
         /// The services along with the opt-in preferences in the Region.
         public let resourceTypeOptInPreference: [String: Bool]?
 
         @inlinable
-        public init(resourceTypeManagementPreference: [String: Bool]? = nil, resourceTypeOptInPreference: [String: Bool]? = nil) {
+        public init(resourceTypeManagementPreference: [String: Bool]? = nil, resourceTypeOptInIncremental: [String: Bool]? = nil, resourceTypeOptInPreference: [String: Bool]? = nil) {
             self.resourceTypeManagementPreference = resourceTypeManagementPreference
+            self.resourceTypeOptInIncremental = resourceTypeOptInIncremental
             self.resourceTypeOptInPreference = resourceTypeOptInPreference
         }
 
         private enum CodingKeys: String, CodingKey {
             case resourceTypeManagementPreference = "ResourceTypeManagementPreference"
+            case resourceTypeOptInIncremental = "ResourceTypeOptInIncremental"
             case resourceTypeOptInPreference = "ResourceTypeOptInPreference"
         }
     }
@@ -3862,14 +3960,17 @@ extension Backup {
         public let backupVaultEvents: [BackupVaultEvent]?
         /// The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Region where they are created.
         public let backupVaultName: String?
+        /// The configuration that Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.
+        public let reportsInS3: ReportsInS3Configuration?
         /// An ARN that uniquely identifies an Amazon Simple Notification Service (Amazon SNS) topic; for example, arn:aws:sns:us-west-2:111122223333:MyTopic.
         public let snsTopicArn: String?
 
         @inlinable
-        public init(backupVaultArn: String? = nil, backupVaultEvents: [BackupVaultEvent]? = nil, backupVaultName: String? = nil, snsTopicArn: String? = nil) {
+        public init(backupVaultArn: String? = nil, backupVaultEvents: [BackupVaultEvent]? = nil, backupVaultName: String? = nil, reportsInS3: ReportsInS3Configuration? = nil, snsTopicArn: String? = nil) {
             self.backupVaultArn = backupVaultArn
             self.backupVaultEvents = backupVaultEvents
             self.backupVaultName = backupVaultName
+            self.reportsInS3 = reportsInS3
             self.snsTopicArn = snsTopicArn
         }
 
@@ -3877,6 +3978,7 @@ extension Backup {
             case backupVaultArn = "BackupVaultArn"
             case backupVaultEvents = "BackupVaultEvents"
             case backupVaultName = "BackupVaultName"
+            case reportsInS3 = "ReportsInS3"
             case snsTopicArn = "SNSTopicArn"
         }
     }
@@ -4583,7 +4685,7 @@ extension Backup {
     public struct Lifecycle: AWSEncodableShape & AWSDecodableShape {
         /// The number of days after creation that a recovery point is deleted. This value must be at least 90 days after the number of days specified in MoveToColdStorageAfterDays.
         public let deleteAfterDays: Int64?
-        /// The event after which a recovery point is deleted. A recovery point with both DeleteAfterDays and DeleteAfterEvent will delete after whichever condition is satisfied first. Not valid as an input.
+        /// The event after which a recovery point is deleted. A recovery point with both DeleteAfterDays and DeleteAfterEvent will delete after whichever condition is satisfied first. Not valid as an input. Valid values: DELETE_AFTER_COPY | DELETE_AFTER_NEXT_BACKUP.
         public let deleteAfterEvent: LifecycleDeleteAfterEvent?
         /// The number of days after creation that a recovery point is moved to cold storage.
         public let moveToColdStorageAfterDays: Int64?
@@ -6557,6 +6659,28 @@ extension Backup {
         }
     }
 
+    public struct LocalBackupConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// If the value is true, Backup stores backups only in the local backup vault of the appliance and doesn't copy them to the target backup vault of the backup rule. The default is false.
+        public let backupToLocalVaultOnly: Bool?
+        /// The number of days after creation that a backup in the local backup vault is deleted. This retention period applies only to the local backup, not to its copies in other backup vaults.
+        public let deleteAfterDays: Int64
+        /// If the value is true, Backup deletes a backup in the local backup vault only when both of the following are true: a newer backup of the same resource exists in the same local backup vault, and the scheduled copy of the backup to the target backup vault has completed successfully. If BackupToLocalVaultOnly is true, there is no copy, so only the first condition applies. The backup is also deleted when the DeleteAfterDays retention period ends, whichever happens first. This setting applies only to snapshot backups. Log backups follow the DeleteAfterDays retention period.
+        public let deleteAfterNextBackup: Bool?
+
+        @inlinable
+        public init(backupToLocalVaultOnly: Bool? = nil, deleteAfterDays: Int64, deleteAfterNextBackup: Bool? = nil) {
+            self.backupToLocalVaultOnly = backupToLocalVaultOnly
+            self.deleteAfterDays = deleteAfterDays
+            self.deleteAfterNextBackup = deleteAfterNextBackup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case backupToLocalVaultOnly = "BackupToLocalVaultOnly"
+            case deleteAfterDays = "DeleteAfterDays"
+            case deleteAfterNextBackup = "DeleteAfterNextBackup"
+        }
+    }
+
     public struct MissingParameterValueException: AWSErrorShape {
         public let code: String?
         public let context: String?
@@ -6702,13 +6826,16 @@ extension Backup {
         public let backupVaultEvents: [BackupVaultEvent]
         /// The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.
         public let backupVaultName: String
+        /// The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job. This parameter is supported only for local backup vaults.
+        public let reportsInS3: ReportsInS3Configuration?
         /// The Amazon Resource Name (ARN) that specifies the topic for a backup vault’s events; for example, arn:aws:sns:us-west-2:111122223333:MyVaultTopic.
         public let snsTopicArn: String
 
         @inlinable
-        public init(backupVaultEvents: [BackupVaultEvent], backupVaultName: String, snsTopicArn: String) {
+        public init(backupVaultEvents: [BackupVaultEvent], backupVaultName: String, reportsInS3: ReportsInS3Configuration? = nil, snsTopicArn: String) {
             self.backupVaultEvents = backupVaultEvents
             self.backupVaultName = backupVaultName
+            self.reportsInS3 = reportsInS3
             self.snsTopicArn = snsTopicArn
         }
 
@@ -6717,15 +6844,18 @@ extension Backup {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.backupVaultEvents, forKey: .backupVaultEvents)
             request.encodePath(self.backupVaultName, key: "BackupVaultName")
+            try container.encodeIfPresent(self.reportsInS3, forKey: .reportsInS3)
             try container.encode(self.snsTopicArn, forKey: .snsTopicArn)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.backupVaultName, name: "backupVaultName", parent: name, pattern: "^[a-zA-Z0-9\\-\\_]{2,50}$")
+            try self.reportsInS3?.validate(name: "\(name).reportsInS3")
         }
 
         private enum CodingKeys: String, CodingKey {
             case backupVaultEvents = "BackupVaultEvents"
+            case reportsInS3 = "ReportsInS3"
             case snsTopicArn = "SNSTopicArn"
         }
     }
@@ -7199,6 +7329,43 @@ extension Backup {
             case organizationUnits = "OrganizationUnits"
             case regions = "Regions"
             case reportTemplate = "ReportTemplate"
+        }
+    }
+
+    public struct ReportsInS3Configuration: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the Amazon S3 bucket that receives the reports. The name must be between 3 and 63 characters and can contain only lowercase letters, numbers, periods (.), and hyphens (-).
+        public let bucketName: String
+        /// The 12-digit account ID of the owner of the Amazon S3 bucket. The account must be your own account or an account in the same organization in Amazon Web Services Organizations. If the bucket is owned by a different account, Backup doesn't deliver the report.
+        public let expectedBucketOwner: String
+        /// The prefix that Backup adds to the object key of each report. If not specified, there is no prefix. The prefix can be up to 200 characters and can contain letters, numbers, and the characters ! - _ . * ' ( ) /.
+        public let keyPrefix: String?
+        /// The resource types to deliver file-level error reports for. Specify at least one resource type, and specify each resource type only once. Each resource type must support file-level error reports. To get the resource types available in your account, use the GetSupportedResourceTypes API.
+        public let resourceTypes: [String]
+
+        @inlinable
+        public init(bucketName: String, expectedBucketOwner: String, keyPrefix: String? = nil, resourceTypes: [String]) {
+            self.bucketName = bucketName
+            self.expectedBucketOwner = expectedBucketOwner
+            self.keyPrefix = keyPrefix
+            self.resourceTypes = resourceTypes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bucketName, name: "bucketName", parent: name, max: 63)
+            try self.validate(self.bucketName, name: "bucketName", parent: name, min: 3)
+            try self.validate(self.bucketName, name: "bucketName", parent: name, pattern: "^[a-z0-9]+([.\\-][a-z0-9]+)*$")
+            try self.validate(self.expectedBucketOwner, name: "expectedBucketOwner", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.keyPrefix, name: "keyPrefix", parent: name, max: 200)
+            try self.resourceTypes.forEach {
+                try validate($0, name: "resourceTypes[]", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]{1,50}$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucketName = "BucketName"
+            case expectedBucketOwner = "ExpectedBucketOwner"
+            case keyPrefix = "KeyPrefix"
+            case resourceTypes = "ResourceTypes"
         }
     }
 
@@ -8859,18 +9026,24 @@ extension Backup {
     public struct UpdateRegionSettingsInput: AWSEncodableShape {
         /// Enables or disables full Backup management of backups for a resource type. To enable full Backup management for DynamoDB along with  Backup's advanced DynamoDB backup features, follow the procedure to  enable advanced DynamoDB backup programmatically.
         public let resourceTypeManagementPreference: [String: Bool]?
+        /// Specifies whether you opt in to incremental backups for each resource type in the Region. Opt in when you want to reduce backup storage and backup time for large resources that change infrequently. Incremental backup opt-in is currently available for Amazon DynamoDB. To view your current incremental backup settings, use the DescribeRegionSettings API. For the resource types that each Backup feature supports, see the Feature availability by resource table.
+        public let resourceTypeOptInIncremental: [String: Bool]?
         /// Updates the list of services along with the opt-in preferences for the Region. If resource assignments are only based on tags, then service opt-in settings are applied.  If a resource type is explicitly assigned to a backup plan, such as Amazon S3,  Amazon EC2, or Amazon RDS, it will be included in the  backup even if the opt-in is not enabled for that particular service.  If both a resource type and tags are specified in a resource assignment,  the resource type specified in the backup plan takes priority over the  tag condition. Service opt-in settings are disregarded in this situation.
         public let resourceTypeOptInPreference: [String: Bool]?
 
         @inlinable
-        public init(resourceTypeManagementPreference: [String: Bool]? = nil, resourceTypeOptInPreference: [String: Bool]? = nil) {
+        public init(resourceTypeManagementPreference: [String: Bool]? = nil, resourceTypeOptInIncremental: [String: Bool]? = nil, resourceTypeOptInPreference: [String: Bool]? = nil) {
             self.resourceTypeManagementPreference = resourceTypeManagementPreference
+            self.resourceTypeOptInIncremental = resourceTypeOptInIncremental
             self.resourceTypeOptInPreference = resourceTypeOptInPreference
         }
 
         public func validate(name: String) throws {
             try self.resourceTypeManagementPreference?.forEach {
                 try validate($0.key, name: "resourceTypeManagementPreference.key", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]{1,50}$")
+            }
+            try self.resourceTypeOptInIncremental?.forEach {
+                try validate($0.key, name: "resourceTypeOptInIncremental.key", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]{1,50}$")
             }
             try self.resourceTypeOptInPreference?.forEach {
                 try validate($0.key, name: "resourceTypeOptInPreference.key", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]{1,50}$")
@@ -8879,6 +9052,7 @@ extension Backup {
 
         private enum CodingKeys: String, CodingKey {
             case resourceTypeManagementPreference = "ResourceTypeManagementPreference"
+            case resourceTypeOptInIncremental = "ResourceTypeOptInIncremental"
             case resourceTypeOptInPreference = "ResourceTypeOptInPreference"
         }
     }

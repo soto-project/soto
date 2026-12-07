@@ -25,6 +25,14 @@ import Foundation
 extension S3Vectors {
     // MARK: Enums
 
+    public enum AnalyzerStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The analyzer is built and serving queries.
+        case active = "ACTIVE"
+        /// The analyzer is being backfilled and isn't yet serving queries.
+        case building = "BUILDING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DataType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case float32 = "float32"
         public var description: String { return self.rawValue }
@@ -36,6 +44,26 @@ extension S3Vectors {
         public var description: String { return self.rawValue }
     }
 
+    public enum IndexMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case classic = "CLASSIC"
+        case enhanced = "ENHANCED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum LanguageCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case de = "de"
+        case en = "en"
+        case es = "es"
+        case fr = "fr"
+        case it = "it"
+        case ja = "ja"
+        case ko = "ko"
+        case nl = "nl"
+        case pt = "pt"
+        case zh = "zh"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SseType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case aes256 = "AES256"
         case awsKms = "aws:kms"
@@ -43,6 +71,24 @@ extension S3Vectors {
     }
 
     // MARK: Shapes
+
+    public struct Bm25Score: AWSDecodableShape {
+        /// The searchable metadata key that the score applies to.
+        public let metadataKey: String
+        /// The BM25 relevance score.
+        public let score: Float
+
+        @inlinable
+        public init(metadataKey: String, score: Float) {
+            self.metadataKey = metadataKey
+            self.score = score
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metadataKey = "metadataKey"
+            case score = "score"
+        }
+    }
 
     public struct CreateIndexInput: AWSEncodableShape {
         /// The data type of the vectors to be inserted into the vector index.
@@ -547,6 +593,8 @@ extension S3Vectors {
         public let encryptionConfiguration: EncryptionConfiguration?
         /// The Amazon Resource Name (ARN) of the vector index.
         public let indexArn: String
+        /// The mode that determines how the vector index processes queries. Valid values:    CLASSIC - Applies metadata filters during the vector search.    ENHANCED - Applies metadata filters before the vector search.
+        public let indexMode: IndexMode?
         /// The name of the vector index.
         public let indexName: String
         /// The metadata configuration for the vector index.
@@ -555,13 +603,14 @@ extension S3Vectors {
         public let vectorBucketName: String
 
         @inlinable
-        public init(creationTime: Date, dataType: DataType, dimension: Int, distanceMetric: DistanceMetric, encryptionConfiguration: EncryptionConfiguration? = nil, indexArn: String, indexName: String, metadataConfiguration: MetadataConfiguration? = nil, vectorBucketName: String) {
+        public init(creationTime: Date, dataType: DataType, dimension: Int, distanceMetric: DistanceMetric, encryptionConfiguration: EncryptionConfiguration? = nil, indexArn: String, indexMode: IndexMode? = nil, indexName: String, metadataConfiguration: MetadataConfiguration? = nil, vectorBucketName: String) {
             self.creationTime = creationTime
             self.dataType = dataType
             self.dimension = dimension
             self.distanceMetric = distanceMetric
             self.encryptionConfiguration = encryptionConfiguration
             self.indexArn = indexArn
+            self.indexMode = indexMode
             self.indexName = indexName
             self.metadataConfiguration = metadataConfiguration
             self.vectorBucketName = vectorBucketName
@@ -574,6 +623,7 @@ extension S3Vectors {
             case distanceMetric = "distanceMetric"
             case encryptionConfiguration = "encryptionConfiguration"
             case indexArn = "indexArn"
+            case indexMode = "indexMode"
             case indexName = "indexName"
             case metadataConfiguration = "metadataConfiguration"
             case vectorBucketName = "vectorBucketName"
@@ -854,25 +904,73 @@ extension S3Vectors {
     }
 
     public struct MetadataConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// Non-filterable metadata keys allow you to enrich vectors with additional context during storage and retrieval. Unlike default metadata keys, these keys can’t be used as query filters. Non-filterable metadata keys can be retrieved but can’t be searched, queried, or filtered. You can access non-filterable metadata keys of your vectors after finding the vectors. For more information about non-filterable metadata keys, see Vectors and Limitations and restrictions in the Amazon S3 User Guide.
-        public let nonFilterableMetadataKeys: [String]
+        /// Non-filterable metadata keys allow you to enrich vectors with additional context during storage and retrieval. You can't use these keys in metadata filters. You can still make a non-filterable key full-text searchable by configuring it separately in textSearchConfigurations. You can retrieve non-filterable metadata keys after finding the vectors. For more information about non-filterable metadata keys, see Vectors and Limitations and restrictions in the Amazon S3 User Guide.
+        public let nonFilterableMetadataKeys: [String]?
+        /// Full-text search configurations for searchable metadata keys.
+        public let textSearchConfigurations: [TextSearchConfiguration]?
 
         @inlinable
-        public init(nonFilterableMetadataKeys: [String]) {
+        public init(nonFilterableMetadataKeys: [String]? = nil, textSearchConfigurations: [TextSearchConfiguration]? = nil) {
             self.nonFilterableMetadataKeys = nonFilterableMetadataKeys
+            self.textSearchConfigurations = textSearchConfigurations
         }
 
         public func validate(name: String) throws {
-            try self.nonFilterableMetadataKeys.forEach {
+            try self.nonFilterableMetadataKeys?.forEach {
                 try validate($0, name: "nonFilterableMetadataKeys[]", parent: name, max: 63)
                 try validate($0, name: "nonFilterableMetadataKeys[]", parent: name, min: 1)
             }
             try self.validate(self.nonFilterableMetadataKeys, name: "nonFilterableMetadataKeys", parent: name, max: 10)
-            try self.validate(self.nonFilterableMetadataKeys, name: "nonFilterableMetadataKeys", parent: name, min: 1)
+            try self.textSearchConfigurations?.forEach {
+                try $0.validate(name: "\(name).textSearchConfigurations[]")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
             case nonFilterableMetadataKeys = "nonFilterableMetadataKeys"
+            case textSearchConfigurations = "textSearchConfigurations"
+        }
+    }
+
+    public struct MetadataConfigurationAdd: AWSEncodableShape {
+        /// Text search configurations to add. Amazon S3 Vectors begins building the corresponding full-text indexes after the update is accepted.
+        public let textSearchConfigurations: [TextSearchConfiguration]?
+
+        @inlinable
+        public init(textSearchConfigurations: [TextSearchConfiguration]? = nil) {
+            self.textSearchConfigurations = textSearchConfigurations
+        }
+
+        public func validate(name: String) throws {
+            try self.textSearchConfigurations?.forEach {
+                try $0.validate(name: "\(name).textSearchConfigurations[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case textSearchConfigurations = "textSearchConfigurations"
+        }
+    }
+
+    public struct MetadataConfigurationDelete: AWSEncodableShape {
+        /// Searchable metadata keys whose text search configurations to delete.
+        public let textSearchConfigurations: [TextSearchConfigurationKey]?
+
+        @inlinable
+        public init(textSearchConfigurations: [TextSearchConfigurationKey]? = nil) {
+            self.textSearchConfigurations = textSearchConfigurations
+        }
+
+        public func validate(name: String) throws {
+            try self.textSearchConfigurations?.forEach {
+                try $0.validate(name: "\(name).textSearchConfigurations[]")
+            }
+            try self.validate(self.textSearchConfigurations, name: "textSearchConfigurations", parent: name, max: 10)
+            try self.validate(self.textSearchConfigurations, name: "textSearchConfigurations", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case textSearchConfigurations = "textSearchConfigurations"
         }
     }
 
@@ -901,6 +999,38 @@ extension S3Vectors {
             case key = "key"
             case metadata = "metadata"
         }
+    }
+
+    public struct PutVectorBucketDefaultIndexModeInput: AWSEncodableShape {
+        /// The default mode to assign to new vector indexes in the vector bucket. This change doesn't affect existing vector indexes.
+        public let defaultIndexMode: IndexMode
+        /// The Amazon Resource Name (ARN) of the vector bucket to update.
+        public let vectorBucketArn: String?
+        /// The name of the vector bucket to update.
+        public let vectorBucketName: String?
+
+        @inlinable
+        public init(defaultIndexMode: IndexMode, vectorBucketArn: String? = nil, vectorBucketName: String? = nil) {
+            self.defaultIndexMode = defaultIndexMode
+            self.vectorBucketArn = vectorBucketArn
+            self.vectorBucketName = vectorBucketName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.vectorBucketArn, name: "vectorBucketArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]$")
+            try self.validate(self.vectorBucketName, name: "vectorBucketName", parent: name, max: 63)
+            try self.validate(self.vectorBucketName, name: "vectorBucketName", parent: name, min: 3)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case defaultIndexMode = "defaultIndexMode"
+            case vectorBucketArn = "vectorBucketArn"
+            case vectorBucketName = "vectorBucketName"
+        }
+    }
+
+    public struct PutVectorBucketDefaultIndexModeOutput: AWSDecodableShape {
+        public init() {}
     }
 
     public struct PutVectorBucketPolicyInput: AWSEncodableShape {
@@ -981,22 +1111,73 @@ extension S3Vectors {
     public struct QueryOutputVector: AWSDecodableShape {
         /// The measure of similarity between the vector in the response and the query vector.
         public let distance: Float?
-        /// The key of the vector in the approximate nearest neighbor search.
+        /// The key of the matching vector.
         public let key: String
         /// The metadata associated with the vector, if requested.
         public let metadata: AWSDocument?
+        /// The relevance scores for a full-text-only or hybrid result, when requested through returnScores.
+        public let scores: QueryScores?
 
         @inlinable
-        public init(distance: Float? = nil, key: String, metadata: AWSDocument? = nil) {
+        public init(distance: Float? = nil, key: String, metadata: AWSDocument? = nil, scores: QueryScores? = nil) {
             self.distance = distance
             self.key = key
             self.metadata = metadata
+            self.scores = scores
         }
 
         private enum CodingKeys: String, CodingKey {
             case distance = "distance"
             case key = "key"
             case metadata = "metadata"
+            case scores = "scores"
+        }
+    }
+
+    public struct QueryScores: AWSDecodableShape {
+        /// The BM25 scores for the searchable metadata keys that the result matched.
+        public let bm25Scores: [Bm25Score]?
+        /// The Reciprocal Rank Fusion (RRF) score that combines the vector and full-text rankings. This field is returned only for hybrid requests.
+        public let fused: Float?
+        /// The distance from the query vector. This field is returned when a hybrid result matches the vector search.
+        public let vectorDistance: Float?
+
+        @inlinable
+        public init(bm25Scores: [Bm25Score]? = nil, fused: Float? = nil, vectorDistance: Float? = nil) {
+            self.bm25Scores = bm25Scores
+            self.fused = fused
+            self.vectorDistance = vectorDistance
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bm25Scores = "bm25Scores"
+            case fused = "fused"
+            case vectorDistance = "vectorDistance"
+        }
+    }
+
+    public struct QueryText: AWSEncodableShape {
+        /// The searchable metadata key to query.
+        public let metadataKey: String
+        /// The full-text query string.
+        public let text: String
+
+        @inlinable
+        public init(metadataKey: String, text: String) {
+            self.metadataKey = metadataKey
+            self.text = text
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.metadataKey, name: "metadataKey", parent: name, max: 63)
+            try self.validate(self.metadataKey, name: "metadataKey", parent: name, min: 1)
+            try self.validate(self.text, name: "text", parent: name, max: 1024)
+            try self.validate(self.text, name: "text", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metadataKey = "metadataKey"
+            case text = "text"
         }
     }
 
@@ -1009,26 +1190,35 @@ extension S3Vectors {
         public let indexName: String?
         /// Pagination token from a previous request. The value of this field is empty for an initial request.
         public let nextToken: String?
-        /// The query vector. Ensure that the query vector has the same dimension as the dimension of the vector index that's being queried. For example, if your vector index contains vectors with 384 dimensions, your query vector must also have 384 dimensions.
-        public let queryVector: VectorData
+        /// The mode to use to process the query. If you don't specify a query mode, the operation uses the mode that's currently configured for the vector index. Valid values:    CLASSIC - Applies metadata filters during the vector search. You can't specify CLASSIC for an ENHANCED index.    ENHANCED - Applies metadata filters before the vector search.
+        public let queryMode: IndexMode?
+        /// Full-text queries for searchable metadata keys. Omit queryVector to run a full-text-only search, or provide both fields to run a hybrid search. Each entry must target a distinct searchable metadata key.
+        public let queryTexts: [QueryText]?
+        /// The query vector for vector similarity search. The query vector must have the same dimension as the vector index. For example, if the vector index has 384 dimensions, the query vector must also have 384 dimensions. You can omit this parameter when you supply queryTexts to perform a full-text-only search. A request must include queryVector, queryTexts, or both.
+        public let queryVector: VectorData?
         /// Indicates whether to include the computed distance in the response. The default value is false.
         public let returnDistance: Bool?
         /// Indicates whether to include metadata in the response. The default value is false.
         public let returnMetadata: Bool?
+        /// Indicates whether to include relevance scores in the response. Full-text-only results can include BM25 scores. Hybrid results can also include a Reciprocal Rank Fusion (RRF) score and vector distance. This setting doesn't add scores to vector-only requests. The default value is false.
+        public let returnScores: Bool?
         /// The number of results to return for each query.
         public let topK: Int
         /// The name of the vector bucket that contains the vector index.
         public let vectorBucketName: String?
 
         @inlinable
-        public init(filter: AWSDocument? = nil, indexArn: String? = nil, indexName: String? = nil, nextToken: String? = nil, queryVector: VectorData, returnDistance: Bool? = nil, returnMetadata: Bool? = nil, topK: Int, vectorBucketName: String? = nil) {
+        public init(filter: AWSDocument? = nil, indexArn: String? = nil, indexName: String? = nil, nextToken: String? = nil, queryMode: IndexMode? = nil, queryTexts: [QueryText]? = nil, queryVector: VectorData? = nil, returnDistance: Bool? = nil, returnMetadata: Bool? = nil, returnScores: Bool? = nil, topK: Int, vectorBucketName: String? = nil) {
             self.filter = filter
             self.indexArn = indexArn
             self.indexName = indexName
             self.nextToken = nextToken
+            self.queryMode = queryMode
+            self.queryTexts = queryTexts
             self.queryVector = queryVector
             self.returnDistance = returnDistance
             self.returnMetadata = returnMetadata
+            self.returnScores = returnScores
             self.topK = topK
             self.vectorBucketName = vectorBucketName
         }
@@ -1039,6 +1229,11 @@ extension S3Vectors {
             try self.validate(self.indexName, name: "indexName", parent: name, min: 3)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 4096)
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.queryTexts?.forEach {
+                try $0.validate(name: "\(name).queryTexts[]")
+            }
+            try self.validate(self.queryTexts, name: "queryTexts", parent: name, max: 10)
+            try self.validate(self.queryTexts, name: "queryTexts", parent: name, min: 1)
             try self.validate(self.topK, name: "topK", parent: name, min: 1)
             try self.validate(self.vectorBucketName, name: "vectorBucketName", parent: name, max: 63)
             try self.validate(self.vectorBucketName, name: "vectorBucketName", parent: name, min: 3)
@@ -1049,9 +1244,12 @@ extension S3Vectors {
             case indexArn = "indexArn"
             case indexName = "indexName"
             case nextToken = "nextToken"
+            case queryMode = "queryMode"
+            case queryTexts = "queryTexts"
             case queryVector = "queryVector"
             case returnDistance = "returnDistance"
             case returnMetadata = "returnMetadata"
+            case returnScores = "returnScores"
             case topK = "topK"
             case vectorBucketName = "vectorBucketName"
         }
@@ -1062,7 +1260,7 @@ extension S3Vectors {
         public let distanceMetric: DistanceMetric?
         /// Pagination token to be used in the subsequent page request. The field is empty if no further pagination is required.
         public let nextToken: String?
-        /// The vectors in the approximate nearest neighbor search.
+        /// The matching vector results in ranked order. Results are ranked by vector distance for a vector-only search, by BM25 relevance for a full-text-only search, and by RRF score for a hybrid search.
         public let vectors: [QueryOutputVector]
 
         @inlinable
@@ -1118,6 +1316,52 @@ extension S3Vectors {
         public init() {}
     }
 
+    public struct TextSearchConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The language that the text search analyzer uses. Valid values are en (English), fr (French), es (Spanish), pt (Portuguese), it (Italian), de (German), nl (Dutch), zh (Chinese), ja (Japanese), and ko (Korean). If you don't specify a language, Amazon S3 Vectors uses the default standard analyzer.
+        public let language: LanguageCode?
+        /// The metadata key to make full-text searchable.
+        public let metadataKey: String
+        /// The backfill status of the text search configuration. Valid values are ACTIVE, which indicates that the analyzer is built and serving queries, and BUILDING, which indicates that the analyzer is being backfilled and isn't yet serving queries. This field is returned by GetIndex.
+        public let status: AnalyzerStatus?
+
+        @inlinable
+        public init(language: LanguageCode? = nil, metadataKey: String, status: AnalyzerStatus? = nil) {
+            self.language = language
+            self.metadataKey = metadataKey
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.metadataKey, name: "metadataKey", parent: name, max: 63)
+            try self.validate(self.metadataKey, name: "metadataKey", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case language = "language"
+            case metadataKey = "metadataKey"
+            case status = "status"
+        }
+    }
+
+    public struct TextSearchConfigurationKey: AWSEncodableShape {
+        /// The searchable metadata key whose text search configuration to delete.
+        public let metadataKey: String
+
+        @inlinable
+        public init(metadataKey: String) {
+            self.metadataKey = metadataKey
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.metadataKey, name: "metadataKey", parent: name, max: 63)
+            try self.validate(self.metadataKey, name: "metadataKey", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metadataKey = "metadataKey"
+        }
+    }
+
     public struct UntagResourceInput: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the Amazon S3 Vectors resource that you're removing tags from. The tagged resource can be a vector bucket or a vector index.
         public let resourceArn: String
@@ -1153,9 +1397,103 @@ extension S3Vectors {
         public init() {}
     }
 
+    public struct UpdateIndexModeInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the vector index to update.
+        public let indexArn: String?
+        /// The new mode for the vector index. Valid values:    CLASSIC - Applies metadata filters during the vector search. You can specify CLASSIC only for a vector index in a vector bucket created before September 30, 2026.    ENHANCED - Applies metadata filters before the vector search.
+        public let indexMode: IndexMode
+        /// The name of the vector index to update.
+        public let indexName: String?
+        /// The name of the vector bucket that contains the vector index.
+        public let vectorBucketName: String?
+
+        @inlinable
+        public init(indexArn: String? = nil, indexMode: IndexMode, indexName: String? = nil, vectorBucketName: String? = nil) {
+            self.indexArn = indexArn
+            self.indexMode = indexMode
+            self.indexName = indexName
+            self.vectorBucketName = vectorBucketName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.indexArn, name: "indexArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]/index/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]$")
+            try self.validate(self.indexName, name: "indexName", parent: name, max: 63)
+            try self.validate(self.indexName, name: "indexName", parent: name, min: 3)
+            try self.validate(self.vectorBucketName, name: "vectorBucketName", parent: name, max: 63)
+            try self.validate(self.vectorBucketName, name: "vectorBucketName", parent: name, min: 3)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case indexArn = "indexArn"
+            case indexMode = "indexMode"
+            case indexName = "indexName"
+            case vectorBucketName = "vectorBucketName"
+        }
+    }
+
+    public struct UpdateIndexModeOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct UpdateMetadataConfigurationInput: AWSEncodableShape {
+        /// Text search configurations to add to the vector index.
+        public let add: MetadataConfigurationAdd?
+        /// Text search configurations to delete from the vector index.
+        public let delete: MetadataConfigurationDelete?
+        /// The Amazon Resource Name (ARN) of the vector index to update.
+        public let indexArn: String?
+        /// The name of the vector index to update.
+        public let indexName: String?
+        /// The name of the vector bucket that contains the vector index.
+        public let vectorBucketName: String?
+
+        @inlinable
+        public init(add: MetadataConfigurationAdd? = nil, delete: MetadataConfigurationDelete? = nil, indexArn: String? = nil, indexName: String? = nil, vectorBucketName: String? = nil) {
+            self.add = add
+            self.delete = delete
+            self.indexArn = indexArn
+            self.indexName = indexName
+            self.vectorBucketName = vectorBucketName
+        }
+
+        public func validate(name: String) throws {
+            try self.add?.validate(name: "\(name).add")
+            try self.delete?.validate(name: "\(name).delete")
+            try self.validate(self.indexArn, name: "indexArn", parent: name, pattern: "^arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]/index/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]$")
+            try self.validate(self.indexName, name: "indexName", parent: name, max: 63)
+            try self.validate(self.indexName, name: "indexName", parent: name, min: 3)
+            try self.validate(self.vectorBucketName, name: "vectorBucketName", parent: name, max: 63)
+            try self.validate(self.vectorBucketName, name: "vectorBucketName", parent: name, min: 3)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case add = "add"
+            case delete = "delete"
+            case indexArn = "indexArn"
+            case indexName = "indexName"
+            case vectorBucketName = "vectorBucketName"
+        }
+    }
+
+    public struct UpdateMetadataConfigurationOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the updated vector index.
+        public let indexArn: String?
+
+        @inlinable
+        public init(indexArn: String? = nil) {
+            self.indexArn = indexArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case indexArn = "indexArn"
+        }
+    }
+
     public struct VectorBucket: AWSDecodableShape {
         /// Date and time when the vector bucket was created.
         public let creationTime: Date
+        /// The mode that is automatically assigned to new vector indexes in the vector bucket. Changing the default index mode doesn't affect existing vector indexes.
+        public let defaultIndexMode: IndexMode?
         /// The encryption configuration for the vector bucket.
         public let encryptionConfiguration: EncryptionConfiguration?
         /// The Amazon Resource Name (ARN) of the vector bucket.
@@ -1164,8 +1502,9 @@ extension S3Vectors {
         public let vectorBucketName: String
 
         @inlinable
-        public init(creationTime: Date, encryptionConfiguration: EncryptionConfiguration? = nil, vectorBucketArn: String, vectorBucketName: String) {
+        public init(creationTime: Date, defaultIndexMode: IndexMode? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, vectorBucketArn: String, vectorBucketName: String) {
             self.creationTime = creationTime
+            self.defaultIndexMode = defaultIndexMode
             self.encryptionConfiguration = encryptionConfiguration
             self.vectorBucketArn = vectorBucketArn
             self.vectorBucketName = vectorBucketName
@@ -1173,6 +1512,7 @@ extension S3Vectors {
 
         private enum CodingKeys: String, CodingKey {
             case creationTime = "creationTime"
+            case defaultIndexMode = "defaultIndexMode"
             case encryptionConfiguration = "encryptionConfiguration"
             case vectorBucketArn = "vectorBucketArn"
             case vectorBucketName = "vectorBucketName"

@@ -25,6 +25,13 @@ import Foundation
 extension ConnectHealth {
     // MARK: Enums
 
+    public enum ChecklistItemStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case discussed = "DISCUSSED"
+        case notDiscussed = "NOT_DISCUSSED"
+        case partiallyDiscussed = "PARTIALLY_DISCUSSED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum CustomTemplateBase: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case behavioralSoap = "BEHAVIORAL_SOAP"
         case birp = "BIRP"
@@ -35,6 +42,28 @@ extension ConnectHealth {
         public var description: String { return self.rawValue }
     }
 
+    public enum DatasetStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The dataset is ready and can be referenced by feature requests.
+        case active = "ACTIVE"
+        /// Building the dataset failed. Nothing usable was built; delete the dataset to free its quota slot. See statusDetails.
+        case createFailed = "CREATE_FAILED"
+        /// The dataset is being built.
+        case creating = "CREATING"
+        /// Deleting the dataset failed partway, so some provisioned resources may remain. Call DeleteDataset again to finish. See statusDetails.
+        case deleteFailed = "DELETE_FAILED"
+        /// The dataset and its provisioned resources have been deleted. Not returned by GetDataset or ListDatasets.
+        case deleted = "DELETED"
+        /// The dataset and its provisioned resources are being deleted.
+        case deleting = "DELETING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DatasetType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Coded examples used to tailor medical coding.
+        case medicalCoding = "MEDICAL_CODING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DomainStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "ACTIVE"
         case deleted = "DELETED"
@@ -42,9 +71,21 @@ extension ConnectHealth {
         public var description: String { return self.rawValue }
     }
 
+    public enum EncounterType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case inPerson = "IN_PERSON"
+        case telehealth = "TELEHEALTH"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EncryptionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case awsOwnedKey = "AWS_OWNED_KEY"
         case customerManagedKey = "CUSTOMER_MANAGED_KEY"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FeedbackArtifactType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case clinicalDoc = "CLINICAL_DOC"
+        case medicalCodes = "MEDICAL_CODES"
         public var description: String { return self.rawValue }
     }
 
@@ -103,10 +144,40 @@ extension ConnectHealth {
         public var description: String { return self.rawValue }
     }
 
+    public enum PatientStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case established = "ESTABLISHED"
+        case new = "NEW"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PeriodontalReviewReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case lineUnclear = "LINE_UNCLEAR"
+        case measurementNotCharted = "MEASUREMENT_NOT_CHARTED"
+        case missingToothConflict = "MISSING_TOOTH_CONFLICT"
+        case readingCountMismatch = "READING_COUNT_MISMATCH"
+        case sessionIssue = "SESSION_ISSUE"
+        case siteNotCharted = "SITE_NOT_CHARTED"
+        case toothUnclear = "TOOTH_UNCLEAR"
+        case valueNotCharted = "VALUE_NOT_CHARTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PeriodontalSiteName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case buccal = "B"
+        case distobuccal = "DB"
+        case distolingual = "DL"
+        case lingual = "L"
+        case mesiobuccal = "MB"
+        case mesiolingual = "ML"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PostStreamArtifactGenerationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case completed = "COMPLETED"
         case failed = "FAILED"
         case inProgress = "IN_PROGRESS"
+        case pending = "PENDING"
+        case skipped = "SKIPPED"
         public var description: String { return self.rawValue }
     }
 
@@ -119,6 +190,14 @@ extension ConnectHealth {
 
     public enum ProviderRole: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case clinician = "CLINICIAN"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum Sex: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case female = "FEMALE"
+        case male = "MALE"
+        case nonBinary = "NON_BINARY"
+        case unknown = "UNKNOWN"
         public var description: String { return self.rawValue }
     }
 
@@ -173,7 +252,11 @@ extension ConnectHealth {
     }
 
     public enum MedicalScribeOutputStream: AWSDecodableShape, Sendable {
+        /// Real-time extraction is in preview release for Amazon Connect Health and is subject to change. To request access to this feature, contact your AWS account team. A snapshot of the session's checklist. Amazon Connect Health sends this event only when real-time extraction is enabled for the account and the session uses a supported note template.
+        case checklistEvent(MedicalScribeChecklistEvent)
         case internalFailureException(InternalServerException)
+        /// Real-time extraction is in preview release for Amazon Connect Health and is subject to change. To request access to this feature, contact your AWS account team. A snapshot of the periodontal chart. Amazon Connect Health sends this event only when real-time extraction is enabled for the account and periodontal charting is dictated during the session.
+        case periodontalChartEvent(MedicalScribePeriodontalChartEvent)
         case transcriptEvent(MedicalScribeTranscriptEvent)
         case validationException(ValidationException)
 
@@ -187,9 +270,15 @@ extension ConnectHealth {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .checklistEvent:
+                let value = try container.decode(MedicalScribeChecklistEvent.self, forKey: .checklistEvent)
+                self = .checklistEvent(value)
             case .internalFailureException:
                 let value = try container.decode(InternalServerException.self, forKey: .internalFailureException)
                 self = .internalFailureException(value)
+            case .periodontalChartEvent:
+                let value = try container.decode(MedicalScribePeriodontalChartEvent.self, forKey: .periodontalChartEvent)
+                self = .periodontalChartEvent(value)
             case .transcriptEvent:
                 let value = try container.decode(MedicalScribeTranscriptEvent.self, forKey: .transcriptEvent)
                 self = .transcriptEvent(value)
@@ -200,7 +289,9 @@ extension ConnectHealth {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case checklistEvent = "checklistEvent"
             case internalFailureException = "internalFailureException"
+            case periodontalChartEvent = "periodontalChartEvent"
             case transcriptEvent = "transcriptEvent"
             case validationException = "validationException"
         }
@@ -331,6 +422,42 @@ extension ConnectHealth {
         }
     }
 
+    public struct Checklist: AWSDecodableShape {
+        /// The identifier of the checklist. For a managed note template, this value is the template type, such as HISTORY_AND_PHYSICAL. For a custom note template, this value is CUSTOM_ followed by the template base, such as CUSTOM_GIRPP.
+        public let checklistId: String
+        /// The checklist items in template order. The list contains one item for each checklist section, including sections that have not been discussed.
+        public let items: [ChecklistItem]
+
+        @inlinable
+        public init(checklistId: String, items: [ChecklistItem]) {
+            self.checklistId = checklistId
+            self.items = items
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case checklistId = "checklistId"
+            case items = "items"
+        }
+    }
+
+    public struct ChecklistItem: AWSDecodableShape {
+        /// The key that uniquely identifies the item within the checklist. For a managed note template, this value is a service-defined section key, such as CHIEF_COMPLAINT. For a custom note template, this value is the sectionHeader of the section that you defined.
+        public let itemKey: String
+        /// The discussion status of the checklist item. The following values are valid:    DISCUSSED: The conversation has covered the item.    PARTIALLY_DISCUSSED: The conversation has covered part of the item.    NOT_DISCUSSED: The conversation has not covered the item.   The status usually progresses toward DISCUSSED, but it can return to NOT_DISCUSSED if a speaker retracts a statement.
+        public let status: ChecklistItemStatus
+
+        @inlinable
+        public init(itemKey: String, status: ChecklistItemStatus) {
+            self.itemKey = itemKey
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case itemKey = "itemKey"
+            case status = "status"
+        }
+    }
+
     public struct ClinicalNoteGenerationResult: AWSDecodableShape {
         /// Details about the generated after visit summary
         public let afterVisitSummaryResult: ArtifactDetails?
@@ -382,6 +509,80 @@ extension ConnectHealth {
 
         private enum CodingKeys: String, CodingKey {
             case noteTemplateSettings = "noteTemplateSettings"
+        }
+    }
+
+    public struct CreateDatasetInput: AWSEncodableShape {
+        /// A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the operation returns the dataset that the first request created. If you reuse a clientToken with different parameters, the request fails with ConflictException. Use a new clientToken for a request with different parameters.
+        public let clientToken: String?
+        /// The configuration of the dataset. The member that you set determines the dataset type. You can't change the configuration after you create the dataset.
+        public let config: DatasetConfig
+        /// The unique identifier of the parent Domain.
+        public let domainId: String
+        /// A name for the dataset.
+        public let name: String
+
+        @inlinable
+        public init(clientToken: String? = CreateDatasetInput.idempotencyToken(), config: DatasetConfig, domainId: String, name: String) {
+            self.clientToken = clientToken
+            self.config = config
+            self.domainId = domainId
+            self.name = name
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encode(self.config, forKey: .config)
+            request.encodePath(self.domainId, key: "domainId")
+            try container.encode(self.name, forKey: .name)
+        }
+
+        public func validate(name: String) throws {
+            try self.config.validate(name: "\(name).config")
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 25)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 20)
+            try self.validate(self.domainId, name: "domainId", parent: name, pattern: "^(hai-|dom-)[a-z0-9]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 1028)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\x20-\\x21\\x23\\x24\\x2A-\\x3A\\x3F-\\x7E]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case config = "config"
+            case name = "name"
+        }
+    }
+
+    public struct CreateDatasetOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the dataset.
+        public let arn: String
+        /// The date and time that the dataset was created.
+        public let createdAt: Date
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The status of the dataset. A new dataset has the status CREATING.
+        public let status: DatasetStatus
+        /// The type of the dataset, determined by the configuration that you provided.
+        public let type: DatasetType
+
+        @inlinable
+        public init(arn: String, createdAt: Date, datasetId: String, status: DatasetStatus, type: DatasetType) {
+            self.arn = arn
+            self.createdAt = createdAt
+            self.datasetId = datasetId
+            self.status = status
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case createdAt = "createdAt"
+            case datasetId = "datasetId"
+            case status = "status"
+            case type = "type"
         }
     }
 
@@ -579,6 +780,48 @@ extension ConnectHealth {
         }
     }
 
+    public struct DatasetSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the dataset.
+        public let arn: String
+        /// The date and time that the dataset was created.
+        public let createdAt: Date
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The name of the dataset.
+        public let name: String
+        /// The status of the dataset.
+        public let status: DatasetStatus
+        /// Details about the status of the dataset, such as the reason that it failed to build or delete.
+        public let statusDetails: String?
+        /// The type of the dataset.
+        public let type: DatasetType
+        /// The date and time that the dataset was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(arn: String, createdAt: Date, datasetId: String, name: String, status: DatasetStatus, statusDetails: String? = nil, type: DatasetType, updatedAt: Date) {
+            self.arn = arn
+            self.createdAt = createdAt
+            self.datasetId = datasetId
+            self.name = name
+            self.status = status
+            self.statusDetails = statusDetails
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case createdAt = "createdAt"
+            case datasetId = "datasetId"
+            case name = "name"
+            case status = "status"
+            case statusDetails = "statusDetails"
+            case type = "type"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct DeactivateSubscriptionInput: AWSEncodableShape {
         /// The unique identifier of the parent Domain.
         public let domainId: String
@@ -620,6 +863,59 @@ extension ConnectHealth {
 
         private enum CodingKeys: String, CodingKey {
             case subscription = "subscription"
+        }
+    }
+
+    public struct DeleteDatasetInput: AWSEncodableShape {
+        /// The unique identifier of the dataset to delete.
+        public let datasetId: String
+        /// The unique identifier of the parent Domain.
+        public let domainId: String
+
+        @inlinable
+        public init(datasetId: String, domainId: String) {
+            self.datasetId = datasetId
+            self.domainId = domainId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.datasetId, key: "datasetId")
+            request.encodePath(self.domainId, key: "domainId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.datasetId, name: "datasetId", parent: name, max: 64)
+            try self.validate(self.datasetId, name: "datasetId", parent: name, min: 1)
+            try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-z0-9]{1,64}$")
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 25)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 20)
+            try self.validate(self.domainId, name: "domainId", parent: name, pattern: "^(hai-|dom-)[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteDatasetOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the dataset.
+        public let arn: String
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The status of the dataset. After Amazon Connect Health accepts the request, the status is DELETING.
+        public let status: DatasetStatus
+
+        @inlinable
+        public init(arn: String, datasetId: String, status: DatasetStatus) {
+            self.arn = arn
+            self.datasetId = datasetId
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case datasetId = "datasetId"
+            case status = "status"
         }
     }
 
@@ -697,19 +993,24 @@ extension ConnectHealth {
     }
 
     public struct EncounterContext: AWSEncodableShape {
-        /// Unstructured context information in markdown format
+        /// Structured patient and encounter context for medical code generation.
+        public let medicalCodingContext: MedicalCodingContext?
+        /// Unstructured context information in markdown format. The service uses this field for two purposes:   Clinical documentation: You can include background not spoken aloud during the visit, such as the reason for the visit, active problems, current medications, and allergies. After the session, the service uses this context together with the transcript to generate the clinical documentation.   Real-time periodontal charting: You can include a periodontal exam setup block, described below, to specify which teeth are missing and the charting order. The block can share this field with other context.   Real-time extraction is in preview release for Amazon Connect Health and is subject to change. To request access to this feature, contact your AWS account team. If the session includes a periodontal exam, you can include a periodontal exam setup block in this field. The block tells the service which teeth are missing and the order in which the clinician charts the mouth. With that information, the service charts dictated values that don't name a tooth at the correct position. The block is optional. Without it, the service assumes that all 32 teeth are present and charts them in the quadrant_by_quadrant order. The block starts with a line that contains only [PERIO_EXAM_SETUP v1] and ends with a line that contains only [/PERIO_EXAM_SETUP]. These two lines must appear exactly as shown. Keys and values are not case sensitive, and every key is optional. Each line between the two marker lines contains one of the following keys, followed by a colon and a value:    numbering: The tooth numbering system, for example numbering: universal. The only valid value is universal, which is the default.    route: The order in which the clinician charts the mouth, for example route: quadrant_by_quadrant. The default is quadrant_by_quadrant. For the valid values, see the next list.    missing_teeth: A comma-separated list of the teeth that are missing, by tooth number from 1 to 32, for example missing_teeth: 1,16,17,32. These teeth appear in the periodontal chart with missing set to true, and the service skips them when it charts dictated values. By default, no teeth are missing.   The route key accepts the following values, in which you can separate words with underscores, hyphens, or spaces:    quadrant_by_quadrant: One quadrant at a time, in the order teeth 1 to 8, 9 to 16, 17 to 24, and 25 to 32. In each quadrant, the buccal surfaces in ascending tooth order, then the lingual surfaces in descending order.    arch_buccal_then_lingual: The upper arch (teeth 1 to 16), then the lower arch (teeth 17 to 32). In each arch, the buccal surfaces in ascending tooth order, then the lingual surfaces in descending order.    reverse_start_upper_left: The upper arch, then the lower arch. In each arch, the buccal surfaces in descending tooth order, then the lingual surfaces in ascending order.    all_buccal_then_all_lingual: The buccal surfaces of all teeth from 1 to 32, then the lingual surfaces from 32 to 1.    sextant_serpentine: One sextant at a time, in the order teeth 1 to 5, 6 to 11, 12 to 16, 17 to 21, 22 to 27, and 28 to 32. In each sextant, the buccal surfaces, then the lingual surfaces, with the direction reversed from one sextant to the next.   The block, including the marker lines, can contain up to 1,024 characters. The service ignores a longer block. If this field contains more than one block, the service uses only the first. If the service can't read the block, for example because it contains a value that isn't valid, it charts the session as if the block were absent and adds a review item with the reason SESSION_ISSUE to the first periodontal chart event.
         public let unstructuredContext: String?
 
         @inlinable
-        public init(unstructuredContext: String? = nil) {
+        public init(medicalCodingContext: MedicalCodingContext? = nil, unstructuredContext: String? = nil) {
+            self.medicalCodingContext = medicalCodingContext
             self.unstructuredContext = unstructuredContext
         }
 
         public func validate(name: String) throws {
+            try self.medicalCodingContext?.validate(name: "\(name).medicalCodingContext")
             try self.validate(self.unstructuredContext, name: "unstructuredContext", parent: name, pattern: "^[\\p{L}\\p{N}\\s\\*_\\-#\\[\\]\\(\\)\\.,:;!?'\"`<>~/|+=&%@\\\\{}^]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case medicalCodingContext = "medicalCodingContext"
             case unstructuredContext = "unstructuredContext"
         }
     }
@@ -752,6 +1053,87 @@ extension ConnectHealth {
         private enum CodingKeys: String, CodingKey {
             case fhirEndpoint = "fhirEndpoint"
             case oauthToken = "oauthToken"
+        }
+    }
+
+    public struct GetDatasetInput: AWSEncodableShape {
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The unique identifier of the parent Domain.
+        public let domainId: String
+
+        @inlinable
+        public init(datasetId: String, domainId: String) {
+            self.datasetId = datasetId
+            self.domainId = domainId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.datasetId, key: "datasetId")
+            request.encodePath(self.domainId, key: "domainId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.datasetId, name: "datasetId", parent: name, max: 64)
+            try self.validate(self.datasetId, name: "datasetId", parent: name, min: 1)
+            try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-z0-9]{1,64}$")
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 25)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 20)
+            try self.validate(self.domainId, name: "domainId", parent: name, pattern: "^(hai-|dom-)[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetDatasetOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the dataset.
+        public let arn: String
+        /// The results of building the dataset, such as medical coding evaluation scores. Available after Amazon Connect Health builds the dataset.
+        public let artifacts: DatasetArtifacts?
+        /// The configuration that you provided when you created the dataset.
+        public let config: DatasetConfig
+        /// The date and time that the dataset was created.
+        public let createdAt: Date
+        /// The unique identifier of the dataset.
+        public let datasetId: String
+        /// The name of the dataset.
+        public let name: String
+        /// The status of the dataset.
+        public let status: DatasetStatus
+        /// Details about the status of the dataset, such as the reason that it failed to build or delete.
+        public let statusDetails: String?
+        /// The type of the dataset.
+        public let type: DatasetType
+        /// The date and time that the dataset was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(arn: String, artifacts: DatasetArtifacts? = nil, config: DatasetConfig, createdAt: Date, datasetId: String, name: String, status: DatasetStatus, statusDetails: String? = nil, type: DatasetType, updatedAt: Date) {
+            self.arn = arn
+            self.artifacts = artifacts
+            self.config = config
+            self.createdAt = createdAt
+            self.datasetId = datasetId
+            self.name = name
+            self.status = status
+            self.statusDetails = statusDetails
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case artifacts = "artifacts"
+            case config = "config"
+            case createdAt = "createdAt"
+            case datasetId = "datasetId"
+            case name = "name"
+            case status = "status"
+            case statusDetails = "statusDetails"
+            case type = "type"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -817,6 +1199,94 @@ extension ConnectHealth {
             case tags = "tags"
             case webAppConfiguration = "webAppConfiguration"
             case webAppUrl = "webAppUrl"
+        }
+    }
+
+    public struct GetMedicalCodingJobRequest: AWSEncodableShape {
+        /// The unique identifier of the parent Domain.
+        public let domainId: String
+        /// The unique identifier of the medical coding job.
+        public let jobId: String
+
+        @inlinable
+        public init(domainId: String, jobId: String) {
+            self.domainId = domainId
+            self.jobId = jobId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainId, key: "domainId")
+            request.encodePath(self.jobId, key: "jobId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 25)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 20)
+            try self.validate(self.domainId, name: "domainId", parent: name, pattern: "^(hai-|dom-)[a-z0-9]+$")
+            try self.validate(self.jobId, name: "jobId", parent: name, max: 36)
+            try self.validate(self.jobId, name: "jobId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetMedicalCodingJobResponse: AWSDecodableShape {
+        /// The date and time that the medical coding job was created.
+        public let creationTime: Date?
+        /// The unique identifier of the dataset that the job codes against. Not returned if the job uses the general medical coding knowledge base.
+        public let datasetId: String?
+        /// The encounter context that you provided for the job.
+        public let encounterContext: MedicalCodesEncounterContext?
+        /// The Amazon Resource Name (ARN) of the medical coding job.
+        public let jobArn: String
+        /// The unique identifier of the medical coding job.
+        public let jobId: String
+        /// The status of the medical coding job.
+        public let jobStatus: JobStatus
+        /// The location of the job results. Returned when the job succeeds.
+        public let medicalCodingOutput: MedicalCodingOutput?
+        /// The output configuration that you provided for the job.
+        public let outputDataConfig: MedicalCodingOutputDataConfig
+        /// The patient context that you provided for the job.
+        public let patientContext: MedicalCodesPatientContext?
+        /// Details about the status of the job, such as the reason that it failed.
+        public let statusDetails: String?
+        /// The clinical text that the medical coding job codes.
+        public let text: String
+        /// The date and time that the medical coding job was last updated.
+        public let updatedTime: Date?
+
+        @inlinable
+        public init(creationTime: Date? = nil, datasetId: String? = nil, encounterContext: MedicalCodesEncounterContext? = nil, jobArn: String, jobId: String, jobStatus: JobStatus, medicalCodingOutput: MedicalCodingOutput? = nil, outputDataConfig: MedicalCodingOutputDataConfig, patientContext: MedicalCodesPatientContext? = nil, statusDetails: String? = nil, text: String, updatedTime: Date? = nil) {
+            self.creationTime = creationTime
+            self.datasetId = datasetId
+            self.encounterContext = encounterContext
+            self.jobArn = jobArn
+            self.jobId = jobId
+            self.jobStatus = jobStatus
+            self.medicalCodingOutput = medicalCodingOutput
+            self.outputDataConfig = outputDataConfig
+            self.patientContext = patientContext
+            self.statusDetails = statusDetails
+            self.text = text
+            self.updatedTime = updatedTime
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case creationTime = "creationTime"
+            case datasetId = "datasetId"
+            case encounterContext = "encounterContext"
+            case jobArn = "jobArn"
+            case jobId = "jobId"
+            case jobStatus = "jobStatus"
+            case medicalCodingOutput = "medicalCodingOutput"
+            case outputDataConfig = "outputDataConfig"
+            case patientContext = "patientContext"
+            case statusDetails = "statusDetails"
+            case text = "text"
+            case updatedTime = "updatedTime"
         }
     }
 
@@ -1061,6 +1531,60 @@ extension ConnectHealth {
         }
     }
 
+    public struct ListDatasetsInput: AWSEncodableShape {
+        /// The unique identifier of the parent Domain.
+        public let domainId: String
+        /// The maximum number of datasets to return in one page. The default is 100.
+        public let maxResults: Int?
+        /// The token for the next page of results, from a previous ListDatasets response. If you don't specify a value, the operation returns the first page of results.
+        public let nextToken: String?
+        /// Returns only datasets of this type.
+        public let type: DatasetType?
+
+        @inlinable
+        public init(domainId: String, maxResults: Int? = nil, nextToken: String? = nil, type: DatasetType? = nil) {
+            self.domainId = domainId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.type = type
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.type, key: "type")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 25)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 20)
+            try self.validate(self.domainId, name: "domainId", parent: name, pattern: "^(hai-|dom-)[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListDatasetsOutput: AWSDecodableShape {
+        /// A list of dataset summaries.
+        public let items: [DatasetSummary]
+        /// The token for the next page of results. Not returned if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [DatasetSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListDomainsInput: AWSEncodableShape {
         /// Maximum number of results to return.
         public let maxResults: Int?
@@ -1215,6 +1739,235 @@ extension ConnectHealth {
         }
     }
 
+    public struct MedicalCodeGenerationResult: AWSDecodableShape {
+        /// The identifier of the medical coding job that generated the medical codes. To submit feedback on the medical codes, use this value as the artifactSourceId, with the artifactType MEDICAL_CODES, in SubmitFeedback.
+        public let jobId: String?
+        /// Details about the generated medical codes. If the status is SKIPPED, medical codes weren't generated, for example because the clinical note wasn't generated or had no content.
+        public let medicalCodesResult: ArtifactDetails?
+
+        @inlinable
+        public init(jobId: String? = nil, medicalCodesResult: ArtifactDetails? = nil) {
+            self.jobId = jobId
+            self.medicalCodesResult = medicalCodesResult
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case jobId = "jobId"
+            case medicalCodesResult = "medicalCodesResult"
+        }
+    }
+
+    public struct MedicalCodeGenerationSettings: AWSEncodableShape {
+        /// Specifies whether to generate medical codes for the session. If you set this to true, the service generates medical codes from the clinical note after the session ends, using your permissions for medical coding, the output Amazon S3 location, and the AWS KMS key. You can set this to true only in a Region where medical code generation is available. To provide a medicalCodingContext, you must set this to true.
+        public let enabled: Bool
+
+        @inlinable
+        public init(enabled: Bool) {
+            self.enabled = enabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "enabled"
+        }
+    }
+
+    public struct MedicalCodeGenerationSettingsResponse: AWSDecodableShape {
+        /// Indicates whether medical code generation was requested for the session.
+        public let enabled: Bool?
+
+        @inlinable
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "enabled"
+        }
+    }
+
+    public struct MedicalCodesEncounterContext: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether the encounter took place outside regular business hours.
+        public let afterHours: Bool?
+        /// The date of the encounter, in YYYY-MM-DD format. The date can't be more than one day after the current date in UTC.
+        public let encounterDate: String?
+        /// The duration of the encounter, in minutes, from 1 to 1440.
+        public let encounterDurationMinutes: Int?
+        /// The reason for the encounter. The reason can contain letters, numbers, spaces, periods, commas, and hyphens, and can't contain only spaces.
+        public let encounterReason: String?
+        /// The type of the encounter, either in person or telehealth.
+        public let encounterType: EncounterType?
+
+        @inlinable
+        public init(afterHours: Bool? = nil, encounterDate: String? = nil, encounterDurationMinutes: Int? = nil, encounterReason: String? = nil, encounterType: EncounterType? = nil) {
+            self.afterHours = afterHours
+            self.encounterDate = encounterDate
+            self.encounterDurationMinutes = encounterDurationMinutes
+            self.encounterReason = encounterReason
+            self.encounterType = encounterType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.encounterDate, name: "encounterDate", parent: name, pattern: "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$")
+            try self.validate(self.encounterDurationMinutes, name: "encounterDurationMinutes", parent: name, min: 0)
+            try self.validate(self.encounterReason, name: "encounterReason", parent: name, pattern: "[\\s\\S]*\\S[\\s\\S]*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case afterHours = "afterHours"
+            case encounterDate = "encounterDate"
+            case encounterDurationMinutes = "encounterDurationMinutes"
+            case encounterReason = "encounterReason"
+            case encounterType = "encounterType"
+        }
+    }
+
+    public struct MedicalCodesPatientContext: AWSEncodableShape & AWSDecodableShape {
+        /// The date of birth of the patient, in YYYY-MM-DD format. The date can't be after the current date in UTC.
+        public let dateOfBirth: String?
+        /// The insurance of the patient.
+        public let insurance: String?
+        /// The sex of the patient.
+        public let sex: Sex?
+        /// The status of the patient, either new or established.
+        public let status: PatientStatus?
+
+        @inlinable
+        public init(dateOfBirth: String? = nil, insurance: String? = nil, sex: Sex? = nil, status: PatientStatus? = nil) {
+            self.dateOfBirth = dateOfBirth
+            self.insurance = insurance
+            self.sex = sex
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dateOfBirth, name: "dateOfBirth", parent: name, pattern: "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$")
+            try self.validate(self.insurance, name: "insurance", parent: name, pattern: "[\\s\\S]*\\S[\\s\\S]*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dateOfBirth = "dateOfBirth"
+            case insurance = "insurance"
+            case sex = "sex"
+            case status = "status"
+        }
+    }
+
+    public struct MedicalCodingContext: AWSEncodableShape {
+        /// Specifies whether the encounter took place outside regular business hours.
+        public let afterHours: Bool?
+        /// The date of birth of the patient, in YYYY-MM-DD format. The date can't be after the current date in UTC.
+        public let dateOfBirth: String?
+        /// The date of the encounter, in YYYY-MM-DD format. The date can't be more than one day after the current date in UTC.
+        public let encounterDate: String?
+        /// The reason for the encounter. The reason can contain letters, numbers, spaces, periods, commas, and hyphens, and can't contain only spaces.
+        public let encounterReason: String?
+        /// The type of the encounter, either in person or telehealth.
+        public let encounterType: EncounterType?
+        /// The sex of the patient.
+        public let sex: Sex?
+        /// The status of the patient, either new or established.
+        public let status: PatientStatus?
+
+        @inlinable
+        public init(afterHours: Bool? = nil, dateOfBirth: String? = nil, encounterDate: String? = nil, encounterReason: String? = nil, encounterType: EncounterType? = nil, sex: Sex? = nil, status: PatientStatus? = nil) {
+            self.afterHours = afterHours
+            self.dateOfBirth = dateOfBirth
+            self.encounterDate = encounterDate
+            self.encounterReason = encounterReason
+            self.encounterType = encounterType
+            self.sex = sex
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dateOfBirth, name: "dateOfBirth", parent: name, pattern: "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$")
+            try self.validate(self.encounterDate, name: "encounterDate", parent: name, pattern: "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$")
+            try self.validate(self.encounterReason, name: "encounterReason", parent: name, pattern: "[\\s\\S]*\\S[\\s\\S]*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case afterHours = "afterHours"
+            case dateOfBirth = "dateOfBirth"
+            case encounterDate = "encounterDate"
+            case encounterReason = "encounterReason"
+            case encounterType = "encounterType"
+            case sex = "sex"
+            case status = "status"
+        }
+    }
+
+    public struct MedicalCodingDatasetArtifacts: AWSDecodableShape {
+        /// The Amazon S3 location, under the s3OutputPath of the dataset, of the evaluation scores for the dataset.
+        public let evaluationS3Uri: String?
+
+        @inlinable
+        public init(evaluationS3Uri: String? = nil) {
+            self.evaluationS3Uri = evaluationS3Uri
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case evaluationS3Uri = "evaluationS3Uri"
+        }
+    }
+
+    public struct MedicalCodingDatasetConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon S3 location of your coded examples. You need s3:GetObject and s3:ListBucket permissions for it, and kms:Decrypt if you encrypt it with an AWS KMS key.
+        public let s3InputPath: String
+        /// The Amazon S3 location where Amazon Connect Health writes the evaluation scores for the dataset. You need s3:PutObject permission for it, and kms:GenerateDataKey if you encrypt it with an AWS KMS key.
+        public let s3OutputPath: String
+
+        @inlinable
+        public init(s3InputPath: String, s3OutputPath: String) {
+            self.s3InputPath = s3InputPath
+            self.s3OutputPath = s3OutputPath
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.s3InputPath, name: "s3InputPath", parent: name, max: 1024)
+            try self.validate(self.s3InputPath, name: "s3InputPath", parent: name, pattern: "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?$")
+            try self.validate(self.s3OutputPath, name: "s3OutputPath", parent: name, max: 1024)
+            try self.validate(self.s3OutputPath, name: "s3OutputPath", parent: name, pattern: "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3InputPath = "s3InputPath"
+            case s3OutputPath = "s3OutputPath"
+        }
+    }
+
+    public struct MedicalCodingOutput: AWSDecodableShape {
+        /// The Amazon S3 location of the medical codes that the job generated.
+        public let uri: String
+
+        @inlinable
+        public init(uri: String) {
+            self.uri = uri
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case uri = "uri"
+        }
+    }
+
+    public struct MedicalCodingOutputDataConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon S3 location where Amazon Connect Health writes the results of the job.
+        public let s3OutputPath: String
+
+        @inlinable
+        public init(s3OutputPath: String) {
+            self.s3OutputPath = s3OutputPath
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.s3OutputPath, name: "s3OutputPath", parent: name, max: 1024)
+            try self.validate(self.s3OutputPath, name: "s3OutputPath", parent: name, pattern: "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3OutputPath = "s3OutputPath"
+        }
+    }
+
     public struct MedicalScribeAudioEvent: AWSEncodableShape {
         /// The audio data chunk
         public let audioChunk: AWSBase64Data
@@ -1264,6 +2017,24 @@ extension ConnectHealth {
         }
     }
 
+    public struct MedicalScribeChecklistEvent: AWSDecodableShape {
+        /// The checklists for the session. The list is empty when no checklist is active.
+        public let checklists: [Checklist]
+        /// The version of this snapshot. Versions increase within a session and can skip values. Keep the snapshot with the highest version and ignore any event whose version is not higher, including after you reconnect to the session. Versions of checklist events and periodontal chart events are independent.
+        public let snapshotVersion: Int64
+
+        @inlinable
+        public init(checklists: [Checklist], snapshotVersion: Int64) {
+            self.checklists = checklists
+            self.snapshotVersion = snapshotVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case checklists = "checklists"
+            case snapshotVersion = "snapshotVersion"
+        }
+    }
+
     public struct MedicalScribeConfigurationEvent: AWSEncodableShape {
         /// Channel definitions for the audio stream
         public let channelDefinitions: [MedicalScribeChannelDefinition]?
@@ -1309,6 +2080,8 @@ extension ConnectHealth {
         public let mediaEncoding: MedicalScribeMediaEncoding?
         /// The sample rate of the input audio
         public let mediaSampleRateHertz: Int?
+        /// Indicates whether medical coding context was provided.
+        public let medicalCodingContextProvided: Bool?
         /// Results of post-stream actions
         public let postStreamActionResult: MedicalScribePostStreamActionsResult?
         /// Settings for post-stream actions
@@ -1325,13 +2098,14 @@ extension ConnectHealth {
         public let subscriptionId: String?
 
         @inlinable
-        public init(channelDefinitions: [MedicalScribeChannelDefinition]? = nil, domainId: String? = nil, encounterContextProvided: Bool? = nil, languageCode: MedicalScribeLanguageCode? = nil, mediaEncoding: MedicalScribeMediaEncoding? = nil, mediaSampleRateHertz: Int? = nil, postStreamActionResult: MedicalScribePostStreamActionsResult? = nil, postStreamActionSettings: MedicalScribePostStreamActionSettingsResponse? = nil, sessionId: String? = nil, streamCreationTime: Date? = nil, streamEndTime: Date? = nil, streamStatus: MedicalScribeStreamStatus? = nil, subscriptionId: String? = nil) {
+        public init(channelDefinitions: [MedicalScribeChannelDefinition]? = nil, domainId: String? = nil, encounterContextProvided: Bool? = nil, languageCode: MedicalScribeLanguageCode? = nil, mediaEncoding: MedicalScribeMediaEncoding? = nil, mediaSampleRateHertz: Int? = nil, medicalCodingContextProvided: Bool? = nil, postStreamActionResult: MedicalScribePostStreamActionsResult? = nil, postStreamActionSettings: MedicalScribePostStreamActionSettingsResponse? = nil, sessionId: String? = nil, streamCreationTime: Date? = nil, streamEndTime: Date? = nil, streamStatus: MedicalScribeStreamStatus? = nil, subscriptionId: String? = nil) {
             self.channelDefinitions = channelDefinitions
             self.domainId = domainId
             self.encounterContextProvided = encounterContextProvided
             self.languageCode = languageCode
             self.mediaEncoding = mediaEncoding
             self.mediaSampleRateHertz = mediaSampleRateHertz
+            self.medicalCodingContextProvided = medicalCodingContextProvided
             self.postStreamActionResult = postStreamActionResult
             self.postStreamActionSettings = postStreamActionSettings
             self.sessionId = sessionId
@@ -1348,6 +2122,7 @@ extension ConnectHealth {
             case languageCode = "languageCode"
             case mediaEncoding = "mediaEncoding"
             case mediaSampleRateHertz = "mediaSampleRateHertz"
+            case medicalCodingContextProvided = "medicalCodingContextProvided"
             case postStreamActionResult = "postStreamActionResult"
             case postStreamActionSettings = "postStreamActionSettings"
             case sessionId = "sessionId"
@@ -1358,14 +2133,39 @@ extension ConnectHealth {
         }
     }
 
+    public struct MedicalScribePeriodontalChartEvent: AWSDecodableShape {
+        /// Items that need the clinician's confirmation.
+        public let reviewItems: [PeriodontalReview]?
+        /// The version of this snapshot. Versions increase within a session and can skip values. Keep the snapshot with the highest version and ignore any event whose version is not higher, including after you reconnect to the session. Versions of checklist events and periodontal chart events are independent.
+        public let snapshotVersion: Int64
+        /// The teeth that have a recorded value or are marked missing, in ascending toothNumber order.
+        public let teeth: [PeriodontalTooth]
+
+        @inlinable
+        public init(reviewItems: [PeriodontalReview]? = nil, snapshotVersion: Int64, teeth: [PeriodontalTooth]) {
+            self.reviewItems = reviewItems
+            self.snapshotVersion = snapshotVersion
+            self.teeth = teeth
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case reviewItems = "reviewItems"
+            case snapshotVersion = "snapshotVersion"
+            case teeth = "teeth"
+        }
+    }
+
     public struct MedicalScribePostStreamActionSettings: AWSEncodableShape {
         /// Settings for clinical note generation
         public let clinicalNoteGenerationSettings: ClinicalNoteGenerationSettings
+        /// Settings for medical code generation. Medical code generation is in preview release and is subject to change.
+        public let medicalCodeGenerationSettings: MedicalCodeGenerationSettings?
         public let outputS3Uri: String
 
         @inlinable
-        public init(clinicalNoteGenerationSettings: ClinicalNoteGenerationSettings, outputS3Uri: String) {
+        public init(clinicalNoteGenerationSettings: ClinicalNoteGenerationSettings, medicalCodeGenerationSettings: MedicalCodeGenerationSettings? = nil, outputS3Uri: String) {
             self.clinicalNoteGenerationSettings = clinicalNoteGenerationSettings
+            self.medicalCodeGenerationSettings = medicalCodeGenerationSettings
             self.outputS3Uri = outputS3Uri
         }
 
@@ -1377,6 +2177,7 @@ extension ConnectHealth {
 
         private enum CodingKeys: String, CodingKey {
             case clinicalNoteGenerationSettings = "clinicalNoteGenerationSettings"
+            case medicalCodeGenerationSettings = "medicalCodeGenerationSettings"
             case outputS3Uri = "outputS3Uri"
         }
     }
@@ -1384,16 +2185,20 @@ extension ConnectHealth {
     public struct MedicalScribePostStreamActionSettingsResponse: AWSDecodableShape {
         /// Settings for clinical note generation
         public let clinicalNoteGenerationSettings: ClinicalNoteGenerationSettingsResponse
+        /// Settings for medical code generation. Returned only if you specified medicalCodeGenerationSettings when you started the session.
+        public let medicalCodeGenerationSettings: MedicalCodeGenerationSettingsResponse?
         public let outputS3Uri: String
 
         @inlinable
-        public init(clinicalNoteGenerationSettings: ClinicalNoteGenerationSettingsResponse, outputS3Uri: String) {
+        public init(clinicalNoteGenerationSettings: ClinicalNoteGenerationSettingsResponse, medicalCodeGenerationSettings: MedicalCodeGenerationSettingsResponse? = nil, outputS3Uri: String) {
             self.clinicalNoteGenerationSettings = clinicalNoteGenerationSettings
+            self.medicalCodeGenerationSettings = medicalCodeGenerationSettings
             self.outputS3Uri = outputS3Uri
         }
 
         private enum CodingKeys: String, CodingKey {
             case clinicalNoteGenerationSettings = "clinicalNoteGenerationSettings"
+            case medicalCodeGenerationSettings = "medicalCodeGenerationSettings"
             case outputS3Uri = "outputS3Uri"
         }
     }
@@ -1401,14 +2206,18 @@ extension ConnectHealth {
     public struct MedicalScribePostStreamActionsResult: AWSDecodableShape {
         /// Results of clinical note generation
         public let clinicalNoteGenerationResult: ClinicalNoteGenerationResult?
+        /// Results of medical code generation. Returned if medical code generation runs for the session. Not returned if you set enabled to false in medicalCodeGenerationSettings.
+        public let medicalCodeGenerationResult: MedicalCodeGenerationResult?
 
         @inlinable
-        public init(clinicalNoteGenerationResult: ClinicalNoteGenerationResult? = nil) {
+        public init(clinicalNoteGenerationResult: ClinicalNoteGenerationResult? = nil, medicalCodeGenerationResult: MedicalCodeGenerationResult? = nil) {
             self.clinicalNoteGenerationResult = clinicalNoteGenerationResult
+            self.medicalCodeGenerationResult = medicalCodeGenerationResult
         }
 
         private enum CodingKeys: String, CodingKey {
             case clinicalNoteGenerationResult = "clinicalNoteGenerationResult"
+            case medicalCodeGenerationResult = "medicalCodeGenerationResult"
         }
     }
 
@@ -1538,6 +2347,88 @@ extension ConnectHealth {
         }
     }
 
+    public struct PeriodontalReview: AWSDecodableShape {
+        /// The reason for review. The following values are valid:    SITE_NOT_CHARTED: One or more sites have no reading.    VALUE_NOT_CHARTED: A dictated value or charting instruction was not charted, for example because the value was out of range or not valid at its position.    READING_COUNT_MISMATCH: The number of dictated values did not match the number of open sites. The values were charted as dictated.    LINE_UNCLEAR: A line of dictation could not be interpreted and was not charted.    TOOTH_UNCLEAR: A line of dictation did not identify the tooth and was not charted.    MISSING_TOOTH_CONFLICT: The dictation conflicts with a tooth marked as missing.    MEASUREMENT_NOT_CHARTED: The dictation included a measurement that the chart does not record, such as plaque, calculus, or the mucogingival junction.    SESSION_ISSUE: The exam setup could not be used and all teeth were assumed to be present, or the earlier chart could not be restored and charting restarted.
+        public let reason: PeriodontalReviewReason
+        /// The probing sites of that tooth that the item refers to.
+        public let sites: [PeriodontalSiteName]?
+        /// The tooth that the item refers to.
+        public let toothNumber: Int?
+
+        @inlinable
+        public init(reason: PeriodontalReviewReason, sites: [PeriodontalSiteName]? = nil, toothNumber: Int? = nil) {
+            self.reason = reason
+            self.sites = sites
+            self.toothNumber = toothNumber
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case reason = "reason"
+            case sites = "sites"
+            case toothNumber = "toothNumber"
+        }
+    }
+
+    public struct PeriodontalSite: AWSDecodableShape {
+        /// Specifies whether the site bled during probing.
+        public let bleeding: Bool?
+        /// The probing depth, in millimeters. The value ranges from 0 to 15.
+        public let probingDepth: Int?
+        /// The gingival recession, in millimeters. The value ranges from -5 to 15. For example, -1 represents "plus one."
+        public let recession: Int?
+        /// The probing site. The following values are valid:    DB: Distobuccal.    B: Buccal.    MB: Mesiobuccal.    DL: Distolingual.    L: Lingual.    ML: Mesiolingual.
+        public let site: PeriodontalSiteName
+        /// Specifies whether suppuration was present at the site.
+        public let suppuration: Bool?
+
+        @inlinable
+        public init(bleeding: Bool? = nil, probingDepth: Int? = nil, recession: Int? = nil, site: PeriodontalSiteName, suppuration: Bool? = nil) {
+            self.bleeding = bleeding
+            self.probingDepth = probingDepth
+            self.recession = recession
+            self.site = site
+            self.suppuration = suppuration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bleeding = "bleeding"
+            case probingDepth = "probingDepth"
+            case recession = "recession"
+            case site = "site"
+            case suppuration = "suppuration"
+        }
+    }
+
+    public struct PeriodontalTooth: AWSDecodableShape {
+        /// The furcation involvement class. The value ranges from 0 to 3.
+        public let furcation: Int?
+        /// Specifies whether the tooth is missing.
+        public let missing: Bool
+        /// The tooth mobility grade. The value ranges from 0 to 3.
+        public let mobility: Int?
+        /// The probing sites that have a recorded measurement, in the order MB, B, DB, ML, L, DL.
+        public let sites: [PeriodontalSite]?
+        /// The tooth number in the Universal Numbering System. The value ranges from 1 to 32.
+        public let toothNumber: Int
+
+        @inlinable
+        public init(furcation: Int? = nil, missing: Bool, mobility: Int? = nil, sites: [PeriodontalSite]? = nil, toothNumber: Int) {
+            self.furcation = furcation
+            self.missing = missing
+            self.mobility = mobility
+            self.sites = sites
+            self.toothNumber = toothNumber
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case furcation = "furcation"
+            case missing = "missing"
+            case mobility = "mobility"
+            case sites = "sites"
+            case toothNumber = "toothNumber"
+        }
+    }
+
     public struct S3Source: AWSEncodableShape & AWSDecodableShape {
         /// The S3 URI.
         public let uri: String
@@ -1554,6 +2445,91 @@ extension ConnectHealth {
 
         private enum CodingKeys: String, CodingKey {
             case uri = "uri"
+        }
+    }
+
+    public struct StartMedicalCodingJobRequest: AWSEncodableShape {
+        /// Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        public let clientToken: String?
+        /// The unique identifier of an ACTIVE medical coding dataset in the Domain to code against. If you don't specify a dataset, the job uses the general medical coding knowledge base.
+        public let datasetId: String?
+        /// The unique identifier of the parent Domain.
+        public let domainId: String
+        /// Encounter context for the job. Providing this information can improve the accuracy of the medical codes.
+        public let encounterContext: MedicalCodesEncounterContext?
+        /// The output configuration for the job.
+        public let outputDataConfig: MedicalCodingOutputDataConfig
+        /// Patient context for the job. Providing this information can improve the accuracy of the medical codes.
+        public let patientContext: MedicalCodesPatientContext?
+        /// The clinical text to generate medical codes for, such as a clinical note.
+        public let text: String
+
+        @inlinable
+        public init(clientToken: String? = StartMedicalCodingJobRequest.idempotencyToken(), datasetId: String? = nil, domainId: String, encounterContext: MedicalCodesEncounterContext? = nil, outputDataConfig: MedicalCodingOutputDataConfig, patientContext: MedicalCodesPatientContext? = nil, text: String) {
+            self.clientToken = clientToken
+            self.datasetId = datasetId
+            self.domainId = domainId
+            self.encounterContext = encounterContext
+            self.outputDataConfig = outputDataConfig
+            self.patientContext = patientContext
+            self.text = text
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.datasetId, forKey: .datasetId)
+            request.encodePath(self.domainId, key: "domainId")
+            try container.encodeIfPresent(self.encounterContext, forKey: .encounterContext)
+            try container.encode(self.outputDataConfig, forKey: .outputDataConfig)
+            try container.encodeIfPresent(self.patientContext, forKey: .patientContext)
+            try container.encode(self.text, forKey: .text)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "[\\s\\S]*\\S[\\s\\S]*")
+            try self.validate(self.datasetId, name: "datasetId", parent: name, max: 64)
+            try self.validate(self.datasetId, name: "datasetId", parent: name, min: 1)
+            try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-z0-9]{1,64}$")
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 25)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 20)
+            try self.validate(self.domainId, name: "domainId", parent: name, pattern: "^(hai-|dom-)[a-z0-9]+$")
+            try self.encounterContext?.validate(name: "\(name).encounterContext")
+            try self.outputDataConfig.validate(name: "\(name).outputDataConfig")
+            try self.patientContext?.validate(name: "\(name).patientContext")
+            try self.validate(self.text, name: "text", parent: name, pattern: "[\\s\\S]*\\S[\\s\\S]*")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case datasetId = "datasetId"
+            case encounterContext = "encounterContext"
+            case outputDataConfig = "outputDataConfig"
+            case patientContext = "patientContext"
+            case text = "text"
+        }
+    }
+
+    public struct StartMedicalCodingJobResponse: AWSDecodableShape {
+        /// The date and time that the medical coding job was created.
+        public let creationTime: Date?
+        /// The Amazon Resource Name (ARN) of the medical coding job.
+        public let jobArn: String
+        /// The unique identifier of the medical coding job.
+        public let jobId: String
+
+        @inlinable
+        public init(creationTime: Date? = nil, jobArn: String, jobId: String) {
+            self.creationTime = creationTime
+            self.jobArn = jobArn
+            self.jobId = jobId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case creationTime = "creationTime"
+            case jobArn = "jobArn"
+            case jobId = "jobId"
         }
     }
 
@@ -1624,7 +2600,7 @@ extension ConnectHealth {
         public let mediaSampleRateHertz: Int?
         /// The Request identifier
         public let requestId: String?
-        /// The output stream containing transcript events
+        /// The output stream that contains transcript events, periodontal chart events, checklist events, and errors.
         public let responseStream: AWSEventStream<MedicalScribeOutputStream>
         /// The Session identifier
         public let sessionId: String?
@@ -1736,6 +2712,84 @@ extension ConnectHealth {
             case jobArn = "jobArn"
             case jobId = "jobId"
         }
+    }
+
+    public struct SubmitFeedbackRequest: AWSEncodableShape {
+        /// The identifier of the artifact source. For a clinical document, this is the session ID. For a set of medical codes, this is the medical coding job ID.
+        public let artifactSourceId: String
+        /// The type of artifact that you submit feedback for. The following values are valid:   CLINICAL_DOC is the clinical document generated for an ambient documentation session.   MEDICAL_CODES is the set of medical codes generated by a medical coding job.
+        public let artifactType: FeedbackArtifactType
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+        public let clientToken: String?
+        /// Optional comments about the feedback.
+        public let comments: String?
+        /// The unique identifier of the parent Domain.
+        public let domainId: String
+        /// The Amazon S3 URI of the clinical document or set of medical codes that Amazon Connect Health generated.
+        public let generatedArtifactS3Uri: String?
+        /// The Amazon Simple Storage Service (Amazon S3) URI of the final artifact that the clinician signed.
+        public let signedArtifactS3Uri: String
+        /// The unique identifier of the Subscription.
+        public let subscriptionId: String?
+
+        @inlinable
+        public init(artifactSourceId: String, artifactType: FeedbackArtifactType, clientToken: String? = SubmitFeedbackRequest.idempotencyToken(), comments: String? = nil, domainId: String, generatedArtifactS3Uri: String? = nil, signedArtifactS3Uri: String, subscriptionId: String? = nil) {
+            self.artifactSourceId = artifactSourceId
+            self.artifactType = artifactType
+            self.clientToken = clientToken
+            self.comments = comments
+            self.domainId = domainId
+            self.generatedArtifactS3Uri = generatedArtifactS3Uri
+            self.signedArtifactS3Uri = signedArtifactS3Uri
+            self.subscriptionId = subscriptionId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.artifactSourceId, forKey: .artifactSourceId)
+            try container.encode(self.artifactType, forKey: .artifactType)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.comments, forKey: .comments)
+            request.encodePath(self.domainId, key: "domainId")
+            try container.encodeIfPresent(self.generatedArtifactS3Uri, forKey: .generatedArtifactS3Uri)
+            try container.encode(self.signedArtifactS3Uri, forKey: .signedArtifactS3Uri)
+            try container.encodeIfPresent(self.subscriptionId, forKey: .subscriptionId)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.artifactSourceId, name: "artifactSourceId", parent: name, max: 36)
+            try self.validate(self.artifactSourceId, name: "artifactSourceId", parent: name, min: 36)
+            try self.validate(self.artifactSourceId, name: "artifactSourceId", parent: name, pattern: "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 128)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.comments, name: "comments", parent: name, max: 4096)
+            try self.validate(self.comments, name: "comments", parent: name, min: 1)
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 25)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 20)
+            try self.validate(self.domainId, name: "domainId", parent: name, pattern: "^(hai-|dom-)[a-z0-9]+$")
+            try self.validate(self.generatedArtifactS3Uri, name: "generatedArtifactS3Uri", parent: name, max: 1024)
+            try self.validate(self.generatedArtifactS3Uri, name: "generatedArtifactS3Uri", parent: name, pattern: "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?$")
+            try self.validate(self.signedArtifactS3Uri, name: "signedArtifactS3Uri", parent: name, max: 1024)
+            try self.validate(self.signedArtifactS3Uri, name: "signedArtifactS3Uri", parent: name, pattern: "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?$")
+            try self.validate(self.subscriptionId, name: "subscriptionId", parent: name, max: 25)
+            try self.validate(self.subscriptionId, name: "subscriptionId", parent: name, min: 25)
+            try self.validate(self.subscriptionId, name: "subscriptionId", parent: name, pattern: "^sub-[a-zA-Z0-9]{21}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case artifactSourceId = "artifactSourceId"
+            case artifactType = "artifactType"
+            case clientToken = "clientToken"
+            case comments = "comments"
+            case generatedArtifactS3Uri = "generatedArtifactS3Uri"
+            case signedArtifactS3Uri = "signedArtifactS3Uri"
+            case subscriptionId = "subscriptionId"
+        }
+    }
+
+    public struct SubmitFeedbackResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct SubscriptionDescription: AWSDecodableShape {
@@ -1914,6 +2968,38 @@ extension ConnectHealth {
             case ehrRole = "ehrRole"
             case idcApplicationId = "idcApplicationId"
             case idcRegion = "idcRegion"
+        }
+    }
+
+    public struct DatasetArtifacts: AWSDecodableShape {
+        /// The results of building a medical coding dataset.
+        public let medicalCoding: MedicalCodingDatasetArtifacts?
+
+        @inlinable
+        public init(medicalCoding: MedicalCodingDatasetArtifacts? = nil) {
+            self.medicalCoding = medicalCoding
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case medicalCoding = "medicalCoding"
+        }
+    }
+
+    public struct DatasetConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The configuration of a medical coding dataset, which tailors medical coding jobs to your coded examples.
+        public let medicalCoding: MedicalCodingDatasetConfig?
+
+        @inlinable
+        public init(medicalCoding: MedicalCodingDatasetConfig? = nil) {
+            self.medicalCoding = medicalCoding
+        }
+
+        public func validate(name: String) throws {
+            try self.medicalCoding?.validate(name: "\(name).medicalCoding")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case medicalCoding = "medicalCoding"
         }
     }
 }

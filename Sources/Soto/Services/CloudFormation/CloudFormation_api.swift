@@ -241,7 +241,7 @@ public struct CloudFormation: AWSService {
         return try await self.cancelUpdateStack(input, logger: logger)
     }
 
-    /// Continues rolling back a stack from UPDATE_ROLLBACK_FAILED to UPDATE_ROLLBACK_COMPLETE state. Depending on the cause of the failure, you can manually fix the error and continue the rollback. By continuing the rollback, you can return your stack to a working state (the UPDATE_ROLLBACK_COMPLETE state) and then try to update the stack again. A stack enters the UPDATE_ROLLBACK_FAILED state when CloudFormation can't roll back all changes after a failed stack update. For example, this might occur when a stack attempts to roll back to an old database that was deleted outside of CloudFormation. Because CloudFormation doesn't know the instance was deleted, it assumes the instance still exists and attempts to roll back to it, causing the update rollback to fail. For more information, see Continue rolling back an update in the CloudFormation User Guide. For information for troubleshooting a failed update rollback, see Update rollback failed.
+    /// Continues rolling back a stack from UPDATE_ROLLBACK_FAILED to UPDATE_ROLLBACK_COMPLETE state. Depending on the cause of the failure, you can manually fix the error and continue the rollback. By continuing the rollback, you can return your stack to a working state (the UPDATE_ROLLBACK_COMPLETE state) and then try to update the stack again. A stack enters the UPDATE_ROLLBACK_FAILED state when CloudFormation can't roll back all changes after a failed stack update. For example, this might occur when a stack attempts to roll back to an old database that was deleted outside of CloudFormation. Because CloudFormation doesn't know the instance was deleted, it assumes the instance still exists and attempts to roll back to it, causing the update rollback to fail. For more information, see Continue rolling back an update in the CloudFormation User Guide. For information for troubleshooting a failed update rollback, see Update rollback failed.  ForceRollback and ResourcesToSkip are mutually exclusive. For details, see the ForceRollback parameter.
     @Sendable
     @inlinable
     public func continueUpdateRollback(_ input: ContinueUpdateRollbackInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ContinueUpdateRollbackOutput {
@@ -254,10 +254,11 @@ public struct CloudFormation: AWSService {
             logger: logger
         )
     }
-    /// Continues rolling back a stack from UPDATE_ROLLBACK_FAILED to UPDATE_ROLLBACK_COMPLETE state. Depending on the cause of the failure, you can manually fix the error and continue the rollback. By continuing the rollback, you can return your stack to a working state (the UPDATE_ROLLBACK_COMPLETE state) and then try to update the stack again. A stack enters the UPDATE_ROLLBACK_FAILED state when CloudFormation can't roll back all changes after a failed stack update. For example, this might occur when a stack attempts to roll back to an old database that was deleted outside of CloudFormation. Because CloudFormation doesn't know the instance was deleted, it assumes the instance still exists and attempts to roll back to it, causing the update rollback to fail. For more information, see Continue rolling back an update in the CloudFormation User Guide. For information for troubleshooting a failed update rollback, see Update rollback failed.
+    /// Continues rolling back a stack from UPDATE_ROLLBACK_FAILED to UPDATE_ROLLBACK_COMPLETE state. Depending on the cause of the failure, you can manually fix the error and continue the rollback. By continuing the rollback, you can return your stack to a working state (the UPDATE_ROLLBACK_COMPLETE state) and then try to update the stack again. A stack enters the UPDATE_ROLLBACK_FAILED state when CloudFormation can't roll back all changes after a failed stack update. For example, this might occur when a stack attempts to roll back to an old database that was deleted outside of CloudFormation. Because CloudFormation doesn't know the instance was deleted, it assumes the instance still exists and attempts to roll back to it, causing the update rollback to fail. For more information, see Continue rolling back an update in the CloudFormation User Guide. For information for troubleshooting a failed update rollback, see Update rollback failed.  ForceRollback and ResourcesToSkip are mutually exclusive. For details, see the ForceRollback parameter.
     ///
     /// Parameters:
     ///   - clientRequestToken: A unique identifier for this ContinueUpdateRollback request. Specify this token if you plan to retry requests so that CloudFormation knows that you're not attempting to continue the rollback to a stack with the same name. You might retry ContinueUpdateRollback requests to ensure that CloudFormation successfully received them.
+    ///   - forceRollback: Specifies whether CloudFormation forces the rollback to continue by skipping resources currently in the UPDATE_FAILED state. Use this instead of listing each resource individually in ResourcesToSkip. Only resources that entered the UPDATE_FAILED state because a rollback failed are skipped. If you don't specify a value, the default is false and CloudFormation doesn't skip any resources.  ForceRollback and ResourcesToSkip are mutually exclusive. Specifying both in the same request returns a validation error.  We recommend that you troubleshoot resources before skipping them. CloudFormation sets the status of the skipped resources to UPDATE_COMPLETE and continues to roll back the stack, including resources in nested stacks. After the rollback completes, the skipped resources no longer match the resources in the stack template. Before performing another stack update, you must update the stack or resources to be consistent with each other. If you don't, subsequent stack updates might fail, and the stack will become unrecoverable. Drift detection reports skipped resources as NOT_CHECKED. For guidance, see Continue rolling back an update in the CloudFormation User Guide.
     ///   - resourcesToSkip: A list of the logical IDs of the resources that CloudFormation skips during the continue update rollback operation. You can specify only resources that are in the UPDATE_FAILED state because a rollback failed. You can't specify resources that are in the UPDATE_FAILED state for other reasons, for example, because an update was canceled. To check why a resource update failed, use the DescribeStackResources action, and view the resource status reason.  Specify this property to skip rolling back resources that CloudFormation can't successfully roll back. We recommend that you  troubleshoot resources before skipping them. CloudFormation sets the status of the specified resources to UPDATE_COMPLETE and continues to roll back the stack. After the rollback is complete, the state of the skipped resources will be inconsistent with the state of the resources in the stack template. Before performing another stack update, you must update the stack or resources to be consistent with each other. If you don't, subsequent stack updates might fail, and the stack will become unrecoverable.  Specify the minimum number of resources required to successfully roll back your stack. For example, a failed resource update might cause dependent resources to fail. In this case, it might not be necessary to skip the dependent resources. To skip resources that are part of nested stacks, use the following format: NestedStackName.ResourceLogicalID. If you want to specify the logical ID of a stack resource (Type: AWS::CloudFormation::Stack) in the ResourcesToSkip list, then its corresponding embedded stack must be in one of the following states: DELETE_IN_PROGRESS, DELETE_COMPLETE, or DELETE_FAILED.  Don't confuse a child stack's name with its corresponding logical ID defined in the parent stack. For an example of a continue update rollback operation with nested stacks, see Continue rolling back from failed nested stack updates.
     ///   - roleARN: The Amazon Resource Name (ARN) of an IAM role that CloudFormation assumes to roll back the stack. CloudFormation uses the role's credentials to make calls on your behalf. CloudFormation always uses this role for all future operations on the stack. Provided that users have permission to operate on the stack, CloudFormation uses this role even if the users don't have permission to pass it. Ensure that the role grants least permission. If you don't specify a value, CloudFormation uses the role that was previously associated with the stack. If no role is available, CloudFormation uses a temporary session that's generated from your user credentials.
     ///   - stackName: The name or the unique ID of the stack that you want to continue rolling back.  Don't specify the name of a nested stack (a stack that was created by using the AWS::CloudFormation::Stack resource). Instead, use this operation on the parent stack (the stack that contains the AWS::CloudFormation::Stack resource).
@@ -265,6 +266,7 @@ public struct CloudFormation: AWSService {
     @inlinable
     public func continueUpdateRollback(
         clientRequestToken: String? = nil,
+        forceRollback: Bool? = nil,
         resourcesToSkip: [String]? = nil,
         roleARN: String? = nil,
         stackName: String? = nil,
@@ -272,6 +274,7 @@ public struct CloudFormation: AWSService {
     ) async throws -> ContinueUpdateRollbackOutput {
         let input = ContinueUpdateRollbackInput(
             clientRequestToken: clientRequestToken, 
+            forceRollback: forceRollback, 
             resourcesToSkip: resourcesToSkip, 
             roleARN: roleARN, 
             stackName: stackName
@@ -306,7 +309,7 @@ public struct CloudFormation: AWSService {
     ///   - importExistingResources: Indicates if the change set auto-imports resources that already exist. For more information, see Import Amazon Web Services resources into a CloudFormation stack automatically in the CloudFormation User Guide.  This parameter can only import resources that have custom names in templates. For more information, see name type in the CloudFormation User Guide. To import resources that do not accept custom names, such as EC2 instances, use the ResourcesToImport parameter instead.
     ///   - includeNestedStacks: Creates a change set for the all nested stacks specified in the template. The default behavior of this action is set to False. To include nested sets in a change set, specify True.
     ///   - notificationARNs: The Amazon Resource Names (ARNs) of Amazon SNS topics that CloudFormation associates with the stack. To remove all associated notification topics, specify an empty list.
-    ///   - onStackFailure: Determines what action will be taken if stack creation fails. If this parameter is specified, the DisableRollback parameter to the ExecuteChangeSet API operation must not be specified. This must be one of these values:    DELETE - Deletes the change set if the stack creation fails. This is only valid when the ChangeSetType parameter is set to CREATE. If the deletion of the stack fails, the status of the stack is DELETE_FAILED.    DO_NOTHING - if the stack creation fails, do nothing. This is equivalent to specifying true for the DisableRollback parameter to the ExecuteChangeSet API operation.    ROLLBACK - if the stack creation fails, roll back the stack. This is equivalent to specifying false for the DisableRollback parameter to the ExecuteChangeSet API operation.   For nested stacks, when the OnStackFailure parameter is set to DELETE for the change set for the parent stack, any failure in a child stack will cause the parent stack creation to fail and all stacks to be deleted.
+    ///   - onStackFailure: Determines what action will be taken if stack creation fails. If this parameter is specified, the DisableRollback parameter to the ExecuteChangeSet API operation must not be specified. This must be one of these values:    DELETE – Deletes the stack if the stack creation fails. This is only valid when the ChangeSetType parameter is set to CREATE. If the deletion of the stack fails, the status of the stack is DELETE_FAILED.    DO_NOTHING – If the stack creation fails, do nothing. This is equivalent to specifying true for the DisableRollback parameter to the ExecuteChangeSet API operation.    ROLLBACK – If the stack creation fails, roll back the stack. This is equivalent to specifying false for the DisableRollback parameter to the ExecuteChangeSet API operation.   For nested stacks, when the OnStackFailure parameter is set to DELETE for the change set for the parent stack, any failure in a child stack will cause the parent stack creation to fail and all stacks to be deleted.
     ///   - parameters: A list of Parameter structures that specify input parameters for the change set. For more information, see the Parameter data type.
     ///   - resourcesToImport: The resources to import into your stack.
     ///   - resourceTypes: Specifies which resource types you can work with, such as AWS::EC2::Instance or Custom::MyCustomInstance. If the list of resource types doesn't include a resource type that you're updating, the stack update fails. By default, CloudFormation grants permissions to all resource types. IAM uses this parameter for condition keys in IAM policies for CloudFormation. For more information, see Control CloudFormation access with Identity and Access Management in the CloudFormation User Guide.  Only one of the Capabilities and ResourceType parameters can be specified.
@@ -602,15 +605,18 @@ public struct CloudFormation: AWSService {
     ///   - administrationRoleARN: The Amazon Resource Name (ARN) of the IAM role to use to create this StackSet. Specify an IAM role only if you are using customized administrator roles to control which users or groups can manage specific StackSets within the same administrator account. For more information, see Grant self-managed permissions in the CloudFormation User Guide. Valid only if the permissions model is SELF_MANAGED.
     ///   - autoDeployment: Describes whether StackSets automatically deploys to Organizations accounts that are added to the target organization or organizational unit (OU). For more information, see Enable or disable automatic deployments for StackSets in Organizations in the CloudFormation User Guide. Required if the permissions model is SERVICE_MANAGED. (Not used with self-managed permissions.)
     ///   - callAs: Specifies whether you are acting as an account administrator in the organization's management account or as a delegated administrator in a member account. By default, SELF is specified. Use SELF for StackSets with self-managed permissions.   To create a StackSet with service-managed permissions while signed in to the management account, specify SELF.   To create a StackSet with service-managed permissions while signed in to a delegated administrator account, specify DELEGATED_ADMIN. Your Amazon Web Services account must be registered as a delegated admin in the management account. For more information, see Register a delegated administrator in the CloudFormation User Guide.   StackSets with service-managed permissions are created in the management account, including StackSets that are created by delegated administrators. Valid only if the permissions model is SERVICE_MANAGED.
-    ///   - capabilities: In some cases, you must explicitly acknowledge that your StackSet template contains certain capabilities in order for CloudFormation to create the StackSet and related stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account; for example, by creating new IAM users. For those StackSets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must create the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To create the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  StackSets with service-managed permissions don't currently support the use of macros in templates. (This includes the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) Even if you specify this capability for a StackSet with service-managed permissions, if you reference a macro in your template the StackSet operation will fail.
+    ///   - capabilities: In some cases, you must explicitly acknowledge that your StackSet template contains certain capabilities in order for CloudFormation to create the StackSet and related stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account; for example, by creating new IAM users. For those StackSets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must create the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To create the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  With service-managed permissions, CloudFormation can process macros, nested stacks, and transforms in your StackSet template only when you provide a custom execution role template. (Macros include the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) The default service-managed execution role can't provision them: if you reference a macro in your template, the StackSet operation fails even when you specify this capability. To use macros, nested stacks, or transforms with service-managed permissions, specify a custom execution role template in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, and specify both CAPABILITY_NAMED_IAM and CAPABILITY_AUTO_EXPAND.
     ///   - clientRequestToken: A unique identifier for this CreateStackSet request. Specify this token if you plan to retry requests so that CloudFormation knows that you're not attempting to create another StackSet with the same name. You might retry CreateStackSet requests to ensure that CloudFormation successfully received them. If you don't specify an operation ID, the SDK generates one automatically.
     ///   - description: A description of the StackSet. You can use the description to identify the StackSet's purpose or other important information.
-    ///   - executionRoleName: The name of the IAM execution role to use to create the StackSet. If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. Valid only if the permissions model is SELF_MANAGED.
+    ///   - executionRoleName: The name of the IAM execution role that CloudFormation uses for StackSet operations in your target accounts. [Self-managed permissions] If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. [Service-managed permissions] Set this name when you use custom execution roles. The role that your custom execution role template provisions in your target accounts must have this same name, and the name must begin with stacksets-exec-custom-.
+    ///   - executionRoleTemplateBody: The body of the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.
+    ///   - executionRoleTemplateUrl: The URL of an Amazon S3 object that contains the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.
     ///   - managedExecution: Describes whether CloudFormation performs non-conflicting operations concurrently and queues conflicting operations.
     ///   - parameters: The input parameters for the StackSet template.
     ///   - permissionModel: Describes how the IAM roles required for StackSet operations are created. By default, SELF-MANAGED is specified.   With self-managed permissions, you must create the administrator and execution roles required to deploy to target accounts. For more information, see Grant self-managed permissions.   With service-managed permissions, StackSets automatically creates the IAM roles required to deploy to accounts managed by Organizations. For more information, see Activate trusted access for StackSets with Organizations.
     ///   - stackId: The stack ID you are importing into a new StackSet. Specify the Amazon Resource Name (ARN) of the stack.
     ///   - stackSetName: The name to associate with the StackSet. The name must be unique in the Region where you create your StackSet.  A stack name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and can't be longer than 128 characters.
+    ///   - stackSetOutputBucket: The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.
     ///   - tags: The key-value pairs to associate with this StackSet and the stacks created from it. CloudFormation also propagates these tags to supported resources that are created in the stacks. A maximum number of 50 tags can be specified. If you specify tags as part of a CreateStackSet action, CloudFormation checks to see if you have the required IAM permission to tag resources. If you don't, the entire CreateStackSet action fails with an access denied error, and the StackSet is not created.
     ///   - templateBody: The structure that contains the template body, with a minimum length of 1 byte and a maximum length of 51,200 bytes. Conditional: You must specify either the TemplateBody or the TemplateURL parameter, but not both.
     ///   - templateURL: The URL of a file that contains the template body. The URL must point to a template (maximum size: 1 MB) that's located in an Amazon S3 bucket or a Systems Manager document. The location for an Amazon S3 bucket must start with https://. S3 static website URLs are not supported. Conditional: You must specify either the TemplateBody or the TemplateURL parameter, but not both.
@@ -624,11 +630,14 @@ public struct CloudFormation: AWSService {
         clientRequestToken: String? = CreateStackSetInput.idempotencyToken(),
         description: String? = nil,
         executionRoleName: String? = nil,
+        executionRoleTemplateBody: String? = nil,
+        executionRoleTemplateUrl: String? = nil,
         managedExecution: ManagedExecution? = nil,
         parameters: [Parameter]? = nil,
         permissionModel: PermissionModels? = nil,
         stackId: String? = nil,
         stackSetName: String? = nil,
+        stackSetOutputBucket: String? = nil,
         tags: [Tag]? = nil,
         templateBody: String? = nil,
         templateURL: String? = nil,
@@ -642,11 +651,14 @@ public struct CloudFormation: AWSService {
             clientRequestToken: clientRequestToken, 
             description: description, 
             executionRoleName: executionRoleName, 
+            executionRoleTemplateBody: executionRoleTemplateBody, 
+            executionRoleTemplateUrl: executionRoleTemplateUrl, 
             managedExecution: managedExecution, 
             parameters: parameters, 
             permissionModel: permissionModel, 
             stackId: stackId, 
             stackSetName: stackSetName, 
+            stackSetOutputBucket: stackSetOutputBucket, 
             tags: tags, 
             templateBody: templateBody, 
             templateURL: templateURL
@@ -1467,7 +1479,7 @@ public struct CloudFormation: AWSService {
         return try await self.describeStackSet(input, logger: logger)
     }
 
-    /// Returns the description of the specified StackSet operation.  This API provides strongly consistent reads meaning it will always return the most up-to-date data.
+    /// Returns the description of the specified StackSet operation. Reports role provisioning and stack instances deployment progress in StatusDetails.Stages. A breakdown for each Amazon Web Services Region is available in RegionalStatusDetails.  This API provides strongly consistent reads meaning it will always return the most up-to-date data.
     @Sendable
     @inlinable
     public func describeStackSetOperation(_ input: DescribeStackSetOperationInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStackSetOperationOutput {
@@ -1480,7 +1492,7 @@ public struct CloudFormation: AWSService {
             logger: logger
         )
     }
-    /// Returns the description of the specified StackSet operation.  This API provides strongly consistent reads meaning it will always return the most up-to-date data.
+    /// Returns the description of the specified StackSet operation. Reports role provisioning and stack instances deployment progress in StatusDetails.Stages. A breakdown for each Amazon Web Services Region is available in RegionalStatusDetails.  This API provides strongly consistent reads meaning it will always return the most up-to-date data.
     ///
     /// Parameters:
     ///   - callAs: [Service-managed permissions] Specifies whether you are acting as an account administrator in the organization's management account or as a delegated administrator in a member account. By default, SELF is specified. Use SELF for StackSets with self-managed permissions.   If you are signed in to the management account, specify SELF.   If you are signed in to a delegated administrator account, specify DELEGATED_ADMIN. Your Amazon Web Services account must be registered as a delegated administrator in the management account. For more information, see Register a delegated administrator in the CloudFormation User Guide.
@@ -2123,7 +2135,7 @@ public struct CloudFormation: AWSService {
         return try await self.listGeneratedTemplates(input, logger: logger)
     }
 
-    /// Returns summaries of invoked Hooks. For more information, see View invocation summaries for CloudFormation Hooks in the CloudFormation Hooks User Guide. This operation supports the following parameter combinations:   No parameters: Returns all Hook invocation summaries.    TypeArn only: Returns summaries for a specific Hook.    TypeArn and Status: Returns summaries for a specific Hook filtered by status.    TargetId and TargetType: Returns summaries for a specific Hook invocation target.
+    /// Returns summaries of invoked Hooks. For more information, see View invocation summaries for CloudFormation Hooks in the CloudFormation Hooks User Guide. This operation supports the following parameter combinations:   No parameters: Returns all Hook invocation summaries.    TypeArn only: Returns summaries for a specific Hook.    TypeArn and Status: Returns summaries for a specific Hook filtered by status.    TargetId and TargetType: Returns summaries for a specific Hook invocation target.    HookCategory only: Returns summaries for the specified category.    HookCategory, TargetId, and TargetType set to CHANGE_SET: Returns summaries for the specified category and change set.   A response can contain no results and a NextToken. Continue calling with NextToken until no token is returned.
     @Sendable
     @inlinable
     public func listHookResults(_ input: ListHookResultsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHookResultsOutput {
@@ -2136,9 +2148,10 @@ public struct CloudFormation: AWSService {
             logger: logger
         )
     }
-    /// Returns summaries of invoked Hooks. For more information, see View invocation summaries for CloudFormation Hooks in the CloudFormation Hooks User Guide. This operation supports the following parameter combinations:   No parameters: Returns all Hook invocation summaries.    TypeArn only: Returns summaries for a specific Hook.    TypeArn and Status: Returns summaries for a specific Hook filtered by status.    TargetId and TargetType: Returns summaries for a specific Hook invocation target.
+    /// Returns summaries of invoked Hooks. For more information, see View invocation summaries for CloudFormation Hooks in the CloudFormation Hooks User Guide. This operation supports the following parameter combinations:   No parameters: Returns all Hook invocation summaries.    TypeArn only: Returns summaries for a specific Hook.    TypeArn and Status: Returns summaries for a specific Hook filtered by status.    TargetId and TargetType: Returns summaries for a specific Hook invocation target.    HookCategory only: Returns summaries for the specified category.    HookCategory, TargetId, and TargetType set to CHANGE_SET: Returns summaries for the specified category and change set.   A response can contain no results and a NextToken. Continue calling with NextToken until no token is returned.
     ///
     /// Parameters:
+    ///   - hookCategory: Filters results by Hook category. Can be used alone or with a CHANGE_SET target. Can't be used with TypeArn or Status. Valid values are:    MANAGED    Results from Hooks managed by Amazon Web Services.    CUSTOM    Results from all other Hooks, including Amazon Web Services published Hooks that you activate.
     ///   - nextToken: The token for the next set of items to return. (You received this token from a previous call.)
     ///   - status: Filters results by the status of Hook invocations. Can only be used in combination with TypeArn. Valid values are:    HOOK_IN_PROGRESS: The Hook is currently running.    HOOK_COMPLETE_SUCCEEDED: The Hook completed successfully.    HOOK_COMPLETE_FAILED: The Hook completed but failed validation.    HOOK_FAILED: The Hook encountered an error during execution.
     ///   - targetId: Filters results by the unique identifier of the target the Hook was invoked against. For change sets, this is the change set ARN. When the target is a Cloud Control API operation, this value must be the HookRequestToken returned by the Cloud Control API request. For more information on the HookRequestToken, see ProgressEvent. Required when TargetType is specified and cannot be used otherwise.
@@ -2147,6 +2160,7 @@ public struct CloudFormation: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func listHookResults(
+        hookCategory: HookCategory? = nil,
         nextToken: String? = nil,
         status: HookStatus? = nil,
         targetId: String? = nil,
@@ -2155,6 +2169,7 @@ public struct CloudFormation: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListHookResultsOutput {
         let input = ListHookResultsInput(
+            hookCategory: hookCategory, 
             nextToken: nextToken, 
             status: status, 
             targetId: targetId, 
@@ -2597,7 +2612,7 @@ public struct CloudFormation: AWSService {
         return try await self.listStackSetOperationResults(input, logger: logger)
     }
 
-    /// Returns summary information about operations performed on a StackSet.  This API provides eventually consistent reads meaning it may take some time but will eventually return the most up-to-date data.
+    /// Returns summary information about operations performed on a StackSet. Reports role provisioning and stack instances deployment progress in StatusDetails.Stages. The breakdown for each Amazon Web Services Region is available only from DescribeStackSetOperation.  This API provides eventually consistent reads meaning it may take some time but will eventually return the most up-to-date data.
     @Sendable
     @inlinable
     public func listStackSetOperations(_ input: ListStackSetOperationsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStackSetOperationsOutput {
@@ -2610,7 +2625,7 @@ public struct CloudFormation: AWSService {
             logger: logger
         )
     }
-    /// Returns summary information about operations performed on a StackSet.  This API provides eventually consistent reads meaning it may take some time but will eventually return the most up-to-date data.
+    /// Returns summary information about operations performed on a StackSet. Reports role provisioning and stack instances deployment progress in StatusDetails.Stages. The breakdown for each Amazon Web Services Region is available only from DescribeStackSetOperation.  This API provides eventually consistent reads meaning it may take some time but will eventually return the most up-to-date data.
     ///
     /// Parameters:
     ///   - callAs: [Service-managed permissions] Specifies whether you are acting as an account administrator in the organization's management account or as a delegated administrator in a member account. By default, SELF is specified. Use SELF for StackSets with self-managed permissions.   If you are signed in to the management account, specify SELF.   If you are signed in to a delegated administrator account, specify DELEGATED_ADMIN. Your Amazon Web Services account must be registered as a delegated administrator in the management account. For more information, see Register a delegated administrator in the CloudFormation User Guide.
@@ -3004,6 +3019,35 @@ public struct CloudFormation: AWSService {
         return try await self.registerType(input, logger: logger)
     }
 
+    /// Removes an alias from a stack. After the alias is removed successfully, it can no longer be used to reference the stack in API calls.
+    @Sendable
+    @inlinable
+    public func removeAlias(_ input: RemoveAliasInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "RemoveAlias", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes an alias from a stack. After the alias is removed successfully, it can no longer be used to reference the stack in API calls.
+    ///
+    /// Parameters:
+    ///   - aliasName: The alias name to remove.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func removeAlias(
+        aliasName: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = RemoveAliasInput(
+            aliasName: aliasName
+        )
+        return try await self.removeAlias(input, logger: logger)
+    }
+
     /// When specifying RollbackStack, you preserve the state of previously provisioned resources when an operation fails. You can check the status of the stack through the DescribeStacks operation. Rolls back the specified stack to the last known stable state from CREATE_FAILED or UPDATE_FAILED stack statuses. This operation will delete a stack if it doesn't contain a last known stable state. A last known stable state includes any status in a *_COMPLETE. This includes the following stack statuses.    CREATE_COMPLETE     UPDATE_COMPLETE     UPDATE_ROLLBACK_COMPLETE     IMPORT_COMPLETE     IMPORT_ROLLBACK_COMPLETE
     @Sendable
     @inlinable
@@ -3043,6 +3087,38 @@ public struct CloudFormation: AWSService {
             stackName: stackName
         )
         return try await self.rollbackStack(input, logger: logger)
+    }
+
+    /// Assigns an alias to an existing stack. An alias is an alternative name for a stack that can be used in place of the stack name in any CloudFormation API call that accepts the StackName parameter. This enables you to effectively rename a stack without recreating it. After setting an alias, both the original stack name and the alias resolve to the same stack. Setting an alias does not change the stack's ARN, physical resource IDs, or any deployed resources.  Each stack can have at most one alias. To change a stack's alias, first remove the existing alias using RemoveAlias, then set a new one.
+    @Sendable
+    @inlinable
+    public func setAlias(_ input: SetAliasInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "SetAlias", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Assigns an alias to an existing stack. An alias is an alternative name for a stack that can be used in place of the stack name in any CloudFormation API call that accepts the StackName parameter. This enables you to effectively rename a stack without recreating it. After setting an alias, both the original stack name and the alias resolve to the same stack. Setting an alias does not change the stack's ARN, physical resource IDs, or any deployed resources.  Each stack can have at most one alias. To change a stack's alias, first remove the existing alias using RemoveAlias, then set a new one.
+    ///
+    /// Parameters:
+    ///   - aliasName: The alias to assign to the stack. The alias can then be used in place of the stack name in any API call that accepts StackName. The name must be unique within the same account and Region. It cannot match an existing stack name or another active alias.  An alias name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and can't be longer than 128 characters.
+    ///   - stackName: The name or unique stack ID of the stack to assign an alias to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func setAlias(
+        aliasName: String? = nil,
+        stackName: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = SetAliasInput(
+            aliasName: aliasName, 
+            stackName: stackName
+        )
+        return try await self.setAlias(input, logger: logger)
     }
 
     /// Sets a stack policy for a specified stack.
@@ -3505,10 +3581,12 @@ public struct CloudFormation: AWSService {
     ///   - administrationRoleARN: [Self-managed permissions] The Amazon Resource Name (ARN) of the IAM role to use to update this StackSet. Specify an IAM role only if you are using customized administrator roles to control which users or groups can manage specific StackSets within the same administrator account. For more information, see Grant self-managed permissions in the CloudFormation User Guide. If you specified a customized administrator role when you created the StackSet, you must specify a customized administrator role, even if it is the same customized administrator role used with this StackSet previously.
     ///   - autoDeployment: [Service-managed permissions] Describes whether StackSets automatically deploys to Organizations accounts that are added to a target organization or organizational unit (OU). For more information, see Enable or disable automatic deployments for StackSets in Organizations in the CloudFormation User Guide. If you specify AutoDeployment, don't specify DeploymentTargets or Regions.
     ///   - callAs: [Service-managed permissions] Specifies whether you are acting as an account administrator in the organization's management account or as a delegated administrator in a member account. By default, SELF is specified. Use SELF for StackSets with self-managed permissions.   If you are signed in to the management account, specify SELF.   If you are signed in to a delegated administrator account, specify DELEGATED_ADMIN. Your Amazon Web Services account must be registered as a delegated administrator in the management account. For more information, see Register a delegated administrator in the CloudFormation User Guide.
-    ///   - capabilities: In some cases, you must explicitly acknowledge that your stack template contains certain capabilities in order for CloudFormation to update the StackSet and its associated stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must update the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To update the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  StackSets with service-managed permissions do not currently support the use of macros in templates. (This includes the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) Even if you specify this capability for a StackSet with service-managed permissions, if you reference a macro in your template the StackSet operation will fail.
+    ///   - capabilities: In some cases, you must explicitly acknowledge that your stack template contains certain capabilities in order for CloudFormation to update the StackSet and its associated stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must update the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To update the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  With service-managed permissions, CloudFormation can process macros, nested stacks, and transforms in your StackSet template only when you provide a custom execution role template. (Macros include the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) The default service-managed execution role can't provision them: if you reference a macro in your template, the StackSet operation fails even when you specify this capability. To use macros, nested stacks, or transforms with service-managed permissions, specify a custom execution role template in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, and specify both CAPABILITY_NAMED_IAM and CAPABILITY_AUTO_EXPAND.
     ///   - deploymentTargets: [Service-managed permissions] The Organizations accounts in which to update associated stack instances. To update all the stack instances associated with this StackSet, do not specify DeploymentTargets or Regions. If the StackSet update includes changes to the template (that is, if TemplateBody or TemplateURL is specified), or the Parameters, CloudFormation marks all stack instances with a status of OUTDATED prior to updating the stack instances in the specified accounts and Amazon Web Services Regions. If the StackSet update doesn't include changes to the template or parameters, CloudFormation updates the stack instances in the specified accounts and Regions, while leaving all other stack instances with their existing stack instance status.
     ///   - description: A brief description of updates that you are making.
-    ///   - executionRoleName: [Self-managed permissions] The name of the IAM execution role to use to update the stack set. If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. If you specify a customized execution role, CloudFormation uses that role to update the stack. If you do not specify a customized execution role, CloudFormation performs the update using the role previously associated with the StackSet, so long as you have permissions to perform operations on the StackSet.
+    ///   - executionRoleName: The name of the IAM execution role that CloudFormation uses for StackSet operations in your target accounts. [Self-managed permissions] The name of the IAM execution role to use to update the stack set. If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. If you specify a customized execution role, CloudFormation uses that role to update the stack. If you do not specify a customized execution role, CloudFormation performs the update using the role previously associated with the StackSet, so long as you have permissions to perform operations on the StackSet. [Service-managed permissions] Set this name when you use custom execution roles. The role that your custom execution role template provisions in your target accounts must have this same name, and the name must begin with stacksets-exec-custom-. You don't need to specify this parameter if an execution role name is already configured for the StackSet and you aren't changing it.
+    ///   - executionRoleTemplateBody: The body of the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.
+    ///   - executionRoleTemplateUrl: The URL of an Amazon S3 object that contains the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.
     ///   - managedExecution: Describes whether CloudFormation performs non-conflicting operations concurrently and queues conflicting operations.
     ///   - operationId: The unique ID for this StackSet operation. The operation ID also functions as an idempotency token, to ensure that CloudFormation performs the StackSet operation only once, even if you retry the request multiple times. You might retry StackSet operation requests to ensure that CloudFormation successfully received them. If you don't specify an operation ID, CloudFormation generates one automatically. Repeating this StackSet operation with a new operation ID retries all stack instances whose status is OUTDATED.
     ///   - operationPreferences: Preferences for how CloudFormation performs this StackSet operation.
@@ -3516,9 +3594,11 @@ public struct CloudFormation: AWSService {
     ///   - permissionModel: Describes how the IAM roles required for StackSet operations are created. You cannot modify PermissionModel if there are stack instances associated with your stack set.   With self-managed permissions, you must create the administrator and execution roles required to deploy to target accounts. For more information, see Grant self-managed permissions.   With service-managed permissions, StackSets automatically creates the IAM roles required to deploy to accounts managed by Organizations. For more information, see Activate trusted access for StackSets with Organizations.
     ///   - regions: The Amazon Web Services Regions in which to update associated stack instances. If you specify Regions, you must also specify accounts in which to update StackSet instances. To update all the stack instances associated with this StackSet, do not specify the Accounts or Regions properties. If the StackSet update includes changes to the template (that is, if the TemplateBody or TemplateURL properties are specified), or the Parameters property, CloudFormation marks all stack instances with a status of OUTDATED prior to updating the stack instances in the specified accounts and Regions. If the StackSet update does not include changes to the template or parameters, CloudFormation updates the stack instances in the specified accounts and Regions, while leaving all other stack instances with their existing stack instance status.
     ///   - stackSetName: The name or unique ID of the StackSet that you want to update.
+    ///   - stackSetOutputBucket: The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.
     ///   - tags: The key-value pairs to associate with this StackSet and the stacks created from it. CloudFormation also propagates these tags to supported resources that are created in the stacks. You can specify a maximum number of 50 tags. If you specify tags for this parameter, those tags replace any list of tags that are currently associated with this StackSet. This means:   If you don't specify this parameter, CloudFormation doesn't modify the stack's tags.   If you specify any tags using this parameter, you must specify all the tags that you want associated with this StackSet, even tags you've specified before (for example, when creating the StackSet or during a previous update of the StackSet.). Any tags that you don't include in the updated list of tags are removed from the StackSet, and therefore from the stacks and resources as well.   If you specify an empty value, CloudFormation removes all currently associated tags.   If you specify new tags as part of an UpdateStackSet action, CloudFormation checks to see if you have the required IAM permission to tag resources. If you omit tags that are currently associated with the StackSet from the list of tags you specify, CloudFormation assumes that you want to remove those tags from the StackSet, and checks to see if you have permission to untag resources. If you don't have the necessary permission(s), the entire UpdateStackSet action fails with an access denied error, and the StackSet is not updated.
     ///   - templateBody: The structure that contains the template body, with a minimum length of 1 byte and a maximum length of 51,200 bytes. Conditional: You must specify only one of the following parameters: TemplateBody or TemplateURL—or set UsePreviousTemplate to true.
     ///   - templateURL: The URL of a file that contains the template body. The URL must point to a template (maximum size: 1 MB) that is located in an Amazon S3 bucket or a Systems Manager document. The location for an Amazon S3 bucket must start with https://. S3 static website URLs are not supported. Conditional: You must specify only one of the following parameters: TemplateBody or TemplateURL—or set UsePreviousTemplate to true.
+    ///   - useAdminExecutionRole: Specifies whether CloudFormation uses the default service-managed execution role instead of a custom execution role in target accounts. If you set this to true, CloudFormation ignores any custom execution role template specified in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl.
     ///   - usePreviousTemplate: Use the existing template that's associated with the StackSet that you're updating. Conditional: You must specify only one of the following parameters: TemplateBody or TemplateURL—or set UsePreviousTemplate to true.
     ///   - logger: Logger use during operation
     @inlinable
@@ -3531,6 +3611,8 @@ public struct CloudFormation: AWSService {
         deploymentTargets: DeploymentTargets? = nil,
         description: String? = nil,
         executionRoleName: String? = nil,
+        executionRoleTemplateBody: String? = nil,
+        executionRoleTemplateUrl: String? = nil,
         managedExecution: ManagedExecution? = nil,
         operationId: String? = UpdateStackSetInput.idempotencyToken(),
         operationPreferences: StackSetOperationPreferences? = nil,
@@ -3538,9 +3620,11 @@ public struct CloudFormation: AWSService {
         permissionModel: PermissionModels? = nil,
         regions: [String]? = nil,
         stackSetName: String? = nil,
+        stackSetOutputBucket: String? = nil,
         tags: [Tag]? = nil,
         templateBody: String? = nil,
         templateURL: String? = nil,
+        useAdminExecutionRole: Bool? = nil,
         usePreviousTemplate: Bool? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateStackSetOutput {
@@ -3553,6 +3637,8 @@ public struct CloudFormation: AWSService {
             deploymentTargets: deploymentTargets, 
             description: description, 
             executionRoleName: executionRoleName, 
+            executionRoleTemplateBody: executionRoleTemplateBody, 
+            executionRoleTemplateUrl: executionRoleTemplateUrl, 
             managedExecution: managedExecution, 
             operationId: operationId, 
             operationPreferences: operationPreferences, 
@@ -3560,9 +3646,11 @@ public struct CloudFormation: AWSService {
             permissionModel: permissionModel, 
             regions: regions, 
             stackSetName: stackSetName, 
+            stackSetOutputBucket: stackSetOutputBucket, 
             tags: tags, 
             templateBody: templateBody, 
             templateURL: templateURL, 
+            useAdminExecutionRole: useAdminExecutionRole, 
             usePreviousTemplate: usePreviousTemplate
         )
         return try await self.updateStackSet(input, logger: logger)
@@ -3636,7 +3724,7 @@ public struct CloudFormation: AWSService {
 extension CloudFormation {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: CloudFormation, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

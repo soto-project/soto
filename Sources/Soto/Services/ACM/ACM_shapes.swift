@@ -25,6 +25,159 @@ import Foundation
 extension ACM {
     // MARK: Enums
 
+    public enum AccountScopeMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Collect from every account in the organization. AccountIds and OrganizationalUnitIds must be
+        /// absent or empty.
+        case allAccounts = "ALL_ACCOUNTS"
+        /// Collect from every account except the listed accounts and organizational units.
+        case exclude = "EXCLUDE"
+        /// Collect only from the listed accounts and organizational units.
+        case include = "INCLUDE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmCertificateArnMatch: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Every certificate the ACM certificate has held, including the current one and ones a renewal or reimport
+        /// replaced.
+        case any = "ANY"
+        /// The certificate the ACM certificate holds now.
+        case current = "CURRENT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmCertificateExport: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmCertificateKeyPairOrigin: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case acme = "ACME"
+        case awsManaged = "AWS_MANAGED"
+        case customerProvided = "CUSTOMER_PROVIDED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmCertificateManagedBy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cloudfront = "CLOUDFRONT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmCertificateStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case expired = "EXPIRED"
+        case failed = "FAILED"
+        case inactive = "INACTIVE"
+        case issued = "ISSUED"
+        case pendingValidation = "PENDING_VALIDATION"
+        case revoked = "REVOKED"
+        case validationTimedOut = "VALIDATION_TIMED_OUT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmCertificateType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `private` = "PRIVATE"
+        case amazonIssued = "AMAZON_ISSUED"
+        case imported = "IMPORTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmFailureReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case additionalVerificationRequired = "ADDITIONAL_VERIFICATION_REQUIRED"
+        case caaError = "CAA_ERROR"
+        case domainNotAllowed = "DOMAIN_NOT_ALLOWED"
+        case domainValidationDenied = "DOMAIN_VALIDATION_DENIED"
+        case invalidPublicDomain = "INVALID_PUBLIC_DOMAIN"
+        case noAvailableContacts = "NO_AVAILABLE_CONTACTS"
+        case other = "OTHER"
+        case pcaAccessDenied = "PCA_ACCESS_DENIED"
+        case pcaInvalidArgs = "PCA_INVALID_ARGS"
+        case pcaInvalidArn = "PCA_INVALID_ARN"
+        case pcaInvalidDuration = "PCA_INVALID_DURATION"
+        case pcaInvalidState = "PCA_INVALID_STATE"
+        case pcaLimitExceeded = "PCA_LIMIT_EXCEEDED"
+        case pcaNameConstraintsValidation = "PCA_NAME_CONSTRAINTS_VALIDATION"
+        case pcaRequestFailed = "PCA_REQUEST_FAILED"
+        case pcaResourceNotFound = "PCA_RESOURCE_NOT_FOUND"
+        case slrNotFound = "SLR_NOT_FOUND"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmMetadataCertificateExport: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmMetadataRevocationReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aACompromise = "A_A_COMPROMISE"
+        case affiliationChanged = "AFFILIATION_CHANGED"
+        case caCompromise = "CA_COMPROMISE"
+        case certificateHold = "CERTIFICATE_HOLD"
+        case cessationOfOperation = "CESSATION_OF_OPERATION"
+        case keyCompromise = "KEY_COMPROMISE"
+        case privilegeWithdrawn = "PRIVILEGE_WITHDRAWN"
+        case removeFromCrl = "REMOVE_FROM_CRL"
+        case superceded = "SUPERCEDED"
+        case superseded = "SUPERSEDED"
+        case unspecified = "UNSPECIFIED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmMetadataValidationMethod: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case dns = "DNS"
+        case email = "EMAIL"
+        case http = "HTTP"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmRenewalEligibility: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case eligible = "ELIGIBLE"
+        case ineligible = "INELIGIBLE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmRenewalStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failed = "FAILED"
+        case pendingAutoRenewal = "PENDING_AUTO_RENEWAL"
+        case pendingValidation = "PENDING_VALIDATION"
+        case success = "SUCCESS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmRevocationReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aACompromise = "A_A_COMPROMISE"
+        case affiliationChanged = "AFFILIATION_CHANGED"
+        case caCompromise = "CA_COMPROMISE"
+        case certificateHold = "CERTIFICATE_HOLD"
+        case cessationOfOperation = "CESSATION_OF_OPERATION"
+        case keyCompromise = "KEY_COMPROMISE"
+        case privilegeWithdrawn = "PRIVILEGE_WITHDRAWN"
+        case removeFromCrl = "REMOVE_FROM_CRL"
+        case superceded = "SUPERCEDED"
+        case superseded = "SUPERSEDED"
+        case unspecified = "UNSPECIFIED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmUpdateStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failed = "FAILED"
+        case pendingDomainValidation = "PENDING_DOMAIN_VALIDATION"
+        case success = "SUCCESS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmUpdateType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case domainValidationMethod = "DOMAIN_VALIDATION_METHOD"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AcmValidationMethod: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case dns = "DNS"
+        case email = "EMAIL"
+        case http = "HTTP"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AcmeAccountStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case deactivated = "DEACTIVATED"
         case revoked = "REVOKED"
@@ -78,6 +231,27 @@ extension ACM {
         public var description: String { return self.rawValue }
     }
 
+    public enum CertificateHealthSeverity: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The highest open finding is critical.
+        case critical = "CRITICAL"
+        /// Rules apply to the certificate and it has no open findings.
+        case healthy = "HEALTHY"
+        /// The highest open finding is high.
+        case high = "HIGH"
+        /// The only open findings are informational.
+        case informational = "INFORMATIONAL"
+        /// The highest open finding is low.
+        case low = "LOW"
+        /// The highest open finding is medium.
+        case medium = "MEDIUM"
+        /// Findings were evaluated and no rule applies to the certificate, for example because it is not current in any
+        /// ACM certificate.
+        case notApplicable = "NOT_APPLICABLE"
+        /// No evaluation has run for this certificate yet.
+        case notEvaluated = "NOT_EVALUATED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum CertificateKeyPairOrigin: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case acme = "ACME"
         case awsManaged = "AWS_MANAGED"
@@ -114,9 +288,25 @@ extension ACM {
         public var description: String { return self.rawValue }
     }
 
+    public enum CertificateUsage: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case clientAndServerAuth = "CLIENT_AND_SERVER_AUTH"
+        case clientAuthOnly = "CLIENT_AUTH_ONLY"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ComparisonOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case contains = "CONTAINS"
         case equals = "EQUALS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DomainMatch: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Every name that contains the value anywhere. The value must be at least 3 characters.
+        case contains = "CONTAINS"
+        /// The name exactly.
+        case equals = "EQUALS"
+        /// The name and every name under it.
+        case inDomain = "IN_DOMAIN"
         public var description: String { return self.rawValue }
     }
 
@@ -170,6 +360,229 @@ extension ACM {
         public var description: String { return self.rawValue }
     }
 
+    public enum FindingReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Returned by NO_USAGE_EVIDENCE. Every current certificate in the series is expired or revoked, and none is in
+        /// use.
+        case expiredNotInUse = "EXPIRED_NOT_IN_USE"
+        /// Returned by NO_USAGE_EVIDENCE. The inventory can observe where the certificate is used, and no usage has been
+        /// observed.
+        case notInUse = "NOT_IN_USE"
+        /// Returned by NO_USAGE_EVIDENCE. The certificate is imported, issued through ACME, or exported, so it might be
+        /// used outside ACM-integrated services, where the inventory cannot observe its usage.
+        case usageNotObservable = "USAGE_NOT_OBSERVABLE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FindingRuleId: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// ACM has not renewed the series, and the valid current certificate that expires first is past the point where
+        /// renewal should have started.
+        case acmRenewalOverdue = "ACM_RENEWAL_OVERDUE"
+        /// A resource uses a current certificate in the series that is expired or revoked. At least one other current
+        /// certificate in the series is valid. Move the resource to a valid certificate. If no current certificate in the
+        /// series is valid, NO_VALID_CERTIFICATE is returned instead, so the two rules never apply to the same series.
+        case expiredCertificateInUse = "EXPIRED_CERTIFICATE_IN_USE"
+        /// ACM does not renew the series, because it was imported or issued through ACME, and the valid current certificate
+        /// that expires first is within its expiry window. By default, the window is 45 days. For a certificate valid less than 141 days,
+        /// the window is a third of its validity, minus 2 days. For an ACME certificate, the window is at most 25 days. The
+        /// rule does not apply to a certificate valid 51 days or less.
+        case expiringSoon = "EXPIRING_SOON"
+        /// No current certificate in the series has an observed usage.
+        case noUsageEvidence = "NO_USAGE_EVIDENCE"
+        /// Every current certificate in the series is expired or revoked, and the series is in use. If at least one current
+        /// certificate is valid and a resource uses an expired or revoked one, EXPIRED_CERTIFICATE_IN_USE is returned
+        /// instead.
+        case noValidCertificate = "NO_VALID_CERTIFICATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FindingSeverity: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Needs action now: the certificate is failing or about to fail.
+        case critical = "CRITICAL"
+        /// Serious: the certificate fails soon unless someone acts.
+        case high = "HIGH"
+        /// Worth knowing; no action needed.
+        case informational = "INFORMATIONAL"
+        /// Minor: worth cleaning up.
+        case low = "LOW"
+        /// Should be fixed: left alone, the problem can cause a failure later.
+        case medium = "MEDIUM"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryAggregate: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Groups certificates by fixed expiry windows. Each window counts whole days from the result's UpdatedAt to
+        /// NotAfter, rounded down. The windows are: expired, 0 to 7, 8 to 30, 31 to 60, 61 to 90, and 91 or more.
+        case expiryWindow = "EXPIRY_WINDOW"
+        /// Groups certificates by InventoryCertificate.HighestFindingSeverity. Each group's Value is the
+        /// CertificateHealthSeverity value. The NOT_EVALUATED group counts the certificates whose findings have not been
+        /// evaluated yet. This is CertificateCount minus the evaluated groups. Like every ranked group, it is omitted when
+        /// its count is 0.
+        case highestFindingSeverity = "HIGHEST_FINDING_SEVERITY"
+        /// Groups certificates by usage presence. Value is "true" for certificates with at least one observed usage, and
+        /// "false" for certificates with none.
+        case inUse = "IN_USE"
+        /// Groups certificates by X509Details.IssuanceType.
+        case issuanceType = "ISSUANCE_TYPE"
+        /// Groups certificates by X509Details.KeyAlgorithm. A key algorithm without its own InventoryKeyAlgorithm value
+        /// counts under OTHER.
+        case keyAlgorithm = "KEY_ALGORITHM"
+        /// Groups certificates by Region code.
+        case region = "REGION"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryAggregateStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The aggregate was computed, and Groups holds the result.
+        case complete = "COMPLETE"
+        /// The precomputed data for this aggregate is not ready, so Groups and UpdatedAt are absent. For example,
+        /// EXPIRY_WINDOW is FAILED before its counts are first computed, and when its latest computation is more than 48
+        /// hours old. HIGHEST_FINDING_SEVERITY with GroupBy is FAILED until the organization's per-type counts have first
+        /// been computed. Other aggregates in the same response are not affected. Retry later.
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryAssociationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The ACM certificate holds this certificate now.
+        case current = "CURRENT"
+        /// A renewal or reimport replaced this certificate in the ACM certificate.
+        case replaced = "REPLACED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryCertificateType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// A certificate that ACM issued and manages through Automatic Certificate Management Environment (ACME).
+        case acme = "ACME"
+        /// A certificate imported into ACM.
+        case imported = "IMPORTED"
+        /// Any other certificate, such as one that AWS Private CA issued outside ACM, or one that is held in neither ACM
+        /// nor AWS Private CA.
+        case other = "OTHER"
+        /// A privately trusted certificate that ACM issued from AWS Private Certificate Authority (AWS Private CA).
+        case privateTls = "PRIVATE_TLS"
+        /// A publicly trusted certificate that ACM issued.
+        case publicTls = "PUBLIC_TLS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryHighestFindingSeverityGroupBy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Breaks the severity groups down by InventoryCertificateType.
+        case certificateType = "CERTIFICATE_TYPE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryKeyAlgorithm: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Elliptic curve P-256 (prime256v1).
+        case ecPrime256V1 = "EC_prime256v1"
+        /// Elliptic curve P-384 (secp384r1).
+        case ecSecp384R1 = "EC_secp384r1"
+        /// Elliptic curve P-521 (secp521r1).
+        case ecSecp521R1 = "EC_secp521r1"
+        /// EdDSA with the Ed25519 curve.
+        case ed25519 = "ED25519"
+        /// EdDSA with the Ed448 curve.
+        case ed448 = "ED448"
+        /// A key algorithm that has no value of its own in this list.
+        case other = "OTHER"
+        /// RSA with a 1024-bit key.
+        case rsa1024 = "RSA_1024"
+        /// RSA with a 2048-bit key.
+        case rsa2048 = "RSA_2048"
+        /// RSA with a 3072-bit key.
+        case rsa3072 = "RSA_3072"
+        /// RSA with a 4096-bit key.
+        case rsa4096 = "RSA_4096"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryNotificationChannel: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// An Amazon SNS topic.
+        case sns = "SNS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryNotificationDeliveryStatusCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The latest notification was delivered.
+        case delivered = "DELIVERED"
+        /// The latest notification could not be delivered. The configuration is kept.
+        case deliveryFailed = "DELIVERY_FAILED"
+        /// The topic has not been verified since the latest save with Enabled true. Nothing is delivered.
+        case pendingVerification = "PENDING_VERIFICATION"
+        /// The topic rejected the verification message, for example because its policy or key policy does not allow
+        /// AWS Certificate Manager to publish. Nothing is delivered.
+        case verificationFailed = "VERIFICATION_FAILED"
+        /// The topic accepted a verification message. Notifications are delivered.
+        case verified = "VERIFIED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryNotificationFrequency: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// One notification per certificate each day.
+        case daily = "DAILY"
+        /// One notification per certificate.
+        case once = "ONCE"
+        /// One notification per certificate each week.
+        case weekly = "WEEKLY"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventorySortOrder: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Smallest or earliest first.
+        case ascending = "ASCENDING"
+        /// Largest or latest first.
+        case descending = "DESCENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Collection is off, and the configuration is kept. If the organization has an ACM plan, a DISABLED request keeps
+        /// collection on until the plan ends at the end of the billing period. Status stays ENABLED until then.
+        case disabled = "DISABLED"
+        /// Collection is on.
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryTier: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The Essentials plan.
+        case essentials = "ESSENTIALS"
+        /// The Pro plan.
+        case pro = "PRO"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryTierStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The plan is in effect.
+        case active = "ACTIVE"
+        /// The plan was requested and is not yet in effect.
+        case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InventoryUsageStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Observed in use at least once.
+        case inUse = "IN_USE"
+        /// No observed usages.
+        case notInUse = "NOT_IN_USE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum IssuanceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Issued by AWS Certificate Manager.
+        case amazonIssued = "AMAZON_ISSUED"
+        /// Issued elsewhere and observed in use, without being held in AWS Certificate Manager (ACM).
+        case external = "EXTERNAL"
+        /// Issued elsewhere and imported into AWS Certificate Manager (ACM).
+        case imported = "IMPORTED"
+        /// Issued by a certificate authority in AWS Private CA without ACM, such as through the AWS Private CA
+        /// IssueCertificate operation. ACM does not manage or renew it.
+        case privateCaDirect = "PRIVATE_CA_DIRECT"
+        /// Issued by AWS Certificate Manager (ACM) from a certificate authority in AWS Private Certificate Authority (AWS
+        /// Private CA). ACM manages and renews it.
+        case privateCaIssued = "PRIVATE_CA_ISSUED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum KeyAlgorithm: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case ecPrime256V1 = "EC-prime256v1"
         case ecSecp384R1 = "EC-secp384r1"
@@ -196,8 +609,120 @@ extension ACM {
         public var description: String { return self.rawValue }
     }
 
+    public enum LifecycleManagementStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Certificate actions are off.
+        case disabled = "DISABLED"
+        /// Certificate actions are on.
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum MaterialType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// An X.509 certificate.
+        case x509Certificate = "X509_CERTIFICATE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PrevalidationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case dnsPrevalidation = "DNS_PREVALIDATION"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrivateCaCertificateAuthorityRelationship: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The certificate is the certificate authority's own certificate.
+        case caCertificate = "CA_CERTIFICATE"
+        /// The certificate authority issued the certificate.
+        case issuedBy = "ISSUED_BY"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrivateCaCertificateAuthorityStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case creating = "CREATING"
+        case deleted = "DELETED"
+        case disabled = "DISABLED"
+        case expired = "EXPIRED"
+        case failed = "FAILED"
+        case pendingCertificate = "PENDING_CERTIFICATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrivateCaCertificateAuthorityType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case root = "ROOT"
+        case subordinate = "SUBORDINATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrivateCaCertificateAuthorityUsageMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case generalPurpose = "GENERAL_PURPOSE"
+        case shortLivedCertificate = "SHORT_LIVED_CERTIFICATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrivateCaCrlType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case complete = "COMPLETE"
+        case partitioned = "PARTITIONED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrivateCaKeyStorageSecurityStandard: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ccpcLevel1OrHigher = "CCPC_LEVEL_1_OR_HIGHER"
+        case fips1402Level2OrHigher = "FIPS_140_2_LEVEL_2_OR_HIGHER"
+        case fips1402Level3OrHigher = "FIPS_140_2_LEVEL_3_OR_HIGHER"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrivateCaMetadataCertificateAuthorityStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case creating = "CREATING"
+        case deleted = "DELETED"
+        case disabled = "DISABLED"
+        case expired = "EXPIRED"
+        case failed = "FAILED"
+        case pendingCertificate = "PENDING_CERTIFICATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrivateCaRevocationReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aACompromise = "A_A_COMPROMISE"
+        case affiliationChanged = "AFFILIATION_CHANGED"
+        case certificateAuthorityCompromise = "CERTIFICATE_AUTHORITY_COMPROMISE"
+        case cessationOfOperation = "CESSATION_OF_OPERATION"
+        case keyCompromise = "KEY_COMPROMISE"
+        case privilegeWithdrawn = "PRIVILEGE_WITHDRAWN"
+        case superseded = "SUPERSEDED"
+        case unspecified = "UNSPECIFIED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrivateCaS3ObjectAcl: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case bucketOwnerFullControl = "BUCKET_OWNER_FULL_CONTROL"
+        case publicRead = "PUBLIC_READ"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ProvisioningStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The feature is not set up.
+        case disabled = "DISABLED"
+        /// The feature is being removed from the organization's accounts.
+        case disabling = "DISABLING"
+        /// The feature is set up in every account in scope.
+        case enabled = "ENABLED"
+        /// The feature is being set up in the organization's accounts.
+        case enabling = "ENABLING"
+        /// Setup or removal stopped. ProvisioningStatusReason says why.
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ProvisioningStatusReasonCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Setup or removal stopped for a reason that has no code of its own. The message describes the cause. For example,
+        /// a requested opt-in Region is not enabled in the management account or the delegated administrator account. The
+        /// message then names that account and each Region that is not enabled. After the account enables those Regions,
+        /// call PutInventoryConfiguration again with Status ENABLED to retry setup.
+        case internalFailure = "INTERNAL_FAILURE"
+        /// AWS Organizations trusted access for AWS Certificate Manager is turned off.
+        case trustedAccessDisabled = "TRUSTED_ACCESS_DISABLED"
         public var description: String { return self.rawValue }
     }
 
@@ -210,6 +735,26 @@ extension ACM {
 
     public enum RecordType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case cname = "CNAME"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RegionalScopeMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Collect from every Region. Regions must be absent.
+        case allRegions = "ALL_REGIONS"
+        /// Collect from every Region except the listed ones.
+        case exclude = "EXCLUDE"
+        /// Collect only from the listed Regions.
+        case include = "INCLUDE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RelatedResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// A certificate in AWS Certificate Manager (ACM).
+        case acmCertificate = "ACM_CERTIFICATE"
+        /// A certificate that AWS Private CA issued.
+        case pcaCertificate = "PCA_CERTIFICATE"
+        /// A certificate authority in AWS Private CA.
+        case pcaCertificateAuthority = "PCA_CERTIFICATE_AUTHORITY"
         public var description: String { return self.rawValue }
     }
 
@@ -239,6 +784,12 @@ extension ACM {
         case superceded = "SUPERCEDED"
         case superseded = "SUPERSEDED"
         case unspecified = "UNSPECIFIED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RootHierarchyType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case n2AmazonManaged = "N2_AMAZON_MANAGED"
+        case n2Sfg2AmazonManaged = "N2_SFG2_AMAZON_MANAGED"
         public var description: String { return self.rawValue }
     }
 
@@ -278,6 +829,23 @@ extension ACM {
         public var description: String { return self.rawValue }
     }
 
+    public enum SortField: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// HighestFindingSeverity, in severity order. Descending order is CRITICAL, HIGH, MEDIUM, LOW, INFORMATIONAL,
+        /// HEALTHY, NOT_APPLICABLE, then NOT_EVALUATED. Ascending order is the reverse. NOT_EVALUATED ranks below every
+        /// evaluated severity, so it sorts last when descending and first when ascending.
+        case highestFindingSeverity = "HIGHEST_FINDING_SEVERITY"
+        /// The end of the validity period.
+        case notAfter = "NOT_AFTER"
+        /// The start of the validity period.
+        case notBefore = "NOT_BEFORE"
+        /// The subject distinguished name, compared character by character as stored. Certificates without a
+        /// subject sort last.
+        case subject = "SUBJECT"
+        /// The number of observed usages.
+        case usageCount = "USAGE_COUNT"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SortOrder: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case ascending = "ASCENDING"
         case descending = "DESCENDING"
@@ -291,6 +859,14 @@ extension ACM {
         public var description: String { return self.rawValue }
     }
 
+    public enum TotalCountRelation: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The count is a lower bound: at least this many match.
+        case atLeast = "AT_LEAST"
+        /// The count is exact.
+        case exact = "EXACT"
+        public var description: String { return self.rawValue }
+    }
+
     public enum UpdateStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case failed = "FAILED"
         case pendingDomainValidation = "PENDING_DOMAIN_VALIDATION"
@@ -300,6 +876,14 @@ extension ACM {
 
     public enum UpdateType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case domainValidationMethod = "DOMAIN_VALIDATION_METHOD"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum UsageTargetResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// A Kubernetes pod in an Amazon EKS cluster. Value is namespace/pod-name/pod-UID.
+        case eksPod = "EKS_POD"
+        /// A host, named by its host name.
+        case host = "HOST"
         public var description: String { return self.rawValue }
     }
 
@@ -327,6 +911,8 @@ extension ACM {
         case managedBy(CertificateManagedBy)
         /// Filter by certificate renewal status.
         case renewalStatus(RenewalStatus)
+        /// Filter by root hierarchy type. Specify N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED to return Amazon N2 certificates.
+        case rootHierarchyType(RootHierarchyType)
         /// Filter by certificate status.
         case status(CertificateStatus)
         /// Filter by certificate type.
@@ -353,6 +939,8 @@ extension ACM {
                 try container.encode(value, forKey: .managedBy)
             case .renewalStatus(let value):
                 try container.encode(value, forKey: .renewalStatus)
+            case .rootHierarchyType(let value):
+                try container.encode(value, forKey: .rootHierarchyType)
             case .status(let value):
                 try container.encode(value, forKey: .status)
             case .type(let value):
@@ -385,9 +973,41 @@ extension ACM {
             case inUse = "InUse"
             case managedBy = "ManagedBy"
             case renewalStatus = "RenewalStatus"
+            case rootHierarchyType = "RootHierarchyType"
             case status = "Status"
             case type = "Type"
             case validationMethod = "ValidationMethod"
+        }
+    }
+
+    public enum AgentUsageDetail: AWSDecodableShape, Sendable {
+        /// A usage the provider reported while it renewed one configured certificate.
+        case automation(AgentAutomationDetail)
+        /// A usage the provider observed while it scanned a host for served certificates.
+        case discovery(AgentDiscoveryDetail)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .automation:
+                let value = try container.decode(AgentAutomationDetail.self, forKey: .automation)
+                self = .automation(value)
+            case .discovery:
+                let value = try container.decode(AgentDiscoveryDetail.self, forKey: .discovery)
+                self = .discovery(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case automation = "Automation"
+            case discovery = "Discovery"
         }
     }
 
@@ -545,6 +1165,321 @@ extension ACM {
         }
     }
 
+    public enum InventoryAggregateRequest: AWSEncodableShape, Sendable {
+        /// Requests expiry-window groups.
+        case expiryWindow(InventoryExpiryWindowOptions)
+        /// Requests groups by the highest severity among each certificate's open findings. Certificates whose findings have
+        /// not been evaluated are counted in a NOT_EVALUATED group, so the groups sum to CertificateCount.
+        case highestFindingSeverity(InventoryHighestFindingSeverityOptions)
+        /// Requests usage-presence groups.
+        case inUse(InventoryInUseOptions)
+        /// Requests issuance-type groups.
+        case issuanceType(InventoryIssuanceTypeOptions)
+        /// Requests key-algorithm groups.
+        case keyAlgorithm(InventoryKeyAlgorithmOptions)
+        /// Requests Region groups.
+        case region(InventoryRegionOptions)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .expiryWindow(let value):
+                try container.encode(value, forKey: .expiryWindow)
+            case .highestFindingSeverity(let value):
+                try container.encode(value, forKey: .highestFindingSeverity)
+            case .inUse(let value):
+                try container.encode(value, forKey: .inUse)
+            case .issuanceType(let value):
+                try container.encode(value, forKey: .issuanceType)
+            case .keyAlgorithm(let value):
+                try container.encode(value, forKey: .keyAlgorithm)
+            case .region(let value):
+                try container.encode(value, forKey: .region)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiryWindow = "ExpiryWindow"
+            case highestFindingSeverity = "HighestFindingSeverity"
+            case inUse = "InUse"
+            case issuanceType = "IssuanceType"
+            case keyAlgorithm = "KeyAlgorithm"
+            case region = "Region"
+        }
+    }
+
+    public enum InventoryFilterPredicate: AWSEncodableShape, Sendable {
+        /// Matches certificates with a related resource in this account. An account outside the organization matches
+        /// nothing. When you combine it with Region, the account and the Region can come from different related resources.
+        case accountId(String)
+        /// Matches certificates by the ARN of a related ACM certificate. It can match the certificate the ACM certificate
+        /// holds now, or every certificate it has held. The ARN is compared exactly, case included, as ACM reports it.
+        case acmCertificateArn(AcmCertificateArnPredicate)
+        /// Matches the certificate's DNS subject alternative names and subject common name, without regard to case.
+        case domain(DomainPredicate)
+        /// Matches the certificate's HighestFindingSeverity. NOT_EVALUATED matches exactly the certificates whose
+        /// findings have not been evaluated yet.
+        case highestFindingSeverity(CertificateHealthSeverity)
+        /// Matches one certificate by its identifier. Used alone, it looks up a single certificate.
+        case identifier(String)
+        /// Matches the certificate's X509Details.IssuanceType, not the issuance type of a related resource.
+        case issuanceType(IssuanceType)
+        /// Matches the certificate's X509Details.Issuer distinguished name exactly, including case. It does not
+        /// match a certificate authority ARN. To match part of the name, use IssuerWords.
+        case issuer(String)
+        /// Matches certificates whose X509Details.Issuer distinguished name contains every word of the value. Words can be
+        /// in any order, and case does not matter.
+        /// Words are split the same way the inventory splits the issuer name: at spaces and at punctuation, such as commas,
+        /// equals signs, and hyphens. Letters joined by a period, a colon, or an apostrophe stay one word, such as
+        /// example.com, x:y, or l'exemple. Each Chinese, Japanese, or Korean (CJK) ideograph is a separate word.
+        /// Each word must match a whole word of the name. For example, amazon rsa and O=Amazon both match CN=Amazon RSA
+        /// 2048 M03,O=Amazon,C=US, but amaz does not.
+        /// The value must hold at least one letter or digit, and at most 64 words. The IssuerWords values of one filter can
+        /// hold at most 512 words in total. Some characters, such as emoji, symbols, and ideographs, each count as one word
+        /// toward these limits. IssuerWords does not match a certificate authority ARN.
+        case issuerWords(String)
+        /// Matches the certificate's key algorithm.
+        case keyAlgorithm(InventoryKeyAlgorithm)
+        /// Matches the certificate's material type.
+        case materialType(MaterialType)
+        /// Matches certificates whose NotAfter falls in the range.
+        case notAfter(InventoryTimeRange)
+        /// Matches the certificate that AWS Private Certificate Authority (AWS Private CA) issued with this certificate
+        /// ARN. The ARN is compared exactly, case included, as AWS Private CA reports it.
+        case pcaCertificateArn(String)
+        /// Matches certificates by the ARN of a related AWS Private CA certificate authority. It can match the certificates
+        /// the certificate authority issued, or its own certificate. The ARN is compared exactly, case included, as AWS
+        /// Private CA reports it.
+        case pcaCertificateAuthorityArn(PrivateCaCertificateAuthorityArnPredicate)
+        /// Matches certificates with a related resource in this Region. When you combine it with AccountId, the account and
+        /// the Region can come from different related resources.
+        case region(String)
+        /// Matches certificates with a related resource of this type. Usage targets, such as load balancers, are
+        /// not related resources.
+        case relatedResourceType(RelatedResourceType)
+        /// Matches the certificate's X509Details.SignatureAlgorithm, such as SHA256WITHRSA. The value is a free string, not
+        /// a closed list. It is compared in uppercase as a whole value, so sha256WithRSA matches SHA256WITHRSA, but SHA256
+        /// matches nothing. Leading and trailing whitespace is ignored. A certificate with no recorded signature algorithm
+        /// matches no value.
+        case signatureAlgorithm(String)
+        /// IN_USE matches certificates observed in use; NOT_IN_USE matches certificates with no observed usages.
+        case usageStatus(InventoryUsageStatus)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .accountId(let value):
+                try container.encode(value, forKey: .accountId)
+            case .acmCertificateArn(let value):
+                try container.encode(value, forKey: .acmCertificateArn)
+            case .domain(let value):
+                try container.encode(value, forKey: .domain)
+            case .highestFindingSeverity(let value):
+                try container.encode(value, forKey: .highestFindingSeverity)
+            case .identifier(let value):
+                try container.encode(value, forKey: .identifier)
+            case .issuanceType(let value):
+                try container.encode(value, forKey: .issuanceType)
+            case .issuer(let value):
+                try container.encode(value, forKey: .issuer)
+            case .issuerWords(let value):
+                try container.encode(value, forKey: .issuerWords)
+            case .keyAlgorithm(let value):
+                try container.encode(value, forKey: .keyAlgorithm)
+            case .materialType(let value):
+                try container.encode(value, forKey: .materialType)
+            case .notAfter(let value):
+                try container.encode(value, forKey: .notAfter)
+            case .pcaCertificateArn(let value):
+                try container.encode(value, forKey: .pcaCertificateArn)
+            case .pcaCertificateAuthorityArn(let value):
+                try container.encode(value, forKey: .pcaCertificateAuthorityArn)
+            case .region(let value):
+                try container.encode(value, forKey: .region)
+            case .relatedResourceType(let value):
+                try container.encode(value, forKey: .relatedResourceType)
+            case .signatureAlgorithm(let value):
+                try container.encode(value, forKey: .signatureAlgorithm)
+            case .usageStatus(let value):
+                try container.encode(value, forKey: .usageStatus)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .accountId(let value):
+                try self.validate(value, name: "accountId", parent: name, max: 12)
+                try self.validate(value, name: "accountId", parent: name, min: 12)
+                try self.validate(value, name: "accountId", parent: name, pattern: "^[0-9]{12}$")
+            case .acmCertificateArn(let value):
+                try value.validate(name: "\(name).acmCertificateArn")
+            case .domain(let value):
+                try value.validate(name: "\(name).domain")
+            case .identifier(let value):
+                try self.validate(value, name: "identifier", parent: name, max: 64)
+                try self.validate(value, name: "identifier", parent: name, min: 1)
+                try self.validate(value, name: "identifier", parent: name, pattern: "^[a-z0-9]{1,64}$")
+            case .issuer(let value):
+                try self.validate(value, name: "issuer", parent: name, max: 1024)
+                try self.validate(value, name: "issuer", parent: name, min: 1)
+            case .issuerWords(let value):
+                try self.validate(value, name: "issuerWords", parent: name, max: 1024)
+                try self.validate(value, name: "issuerWords", parent: name, min: 1)
+            case .pcaCertificateArn(let value):
+                try self.validate(value, name: "pcaCertificateArn", parent: name, max: 200)
+                try self.validate(value, name: "pcaCertificateArn", parent: name, min: 5)
+                try self.validate(value, name: "pcaCertificateArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:certificate-authority/[\\w+=,.@-]+/certificate/[\\w+=,.@-]+$")
+            case .pcaCertificateAuthorityArn(let value):
+                try value.validate(name: "\(name).pcaCertificateAuthorityArn")
+            case .region(let value):
+                try self.validate(value, name: "region", parent: name, max: 32)
+                try self.validate(value, name: "region", parent: name, min: 1)
+                try self.validate(value, name: "region", parent: name, pattern: "^[a-z]{2,4}(-[a-z]+)+-[0-9]+$")
+            case .signatureAlgorithm(let value):
+                try self.validate(value, name: "signatureAlgorithm", parent: name, max: 128)
+                try self.validate(value, name: "signatureAlgorithm", parent: name, min: 1)
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "AccountId"
+            case acmCertificateArn = "AcmCertificateArn"
+            case domain = "Domain"
+            case highestFindingSeverity = "HighestFindingSeverity"
+            case identifier = "Identifier"
+            case issuanceType = "IssuanceType"
+            case issuer = "Issuer"
+            case issuerWords = "IssuerWords"
+            case keyAlgorithm = "KeyAlgorithm"
+            case materialType = "MaterialType"
+            case notAfter = "NotAfter"
+            case pcaCertificateArn = "PcaCertificateArn"
+            case pcaCertificateAuthorityArn = "PcaCertificateAuthorityArn"
+            case region = "Region"
+            case relatedResourceType = "RelatedResourceType"
+            case signatureAlgorithm = "SignatureAlgorithm"
+            case usageStatus = "UsageStatus"
+        }
+    }
+
+    public indirect enum InventoryFilterStatement: AWSEncodableShape, Sendable {
+        /// Matches certificates that match every statement.
+        case and([InventoryFilterStatement])
+        /// Matches certificates that match the predicate.
+        case filter(InventoryFilterPredicate)
+        /// Matches certificates that do not match the statement.
+        case not(InventoryFilterStatement)
+        /// Matches certificates that match at least one statement.
+        case or([InventoryFilterStatement])
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .and(let value):
+                try container.encode(value, forKey: .and)
+            case .filter(let value):
+                try container.encode(value, forKey: .filter)
+            case .not(let value):
+                try container.encode(value, forKey: .not)
+            case .or(let value):
+                try container.encode(value, forKey: .or)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .and(let value):
+                try value.forEach {
+                    try $0.validate(name: "\(name).and[]")
+                }
+                try self.validate(value, name: "and", parent: name, max: 15)
+                try self.validate(value, name: "and", parent: name, min: 1)
+            case .filter(let value):
+                try value.validate(name: "\(name).filter")
+            case .not(let value):
+                try value.validate(name: "\(name).not")
+            case .or(let value):
+                try value.forEach {
+                    try $0.validate(name: "\(name).or[]")
+                }
+                try self.validate(value, name: "or", parent: name, max: 15)
+                try self.validate(value, name: "or", parent: name, min: 1)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case and = "And"
+            case filter = "Filter"
+            case not = "Not"
+            case or = "Or"
+        }
+    }
+
+    public enum InventoryRelatedResourceMetadata: AWSDecodableShape, Sendable {
+        /// Metadata of an ACM_CERTIFICATE, from ACM DescribeCertificate.
+        case acmCertificate(AcmMetadataCertificate)
+        /// Metadata of a PCA_CERTIFICATE_AUTHORITY, from AWS Private Certificate Authority (AWS Private CA)
+        /// DescribeCertificateAuthority.
+        case pcaCertificateAuthority(PrivateCaMetadataCertificateAuthority)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .acmCertificate:
+                let value = try container.decode(AcmMetadataCertificate.self, forKey: .acmCertificate)
+                self = .acmCertificate(value)
+            case .pcaCertificateAuthority:
+                let value = try container.decode(PrivateCaMetadataCertificateAuthority.self, forKey: .pcaCertificateAuthority)
+                self = .pcaCertificateAuthority(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case acmCertificate = "AcmCertificate"
+            case pcaCertificateAuthority = "PcaCertificateAuthority"
+        }
+    }
+
+    public enum UsageTarget: AWSDecodableShape, Sendable {
+        /// The ARN of the resource the certificate is attached to, such as a load balancer.
+        case arn(String)
+        /// The type and identifier of a target that has no ARN.
+        case resourceIdentifier(ResourceIdentifier)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .arn:
+                let value = try container.decode(String.self, forKey: .arn)
+                self = .arn(value)
+            case .resourceIdentifier:
+                let value = try container.decode(ResourceIdentifier.self, forKey: .resourceIdentifier)
+                self = .resourceIdentifier(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case resourceIdentifier = "ResourceIdentifier"
+        }
+    }
+
     public enum ValidationChallenge: AWSDecodableShape, Sendable {
         case dnsValidationChallenge(DnsValidationChallenge)
         case emailValidationChallenge(EmailValidationChallenge)
@@ -643,6 +1578,67 @@ extension ACM {
 
     // MARK: Shapes
 
+    public struct AccountScope: AWSEncodableShape & AWSDecodableShape {
+        /// The accounts to include or exclude.
+        public let accountIds: [String]?
+        /// How AccountIds and OrganizationalUnitIds are applied.
+        public let mode: AccountScopeMode
+        /// The organizational units to include or exclude.
+        public let organizationalUnitIds: [String]?
+
+        @inlinable
+        public init(accountIds: [String]? = nil, mode: AccountScopeMode, organizationalUnitIds: [String]? = nil) {
+            self.accountIds = accountIds
+            self.mode = mode
+            self.organizationalUnitIds = organizationalUnitIds
+        }
+
+        public func validate(name: String) throws {
+            try self.accountIds?.forEach {
+                try validate($0, name: "accountIds[]", parent: name, max: 12)
+                try validate($0, name: "accountIds[]", parent: name, min: 12)
+                try validate($0, name: "accountIds[]", parent: name, pattern: "^[0-9]{12}$")
+            }
+            try self.validate(self.accountIds, name: "accountIds", parent: name, max: 500)
+            try self.organizationalUnitIds?.forEach {
+                try validate($0, name: "organizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, min: 16)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, pattern: "^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$")
+            }
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, max: 100)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountIds = "AccountIds"
+            case mode = "Mode"
+            case organizationalUnitIds = "OrganizationalUnitIds"
+        }
+    }
+
+    public struct AcmCertificateArnPredicate: AWSEncodableShape {
+        /// Which of the ACM certificate's certificates to match.
+        public let match: AcmCertificateArnMatch
+        /// The ARN of the ACM certificate.
+        public let value: String
+
+        @inlinable
+        public init(match: AcmCertificateArnMatch, value: String) {
+            self.match = match
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 2048)
+            try self.validate(self.value, name: "value", parent: name, min: 20)
+            try self.validate(self.value, name: "value", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case match = "Match"
+            case value = "Value"
+        }
+    }
+
     public struct AcmCertificateMetadata: AWSDecodableShape {
         /// The ACME account identifier associated with the certificate.
         public let acmeAccountId: String?
@@ -650,6 +1646,8 @@ extension ACM {
         public let acmeEndpointArn: String?
         /// The origin of the certificate's key pair.
         public let certificateKeyPairOrigin: CertificateKeyPairOrigin?
+        /// The Extended Key Usage profile of the certificate. This value exists only for Amazon N2 certificates. If CertificateUsage was omitted from the request, this value is CLIENT_AND_SERVER_AUTH.
+        public let certificateUsage: CertificateUsage?
         /// The time at which the certificate was requested.
         public let createdAt: Date?
         /// Indicates whether the certificate has been exported.
@@ -670,6 +1668,8 @@ extension ACM {
         public let renewalStatus: RenewalStatus?
         /// The time at which the certificate was revoked. This value exists only when the certificate status is REVOKED.
         public let revokedAt: Date?
+        /// The root hierarchy from which the certificate was issued. This value exists only for Amazon N2 certificates, which have a Type of AMAZON_ISSUED.
+        public let rootHierarchyType: RootHierarchyType?
         /// The status of the certificate. A certificate enters status PENDING_VALIDATION upon being requested, unless it fails for any of the reasons given in the troubleshooting topic Certificate request fails. ACM makes repeated attempts to validate a certificate for 72 hours and then times out. If a certificate shows status FAILED or VALIDATION_TIMED_OUT, delete the request, correct the issue with DNS validation or Email validation, and try again. If validation succeeds, the certificate enters status ISSUED.
         public let status: CertificateStatus?
         /// The source of the certificate. For certificates provided by ACM, this value is AMAZON_ISSUED. For certificates that you imported with ImportCertificate, this value is IMPORTED. ACM does not provide managed renewal for imported certificates. For more information about the differences between certificates that you import and those that ACM provides, see Importing Certificates in the Certificate Manager User Guide.
@@ -678,10 +1678,11 @@ extension ACM {
         public let validationMethod: ValidationMethod?
 
         @inlinable
-        public init(acmeAccountId: String? = nil, acmeEndpointArn: String? = nil, certificateKeyPairOrigin: CertificateKeyPairOrigin? = nil, createdAt: Date? = nil, exported: Bool? = nil, exportOption: CertificateExport? = nil, importedAt: Date? = nil, inUse: Bool? = nil, issuedAt: Date? = nil, managedBy: CertificateManagedBy? = nil, renewalEligibility: RenewalEligibility? = nil, renewalStatus: RenewalStatus? = nil, revokedAt: Date? = nil, status: CertificateStatus? = nil, type: CertificateType? = nil, validationMethod: ValidationMethod? = nil) {
+        public init(acmeAccountId: String? = nil, acmeEndpointArn: String? = nil, certificateKeyPairOrigin: CertificateKeyPairOrigin? = nil, certificateUsage: CertificateUsage? = nil, createdAt: Date? = nil, exported: Bool? = nil, exportOption: CertificateExport? = nil, importedAt: Date? = nil, inUse: Bool? = nil, issuedAt: Date? = nil, managedBy: CertificateManagedBy? = nil, renewalEligibility: RenewalEligibility? = nil, renewalStatus: RenewalStatus? = nil, revokedAt: Date? = nil, rootHierarchyType: RootHierarchyType? = nil, status: CertificateStatus? = nil, type: CertificateType? = nil, validationMethod: ValidationMethod? = nil) {
             self.acmeAccountId = acmeAccountId
             self.acmeEndpointArn = acmeEndpointArn
             self.certificateKeyPairOrigin = certificateKeyPairOrigin
+            self.certificateUsage = certificateUsage
             self.createdAt = createdAt
             self.exported = exported
             self.exportOption = exportOption
@@ -692,6 +1693,7 @@ extension ACM {
             self.renewalEligibility = renewalEligibility
             self.renewalStatus = renewalStatus
             self.revokedAt = revokedAt
+            self.rootHierarchyType = rootHierarchyType
             self.status = status
             self.type = type
             self.validationMethod = validationMethod
@@ -701,6 +1703,7 @@ extension ACM {
             case acmeAccountId = "AcmeAccountId"
             case acmeEndpointArn = "AcmeEndpointArn"
             case certificateKeyPairOrigin = "CertificateKeyPairOrigin"
+            case certificateUsage = "CertificateUsage"
             case createdAt = "CreatedAt"
             case exported = "Exported"
             case exportOption = "ExportOption"
@@ -711,9 +1714,196 @@ extension ACM {
             case renewalEligibility = "RenewalEligibility"
             case renewalStatus = "RenewalStatus"
             case revokedAt = "RevokedAt"
+            case rootHierarchyType = "RootHierarchyType"
             case status = "Status"
             case type = "Type"
             case validationMethod = "ValidationMethod"
+        }
+    }
+
+    public struct AcmCertificateOptions: AWSEncodableShape {
+        /// Whether the certificate can be exported. ACM decides whether this value can change. For details, see
+        /// CertificateOptions in the AWS Certificate Manager API Reference.
+        public let export: AcmCertificateExport?
+        /// How ACM validates that the certificate's owner controls its domains.
+        public let validationMethod: AcmValidationMethod?
+
+        @inlinable
+        public init(export: AcmCertificateExport? = nil, validationMethod: AcmValidationMethod? = nil) {
+            self.export = export
+            self.validationMethod = validationMethod
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case export = "Export"
+            case validationMethod = "ValidationMethod"
+        }
+    }
+
+    public struct AcmMetadataCertificate: AWSDecodableShape {
+        /// The ACME account that requested the certificate, when ACM issued it through ACME. Absent otherwise.
+        public let acmeAccountId: String?
+        /// The ACME endpoint ARN the certificate was issued through, when ACM issued it through ACME. Absent otherwise.
+        public let acmeEndpointArn: String?
+        /// ACM CertificateAuthorityArn: the AWS Private Certificate Authority (AWS Private CA) certificate authority that
+        /// issued the certificate. Present only when Type is PRIVATE.
+        public let certificateAuthorityArn: String?
+        /// ACM CertificateKeyPairOrigin: where the certificate's key pair came from.
+        public let certificateKeyPairOrigin: AcmCertificateKeyPairOrigin?
+        /// ACM CreatedAt: when the certificate was requested from ACM. Absent when ACM did not return it.
+        public let createdAt: Date?
+        /// ACM DomainName: the certificate's primary domain name.
+        public let domainName: String?
+        /// ACM ImportedAt: when the certificate was imported. Present only when Type is IMPORTED.
+        public let importedAt: Date?
+        /// The number of AWS resources in the InUseBy list in ACM for this certificate, when the inventory last read it
+        /// (see UpdatedAt). For the resources the inventory observed, use ListInventoryUsages. The two can differ.
+        public let inUseByCount: Int64?
+        /// ACM IssuedAt: when ACM issued the certificate. Present only when Type is AMAZON_ISSUED.
+        public let issuedAt: Date?
+        /// ACM ManagedBy: the service that manages the certificate. Absent when no service manages it.
+        public let managedBy: AcmCertificateManagedBy?
+        /// ACM NotAfter: the end of the validity period of the certificate the ACM certificate holds.
+        public let notAfter: Date?
+        /// ACM Options: the export and validation options.
+        public let options: AcmMetadataCertificateOptions?
+        /// ACM RenewalEligibility: whether ACM can renew the certificate.
+        public let renewalEligibility: AcmRenewalEligibility?
+        /// ACM RenewalSummary, without its domain validation details. Present only when ACM reports a renewal.
+        public let renewalSummary: AcmRenewalSummary?
+        /// ACM RevocationReason. Present only when Status is REVOKED.
+        public let revocationReason: AcmMetadataRevocationReason?
+        /// ACM RevokedAt: when the certificate was revoked. Present only when Status is REVOKED.
+        public let revokedAt: Date?
+        /// ACM Serial: the serial number of the certificate the ACM certificate holds.
+        public let serial: String?
+        /// ACM Status: where the certificate is in its lifecycle. Some values might never appear here, because the
+        /// inventory records only the certificates it tracks.
+        public let status: AcmCertificateStatus?
+        /// ACM Type: how ACM holds the certificate.
+        public let type: AcmCertificateType?
+        /// When the inventory last read this from ACM, in UTC. This is the inventory's time, not a time ACM reports. The
+        /// UpdatedAt members of RenewalSummary and UpdateSummary are times ACM reports.
+        public let updatedAt: Date
+        /// ACM UpdateSummary, without its domain validation details. It is the last requested change to the certificate,
+        /// such as a new validation method. Present only when ACM reports one.
+        public let updateSummary: AcmUpdateSummary?
+
+        @inlinable
+        public init(acmeAccountId: String? = nil, acmeEndpointArn: String? = nil, certificateAuthorityArn: String? = nil, certificateKeyPairOrigin: AcmCertificateKeyPairOrigin? = nil, createdAt: Date? = nil, domainName: String? = nil, importedAt: Date? = nil, inUseByCount: Int64? = nil, issuedAt: Date? = nil, managedBy: AcmCertificateManagedBy? = nil, notAfter: Date? = nil, options: AcmMetadataCertificateOptions? = nil, renewalEligibility: AcmRenewalEligibility? = nil, renewalSummary: AcmRenewalSummary? = nil, revocationReason: AcmMetadataRevocationReason? = nil, revokedAt: Date? = nil, serial: String? = nil, status: AcmCertificateStatus? = nil, type: AcmCertificateType? = nil, updatedAt: Date, updateSummary: AcmUpdateSummary? = nil) {
+            self.acmeAccountId = acmeAccountId
+            self.acmeEndpointArn = acmeEndpointArn
+            self.certificateAuthorityArn = certificateAuthorityArn
+            self.certificateKeyPairOrigin = certificateKeyPairOrigin
+            self.createdAt = createdAt
+            self.domainName = domainName
+            self.importedAt = importedAt
+            self.inUseByCount = inUseByCount
+            self.issuedAt = issuedAt
+            self.managedBy = managedBy
+            self.notAfter = notAfter
+            self.options = options
+            self.renewalEligibility = renewalEligibility
+            self.renewalSummary = renewalSummary
+            self.revocationReason = revocationReason
+            self.revokedAt = revokedAt
+            self.serial = serial
+            self.status = status
+            self.type = type
+            self.updatedAt = updatedAt
+            self.updateSummary = updateSummary
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case acmeAccountId = "AcmeAccountId"
+            case acmeEndpointArn = "AcmeEndpointArn"
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+            case certificateKeyPairOrigin = "CertificateKeyPairOrigin"
+            case createdAt = "CreatedAt"
+            case domainName = "DomainName"
+            case importedAt = "ImportedAt"
+            case inUseByCount = "InUseByCount"
+            case issuedAt = "IssuedAt"
+            case managedBy = "ManagedBy"
+            case notAfter = "NotAfter"
+            case options = "Options"
+            case renewalEligibility = "RenewalEligibility"
+            case renewalSummary = "RenewalSummary"
+            case revocationReason = "RevocationReason"
+            case revokedAt = "RevokedAt"
+            case serial = "Serial"
+            case status = "Status"
+            case type = "Type"
+            case updatedAt = "UpdatedAt"
+            case updateSummary = "UpdateSummary"
+        }
+    }
+
+    public struct AcmMetadataCertificateOptions: AWSDecodableShape {
+        /// ACM Export: whether the certificate can be exported.
+        public let export: AcmMetadataCertificateExport?
+        /// ACM ValidationMethod: how domain ownership is validated.
+        public let validationMethod: AcmMetadataValidationMethod?
+
+        @inlinable
+        public init(export: AcmMetadataCertificateExport? = nil, validationMethod: AcmMetadataValidationMethod? = nil) {
+            self.export = export
+            self.validationMethod = validationMethod
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case export = "Export"
+            case validationMethod = "ValidationMethod"
+        }
+    }
+
+    public struct AcmRenewalSummary: AWSDecodableShape {
+        /// ACM RenewalStatus: where the renewal is.
+        public let renewalStatus: AcmRenewalStatus
+        /// ACM RenewalStatusReason: why the renewal failed. Present only when ACM reports one.
+        public let renewalStatusReason: AcmFailureReason?
+        /// ACM UpdatedAt: when the renewal status last changed, as ACM reports it. This is the time ACM reports, not when
+        /// the inventory read it.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(renewalStatus: AcmRenewalStatus, renewalStatusReason: AcmFailureReason? = nil, updatedAt: Date) {
+            self.renewalStatus = renewalStatus
+            self.renewalStatusReason = renewalStatusReason
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case renewalStatus = "RenewalStatus"
+            case renewalStatusReason = "RenewalStatusReason"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct AcmUpdateSummary: AWSDecodableShape {
+        /// ACM RequestedAt: when the update was requested.
+        public let requestedAt: Date?
+        /// ACM Status: where the update is.
+        public let status: AcmUpdateStatus?
+        /// ACM Type: what the update changes.
+        public let type: AcmUpdateType?
+        /// ACM UpdatedAt: when the update's status last changed, as ACM reports it. This is the time ACM reports, not when
+        /// the inventory read it.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(requestedAt: Date? = nil, status: AcmUpdateStatus? = nil, type: AcmUpdateType? = nil, updatedAt: Date? = nil) {
+            self.requestedAt = requestedAt
+            self.status = status
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case requestedAt = "RequestedAt"
+            case status = "Status"
+            case type = "Type"
+            case updatedAt = "UpdatedAt"
         }
     }
 
@@ -1090,6 +2280,38 @@ extension ACM {
         }
     }
 
+    public struct AgentAutomationDetail: AWSDecodableShape {
+        /// The ACM certificate ARN the provider keeps renewed.
+        public let certificateArn: String
+
+        @inlinable
+        public init(certificateArn: String) {
+            self.certificateArn = certificateArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateArn = "CertificateArn"
+        }
+    }
+
+    public struct AgentDiscoveryDetail: AWSDecodableShape {
+        /// The TCP or UDP port the certificate was observed on.
+        public let port: Int
+        /// The Server Name Indication (SNI) server name the certificate was served for, when the provider reported one.
+        public let serverName: String?
+
+        @inlinable
+        public init(port: Int, serverName: String? = nil) {
+            self.port = port
+            self.serverName = serverName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case port = "Port"
+            case serverName = "ServerName"
+        }
+    }
+
     public struct CertificateDetail: AWSDecodableShape {
         /// The ACME account identifier associated with the certificate.
         public let acmeAccountId: String?
@@ -1101,6 +2323,8 @@ extension ACM {
         public let certificateAuthorityArn: String?
         /// The origin of the certificate's key pair.
         public let certificateKeyPairOrigin: CertificateKeyPairOrigin?
+        /// The Extended Key Usage profile of the certificate. This value exists only for Amazon N2 certificates. If CertificateUsage was omitted from the request, this value is CLIENT_AND_SERVER_AUTH.
+        public let certificateUsage: CertificateUsage?
         /// The time at which the certificate was requested.
         public let createdAt: Date?
         /// The fully qualified domain name for the certificate, such as www.example.com or example.com.
@@ -1129,7 +2353,7 @@ extension ACM {
         public let notAfter: Date?
         /// The time before which the certificate is not valid.
         public let notBefore: Date?
-        /// Contains the certificate options. Certificate transparency logging opt-out is no longer available. All public certificates are recorded in a certificate transparency log.
+        /// Contains the certificate options. Certificate transparency logging opt-out is no longer available. ACM records all public certificates other than Amazon N2 certificates in a certificate transparency log.
         public let options: CertificateOptions?
         /// Specifies whether the certificate is eligible for renewal. At this time, only exported private certificates can be renewed with the RenewCertificate command.
         public let renewalEligibility: RenewalEligibility?
@@ -1139,6 +2363,8 @@ extension ACM {
         public let revocationReason: RevocationReason?
         /// The time at which the certificate was revoked. This value exists only when the certificate status is REVOKED.
         public let revokedAt: Date?
+        /// The root hierarchy from which the certificate was issued. This value exists only for Amazon N2 certificates, which have a Type of AMAZON_ISSUED.
+        public let rootHierarchyType: RootHierarchyType?
         /// The serial number of the certificate.
         public let serial: String?
         /// The algorithm that was used to sign the certificate.
@@ -1155,12 +2381,13 @@ extension ACM {
         public let updateSummary: UpdateSummary?
 
         @inlinable
-        public init(acmeAccountId: String? = nil, acmeEndpointArn: String? = nil, certificateArn: String? = nil, certificateAuthorityArn: String? = nil, certificateKeyPairOrigin: CertificateKeyPairOrigin? = nil, createdAt: Date? = nil, domainName: String? = nil, domainValidationOptions: [DomainValidation]? = nil, extendedKeyUsages: [ExtendedKeyUsage]? = nil, failureReason: FailureReason? = nil, importedAt: Date? = nil, inUseBy: [String]? = nil, issuedAt: Date? = nil, issuer: String? = nil, keyAlgorithm: KeyAlgorithm? = nil, keyUsages: [KeyUsage]? = nil, managedBy: CertificateManagedBy? = nil, notAfter: Date? = nil, notBefore: Date? = nil, options: CertificateOptions? = nil, renewalEligibility: RenewalEligibility? = nil, renewalSummary: RenewalSummary? = nil, revocationReason: RevocationReason? = nil, revokedAt: Date? = nil, serial: String? = nil, signatureAlgorithm: String? = nil, status: CertificateStatus? = nil, subject: String? = nil, subjectAlternativeNames: [String]? = nil, type: CertificateType? = nil, updateSummary: UpdateSummary? = nil) {
+        public init(acmeAccountId: String? = nil, acmeEndpointArn: String? = nil, certificateArn: String? = nil, certificateAuthorityArn: String? = nil, certificateKeyPairOrigin: CertificateKeyPairOrigin? = nil, certificateUsage: CertificateUsage? = nil, createdAt: Date? = nil, domainName: String? = nil, domainValidationOptions: [DomainValidation]? = nil, extendedKeyUsages: [ExtendedKeyUsage]? = nil, failureReason: FailureReason? = nil, importedAt: Date? = nil, inUseBy: [String]? = nil, issuedAt: Date? = nil, issuer: String? = nil, keyAlgorithm: KeyAlgorithm? = nil, keyUsages: [KeyUsage]? = nil, managedBy: CertificateManagedBy? = nil, notAfter: Date? = nil, notBefore: Date? = nil, options: CertificateOptions? = nil, renewalEligibility: RenewalEligibility? = nil, renewalSummary: RenewalSummary? = nil, revocationReason: RevocationReason? = nil, revokedAt: Date? = nil, rootHierarchyType: RootHierarchyType? = nil, serial: String? = nil, signatureAlgorithm: String? = nil, status: CertificateStatus? = nil, subject: String? = nil, subjectAlternativeNames: [String]? = nil, type: CertificateType? = nil, updateSummary: UpdateSummary? = nil) {
             self.acmeAccountId = acmeAccountId
             self.acmeEndpointArn = acmeEndpointArn
             self.certificateArn = certificateArn
             self.certificateAuthorityArn = certificateAuthorityArn
             self.certificateKeyPairOrigin = certificateKeyPairOrigin
+            self.certificateUsage = certificateUsage
             self.createdAt = createdAt
             self.domainName = domainName
             self.domainValidationOptions = domainValidationOptions
@@ -1180,6 +2407,7 @@ extension ACM {
             self.renewalSummary = renewalSummary
             self.revocationReason = revocationReason
             self.revokedAt = revokedAt
+            self.rootHierarchyType = rootHierarchyType
             self.serial = serial
             self.signatureAlgorithm = signatureAlgorithm
             self.status = status
@@ -1195,6 +2423,7 @@ extension ACM {
             case certificateArn = "CertificateArn"
             case certificateAuthorityArn = "CertificateAuthorityArn"
             case certificateKeyPairOrigin = "CertificateKeyPairOrigin"
+            case certificateUsage = "CertificateUsage"
             case createdAt = "CreatedAt"
             case domainName = "DomainName"
             case domainValidationOptions = "DomainValidationOptions"
@@ -1214,6 +2443,7 @@ extension ACM {
             case renewalSummary = "RenewalSummary"
             case revocationReason = "RevocationReason"
             case revokedAt = "RevokedAt"
+            case rootHierarchyType = "RootHierarchyType"
             case serial = "Serial"
             case signatureAlgorithm = "SignatureAlgorithm"
             case status = "Status"
@@ -1225,7 +2455,7 @@ extension ACM {
     }
 
     public struct CertificateOptions: AWSEncodableShape & AWSDecodableShape {
-        /// This parameter has been deprecated. Certificate transparency logging opt-out is no longer available. All public certificates are recorded in a certificate transparency log.
+        /// This parameter has been deprecated. Certificate transparency logging opt-out is no longer available. ACM records all public certificates other than Amazon N2 certificates in a certificate transparency log.
         public let certificateTransparencyLoggingPreference: CertificateTransparencyLoggingPreference?
         /// You can opt in to allow the export of your certificates by specifying ENABLED. You cannot update the value of Export after the the certificate is created.
         public let export: CertificateExport?
@@ -1281,6 +2511,8 @@ extension ACM {
         public let certificateArn: String?
         /// The origin of the certificate's key pair.
         public let certificateKeyPairOrigin: CertificateKeyPairOrigin?
+        /// The Extended Key Usage profile of the certificate. This value exists only for Amazon N2 certificates. If CertificateUsage was omitted from the request, this value is CLIENT_AND_SERVER_AUTH.
+        public let certificateUsage: CertificateUsage?
         /// The time at which the certificate was requested.
         public let createdAt: Date?
         /// Fully qualified domain name (FQDN), such as www.example.com or example.com, for the certificate.
@@ -1313,6 +2545,8 @@ extension ACM {
         public let renewalEligibility: RenewalEligibility?
         /// The time at which the certificate was revoked. This value exists only when the certificate status is REVOKED.
         public let revokedAt: Date?
+        /// The root hierarchy from which the certificate was issued. This value exists only for Amazon N2 certificates, which have a Type of AMAZON_ISSUED.
+        public let rootHierarchyType: RootHierarchyType?
         /// The status of the certificate. A certificate enters status PENDING_VALIDATION upon being requested, unless it fails for any of the reasons given in the troubleshooting topic Certificate request fails. ACM makes repeated attempts to validate a certificate for 72 hours and then times out. If a certificate shows status FAILED or VALIDATION_TIMED_OUT, delete the request, correct the issue with DNS validation or Email validation, and try again. If validation succeeds, the certificate enters status ISSUED.
         public let status: CertificateStatus?
         /// One or more domain names (subject alternative names) included in the certificate. This list contains the domain names that are bound to the public key that is contained in the certificate. The subject alternative names include the canonical domain name (CN) of the certificate and additional domain names that can be used to connect to the website.  When called by ListCertificates, this parameter will only return the first 100 subject alternative names included in the certificate. To display the full list of subject alternative names, use DescribeCertificate.
@@ -1321,9 +2555,10 @@ extension ACM {
         public let type: CertificateType?
 
         @inlinable
-        public init(certificateArn: String? = nil, certificateKeyPairOrigin: CertificateKeyPairOrigin? = nil, createdAt: Date? = nil, domainName: String? = nil, exported: Bool? = nil, exportOption: CertificateExport? = nil, extendedKeyUsages: [ExtendedKeyUsageName]? = nil, hasAdditionalSubjectAlternativeNames: Bool? = nil, importedAt: Date? = nil, inUse: Bool? = nil, issuedAt: Date? = nil, keyAlgorithm: KeyAlgorithm? = nil, keyUsages: [KeyUsageName]? = nil, managedBy: CertificateManagedBy? = nil, notAfter: Date? = nil, notBefore: Date? = nil, renewalEligibility: RenewalEligibility? = nil, revokedAt: Date? = nil, status: CertificateStatus? = nil, subjectAlternativeNameSummaries: [String]? = nil, type: CertificateType? = nil) {
+        public init(certificateArn: String? = nil, certificateKeyPairOrigin: CertificateKeyPairOrigin? = nil, certificateUsage: CertificateUsage? = nil, createdAt: Date? = nil, domainName: String? = nil, exported: Bool? = nil, exportOption: CertificateExport? = nil, extendedKeyUsages: [ExtendedKeyUsageName]? = nil, hasAdditionalSubjectAlternativeNames: Bool? = nil, importedAt: Date? = nil, inUse: Bool? = nil, issuedAt: Date? = nil, keyAlgorithm: KeyAlgorithm? = nil, keyUsages: [KeyUsageName]? = nil, managedBy: CertificateManagedBy? = nil, notAfter: Date? = nil, notBefore: Date? = nil, renewalEligibility: RenewalEligibility? = nil, revokedAt: Date? = nil, rootHierarchyType: RootHierarchyType? = nil, status: CertificateStatus? = nil, subjectAlternativeNameSummaries: [String]? = nil, type: CertificateType? = nil) {
             self.certificateArn = certificateArn
             self.certificateKeyPairOrigin = certificateKeyPairOrigin
+            self.certificateUsage = certificateUsage
             self.createdAt = createdAt
             self.domainName = domainName
             self.exported = exported
@@ -1340,6 +2575,7 @@ extension ACM {
             self.notBefore = notBefore
             self.renewalEligibility = renewalEligibility
             self.revokedAt = revokedAt
+            self.rootHierarchyType = rootHierarchyType
             self.status = status
             self.subjectAlternativeNameSummaries = subjectAlternativeNameSummaries
             self.type = type
@@ -1348,6 +2584,7 @@ extension ACM {
         private enum CodingKeys: String, CodingKey {
             case certificateArn = "CertificateArn"
             case certificateKeyPairOrigin = "CertificateKeyPairOrigin"
+            case certificateUsage = "CertificateUsage"
             case createdAt = "CreatedAt"
             case domainName = "DomainName"
             case exported = "Exported"
@@ -1364,6 +2601,7 @@ extension ACM {
             case notBefore = "NotBefore"
             case renewalEligibility = "RenewalEligibility"
             case revokedAt = "RevokedAt"
+            case rootHierarchyType = "RootHierarchyType"
             case status = "Status"
             case subjectAlternativeNameSummaries = "SubjectAlternativeNameSummaries"
             case type = "Type"
@@ -1667,6 +2905,60 @@ extension ACM {
         private enum CodingKeys: String, CodingKey {
             case certificateArn = "CertificateArn"
         }
+    }
+
+    public struct DeleteMemberCertificateAuthorityInput: AWSEncodableShape {
+        /// The ARN of the certificate authority to delete.
+        public let certificateAuthorityArn: String
+        /// How many days the deleted certificate authority can be restored, 7 to 30. If you omit it, AWS Private
+        /// Certificate Authority (AWS Private CA) applies its default; see DeleteCertificateAuthority in the AWS Private CA
+        /// API Reference.
+        public let permanentDeletionTimeInDays: Int?
+
+        @inlinable
+        public init(certificateAuthorityArn: String, permanentDeletionTimeInDays: Int? = nil) {
+            self.certificateAuthorityArn = certificateAuthorityArn
+            self.permanentDeletionTimeInDays = permanentDeletionTimeInDays
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+            case permanentDeletionTimeInDays = "PermanentDeletionTimeInDays"
+        }
+    }
+
+    public struct DeleteMemberCertificateAuthorityOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteMemberCertificateInput: AWSEncodableShape {
+        /// The ARN of the certificate to delete.
+        public let certificateArn: String
+
+        @inlinable
+        public init(certificateArn: String) {
+            self.certificateArn = certificateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, max: 2048)
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, min: 20)
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateArn = "CertificateArn"
+        }
+    }
+
+    public struct DeleteMemberCertificateOutput: AWSDecodableShape {
+        public init() {}
     }
 
     public struct DescribeAcmeAccountRequest: AWSEncodableShape {
@@ -2000,6 +3292,30 @@ extension ACM {
         }
     }
 
+    public struct DomainPredicate: AWSEncodableShape {
+        /// How to match the domain name.
+        public let match: DomainMatch
+        /// The domain name, 1 to 253 characters. For CONTAINS, part of a name, 3 to 253 characters: letters, digits,
+        /// hyphens, and dots, optionally after a leading `*.`.
+        public let value: String
+
+        @inlinable
+        public init(match: DomainMatch, value: String) {
+            self.match = match
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 253)
+            try self.validate(self.value, name: "value", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case match = "Match"
+            case value = "Value"
+        }
+    }
+
     public struct DomainScope: AWSEncodableShape & AWSDecodableShape {
         /// Whether validation applies to the exact domain.
         public let exactDomain: DomainScopeOption?
@@ -2295,6 +3611,36 @@ extension ACM {
         }
     }
 
+    public struct FindingCounts: AWSDecodableShape {
+        /// Open findings of critical severity.
+        public let critical: Int64
+        /// Open findings of high severity.
+        public let high: Int64
+        /// Open findings of informational severity.
+        public let informational: Int64
+        /// Open findings of low severity.
+        public let low: Int64
+        /// Open findings of medium severity.
+        public let medium: Int64
+
+        @inlinable
+        public init(critical: Int64, high: Int64, informational: Int64, low: Int64, medium: Int64) {
+            self.critical = critical
+            self.high = high
+            self.informational = informational
+            self.low = low
+            self.medium = medium
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case critical = "Critical"
+            case high = "High"
+            case informational = "Informational"
+            case low = "Low"
+            case medium = "Medium"
+        }
+    }
+
     public struct GetAccountConfigurationResponse: AWSDecodableShape {
         /// Expiration events configuration options associated with the Amazon Web Services account.
         public let expiryEvents: ExpiryEventsConfiguration?
@@ -2385,6 +3731,67 @@ extension ACM {
         }
     }
 
+    public struct GetInventoryConfigurationInput: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct GetInventoryConfigurationOutput: AWSDecodableShape {
+        /// The organization's inventory configuration.
+        public let configuration: InventoryConfiguration
+
+        @inlinable
+        public init(configuration: InventoryConfiguration) {
+            self.configuration = configuration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "Configuration"
+        }
+    }
+
+    public struct GetInventoryInsightsInput: AWSEncodableShape {
+        /// The aggregates to return, 0 to 25 entries. CertificateCount is always returned and needs no entry, so an empty
+        /// list returns CertificateCount with an empty Aggregates list. Each aggregate can appear at most once. A repeated
+        /// aggregate, or an aggregate the service does not support, returns ValidationException.
+        public let requestedAggregates: [InventoryAggregateRequest]
+
+        @inlinable
+        public init(requestedAggregates: [InventoryAggregateRequest]) {
+            self.requestedAggregates = requestedAggregates
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.requestedAggregates, name: "requestedAggregates", parent: name, max: 25)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case requestedAggregates = "RequestedAggregates"
+        }
+    }
+
+    public struct GetInventoryInsightsOutput: AWSDecodableShape {
+        /// One result for each requested aggregate, in request order.
+        public let aggregates: [InventoryAggregateResult]
+        /// The number of certificates in the organization's inventory.
+        public let certificateCount: Int64
+        /// When CertificateCount was last recomputed, in UTC. Absent when the organization's counts have not been
+        /// computed yet.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(aggregates: [InventoryAggregateResult], certificateCount: Int64, updatedAt: Date? = nil) {
+            self.aggregates = aggregates
+            self.certificateCount = certificateCount
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aggregates = "Aggregates"
+            case certificateCount = "CertificateCount"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
     public struct HttpRedirect: AWSDecodableShape {
         /// The URL including the domain to be validated. The certificate authority sends GET requests here during validation.
         public let redirectFrom: String?
@@ -2432,7 +3839,7 @@ extension ACM {
             try self.validate(self.certificateArn, name: "certificateArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
             try self.validate(self.certificateChain, name: "certificateChain", parent: name, max: 2097152)
             try self.validate(self.certificateChain, name: "certificateChain", parent: name, min: 1)
-            try self.validate(self.privateKey, name: "privateKey", parent: name, max: 5120)
+            try self.validate(self.privateKey, name: "privateKey", parent: name, max: 8192)
             try self.validate(self.privateKey, name: "privateKey", parent: name, min: 1)
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
@@ -2464,6 +3871,574 @@ extension ACM {
         }
     }
 
+    public struct InventoryAggregateGroup: AWSDecodableShape {
+        /// The number of certificates in the group.
+        public let count: Int64
+        /// Inclusive upper bound, in whole days remaining. On the expired EXPIRY_WINDOW group, it is -1. This means the
+        /// certificate had already expired: its NotAfter is before the result's UpdatedAt. That group has no MinDays. -1 is
+        /// the only negative value. Absent on the 91 or more group.
+        public let maxDays: Int?
+        /// Inclusive lower bound, in whole days remaining. Absent on the expired EXPIRY_WINDOW group, which has MaxDays -1.
+        public let minDays: Int?
+        /// The group key for a ranked aggregate:
+        /// - ISSUANCE_TYPE: the IssuanceType value.
+        /// - REGION: the Region code.
+        /// - IN_USE: "true" or "false".
+        /// - KEY_ALGORITHM: the InventoryKeyAlgorithm value.
+        /// - HIGHEST_FINDING_SEVERITY: the CertificateHealthSeverity value.
+        /// Absent for EXPIRY_WINDOW. Clients must accept values they do not know. 1 to 256 characters.
+        public let value: String?
+
+        @inlinable
+        public init(count: Int64, maxDays: Int? = nil, minDays: Int? = nil, value: String? = nil) {
+            self.count = count
+            self.maxDays = maxDays
+            self.minDays = minDays
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "Count"
+            case maxDays = "MaxDays"
+            case minDays = "MinDays"
+            case value = "Value"
+        }
+    }
+
+    public struct InventoryAggregateResult: AWSDecodableShape {
+        /// The aggregate this result reports.
+        public let aggregate: InventoryAggregate
+        /// The severity groups of each certificate type. Present only on a COMPLETE HIGHEST_FINDING_SEVERITY result
+        /// requested with GroupBy CERTIFICATE_TYPE. Groups still holds the severity groups of all certificate types. A
+        /// certificate type with no certificates is omitted. The rest are ordered alphabetically by CertificateType value.
+        public let certificateTypeGroups: [InventoryCertificateTypeGroup]?
+        /// Present only when Status is COMPLETE. Can be empty for a ranked aggregate.
+        public let groups: [InventoryAggregateGroup]?
+        /// The total count of certificates in ranked groups beyond the 100 returned. Absent when every group was
+        /// returned.
+        public let otherCount: Int64?
+        /// COMPLETE results include Groups; FAILED results omit them.
+        public let status: InventoryAggregateStatus
+        /// When this aggregate's counts were last recomputed, in UTC. EXPIRY_WINDOW measures days remaining from this time.
+        /// Absent when Status is FAILED, or when the organization's counts have not been computed yet.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(aggregate: InventoryAggregate, certificateTypeGroups: [InventoryCertificateTypeGroup]? = nil, groups: [InventoryAggregateGroup]? = nil, otherCount: Int64? = nil, status: InventoryAggregateStatus, updatedAt: Date? = nil) {
+            self.aggregate = aggregate
+            self.certificateTypeGroups = certificateTypeGroups
+            self.groups = groups
+            self.otherCount = otherCount
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aggregate = "Aggregate"
+            case certificateTypeGroups = "CertificateTypeGroups"
+            case groups = "Groups"
+            case otherCount = "OtherCount"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct InventoryCertificate: AWSDecodableShape {
+        /// Counts of open findings by severity. Absent until findings have been evaluated for this certificate.
+        public let findingCounts: FindingCounts?
+        /// The certificate's health. CRITICAL to INFORMATIONAL is the highest severity among the open findings of the
+        /// series in which the certificate is a current certificate. HEALTHY means rules apply and none has an open
+        /// finding. NOT_APPLICABLE means no rule applies to the certificate. NOT_EVALUATED means its findings have not been
+        /// evaluated yet. SearchInventory returns it for every certificate.
+        public let highestFindingSeverity: CertificateHealthSeverity?
+        /// The certificate's identifier in the inventory.
+        public let identifier: String
+        /// Who or what the certificate identifies.
+        public let identity: InventoryCertificateIdentity
+        /// The kind of certificate.
+        public let materialType: MaterialType
+        /// How many related resources the certificate has. These are the ACM certificates, AWS Private Certificate
+        /// Authority (AWS Private CA) certificates, and AWS Private CA certificate authorities that
+        /// ListInventoryRelatedResources lists for it. It is a whole number, 0 or more, with no upper bound. 0 means the
+        /// certificate has none. It is counted each time the inventory updates the certificate, so it can lag the
+        /// TotalCount of ListInventoryRelatedResources until the next update. Absent when it has not been counted for this
+        /// certificate.
+        public let relatedResourceCount: Int64?
+        /// How many places the certificate was observed in use, counted when the certificate was last collected. It can lag
+        /// the TotalCount of ListInventoryUsages. It can also differ from InUseByCount in a related ACM certificate's
+        /// metadata. InUseByCount is the length of the InUseBy list in ACM when the inventory last read it, not what the
+        /// inventory observed.
+        public let usageCount: Int64
+        /// When the certificate is valid.
+        public let validity: ValidityWindow
+        /// Details of an X.509 certificate. Present when MaterialType is X509_CERTIFICATE.
+        public let x509Details: InventoryX509Details?
+
+        @inlinable
+        public init(findingCounts: FindingCounts? = nil, highestFindingSeverity: CertificateHealthSeverity? = nil, identifier: String, identity: InventoryCertificateIdentity, materialType: MaterialType, relatedResourceCount: Int64? = nil, usageCount: Int64, validity: ValidityWindow, x509Details: InventoryX509Details? = nil) {
+            self.findingCounts = findingCounts
+            self.highestFindingSeverity = highestFindingSeverity
+            self.identifier = identifier
+            self.identity = identity
+            self.materialType = materialType
+            self.relatedResourceCount = relatedResourceCount
+            self.usageCount = usageCount
+            self.validity = validity
+            self.x509Details = x509Details
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case findingCounts = "FindingCounts"
+            case highestFindingSeverity = "HighestFindingSeverity"
+            case identifier = "Identifier"
+            case identity = "Identity"
+            case materialType = "MaterialType"
+            case relatedResourceCount = "RelatedResourceCount"
+            case usageCount = "UsageCount"
+            case validity = "Validity"
+            case x509Details = "X509Details"
+        }
+    }
+
+    public struct InventoryCertificateIdentity: AWSDecodableShape {
+        /// Whether the certificate has more identifiers than are returned in Identifiers. If true, only the first 100
+        /// are returned. If false, Identifiers holds them all.
+        public let hasAdditionalIdentifiers: Bool?
+        /// The names the certificate identifies, such as its DNS subject alternative names. Holds at most the first 100
+        /// names. HasAdditionalIdentifiers says whether there are more. For every name, see SubjectAlternativeNames in the
+        /// certificate's X509Details.
+        public let identifiers: [String]
+        /// The subject distinguished name. Absent for a certificate without a subject.
+        public let subject: String?
+
+        @inlinable
+        public init(hasAdditionalIdentifiers: Bool? = nil, identifiers: [String], subject: String? = nil) {
+            self.hasAdditionalIdentifiers = hasAdditionalIdentifiers
+            self.identifiers = identifiers
+            self.subject = subject
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case hasAdditionalIdentifiers = "HasAdditionalIdentifiers"
+            case identifiers = "Identifiers"
+            case subject = "Subject"
+        }
+    }
+
+    public struct InventoryCertificateTypeGroup: AWSDecodableShape {
+        /// The number of certificates of this type in the organization's inventory, evaluated or not. It comes from the
+        /// same precomputed counts as GetInventoryInsightsOutput.CertificateCount.
+        public let certificateCount: Int64
+        /// The certificate type these groups count.
+        public let certificateType: InventoryCertificateType
+        /// The severity groups of this certificate type, with the CertificateHealthSeverity value as each group's Value.
+        public let groups: [InventoryAggregateGroup]
+
+        @inlinable
+        public init(certificateCount: Int64, certificateType: InventoryCertificateType, groups: [InventoryAggregateGroup]) {
+            self.certificateCount = certificateCount
+            self.certificateType = certificateType
+            self.groups = groups
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateCount = "CertificateCount"
+            case certificateType = "CertificateType"
+            case groups = "Groups"
+        }
+    }
+
+    public struct InventoryConfiguration: AWSDecodableShape {
+        /// The accounts collected from.
+        public let accountScope: AccountScope
+        /// How many days inventory data is kept.
+        public let dataRetentionDays: Int
+        /// Certificate expiry notifications as stored. Until they are configured, Enabled is false, LeadTimeDays is 7, and
+        /// Frequency is ONCE.
+        public let expiryNotification: InventoryExpiryNotification
+        /// The home Region: the Region where the configuration is managed. It is the Region of the first
+        /// PutInventoryConfiguration call.
+        public let homeRegion: String
+        /// The organization's ACM plan. Present while the organization has a plan or one is being applied, and while a
+        /// scheduled change is pending. Absent when the organization has no plan. Only GetInventoryConfiguration returns
+        /// it. PutInventoryConfiguration never does.
+        public let inventoryTierConfiguration: InventoryTierConfiguration?
+        /// The latest verification or delivery outcome for ExpiryNotification. Absent while inventory Status is DISABLED or
+        /// notifications are off.
+        public let lastDeliveryStatus: InventoryNotificationDeliveryStatus?
+        /// The state of Certificate actions for organizations. Certificate actions are the operations that act on
+        /// certificates and certificate authorities in the organization's member accounts, such as RenewMemberCertificate.
+        /// Status is DISABLED until certificate actions are first turned on.
+        public let lifecycleManagement: LifecycleManagementConfiguration
+        /// How far setup of the current configuration has progressed in the organization's accounts.
+        public let provisioningStatus: ProvisioningStatus
+        /// Why setup failed. Present only when ProvisioningStatus is FAILED.
+        public let provisioningStatusReason: ProvisioningStatusReason?
+        /// The Regions collected from.
+        public let regionalScope: RegionalScope
+        /// Whether collection is on. After a DISABLED request while the organization has an ACM plan, Status stays ENABLED
+        /// until the plan ends at the end of the billing period.
+        public let status: InventoryStatus
+
+        @inlinable
+        public init(accountScope: AccountScope, dataRetentionDays: Int, expiryNotification: InventoryExpiryNotification, homeRegion: String, inventoryTierConfiguration: InventoryTierConfiguration? = nil, lastDeliveryStatus: InventoryNotificationDeliveryStatus? = nil, lifecycleManagement: LifecycleManagementConfiguration, provisioningStatus: ProvisioningStatus, provisioningStatusReason: ProvisioningStatusReason? = nil, regionalScope: RegionalScope, status: InventoryStatus) {
+            self.accountScope = accountScope
+            self.dataRetentionDays = dataRetentionDays
+            self.expiryNotification = expiryNotification
+            self.homeRegion = homeRegion
+            self.inventoryTierConfiguration = inventoryTierConfiguration
+            self.lastDeliveryStatus = lastDeliveryStatus
+            self.lifecycleManagement = lifecycleManagement
+            self.provisioningStatus = provisioningStatus
+            self.provisioningStatusReason = provisioningStatusReason
+            self.regionalScope = regionalScope
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountScope = "AccountScope"
+            case dataRetentionDays = "DataRetentionDays"
+            case expiryNotification = "ExpiryNotification"
+            case homeRegion = "HomeRegion"
+            case inventoryTierConfiguration = "InventoryTierConfiguration"
+            case lastDeliveryStatus = "LastDeliveryStatus"
+            case lifecycleManagement = "LifecycleManagement"
+            case provisioningStatus = "ProvisioningStatus"
+            case provisioningStatusReason = "ProvisioningStatusReason"
+            case regionalScope = "RegionalScope"
+            case status = "Status"
+        }
+    }
+
+    public struct InventoryExpiryNotification: AWSEncodableShape & AWSDecodableShape {
+        /// Where notifications are delivered. Set together with TopicArn.
+        public let channel: InventoryNotificationChannel?
+        /// Whether notifications are sent. Defaults to false. When true, Channel and TopicArn are required.
+        public let enabled: Bool?
+        /// How often a notification is sent for a certificate within LeadTimeDays. Defaults to ONCE.
+        public let frequency: InventoryNotificationFrequency?
+        /// Days before NotAfter that notifications start: 7, 30, 60, or 90. Defaults to 7.
+        public let leadTimeDays: Int?
+        /// The Amazon SNS topic to publish to. Set together with Channel.
+        public let topicArn: String?
+
+        @inlinable
+        public init(channel: InventoryNotificationChannel? = nil, enabled: Bool? = nil, frequency: InventoryNotificationFrequency? = nil, leadTimeDays: Int? = nil, topicArn: String? = nil) {
+            self.channel = channel
+            self.enabled = enabled
+            self.frequency = frequency
+            self.leadTimeDays = leadTimeDays
+            self.topicArn = topicArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.topicArn, name: "topicArn", parent: name, max: 1024)
+            try self.validate(self.topicArn, name: "topicArn", parent: name, min: 1)
+            try self.validate(self.topicArn, name: "topicArn", parent: name, pattern: "^arn:aws(-[a-z]+)*:sns:[a-z]{2,}(-[a-z]+)+-[0-9]+:[0-9]{12}:([A-Za-z0-9_-]{1,256}|[A-Za-z0-9_-]{1,251}\\.fifo)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case channel = "Channel"
+            case enabled = "Enabled"
+            case frequency = "Frequency"
+            case leadTimeDays = "LeadTimeDays"
+            case topicArn = "TopicArn"
+        }
+    }
+
+    public struct InventoryExpiryWindowOptions: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct InventoryFinding: AWSDecodableShape {
+        /// What the rule found, up to 1,024 characters. Absent when the rule does not describe it.
+        public let actual: String?
+        /// The identifier of the certificate whose findings were requested.
+        public let certificateIdentifier: String
+        /// When the finding was opened or its content last changed, to the second. A change in severity counts as a change
+        /// in content. Evaluating an unchanged finding again does not change this time.
+        public let evaluatedAt: Date
+        /// What the rule requires, up to 1,024 characters. Absent when the rule does not describe it.
+        public let expected: String?
+        /// Identifies the finding. It stays the same for the same rule and the same evaluated subject, across evaluations
+        /// and pages. Use it to recognize a finding that is returned again. It is opaque: do not parse it or build one.
+        public let findingId: String
+        /// Why the rule fired, for a rule with more than one cause. FindingReason lists which rules return which
+        /// reasons. Absent for a rule with one cause.
+        public let reason: FindingReason?
+        /// How to resolve the finding, up to 1,024 characters. Absent when the rule does not describe it.
+        public let remediation: String?
+        /// The rule that produced the finding.
+        public let ruleId: FindingRuleId
+        /// What the rule evaluated.
+        public let scope: FindingScope
+        /// How severe the finding is.
+        public let severity: FindingSeverity
+
+        @inlinable
+        public init(actual: String? = nil, certificateIdentifier: String, evaluatedAt: Date, expected: String? = nil, findingId: String, reason: FindingReason? = nil, remediation: String? = nil, ruleId: FindingRuleId, scope: FindingScope, severity: FindingSeverity) {
+            self.actual = actual
+            self.certificateIdentifier = certificateIdentifier
+            self.evaluatedAt = evaluatedAt
+            self.expected = expected
+            self.findingId = findingId
+            self.reason = reason
+            self.remediation = remediation
+            self.ruleId = ruleId
+            self.scope = scope
+            self.severity = severity
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actual = "Actual"
+            case certificateIdentifier = "CertificateIdentifier"
+            case evaluatedAt = "EvaluatedAt"
+            case expected = "Expected"
+            case findingId = "FindingId"
+            case reason = "Reason"
+            case remediation = "Remediation"
+            case ruleId = "RuleId"
+            case scope = "Scope"
+            case severity = "Severity"
+        }
+    }
+
+    public struct InventoryHighestFindingSeverityOptions: AWSEncodableShape {
+        /// Adds a second breakdown to the result. CERTIFICATE_TYPE returns the severity groups of each certificate type, in
+        /// CertificateTypeGroups. These come from the same precomputed counts as Groups. The result is FAILED until the
+        /// organization's per-type counts have first been computed. If you omit it, the result has only the severity
+        /// groups.
+        public let groupBy: InventoryHighestFindingSeverityGroupBy?
+
+        @inlinable
+        public init(groupBy: InventoryHighestFindingSeverityGroupBy? = nil) {
+            self.groupBy = groupBy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groupBy = "GroupBy"
+        }
+    }
+
+    public struct InventoryInUseOptions: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct InventoryIssuanceTypeOptions: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct InventoryKeyAlgorithmOptions: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct InventoryNotificationDeliveryStatus: AWSDecodableShape {
+        /// Why verification or delivery failed. Present only for VERIFICATION_FAILED and DELIVERY_FAILED.
+        public let message: String?
+        /// The latest outcome.
+        public let status: InventoryNotificationDeliveryStatusCode
+        /// When Status last changed. Can be absent while PENDING_VERIFICATION.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(message: String? = nil, status: InventoryNotificationDeliveryStatusCode, updatedAt: Date? = nil) {
+            self.message = message
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "Message"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct InventoryRegionOptions: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct InventoryRelatedResource: AWSDecodableShape {
+        /// Whether the ACM certificate still holds this certificate. Present only for ACM_CERTIFICATE.
+        public let associationStatus: InventoryAssociationStatus?
+        /// How AWS Certificate Manager holds the certificate. Present only for ACM_CERTIFICATE.
+        public let issuanceType: IssuanceType?
+        /// What AWS Certificate Manager (ACM) or AWS Private Certificate Authority (AWS Private CA) reported for the
+        /// resource named by ResourceArn, when the inventory last read it. The metadata's UpdatedAt says when.
+        /// It describes that resource, not necessarily this certificate. After a renewal or reimport (AssociationStatus
+        /// REPLACED), an ACM certificate's metadata describes the certificate it holds now.
+        /// It is a stored copy, not a live read, and can be as old as the inventory's last read of the resource. Before you
+        /// act on it, read ACM or AWS Private CA in the owning account. Absent when the inventory holds no read of the
+        /// resource. Always absent for PCA_CERTIFICATE.
+        public let metadata: InventoryRelatedResourceMetadata?
+        /// The resource's ARN.
+        public let resourceArn: String
+        /// The type of the resource.
+        public let resourceType: RelatedResourceType
+
+        @inlinable
+        public init(associationStatus: InventoryAssociationStatus? = nil, issuanceType: IssuanceType? = nil, metadata: InventoryRelatedResourceMetadata? = nil, resourceArn: String, resourceType: RelatedResourceType) {
+            self.associationStatus = associationStatus
+            self.issuanceType = issuanceType
+            self.metadata = metadata
+            self.resourceArn = resourceArn
+            self.resourceType = resourceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associationStatus = "AssociationStatus"
+            case issuanceType = "IssuanceType"
+            case metadata = "Metadata"
+            case resourceArn = "ResourceArn"
+            case resourceType = "ResourceType"
+        }
+    }
+
+    public struct InventoryTierConfiguration: AWSDecodableShape {
+        /// A change that is scheduled but not yet in effect: a move to a lower plan, or the end of the plan. Absent when
+        /// no change is scheduled.
+        public let scheduledChange: InventoryTierScheduledChange?
+        /// PENDING while a requested plan is not yet in effect, usually for a few seconds after PutInventoryConfiguration.
+        /// ACTIVE after the plan takes effect. A scheduled downgrade or end of the plan shows as ACTIVE with a
+        /// ScheduledChange.
+        public let status: InventoryTierStatus
+        /// The plan in effect, or, while Status is PENDING, the plan being applied.
+        public let tier: InventoryTier
+
+        @inlinable
+        public init(scheduledChange: InventoryTierScheduledChange? = nil, status: InventoryTierStatus, tier: InventoryTier) {
+            self.scheduledChange = scheduledChange
+            self.status = status
+            self.tier = tier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scheduledChange = "ScheduledChange"
+            case status = "Status"
+            case tier = "Tier"
+        }
+    }
+
+    public struct InventoryTierScheduledChange: AWSDecodableShape {
+        /// When the change takes effect.
+        public let effectiveAt: Date
+        /// The lower plan that takes effect. Absent when the plan ends with no plan to follow.
+        public let tier: InventoryTier?
+
+        @inlinable
+        public init(effectiveAt: Date, tier: InventoryTier? = nil) {
+            self.effectiveAt = effectiveAt
+            self.tier = tier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case effectiveAt = "EffectiveAt"
+            case tier = "Tier"
+        }
+    }
+
+    public struct InventoryTimeRange: AWSEncodableShape {
+        /// The start of the range, included.
+        public let after: Date?
+        /// The end of the range, excluded. Must be later than After.
+        public let before: Date?
+
+        @inlinable
+        public init(after: Date? = nil, before: Date? = nil) {
+            self.after = after
+            self.before = before
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case after = "After"
+            case before = "Before"
+        }
+    }
+
+    public struct InventoryUsage: AWSDecodableShape {
+        /// The account that holds the target. Absent when it is not known.
+        public let accountId: String?
+        /// Detail about a usage that a provider reported. Absent for a usage that AWS Certificate Manager (ACM) reports.
+        public let agentReported: AgentUsageDetail?
+        /// The identifier of the certificate in use.
+        public let certificateIdentifier: String
+        /// When the certificate was last observed at the target, to the second.
+        public let lastObservedAt: Date
+        /// The Region of the target. Absent for a global resource, such as an Amazon CloudFront distribution, and when
+        /// it is not known.
+        public let region: String?
+        /// Where the certificate is used.
+        public let target: UsageTarget
+
+        @inlinable
+        public init(accountId: String? = nil, agentReported: AgentUsageDetail? = nil, certificateIdentifier: String, lastObservedAt: Date, region: String? = nil, target: UsageTarget) {
+            self.accountId = accountId
+            self.agentReported = agentReported
+            self.certificateIdentifier = certificateIdentifier
+            self.lastObservedAt = lastObservedAt
+            self.region = region
+            self.target = target
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "AccountId"
+            case agentReported = "AgentReported"
+            case certificateIdentifier = "CertificateIdentifier"
+            case lastObservedAt = "LastObservedAt"
+            case region = "Region"
+            case target = "Target"
+        }
+    }
+
+    public struct InventoryX509Details: AWSDecodableShape {
+        /// How the certificate was issued or brought into AWS.
+        public let issuanceType: IssuanceType
+        /// The issuer distinguished name, exactly as in the certificate.
+        public let issuer: String
+        /// The algorithm of the certificate's public key.
+        public let keyAlgorithm: InventoryKeyAlgorithm
+        /// The size of the public key in bits.
+        public let keySizeBits: Int?
+        /// The end of the validity period.
+        public let notAfter: Date
+        /// The start of the validity period.
+        public let notBefore: Date
+        /// The serial number. Its format is not guaranteed: compare it, but do not parse it. Its format can differ from the
+        /// format ACM or AWS Private CA reports for the same certificate.
+        public let serialNumber: String
+        /// The algorithm the issuer used to sign the certificate, as read from the certificate, such as SHA256WITHRSA or
+        /// SHA384WITHECDSA. The values are not a closed list. Certificates from any issuer can use any signature algorithm,
+        /// and new algorithms are added over time. Absent when the algorithm was not recorded.
+        public let signatureAlgorithm: String?
+        /// The subject alternative names.
+        public let subjectAlternativeNames: [String]
+
+        @inlinable
+        public init(issuanceType: IssuanceType, issuer: String, keyAlgorithm: InventoryKeyAlgorithm, keySizeBits: Int? = nil, notAfter: Date, notBefore: Date, serialNumber: String, signatureAlgorithm: String? = nil, subjectAlternativeNames: [String]) {
+            self.issuanceType = issuanceType
+            self.issuer = issuer
+            self.keyAlgorithm = keyAlgorithm
+            self.keySizeBits = keySizeBits
+            self.notAfter = notAfter
+            self.notBefore = notBefore
+            self.serialNumber = serialNumber
+            self.signatureAlgorithm = signatureAlgorithm
+            self.subjectAlternativeNames = subjectAlternativeNames
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case issuanceType = "IssuanceType"
+            case issuer = "Issuer"
+            case keyAlgorithm = "KeyAlgorithm"
+            case keySizeBits = "KeySizeBits"
+            case notAfter = "NotAfter"
+            case notBefore = "NotBefore"
+            case serialNumber = "SerialNumber"
+            case signatureAlgorithm = "SignatureAlgorithm"
+            case subjectAlternativeNames = "SubjectAlternativeNames"
+        }
+    }
+
     public struct KeyUsage: AWSDecodableShape {
         /// A string value that contains a Key Usage extension name.
         public let name: KeyUsageName?
@@ -2475,6 +4450,44 @@ extension ACM {
 
         private enum CodingKeys: String, CodingKey {
             case name = "Name"
+        }
+    }
+
+    public struct LifecycleManagement: AWSEncodableShape {
+        /// ENABLED turns Certificate actions for organizations on. DISABLED turns them off.
+        public let status: LifecycleManagementStatus
+
+        @inlinable
+        public init(status: LifecycleManagementStatus) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+        }
+    }
+
+    public struct LifecycleManagementConfiguration: AWSDecodableShape {
+        /// How far setup of Certificate actions for organizations has progressed in the organization's member accounts.
+        public let provisioningStatus: ProvisioningStatus
+        /// Why setup failed. Present only when ProvisioningStatus is FAILED.
+        public let provisioningStatusReason: ProvisioningStatusReason?
+        /// Whether Certificate actions for organizations are on. Certificate actions are the operations that act on
+        /// certificates and certificate authorities in the organization's member accounts, such as RenewMemberCertificate.
+        /// DISABLED until they are first turned on.
+        public let status: LifecycleManagementStatus
+
+        @inlinable
+        public init(provisioningStatus: ProvisioningStatus, provisioningStatusReason: ProvisioningStatusReason? = nil, status: LifecycleManagementStatus) {
+            self.provisioningStatus = provisioningStatus
+            self.provisioningStatusReason = provisioningStatusReason
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case provisioningStatus = "ProvisioningStatus"
+            case provisioningStatusReason = "ProvisioningStatusReason"
+            case status = "Status"
         }
     }
 
@@ -2714,18 +4727,21 @@ extension ACM {
         public let maxItems: Int?
         /// Use this parameter only when paginating results and only in a subsequent request after you receive a response with truncated results. Set it to the value of NextToken from the response you just received.
         public let nextToken: String?
+        /// Filter the certificate list by root hierarchy type. Specify one or more RootHierarchyType values. By default, this action does not return certificates with a RootHierarchyType of N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED. To list only Amazon N2 certificates, specify one or both of these values in the RootHierarchyTypes filter.
+        public let rootHierarchyTypes: [RootHierarchyType]?
         /// Specifies the field to sort results by. If you specify SortBy, you must also specify SortOrder.
         public let sortBy: SortBy?
         /// Specifies the order of sorted results. If you specify SortOrder, you must also specify SortBy.
         public let sortOrder: SortOrder?
 
         @inlinable
-        public init(certificateKeyPairOrigins: [CertificateKeyPairOrigin]? = nil, certificateStatuses: [CertificateStatus]? = nil, includes: Filters? = nil, maxItems: Int? = nil, nextToken: String? = nil, sortBy: SortBy? = nil, sortOrder: SortOrder? = nil) {
+        public init(certificateKeyPairOrigins: [CertificateKeyPairOrigin]? = nil, certificateStatuses: [CertificateStatus]? = nil, includes: Filters? = nil, maxItems: Int? = nil, nextToken: String? = nil, rootHierarchyTypes: [RootHierarchyType]? = nil, sortBy: SortBy? = nil, sortOrder: SortOrder? = nil) {
             self.certificateKeyPairOrigins = certificateKeyPairOrigins
             self.certificateStatuses = certificateStatuses
             self.includes = includes
             self.maxItems = maxItems
             self.nextToken = nextToken
+            self.rootHierarchyTypes = rootHierarchyTypes
             self.sortBy = sortBy
             self.sortOrder = sortOrder
         }
@@ -2738,6 +4754,8 @@ extension ACM {
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 10000)
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$")
+            try self.validate(self.rootHierarchyTypes, name: "rootHierarchyTypes", parent: name, max: 5)
+            try self.validate(self.rootHierarchyTypes, name: "rootHierarchyTypes", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2746,6 +4764,7 @@ extension ACM {
             case includes = "Includes"
             case maxItems = "MaxItems"
             case nextToken = "NextToken"
+            case rootHierarchyTypes = "RootHierarchyTypes"
             case sortBy = "SortBy"
             case sortOrder = "SortOrder"
         }
@@ -2766,6 +4785,185 @@ extension ACM {
         private enum CodingKeys: String, CodingKey {
             case certificateSummaryList = "CertificateSummaryList"
             case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListInventoryFindingsInput: AWSEncodableShape {
+        /// The identifier of the certificate whose findings to list, as SearchInventory returns it.
+        public let certificateIdentifier: String
+        /// The maximum number of findings to return, 1 to 100. Defaults to 25.
+        public let maxResults: Int?
+        /// The NextToken from the previous response, to read the next page.
+        public let nextToken: String?
+        /// Return only findings of this severity. Omit it to return findings of every severity.
+        public let severity: FindingSeverity?
+
+        @inlinable
+        public init(certificateIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, severity: FindingSeverity? = nil) {
+            self.certificateIdentifier = certificateIdentifier
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.severity = severity
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateIdentifier, name: "certificateIdentifier", parent: name, max: 64)
+            try self.validate(self.certificateIdentifier, name: "certificateIdentifier", parent: name, min: 1)
+            try self.validate(self.certificateIdentifier, name: "certificateIdentifier", parent: name, pattern: "^[a-z0-9]{1,64}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateIdentifier = "CertificateIdentifier"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case severity = "Severity"
+        }
+    }
+
+    public struct ListInventoryFindingsOutput: AWSDecodableShape {
+        /// The findings on this page. They are sorted by severity, highest first, then by RuleId in alphabetical order,
+        /// then in an order unique to each finding. A later page can start with findings that changed since the first page
+        /// was returned. A changed finding that sorts before the position the NextToken records is returned again once,
+        /// with its new values.
+        public let findings: [InventoryFinding]
+        /// The certificate's health, as SearchInventory reports it. It is the highest severity among the certificate's open
+        /// findings, HEALTHY, or NOT_APPLICABLE. It is NOT_EVALUATED when the certificate's findings have not been
+        /// evaluated yet.
+        public let highestFindingSeverity: CertificateHealthSeverity
+        /// Pass this value as NextToken to read the next page. Absent on the last page. The token is opaque; do not parse
+        /// or build one. A later page also returns any finding that changed after the first page was returned.
+        public let nextToken: String?
+        /// How many findings match in total, not only on this page.
+        /// Counted when each page is read, so it can change between pages if the inventory changes.
+        public let totalCount: Int64
+        /// Whether TotalCount is exact or a lower bound.
+        public let totalCountRelation: TotalCountRelation
+
+        @inlinable
+        public init(findings: [InventoryFinding], highestFindingSeverity: CertificateHealthSeverity, nextToken: String? = nil, totalCount: Int64, totalCountRelation: TotalCountRelation) {
+            self.findings = findings
+            self.highestFindingSeverity = highestFindingSeverity
+            self.nextToken = nextToken
+            self.totalCount = totalCount
+            self.totalCountRelation = totalCountRelation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case findings = "Findings"
+            case highestFindingSeverity = "HighestFindingSeverity"
+            case nextToken = "NextToken"
+            case totalCount = "TotalCount"
+            case totalCountRelation = "TotalCountRelation"
+        }
+    }
+
+    public struct ListInventoryRelatedResourcesInput: AWSEncodableShape {
+        /// The identifier of the certificate whose related resources to list, as SearchInventory returns it.
+        public let certificateIdentifier: String
+        /// The maximum number of related resources to return, 1 to 100. Defaults to 25.
+        public let maxResults: Int?
+        /// The NextToken from the previous response, to read the next page.
+        public let nextToken: String?
+
+        @inlinable
+        public init(certificateIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.certificateIdentifier = certificateIdentifier
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateIdentifier, name: "certificateIdentifier", parent: name, max: 64)
+            try self.validate(self.certificateIdentifier, name: "certificateIdentifier", parent: name, min: 1)
+            try self.validate(self.certificateIdentifier, name: "certificateIdentifier", parent: name, pattern: "^[a-z0-9]{1,64}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateIdentifier = "CertificateIdentifier"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListInventoryRelatedResourcesOutput: AWSDecodableShape {
+        /// Pass this value as NextToken to read the next page. Absent on the last page.
+        public let nextToken: String?
+        /// The related resources on this page, sorted by ResourceArn in ascending order.
+        public let relatedResources: [InventoryRelatedResource]
+        /// How many related resources the certificate has in total, not only on this page.
+        /// Counted when each page is read, so it can change between pages if the inventory changes.
+        public let totalCount: Int64
+        /// Whether TotalCount is exact or a lower bound.
+        public let totalCountRelation: TotalCountRelation
+
+        @inlinable
+        public init(nextToken: String? = nil, relatedResources: [InventoryRelatedResource], totalCount: Int64, totalCountRelation: TotalCountRelation) {
+            self.nextToken = nextToken
+            self.relatedResources = relatedResources
+            self.totalCount = totalCount
+            self.totalCountRelation = totalCountRelation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case relatedResources = "RelatedResources"
+            case totalCount = "TotalCount"
+            case totalCountRelation = "TotalCountRelation"
+        }
+    }
+
+    public struct ListInventoryUsagesInput: AWSEncodableShape {
+        /// The identifier of the certificate whose usages to list, as SearchInventory returns it.
+        public let certificateIdentifier: String
+        /// The maximum number of usages to return, 1 to 100. Defaults to 25.
+        public let maxResults: Int?
+        /// The NextToken from the previous response, to read the next page.
+        public let nextToken: String?
+
+        @inlinable
+        public init(certificateIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.certificateIdentifier = certificateIdentifier
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateIdentifier, name: "certificateIdentifier", parent: name, max: 64)
+            try self.validate(self.certificateIdentifier, name: "certificateIdentifier", parent: name, min: 1)
+            try self.validate(self.certificateIdentifier, name: "certificateIdentifier", parent: name, pattern: "^[a-z0-9]{1,64}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateIdentifier = "CertificateIdentifier"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListInventoryUsagesOutput: AWSDecodableShape {
+        /// Pass this value as NextToken to read the next page. Absent on the last page.
+        public let nextToken: String?
+        /// How many usages the certificate has in total, not only on this page.
+        /// Counted when each page is read, so it can change between pages if the inventory changes.
+        public let totalCount: Int64
+        /// Whether TotalCount is exact or a lower bound.
+        public let totalCountRelation: TotalCountRelation
+        /// The usages on this page, sorted by target in ascending order.
+        public let usages: [InventoryUsage]
+
+        @inlinable
+        public init(nextToken: String? = nil, totalCount: Int64, totalCountRelation: TotalCountRelation, usages: [InventoryUsage]) {
+            self.nextToken = nextToken
+            self.totalCount = totalCount
+            self.totalCountRelation = totalCountRelation
+            self.usages = usages
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case totalCount = "TotalCount"
+            case totalCountRelation = "TotalCountRelation"
+            case usages = "Usages"
         }
     }
 
@@ -2855,6 +5053,194 @@ extension ACM {
         }
     }
 
+    public struct PrivateCaCertificateAuthorityArnPredicate: AWSEncodableShape {
+        /// How a matching certificate relates to the certificate authority.
+        public let relationship: PrivateCaCertificateAuthorityRelationship
+        /// The ARN of the AWS Private CA certificate authority.
+        public let value: String
+
+        @inlinable
+        public init(relationship: PrivateCaCertificateAuthorityRelationship, value: String) {
+            self.relationship = relationship
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 200)
+            try self.validate(self.value, name: "value", parent: name, min: 5)
+            try self.validate(self.value, name: "value", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case relationship = "Relationship"
+            case value = "Value"
+        }
+    }
+
+    public struct PrivateCaCrlConfiguration: AWSEncodableShape {
+        /// Whether certificates the certificate authority issues name the CRL distribution point.
+        public let crlDistributionPointExtensionConfiguration: PrivateCaCrlDistributionPointExtensionConfiguration?
+        /// Whether the certificate authority publishes one complete CRL or partitioned CRLs.
+        public let crlType: PrivateCaCrlType?
+        /// A DNS name that certificates name as the CRL distribution point in place of the Amazon S3 bucket's name.
+        public let customCname: String?
+        /// The path of the CRL in the Amazon S3 bucket.
+        public let customPath: String?
+        /// Whether the certificate authority publishes a CRL.
+        public let enabled: Bool
+        /// How many days a published CRL is valid, 1 to 5,000.
+        public let expirationInDays: Int?
+        /// Who can read the CRL object in the Amazon S3 bucket.
+        public let s3ObjectAcl: PrivateCaS3ObjectAcl?
+
+        @inlinable
+        public init(crlDistributionPointExtensionConfiguration: PrivateCaCrlDistributionPointExtensionConfiguration? = nil, crlType: PrivateCaCrlType? = nil, customCname: String? = nil, customPath: String? = nil, enabled: Bool, expirationInDays: Int? = nil, s3ObjectAcl: PrivateCaS3ObjectAcl? = nil) {
+            self.crlDistributionPointExtensionConfiguration = crlDistributionPointExtensionConfiguration
+            self.crlType = crlType
+            self.customCname = customCname
+            self.customPath = customPath
+            self.enabled = enabled
+            self.expirationInDays = expirationInDays
+            self.s3ObjectAcl = s3ObjectAcl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case crlDistributionPointExtensionConfiguration = "CrlDistributionPointExtensionConfiguration"
+            case crlType = "CrlType"
+            case customCname = "CustomCname"
+            case customPath = "CustomPath"
+            case enabled = "Enabled"
+            case expirationInDays = "ExpirationInDays"
+            case s3ObjectAcl = "S3ObjectAcl"
+        }
+    }
+
+    public struct PrivateCaCrlDistributionPointExtensionConfiguration: AWSEncodableShape {
+        /// When true, certificates the certificate authority issues leave out the CRL distribution point extension.
+        public let omitExtension: Bool
+
+        @inlinable
+        public init(omitExtension: Bool) {
+            self.omitExtension = omitExtension
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case omitExtension = "OmitExtension"
+        }
+    }
+
+    public struct PrivateCaMetadataCertificateAuthority: AWSDecodableShape {
+        /// AWS Private CA CreatedAt: when the certificate authority was created.
+        public let createdAt: Date?
+        /// AWS Private CA KeyStorageSecurityStandard: how the certificate authority's private key is stored.
+        public let keyStorageSecurityStandard: PrivateCaKeyStorageSecurityStandard?
+        /// AWS Private CA LastStateChangeAt: when the certificate authority's Status last changed.
+        public let lastStateChangeAt: Date?
+        /// AWS Private CA NotAfter: the end of the validity period of the certificate authority's certificate.
+        public let notAfter: Date?
+        /// AWS Private CA NotBefore: the start of the validity period of the certificate authority's certificate.
+        public let notBefore: Date?
+        /// AWS Private CA RestorableUntil: until when a deleted certificate authority can be restored. Present only when
+        /// Status is DELETED.
+        public let restorableUntil: Date?
+        /// AWS Private CA Serial: the serial number of the certificate authority's certificate, as AWS Private CA
+        /// reports it.
+        public let serial: String?
+        /// AWS Private CA Status: where the certificate authority is in its lifecycle. Some values might never appear here,
+        /// because the inventory records only the certificate authorities it tracks.
+        public let status: PrivateCaMetadataCertificateAuthorityStatus?
+        /// AWS Private CA Type: root or subordinate.
+        public let type: PrivateCaCertificateAuthorityType?
+        /// When the inventory last read this from AWS Private CA, in UTC. This is the inventory's time, not a time AWS
+        /// Private CA reports.
+        public let updatedAt: Date
+        /// AWS Private CA UsageMode: what certificates the certificate authority issues.
+        public let usageMode: PrivateCaCertificateAuthorityUsageMode?
+
+        @inlinable
+        public init(createdAt: Date? = nil, keyStorageSecurityStandard: PrivateCaKeyStorageSecurityStandard? = nil, lastStateChangeAt: Date? = nil, notAfter: Date? = nil, notBefore: Date? = nil, restorableUntil: Date? = nil, serial: String? = nil, status: PrivateCaMetadataCertificateAuthorityStatus? = nil, type: PrivateCaCertificateAuthorityType? = nil, updatedAt: Date, usageMode: PrivateCaCertificateAuthorityUsageMode? = nil) {
+            self.createdAt = createdAt
+            self.keyStorageSecurityStandard = keyStorageSecurityStandard
+            self.lastStateChangeAt = lastStateChangeAt
+            self.notAfter = notAfter
+            self.notBefore = notBefore
+            self.restorableUntil = restorableUntil
+            self.serial = serial
+            self.status = status
+            self.type = type
+            self.updatedAt = updatedAt
+            self.usageMode = usageMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case keyStorageSecurityStandard = "KeyStorageSecurityStandard"
+            case lastStateChangeAt = "LastStateChangeAt"
+            case notAfter = "NotAfter"
+            case notBefore = "NotBefore"
+            case restorableUntil = "RestorableUntil"
+            case serial = "Serial"
+            case status = "Status"
+            case type = "Type"
+            case updatedAt = "UpdatedAt"
+            case usageMode = "UsageMode"
+        }
+    }
+
+    public struct PrivateCaOcspConfiguration: AWSEncodableShape {
+        /// Whether the certificate authority answers OCSP requests.
+        public let enabled: Bool
+        /// A DNS name that certificates name as the OCSP responder in place of the AWS Private CA endpoint.
+        public let ocspCustomCname: String?
+
+        @inlinable
+        public init(enabled: Bool, ocspCustomCname: String? = nil) {
+            self.enabled = enabled
+            self.ocspCustomCname = ocspCustomCname
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
+            case ocspCustomCname = "OcspCustomCname"
+        }
+    }
+
+    public struct PrivateCaRevocationConfiguration: AWSEncodableShape {
+        /// The certificate revocation list (CRL) the certificate authority maintains, if any.
+        public let crlConfiguration: PrivateCaCrlConfiguration?
+        /// The Online Certificate Status Protocol (OCSP) support the certificate authority provides, if any.
+        public let ocspConfiguration: PrivateCaOcspConfiguration?
+
+        @inlinable
+        public init(crlConfiguration: PrivateCaCrlConfiguration? = nil, ocspConfiguration: PrivateCaOcspConfiguration? = nil) {
+            self.crlConfiguration = crlConfiguration
+            self.ocspConfiguration = ocspConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case crlConfiguration = "CrlConfiguration"
+            case ocspConfiguration = "OcspConfiguration"
+        }
+    }
+
+    public struct ProvisioningStatusReason: AWSDecodableShape {
+        /// The cause, as a code.
+        public let code: ProvisioningStatusReasonCode
+        /// The cause and what to do about it, for a person to read.
+        public let message: String?
+
+        @inlinable
+        public init(code: ProvisioningStatusReasonCode, message: String? = nil) {
+            self.code = code
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+        }
+    }
+
     public struct PublicCertificateAuthority: AWSEncodableShape & AWSDecodableShape {
         /// The key algorithms allowed for certificates issued by this certificate authority.
         public let allowedKeyAlgorithms: [PublicKeyAlgorithm]?
@@ -2891,6 +5277,110 @@ extension ACM {
         private enum CodingKeys: String, CodingKey {
             case expiryEvents = "ExpiryEvents"
             case idempotencyToken = "IdempotencyToken"
+        }
+    }
+
+    public struct PutInventoryConfigurationInput: AWSEncodableShape {
+        /// The accounts to collect from.
+        public let accountScope: AccountScope
+        /// How many days inventory data is kept, 90 to 365. When omitted, retention is set to 90 days, even if a
+        /// different value is stored.
+        public let dataRetentionDays: Int?
+        /// Certificate expiry notifications. Omit it to keep the stored setting. Set Enabled to false to turn notifications
+        /// off. Members you leave out of ExpiryNotification take their defaults.
+        public let expiryNotification: InventoryExpiryNotification?
+        /// The organization's ACM plan: Essentials or Pro. This API calls the ACM plan the inventory tier. Omit it to keep
+        /// the current plan. With Status ENABLED, this is the plan to subscribe to. While the organization has no plan,
+        /// such as on the first call, a call with Status ENABLED must name one. Otherwise, it returns ValidationException.
+        /// With Status DISABLED, it is ignored, and the plan ends at the end of the billing period.
+        /// Only the organization's management account can start, change, or end the plan. A delegated administrator call
+        /// that would do so returns AccessDeniedException, even when its IAM policy allows the action.
+        /// PutInventoryConfiguration never returns the plan.
+        /// A template or script that always sends the same plan undoes a plan set another way. For example, it changes an
+        /// upgrade made in the console back to the plan it sends. To leave the plan as it is, omit InventoryTier.
+        public let inventoryTier: InventoryTier?
+        /// Turns Certificate actions for organizations on or off. Certificate actions are the operations that act on
+        /// certificates and certificate authorities in the organization's member accounts, such as RenewMemberCertificate.
+        /// Omit it to keep the stored value.
+        public let lifecycleManagement: LifecycleManagement?
+        /// The Regions to collect from.
+        public let regionalScope: RegionalScope
+        /// ENABLED turns collection on. DISABLED turns collection off and keeps an existing configuration.
+        /// If the organization has an ACM plan, DISABLED instead ends the plan at the end of the billing period. Collection
+        /// stays on until then, and the configuration's Status stays ENABLED. To see when the plan ends, read
+        /// InventoryTierConfiguration.ScheduledChange with GetInventoryConfiguration. Certificate actions for organizations
+        /// still turn off immediately. Without a plan, DISABLED turns collection off immediately.
+        /// DISABLED cannot create the organization's first configuration.
+        public let status: InventoryStatus
+
+        @inlinable
+        public init(accountScope: AccountScope, dataRetentionDays: Int? = nil, expiryNotification: InventoryExpiryNotification? = nil, inventoryTier: InventoryTier? = nil, lifecycleManagement: LifecycleManagement? = nil, regionalScope: RegionalScope, status: InventoryStatus) {
+            self.accountScope = accountScope
+            self.dataRetentionDays = dataRetentionDays
+            self.expiryNotification = expiryNotification
+            self.inventoryTier = inventoryTier
+            self.lifecycleManagement = lifecycleManagement
+            self.regionalScope = regionalScope
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.accountScope.validate(name: "\(name).accountScope")
+            try self.expiryNotification?.validate(name: "\(name).expiryNotification")
+            try self.regionalScope.validate(name: "\(name).regionalScope")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountScope = "AccountScope"
+            case dataRetentionDays = "DataRetentionDays"
+            case expiryNotification = "ExpiryNotification"
+            case inventoryTier = "InventoryTier"
+            case lifecycleManagement = "LifecycleManagement"
+            case regionalScope = "RegionalScope"
+            case status = "Status"
+        }
+    }
+
+    public struct PutInventoryConfigurationOutput: AWSDecodableShape {
+        /// The configuration as stored.
+        public let configuration: InventoryConfiguration
+
+        @inlinable
+        public init(configuration: InventoryConfiguration) {
+            self.configuration = configuration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "Configuration"
+        }
+    }
+
+    public struct RegionalScope: AWSEncodableShape & AWSDecodableShape {
+        /// How the Regions list is applied.
+        public let mode: RegionalScopeMode
+        /// The Regions to include or exclude. Required when Mode is INCLUDE or EXCLUDE, and not allowed
+        /// when Mode is ALL_REGIONS.
+        public let regions: [String]?
+
+        @inlinable
+        public init(mode: RegionalScopeMode, regions: [String]? = nil) {
+            self.mode = mode
+            self.regions = regions
+        }
+
+        public func validate(name: String) throws {
+            try self.regions?.forEach {
+                try validate($0, name: "regions[]", parent: name, max: 32)
+                try validate($0, name: "regions[]", parent: name, min: 6)
+                try validate($0, name: "regions[]", parent: name, pattern: "^[a-z]{2,4}(-[a-z]+)+-[0-9]+$")
+            }
+            try self.validate(self.regions, name: "regions", parent: name, max: 100)
+            try self.validate(self.regions, name: "regions", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mode = "Mode"
+            case regions = "Regions"
         }
     }
 
@@ -2943,6 +5433,30 @@ extension ACM {
         }
     }
 
+    public struct RenewMemberCertificateInput: AWSEncodableShape {
+        /// The ARN of the certificate to renew.
+        public let certificateArn: String
+
+        @inlinable
+        public init(certificateArn: String) {
+            self.certificateArn = certificateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, max: 2048)
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, min: 20)
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateArn = "CertificateArn"
+        }
+    }
+
+    public struct RenewMemberCertificateOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct RenewalSummary: AWSDecodableShape {
         /// Contains information about the validation of each domain name in the certificate, as it pertains to ACM's managed renewal. This is different from the initial validation that occurs as a result of the RequestCertificate request. This field exists only when the certificate type is AMAZON_ISSUED.
         public let domainValidationOptions: [DomainValidation]
@@ -2972,6 +5486,8 @@ extension ACM {
     public struct RequestCertificateRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the private certificate authority (CA) that will be used to issue the certificate. If you do not provide an ARN and you are trying to request a private certificate, ACM will attempt to issue a public certificate. For more information about private CAs, see the Amazon Web Services Private Certificate Authority user guide. The ARN must have the following form:   arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012
         public let certificateAuthorityArn: String?
+        /// The Extended Key Usage profile of the certificate. You can specify this parameter only when RootHierarchyType is N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED. If you specify CertificateUsage with any other root hierarchy type, or without RootHierarchyType, the request fails with a ValidationException.    CLIENT_AND_SERVER_AUTH authenticates both the client and the server. Valid for both N2 root hierarchy types.    CLIENT_AUTH_ONLY authenticates only the client. Valid only for N2_AMAZON_MANAGED.   Default: CLIENT_AND_SERVER_AUTH
+        public let certificateUsage: CertificateUsage?
         /// Fully qualified domain name (FQDN), such as www.example.com, that you want to secure with an ACM certificate. Use an asterisk (*) to create a wildcard certificate that protects several sites in the same domain. For example, *.example.com protects www.example.com, site.example.com, and images.example.com.  In compliance with RFC 5280, the length of the domain name (technically, the Common Name) that you provide cannot exceed 64 octets (characters), including periods. To add a longer domain name, specify it in the Subject Alternative Name field, which supports names up to 253 octets in length.
         public let domainName: String
         /// The domain name that you want ACM to use to send you emails so that you can validate domain ownership.
@@ -2982,8 +5498,10 @@ extension ACM {
         public let keyAlgorithm: KeyAlgorithm?
         /// Identifies the Amazon Web Services service that manages the certificate issued by ACM.
         public let managedBy: CertificateManagedBy?
-        /// You can use this parameter to specify whether to export your certificate. Certificate transparency logging opt-out is no longer available. All public certificates are recorded in a certificate transparency log. For more information, see Certificate Transparency Logging. You can export public ACM certificates to use with Amazon Web Services services as well as outside the Amazon Web Services Cloud. For more information, see Certificate Manager exportable public certificate.
+        /// You can use this parameter to specify whether to export your certificate. Certificate transparency logging opt-out is no longer available. ACM records all public certificates other than Amazon N2 certificates in a certificate transparency log. For more information, see Certificate Transparency Logging. You can export public ACM certificates to use with Amazon Web Services services as well as outside the Amazon Web Services Cloud. For more information, see Certificate Manager exportable public certificate.
         public let options: CertificateOptions?
+        /// The root hierarchy from which ACM issues the certificate. Specify one of the following values to request an Amazon N2 certificate:    N2_AMAZON_MANAGED – An Amazon N2 certificate that chains to an Amazon N2 root. The maximum validity period, which is also the default, is 395 days.    N2_SFG2_AMAZON_MANAGED – An Amazon N2 certificate that chains to an Amazon N2 root cross-signed by Starfield G2. The maximum validity period, which is also the default, is 98 days.   You cannot specify RootHierarchyType together with CertificateAuthorityArn. If you omit this parameter, ACM issues a standard public certificate. A request that specifies any value other than N2_AMAZON_MANAGED or N2_SFG2_AMAZON_MANAGED fails with a ValidationException. An Amazon N2 certificate request must specify a ValidationMethod of DNS. Amazon N2 certificates are not recorded in a certificate transparency log. A request for a validity period longer than the maximum fails with a ValidationException.  Algorithms supported for an N2 certificate request include:     RSA_2048     EC_prime256v1     EC_secp384r1
+        public let rootHierarchyType: RootHierarchyType?
         /// Additional FQDNs to be included in the Subject Alternative Name extension of the ACM certificate. For example, add the name www.example.net to a certificate for which the DomainName field is www.example.com if users can reach your site by using either name. The maximum number of domain names that you can add to an ACM certificate is 100. However, the initial quota is 10 domain names. If you need more than 10 names, you must request a quota increase. For more information, see Quotas.  The maximum length of a SAN DNS name is 253 octets. The name is made up of multiple labels separated by periods. No label can be longer than 63 octets. Consider the following examples:     (63 octets).(63 octets).(63 octets).(61 octets) is legal because the total length is 253 octets (63+1+63+1+63+1+61) and no label exceeds 63 octets.    (64 octets).(63 octets).(63 octets).(61 octets) is not legal because the total length exceeds 253 octets (64+1+63+1+63+1+61) and the first label exceeds 63 octets.    (63 octets).(63 octets).(63 octets).(62 octets) is not legal because the total length of the DNS name (63+1+63+1+63+1+62) exceeds 253 octets.
         public let subjectAlternativeNames: [String]?
         /// One or more resource tags to associate with the certificate.
@@ -2992,14 +5510,16 @@ extension ACM {
         public let validationMethod: ValidationMethod?
 
         @inlinable
-        public init(certificateAuthorityArn: String? = nil, domainName: String, domainValidationOptions: [DomainValidationOption]? = nil, idempotencyToken: String? = nil, keyAlgorithm: KeyAlgorithm? = nil, managedBy: CertificateManagedBy? = nil, options: CertificateOptions? = nil, subjectAlternativeNames: [String]? = nil, tags: [Tag]? = nil, validationMethod: ValidationMethod? = nil) {
+        public init(certificateAuthorityArn: String? = nil, certificateUsage: CertificateUsage? = nil, domainName: String, domainValidationOptions: [DomainValidationOption]? = nil, idempotencyToken: String? = nil, keyAlgorithm: KeyAlgorithm? = nil, managedBy: CertificateManagedBy? = nil, options: CertificateOptions? = nil, rootHierarchyType: RootHierarchyType? = nil, subjectAlternativeNames: [String]? = nil, tags: [Tag]? = nil, validationMethod: ValidationMethod? = nil) {
             self.certificateAuthorityArn = certificateAuthorityArn
+            self.certificateUsage = certificateUsage
             self.domainName = domainName
             self.domainValidationOptions = domainValidationOptions
             self.idempotencyToken = idempotencyToken
             self.keyAlgorithm = keyAlgorithm
             self.managedBy = managedBy
             self.options = options
+            self.rootHierarchyType = rootHierarchyType
             self.subjectAlternativeNames = subjectAlternativeNames
             self.tags = tags
             self.validationMethod = validationMethod
@@ -3036,12 +5556,14 @@ extension ACM {
 
         private enum CodingKeys: String, CodingKey {
             case certificateAuthorityArn = "CertificateAuthorityArn"
+            case certificateUsage = "CertificateUsage"
             case domainName = "DomainName"
             case domainValidationOptions = "DomainValidationOptions"
             case idempotencyToken = "IdempotencyToken"
             case keyAlgorithm = "KeyAlgorithm"
             case managedBy = "ManagedBy"
             case options = "Options"
+            case rootHierarchyType = "RootHierarchyType"
             case subjectAlternativeNames = "SubjectAlternativeNames"
             case tags = "Tags"
             case validationMethod = "ValidationMethod"
@@ -3096,6 +5618,24 @@ extension ACM {
         }
     }
 
+    public struct ResourceIdentifier: AWSDecodableShape {
+        /// The type of the target.
+        public let resourceType: UsageTargetResourceType
+        /// The target's identifier, such as a host name.
+        public let value: String
+
+        @inlinable
+        public init(resourceType: UsageTargetResourceType, value: String) {
+            self.resourceType = resourceType
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceType = "ResourceType"
+            case value = "Value"
+        }
+    }
+
     public struct ResourceRecord: AWSDecodableShape {
         /// The name of the DNS record to create in your domain. This is supplied by ACM.
         public let name: String
@@ -3116,6 +5656,30 @@ extension ACM {
             case type = "Type"
             case value = "Value"
         }
+    }
+
+    public struct RestoreMemberCertificateAuthorityInput: AWSEncodableShape {
+        /// The ARN of the certificate authority to restore.
+        public let certificateAuthorityArn: String
+
+        @inlinable
+        public init(certificateAuthorityArn: String) {
+            self.certificateAuthorityArn = certificateAuthorityArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+        }
+    }
+
+    public struct RestoreMemberCertificateAuthorityOutput: AWSDecodableShape {
+        public init() {}
     }
 
     public struct RevokeAcmeAccountRequest: AWSEncodableShape {
@@ -3200,6 +5764,77 @@ extension ACM {
         }
     }
 
+    public struct RevokeMemberCertificateInput: AWSEncodableShape {
+        /// The ARN of the certificate to revoke.
+        public let certificateArn: String
+        /// Why the certificate is revoked.
+        public let revocationReason: AcmRevocationReason
+
+        @inlinable
+        public init(certificateArn: String, revocationReason: AcmRevocationReason) {
+            self.certificateArn = certificateArn
+            self.revocationReason = revocationReason
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, max: 2048)
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, min: 20)
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateArn = "CertificateArn"
+            case revocationReason = "RevocationReason"
+        }
+    }
+
+    public struct RevokeMemberCertificateOutput: AWSDecodableShape {
+        /// The ARN of the revoked certificate, as ACM returns it.
+        public let certificateArn: String?
+
+        @inlinable
+        public init(certificateArn: String? = nil) {
+            self.certificateArn = certificateArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateArn = "CertificateArn"
+        }
+    }
+
+    public struct RevokeMemberIssuedCertificateInput: AWSEncodableShape {
+        /// The ARN of the certificate authority that issued the certificate.
+        public let certificateAuthorityArn: String
+        /// The serial number of the certificate to revoke.
+        public let certificateSerial: String
+        /// Why the certificate is revoked.
+        public let revocationReason: PrivateCaRevocationReason
+
+        @inlinable
+        public init(certificateAuthorityArn: String, certificateSerial: String, revocationReason: PrivateCaRevocationReason) {
+            self.certificateAuthorityArn = certificateAuthorityArn
+            self.certificateSerial = certificateSerial
+            self.revocationReason = revocationReason
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+            try self.validate(self.certificateSerial, name: "certificateSerial", parent: name, max: 128)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+            case certificateSerial = "CertificateSerial"
+            case revocationReason = "RevocationReason"
+        }
+    }
+
+    public struct RevokeMemberIssuedCertificateOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct SearchCertificatesRequest: AWSEncodableShape {
         /// A filter statement that defines the search criteria. You can combine multiple filters using AND, OR, and NOT logical operators to create complex queries.
         public let filterStatement: CertificateFilterStatement?
@@ -3254,6 +5889,89 @@ extension ACM {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case results = "Results"
+        }
+    }
+
+    public struct SearchInventoryInput: AWSEncodableShape {
+        /// Which certificates to return. Omit it to return every certificate.
+        public let filter: InventoryFilterStatement?
+        /// The maximum number of certificates to return, 1 to 100. Defaults to 25.
+        public let maxResults: Int?
+        /// The NextToken from the previous response, to read the next page.
+        public let nextToken: String?
+        /// The field to sort by. Defaults to NOT_AFTER.
+        public let sortBy: SortField?
+        /// The sort direction. Defaults to DESCENDING.
+        public let sortOrder: InventorySortOrder?
+
+        @inlinable
+        public init(filter: InventoryFilterStatement? = nil, maxResults: Int? = nil, nextToken: String? = nil, sortBy: SortField? = nil, sortOrder: InventorySortOrder? = nil) {
+            self.filter = filter
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+        }
+
+        public func validate(name: String) throws {
+            try self.filter?.validate(name: "\(name).filter")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case sortBy = "SortBy"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct SearchInventoryOutput: AWSDecodableShape {
+        /// The certificates on this page, in the requested order.
+        public let certificates: [InventoryCertificate]
+        /// Pass this value as NextToken to read the next page. Absent on the last page.
+        public let nextToken: String?
+        /// How many certificates match the filter in total, not only on this page.
+        /// Counted when each page is read, so it can change between pages if the inventory changes.
+        public let totalCount: Int64
+        /// Whether TotalCount is exact or a lower bound.
+        public let totalCountRelation: TotalCountRelation
+
+        @inlinable
+        public init(certificates: [InventoryCertificate], nextToken: String? = nil, totalCount: Int64, totalCountRelation: TotalCountRelation) {
+            self.certificates = certificates
+            self.nextToken = nextToken
+            self.totalCount = totalCount
+            self.totalCountRelation = totalCountRelation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificates = "Certificates"
+            case nextToken = "NextToken"
+            case totalCount = "TotalCount"
+            case totalCountRelation = "TotalCountRelation"
+        }
+    }
+
+    public struct SeriesFindingContext: AWSDecodableShape {
+        /// The account that holds the ACM certificate.
+        public let accountId: String
+        /// The ARN of the ACM certificate.
+        public let certificateArn: String
+        /// The Region of the ACM certificate.
+        public let region: String
+
+        @inlinable
+        public init(accountId: String, certificateArn: String, region: String) {
+            self.accountId = accountId
+            self.certificateArn = certificateArn
+            self.region = region
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "AccountId"
+            case certificateArn = "CertificateArn"
+            case region = "Region"
         }
     }
 
@@ -3477,6 +6195,67 @@ extension ACM {
         }
     }
 
+    public struct UpdateMemberCertificateAuthorityInput: AWSEncodableShape {
+        /// The ARN of the certificate authority to update.
+        public let certificateAuthorityArn: String
+        /// The revocation configuration to set. If you omit it, the configuration is unchanged.
+        public let revocationConfiguration: PrivateCaRevocationConfiguration?
+        /// The status to set. If you omit it, the status is unchanged. AWS Private Certificate Authority (AWS Private CA)
+        /// decides which values it accepts; see UpdateCertificateAuthority in the AWS Private CA API Reference.
+        public let status: PrivateCaCertificateAuthorityStatus?
+
+        @inlinable
+        public init(certificateAuthorityArn: String, revocationConfiguration: PrivateCaRevocationConfiguration? = nil, status: PrivateCaCertificateAuthorityStatus? = nil) {
+            self.certificateAuthorityArn = certificateAuthorityArn
+            self.revocationConfiguration = revocationConfiguration
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+            case revocationConfiguration = "RevocationConfiguration"
+            case status = "Status"
+        }
+    }
+
+    public struct UpdateMemberCertificateAuthorityOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct UpdateMemberCertificateOptionsInput: AWSEncodableShape {
+        /// The ARN of the certificate to update.
+        public let certificateArn: String
+        /// The options to set. Set at least one. An option you omit is not sent to ACM, so it is unchanged.
+        public let options: AcmCertificateOptions
+
+        @inlinable
+        public init(certificateArn: String, options: AcmCertificateOptions) {
+            self.certificateArn = certificateArn
+            self.options = options
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, max: 2048)
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, min: 20)
+            try self.validate(self.certificateArn, name: "certificateArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateArn = "CertificateArn"
+            case options = "Options"
+        }
+    }
+
+    public struct UpdateMemberCertificateOptionsOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct UpdateSummary: AWSDecodableShape {
         /// Contains information about a domain validation method migration, including the previous and target validation methods.
         public let domainValidationMethodUpdateSummary: DomainValidationMethodUpdateSummary?
@@ -3526,6 +6305,24 @@ extension ACM {
             case validationChallenge = "ValidationChallenge"
             case validationMethod = "ValidationMethod"
             case validationStatus = "ValidationStatus"
+        }
+    }
+
+    public struct ValidityWindow: AWSDecodableShape {
+        /// The end of the validity period.
+        public let notAfter: Date
+        /// The start of the validity period.
+        public let notBefore: Date
+
+        @inlinable
+        public init(notAfter: Date, notBefore: Date) {
+            self.notAfter = notAfter
+            self.notBefore = notBefore
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case notAfter = "NotAfter"
+            case notBefore = "NotBefore"
         }
     }
 
@@ -3600,6 +6397,21 @@ extension ACM {
 
         private enum CodingKeys: String, CodingKey {
             case acmCertificateMetadata = "AcmCertificateMetadata"
+        }
+    }
+
+    public struct FindingScope: AWSDecodableShape {
+        /// The ACM certificate ARN, account, and Region of the series the rule evaluated. A series is the set of
+        /// certificates that one ACM certificate holds across renewals and reimports.
+        public let series: SeriesFindingContext?
+
+        @inlinable
+        public init(series: SeriesFindingContext? = nil) {
+            self.series = series
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case series = "Series"
         }
     }
 

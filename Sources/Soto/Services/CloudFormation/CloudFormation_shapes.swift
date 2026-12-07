@@ -97,6 +97,7 @@ extension CloudFormation {
 
     public enum Category: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case activated = "ACTIVATED"
+        case awsManaged = "AWS_MANAGED"
         case awsTypes = "AWS_TYPES"
         case registered = "REGISTERED"
         case thirdParty = "THIRD_PARTY"
@@ -280,6 +281,12 @@ extension CloudFormation {
         case throttling = "Throttling"
         case unknown = "Unknown"
         case unsupportedTarget = "UnsupportedTarget"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum HookCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case custom = "CUSTOM"
+        case managed = "MANAGED"
         public var description: String { return self.rawValue }
     }
 
@@ -665,6 +672,17 @@ extension CloudFormation {
         case updateRollbackCompleteCleanupInProgress = "UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS"
         case updateRollbackFailed = "UPDATE_ROLLBACK_FAILED"
         case updateRollbackInProgress = "UPDATE_ROLLBACK_IN_PROGRESS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StageStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        case notApplicable = "NOT_APPLICABLE"
+        case notStarted = "NOT_STARTED"
+        case partialSuccess = "PARTIAL_SUCCESS"
+        case pending = "PENDING"
+        case succeeded = "SUCCEEDED"
         public var description: String { return self.rawValue }
     }
 
@@ -1163,6 +1181,8 @@ extension CloudFormation {
     public struct ContinueUpdateRollbackInput: AWSEncodableShape {
         /// A unique identifier for this ContinueUpdateRollback request. Specify this token if you plan to retry requests so that CloudFormation knows that you're not attempting to continue the rollback to a stack with the same name. You might retry ContinueUpdateRollback requests to ensure that CloudFormation successfully received them.
         public let clientRequestToken: String?
+        /// Specifies whether CloudFormation forces the rollback to continue by skipping resources currently in the UPDATE_FAILED state. Use this instead of listing each resource individually in ResourcesToSkip. Only resources that entered the UPDATE_FAILED state because a rollback failed are skipped. If you don't specify a value, the default is false and CloudFormation doesn't skip any resources.  ForceRollback and ResourcesToSkip are mutually exclusive. Specifying both in the same request returns a validation error.  We recommend that you troubleshoot resources before skipping them. CloudFormation sets the status of the skipped resources to UPDATE_COMPLETE and continues to roll back the stack, including resources in nested stacks. After the rollback completes, the skipped resources no longer match the resources in the stack template. Before performing another stack update, you must update the stack or resources to be consistent with each other. If you don't, subsequent stack updates might fail, and the stack will become unrecoverable. Drift detection reports skipped resources as NOT_CHECKED. For guidance, see Continue rolling back an update in the CloudFormation User Guide.
+        public let forceRollback: Bool?
         /// A list of the logical IDs of the resources that CloudFormation skips during the continue update rollback operation. You can specify only resources that are in the UPDATE_FAILED state because a rollback failed. You can't specify resources that are in the UPDATE_FAILED state for other reasons, for example, because an update was canceled. To check why a resource update failed, use the DescribeStackResources action, and view the resource status reason.  Specify this property to skip rolling back resources that CloudFormation can't successfully roll back. We recommend that you  troubleshoot resources before skipping them. CloudFormation sets the status of the specified resources to UPDATE_COMPLETE and continues to roll back the stack. After the rollback is complete, the state of the skipped resources will be inconsistent with the state of the resources in the stack template. Before performing another stack update, you must update the stack or resources to be consistent with each other. If you don't, subsequent stack updates might fail, and the stack will become unrecoverable.  Specify the minimum number of resources required to successfully roll back your stack. For example, a failed resource update might cause dependent resources to fail. In this case, it might not be necessary to skip the dependent resources. To skip resources that are part of nested stacks, use the following format: NestedStackName.ResourceLogicalID. If you want to specify the logical ID of a stack resource (Type: AWS::CloudFormation::Stack) in the ResourcesToSkip list, then its corresponding embedded stack must be in one of the following states: DELETE_IN_PROGRESS, DELETE_COMPLETE, or DELETE_FAILED.  Don't confuse a child stack's name with its corresponding logical ID defined in the parent stack. For an example of a continue update rollback operation with nested stacks, see Continue rolling back from failed nested stack updates.
         @OptionalCustomCoding<StandardArrayCoder<String>>
         public var resourcesToSkip: [String]?
@@ -1172,8 +1192,9 @@ extension CloudFormation {
         public let stackName: String?
 
         @inlinable
-        public init(clientRequestToken: String? = nil, resourcesToSkip: [String]? = nil, roleARN: String? = nil, stackName: String? = nil) {
+        public init(clientRequestToken: String? = nil, forceRollback: Bool? = nil, resourcesToSkip: [String]? = nil, roleARN: String? = nil, stackName: String? = nil) {
             self.clientRequestToken = clientRequestToken
+            self.forceRollback = forceRollback
             self.resourcesToSkip = resourcesToSkip
             self.roleARN = roleARN
             self.stackName = stackName
@@ -1194,6 +1215,7 @@ extension CloudFormation {
 
         private enum CodingKeys: String, CodingKey {
             case clientRequestToken = "ClientRequestToken"
+            case forceRollback = "ForceRollback"
             case resourcesToSkip = "ResourcesToSkip"
             case roleARN = "RoleARN"
             case stackName = "StackName"
@@ -1229,7 +1251,7 @@ extension CloudFormation {
         /// The Amazon Resource Names (ARNs) of Amazon SNS topics that CloudFormation associates with the stack. To remove all associated notification topics, specify an empty list.
         @OptionalCustomCoding<StandardArrayCoder<String>>
         public var notificationARNs: [String]?
-        /// Determines what action will be taken if stack creation fails. If this parameter is specified, the DisableRollback parameter to the ExecuteChangeSet API operation must not be specified. This must be one of these values:    DELETE - Deletes the change set if the stack creation fails. This is only valid when the ChangeSetType parameter is set to CREATE. If the deletion of the stack fails, the status of the stack is DELETE_FAILED.    DO_NOTHING - if the stack creation fails, do nothing. This is equivalent to specifying true for the DisableRollback parameter to the ExecuteChangeSet API operation.    ROLLBACK - if the stack creation fails, roll back the stack. This is equivalent to specifying false for the DisableRollback parameter to the ExecuteChangeSet API operation.   For nested stacks, when the OnStackFailure parameter is set to DELETE for the change set for the parent stack, any failure in a child stack will cause the parent stack creation to fail and all stacks to be deleted.
+        /// Determines what action will be taken if stack creation fails. If this parameter is specified, the DisableRollback parameter to the ExecuteChangeSet API operation must not be specified. This must be one of these values:    DELETE – Deletes the stack if the stack creation fails. This is only valid when the ChangeSetType parameter is set to CREATE. If the deletion of the stack fails, the status of the stack is DELETE_FAILED.    DO_NOTHING – If the stack creation fails, do nothing. This is equivalent to specifying true for the DisableRollback parameter to the ExecuteChangeSet API operation.    ROLLBACK – If the stack creation fails, roll back the stack. This is equivalent to specifying false for the DisableRollback parameter to the ExecuteChangeSet API operation.   For nested stacks, when the OnStackFailure parameter is set to DELETE for the change set for the parent stack, any failure in a child stack will cause the parent stack creation to fail and all stacks to be deleted.
         public let onStackFailure: OnStackFailure?
         /// A list of Parameter structures that specify input parameters for the change set. For more information, see the Parameter data type.
         @OptionalCustomCoding<StandardArrayCoder<Parameter>>
@@ -1677,15 +1699,19 @@ extension CloudFormation {
         public let autoDeployment: AutoDeployment?
         /// Specifies whether you are acting as an account administrator in the organization's management account or as a delegated administrator in a member account. By default, SELF is specified. Use SELF for StackSets with self-managed permissions.   To create a StackSet with service-managed permissions while signed in to the management account, specify SELF.   To create a StackSet with service-managed permissions while signed in to a delegated administrator account, specify DELEGATED_ADMIN. Your Amazon Web Services account must be registered as a delegated admin in the management account. For more information, see Register a delegated administrator in the CloudFormation User Guide.   StackSets with service-managed permissions are created in the management account, including StackSets that are created by delegated administrators. Valid only if the permissions model is SERVICE_MANAGED.
         public let callAs: CallAs?
-        /// In some cases, you must explicitly acknowledge that your StackSet template contains certain capabilities in order for CloudFormation to create the StackSet and related stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account; for example, by creating new IAM users. For those StackSets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must create the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To create the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  StackSets with service-managed permissions don't currently support the use of macros in templates. (This includes the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) Even if you specify this capability for a StackSet with service-managed permissions, if you reference a macro in your template the StackSet operation will fail.
+        /// In some cases, you must explicitly acknowledge that your StackSet template contains certain capabilities in order for CloudFormation to create the StackSet and related stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account; for example, by creating new IAM users. For those StackSets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must create the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To create the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  With service-managed permissions, CloudFormation can process macros, nested stacks, and transforms in your StackSet template only when you provide a custom execution role template. (Macros include the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) The default service-managed execution role can't provision them: if you reference a macro in your template, the StackSet operation fails even when you specify this capability. To use macros, nested stacks, or transforms with service-managed permissions, specify a custom execution role template in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, and specify both CAPABILITY_NAMED_IAM and CAPABILITY_AUTO_EXPAND.
         @OptionalCustomCoding<StandardArrayCoder<Capability>>
         public var capabilities: [Capability]?
         /// A unique identifier for this CreateStackSet request. Specify this token if you plan to retry requests so that CloudFormation knows that you're not attempting to create another StackSet with the same name. You might retry CreateStackSet requests to ensure that CloudFormation successfully received them. If you don't specify an operation ID, the SDK generates one automatically.
         public let clientRequestToken: String?
         /// A description of the StackSet. You can use the description to identify the StackSet's purpose or other important information.
         public let description: String?
-        /// The name of the IAM execution role to use to create the StackSet. If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. Valid only if the permissions model is SELF_MANAGED.
+        /// The name of the IAM execution role that CloudFormation uses for StackSet operations in your target accounts. [Self-managed permissions] If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. [Service-managed permissions] Set this name when you use custom execution roles. The role that your custom execution role template provisions in your target accounts must have this same name, and the name must begin with stacksets-exec-custom-.
         public let executionRoleName: String?
+        /// The body of the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.
+        public let executionRoleTemplateBody: String?
+        /// The URL of an Amazon S3 object that contains the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.
+        public let executionRoleTemplateUrl: String?
         /// Describes whether CloudFormation performs non-conflicting operations concurrently and queues conflicting operations.
         public let managedExecution: ManagedExecution?
         /// The input parameters for the StackSet template.
@@ -1697,6 +1723,8 @@ extension CloudFormation {
         public let stackId: String?
         /// The name to associate with the StackSet. The name must be unique in the Region where you create your StackSet.  A stack name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and can't be longer than 128 characters.
         public let stackSetName: String?
+        /// The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.
+        public let stackSetOutputBucket: String?
         /// The key-value pairs to associate with this StackSet and the stacks created from it. CloudFormation also propagates these tags to supported resources that are created in the stacks. A maximum number of 50 tags can be specified. If you specify tags as part of a CreateStackSet action, CloudFormation checks to see if you have the required IAM permission to tag resources. If you don't, the entire CreateStackSet action fails with an access denied error, and the StackSet is not created.
         @OptionalCustomCoding<StandardArrayCoder<Tag>>
         public var tags: [Tag]?
@@ -1706,7 +1734,7 @@ extension CloudFormation {
         public let templateURL: String?
 
         @inlinable
-        public init(administrationRoleARN: String? = nil, autoDeployment: AutoDeployment? = nil, callAs: CallAs? = nil, capabilities: [Capability]? = nil, clientRequestToken: String? = CreateStackSetInput.idempotencyToken(), description: String? = nil, executionRoleName: String? = nil, managedExecution: ManagedExecution? = nil, parameters: [Parameter]? = nil, permissionModel: PermissionModels? = nil, stackId: String? = nil, stackSetName: String? = nil, tags: [Tag]? = nil, templateBody: String? = nil, templateURL: String? = nil) {
+        public init(administrationRoleARN: String? = nil, autoDeployment: AutoDeployment? = nil, callAs: CallAs? = nil, capabilities: [Capability]? = nil, clientRequestToken: String? = CreateStackSetInput.idempotencyToken(), description: String? = nil, executionRoleName: String? = nil, executionRoleTemplateBody: String? = nil, executionRoleTemplateUrl: String? = nil, managedExecution: ManagedExecution? = nil, parameters: [Parameter]? = nil, permissionModel: PermissionModels? = nil, stackId: String? = nil, stackSetName: String? = nil, stackSetOutputBucket: String? = nil, tags: [Tag]? = nil, templateBody: String? = nil, templateURL: String? = nil) {
             self.administrationRoleARN = administrationRoleARN
             self.autoDeployment = autoDeployment
             self.callAs = callAs
@@ -1714,11 +1742,14 @@ extension CloudFormation {
             self.clientRequestToken = clientRequestToken
             self.description = description
             self.executionRoleName = executionRoleName
+            self.executionRoleTemplateBody = executionRoleTemplateBody
+            self.executionRoleTemplateUrl = executionRoleTemplateUrl
             self.managedExecution = managedExecution
             self.parameters = parameters
             self.permissionModel = permissionModel
             self.stackId = stackId
             self.stackSetName = stackSetName
+            self.stackSetOutputBucket = stackSetOutputBucket
             self.tags = tags
             self.templateBody = templateBody
             self.templateURL = templateURL
@@ -1735,6 +1766,9 @@ extension CloudFormation {
             try self.validate(self.executionRoleName, name: "executionRoleName", parent: name, max: 64)
             try self.validate(self.executionRoleName, name: "executionRoleName", parent: name, min: 1)
             try self.validate(self.executionRoleName, name: "executionRoleName", parent: name, pattern: "^[a-zA-Z_0-9+=,.@-]+$")
+            try self.validate(self.executionRoleTemplateBody, name: "executionRoleTemplateBody", parent: name, min: 1)
+            try self.validate(self.executionRoleTemplateUrl, name: "executionRoleTemplateUrl", parent: name, max: 5120)
+            try self.validate(self.executionRoleTemplateUrl, name: "executionRoleTemplateUrl", parent: name, min: 1)
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -1752,11 +1786,14 @@ extension CloudFormation {
             case clientRequestToken = "ClientRequestToken"
             case description = "Description"
             case executionRoleName = "ExecutionRoleName"
+            case executionRoleTemplateBody = "ExecutionRoleTemplateBody"
+            case executionRoleTemplateUrl = "ExecutionRoleTemplateUrl"
             case managedExecution = "ManagedExecution"
             case parameters = "Parameters"
             case permissionModel = "PermissionModel"
             case stackId = "StackId"
             case stackSetName = "StackSetName"
+            case stackSetOutputBucket = "StackSetOutputBucket"
             case tags = "Tags"
             case templateBody = "TemplateBody"
             case templateURL = "TemplateURL"
@@ -2283,7 +2320,7 @@ extension CloudFormation {
         /// The ARNs of the Amazon SNS topics that will be associated with the stack if you execute the change set.
         @OptionalCustomCoding<StandardArrayCoder<String>>
         public var notificationARNs: [String]?
-        /// Determines what action will be taken if stack creation fails. When this parameter is specified, the DisableRollback parameter to the ExecuteChangeSet API operation must not be specified. This must be one of these values:    DELETE - Deletes the change set if the stack creation fails. This is only valid when the ChangeSetType parameter is set to CREATE. If the deletion of the stack fails, the status of the stack is DELETE_FAILED.    DO_NOTHING - if the stack creation fails, do nothing. This is equivalent to specifying true for the DisableRollback parameter to the ExecuteChangeSet API operation.    ROLLBACK - if the stack creation fails, roll back the stack. This is equivalent to specifying false for the DisableRollback parameter to the ExecuteChangeSet API operation.
+        /// Determines what action will be taken if stack creation fails. When this parameter is specified, the DisableRollback parameter to the ExecuteChangeSet API operation must not be specified. This must be one of these values:    DELETE – Deletes the stack if the stack creation fails. This is only valid when the ChangeSetType parameter is set to CREATE. If the deletion of the stack fails, the status of the stack is DELETE_FAILED.    DO_NOTHING – If the stack creation fails, do nothing. This is equivalent to specifying true for the DisableRollback parameter to the ExecuteChangeSet API operation.    ROLLBACK – If the stack creation fails, roll back the stack. This is equivalent to specifying false for the DisableRollback parameter to the ExecuteChangeSet API operation.
         public let onStackFailure: OnStackFailure?
         /// A list of Parameter structures that describes the input parameters and their values used to create the change set. For more information, see the Parameter data type.
         @OptionalCustomCoding<StandardArrayCoder<Parameter>>
@@ -3854,6 +3891,8 @@ extension CloudFormation {
     public struct HookResultSummary: AWSDecodableShape {
         /// The failure mode of the invocation.
         public let failureMode: HookFailureMode?
+        /// The category of the Hook, either MANAGED or CUSTOM.
+        public let hookCategory: HookCategory?
         /// The Amazon Resource Name (ARN) of the target stack or request token of the Cloud Control API operation. Only shown in responses when the request does not specify TargetType and TargetId filters.
         public let hookExecutionTarget: String?
         /// The unique identifier for this Hook invocation result.
@@ -3880,8 +3919,9 @@ extension CloudFormation {
         public let typeVersionId: String?
 
         @inlinable
-        public init(failureMode: HookFailureMode? = nil, hookExecutionTarget: String? = nil, hookResultId: String? = nil, hookStatusReason: String? = nil, invocationPoint: HookInvocationPoint? = nil, invokedAt: Date? = nil, status: HookStatus? = nil, targetId: String? = nil, targetType: ListHookResultsTargetType? = nil, typeArn: String? = nil, typeConfigurationVersionId: String? = nil, typeName: String? = nil, typeVersionId: String? = nil) {
+        public init(failureMode: HookFailureMode? = nil, hookCategory: HookCategory? = nil, hookExecutionTarget: String? = nil, hookResultId: String? = nil, hookStatusReason: String? = nil, invocationPoint: HookInvocationPoint? = nil, invokedAt: Date? = nil, status: HookStatus? = nil, targetId: String? = nil, targetType: ListHookResultsTargetType? = nil, typeArn: String? = nil, typeConfigurationVersionId: String? = nil, typeName: String? = nil, typeVersionId: String? = nil) {
             self.failureMode = failureMode
+            self.hookCategory = hookCategory
             self.hookExecutionTarget = hookExecutionTarget
             self.hookResultId = hookResultId
             self.hookStatusReason = hookStatusReason
@@ -3898,6 +3938,7 @@ extension CloudFormation {
 
         private enum CodingKeys: String, CodingKey {
             case failureMode = "FailureMode"
+            case hookCategory = "HookCategory"
             case hookExecutionTarget = "HookExecutionTarget"
             case hookResultId = "HookResultId"
             case hookStatusReason = "HookStatusReason"
@@ -4134,6 +4175,8 @@ extension CloudFormation {
     }
 
     public struct ListHookResultsInput: AWSEncodableShape {
+        /// Filters results by Hook category. Can be used alone or with a CHANGE_SET target. Can't be used with TypeArn or Status. Valid values are:    MANAGED    Results from Hooks managed by Amazon Web Services.    CUSTOM    Results from all other Hooks, including Amazon Web Services published Hooks that you activate.
+        public let hookCategory: HookCategory?
         /// The token for the next set of items to return. (You received this token from a previous call.)
         public let nextToken: String?
         /// Filters results by the status of Hook invocations. Can only be used in combination with TypeArn. Valid values are:    HOOK_IN_PROGRESS: The Hook is currently running.    HOOK_COMPLETE_SUCCEEDED: The Hook completed successfully.    HOOK_COMPLETE_FAILED: The Hook completed but failed validation.    HOOK_FAILED: The Hook encountered an error during execution.
@@ -4146,7 +4189,8 @@ extension CloudFormation {
         public let typeArn: String?
 
         @inlinable
-        public init(nextToken: String? = nil, status: HookStatus? = nil, targetId: String? = nil, targetType: ListHookResultsTargetType? = nil, typeArn: String? = nil) {
+        public init(hookCategory: HookCategory? = nil, nextToken: String? = nil, status: HookStatus? = nil, targetId: String? = nil, targetType: ListHookResultsTargetType? = nil, typeArn: String? = nil) {
+            self.hookCategory = hookCategory
             self.nextToken = nextToken
             self.status = status
             self.targetId = targetId
@@ -4165,6 +4209,7 @@ extension CloudFormation {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case hookCategory = "HookCategory"
             case nextToken = "NextToken"
             case status = "Status"
             case targetId = "TargetId"
@@ -5656,6 +5701,80 @@ extension CloudFormation {
         public init() {}
     }
 
+    public struct RegionalStackInstancesDeployment: AWSDecodableShape {
+        /// The number of stack instances in this Region that were canceled because the operation exceeded its failure tolerance or was stopped.
+        public let cancelledStackInstancesCount: Int?
+        /// The number of stack instances in this Region that have reached a final state. This count includes stack instances that succeeded, failed, were skipped, or were canceled.
+        public let completedStackInstancesCount: Int?
+        /// The number of stack instances that failed to deploy in this Region.
+        public let failedStackInstancesCount: Int?
+        /// The number of stack instances in this Region that have not reached a final state. This is the total number of stack instances in this Region minus the completed count.
+        public let pendingStackInstancesCount: Int?
+        /// The percentage of stack instances in this Region that have reached a final state.
+        public let percentageCompleted: Double?
+        /// The number of stack instances in this Region that were skipped because role provisioning failed for their target account.
+        public let skippedStackInstancesCount: Int?
+        /// The status of the stack instances deployment stage can be one of the following values:    NOT_APPLICABLE: The operation does not deploy stack instances, such as a drift detection operation.    NOT_STARTED: Stack instances deployment has not started. The operation is still provisioning roles, has not begun, or failed before this stage was reached.    IN_PROGRESS: At least one stack instance has started deploying.    SUCCEEDED: Deployment finished and succeeded for all stack instances that were not skipped.    PARTIAL_SUCCESS: Deployment finished with a mix of succeeded, failed, and canceled stack instances.    FAILED: Deployment finished and every stack instance that was not skipped failed or was canceled.
+        public let status: StageStatus?
+        /// The number of stack instances that deployed successfully in this Region.
+        public let succeededStackInstancesCount: Int?
+        /// The total number of stack instances targeted by this operation in this Region.
+        public let totalStackInstancesCount: Int?
+
+        @inlinable
+        public init(cancelledStackInstancesCount: Int? = nil, completedStackInstancesCount: Int? = nil, failedStackInstancesCount: Int? = nil, pendingStackInstancesCount: Int? = nil, percentageCompleted: Double? = nil, skippedStackInstancesCount: Int? = nil, status: StageStatus? = nil, succeededStackInstancesCount: Int? = nil, totalStackInstancesCount: Int? = nil) {
+            self.cancelledStackInstancesCount = cancelledStackInstancesCount
+            self.completedStackInstancesCount = completedStackInstancesCount
+            self.failedStackInstancesCount = failedStackInstancesCount
+            self.pendingStackInstancesCount = pendingStackInstancesCount
+            self.percentageCompleted = percentageCompleted
+            self.skippedStackInstancesCount = skippedStackInstancesCount
+            self.status = status
+            self.succeededStackInstancesCount = succeededStackInstancesCount
+            self.totalStackInstancesCount = totalStackInstancesCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cancelledStackInstancesCount = "CancelledStackInstancesCount"
+            case completedStackInstancesCount = "CompletedStackInstancesCount"
+            case failedStackInstancesCount = "FailedStackInstancesCount"
+            case pendingStackInstancesCount = "PendingStackInstancesCount"
+            case percentageCompleted = "PercentageCompleted"
+            case skippedStackInstancesCount = "SkippedStackInstancesCount"
+            case status = "Status"
+            case succeededStackInstancesCount = "SucceededStackInstancesCount"
+            case totalStackInstancesCount = "TotalStackInstancesCount"
+        }
+    }
+
+    public struct RegionalStages: AWSDecodableShape {
+        /// The progress detail for the stack instances deployment stage in this Region.
+        public let regionalStackInstancesDeployment: RegionalStackInstancesDeployment?
+
+        @inlinable
+        public init(regionalStackInstancesDeployment: RegionalStackInstancesDeployment? = nil) {
+            self.regionalStackInstancesDeployment = regionalStackInstancesDeployment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case regionalStackInstancesDeployment = "RegionalStackInstancesDeployment"
+        }
+    }
+
+    public struct RegionalStatusDetail: AWSDecodableShape {
+        /// The progress information for the individual stages of the operation in this Region.
+        public let stages: RegionalStages?
+
+        @inlinable
+        public init(stages: RegionalStages? = nil) {
+            self.stages = stages
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case stages = "Stages"
+        }
+    }
+
     public struct RegisterPublisherInput: AWSEncodableShape {
         /// Whether you accept the Terms and Conditions for publishing extensions in the CloudFormation registry. You must accept the terms and conditions in order to register to publish public extensions to the CloudFormation registry. The default is false.
         public let acceptTermsAndConditions: Bool?
@@ -5754,6 +5873,25 @@ extension CloudFormation {
 
         private enum CodingKeys: String, CodingKey {
             case registrationToken = "RegistrationToken"
+        }
+    }
+
+    public struct RemoveAliasInput: AWSEncodableShape {
+        /// The alias name to remove.
+        public let aliasName: String?
+
+        @inlinable
+        public init(aliasName: String? = nil) {
+            self.aliasName = aliasName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.aliasName, name: "aliasName", parent: name, max: 128)
+            try self.validate(self.aliasName, name: "aliasName", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aliasName = "AliasName"
         }
     }
 
@@ -6157,6 +6295,40 @@ extension CloudFormation {
         }
     }
 
+    public struct RoleProvisioning: AWSDecodableShape {
+        /// The number of accounts that have finished role provisioning, including both succeeded and failed accounts.
+        public let completedAccountsCount: Int?
+        /// The number of accounts for which role provisioning failed.
+        public let failedAccountsCount: Int?
+        /// The number of accounts that are still awaiting role provisioning.
+        public let pendingAccountsCount: Int?
+        /// The percentage of accounts that have completed role provisioning.
+        public let percentageCompleted: Double?
+        /// The status of the role provisioning stage can be one of the following values:    NOT_APPLICABLE: The operation does not provision roles. This includes self-managed operations and service-managed operations whose configuration does not require role provisioning.    NOT_STARTED: Role provisioning has not started. The operation has not begun resolving target accounts, or it failed or stopped before the total number of target accounts was resolved.    IN_PROGRESS: Role provisioning is actively processing target accounts.    SUCCEEDED: Role provisioning finished and succeeded for all target accounts.    PARTIAL_SUCCESS: Role provisioning finished, but succeeded for only a subset of target accounts; one or more accounts failed.    FAILED: Role provisioning finished and failed for all target accounts.
+        public let status: StageStatus?
+        /// The number of accounts for which role provisioning succeeded.
+        public let succeededAccountsCount: Int?
+
+        @inlinable
+        public init(completedAccountsCount: Int? = nil, failedAccountsCount: Int? = nil, pendingAccountsCount: Int? = nil, percentageCompleted: Double? = nil, status: StageStatus? = nil, succeededAccountsCount: Int? = nil) {
+            self.completedAccountsCount = completedAccountsCount
+            self.failedAccountsCount = failedAccountsCount
+            self.pendingAccountsCount = pendingAccountsCount
+            self.percentageCompleted = percentageCompleted
+            self.status = status
+            self.succeededAccountsCount = succeededAccountsCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case completedAccountsCount = "CompletedAccountsCount"
+            case failedAccountsCount = "FailedAccountsCount"
+            case pendingAccountsCount = "PendingAccountsCount"
+            case percentageCompleted = "PercentageCompleted"
+            case status = "Status"
+            case succeededAccountsCount = "SucceededAccountsCount"
+        }
+    }
+
     public struct RollbackConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The amount of time, in minutes, during which CloudFormation should monitor all the rollback triggers after the stack creation or update operation deploys all necessary resources. The default is 0 minutes. If you specify a monitoring period but don't specify any rollback triggers, CloudFormation still waits the specified period of time before cleaning up old resources after update operations. You can use this monitoring period to perform any manual stack validation desired, and manually cancel the stack creation or update (using CancelUpdateStack, for example) as necessary. If you specify 0 for this parameter, CloudFormation still monitors the specified rollback triggers during stack creation and update operations. Then, for update operations, it begins disposing of old resources immediately once the operation completes.
         public let monitoringTimeInMinutes: Int?
@@ -6328,6 +6500,29 @@ extension CloudFormation {
         }
     }
 
+    public struct SetAliasInput: AWSEncodableShape {
+        /// The alias to assign to the stack. The alias can then be used in place of the stack name in any API call that accepts StackName. The name must be unique within the same account and Region. It cannot match an existing stack name or another active alias.  An alias name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and can't be longer than 128 characters.
+        public let aliasName: String?
+        /// The name or unique stack ID of the stack to assign an alias to.
+        public let stackName: String?
+
+        @inlinable
+        public init(aliasName: String? = nil, stackName: String? = nil) {
+            self.aliasName = aliasName
+            self.stackName = stackName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.aliasName, name: "aliasName", parent: name, max: 128)
+            try self.validate(self.aliasName, name: "aliasName", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aliasName = "AliasName"
+            case stackName = "StackName"
+        }
+    }
+
     public struct SetStackPolicyInput: AWSEncodableShape {
         /// The name or unique stack ID that you want to associate a policy with.
         public let stackName: String?
@@ -6490,6 +6685,8 @@ extension CloudFormation {
     }
 
     public struct Stack: AWSDecodableShape {
+        /// The alias assigned to the stack, if one has been set. An alias is an alternative name that can be used in place of the stack name in any CloudFormation API call that accepts the StackName parameter.
+        public let aliasName: String?
         /// The capabilities allowed in the stack.
         @OptionalCustomCoding<StandardArrayCoder<Capability>>
         public var capabilities: [Capability]?
@@ -6552,7 +6749,8 @@ extension CloudFormation {
         public let timeoutInMinutes: Int?
 
         @inlinable
-        public init(capabilities: [Capability]? = nil, changeSetId: String? = nil, creationTime: Date? = nil, deletionMode: DeletionMode? = nil, deletionTime: Date? = nil, deploymentConfig: DeploymentConfig? = nil, description: String? = nil, detailedStatus: DetailedStatus? = nil, disableRollback: Bool? = nil, driftInformation: StackDriftInformation? = nil, enableTerminationProtection: Bool? = nil, lastOperations: [OperationEntry]? = nil, lastUpdatedTime: Date? = nil, notificationARNs: [String]? = nil, outputs: [Output]? = nil, parameters: [Parameter]? = nil, parentId: String? = nil, retainExceptOnCreate: Bool? = nil, roleARN: String? = nil, rollbackConfiguration: RollbackConfiguration? = nil, rootId: String? = nil, stackId: String? = nil, stackName: String? = nil, stackStatus: StackStatus? = nil, stackStatusReason: String? = nil, tags: [Tag]? = nil, timeoutInMinutes: Int? = nil) {
+        public init(aliasName: String? = nil, capabilities: [Capability]? = nil, changeSetId: String? = nil, creationTime: Date? = nil, deletionMode: DeletionMode? = nil, deletionTime: Date? = nil, deploymentConfig: DeploymentConfig? = nil, description: String? = nil, detailedStatus: DetailedStatus? = nil, disableRollback: Bool? = nil, driftInformation: StackDriftInformation? = nil, enableTerminationProtection: Bool? = nil, lastOperations: [OperationEntry]? = nil, lastUpdatedTime: Date? = nil, notificationARNs: [String]? = nil, outputs: [Output]? = nil, parameters: [Parameter]? = nil, parentId: String? = nil, retainExceptOnCreate: Bool? = nil, roleARN: String? = nil, rollbackConfiguration: RollbackConfiguration? = nil, rootId: String? = nil, stackId: String? = nil, stackName: String? = nil, stackStatus: StackStatus? = nil, stackStatusReason: String? = nil, tags: [Tag]? = nil, timeoutInMinutes: Int? = nil) {
+            self.aliasName = aliasName
             self.capabilities = capabilities
             self.changeSetId = changeSetId
             self.creationTime = creationTime
@@ -6583,6 +6781,7 @@ extension CloudFormation {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case aliasName = "AliasName"
             case capabilities = "Capabilities"
             case changeSetId = "ChangeSetId"
             case creationTime = "CreationTime"
@@ -6958,6 +7157,48 @@ extension CloudFormation {
         }
     }
 
+    public struct StackInstancesDeployment: AWSDecodableShape {
+        /// The number of stack instances that were canceled because the operation exceeded its failure tolerance or was stopped.
+        public let cancelledStackInstancesCount: Int?
+        /// The number of stack instances that have reached a final state. This count includes stack instances that succeeded, failed, were skipped, or were canceled.
+        public let completedStackInstancesCount: Int?
+        /// The number of stack instances that failed to deploy.
+        public let failedStackInstancesCount: Int?
+        /// The number of stack instances that have not reached a final state. This is the total number of stack instances minus the completed count.
+        public let pendingStackInstancesCount: Int?
+        /// The percentage of stack instances that have reached a final state.
+        public let percentageCompleted: Double?
+        /// The number of stack instances that were skipped because role provisioning failed for their target account.
+        public let skippedStackInstancesCount: Int?
+        /// The status of the stack instances deployment stage can be one of the following values:    NOT_APPLICABLE: The operation does not deploy stack instances, such as a drift detection operation.    NOT_STARTED: Stack instances deployment has not started. The operation is still provisioning roles, has not begun, or failed before this stage was reached.    IN_PROGRESS: At least one stack instance has started deploying.    SUCCEEDED: Deployment finished and succeeded for all stack instances that were not skipped.    PARTIAL_SUCCESS: Deployment finished with a mix of succeeded, failed, and canceled stack instances.    FAILED: Deployment finished and every stack instance that was not skipped failed or was canceled.
+        public let status: StageStatus?
+        /// The number of stack instances that deployed successfully.
+        public let succeededStackInstancesCount: Int?
+
+        @inlinable
+        public init(cancelledStackInstancesCount: Int? = nil, completedStackInstancesCount: Int? = nil, failedStackInstancesCount: Int? = nil, pendingStackInstancesCount: Int? = nil, percentageCompleted: Double? = nil, skippedStackInstancesCount: Int? = nil, status: StageStatus? = nil, succeededStackInstancesCount: Int? = nil) {
+            self.cancelledStackInstancesCount = cancelledStackInstancesCount
+            self.completedStackInstancesCount = completedStackInstancesCount
+            self.failedStackInstancesCount = failedStackInstancesCount
+            self.pendingStackInstancesCount = pendingStackInstancesCount
+            self.percentageCompleted = percentageCompleted
+            self.skippedStackInstancesCount = skippedStackInstancesCount
+            self.status = status
+            self.succeededStackInstancesCount = succeededStackInstancesCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cancelledStackInstancesCount = "CancelledStackInstancesCount"
+            case completedStackInstancesCount = "CompletedStackInstancesCount"
+            case failedStackInstancesCount = "FailedStackInstancesCount"
+            case pendingStackInstancesCount = "PendingStackInstancesCount"
+            case percentageCompleted = "PercentageCompleted"
+            case skippedStackInstancesCount = "SkippedStackInstancesCount"
+            case status = "Status"
+            case succeededStackInstancesCount = "SucceededStackInstancesCount"
+        }
+    }
+
     public struct StackRefactorAction: AWSDecodableShape {
         /// The action that CloudFormation takes on the stack.
         public let action: StackRefactorActionType?
@@ -7237,7 +7478,7 @@ extension CloudFormation {
     public struct StackResourceDriftInformationSummary: AWSDecodableShape {
         /// When CloudFormation last checked if the resource had drifted from its expected configuration.
         public let lastCheckTimestamp: Date?
-        /// Status of the resource's actual configuration compared to its expected configuration.    DELETED: The resource differs from its expected configuration in that it has been deleted.    MODIFIED: The resource differs from its expected configuration.    NOT_CHECKED: CloudFormation hasn't checked if the resource differs from its expected configuration. Any resources that don't currently support drift detection have a status of NOT_CHECKED. For more information, see Resource type support for imports and drift detection. If you performed an ContinueUpdateRollback operation on a stack, any resources included in ResourcesToSkip will also have a status of NOT_CHECKED. For more information about skipping resources during rollback operations, see Continue rolling back an update in the CloudFormation User Guide.    IN_SYNC: The resource's actual configuration matches its expected configuration.
+        /// Status of the resource's actual configuration compared to its expected configuration.    DELETED: The resource differs from its expected configuration in that it has been deleted.    MODIFIED: The resource differs from its expected configuration.    NOT_CHECKED: CloudFormation hasn't checked if the resource differs from its expected configuration. Any resources that don't currently support drift detection have a status of NOT_CHECKED. For more information, see Resource type support for imports and drift detection. If you performed a ContinueUpdateRollback operation on a stack, resources skipped using ResourcesToSkip or ForceRollback also have a status of NOT_CHECKED. To detect whether a skipped resource actually differs from the template, run DetectStackResourceDrift. For more information about skipping resources during rollback operations, see Continue rolling back an update in the CloudFormation User Guide.    IN_SYNC: The resource's actual configuration matches its expected configuration.
         public let stackResourceDriftStatus: StackResourceDriftStatus?
 
         @inlinable
@@ -7327,6 +7568,8 @@ extension CloudFormation {
         public let stackSetId: String?
         /// The name that's associated with the StackSet.
         public let stackSetName: String?
+        /// The Amazon S3 bucket path where CloudFormation stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.
+        public let stackSetOutputBucketPath: String?
         /// The status of the StackSet.
         public let status: StackSetStatus?
         /// A list of tags that specify information about the StackSet. A maximum number of 50 tags can be specified.
@@ -7336,7 +7579,7 @@ extension CloudFormation {
         public let templateBody: String?
 
         @inlinable
-        public init(administrationRoleARN: String? = nil, autoDeployment: AutoDeployment? = nil, capabilities: [Capability]? = nil, description: String? = nil, executionRoleName: String? = nil, managedExecution: ManagedExecution? = nil, organizationalUnitIds: [String]? = nil, parameters: [Parameter]? = nil, permissionModel: PermissionModels? = nil, regions: [String]? = nil, stackSetARN: String? = nil, stackSetDriftDetectionDetails: StackSetDriftDetectionDetails? = nil, stackSetId: String? = nil, stackSetName: String? = nil, status: StackSetStatus? = nil, tags: [Tag]? = nil, templateBody: String? = nil) {
+        public init(administrationRoleARN: String? = nil, autoDeployment: AutoDeployment? = nil, capabilities: [Capability]? = nil, description: String? = nil, executionRoleName: String? = nil, managedExecution: ManagedExecution? = nil, organizationalUnitIds: [String]? = nil, parameters: [Parameter]? = nil, permissionModel: PermissionModels? = nil, regions: [String]? = nil, stackSetARN: String? = nil, stackSetDriftDetectionDetails: StackSetDriftDetectionDetails? = nil, stackSetId: String? = nil, stackSetName: String? = nil, stackSetOutputBucketPath: String? = nil, status: StackSetStatus? = nil, tags: [Tag]? = nil, templateBody: String? = nil) {
             self.administrationRoleARN = administrationRoleARN
             self.autoDeployment = autoDeployment
             self.capabilities = capabilities
@@ -7351,6 +7594,7 @@ extension CloudFormation {
             self.stackSetDriftDetectionDetails = stackSetDriftDetectionDetails
             self.stackSetId = stackSetId
             self.stackSetName = stackSetName
+            self.stackSetOutputBucketPath = stackSetOutputBucketPath
             self.status = status
             self.tags = tags
             self.templateBody = templateBody
@@ -7371,6 +7615,7 @@ extension CloudFormation {
             case stackSetDriftDetectionDetails = "StackSetDriftDetectionDetails"
             case stackSetId = "StackSetId"
             case stackSetName = "StackSetName"
+            case stackSetOutputBucketPath = "StackSetOutputBucketPath"
             case status = "Status"
             case tags = "Tags"
             case templateBody = "TemplateBody"
@@ -7455,6 +7700,9 @@ extension CloudFormation {
         public let operationId: String?
         /// The preferences for how CloudFormation performs this StackSet operation.
         public let operationPreferences: StackSetOperationPreferences?
+        /// The progress detail for each Region of the operation, keyed by Region. Each entry reports the stack instances deployment progress for that Region. This field is returned only by DescribeStackSetOperation. It is not included in the ListStackSetOperations summary.
+        @OptionalCustomCoding<StandardDictionaryCoder<String, RegionalStatusDetail>>
+        public var regionalStatusDetails: [String: RegionalStatusDetail]?
         /// For StackSet operations of action type DELETE, specifies whether to remove the stack instances from the specified StackSet, but doesn't delete the stacks. You can't re-associate a retained stack, or add an existing, saved stack to a new StackSet.
         public let retainStacks: Bool?
         /// Detailed information about the drift status of the StackSet. This includes information about drift operations currently being performed on the StackSet. This information will only be present for StackSet operations whose Action type is DETECT_DRIFT. For more information, see Performing drift detection on CloudFormation StackSets in the CloudFormation User Guide.
@@ -7469,7 +7717,7 @@ extension CloudFormation {
         public let statusReason: String?
 
         @inlinable
-        public init(action: StackSetOperationAction? = nil, administrationRoleARN: String? = nil, creationTimestamp: Date? = nil, deploymentTargets: DeploymentTargets? = nil, endTimestamp: Date? = nil, executionRoleName: String? = nil, operationId: String? = nil, operationPreferences: StackSetOperationPreferences? = nil, retainStacks: Bool? = nil, stackSetDriftDetectionDetails: StackSetDriftDetectionDetails? = nil, stackSetId: String? = nil, status: StackSetOperationStatus? = nil, statusDetails: StackSetOperationStatusDetails? = nil, statusReason: String? = nil) {
+        public init(action: StackSetOperationAction? = nil, administrationRoleARN: String? = nil, creationTimestamp: Date? = nil, deploymentTargets: DeploymentTargets? = nil, endTimestamp: Date? = nil, executionRoleName: String? = nil, operationId: String? = nil, operationPreferences: StackSetOperationPreferences? = nil, regionalStatusDetails: [String: RegionalStatusDetail]? = nil, retainStacks: Bool? = nil, stackSetDriftDetectionDetails: StackSetDriftDetectionDetails? = nil, stackSetId: String? = nil, status: StackSetOperationStatus? = nil, statusDetails: StackSetOperationStatusDetails? = nil, statusReason: String? = nil) {
             self.action = action
             self.administrationRoleARN = administrationRoleARN
             self.creationTimestamp = creationTimestamp
@@ -7478,6 +7726,7 @@ extension CloudFormation {
             self.executionRoleName = executionRoleName
             self.operationId = operationId
             self.operationPreferences = operationPreferences
+            self.regionalStatusDetails = regionalStatusDetails
             self.retainStacks = retainStacks
             self.stackSetDriftDetectionDetails = stackSetDriftDetectionDetails
             self.stackSetId = stackSetId
@@ -7495,6 +7744,7 @@ extension CloudFormation {
             case executionRoleName = "ExecutionRoleName"
             case operationId = "OperationId"
             case operationPreferences = "OperationPreferences"
+            case regionalStatusDetails = "RegionalStatusDetails"
             case retainStacks = "RetainStacks"
             case stackSetDriftDetectionDetails = "StackSetDriftDetectionDetails"
             case stackSetId = "StackSetId"
@@ -7592,14 +7842,26 @@ extension CloudFormation {
     public struct StackSetOperationStatusDetails: AWSDecodableShape {
         /// The number of stack instances for which the StackSet operation failed.
         public let failedStackInstancesCount: Int?
+        /// The detailed progress information for the individual stages of the StackSet operation: the role provisioning stage and the stack instances deployment stage.
+        public let stages: Stages?
+        /// The total number of accounts targeted by this StackSet operation. Self-managed operations and service-managed operations that do not provision roles also report this value when it is known. CloudFormation populates this value after it resolves the target accounts. Until then, this field is not present.
+        public let totalAccountsCount: Int?
+        /// The total number of stack instances targeted by this StackSet operation. CloudFormation populates this value after it resolves the target stack instances. Until then, this field is not present.
+        public let totalStackInstancesCount: Int?
 
         @inlinable
-        public init(failedStackInstancesCount: Int? = nil) {
+        public init(failedStackInstancesCount: Int? = nil, stages: Stages? = nil, totalAccountsCount: Int? = nil, totalStackInstancesCount: Int? = nil) {
             self.failedStackInstancesCount = failedStackInstancesCount
+            self.stages = stages
+            self.totalAccountsCount = totalAccountsCount
+            self.totalStackInstancesCount = totalStackInstancesCount
         }
 
         private enum CodingKeys: String, CodingKey {
             case failedStackInstancesCount = "FailedStackInstancesCount"
+            case stages = "Stages"
+            case totalAccountsCount = "TotalAccountsCount"
+            case totalStackInstancesCount = "TotalStackInstancesCount"
         }
     }
 
@@ -7747,6 +8009,24 @@ extension CloudFormation {
             case stackStatus = "StackStatus"
             case stackStatusReason = "StackStatusReason"
             case templateDescription = "TemplateDescription"
+        }
+    }
+
+    public struct Stages: AWSDecodableShape {
+        /// The progress detail for the role provisioning stage. For operations that do not provision roles, this stage is present with a Status of NOT_APPLICABLE.
+        public let roleProvisioning: RoleProvisioning?
+        /// The progress detail for the stack instances deployment stage. This stage reports the deployment of stack instances to the target accounts and Amazon Web Services Regions, after any role provisioning has finished.
+        public let stackInstancesDeployment: StackInstancesDeployment?
+
+        @inlinable
+        public init(roleProvisioning: RoleProvisioning? = nil, stackInstancesDeployment: StackInstancesDeployment? = nil) {
+            self.roleProvisioning = roleProvisioning
+            self.stackInstancesDeployment = stackInstancesDeployment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case roleProvisioning = "RoleProvisioning"
+            case stackInstancesDeployment = "StackInstancesDeployment"
         }
     }
 
@@ -8113,7 +8393,7 @@ extension CloudFormation {
     }
 
     public struct TypeFilters: AWSEncodableShape {
-        /// The category of extensions to return.    REGISTERED: Private extensions that have been registered for this account and Region.    ACTIVATED: Public extensions that have been activated for this account and Region.    THIRD_PARTY: Extensions available for use from publishers other than Amazon. This includes:   Private extensions registered in the account.   Public extensions from publishers other than Amazon, whether activated or not.      AWS_TYPES: Extensions available for use from Amazon.
+        /// The category of extensions to return.    REGISTERED    Private extensions that have been registered for this account and Region.    ACTIVATED    Public extensions that have been activated for this account and Region.    THIRD_PARTY    Extensions available for use from publishers other than Amazon. This includes:   Private extensions registered in the account.   Public extensions from publishers other than Amazon, whether activated or not.      AWS_TYPES    Extensions available for use from Amazon.    AWS_MANAGED    Hooks managed by Amazon. Use with Type set to HOOK and Visibility set to PUBLIC.
         public let category: Category?
         /// The id of the publisher of the extension. Extensions published by Amazon aren't assigned a publisher ID. Use the AWS_TYPES category to specify a list of types published by Amazon.
         public let publisherId: String?
@@ -8537,15 +8817,19 @@ extension CloudFormation {
         public let autoDeployment: AutoDeployment?
         /// [Service-managed permissions] Specifies whether you are acting as an account administrator in the organization's management account or as a delegated administrator in a member account. By default, SELF is specified. Use SELF for StackSets with self-managed permissions.   If you are signed in to the management account, specify SELF.   If you are signed in to a delegated administrator account, specify DELEGATED_ADMIN. Your Amazon Web Services account must be registered as a delegated administrator in the management account. For more information, see Register a delegated administrator in the CloudFormation User Guide.
         public let callAs: CallAs?
-        /// In some cases, you must explicitly acknowledge that your stack template contains certain capabilities in order for CloudFormation to update the StackSet and its associated stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must update the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To update the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  StackSets with service-managed permissions do not currently support the use of macros in templates. (This includes the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) Even if you specify this capability for a StackSet with service-managed permissions, if you reference a macro in your template the StackSet operation will fail.
+        /// In some cases, you must explicitly acknowledge that your stack template contains certain capabilities in order for CloudFormation to update the StackSet and its associated stack instances.    CAPABILITY_IAM and CAPABILITY_NAMED_IAM  Some stack templates might include resources that can affect permissions in your Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must explicitly acknowledge this by specifying one of these capabilities. The following IAM resources require you to specify either the CAPABILITY_IAM or CAPABILITY_NAMED_IAM capability.   If you have IAM resources, you can specify either capability.   If you have IAM resources with custom names, you must specify CAPABILITY_NAMED_IAM.   If you don't specify either of these capabilities, CloudFormation returns an InsufficientCapabilities error.   If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.    AWS::IAM::AccessKey     AWS::IAM::Group     AWS::IAM::InstanceProfile     AWS::IAM::Policy     AWS::IAM::Role     AWS::IAM::User     AWS::IAM::UserToGroupAddition    For more information, see Acknowledging IAM resources in CloudFormation templates.    CAPABILITY_AUTO_EXPAND  Some templates reference macros. If your StackSet template references one or more macros, you must update the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To update the StackSet directly, you must acknowledge this capability. For more information, see Perform custom processing on CloudFormation templates with template macros.  With service-managed permissions, CloudFormation can process macros, nested stacks, and transforms in your StackSet template only when you provide a custom execution role template. (Macros include the AWS::Include and AWS::Serverless transforms, which are macros hosted by CloudFormation.) The default service-managed execution role can't provision them: if you reference a macro in your template, the StackSet operation fails even when you specify this capability. To use macros, nested stacks, or transforms with service-managed permissions, specify a custom execution role template in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, and specify both CAPABILITY_NAMED_IAM and CAPABILITY_AUTO_EXPAND.
         @OptionalCustomCoding<StandardArrayCoder<Capability>>
         public var capabilities: [Capability]?
         /// [Service-managed permissions] The Organizations accounts in which to update associated stack instances. To update all the stack instances associated with this StackSet, do not specify DeploymentTargets or Regions. If the StackSet update includes changes to the template (that is, if TemplateBody or TemplateURL is specified), or the Parameters, CloudFormation marks all stack instances with a status of OUTDATED prior to updating the stack instances in the specified accounts and Amazon Web Services Regions. If the StackSet update doesn't include changes to the template or parameters, CloudFormation updates the stack instances in the specified accounts and Regions, while leaving all other stack instances with their existing stack instance status.
         public let deploymentTargets: DeploymentTargets?
         /// A brief description of updates that you are making.
         public let description: String?
-        /// [Self-managed permissions] The name of the IAM execution role to use to update the stack set. If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. If you specify a customized execution role, CloudFormation uses that role to update the stack. If you do not specify a customized execution role, CloudFormation performs the update using the role previously associated with the StackSet, so long as you have permissions to perform operations on the StackSet.
+        /// The name of the IAM execution role that CloudFormation uses for StackSet operations in your target accounts. [Self-managed permissions] The name of the IAM execution role to use to update the stack set. If you do not specify an execution role, CloudFormation uses the AWSCloudFormationStackSetExecutionRole role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets. If you specify a customized execution role, CloudFormation uses that role to update the stack. If you do not specify a customized execution role, CloudFormation performs the update using the role previously associated with the StackSet, so long as you have permissions to perform operations on the StackSet. [Service-managed permissions] Set this name when you use custom execution roles. The role that your custom execution role template provisions in your target accounts must have this same name, and the name must begin with stacksets-exec-custom-. You don't need to specify this parameter if an execution role name is already configured for the StackSet and you aren't changing it.
         public let executionRoleName: String?
+        /// The body of the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.
+        public let executionRoleTemplateBody: String?
+        /// The URL of an Amazon S3 object that contains the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is SERVICE_MANAGED. Conditional: Specify either ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.
+        public let executionRoleTemplateUrl: String?
         /// Describes whether CloudFormation performs non-conflicting operations concurrently and queues conflicting operations.
         public let managedExecution: ManagedExecution?
         /// The unique ID for this StackSet operation. The operation ID also functions as an idempotency token, to ensure that CloudFormation performs the StackSet operation only once, even if you retry the request multiple times. You might retry StackSet operation requests to ensure that CloudFormation successfully received them. If you don't specify an operation ID, CloudFormation generates one automatically. Repeating this StackSet operation with a new operation ID retries all stack instances whose status is OUTDATED.
@@ -8562,6 +8846,8 @@ extension CloudFormation {
         public var regions: [String]?
         /// The name or unique ID of the StackSet that you want to update.
         public let stackSetName: String?
+        /// The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.
+        public let stackSetOutputBucket: String?
         /// The key-value pairs to associate with this StackSet and the stacks created from it. CloudFormation also propagates these tags to supported resources that are created in the stacks. You can specify a maximum number of 50 tags. If you specify tags for this parameter, those tags replace any list of tags that are currently associated with this StackSet. This means:   If you don't specify this parameter, CloudFormation doesn't modify the stack's tags.   If you specify any tags using this parameter, you must specify all the tags that you want associated with this StackSet, even tags you've specified before (for example, when creating the StackSet or during a previous update of the StackSet.). Any tags that you don't include in the updated list of tags are removed from the StackSet, and therefore from the stacks and resources as well.   If you specify an empty value, CloudFormation removes all currently associated tags.   If you specify new tags as part of an UpdateStackSet action, CloudFormation checks to see if you have the required IAM permission to tag resources. If you omit tags that are currently associated with the StackSet from the list of tags you specify, CloudFormation assumes that you want to remove those tags from the StackSet, and checks to see if you have permission to untag resources. If you don't have the necessary permission(s), the entire UpdateStackSet action fails with an access denied error, and the StackSet is not updated.
         @OptionalCustomCoding<StandardArrayCoder<Tag>>
         public var tags: [Tag]?
@@ -8569,11 +8855,13 @@ extension CloudFormation {
         public let templateBody: String?
         /// The URL of a file that contains the template body. The URL must point to a template (maximum size: 1 MB) that is located in an Amazon S3 bucket or a Systems Manager document. The location for an Amazon S3 bucket must start with https://. S3 static website URLs are not supported. Conditional: You must specify only one of the following parameters: TemplateBody or TemplateURL—or set UsePreviousTemplate to true.
         public let templateURL: String?
+        /// Specifies whether CloudFormation uses the default service-managed execution role instead of a custom execution role in target accounts. If you set this to true, CloudFormation ignores any custom execution role template specified in ExecutionRoleTemplateBody or ExecutionRoleTemplateUrl.
+        public let useAdminExecutionRole: Bool?
         /// Use the existing template that's associated with the StackSet that you're updating. Conditional: You must specify only one of the following parameters: TemplateBody or TemplateURL—or set UsePreviousTemplate to true.
         public let usePreviousTemplate: Bool?
 
         @inlinable
-        public init(accounts: [String]? = nil, administrationRoleARN: String? = nil, autoDeployment: AutoDeployment? = nil, callAs: CallAs? = nil, capabilities: [Capability]? = nil, deploymentTargets: DeploymentTargets? = nil, description: String? = nil, executionRoleName: String? = nil, managedExecution: ManagedExecution? = nil, operationId: String? = UpdateStackSetInput.idempotencyToken(), operationPreferences: StackSetOperationPreferences? = nil, parameters: [Parameter]? = nil, permissionModel: PermissionModels? = nil, regions: [String]? = nil, stackSetName: String? = nil, tags: [Tag]? = nil, templateBody: String? = nil, templateURL: String? = nil, usePreviousTemplate: Bool? = nil) {
+        public init(accounts: [String]? = nil, administrationRoleARN: String? = nil, autoDeployment: AutoDeployment? = nil, callAs: CallAs? = nil, capabilities: [Capability]? = nil, deploymentTargets: DeploymentTargets? = nil, description: String? = nil, executionRoleName: String? = nil, executionRoleTemplateBody: String? = nil, executionRoleTemplateUrl: String? = nil, managedExecution: ManagedExecution? = nil, operationId: String? = UpdateStackSetInput.idempotencyToken(), operationPreferences: StackSetOperationPreferences? = nil, parameters: [Parameter]? = nil, permissionModel: PermissionModels? = nil, regions: [String]? = nil, stackSetName: String? = nil, stackSetOutputBucket: String? = nil, tags: [Tag]? = nil, templateBody: String? = nil, templateURL: String? = nil, useAdminExecutionRole: Bool? = nil, usePreviousTemplate: Bool? = nil) {
             self.accounts = accounts
             self.administrationRoleARN = administrationRoleARN
             self.autoDeployment = autoDeployment
@@ -8582,6 +8870,8 @@ extension CloudFormation {
             self.deploymentTargets = deploymentTargets
             self.description = description
             self.executionRoleName = executionRoleName
+            self.executionRoleTemplateBody = executionRoleTemplateBody
+            self.executionRoleTemplateUrl = executionRoleTemplateUrl
             self.managedExecution = managedExecution
             self.operationId = operationId
             self.operationPreferences = operationPreferences
@@ -8589,9 +8879,11 @@ extension CloudFormation {
             self.permissionModel = permissionModel
             self.regions = regions
             self.stackSetName = stackSetName
+            self.stackSetOutputBucket = stackSetOutputBucket
             self.tags = tags
             self.templateBody = templateBody
             self.templateURL = templateURL
+            self.useAdminExecutionRole = useAdminExecutionRole
             self.usePreviousTemplate = usePreviousTemplate
         }
 
@@ -8607,6 +8899,9 @@ extension CloudFormation {
             try self.validate(self.executionRoleName, name: "executionRoleName", parent: name, max: 64)
             try self.validate(self.executionRoleName, name: "executionRoleName", parent: name, min: 1)
             try self.validate(self.executionRoleName, name: "executionRoleName", parent: name, pattern: "^[a-zA-Z_0-9+=,.@-]+$")
+            try self.validate(self.executionRoleTemplateBody, name: "executionRoleTemplateBody", parent: name, min: 1)
+            try self.validate(self.executionRoleTemplateUrl, name: "executionRoleTemplateUrl", parent: name, max: 5120)
+            try self.validate(self.executionRoleTemplateUrl, name: "executionRoleTemplateUrl", parent: name, min: 1)
             try self.validate(self.operationId, name: "operationId", parent: name, max: 128)
             try self.validate(self.operationId, name: "operationId", parent: name, min: 1)
             try self.validate(self.operationId, name: "operationId", parent: name, pattern: "^[a-zA-Z0-9][-a-zA-Z0-9]*$")
@@ -8632,6 +8927,8 @@ extension CloudFormation {
             case deploymentTargets = "DeploymentTargets"
             case description = "Description"
             case executionRoleName = "ExecutionRoleName"
+            case executionRoleTemplateBody = "ExecutionRoleTemplateBody"
+            case executionRoleTemplateUrl = "ExecutionRoleTemplateUrl"
             case managedExecution = "ManagedExecution"
             case operationId = "OperationId"
             case operationPreferences = "OperationPreferences"
@@ -8639,9 +8936,11 @@ extension CloudFormation {
             case permissionModel = "PermissionModel"
             case regions = "Regions"
             case stackSetName = "StackSetName"
+            case stackSetOutputBucket = "StackSetOutputBucket"
             case tags = "Tags"
             case templateBody = "TemplateBody"
             case templateURL = "TemplateURL"
+            case useAdminExecutionRole = "UseAdminExecutionRole"
             case usePreviousTemplate = "UsePreviousTemplate"
         }
     }
