@@ -168,6 +168,41 @@ public struct S3Files: AWSService {
         return try await self.createFileSystem(input, logger: logger)
     }
 
+    /// Creates a mount session for an S3 File System and returns a set of endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint.
+    @Sendable
+    @inlinable
+    public func createMountSession(_ input: CreateMountSessionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMountSessionResponse {
+        try await self.client.execute(
+            operation: "CreateMountSession", 
+            path: "/file-systems/{fileSystemId}/mount-sessions", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a mount session for an S3 File System and returns a set of endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint.
+    ///
+    /// Parameters:
+    ///   - fileSystemId: The ID of the S3 File System for which to create the mount session.
+    ///   - networkOrigin: Indicates whether the client connects to the file system from within the Amazon Web Services Cloud (AWS_NETWORK). External network (EXTERNAL_NETWORK) connections are not supported.
+    ///   - preferredAvailabilityZoneId: The ID of the Availability Zone (for example, use1-az1) in which you prefer the returned endpoints to be located. The Availability Zone must be in the same Amazon Web Services Region as the file system. This preference is best effort: if an endpoint in the preferred Availability Zone isn't available, endpoints in another Availability Zone are returned instead of failing the request. If you don't specify a value, endpoints are returned without an Availability Zone preference.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createMountSession(
+        fileSystemId: String,
+        networkOrigin: NetworkOrigin? = nil,
+        preferredAvailabilityZoneId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateMountSessionResponse {
+        let input = CreateMountSessionRequest(
+            fileSystemId: fileSystemId, 
+            networkOrigin: networkOrigin, 
+            preferredAvailabilityZoneId: preferredAvailabilityZoneId
+        )
+        return try await self.createMountSession(input, logger: logger)
+    }
+
     /// Creates a mount target resource as an endpoint for mounting the S3 File System from compute resources in a specific Availability Zone and VPC. Mount targets provide network access to the file system.
     @Sendable
     @inlinable
@@ -789,7 +824,7 @@ public struct S3Files: AWSService {
 extension S3Files {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: S3Files, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

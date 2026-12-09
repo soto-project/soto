@@ -279,6 +279,8 @@ extension MediaConvert {
         case ac3 = "AC3"
         case ac4 = "AC4"
         case aiff = "AIFF"
+        case dtsc = "DTSC"
+        case dtsx = "DTSX"
         case eac3 = "EAC3"
         case eac3Atmos = "EAC3_ATMOS"
         case flac = "FLAC"
@@ -361,6 +363,7 @@ extension MediaConvert {
     }
 
     public enum Av1AdaptiveQuantization: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case auto = "AUTO"
         case high = "HIGH"
         case higher = "HIGHER"
         case low = "LOW"
@@ -373,6 +376,12 @@ extension MediaConvert {
     public enum Av1BitDepth: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case bit10 = "BIT_10"
         case bit8 = "BIT_8"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum Av1FastDecode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
         public var description: String { return self.rawValue }
     }
 
@@ -396,12 +405,32 @@ extension MediaConvert {
         public var description: String { return self.rawValue }
     }
 
+    public enum Av1GopSizeUnits: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case frames = "FRAMES"
+        case seconds = "SECONDS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum Av1RateControlMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cbr = "CBR"
         case qvbr = "QVBR"
         public var description: String { return self.rawValue }
     }
 
+    public enum Av1SceneChangeDetect: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        case transitionDetection = "TRANSITION_DETECTION"
+        public var description: String { return self.rawValue }
+    }
+
     public enum Av1SpatialAdaptiveQuantization: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum Av1TemporalAdaptiveQuantization: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disabled = "DISABLED"
         case enabled = "ENABLED"
         public var description: String { return self.rawValue }
@@ -574,6 +603,12 @@ extension MediaConvert {
         case teletext = "TELETEXT"
         case ttml = "TTML"
         case webvtt = "WEBVTT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum CaptionSource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case inputCaptionSelector = "INPUT_CAPTION_SELECTOR"
+        case smartSubtitle = "SMART_SUBTITLE"
         public var description: String { return self.rawValue }
     }
 
@@ -940,6 +975,11 @@ extension MediaConvert {
         public var description: String { return self.rawValue }
     }
 
+    public enum DashAdaptationSetGrouping: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case codec = "CODEC"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DashIsoGroupAudioChannelConfigSchemeIdUri: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case dolbyChannelConfiguration = "DOLBY_CHANNEL_CONFIGURATION"
         case mpegChannelConfiguration = "MPEG_CHANNEL_CONFIGURATION"
@@ -1098,6 +1138,12 @@ extension MediaConvert {
         public var description: String { return self.rawValue }
     }
 
+    public enum DtsxCodingMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case codingMode51 = "CODING_MODE_5_1"
+        case codingMode514 = "CODING_MODE_5_1_4"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DvbSubSubtitleFallbackFont: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case bestMatch = "BEST_MATCH"
         case monospacedSansserif = "MONOSPACED_SANSSERIF"
@@ -1189,6 +1235,12 @@ extension MediaConvert {
     public enum DynamicAudioSelectorType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case allTracks = "ALL_TRACKS"
         case languageCode = "LANGUAGE_CODE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DynamicMultiviewSettingsEnabled: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
         public var description: String { return self.rawValue }
     }
 
@@ -1370,6 +1422,7 @@ extension MediaConvert {
 
     public enum ElementalInferenceFeature: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case smartCrop = "SMART_CROP"
+        case smartSubtitle = "SMART_SUBTITLE"
         public var description: String { return self.rawValue }
     }
 
@@ -2897,6 +2950,8 @@ extension MediaConvert {
         case gaussian = "GAUSSIAN"
         case lanczos = "LANCZOS"
         case mean = "MEAN"
+        case none = "NONE"
+        case perceptual = "PERCEPTUAL"
         case sharpen = "SHARPEN"
         case spatial = "SPATIAL"
         case temporal = "TEMPORAL"
@@ -4083,6 +4138,10 @@ extension MediaConvert {
         public let aiffSettings: AiffSettings?
         /// Choose the audio codec for this output. Note that the option passthrough applies only to Dolby Digital, Dolby Digital Plus, AAC LC, AAC HEV1, and AAC HEV2 audio inputs. Make sure that you choose a codec that's supported with your output container: https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers.html#reference-codecs-containers-output-audio For audio-only outputs, make sure that both your input audio codec and your output audio codec are supported for audio-only workflows. For more information, see: https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers-input.html#reference-codecs-containers-input-audio-only and https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers.html#audio-only-output
         public let codec: AudioCodec?
+        /// Required when you set Codec to the value DTSC.
+        public let dtscSettings: DtscSettings?
+        /// Required when you set Codec to the value DTSX.
+        public let dtsxSettings: DtsxSettings?
         /// Required when you set Codec to the value EAC3_ATMOS.
         public let eac3AtmosSettings: Eac3AtmosSettings?
         /// Required when you set Codec to the value EAC3.
@@ -4101,12 +4160,14 @@ extension MediaConvert {
         public let wavSettings: WavSettings?
 
         @inlinable
-        public init(aacSettings: AacSettings? = nil, ac3Settings: Ac3Settings? = nil, ac4Settings: Ac4Settings? = nil, aiffSettings: AiffSettings? = nil, codec: AudioCodec? = nil, eac3AtmosSettings: Eac3AtmosSettings? = nil, eac3Settings: Eac3Settings? = nil, flacSettings: FlacSettings? = nil, mp2Settings: Mp2Settings? = nil, mp3Settings: Mp3Settings? = nil, opusSettings: OpusSettings? = nil, vorbisSettings: VorbisSettings? = nil, wavSettings: WavSettings? = nil) {
+        public init(aacSettings: AacSettings? = nil, ac3Settings: Ac3Settings? = nil, ac4Settings: Ac4Settings? = nil, aiffSettings: AiffSettings? = nil, codec: AudioCodec? = nil, dtscSettings: DtscSettings? = nil, dtsxSettings: DtsxSettings? = nil, eac3AtmosSettings: Eac3AtmosSettings? = nil, eac3Settings: Eac3Settings? = nil, flacSettings: FlacSettings? = nil, mp2Settings: Mp2Settings? = nil, mp3Settings: Mp3Settings? = nil, opusSettings: OpusSettings? = nil, vorbisSettings: VorbisSettings? = nil, wavSettings: WavSettings? = nil) {
             self.aacSettings = aacSettings
             self.ac3Settings = ac3Settings
             self.ac4Settings = ac4Settings
             self.aiffSettings = aiffSettings
             self.codec = codec
+            self.dtscSettings = dtscSettings
+            self.dtsxSettings = dtsxSettings
             self.eac3AtmosSettings = eac3AtmosSettings
             self.eac3Settings = eac3Settings
             self.flacSettings = flacSettings
@@ -4122,6 +4183,8 @@ extension MediaConvert {
             try self.ac3Settings?.validate(name: "\(name).ac3Settings")
             try self.ac4Settings?.validate(name: "\(name).ac4Settings")
             try self.aiffSettings?.validate(name: "\(name).aiffSettings")
+            try self.dtscSettings?.validate(name: "\(name).dtscSettings")
+            try self.dtsxSettings?.validate(name: "\(name).dtsxSettings")
             try self.eac3AtmosSettings?.validate(name: "\(name).eac3AtmosSettings")
             try self.eac3Settings?.validate(name: "\(name).eac3Settings")
             try self.flacSettings?.validate(name: "\(name).flacSettings")
@@ -4138,6 +4201,8 @@ extension MediaConvert {
             case ac4Settings = "ac4Settings"
             case aiffSettings = "aiffSettings"
             case codec = "codec"
+            case dtscSettings = "dtscSettings"
+            case dtsxSettings = "dtsxSettings"
             case eac3AtmosSettings = "eac3AtmosSettings"
             case eac3Settings = "eac3Settings"
             case flacSettings = "flacSettings"
@@ -4554,10 +4619,14 @@ extension MediaConvert {
     }
 
     public struct Av1Settings: AWSEncodableShape & AWSDecodableShape {
-        /// Specify the strength of any adaptive quantization filters that you enable. The value that you choose here applies to Spatial adaptive quantization.
+        /// Specify whether MediaConvert applies adaptive quantization in this output. With AV1, adaptive quantization is on or off; there is no strength to choose. Choose Auto to let MediaConvert manage adaptive quantization for you. MediaConvert enables both Spatial adaptive quantization and Temporal adaptive quantization, and you can't specify either one yourself. To choose the filters yourself, set Adaptive quantization to any of the strength values, Low, Medium, High, Higher or Max, and then use the related settings Spatial adaptive quantization and Temporal adaptive quantization. With AV1 these strength values all behave the same, because AV1 adaptive quantization has no strength. If you don't want MediaConvert to do any adaptive quantization in this transcode, set Adaptive quantization to Off. Related settings: The value that you choose here applies to the following settings: Av1SpatialAdaptiveQuantization and Av1TemporalAdaptiveQuantization.
         public let adaptiveQuantization: Av1AdaptiveQuantization?
         /// Specify the Bit depth. You can choose 8-bit or 10-bit.
         public let bitDepth: Av1BitDepth?
+        /// Specify the average bitrate in bits per second. Required when Rate control mode is CBR.
+        public let bitrate: Int?
+        /// Choose Enabled to limit the AV1 feature set that MediaConvert uses, which reduces the complexity of decoding your output in software. Keep the default value, Disabled, unless your playback devices need the simpler bitstream. Encoding with Fast decode is slightly slower and gives comparable video quality.
+        public let fastDecode: Av1FastDecode?
         /// Film grain synthesis replaces film grain present in your content with similar quality synthesized AV1 film grain. We recommend that you choose Enabled to reduce the bandwidth of your QVBR quality level 5, 6, 7, or 8 outputs. For QVBR quality level 9 or 10 outputs we recommend that you keep the default value, Disabled. When you include Film grain synthesis, you cannot include the Noise reducer preprocessor.
         public let filmGrainSynthesis: Av1FilmGrainSynthesis?
         /// Use the Framerate setting to specify the frame rate for this output. If you want to keep the same frame rate as the input video, choose Follow source. If you want to do frame rate conversion, choose a frame rate from the dropdown list or choose Custom. The framerates shown in the dropdown list are decimal approximations of fractions. If you choose Custom, specify your frame rate as a fraction.
@@ -4568,43 +4637,62 @@ extension MediaConvert {
         public let framerateDenominator: Int?
         /// When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976.
         public let framerateNumerator: Int?
-        /// Specify the GOP length (keyframe interval) in frames. With AV1, MediaConvert doesn't support GOP length in seconds. This value must be greater than zero and preferably equal to 1 + ((numberBFrames + 1) * x), where x is an integer value.
+        /// Specify the GOP length (keyframe interval). Use GOP size units to say whether this value is in frames or in seconds. This value must be greater than zero. With AV1, MediaConvert can't choose the GOP length for you, so you must specify it.
         public let gopSize: Double?
+        /// Specify the units for GOP size. If you don't specify a value, MediaConvert treats GOP size as a number of frames. With AV1, MediaConvert can't choose the GOP length for you, so there is no automatic option here: specify the GOP length in the related setting GOP size, in frames or in seconds.
+        public let gopSizeUnits: Av1GopSizeUnits?
         /// Maximum bitrate in bits/second. For example, enter five megabits per second as 5000000. Required when Rate control mode is QVBR.
         public let maxBitrate: Int?
-        /// Specify from the number of B-frames, in the range of 0-15. For AV1 encoding, we recommend using 7 or 15. Choose a larger number for a lower bitrate and smaller file size; choose a smaller number for better video quality.
+        /// Specify the number of B-frames between reference frames, in the range of 0-15. For AV1 encoding, we recommend the default value, 15, which gives the lowest bitrate and smallest file size. Choose a smaller number for better video quality at a higher bitrate.
         public let numberBFramesBetweenReferenceFrames: Int?
         /// Optionally choose one or more per frame metric reports to generate along with your output. You can use these metrics to analyze your video output according to one or more commonly used image quality metrics. You can specify per frame metrics for output groups or for individual outputs. When you do, MediaConvert writes a CSV (Comma-Separated Values) file to your S3 output destination, named after the output name and metric type. For example: videofile_PSNR.csv Jobs that generate per frame metrics will take longer to complete, depending on the resolution and complexity of your output. For example, some 4K jobs might take up to twice as long to complete. Note that when analyzing the video quality of your output, or when comparing the video quality of multiple different outputs, we generally also recommend a detailed visual review in a controlled environment. You can choose from the following per frame metrics: * PSNR: Peak Signal-to-Noise Ratio * SSIM: Structural Similarity Index Measure * MS_SSIM: Multi-Scale Similarity Index Measure * PSNR_HVS: Peak Signal-to-Noise Ratio, Human Visual System * VMAF: Video Multi-Method Assessment Fusion * QVBR: Quality-Defined Variable Bitrate. This option is only available when your output uses the QVBR rate control mode. * SHOT_CHANGE: Shot Changes
         public let perFrameMetrics: [FrameMetricType]?
-        /// Settings for quality-defined variable bitrate encoding with the H.265 codec. Use these settings only when you set QVBR for Rate control mode.
+        /// Settings for quality-defined variable bitrate encoding with the AV1 codec. Use these settings only when you set QVBR for Rate control mode.
         public let qvbrSettings: Av1QvbrSettings?
-        /// 'With AV1 outputs, for rate control mode, MediaConvert supports only quality-defined variable bitrate (QVBR). You can''t use CBR or VBR.'
+        /// 'With AV1 outputs, for rate control mode, MediaConvert supports quality-defined variable bitrate (QVBR) and constant bitrate (CBR). You can''t use VBR.'
         public let rateControlMode: Av1RateControlMode?
+        /// Keep the default value, Enabled, to have MediaConvert insert I-frames at scene changes that it automatically detects, which improves video quality. Choose Disabled if you need a strictly fixed keyframe cadence instead. With AV1, MediaConvert doesn't support Transition detection. Transition detection is accepted for backward compatibility but behaves exactly the same as Enabled, so we recommend that you use Enabled instead. It also keeps the QVBR requirement it has for other codecs: if you choose Transition detection in an AV1 output, Rate control mode must be QVBR. Choose Enabled to get the same result with any rate control mode.
+        public let sceneChangeDetect: Av1SceneChangeDetect?
         /// Specify the number of slices per picture. This value must be 1, 2, 4, 8, 16, or 32. For progressive pictures, this value must be less than or equal to the number of macroblock rows. For interlaced pictures, this value must be less than or equal to half the number of macroblock rows.
         public let slices: Int?
-        /// Keep the default value, Enabled, to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.
+        /// Optional. Specify the duration, in milliseconds, of the sliding window over which MediaConvert enforces your Peak bitrate. When you specify a Peak bitrate but omit this value, MediaConvert uses a default sliding window of 1000.
+        public let slidingWindowMs: Int?
+        /// Optional. Specify an instantaneous peak bitrate ceiling, in bits/second, that MediaConvert enforces over the sliding window set by Peak bitrate window. For example, enter fifty megabits per second as 50000000. Applies in the QVBR rate control mode. When you specify a value below Max bitrate, MediaConvert raises it to Max bitrate.
+        public let slidingWindowPeakBitrate: Int?
+        /// Only use this setting when you set Adaptive quantization to one of the strength values, Low, Medium, High, Higher or Max. When you set Adaptive quantization to Auto, MediaConvert enables this feature for you and you can't specify it manually. When you enable adaptive quantization, the default value for Av1SpatialAdaptiveQuantization is Enabled. Keep this default value to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: With AV1 this filter is on or off; the Adaptive quantization value does not change its strength.
         public let spatialAdaptiveQuantization: Av1SpatialAdaptiveQuantization?
+        /// Only use this setting when you set Adaptive quantization to one of the strength values, Low, Medium, High, Higher or Max. When you set Adaptive quantization to Auto, MediaConvert enables this feature for you and you can't specify it manually. When you enable adaptive quantization, the default value for Av1TemporalAdaptiveQuantization is Enabled. Keep this default value to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to set Av1TemporalAdaptiveQuantization to Disabled. Related setting: With AV1 this filter is on or off; the Adaptive quantization value does not change its strength.
+        public let temporalAdaptiveQuantization: Av1TemporalAdaptiveQuantization?
 
         @inlinable
-        public init(adaptiveQuantization: Av1AdaptiveQuantization? = nil, bitDepth: Av1BitDepth? = nil, filmGrainSynthesis: Av1FilmGrainSynthesis? = nil, framerateControl: Av1FramerateControl? = nil, framerateConversionAlgorithm: Av1FramerateConversionAlgorithm? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopSize: Double? = nil, maxBitrate: Int? = nil, numberBFramesBetweenReferenceFrames: Int? = nil, perFrameMetrics: [FrameMetricType]? = nil, qvbrSettings: Av1QvbrSettings? = nil, rateControlMode: Av1RateControlMode? = nil, slices: Int? = nil, spatialAdaptiveQuantization: Av1SpatialAdaptiveQuantization? = nil) {
+        public init(adaptiveQuantization: Av1AdaptiveQuantization? = nil, bitDepth: Av1BitDepth? = nil, bitrate: Int? = nil, fastDecode: Av1FastDecode? = nil, filmGrainSynthesis: Av1FilmGrainSynthesis? = nil, framerateControl: Av1FramerateControl? = nil, framerateConversionAlgorithm: Av1FramerateConversionAlgorithm? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopSize: Double? = nil, gopSizeUnits: Av1GopSizeUnits? = nil, maxBitrate: Int? = nil, numberBFramesBetweenReferenceFrames: Int? = nil, perFrameMetrics: [FrameMetricType]? = nil, qvbrSettings: Av1QvbrSettings? = nil, rateControlMode: Av1RateControlMode? = nil, sceneChangeDetect: Av1SceneChangeDetect? = nil, slices: Int? = nil, slidingWindowMs: Int? = nil, slidingWindowPeakBitrate: Int? = nil, spatialAdaptiveQuantization: Av1SpatialAdaptiveQuantization? = nil, temporalAdaptiveQuantization: Av1TemporalAdaptiveQuantization? = nil) {
             self.adaptiveQuantization = adaptiveQuantization
             self.bitDepth = bitDepth
+            self.bitrate = bitrate
+            self.fastDecode = fastDecode
             self.filmGrainSynthesis = filmGrainSynthesis
             self.framerateControl = framerateControl
             self.framerateConversionAlgorithm = framerateConversionAlgorithm
             self.framerateDenominator = framerateDenominator
             self.framerateNumerator = framerateNumerator
             self.gopSize = gopSize
+            self.gopSizeUnits = gopSizeUnits
             self.maxBitrate = maxBitrate
             self.numberBFramesBetweenReferenceFrames = numberBFramesBetweenReferenceFrames
             self.perFrameMetrics = perFrameMetrics
             self.qvbrSettings = qvbrSettings
             self.rateControlMode = rateControlMode
+            self.sceneChangeDetect = sceneChangeDetect
             self.slices = slices
+            self.slidingWindowMs = slidingWindowMs
+            self.slidingWindowPeakBitrate = slidingWindowPeakBitrate
             self.spatialAdaptiveQuantization = spatialAdaptiveQuantization
+            self.temporalAdaptiveQuantization = temporalAdaptiveQuantization
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.bitrate, name: "bitrate", parent: name, max: 1152000000)
+            try self.validate(self.bitrate, name: "bitrate", parent: name, min: 1000)
             try self.validate(self.framerateDenominator, name: "framerateDenominator", parent: name, max: 2147483647)
             try self.validate(self.framerateDenominator, name: "framerateDenominator", parent: name, min: 1)
             try self.validate(self.framerateNumerator, name: "framerateNumerator", parent: name, max: 2147483647)
@@ -4616,24 +4704,35 @@ extension MediaConvert {
             try self.qvbrSettings?.validate(name: "\(name).qvbrSettings")
             try self.validate(self.slices, name: "slices", parent: name, max: 32)
             try self.validate(self.slices, name: "slices", parent: name, min: 1)
+            try self.validate(self.slidingWindowMs, name: "slidingWindowMs", parent: name, max: 3000)
+            try self.validate(self.slidingWindowMs, name: "slidingWindowMs", parent: name, min: 1000)
+            try self.validate(self.slidingWindowPeakBitrate, name: "slidingWindowPeakBitrate", parent: name, max: 1152000000)
+            try self.validate(self.slidingWindowPeakBitrate, name: "slidingWindowPeakBitrate", parent: name, min: 1000)
         }
 
         private enum CodingKeys: String, CodingKey {
             case adaptiveQuantization = "adaptiveQuantization"
             case bitDepth = "bitDepth"
+            case bitrate = "bitrate"
+            case fastDecode = "fastDecode"
             case filmGrainSynthesis = "filmGrainSynthesis"
             case framerateControl = "framerateControl"
             case framerateConversionAlgorithm = "framerateConversionAlgorithm"
             case framerateDenominator = "framerateDenominator"
             case framerateNumerator = "framerateNumerator"
             case gopSize = "gopSize"
+            case gopSizeUnits = "gopSizeUnits"
             case maxBitrate = "maxBitrate"
             case numberBFramesBetweenReferenceFrames = "numberBFramesBetweenReferenceFrames"
             case perFrameMetrics = "perFrameMetrics"
             case qvbrSettings = "qvbrSettings"
             case rateControlMode = "rateControlMode"
+            case sceneChangeDetect = "sceneChangeDetect"
             case slices = "slices"
+            case slidingWindowMs = "slidingWindowMs"
+            case slidingWindowPeakBitrate = "slidingWindowPeakBitrate"
             case spatialAdaptiveQuantization = "spatialAdaptiveQuantization"
+            case temporalAdaptiveQuantization = "temporalAdaptiveQuantization"
         }
     }
 
@@ -4917,6 +5016,8 @@ extension MediaConvert {
     }
 
     public struct CaptionDescription: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies the audio selector or audio selector group that MediaConvert uses to generate Smart subtitles. The audio selector you choose must exist in all inputs for the job. If MediaConvert can't detect speech in the audio, it can't generate subtitles. Required when source is SMART_SUBTITLE; not allowed otherwise.
+        public let audioSourceNames: [String]?
         /// Specifies which "Caption Selector":#inputs-caption_selector to use from each input when generating captions. The name should be of the format "Caption Selector ", which denotes that the Nth Caption Selector will be used from each input.
         public let captionSelectorName: String?
         /// Specify the language for this captions output track. For most captions output formats, the encoder puts this language information in the output captions metadata. If your output captions format is DVB-Sub or Burn in, the encoder uses this language information when automatically selecting the font script for rendering the captions text. For all outputs, you can use an ISO 639-2 or ISO 639-3 code. For streaming outputs, you can also use any other code in the full RFC-5646 specification. Streaming outputs are those that are in one of the following output groups: CMAF, DASH ISO, Apple HLS, or Microsoft Smooth Streaming.
@@ -4927,28 +5028,37 @@ extension MediaConvert {
         public let languageCode: LanguageCode?
         /// Specify a label for this set of output captions. For example, "English", "Director commentary", or "track_2". For streaming outputs, MediaConvert passes this information into destination manifests for display on the end-viewer's player device. For outputs in other output groups, the service ignores this setting.
         public let languageDescription: String?
+        /// Specify the source of the captions for this caption description. Choose Captions input source (INPUT_CAPTION_SELECTOR) to use a caption selector from your input. Choose Smart subtitling (SMART_SUBTITLE) to have MediaConvert and Elemental Inference generate subtitles automatically from an audio source that you specify.
+        public let source: CaptionSource?
 
         @inlinable
-        public init(captionSelectorName: String? = nil, customLanguageCode: String? = nil, destinationSettings: CaptionDestinationSettings? = nil, languageCode: LanguageCode? = nil, languageDescription: String? = nil) {
+        public init(audioSourceNames: [String]? = nil, captionSelectorName: String? = nil, customLanguageCode: String? = nil, destinationSettings: CaptionDestinationSettings? = nil, languageCode: LanguageCode? = nil, languageDescription: String? = nil, source: CaptionSource? = nil) {
+            self.audioSourceNames = audioSourceNames
             self.captionSelectorName = captionSelectorName
             self.customLanguageCode = customLanguageCode
             self.destinationSettings = destinationSettings
             self.languageCode = languageCode
             self.languageDescription = languageDescription
+            self.source = source
         }
 
         public func validate(name: String) throws {
+            try self.audioSourceNames?.forEach {
+                try validate($0, name: "audioSourceNames[]", parent: name, min: 1)
+            }
             try self.validate(self.captionSelectorName, name: "captionSelectorName", parent: name, min: 1)
             try self.validate(self.customLanguageCode, name: "customLanguageCode", parent: name, pattern: "^[A-Za-z]{2,3}(-[A-Za-z-]+)?$")
             try self.destinationSettings?.validate(name: "\(name).destinationSettings")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case audioSourceNames = "audioSourceNames"
             case captionSelectorName = "captionSelectorName"
             case customLanguageCode = "customLanguageCode"
             case destinationSettings = "destinationSettings"
             case languageCode = "languageCode"
             case languageDescription = "languageDescription"
+            case source = "source"
         }
     }
 
@@ -5285,6 +5395,8 @@ extension MediaConvert {
         public let clientCache: CmafClientCache?
         /// Specification to use (RFC-6381 or the default RFC-4281) during m3u8 playlist generation.
         public let codecSpecification: CmafCodecSpecification?
+        /// Specify additional criteria for partitioning video outputs into separate AdaptationSets. These criteria are applied on top of the grouping produced by DashManifestStyle.
+        public let dashAdaptationSetGrouping: [DashAdaptationSetGrouping]?
         /// Specify whether MediaConvert generates I-frame only video segments for DASH trick play, also known as trick mode. When specified, the I-frame only video segments are included within an additional AdaptationSet in your DASH output manifest. To generate I-frame only video segments: Enter a name as a text string, up to 256 character long. This name is appended to the end of this output group's base filename, that you specify as part of your destination URI, and used for the I-frame only video segment files. You may also include format identifiers. For more information, see: https://docs.aws.amazon.com/mediaconvert/latest/ug/using-variables-in-your-job-settings.html#using-settings-variables-with-streaming-outputs To not generate I-frame only video segments: Leave blank.
         public let dashIFrameTrickPlayNameModifier: String?
         /// Specify how MediaConvert writes SegmentTimeline in your output DASH manifest. To write a SegmentTimeline for outputs that you also specify a Name modifier for: Keep the default value, Basic. Note that if you do not specify a name modifier for an output, MediaConvert will not write a SegmentTimeline for it. To write a common SegmentTimeline in the video AdaptationSet: Choose Compact. Note that MediaConvert will still write a SegmentTimeline in any Representation that does not share a common timeline. To write a video AdaptationSet for each different output framerate, and a common SegmentTimeline in each AdaptationSet: Choose Distinct. To write a SegmentTimeline in each AdaptationSet: Choose Full.
@@ -5337,11 +5449,12 @@ extension MediaConvert {
         public let writeSegmentTimelineInRepresentation: CmafWriteSegmentTimelineInRepresentation?
 
         @inlinable
-        public init(additionalManifests: [CmafAdditionalManifest]? = nil, baseUrl: String? = nil, clientCache: CmafClientCache? = nil, codecSpecification: CmafCodecSpecification? = nil, dashIFrameTrickPlayNameModifier: String? = nil, dashManifestStyle: DashManifestStyle? = nil, destination: String? = nil, destinationSettings: DestinationSettings? = nil, encryption: CmafEncryptionSettings? = nil, fragmentLength: Int? = nil, imageBasedTrickPlay: CmafImageBasedTrickPlay? = nil, imageBasedTrickPlaySettings: CmafImageBasedTrickPlaySettings? = nil, imageBasedTrickPlayVariants: [CmafImageBasedTrickPlayVariant]? = nil, manifestCompression: CmafManifestCompression? = nil, manifestDurationFormat: CmafManifestDurationFormat? = nil, minBufferTime: Int? = nil, minFinalSegmentLength: Double? = nil, mpdManifestBandwidthType: CmafMpdManifestBandwidthType? = nil, mpdProfile: CmafMpdProfile? = nil, ptsOffsetHandlingForBFrames: CmafPtsOffsetHandlingForBFrames? = nil, segmentControl: CmafSegmentControl? = nil, segmentLength: Int? = nil, segmentLengthControl: CmafSegmentLengthControl? = nil, streamInfResolution: CmafStreamInfResolution? = nil, targetDurationCompatibilityMode: CmafTargetDurationCompatibilityMode? = nil, videoCompositionOffsets: CmafVideoCompositionOffsets? = nil, writeDashManifest: CmafWriteDASHManifest? = nil, writeHlsManifest: CmafWriteHLSManifest? = nil, writeSegmentTimelineInRepresentation: CmafWriteSegmentTimelineInRepresentation? = nil) {
+        public init(additionalManifests: [CmafAdditionalManifest]? = nil, baseUrl: String? = nil, clientCache: CmafClientCache? = nil, codecSpecification: CmafCodecSpecification? = nil, dashAdaptationSetGrouping: [DashAdaptationSetGrouping]? = nil, dashIFrameTrickPlayNameModifier: String? = nil, dashManifestStyle: DashManifestStyle? = nil, destination: String? = nil, destinationSettings: DestinationSettings? = nil, encryption: CmafEncryptionSettings? = nil, fragmentLength: Int? = nil, imageBasedTrickPlay: CmafImageBasedTrickPlay? = nil, imageBasedTrickPlaySettings: CmafImageBasedTrickPlaySettings? = nil, imageBasedTrickPlayVariants: [CmafImageBasedTrickPlayVariant]? = nil, manifestCompression: CmafManifestCompression? = nil, manifestDurationFormat: CmafManifestDurationFormat? = nil, minBufferTime: Int? = nil, minFinalSegmentLength: Double? = nil, mpdManifestBandwidthType: CmafMpdManifestBandwidthType? = nil, mpdProfile: CmafMpdProfile? = nil, ptsOffsetHandlingForBFrames: CmafPtsOffsetHandlingForBFrames? = nil, segmentControl: CmafSegmentControl? = nil, segmentLength: Int? = nil, segmentLengthControl: CmafSegmentLengthControl? = nil, streamInfResolution: CmafStreamInfResolution? = nil, targetDurationCompatibilityMode: CmafTargetDurationCompatibilityMode? = nil, videoCompositionOffsets: CmafVideoCompositionOffsets? = nil, writeDashManifest: CmafWriteDASHManifest? = nil, writeHlsManifest: CmafWriteHLSManifest? = nil, writeSegmentTimelineInRepresentation: CmafWriteSegmentTimelineInRepresentation? = nil) {
             self.additionalManifests = additionalManifests
             self.baseUrl = baseUrl
             self.clientCache = clientCache
             self.codecSpecification = codecSpecification
+            self.dashAdaptationSetGrouping = dashAdaptationSetGrouping
             self.dashIFrameTrickPlayNameModifier = dashIFrameTrickPlayNameModifier
             self.dashManifestStyle = dashManifestStyle
             self.destination = destination
@@ -5395,6 +5508,7 @@ extension MediaConvert {
             case baseUrl = "baseUrl"
             case clientCache = "clientCache"
             case codecSpecification = "codecSpecification"
+            case dashAdaptationSetGrouping = "dashAdaptationSetGrouping"
             case dashIFrameTrickPlayNameModifier = "dashIFrameTrickPlayNameModifier"
             case dashManifestStyle = "dashManifestStyle"
             case destination = "destination"
@@ -5906,6 +6020,8 @@ extension MediaConvert {
         public let billingTagsSource: BillingTagsSource?
         /// Prevent duplicate jobs from being created and ensure idempotency for your requests. A client request token can be any string that includes up to 64 ASCII characters. If you reuse a client request token within one minute of a successful request, the API returns the job details of the original request instead. For more information see https://docs.aws.amazon.com/mediaconvert/latest/apireference/idempotency.html.
         public let clientRequestToken: String?
+        /// The Elemental Inference settings used in this job.
+        public let elementalInferenceSettings: ElementalInferenceSettings?
         /// Optional. Use queue hopping to avoid overly long waits in the backlog of the queue that you submit your job to. Specify an alternate queue and the maximum time that your job will wait in the initial queue before hopping. For more information about this feature, see the AWS Elemental MediaConvert User Guide.
         public let hopDestinations: [HopDestination]?
         /// Use Job engine versions to run jobs for your production workflow on one version, while you test and validate the latest version. Job engine versions represent periodically grouped MediaConvert releases with new features, updates, improvements, and fixes. Job engine versions are in a YYYY-MM-DD format. Note that the Job engine version feature is not publicly available at this time. To request access, contact AWS support.
@@ -5930,10 +6046,11 @@ extension MediaConvert {
         public let userMetadata: [String: String]?
 
         @inlinable
-        public init(accelerationSettings: AccelerationSettings? = nil, billingTagsSource: BillingTagsSource? = nil, clientRequestToken: String? = CreateJobRequest.idempotencyToken(), hopDestinations: [HopDestination]? = nil, jobEngineVersion: String? = nil, jobTemplate: String? = nil, priority: Int? = nil, queue: String? = nil, role: String? = nil, settings: JobSettings? = nil, simulateReservedQueue: SimulateReservedQueue? = nil, statusUpdateInterval: StatusUpdateInterval? = nil, tags: [String: String]? = nil, userMetadata: [String: String]? = nil) {
+        public init(accelerationSettings: AccelerationSettings? = nil, billingTagsSource: BillingTagsSource? = nil, clientRequestToken: String? = CreateJobRequest.idempotencyToken(), elementalInferenceSettings: ElementalInferenceSettings? = nil, hopDestinations: [HopDestination]? = nil, jobEngineVersion: String? = nil, jobTemplate: String? = nil, priority: Int? = nil, queue: String? = nil, role: String? = nil, settings: JobSettings? = nil, simulateReservedQueue: SimulateReservedQueue? = nil, statusUpdateInterval: StatusUpdateInterval? = nil, tags: [String: String]? = nil, userMetadata: [String: String]? = nil) {
             self.accelerationSettings = accelerationSettings
             self.billingTagsSource = billingTagsSource
             self.clientRequestToken = clientRequestToken
+            self.elementalInferenceSettings = elementalInferenceSettings
             self.hopDestinations = hopDestinations
             self.jobEngineVersion = jobEngineVersion
             self.jobTemplate = jobTemplate
@@ -5948,6 +6065,7 @@ extension MediaConvert {
         }
 
         public func validate(name: String) throws {
+            try self.elementalInferenceSettings?.validate(name: "\(name).elementalInferenceSettings")
             try self.hopDestinations?.forEach {
                 try $0.validate(name: "\(name).hopDestinations[]")
             }
@@ -5960,6 +6078,7 @@ extension MediaConvert {
             case accelerationSettings = "accelerationSettings"
             case billingTagsSource = "billingTagsSource"
             case clientRequestToken = "clientRequestToken"
+            case elementalInferenceSettings = "elementalInferenceSettings"
             case hopDestinations = "hopDestinations"
             case jobEngineVersion = "jobEngineVersion"
             case jobTemplate = "jobTemplate"
@@ -5995,6 +6114,8 @@ extension MediaConvert {
         public let category: String?
         /// Optional. A description of the job template you are creating.
         public let description: String?
+        /// The Elemental Inference settings used in this job.
+        public let elementalInferenceSettings: ElementalInferenceSettings?
         /// Optional. Use queue hopping to avoid overly long waits in the backlog of the queue that you submit your job to. Specify an alternate queue and the maximum time that your job will wait in the initial queue before hopping. For more information about this feature, see the AWS Elemental MediaConvert User Guide.
         public let hopDestinations: [HopDestination]?
         /// The name of the job template you are creating.
@@ -6011,10 +6132,11 @@ extension MediaConvert {
         public let tags: [String: String]?
 
         @inlinable
-        public init(accelerationSettings: AccelerationSettings? = nil, category: String? = nil, description: String? = nil, hopDestinations: [HopDestination]? = nil, name: String? = nil, priority: Int? = nil, queue: String? = nil, settings: JobTemplateSettings? = nil, statusUpdateInterval: StatusUpdateInterval? = nil, tags: [String: String]? = nil) {
+        public init(accelerationSettings: AccelerationSettings? = nil, category: String? = nil, description: String? = nil, elementalInferenceSettings: ElementalInferenceSettings? = nil, hopDestinations: [HopDestination]? = nil, name: String? = nil, priority: Int? = nil, queue: String? = nil, settings: JobTemplateSettings? = nil, statusUpdateInterval: StatusUpdateInterval? = nil, tags: [String: String]? = nil) {
             self.accelerationSettings = accelerationSettings
             self.category = category
             self.description = description
+            self.elementalInferenceSettings = elementalInferenceSettings
             self.hopDestinations = hopDestinations
             self.name = name
             self.priority = priority
@@ -6025,6 +6147,7 @@ extension MediaConvert {
         }
 
         public func validate(name: String) throws {
+            try self.elementalInferenceSettings?.validate(name: "\(name).elementalInferenceSettings")
             try self.hopDestinations?.forEach {
                 try $0.validate(name: "\(name).hopDestinations[]")
             }
@@ -6037,6 +6160,7 @@ extension MediaConvert {
             case accelerationSettings = "accelerationSettings"
             case category = "category"
             case description = "description"
+            case elementalInferenceSettings = "elementalInferenceSettings"
             case hopDestinations = "hopDestinations"
             case name = "name"
             case priority = "priority"
@@ -6245,6 +6369,8 @@ extension MediaConvert {
         public let audioChannelConfigSchemeIdUri: DashIsoGroupAudioChannelConfigSchemeIdUri?
         /// A partial URI prefix that will be put in the manifest (.mpd) file at the top level BaseURL element. Can be used if streams are delivered from a different URL than the manifest file.
         public let baseUrl: String?
+        /// Specify additional criteria for partitioning video outputs into separate AdaptationSets. These criteria are applied on top of the grouping produced by DashManifestStyle.
+        public let dashAdaptationSetGrouping: [DashAdaptationSetGrouping]?
         /// Specify whether MediaConvert generates I-frame only video segments for DASH trick play, also known as trick mode. When specified, the I-frame only video segments are included within an additional AdaptationSet in your DASH output manifest. To generate I-frame only video segments: Enter a name as a text string, up to 256 character long. This name is appended to the end of this output group's base filename, that you specify as part of your destination URI, and used for the I-frame only video segment files. You may also include format identifiers. For more information, see: https://docs.aws.amazon.com/mediaconvert/latest/ug/using-variables-in-your-job-settings.html#using-settings-variables-with-streaming-outputs To not generate I-frame only video segments: Leave blank.
         public let dashIFrameTrickPlayNameModifier: String?
         /// Specify how MediaConvert writes SegmentTimeline in your output DASH manifest. To write a SegmentTimeline for outputs that you also specify a Name modifier for: Keep the default value, Basic. Note that if you do not specify a name modifier for an output, MediaConvert will not write a SegmentTimeline for it. To write a common SegmentTimeline in the video AdaptationSet: Choose Compact. Note that MediaConvert will still write a SegmentTimeline in any Representation that does not share a common timeline. To write a video AdaptationSet for each different output framerate, and a common SegmentTimeline in each AdaptationSet: Choose Distinct. To write a SegmentTimeline in each AdaptationSet: Choose Full.
@@ -6287,10 +6413,11 @@ extension MediaConvert {
         public let writeSegmentTimelineInRepresentation: DashIsoWriteSegmentTimelineInRepresentation?
 
         @inlinable
-        public init(additionalManifests: [DashAdditionalManifest]? = nil, audioChannelConfigSchemeIdUri: DashIsoGroupAudioChannelConfigSchemeIdUri? = nil, baseUrl: String? = nil, dashIFrameTrickPlayNameModifier: String? = nil, dashManifestStyle: DashManifestStyle? = nil, destination: String? = nil, destinationSettings: DestinationSettings? = nil, encryption: DashIsoEncryptionSettings? = nil, fragmentLength: Int? = nil, hbbtvCompliance: DashIsoHbbtvCompliance? = nil, imageBasedTrickPlay: DashIsoImageBasedTrickPlay? = nil, imageBasedTrickPlaySettings: DashIsoImageBasedTrickPlaySettings? = nil, imageBasedTrickPlayVariants: [DashIsoImageBasedTrickPlayVariant]? = nil, minBufferTime: Int? = nil, minFinalSegmentLength: Double? = nil, mpdManifestBandwidthType: DashIsoMpdManifestBandwidthType? = nil, mpdProfile: DashIsoMpdProfile? = nil, ptsOffsetHandlingForBFrames: DashIsoPtsOffsetHandlingForBFrames? = nil, segmentControl: DashIsoSegmentControl? = nil, segmentLength: Int? = nil, segmentLengthControl: DashIsoSegmentLengthControl? = nil, videoCompositionOffsets: DashIsoVideoCompositionOffsets? = nil, writeSegmentTimelineInRepresentation: DashIsoWriteSegmentTimelineInRepresentation? = nil) {
+        public init(additionalManifests: [DashAdditionalManifest]? = nil, audioChannelConfigSchemeIdUri: DashIsoGroupAudioChannelConfigSchemeIdUri? = nil, baseUrl: String? = nil, dashAdaptationSetGrouping: [DashAdaptationSetGrouping]? = nil, dashIFrameTrickPlayNameModifier: String? = nil, dashManifestStyle: DashManifestStyle? = nil, destination: String? = nil, destinationSettings: DestinationSettings? = nil, encryption: DashIsoEncryptionSettings? = nil, fragmentLength: Int? = nil, hbbtvCompliance: DashIsoHbbtvCompliance? = nil, imageBasedTrickPlay: DashIsoImageBasedTrickPlay? = nil, imageBasedTrickPlaySettings: DashIsoImageBasedTrickPlaySettings? = nil, imageBasedTrickPlayVariants: [DashIsoImageBasedTrickPlayVariant]? = nil, minBufferTime: Int? = nil, minFinalSegmentLength: Double? = nil, mpdManifestBandwidthType: DashIsoMpdManifestBandwidthType? = nil, mpdProfile: DashIsoMpdProfile? = nil, ptsOffsetHandlingForBFrames: DashIsoPtsOffsetHandlingForBFrames? = nil, segmentControl: DashIsoSegmentControl? = nil, segmentLength: Int? = nil, segmentLengthControl: DashIsoSegmentLengthControl? = nil, videoCompositionOffsets: DashIsoVideoCompositionOffsets? = nil, writeSegmentTimelineInRepresentation: DashIsoWriteSegmentTimelineInRepresentation? = nil) {
             self.additionalManifests = additionalManifests
             self.audioChannelConfigSchemeIdUri = audioChannelConfigSchemeIdUri
             self.baseUrl = baseUrl
+            self.dashAdaptationSetGrouping = dashAdaptationSetGrouping
             self.dashIFrameTrickPlayNameModifier = dashIFrameTrickPlayNameModifier
             self.dashManifestStyle = dashManifestStyle
             self.destination = destination
@@ -6338,6 +6465,7 @@ extension MediaConvert {
             case additionalManifests = "additionalManifests"
             case audioChannelConfigSchemeIdUri = "audioChannelConfigSchemeIdUri"
             case baseUrl = "baseUrl"
+            case dashAdaptationSetGrouping = "dashAdaptationSetGrouping"
             case dashIFrameTrickPlayNameModifier = "dashIFrameTrickPlayNameModifier"
             case dashManifestStyle = "dashManifestStyle"
             case destination = "destination"
@@ -6733,6 +6861,60 @@ extension MediaConvert {
         }
     }
 
+    public struct DtscSettings: AWSEncodableShape & AWSDecodableShape {
+        /// Specify the bitrate for the DTS Digital Surround stream, in bits per second. The only valid value is 768000.
+        public let bitrate: Int?
+        /// This value must be 48000. It represents the sample rate in Hz.
+        public let sampleRate: Int?
+
+        @inlinable
+        public init(bitrate: Int? = nil, sampleRate: Int? = nil) {
+            self.bitrate = bitrate
+            self.sampleRate = sampleRate
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bitrate, name: "bitrate", parent: name, max: 768000)
+            try self.validate(self.bitrate, name: "bitrate", parent: name, min: 768000)
+            try self.validate(self.sampleRate, name: "sampleRate", parent: name, max: 48000)
+            try self.validate(self.sampleRate, name: "sampleRate", parent: name, min: 48000)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bitrate = "bitrate"
+            case sampleRate = "sampleRate"
+        }
+    }
+
+    public struct DtsxSettings: AWSEncodableShape & AWSDecodableShape {
+        /// Specify the average bitrate for the DTS:X Profile 2 stream, in bits per second. Valid values depend on the coding mode: 160000, 192000, 224000, 256000, 288000 and 320000 for CODING_MODE_5_1, and 288000, 384000 and 448000 for CODING_MODE_5_1_4.
+        public let bitrate: Int?
+        /// DTS:X coding mode. Determines the number of input channels and the channel layout that the encoder emits. - CODING_MODE_5_1: 5.1 surround - CODING_MODE_5_1_4: 5.1.4 immersive
+        public let codingMode: DtsxCodingMode?
+        /// This value must be 48000. It represents the sample rate in Hz.
+        public let sampleRate: Int?
+
+        @inlinable
+        public init(bitrate: Int? = nil, codingMode: DtsxCodingMode? = nil, sampleRate: Int? = nil) {
+            self.bitrate = bitrate
+            self.codingMode = codingMode
+            self.sampleRate = sampleRate
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bitrate, name: "bitrate", parent: name, max: 448000)
+            try self.validate(self.bitrate, name: "bitrate", parent: name, min: 160000)
+            try self.validate(self.sampleRate, name: "sampleRate", parent: name, max: 48000)
+            try self.validate(self.sampleRate, name: "sampleRate", parent: name, min: 48000)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bitrate = "bitrate"
+            case codingMode = "codingMode"
+            case sampleRate = "sampleRate"
+        }
+    }
+
     public struct DurationControl: AWSEncodableShape & AWSDecodableShape {
         /// Required. Denominator of the maximum allowed compression ratio.
         public let integerDurationMaximumCompressionDenominator: Int?
@@ -7082,6 +7264,30 @@ extension MediaConvert {
         }
     }
 
+    public struct DynamicMultiviewSettings: AWSEncodableShape & AWSDecodableShape {
+        /// Choose Enabled to encode this video output for Dynamic Multiview. With no regions, the whole frame is one view in the presentation. With regions, only those rectangles can be replaced. Keep the default value, Disabled, to leave Dynamic Multiview off; regions must then be empty. Dynamic Multiview outputs must be progressive and use a Dynamic sub-GOP of Static. MediaConvert also overrides some encoder settings on these outputs: Explicit weighted prediction for H.264, and Tree block size and MV temporal predictor for H.265.
+        public let enabled: DynamicMultiviewSettingsEnabled?
+        /// Optional rectangles that a downstream packager can replace with other content, such as an ad. MediaConvert fills each region with black and encodes it independently of the rest of the frame. Leave empty to use the whole frame as one view. H.264 outputs support up to 8 regions; H.265 outputs support 1.
+        public let regions: [Rectangle]?
+
+        @inlinable
+        public init(enabled: DynamicMultiviewSettingsEnabled? = nil, regions: [Rectangle]? = nil) {
+            self.enabled = enabled
+            self.regions = regions
+        }
+
+        public func validate(name: String) throws {
+            try self.regions?.forEach {
+                try $0.validate(name: "\(name).regions[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "enabled"
+            case regions = "regions"
+        }
+    }
+
     public struct Eac3AtmosSettings: AWSEncodableShape & AWSDecodableShape {
         /// Specify the average bitrate for this output in bits per second. Valid values: 384k, 448k, 576k, 640k, 768k, 1024k Default value: 448k Note that MediaConvert supports 384k only with channel-based immersive (CBI) 7.1.4 and 5.1.4 inputs. For CBI 9.1.6 and other input types, MediaConvert automatically increases your output bitrate to 448k.
         public let bitrate: Int?
@@ -7275,7 +7481,7 @@ extension MediaConvert {
     public struct ElementalInferenceConfiguration: AWSDecodableShape {
         /// A list of Elemental Inference features used in this job.
         public let features: [ElementalInferenceFeature]?
-        /// A list of Elemental Inference feeds used by this job.
+        /// A list of Elemental Inference feeds created during this job.
         public let feeds: [ElementalInferenceFeed]?
 
         @inlinable
@@ -7291,7 +7497,7 @@ extension MediaConvert {
     }
 
     public struct ElementalInferenceFeed: AWSDecodableShape {
-        /// Feed ARN.
+        /// The ARN of an AWS Elemental Inference Feed.
         public let arn: String?
         /// Elemental Inference Feed management state.
         public let feedManagementState: ElementalInferenceFeedManagementState?
@@ -7305,6 +7511,42 @@ extension MediaConvert {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case feedManagementState = "feedManagementState"
+        }
+    }
+
+    public struct ElementalInferenceFeedConfigurationSource: AWSEncodableShape & AWSDecodableShape {
+        /// The ARN of an Elemental Inference Feed.
+        public let feedArn: String?
+
+        @inlinable
+        public init(feedArn: String? = nil) {
+            self.feedArn = feedArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.feedArn, name: "feedArn", parent: name, pattern: "^arn:aws:elemental-inference:.*:feed/[a-z0-9]{19}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case feedArn = "feedArn"
+        }
+    }
+
+    public struct ElementalInferenceSettings: AWSEncodableShape & AWSDecodableShape {
+        /// Optional. The source of your Elemental Inference Feed configuration. MediaConvert will reference this configuration source when you specify job settings which use Elemental Inference.
+        public let feedConfigurationSource: ElementalInferenceFeedConfigurationSource?
+
+        @inlinable
+        public init(feedConfigurationSource: ElementalInferenceFeedConfigurationSource? = nil) {
+            self.feedConfigurationSource = feedConfigurationSource
+        }
+
+        public func validate(name: String) throws {
+            try self.feedConfigurationSource?.validate(name: "\(name).feedConfigurationSource")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case feedConfigurationSource = "feedConfigurationSource"
         }
     }
 
@@ -8006,6 +8248,10 @@ extension MediaConvert {
         public let sceneChangeDetect: H264SceneChangeDetect?
         /// Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
         public let slices: Int?
+        /// Optional. Specify the duration, in milliseconds, of the sliding window over which MediaConvert enforces your Peak bitrate. When you specify a Peak bitrate but omit this value, MediaConvert uses a default sliding window of 1000.
+        public let slidingWindowMs: Int?
+        /// Optional. Specify an instantaneous peak bitrate ceiling, in bits/second, that MediaConvert enforces over the sliding window set by Peak bitrate window. For example, enter fifty megabits per second as 50000000. Applies in the VBR, CBR, and QVBR rate control modes. When you specify a value below Max bitrate, MediaConvert raises it to Max bitrate.
+        public let slidingWindowPeakBitrate: Int?
         /// Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25.
         public let slowPal: H264SlowPal?
         /// Ignore this setting unless you need to comply with a specification that requires a specific value. If you don't have a specification requirement, we recommend that you adjust the softness of your output by using a lower value for the setting Sharpness or by enabling a noise reducer filter. The Softness setting specifies the quantization matrices that the encoder uses. Keep the default value, 0, for flat quantization. Choose the value 1 or 16 to use the default JVT softening quantization matricies from the H.264 specification. Choose a value from 17 to 128 to use planar interpolation. Increasing values from 17 to 128 result in increasing reduction of high-frequency data. The value 128 results in the softest video.
@@ -8024,7 +8270,7 @@ extension MediaConvert {
         public let writeMp4PackagingType: H264WriteMp4PackagingType?
 
         @inlinable
-        public init(adaptiveQuantization: H264AdaptiveQuantization? = nil, bandwidthReductionFilter: BandwidthReductionFilter? = nil, bitrate: Int? = nil, codecLevel: H264CodecLevel? = nil, codecProfile: H264CodecProfile? = nil, dynamicSubGop: H264DynamicSubGop? = nil, endOfStreamMarkers: H264EndOfStreamMarkers? = nil, entropyEncoding: H264EntropyEncoding? = nil, explicitWeightedPrediction: H264ExplicitWeightedPrediction? = nil, fieldEncoding: H264FieldEncoding? = nil, flickerAdaptiveQuantization: H264FlickerAdaptiveQuantization? = nil, framerateControl: H264FramerateControl? = nil, framerateConversionAlgorithm: H264FramerateConversionAlgorithm? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopBReference: H264GopBReference? = nil, gopClosedCadence: Int? = nil, gopSize: Double? = nil, gopSizeUnits: H264GopSizeUnits? = nil, hrdBufferFinalFillPercentage: Int? = nil, hrdBufferInitialFillPercentage: Int? = nil, hrdBufferSize: Int? = nil, interlaceMode: H264InterlaceMode? = nil, maxBitrate: Int? = nil, minIInterval: Int? = nil, numberBFramesBetweenReferenceFrames: Int? = nil, numberReferenceFrames: Int? = nil, parControl: H264ParControl? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, perFrameMetrics: [FrameMetricType]? = nil, qualityTuningLevel: H264QualityTuningLevel? = nil, qvbrSettings: H264QvbrSettings? = nil, rateControlMode: H264RateControlMode? = nil, repeatPps: H264RepeatPps? = nil, saliencyAwareEncoding: H264SaliencyAwareEncoding? = nil, scanTypeConversionMode: H264ScanTypeConversionMode? = nil, sceneChangeDetect: H264SceneChangeDetect? = nil, slices: Int? = nil, slowPal: H264SlowPal? = nil, softness: Int? = nil, spatialAdaptiveQuantization: H264SpatialAdaptiveQuantization? = nil, syntax: H264Syntax? = nil, telecine: H264Telecine? = nil, temporalAdaptiveQuantization: H264TemporalAdaptiveQuantization? = nil, unregisteredSeiTimecode: H264UnregisteredSeiTimecode? = nil, writeMp4PackagingType: H264WriteMp4PackagingType? = nil) {
+        public init(adaptiveQuantization: H264AdaptiveQuantization? = nil, bandwidthReductionFilter: BandwidthReductionFilter? = nil, bitrate: Int? = nil, codecLevel: H264CodecLevel? = nil, codecProfile: H264CodecProfile? = nil, dynamicSubGop: H264DynamicSubGop? = nil, endOfStreamMarkers: H264EndOfStreamMarkers? = nil, entropyEncoding: H264EntropyEncoding? = nil, explicitWeightedPrediction: H264ExplicitWeightedPrediction? = nil, fieldEncoding: H264FieldEncoding? = nil, flickerAdaptiveQuantization: H264FlickerAdaptiveQuantization? = nil, framerateControl: H264FramerateControl? = nil, framerateConversionAlgorithm: H264FramerateConversionAlgorithm? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopBReference: H264GopBReference? = nil, gopClosedCadence: Int? = nil, gopSize: Double? = nil, gopSizeUnits: H264GopSizeUnits? = nil, hrdBufferFinalFillPercentage: Int? = nil, hrdBufferInitialFillPercentage: Int? = nil, hrdBufferSize: Int? = nil, interlaceMode: H264InterlaceMode? = nil, maxBitrate: Int? = nil, minIInterval: Int? = nil, numberBFramesBetweenReferenceFrames: Int? = nil, numberReferenceFrames: Int? = nil, parControl: H264ParControl? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, perFrameMetrics: [FrameMetricType]? = nil, qualityTuningLevel: H264QualityTuningLevel? = nil, qvbrSettings: H264QvbrSettings? = nil, rateControlMode: H264RateControlMode? = nil, repeatPps: H264RepeatPps? = nil, saliencyAwareEncoding: H264SaliencyAwareEncoding? = nil, scanTypeConversionMode: H264ScanTypeConversionMode? = nil, sceneChangeDetect: H264SceneChangeDetect? = nil, slices: Int? = nil, slidingWindowMs: Int? = nil, slidingWindowPeakBitrate: Int? = nil, slowPal: H264SlowPal? = nil, softness: Int? = nil, spatialAdaptiveQuantization: H264SpatialAdaptiveQuantization? = nil, syntax: H264Syntax? = nil, telecine: H264Telecine? = nil, temporalAdaptiveQuantization: H264TemporalAdaptiveQuantization? = nil, unregisteredSeiTimecode: H264UnregisteredSeiTimecode? = nil, writeMp4PackagingType: H264WriteMp4PackagingType? = nil) {
             self.adaptiveQuantization = adaptiveQuantization
             self.bandwidthReductionFilter = bandwidthReductionFilter
             self.bitrate = bitrate
@@ -8064,6 +8310,8 @@ extension MediaConvert {
             self.scanTypeConversionMode = scanTypeConversionMode
             self.sceneChangeDetect = sceneChangeDetect
             self.slices = slices
+            self.slidingWindowMs = slidingWindowMs
+            self.slidingWindowPeakBitrate = slidingWindowPeakBitrate
             self.slowPal = slowPal
             self.softness = softness
             self.spatialAdaptiveQuantization = spatialAdaptiveQuantization
@@ -8104,6 +8352,10 @@ extension MediaConvert {
             try self.qvbrSettings?.validate(name: "\(name).qvbrSettings")
             try self.validate(self.slices, name: "slices", parent: name, max: 32)
             try self.validate(self.slices, name: "slices", parent: name, min: 1)
+            try self.validate(self.slidingWindowMs, name: "slidingWindowMs", parent: name, max: 3000)
+            try self.validate(self.slidingWindowMs, name: "slidingWindowMs", parent: name, min: 1000)
+            try self.validate(self.slidingWindowPeakBitrate, name: "slidingWindowPeakBitrate", parent: name, max: 1152000000)
+            try self.validate(self.slidingWindowPeakBitrate, name: "slidingWindowPeakBitrate", parent: name, min: 1000)
             try self.validate(self.softness, name: "softness", parent: name, max: 128)
             try self.validate(self.softness, name: "softness", parent: name, min: 0)
         }
@@ -8148,6 +8400,8 @@ extension MediaConvert {
             case scanTypeConversionMode = "scanTypeConversionMode"
             case sceneChangeDetect = "sceneChangeDetect"
             case slices = "slices"
+            case slidingWindowMs = "slidingWindowMs"
+            case slidingWindowPeakBitrate = "slidingWindowPeakBitrate"
             case slowPal = "slowPal"
             case softness = "softness"
             case spatialAdaptiveQuantization = "spatialAdaptiveQuantization"
@@ -8267,6 +8521,10 @@ extension MediaConvert {
         public let sceneChangeDetect: H265SceneChangeDetect?
         /// Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
         public let slices: Int?
+        /// Optional. Specify the duration, in milliseconds, of the sliding window over which MediaConvert enforces your Peak bitrate. When you specify a Peak bitrate but omit this value, MediaConvert uses a default sliding window of 1000.
+        public let slidingWindowMs: Int?
+        /// Optional. Specify an instantaneous peak bitrate ceiling, in bits/second, that MediaConvert enforces over the sliding window set by Peak bitrate window. For example, enter fifty megabits per second as 50000000. Applies in the VBR, CBR, and QVBR rate control modes. When you specify a value below Max bitrate, MediaConvert raises it to Max bitrate.
+        public let slidingWindowPeakBitrate: Int?
         /// Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25.
         public let slowPal: H265SlowPal?
         /// Keep the default value, Enabled, to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher.
@@ -8293,7 +8551,7 @@ extension MediaConvert {
         public let writeMp4PackagingType: H265WriteMp4PackagingType?
 
         @inlinable
-        public init(adaptiveQuantization: H265AdaptiveQuantization? = nil, alternateTransferFunctionSei: H265AlternateTransferFunctionSei? = nil, bandwidthReductionFilter: BandwidthReductionFilter? = nil, bitrate: Int? = nil, codecLevel: H265CodecLevel? = nil, codecProfile: H265CodecProfile? = nil, deblocking: H265Deblocking? = nil, dynamicSubGop: H265DynamicSubGop? = nil, endOfStreamMarkers: H265EndOfStreamMarkers? = nil, flickerAdaptiveQuantization: H265FlickerAdaptiveQuantization? = nil, framerateControl: H265FramerateControl? = nil, framerateConversionAlgorithm: H265FramerateConversionAlgorithm? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopBReference: H265GopBReference? = nil, gopClosedCadence: Int? = nil, gopSize: Double? = nil, gopSizeUnits: H265GopSizeUnits? = nil, hrdBufferFinalFillPercentage: Int? = nil, hrdBufferInitialFillPercentage: Int? = nil, hrdBufferSize: Int? = nil, interlaceMode: H265InterlaceMode? = nil, maxBitrate: Int? = nil, minIInterval: Int? = nil, mvOverPictureBoundaries: H265MvOverPictureBoundaries? = nil, mvTemporalPredictor: H265MvTemporalPredictor? = nil, numberBFramesBetweenReferenceFrames: Int? = nil, numberReferenceFrames: Int? = nil, parControl: H265ParControl? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, perFrameMetrics: [FrameMetricType]? = nil, qualityTuningLevel: H265QualityTuningLevel? = nil, qvbrSettings: H265QvbrSettings? = nil, rateControlMode: H265RateControlMode? = nil, sampleAdaptiveOffsetFilterMode: H265SampleAdaptiveOffsetFilterMode? = nil, scanTypeConversionMode: H265ScanTypeConversionMode? = nil, sceneChangeDetect: H265SceneChangeDetect? = nil, slices: Int? = nil, slowPal: H265SlowPal? = nil, spatialAdaptiveQuantization: H265SpatialAdaptiveQuantization? = nil, telecine: H265Telecine? = nil, temporalAdaptiveQuantization: H265TemporalAdaptiveQuantization? = nil, temporalIds: H265TemporalIds? = nil, tileHeight: Int? = nil, tilePadding: H265TilePadding? = nil, tiles: H265Tiles? = nil, tileWidth: Int? = nil, treeBlockSize: H265TreeBlockSize? = nil, unregisteredSeiTimecode: H265UnregisteredSeiTimecode? = nil, writeMp4PackagingType: H265WriteMp4PackagingType? = nil) {
+        public init(adaptiveQuantization: H265AdaptiveQuantization? = nil, alternateTransferFunctionSei: H265AlternateTransferFunctionSei? = nil, bandwidthReductionFilter: BandwidthReductionFilter? = nil, bitrate: Int? = nil, codecLevel: H265CodecLevel? = nil, codecProfile: H265CodecProfile? = nil, deblocking: H265Deblocking? = nil, dynamicSubGop: H265DynamicSubGop? = nil, endOfStreamMarkers: H265EndOfStreamMarkers? = nil, flickerAdaptiveQuantization: H265FlickerAdaptiveQuantization? = nil, framerateControl: H265FramerateControl? = nil, framerateConversionAlgorithm: H265FramerateConversionAlgorithm? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopBReference: H265GopBReference? = nil, gopClosedCadence: Int? = nil, gopSize: Double? = nil, gopSizeUnits: H265GopSizeUnits? = nil, hrdBufferFinalFillPercentage: Int? = nil, hrdBufferInitialFillPercentage: Int? = nil, hrdBufferSize: Int? = nil, interlaceMode: H265InterlaceMode? = nil, maxBitrate: Int? = nil, minIInterval: Int? = nil, mvOverPictureBoundaries: H265MvOverPictureBoundaries? = nil, mvTemporalPredictor: H265MvTemporalPredictor? = nil, numberBFramesBetweenReferenceFrames: Int? = nil, numberReferenceFrames: Int? = nil, parControl: H265ParControl? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, perFrameMetrics: [FrameMetricType]? = nil, qualityTuningLevel: H265QualityTuningLevel? = nil, qvbrSettings: H265QvbrSettings? = nil, rateControlMode: H265RateControlMode? = nil, sampleAdaptiveOffsetFilterMode: H265SampleAdaptiveOffsetFilterMode? = nil, scanTypeConversionMode: H265ScanTypeConversionMode? = nil, sceneChangeDetect: H265SceneChangeDetect? = nil, slices: Int? = nil, slidingWindowMs: Int? = nil, slidingWindowPeakBitrate: Int? = nil, slowPal: H265SlowPal? = nil, spatialAdaptiveQuantization: H265SpatialAdaptiveQuantization? = nil, telecine: H265Telecine? = nil, temporalAdaptiveQuantization: H265TemporalAdaptiveQuantization? = nil, temporalIds: H265TemporalIds? = nil, tileHeight: Int? = nil, tilePadding: H265TilePadding? = nil, tiles: H265Tiles? = nil, tileWidth: Int? = nil, treeBlockSize: H265TreeBlockSize? = nil, unregisteredSeiTimecode: H265UnregisteredSeiTimecode? = nil, writeMp4PackagingType: H265WriteMp4PackagingType? = nil) {
             self.adaptiveQuantization = adaptiveQuantization
             self.alternateTransferFunctionSei = alternateTransferFunctionSei
             self.bandwidthReductionFilter = bandwidthReductionFilter
@@ -8333,6 +8591,8 @@ extension MediaConvert {
             self.scanTypeConversionMode = scanTypeConversionMode
             self.sceneChangeDetect = sceneChangeDetect
             self.slices = slices
+            self.slidingWindowMs = slidingWindowMs
+            self.slidingWindowPeakBitrate = slidingWindowPeakBitrate
             self.slowPal = slowPal
             self.spatialAdaptiveQuantization = spatialAdaptiveQuantization
             self.telecine = telecine
@@ -8377,6 +8637,10 @@ extension MediaConvert {
             try self.qvbrSettings?.validate(name: "\(name).qvbrSettings")
             try self.validate(self.slices, name: "slices", parent: name, max: 32)
             try self.validate(self.slices, name: "slices", parent: name, min: 1)
+            try self.validate(self.slidingWindowMs, name: "slidingWindowMs", parent: name, max: 3000)
+            try self.validate(self.slidingWindowMs, name: "slidingWindowMs", parent: name, min: 1000)
+            try self.validate(self.slidingWindowPeakBitrate, name: "slidingWindowPeakBitrate", parent: name, max: 1466400000)
+            try self.validate(self.slidingWindowPeakBitrate, name: "slidingWindowPeakBitrate", parent: name, min: 1000)
             try self.validate(self.tileHeight, name: "tileHeight", parent: name, max: 2160)
             try self.validate(self.tileHeight, name: "tileHeight", parent: name, min: 64)
             try self.validate(self.tileWidth, name: "tileWidth", parent: name, max: 3840)
@@ -8423,6 +8687,8 @@ extension MediaConvert {
             case scanTypeConversionMode = "scanTypeConversionMode"
             case sceneChangeDetect = "sceneChangeDetect"
             case slices = "slices"
+            case slidingWindowMs = "slidingWindowMs"
+            case slidingWindowPeakBitrate = "slidingWindowPeakBitrate"
             case slowPal = "slowPal"
             case spatialAdaptiveQuantization = "spatialAdaptiveQuantization"
             case telecine = "telecine"
@@ -9646,6 +9912,8 @@ extension MediaConvert {
         public let currentPhase: JobPhase?
         /// The Elemental Inference configuration used in this job.
         public let elementalInferenceConfiguration: ElementalInferenceConfiguration?
+        /// The Elemental Inference settings used in this job.
+        public let elementalInferenceSettings: ElementalInferenceSettings?
         /// Error code for the job
         public let errorCode: Int?
         /// Error message of Job
@@ -9696,7 +9964,7 @@ extension MediaConvert {
         public let warnings: [WarningGroup]?
 
         @inlinable
-        public init(accelerationSettings: AccelerationSettings? = nil, accelerationStatus: AccelerationStatus? = nil, arn: String? = nil, billingTagsSource: BillingTagsSource? = nil, clientRequestToken: String? = nil, createdAt: Date? = nil, currentPhase: JobPhase? = nil, elementalInferenceConfiguration: ElementalInferenceConfiguration? = nil, errorCode: Int? = nil, errorMessage: String? = nil, hopDestinations: [HopDestination]? = nil, id: String? = nil, jobEngineVersionRequested: String? = nil, jobEngineVersionUsed: String? = nil, jobPercentComplete: Int? = nil, jobTemplate: String? = nil, lastShareDetails: String? = nil, messages: JobMessages? = nil, outputGroupDetails: [OutputGroupDetail]? = nil, priority: Int? = nil, queue: String? = nil, queueTransitions: [QueueTransition]? = nil, retryCount: Int? = nil, role: String? = nil, settings: JobSettings? = nil, shareStatus: ShareStatus? = nil, simulateReservedQueue: SimulateReservedQueue? = nil, status: JobStatus? = nil, statusUpdateInterval: StatusUpdateInterval? = nil, timing: Timing? = nil, userMetadata: [String: String]? = nil, warnings: [WarningGroup]? = nil) {
+        public init(accelerationSettings: AccelerationSettings? = nil, accelerationStatus: AccelerationStatus? = nil, arn: String? = nil, billingTagsSource: BillingTagsSource? = nil, clientRequestToken: String? = nil, createdAt: Date? = nil, currentPhase: JobPhase? = nil, elementalInferenceConfiguration: ElementalInferenceConfiguration? = nil, elementalInferenceSettings: ElementalInferenceSettings? = nil, errorCode: Int? = nil, errorMessage: String? = nil, hopDestinations: [HopDestination]? = nil, id: String? = nil, jobEngineVersionRequested: String? = nil, jobEngineVersionUsed: String? = nil, jobPercentComplete: Int? = nil, jobTemplate: String? = nil, lastShareDetails: String? = nil, messages: JobMessages? = nil, outputGroupDetails: [OutputGroupDetail]? = nil, priority: Int? = nil, queue: String? = nil, queueTransitions: [QueueTransition]? = nil, retryCount: Int? = nil, role: String? = nil, settings: JobSettings? = nil, shareStatus: ShareStatus? = nil, simulateReservedQueue: SimulateReservedQueue? = nil, status: JobStatus? = nil, statusUpdateInterval: StatusUpdateInterval? = nil, timing: Timing? = nil, userMetadata: [String: String]? = nil, warnings: [WarningGroup]? = nil) {
             self.accelerationSettings = accelerationSettings
             self.accelerationStatus = accelerationStatus
             self.arn = arn
@@ -9705,6 +9973,7 @@ extension MediaConvert {
             self.createdAt = createdAt
             self.currentPhase = currentPhase
             self.elementalInferenceConfiguration = elementalInferenceConfiguration
+            self.elementalInferenceSettings = elementalInferenceSettings
             self.errorCode = errorCode
             self.errorMessage = errorMessage
             self.hopDestinations = hopDestinations
@@ -9740,6 +10009,7 @@ extension MediaConvert {
             case createdAt = "createdAt"
             case currentPhase = "currentPhase"
             case elementalInferenceConfiguration = "elementalInferenceConfiguration"
+            case elementalInferenceSettings = "elementalInferenceSettings"
             case errorCode = "errorCode"
             case errorMessage = "errorMessage"
             case hopDestinations = "hopDestinations"
@@ -9913,6 +10183,8 @@ extension MediaConvert {
         public var createdAt: Date?
         /// An optional description you create for each job template.
         public let description: String?
+        /// The Elemental Inference settings used in this job.
+        public let elementalInferenceSettings: ElementalInferenceSettings?
         /// Optional list of hop destinations.
         public let hopDestinations: [HopDestination]?
         /// The timestamp in epoch seconds when the Job template was last updated.
@@ -9932,12 +10204,13 @@ extension MediaConvert {
         public let type: `Type`?
 
         @inlinable
-        public init(accelerationSettings: AccelerationSettings? = nil, arn: String? = nil, category: String? = nil, createdAt: Date? = nil, description: String? = nil, hopDestinations: [HopDestination]? = nil, lastUpdated: Date? = nil, name: String? = nil, priority: Int? = nil, queue: String? = nil, settings: JobTemplateSettings? = nil, statusUpdateInterval: StatusUpdateInterval? = nil, type: `Type`? = nil) {
+        public init(accelerationSettings: AccelerationSettings? = nil, arn: String? = nil, category: String? = nil, createdAt: Date? = nil, description: String? = nil, elementalInferenceSettings: ElementalInferenceSettings? = nil, hopDestinations: [HopDestination]? = nil, lastUpdated: Date? = nil, name: String? = nil, priority: Int? = nil, queue: String? = nil, settings: JobTemplateSettings? = nil, statusUpdateInterval: StatusUpdateInterval? = nil, type: `Type`? = nil) {
             self.accelerationSettings = accelerationSettings
             self.arn = arn
             self.category = category
             self.createdAt = createdAt
             self.description = description
+            self.elementalInferenceSettings = elementalInferenceSettings
             self.hopDestinations = hopDestinations
             self.lastUpdated = lastUpdated
             self.name = name
@@ -9954,6 +10227,7 @@ extension MediaConvert {
             case category = "category"
             case createdAt = "createdAt"
             case description = "description"
+            case elementalInferenceSettings = "elementalInferenceSettings"
             case hopDestinations = "hopDestinations"
             case lastUpdated = "lastUpdated"
             case name = "name"
@@ -11390,6 +11664,10 @@ extension MediaConvert {
         public let scanTypeConversionMode: Mpeg2ScanTypeConversionMode?
         /// Enable this setting to insert I-frames at scene changes that the service automatically detects. This improves video quality and is enabled by default.
         public let sceneChangeDetect: Mpeg2SceneChangeDetect?
+        /// Optional. Specify the duration, in milliseconds, of the sliding window over which MediaConvert enforces your Peak bitrate. When you specify a Peak bitrate but omit this value, MediaConvert uses a default sliding window of 1000.
+        public let slidingWindowMs: Int?
+        /// Optional. Specify an instantaneous peak bitrate ceiling, in bits/second, that MediaConvert enforces over the sliding window set by Peak bitrate window. For example, enter fifty megabits per second as 50000000. Applies in the VBR and CBR rate control modes. When you specify a value below Max bitrate, MediaConvert raises it to Max bitrate.
+        public let slidingWindowPeakBitrate: Int?
         /// Ignore this setting unless your input frame rate is 23.976 or 24 frames per second (fps). Enable slow PAL to create a 25 fps output. When you enable slow PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio to keep it synchronized with the video. Note that enabling this setting will slightly reduce the duration of your video. Required settings: You must also set Framerate to 25.
         public let slowPal: Mpeg2SlowPal?
         /// Ignore this setting unless you need to comply with a specification that requires a specific value. If you don't have a specification requirement, we recommend that you adjust the softness of your output by using a lower value for the setting Sharpness or by enabling a noise reducer filter. The Softness setting specifies the quantization matrices that the encoder uses. Keep the default value, 0, to use the AWS Elemental default matrices. Choose a value from 17 to 128 to use planar interpolation. Increasing values from 17 to 128 result in increasing reduction of high-frequency data. The value 128 results in the softest video.
@@ -11404,7 +11682,7 @@ extension MediaConvert {
         public let temporalAdaptiveQuantization: Mpeg2TemporalAdaptiveQuantization?
 
         @inlinable
-        public init(adaptiveQuantization: Mpeg2AdaptiveQuantization? = nil, bitrate: Int? = nil, codecLevel: Mpeg2CodecLevel? = nil, codecProfile: Mpeg2CodecProfile? = nil, dynamicSubGop: Mpeg2DynamicSubGop? = nil, framerateControl: Mpeg2FramerateControl? = nil, framerateConversionAlgorithm: Mpeg2FramerateConversionAlgorithm? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopClosedCadence: Int? = nil, gopSize: Double? = nil, gopSizeUnits: Mpeg2GopSizeUnits? = nil, hrdBufferFinalFillPercentage: Int? = nil, hrdBufferInitialFillPercentage: Int? = nil, hrdBufferSize: Int? = nil, interlaceMode: Mpeg2InterlaceMode? = nil, intraDcPrecision: Mpeg2IntraDcPrecision? = nil, maxBitrate: Int? = nil, minIInterval: Int? = nil, numberBFramesBetweenReferenceFrames: Int? = nil, parControl: Mpeg2ParControl? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, perFrameMetrics: [FrameMetricType]? = nil, qualityTuningLevel: Mpeg2QualityTuningLevel? = nil, rateControlMode: Mpeg2RateControlMode? = nil, scanTypeConversionMode: Mpeg2ScanTypeConversionMode? = nil, sceneChangeDetect: Mpeg2SceneChangeDetect? = nil, slowPal: Mpeg2SlowPal? = nil, softness: Int? = nil, spatialAdaptiveQuantization: Mpeg2SpatialAdaptiveQuantization? = nil, syntax: Mpeg2Syntax? = nil, telecine: Mpeg2Telecine? = nil, temporalAdaptiveQuantization: Mpeg2TemporalAdaptiveQuantization? = nil) {
+        public init(adaptiveQuantization: Mpeg2AdaptiveQuantization? = nil, bitrate: Int? = nil, codecLevel: Mpeg2CodecLevel? = nil, codecProfile: Mpeg2CodecProfile? = nil, dynamicSubGop: Mpeg2DynamicSubGop? = nil, framerateControl: Mpeg2FramerateControl? = nil, framerateConversionAlgorithm: Mpeg2FramerateConversionAlgorithm? = nil, framerateDenominator: Int? = nil, framerateNumerator: Int? = nil, gopClosedCadence: Int? = nil, gopSize: Double? = nil, gopSizeUnits: Mpeg2GopSizeUnits? = nil, hrdBufferFinalFillPercentage: Int? = nil, hrdBufferInitialFillPercentage: Int? = nil, hrdBufferSize: Int? = nil, interlaceMode: Mpeg2InterlaceMode? = nil, intraDcPrecision: Mpeg2IntraDcPrecision? = nil, maxBitrate: Int? = nil, minIInterval: Int? = nil, numberBFramesBetweenReferenceFrames: Int? = nil, parControl: Mpeg2ParControl? = nil, parDenominator: Int? = nil, parNumerator: Int? = nil, perFrameMetrics: [FrameMetricType]? = nil, qualityTuningLevel: Mpeg2QualityTuningLevel? = nil, rateControlMode: Mpeg2RateControlMode? = nil, scanTypeConversionMode: Mpeg2ScanTypeConversionMode? = nil, sceneChangeDetect: Mpeg2SceneChangeDetect? = nil, slidingWindowMs: Int? = nil, slidingWindowPeakBitrate: Int? = nil, slowPal: Mpeg2SlowPal? = nil, softness: Int? = nil, spatialAdaptiveQuantization: Mpeg2SpatialAdaptiveQuantization? = nil, syntax: Mpeg2Syntax? = nil, telecine: Mpeg2Telecine? = nil, temporalAdaptiveQuantization: Mpeg2TemporalAdaptiveQuantization? = nil) {
             self.adaptiveQuantization = adaptiveQuantization
             self.bitrate = bitrate
             self.codecLevel = codecLevel
@@ -11433,6 +11711,8 @@ extension MediaConvert {
             self.rateControlMode = rateControlMode
             self.scanTypeConversionMode = scanTypeConversionMode
             self.sceneChangeDetect = sceneChangeDetect
+            self.slidingWindowMs = slidingWindowMs
+            self.slidingWindowPeakBitrate = slidingWindowPeakBitrate
             self.slowPal = slowPal
             self.softness = softness
             self.spatialAdaptiveQuantization = spatialAdaptiveQuantization
@@ -11466,6 +11746,10 @@ extension MediaConvert {
             try self.validate(self.parDenominator, name: "parDenominator", parent: name, min: 1)
             try self.validate(self.parNumerator, name: "parNumerator", parent: name, max: 2147483647)
             try self.validate(self.parNumerator, name: "parNumerator", parent: name, min: 1)
+            try self.validate(self.slidingWindowMs, name: "slidingWindowMs", parent: name, max: 3000)
+            try self.validate(self.slidingWindowMs, name: "slidingWindowMs", parent: name, min: 1000)
+            try self.validate(self.slidingWindowPeakBitrate, name: "slidingWindowPeakBitrate", parent: name, max: 300000000)
+            try self.validate(self.slidingWindowPeakBitrate, name: "slidingWindowPeakBitrate", parent: name, min: 1000)
             try self.validate(self.softness, name: "softness", parent: name, max: 128)
             try self.validate(self.softness, name: "softness", parent: name, min: 0)
         }
@@ -11499,6 +11783,8 @@ extension MediaConvert {
             case rateControlMode = "rateControlMode"
             case scanTypeConversionMode = "scanTypeConversionMode"
             case sceneChangeDetect = "sceneChangeDetect"
+            case slidingWindowMs = "slidingWindowMs"
+            case slidingWindowPeakBitrate = "slidingWindowPeakBitrate"
             case slowPal = "slowPal"
             case softness = "softness"
             case spatialAdaptiveQuantization = "spatialAdaptiveQuantization"
@@ -11821,7 +12107,7 @@ extension MediaConvert {
     }
 
     public struct NoiseReducer: AWSEncodableShape & AWSDecodableShape {
-        /// Use Noise reducer filter to select one of the following spatial image filtering functions. To use this setting, you must also enable Noise reducer. * Bilateral preserves edges while reducing noise. * Mean (softest), Gaussian, Lanczos, and Sharpen (sharpest) do convolution filtering. * Conserve does min/max noise reduction. * Spatial does frequency-domain filtering based on JND principles. * Temporal optimizes video quality for complex motion.
+        /// Use Noise reducer filter to select one of the following spatial image filtering functions. To use this setting, you must also enable Noise reducer. * Bilateral preserves edges while reducing noise. * Mean (softest), Gaussian, Lanczos, and Sharpen (sharpest) do convolution filtering. * Conserve does min/max noise reduction. * Spatial does frequency-domain filtering based on JND principles. * Temporal optimizes video quality for complex motion. * Perceptual exploits perceptual masking, avoiding encoding bits spent on imperceptible detail. * None disables noise reduction, including the perceptual filter that MediaConvert otherwise applies by default for AVC, HEVC, AV1, MPEG-2, VP8, and VP9 outputs. MediaConvert doesn't apply that default to mezzanine and archival outputs (AVC-Intra, XAVC, Apple ProRes, VC3, Uncompressed), to frame capture outputs, or to outputs that use Dolby Vision, which doesn't support any noise reducer.
         public let filter: NoiseReducerFilter?
         /// Settings for a noise reducer filter
         public let filterSettings: NoiseReducerFilterSettings?
@@ -13500,6 +13786,8 @@ extension MediaConvert {
         public let category: String?
         /// The new description for the job template, if you are changing it.
         public let description: String?
+        /// The Elemental Inference settings used in this job.
+        public let elementalInferenceSettings: ElementalInferenceSettings?
         /// Optional list of hop destinations.
         public let hopDestinations: [HopDestination]?
         /// The name of the job template you are modifying
@@ -13514,10 +13802,11 @@ extension MediaConvert {
         public let statusUpdateInterval: StatusUpdateInterval?
 
         @inlinable
-        public init(accelerationSettings: AccelerationSettings? = nil, category: String? = nil, description: String? = nil, hopDestinations: [HopDestination]? = nil, name: String, priority: Int? = nil, queue: String? = nil, settings: JobTemplateSettings? = nil, statusUpdateInterval: StatusUpdateInterval? = nil) {
+        public init(accelerationSettings: AccelerationSettings? = nil, category: String? = nil, description: String? = nil, elementalInferenceSettings: ElementalInferenceSettings? = nil, hopDestinations: [HopDestination]? = nil, name: String, priority: Int? = nil, queue: String? = nil, settings: JobTemplateSettings? = nil, statusUpdateInterval: StatusUpdateInterval? = nil) {
             self.accelerationSettings = accelerationSettings
             self.category = category
             self.description = description
+            self.elementalInferenceSettings = elementalInferenceSettings
             self.hopDestinations = hopDestinations
             self.name = name
             self.priority = priority
@@ -13532,6 +13821,7 @@ extension MediaConvert {
             try container.encodeIfPresent(self.accelerationSettings, forKey: .accelerationSettings)
             try container.encodeIfPresent(self.category, forKey: .category)
             try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encodeIfPresent(self.elementalInferenceSettings, forKey: .elementalInferenceSettings)
             try container.encodeIfPresent(self.hopDestinations, forKey: .hopDestinations)
             request.encodePath(self.name, key: "Name")
             try container.encodeIfPresent(self.priority, forKey: .priority)
@@ -13541,6 +13831,7 @@ extension MediaConvert {
         }
 
         public func validate(name: String) throws {
+            try self.elementalInferenceSettings?.validate(name: "\(name).elementalInferenceSettings")
             try self.hopDestinations?.forEach {
                 try $0.validate(name: "\(name).hopDestinations[]")
             }
@@ -13553,6 +13844,7 @@ extension MediaConvert {
             case accelerationSettings = "accelerationSettings"
             case category = "category"
             case description = "description"
+            case elementalInferenceSettings = "elementalInferenceSettings"
             case hopDestinations = "hopDestinations"
             case priority = "priority"
             case queue = "queue"
@@ -13844,6 +14136,8 @@ extension MediaConvert {
         public let crop: Rectangle?
         /// Applies only to 29.97 fps outputs. When this feature is enabled, the service will use drop-frame timecode on outputs. If it is not possible to use drop-frame timecode, the system will fall back to non-drop-frame. This setting is enabled by default when Timecode insertion or Timecode track is enabled.
         public let dropFrameTimecode: DropFrameTimecode?
+        /// Dynamic Multiview settings. Encodes this video output so that a downstream packager can combine it with other outputs in a Dynamic Multiview presentation, or replace parts of it. Available for H.264 and H.265 outputs. Enabling Dynamic Multiview reduces compression efficiency.
+        public let dynamicMultiviewSettings: DynamicMultiviewSettings?
         /// Applies only if you set AFD Signaling to Fixed. Use Fixed to specify a four-bit AFD value which the service will write on all frames of this video output.
         public let fixedAfd: Int?
         /// Use Height to define the video resolution height, in pixels, for this output. To use the same resolution as your input: Leave both Width and Height blank. To evenly scale from your input resolution: Leave Height blank and enter a value for Width. For example, if your input is 1920x1080 and you set Width to 1280, your output will be 1280x720.
@@ -13866,7 +14160,7 @@ extension MediaConvert {
         public let width: Int?
 
         @inlinable
-        public init(afdSignaling: AfdSignaling? = nil, antiAlias: AntiAlias? = nil, chromaPositionMode: ChromaPositionMode? = nil, codecSettings: VideoCodecSettings? = nil, colorMetadata: ColorMetadata? = nil, crop: Rectangle? = nil, dropFrameTimecode: DropFrameTimecode? = nil, fixedAfd: Int? = nil, height: Int? = nil, position: Rectangle? = nil, respondToAfd: RespondToAfd? = nil, scalingBehavior: ScalingBehavior? = nil, sharpness: Int? = nil, timecodeInsertion: VideoTimecodeInsertion? = nil, timecodeTrack: TimecodeTrack? = nil, videoPreprocessors: VideoPreprocessor? = nil, width: Int? = nil) {
+        public init(afdSignaling: AfdSignaling? = nil, antiAlias: AntiAlias? = nil, chromaPositionMode: ChromaPositionMode? = nil, codecSettings: VideoCodecSettings? = nil, colorMetadata: ColorMetadata? = nil, crop: Rectangle? = nil, dropFrameTimecode: DropFrameTimecode? = nil, dynamicMultiviewSettings: DynamicMultiviewSettings? = nil, fixedAfd: Int? = nil, height: Int? = nil, position: Rectangle? = nil, respondToAfd: RespondToAfd? = nil, scalingBehavior: ScalingBehavior? = nil, sharpness: Int? = nil, timecodeInsertion: VideoTimecodeInsertion? = nil, timecodeTrack: TimecodeTrack? = nil, videoPreprocessors: VideoPreprocessor? = nil, width: Int? = nil) {
             self.afdSignaling = afdSignaling
             self.antiAlias = antiAlias
             self.chromaPositionMode = chromaPositionMode
@@ -13874,6 +14168,7 @@ extension MediaConvert {
             self.colorMetadata = colorMetadata
             self.crop = crop
             self.dropFrameTimecode = dropFrameTimecode
+            self.dynamicMultiviewSettings = dynamicMultiviewSettings
             self.fixedAfd = fixedAfd
             self.height = height
             self.position = position
@@ -13889,6 +14184,7 @@ extension MediaConvert {
         public func validate(name: String) throws {
             try self.codecSettings?.validate(name: "\(name).codecSettings")
             try self.crop?.validate(name: "\(name).crop")
+            try self.dynamicMultiviewSettings?.validate(name: "\(name).dynamicMultiviewSettings")
             try self.validate(self.fixedAfd, name: "fixedAfd", parent: name, max: 15)
             try self.validate(self.fixedAfd, name: "fixedAfd", parent: name, min: 0)
             try self.validate(self.height, name: "height", parent: name, max: 8192)
@@ -13909,6 +14205,7 @@ extension MediaConvert {
             case colorMetadata = "colorMetadata"
             case crop = "crop"
             case dropFrameTimecode = "dropFrameTimecode"
+            case dynamicMultiviewSettings = "dynamicMultiviewSettings"
             case fixedAfd = "fixedAfd"
             case height = "height"
             case position = "position"

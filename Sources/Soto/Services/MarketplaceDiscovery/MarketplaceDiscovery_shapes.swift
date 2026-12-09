@@ -30,6 +30,11 @@ extension MarketplaceDiscovery {
         public var description: String { return self.rawValue }
     }
 
+    public enum CaseStudyResourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case caseStudyWebsite = "CASE_STUDY_WEBSITE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DeployedOnAwsStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case deployed = "DEPLOYED"
         case notApplicable = "NOT_APPLICABLE"
@@ -68,6 +73,18 @@ extension MarketplaceDiscovery {
         public var description: String { return self.rawValue }
     }
 
+    public enum ListingAttributeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case caseStudy = "CASE_STUDY"
+        case specializationDetail = "SPECIALIZATION_DETAIL"
+        case trustCenterCertification = "TRUST_CENTER_CERTIFICATION"
+        case trustCenterControl = "TRUST_CENTER_CONTROL"
+        case trustCenterDocument = "TRUST_CENTER_DOCUMENT"
+        case trustCenterFaq = "TRUST_CENTER_FAQ"
+        case trustCenterSource = "TRUST_CENTER_SOURCE"
+        case trustCenterUpdate = "TRUST_CENTER_UPDATE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ListingBadgeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case awsFreeTier = "AWS_FREE_TIER"
         case deployedOnAws = "DEPLOYED_ON_AWS"
@@ -93,6 +110,12 @@ extension MarketplaceDiscovery {
         case tiers = "TIERS"
         case units = "UNITS"
         case users = "USERS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PurchaseIndicatorType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case availableForUseWithoutSubscription = "AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION"
+        case notAvailableForSubscription = "NOT_AVAILABLE_FOR_SUBSCRIPTION"
         public var description: String { return self.rawValue }
     }
 
@@ -141,6 +164,8 @@ extension MarketplaceDiscovery {
 
     public enum ReviewSourceId: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case awsMarketplace = "AWS_MARKETPLACE"
+        case g2 = "G2"
+        case peerspot = "PEERSPOT"
         public var description: String { return self.rawValue }
     }
 
@@ -153,17 +178,23 @@ extension MarketplaceDiscovery {
     public enum SearchFacetType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case averageCustomerRating = "AVERAGE_CUSTOMER_RATING"
         case category = "CATEGORY"
+        case certificates = "CERTIFICATES"
         case deployedOnAws = "DEPLOYED_ON_AWS"
         case fulfillmentOptionType = "FULFILLMENT_OPTION_TYPE"
         case numberOfProducts = "NUMBER_OF_PRODUCTS"
         case pricingModel = "PRICING_MODEL"
         case pricingUnit = "PRICING_UNIT"
         case publisher = "PUBLISHER"
+        case sellerEngagement = "SELLER_ENGAGEMENT"
+        case specialization = "SPECIALIZATION"
+        case specializationCategory = "SPECIALIZATION_CATEGORY"
+        case trustCenter = "TRUST_CENTER"
         public var description: String { return self.rawValue }
     }
 
     public enum SearchFilterType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case category = "CATEGORY"
+        case certificates = "CERTIFICATES"
         case deployedOnAws = "DEPLOYED_ON_AWS"
         case fulfillmentOptionType = "FULFILLMENT_OPTION_TYPE"
         case maxAverageCustomerRating = "MAX_AVERAGE_CUSTOMER_RATING"
@@ -171,7 +202,12 @@ extension MarketplaceDiscovery {
         case numberOfProducts = "NUMBER_OF_PRODUCTS"
         case pricingModel = "PRICING_MODEL"
         case pricingUnit = "PRICING_UNIT"
+        case productId = "PRODUCT_ID"
         case publisher = "PUBLISHER"
+        case sellerEngagement = "SELLER_ENGAGEMENT"
+        case specialization = "SPECIALIZATION"
+        case specializationCategory = "SPECIALIZATION_CATEGORY"
+        case trustCenter = "TRUST_CENTER"
         public var description: String { return self.rawValue }
     }
 
@@ -198,8 +234,18 @@ extension MarketplaceDiscovery {
     }
 
     public enum SellerEngagementType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case buyNow = "BUY_NOW"
+        case expressPrivateOffer = "EXPRESS_PRIVATE_OFFER"
         case requestForDemo = "REQUEST_FOR_DEMO"
         case requestForPrivateOffer = "REQUEST_FOR_PRIVATE_OFFER"
+        case tryForFree = "TRY_FOR_FREE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SpecializationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case industry = "INDUSTRY"
+        case services = "SERVICES"
+        case useCase = "USE_CASE"
         public var description: String { return self.rawValue }
     }
 
@@ -220,8 +266,29 @@ extension MarketplaceDiscovery {
         public var description: String { return self.rawValue }
     }
 
+    public enum TrustCenterControlDomain: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aiGovernance = "AI_GOVERNANCE"
+        case resilience = "RESILIENCE"
+        case security = "SECURITY"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TrustCenterDocumentAccessType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case download = "DOWNLOAD"
+        case requestAccess = "REQUEST_ACCESS"
+        case view = "VIEW"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TrustCenterProvider: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case drata = "DRATA"
+        case other = "OTHER"
+        case vanta = "VANTA"
+        public var description: String { return self.rawValue }
+    }
+
     public enum FulfillmentOption: AWSDecodableShape, Sendable {
-        /// An Amazon Machine Image (AMI) fulfillment option for EC2 deployment.
+        /// An Amazon Machine Image (AMI) fulfillment option for Amazon Elastic Compute Cloud (Amazon EC2) deployment.
         case amazonMachineImageFulfillmentOption(AmazonMachineImageFulfillmentOption)
         /// An API-based fulfillment option for programmatic integration.
         case apiFulfillmentOption(ApiFulfillmentOption)
@@ -231,7 +298,7 @@ extension MarketplaceDiscovery {
         case containerFulfillmentOption(ContainerFulfillmentOption)
         /// An AWS Data Exchange fulfillment option for data set delivery.
         case dataExchangeFulfillmentOption(DataExchangeFulfillmentOption)
-        /// An EC2 Image Builder component fulfillment option.
+        /// An Amazon Elastic Compute Cloud (Amazon EC2) Image Builder component fulfillment option.
         case ec2ImageBuilderComponentFulfillmentOption(Ec2ImageBuilderComponentFulfillmentOption)
         /// An Amazon EKS add-on fulfillment option.
         case eksAddOnFulfillmentOption(EksAddOnFulfillmentOption)
@@ -308,6 +375,73 @@ extension MarketplaceDiscovery {
             case saasFulfillmentOption = "saasFulfillmentOption"
             case sageMakerAlgorithmFulfillmentOption = "sageMakerAlgorithmFulfillmentOption"
             case sageMakerModelFulfillmentOption = "sageMakerModelFulfillmentOption"
+        }
+    }
+
+    public enum ListingAttributeResults: AWSDecodableShape, Sendable {
+        /// A case study associated with the listing.
+        case caseStudy(CaseStudy)
+        /// A specialization earned for the listing. Each result is either a specialization or a category under a specialization.
+        case specializationDetail(SpecializationDetail)
+        /// A trust center certification associated with the listing.
+        case trustCenterCertification(TrustCenterCertificationAttribute)
+        /// A trust center control associated with the listing.
+        case trustCenterControl(TrustCenterControl)
+        /// A trust center document associated with the listing.
+        case trustCenterDocument(TrustCenterDocumentAttribute)
+        /// A trust center frequently asked question associated with the listing.
+        case trustCenterFaq(TrustCenterFaqAttribute)
+        /// A trust center source associated with the listing.
+        case trustCenterSource(TrustCenterSource)
+        /// A trust center update associated with the listing.
+        case trustCenterUpdate(TrustCenterUpdateAttribute)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .caseStudy:
+                let value = try container.decode(CaseStudy.self, forKey: .caseStudy)
+                self = .caseStudy(value)
+            case .specializationDetail:
+                let value = try container.decode(SpecializationDetail.self, forKey: .specializationDetail)
+                self = .specializationDetail(value)
+            case .trustCenterCertification:
+                let value = try container.decode(TrustCenterCertificationAttribute.self, forKey: .trustCenterCertification)
+                self = .trustCenterCertification(value)
+            case .trustCenterControl:
+                let value = try container.decode(TrustCenterControl.self, forKey: .trustCenterControl)
+                self = .trustCenterControl(value)
+            case .trustCenterDocument:
+                let value = try container.decode(TrustCenterDocumentAttribute.self, forKey: .trustCenterDocument)
+                self = .trustCenterDocument(value)
+            case .trustCenterFaq:
+                let value = try container.decode(TrustCenterFaqAttribute.self, forKey: .trustCenterFaq)
+                self = .trustCenterFaq(value)
+            case .trustCenterSource:
+                let value = try container.decode(TrustCenterSource.self, forKey: .trustCenterSource)
+                self = .trustCenterSource(value)
+            case .trustCenterUpdate:
+                let value = try container.decode(TrustCenterUpdateAttribute.self, forKey: .trustCenterUpdate)
+                self = .trustCenterUpdate(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseStudy = "caseStudy"
+            case specializationDetail = "specializationDetail"
+            case trustCenterCertification = "trustCenterCertification"
+            case trustCenterControl = "trustCenterControl"
+            case trustCenterDocument = "trustCenterDocument"
+            case trustCenterFaq = "trustCenterFaq"
+            case trustCenterSource = "trustCenterSource"
+            case trustCenterUpdate = "trustCenterUpdate"
         }
     }
 
@@ -456,10 +590,41 @@ extension MarketplaceDiscovery {
         }
     }
 
+    public enum SpecializationDetail: AWSDecodableShape, Sendable {
+        /// A specialization earned for the listing.
+        case specialization(Specialization)
+        /// A category under a specialization that the listing earned.
+        case specializationCategory(SpecializationCategory)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .specialization:
+                let value = try container.decode(Specialization.self, forKey: .specialization)
+                self = .specialization(value)
+            case .specializationCategory:
+                let value = try container.decode(SpecializationCategory.self, forKey: .specializationCategory)
+                self = .specializationCategory(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case specialization = "specialization"
+            case specializationCategory = "specializationCategory"
+        }
+    }
+
     // MARK: Shapes
 
     public struct AmazonMachineImageEbsVolume: AWSDecodableShape {
-        /// The total number of provisioned IOPS supported.
+        /// The total number of provisioned input/output operations per second (IOPS) that the volume supports.
         public let iops: Int?
         /// The supported Amazon EBS volume types.
         public let volumeTypes: [String]
@@ -485,7 +650,7 @@ extension MarketplaceDiscovery {
         public let architecture: String
         /// The date and time when the AMI became available for fulfillment.
         public let availableFromTime: Date?
-        /// The supported Amazon EBS volume configuration for the AMI.
+        /// The supported Amazon Elastic Block Store (Amazon EBS) volume configuration for the AMI.
         public let ebsVolume: AmazonMachineImageEbsVolume?
         /// A human-readable name for the fulfillment option type.
         public let fulfillmentOptionDisplayName: String
@@ -499,9 +664,9 @@ extension MarketplaceDiscovery {
         public let fulfillmentOptionVersion: String?
         /// The operating systems supported by this AMI.
         public let operatingSystems: [AmazonMachineImageOperatingSystem]
-        /// Recommended instance types for running this AMI.
+        /// The recommended instance types for running this AMI.
         public let recommendation: AmazonMachineImageRecommendation?
-        /// Release notes describing changes in this version of the fulfillment option.
+        /// Release notes that describe the changes in this version of the fulfillment option.
         public let releaseNotes: String?
         /// A short description of the fulfillment option.
         public let shortDescription: String?
@@ -569,7 +734,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct AmazonMachineImageRecommendation: AWSDecodableShape {
-        /// The recommended EC2 instance type for this AMI.
+        /// The recommended Amazon Elastic Compute Cloud (Amazon EC2) instance type for this AMI.
         public let instanceType: String
         /// The recommended security group configurations for this AMI.
         public let securityGroups: [AmazonMachineImageSecurityGroup]?
@@ -587,7 +752,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct AmazonMachineImageSecurityGroup: AWSDecodableShape {
-        /// The IP address ranges in CIDR format.
+        /// The IP address ranges in Classless Inter-Domain Routing (CIDR) format.
         public let cidrIpAddresses: [String]
         /// The start of the port range.
         public let fromPort: Int
@@ -682,6 +847,92 @@ extension MarketplaceDiscovery {
         }
     }
 
+    public struct CaseStudiesSummary: AWSDecodableShape {
+        /// The total number of case studies associated with the listing.
+        public let caseStudyCount: Int64
+
+        @inlinable
+        public init(caseStudyCount: Int64) {
+            self.caseStudyCount = caseStudyCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseStudyCount = "caseStudyCount"
+        }
+    }
+
+    public struct CaseStudy: AWSDecodableShape {
+        /// The unique identifier of the case study.
+        public let caseStudyId: String
+        /// The case study name displayed to you.
+        public let caseStudyName: String
+        /// The business challenge that the engagement addresses.
+        public let challenge: String?
+        /// The key implementation dates for the engagement.
+        public let engagementDates: EngagementDates?
+        /// The implementation approach used for the engagement.
+        public let implementationApproach: String?
+        /// The results and outcomes achieved by the engagement.
+        public let outcome: String?
+        /// How the partner resolved the challenge.
+        public let resolution: String?
+        /// Resources related to the case study.
+        public let resources: [CaseStudyResource]?
+        /// A brief value proposition for the case study.
+        public let shortDescription: String
+
+        @inlinable
+        public init(caseStudyId: String, caseStudyName: String, challenge: String? = nil, engagementDates: EngagementDates? = nil, implementationApproach: String? = nil, outcome: String? = nil, resolution: String? = nil, resources: [CaseStudyResource]? = nil, shortDescription: String) {
+            self.caseStudyId = caseStudyId
+            self.caseStudyName = caseStudyName
+            self.challenge = challenge
+            self.engagementDates = engagementDates
+            self.implementationApproach = implementationApproach
+            self.outcome = outcome
+            self.resolution = resolution
+            self.resources = resources
+            self.shortDescription = shortDescription
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseStudyId = "caseStudyId"
+            case caseStudyName = "caseStudyName"
+            case challenge = "challenge"
+            case engagementDates = "engagementDates"
+            case implementationApproach = "implementationApproach"
+            case outcome = "outcome"
+            case resolution = "resolution"
+            case resources = "resources"
+            case shortDescription = "shortDescription"
+        }
+    }
+
+    public struct CaseStudyResource: AWSDecodableShape {
+        /// The format of the resource value.
+        public let contentType: ResourceContentType
+        /// The resource name displayed to you.
+        public let displayName: String?
+        /// The type of case study resource.
+        public let resourceType: CaseStudyResourceType
+        /// The resource value, such as a URL.
+        public let value: String
+
+        @inlinable
+        public init(contentType: ResourceContentType, displayName: String? = nil, resourceType: CaseStudyResourceType, value: String) {
+            self.contentType = contentType
+            self.displayName = displayName
+            self.resourceType = resourceType
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contentType = "contentType"
+            case displayName = "displayName"
+            case resourceType = "resourceType"
+            case value = "value"
+        }
+    }
+
     public struct Category: AWSDecodableShape {
         /// The machine-readable identifier of the category.
         public let categoryId: String
@@ -701,8 +952,12 @@ extension MarketplaceDiscovery {
     }
 
     public struct CloudFormationFulfillmentOption: AWSDecodableShape {
+        /// The URL of the architecture diagram for the CloudFormation template.
+        public let architectureDiagramUrl: String?
         /// The date and time when the CloudFormation fulfillment option became available for fulfillment.
         public let availableFromTime: Date?
+        /// The URL of the CloudFormation template.
+        public let deploymentTemplateUrl: String?
         /// A human-readable name for the fulfillment option type.
         public let fulfillmentOptionDisplayName: String
         /// The unique identifier of the fulfillment option.
@@ -715,7 +970,7 @@ extension MarketplaceDiscovery {
         public let fulfillmentOptionVersion: String?
         /// A detailed description of the fulfillment option.
         public let longDescription: String?
-        /// Release notes describing changes in this version of the fulfillment option.
+        /// Release notes that describe the changes in this version of the fulfillment option.
         public let releaseNotes: String?
         /// A short description of the fulfillment option.
         public let shortDescription: String?
@@ -723,8 +978,10 @@ extension MarketplaceDiscovery {
         public let usageInstructions: String?
 
         @inlinable
-        public init(availableFromTime: Date? = nil, fulfillmentOptionDisplayName: String, fulfillmentOptionId: String, fulfillmentOptionName: String, fulfillmentOptionType: FulfillmentOptionType, fulfillmentOptionVersion: String? = nil, longDescription: String? = nil, releaseNotes: String? = nil, shortDescription: String? = nil, usageInstructions: String? = nil) {
+        public init(architectureDiagramUrl: String? = nil, availableFromTime: Date? = nil, deploymentTemplateUrl: String? = nil, fulfillmentOptionDisplayName: String, fulfillmentOptionId: String, fulfillmentOptionName: String, fulfillmentOptionType: FulfillmentOptionType, fulfillmentOptionVersion: String? = nil, longDescription: String? = nil, releaseNotes: String? = nil, shortDescription: String? = nil, usageInstructions: String? = nil) {
+            self.architectureDiagramUrl = architectureDiagramUrl
             self.availableFromTime = availableFromTime
+            self.deploymentTemplateUrl = deploymentTemplateUrl
             self.fulfillmentOptionDisplayName = fulfillmentOptionDisplayName
             self.fulfillmentOptionId = fulfillmentOptionId
             self.fulfillmentOptionName = fulfillmentOptionName
@@ -737,7 +994,9 @@ extension MarketplaceDiscovery {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case architectureDiagramUrl = "architectureDiagramUrl"
             case availableFromTime = "availableFromTime"
+            case deploymentTemplateUrl = "deploymentTemplateUrl"
             case fulfillmentOptionDisplayName = "fulfillmentOptionDisplayName"
             case fulfillmentOptionId = "fulfillmentOptionId"
             case fulfillmentOptionName = "fulfillmentOptionName"
@@ -777,7 +1036,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct ConfigurableUpfrontRateCardItem: AWSDecodableShape {
-        /// Constraints on how the buyer can configure this rate card, such as whether multiple dimensions can be selected.
+        /// Constraints on how you can configure this rate card, such as whether you can select multiple dimensions.
         public let constraints: Constraints
         /// The per-unit rates for this configuration.
         public let rateCard: [RateCardItem]
@@ -799,9 +1058,9 @@ extension MarketplaceDiscovery {
     }
 
     public struct Constraints: AWSDecodableShape {
-        /// Whether the buyer can select multiple dimensions. Values are Allowed or Disallowed.
+        /// Specifies whether you can select multiple dimensions. This field has one of the following values:  Allowed  You can select more than one dimension.  Disallowed  You can select only one dimension.
         public let multipleDimensionSelection: RateCardConstraintType
-        /// Whether the buyer can configure quantities. Values are Allowed or Disallowed.
+        /// Specifies whether you can configure quantities. This field has one of the following values:  Allowed  You can set the quantity of each dimension.  Disallowed  You cannot change the quantity.
         public let quantityConfiguration: RateCardConstraintType
 
         @inlinable
@@ -831,7 +1090,7 @@ extension MarketplaceDiscovery {
         public let fulfillmentOptionVersion: String?
         /// The operating systems supported by this container image.
         public let operatingSystems: [ContainerOperatingSystem]?
-        /// Release notes describing changes in this version of the fulfillment option.
+        /// Release notes that describe the changes in this version of the fulfillment option.
         public let releaseNotes: String?
         /// Instructions on how to deploy and use this container image.
         public let usageInstructions: String?
@@ -935,7 +1194,7 @@ extension MarketplaceDiscovery {
     public struct DimensionLabel: AWSDecodableShape {
         /// The human-readable display name of the label.
         public let displayName: String?
-        /// The type of the dimension label, such as Region or SagemakerOption.
+        /// The type of the dimension label. This field has one of the following values:  Region  The label groups dimensions by AWS Region.  SagemakerOption  The label groups dimensions by Amazon SageMaker option.
         public let labelType: DimensionLabelType
         /// The value used to group dimensions together.
         public let labelValue: String
@@ -977,7 +1236,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct Ec2ImageBuilderComponentFulfillmentOption: AWSDecodableShape {
-        /// The AWS services supported by this EC2 Image Builder component.
+        /// The AWS services that this EC2 Image Builder component supports.
         public let awsSupportedServices: [AwsSupportedService]?
         /// A human-readable name for the fulfillment option type.
         public let fulfillmentOptionDisplayName: String
@@ -991,7 +1250,7 @@ extension MarketplaceDiscovery {
         public let fulfillmentOptionVersion: String?
         /// The operating systems supported by this EC2 Image Builder component.
         public let operatingSystems: [ContainerOperatingSystem]?
-        /// Release notes describing changes in this version of the fulfillment option.
+        /// Release notes that describe the changes in this version of the fulfillment option.
         public let releaseNotes: String?
         /// Instructions on how to deploy and use this EC2 Image Builder component.
         public let usageInstructions: String?
@@ -1037,7 +1296,7 @@ extension MarketplaceDiscovery {
         public let fulfillmentOptionVersion: String?
         /// The operating systems supported by this EKS add-on.
         public let operatingSystems: [EksAddOnOperatingSystem]?
-        /// Release notes describing changes in this version of the fulfillment option.
+        /// Release notes that describe the changes in this version of the fulfillment option.
         public let releaseNotes: String?
         /// Instructions on how to deploy and use this EKS add-on.
         public let usageInstructions: String?
@@ -1086,6 +1345,24 @@ extension MarketplaceDiscovery {
         }
     }
 
+    public struct EngagementDates: AWSDecodableShape {
+        /// The implementation completion date. The service omits this field for an engagement in progress.
+        public let completionDate: Date?
+        /// The implementation start date.
+        public let startDate: Date
+
+        @inlinable
+        public init(completionDate: Date? = nil, startDate: Date) {
+            self.completionDate = completionDate
+            self.startDate = startDate
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case completionDate = "completionDate"
+            case startDate = "startDate"
+        }
+    }
+
     public struct FixedPercentage: AWSDecodableShape {
         /// The percentage value applied at each renewal cycle.
         public let percentageValue: String
@@ -1105,7 +1382,7 @@ extension MarketplaceDiscovery {
         public let currencyCode: String
         /// The duration of the fixed pricing term, in ISO 8601 format.
         public let duration: String?
-        /// The entitlements granted to the buyer as part of this term.
+        /// The entitlements that you receive as part of this term.
         public let grants: [GrantItem]
         /// The unique identifier of the term.
         public let id: String
@@ -1137,7 +1414,7 @@ extension MarketplaceDiscovery {
     public struct FreeTrialPricingTerm: AWSDecodableShape {
         /// The duration of the free trial period.
         public let duration: String?
-        /// The entitlements granted to the buyer during the free trial.
+        /// The entitlements that you receive during the free trial.
         public let grants: [GrantItem]
         /// The unique identifier of the term.
         public let id: String
@@ -1181,7 +1458,7 @@ extension MarketplaceDiscovery {
     public struct GetListingInput: AWSEncodableShape {
         /// The unique identifier of the listing to retrieve.
         public let listingId: String
-        /// A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
         public let locale: String?
 
         @inlinable
@@ -1212,9 +1489,9 @@ extension MarketplaceDiscovery {
         public let badges: [ListingBadge]
         /// The name of the catalog that the listing belongs to.
         public let catalog: String
-        /// The categories used to classify this listing into logical groups.
+        /// The categories that classify this listing into logical groups.
         public let categories: [Category]
-        /// A summary of fulfillment options available for deploying or accessing the listing, such as AMI, SaaS, or Container.
+        /// A summary of fulfillment options available for deploying or accessing the listing, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or Container.
         public let fulfillmentOptionSummaries: [FulfillmentOptionSummary]
         /// A list of key features that the listing offers to customers.
         public let highlights: [String]
@@ -1224,13 +1501,13 @@ extension MarketplaceDiscovery {
         public let listingId: String
         /// The human-readable display name of the listing.
         public let listingName: String
-        /// The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See Locale for details.
+        /// The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See Locale for details.
         public let locale: String?
         /// The URL of the logo thumbnail image for the listing.
         public let logoThumbnailUrl: String
         /// A detailed description of what the listing offers, in paragraph format.
         public let longDescription: String
-        /// The pricing models for offers associated with this listing, such as usage-based, contract, BYOL, or free.
+        /// The pricing models for offers associated with this listing, such as usage-based, contract, Bring Your Own License (BYOL), or free.
         public let pricingModels: [PricingModel]
         /// The pricing units that define the billing dimensions for offers associated with this listing, such as users, hosts, or data.
         public let pricingUnits: [PricingUnit]
@@ -1238,19 +1515,21 @@ extension MarketplaceDiscovery {
         public let promotionalMedia: [PromotionalMedia]
         /// The entity who created and published the listing.
         public let publisher: SellerInformation
+        /// Indicators describing purchase characteristics of this listing, such as whether you can subscribe to it or use it without a subscription. The list is empty when no special purchase conditions apply.
+        public let purchaseIndicators: [PurchaseIndicator]
         /// Resources that provide further information about using the product or requesting support, such as documentation links, support contacts, and usage instructions.
         public let resources: [Resource]
         /// A summary of customer reviews available for the listing, including average rating and total review count by source.
         public let reviewSummary: ReviewSummary?
-        /// Engagement options available to potential buyers, such as requesting a private offer or requesting a demo.
+        /// The engagement options available to you, such as buying now, requesting a private offer, or requesting a demo.
         public let sellerEngagements: [SellerEngagement]
         /// A 1–3 sentence summary describing the key aspects of the listing.
         public let shortDescription: String
-        /// Use cases associated with the listing, describing scenarios where the product can be applied.
+        /// Use cases associated with the listing, describing scenarios where you can apply the product.
         public let useCases: [UseCaseEntry]
 
         @inlinable
-        public init(associatedEntities: [ListingAssociatedEntity], badges: [ListingBadge], catalog: String, categories: [Category], fulfillmentOptionSummaries: [FulfillmentOptionSummary], highlights: [String], integrationGuide: String? = nil, listingId: String, listingName: String, locale: String? = nil, logoThumbnailUrl: String, longDescription: String, pricingModels: [PricingModel], pricingUnits: [PricingUnit], promotionalMedia: [PromotionalMedia], publisher: SellerInformation, resources: [Resource], reviewSummary: ReviewSummary? = nil, sellerEngagements: [SellerEngagement], shortDescription: String, useCases: [UseCaseEntry]) {
+        public init(associatedEntities: [ListingAssociatedEntity], badges: [ListingBadge], catalog: String, categories: [Category], fulfillmentOptionSummaries: [FulfillmentOptionSummary], highlights: [String], integrationGuide: String? = nil, listingId: String, listingName: String, locale: String? = nil, logoThumbnailUrl: String, longDescription: String, pricingModels: [PricingModel], pricingUnits: [PricingUnit], promotionalMedia: [PromotionalMedia], publisher: SellerInformation, purchaseIndicators: [PurchaseIndicator], resources: [Resource], reviewSummary: ReviewSummary? = nil, sellerEngagements: [SellerEngagement], shortDescription: String, useCases: [UseCaseEntry]) {
             self.associatedEntities = associatedEntities
             self.badges = badges
             self.catalog = catalog
@@ -1267,6 +1546,7 @@ extension MarketplaceDiscovery {
             self.pricingUnits = pricingUnits
             self.promotionalMedia = promotionalMedia
             self.publisher = publisher
+            self.purchaseIndicators = purchaseIndicators
             self.resources = resources
             self.reviewSummary = reviewSummary
             self.sellerEngagements = sellerEngagements
@@ -1291,6 +1571,7 @@ extension MarketplaceDiscovery {
             case pricingUnits = "pricingUnits"
             case promotionalMedia = "promotionalMedia"
             case publisher = "publisher"
+            case purchaseIndicators = "purchaseIndicators"
             case resources = "resources"
             case reviewSummary = "reviewSummary"
             case sellerEngagements = "sellerEngagements"
@@ -1300,7 +1581,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct GetOfferInput: AWSEncodableShape {
-        /// A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
         public let locale: String?
         /// The unique identifier of the offer to retrieve.
         public let offerId: String
@@ -1327,27 +1608,27 @@ extension MarketplaceDiscovery {
     }
 
     public struct GetOfferOutput: AWSDecodableShape {
-        /// An encoded string to be passed by the acceptor of the terms when creating an agreement.
+        /// An encoded string that you pass when you accept the terms and create an agreement.
         public let agreementProposalId: String
         /// The products and offer sets associated with this offer.
         public let associatedEntities: [OfferAssociatedEntity]
-        /// The date and time when the offer became available to the buyer.
+        /// The date and time when the offer became available to you.
         public let availableFromTime: Date?
-        /// Badges indicating special attributes of the offer, such as private pricing, future dated, or replacement offer.
+        /// Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.
         public let badges: [PurchaseOptionBadge]
         /// The name of the catalog that the offer belongs to.
         public let catalog: String
-        /// The date and time until when the offer can be procured. This value is null for offers that never expire.
+        /// The date and time until which you can procure the offer. This value is null for offers that never expire.
         public let expirationTime: Date?
-        /// The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See Locale for details.
+        /// The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See Locale for details.
         public let locale: String?
         /// The unique identifier of the offer.
         public let offerId: String
-        /// The display name of the offer. This is free-form text provided by the seller.
+        /// The display name of the offer. The seller provides this free-form text.
         public let offerName: String?
-        /// The pricing model that determines how buyers are charged, such as usage-based, contract, BYOL, or free.
+        /// The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.
         public let pricingModel: PricingModel
-        /// The identifier of the existing agreement that this offer would replace. Enables agreement-based offer functionality.
+        /// The identifier of the existing agreement that this offer would replace.
         public let replacementAgreementId: String?
         /// The entity responsible for selling the product under this offer.
         public let sellerOfRecord: SellerInformation
@@ -1385,7 +1666,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct GetOfferSetInput: AWSEncodableShape {
-        /// A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
         public let locale: String?
         /// The unique identifier of the offer set to retrieve.
         public let offerSetId: String
@@ -1414,17 +1695,17 @@ extension MarketplaceDiscovery {
     public struct GetOfferSetOutput: AWSDecodableShape {
         /// The products and offers included in this offer set.
         public let associatedEntities: [OfferSetAssociatedEntity]
-        /// The date and time when the offer set became available to the buyer.
+        /// The date and time when the offer set became available to you.
         public let availableFromTime: Date?
-        /// Badges indicating special attributes of the offer set, such as private pricing or future dated.
+        /// Badges indicating special attributes of the offer set, such as private pricing or future-dated.
         public let badges: [PurchaseOptionBadge]
-        /// Detailed information about the offer set that helps buyers understand its purpose and contents.
+        /// Detailed information about the offer set that helps you understand its purpose and contents.
         public let buyerNotes: String?
         /// The name of the catalog that the offer set belongs to.
         public let catalog: String
         /// The date and time when the offer set expires and is no longer available for procurement.
         public let expirationTime: Date?
-        /// The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See Locale for details.
+        /// The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See Locale for details.
         public let locale: String?
         /// The unique identifier of the offer set.
         public let offerSetId: String
@@ -1462,11 +1743,11 @@ extension MarketplaceDiscovery {
     }
 
     public struct GetOfferTermsInput: AWSEncodableShape {
-        /// A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
         public let locale: String?
-        /// The maximum number of results that are returned per call. You can use nextToken to get more results.
+        /// The maximum number of terms to return in each call. If you omit this field, the default is 10. Use nextToken to retrieve the next page.
         public let maxResults: Int?
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
         /// The unique identifier of the offer whose terms to retrieve.
         public let offerId: String
@@ -1499,9 +1780,9 @@ extension MarketplaceDiscovery {
     }
 
     public struct GetOfferTermsOutput: AWSDecodableShape {
-        /// The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See Locale for details.
+        /// The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See Locale for details.
         public let locale: String?
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
         /// The terms attached to the offer. Each element contains exactly one term type.
         public let offerTerms: [OfferTerm]
@@ -1521,7 +1802,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct GetProductInput: AWSEncodableShape {
-        /// A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
         public let locale: String?
         /// The unique identifier of the product to retrieve.
         public let productId: String
@@ -1550,17 +1831,17 @@ extension MarketplaceDiscovery {
     public struct GetProductOutput: AWSDecodableShape {
         /// The name of the catalog that the product belongs to.
         public let catalog: String
-        /// The categories used to classify this product into logical groups.
+        /// The categories that classify this product into logical groups.
         public let categories: [Category]
-        /// Indicates whether the product is deployed on AWS infrastructure.
+        /// Specifies whether the product is deployed on AWS infrastructure.
         public let deployedOnAws: DeployedOnAwsStatus
-        /// A summary of fulfillment options available for deploying or accessing the product, such as AMI, SaaS, or Container.
+        /// A summary of fulfillment options available for deploying or accessing the product, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or Container.
         public let fulfillmentOptionSummaries: [FulfillmentOptionSummary]
         /// A list of key features that the product offers to customers.
         public let highlights: [String]
         /// The default listing identifier associated with the product.
         public let listingId: String
-        /// The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See Locale for details.
+        /// The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See Locale for details.
         public let locale: String?
         /// The URL of the logo thumbnail image for the product.
         public let logoThumbnailUrl: String
@@ -1574,15 +1855,17 @@ extension MarketplaceDiscovery {
         public let productName: String
         /// Embedded promotional media provided by the creator of the product, such as images and videos.
         public let promotionalMedia: [PromotionalMedia]
+        /// Indicators describing purchase characteristics of this product, such as whether you can subscribe to it or use it without a subscription. The list is empty when no special purchase conditions apply.
+        public let purchaseIndicators: [PurchaseIndicator]
         /// Resources that provide further information about using the product or requesting support, such as documentation links, support contacts, and usage instructions.
         public let resources: [Resource]
-        /// Engagement options available to potential buyers, such as requesting a private offer or requesting a demo.
+        /// The engagement options available to you, such as buying now, requesting a private offer, or requesting a demo.
         public let sellerEngagements: [SellerEngagement]
         /// A 1–3 sentence summary describing the key aspects of the product.
         public let shortDescription: String
 
         @inlinable
-        public init(catalog: String, categories: [Category], deployedOnAws: DeployedOnAwsStatus, fulfillmentOptionSummaries: [FulfillmentOptionSummary], highlights: [String], listingId: String, locale: String? = nil, logoThumbnailUrl: String, longDescription: String, manufacturer: SellerInformation, productId: String, productName: String, promotionalMedia: [PromotionalMedia], resources: [Resource], sellerEngagements: [SellerEngagement], shortDescription: String) {
+        public init(catalog: String, categories: [Category], deployedOnAws: DeployedOnAwsStatus, fulfillmentOptionSummaries: [FulfillmentOptionSummary], highlights: [String], listingId: String, locale: String? = nil, logoThumbnailUrl: String, longDescription: String, manufacturer: SellerInformation, productId: String, productName: String, promotionalMedia: [PromotionalMedia], purchaseIndicators: [PurchaseIndicator], resources: [Resource], sellerEngagements: [SellerEngagement], shortDescription: String) {
             self.catalog = catalog
             self.categories = categories
             self.deployedOnAws = deployedOnAws
@@ -1596,6 +1879,7 @@ extension MarketplaceDiscovery {
             self.productId = productId
             self.productName = productName
             self.promotionalMedia = promotionalMedia
+            self.purchaseIndicators = purchaseIndicators
             self.resources = resources
             self.sellerEngagements = sellerEngagements
             self.shortDescription = shortDescription
@@ -1615,6 +1899,7 @@ extension MarketplaceDiscovery {
             case productId = "productId"
             case productName = "productName"
             case promotionalMedia = "promotionalMedia"
+            case purchaseIndicators = "purchaseIndicators"
             case resources = "resources"
             case sellerEngagements = "sellerEngagements"
             case shortDescription = "shortDescription"
@@ -1626,11 +1911,11 @@ extension MarketplaceDiscovery {
         public let description: String?
         /// The machine-readable key identifying the entitlement dimension.
         public let dimensionKey: String
-        /// Labels used to categorize this entitlement, such as by region.
+        /// Labels that categorize this entitlement, such as by region.
         public let dimensionLabels: [DimensionLabel]?
         /// The human-readable name of the entitlement dimension.
         public let displayName: String
-        /// The maximum quantity of the entitlement that can be granted.
+        /// The maximum quantity of the entitlement that you can receive.
         public let maxQuantity: Int?
         /// The unit of measurement for the entitlement.
         public let unit: String
@@ -1670,7 +1955,7 @@ extension MarketplaceDiscovery {
         public let fulfillmentOptionVersion: String?
         /// The operating systems supported by this Helm chart.
         public let operatingSystems: [HelmOperatingSystem]?
-        /// Release notes describing changes in this version of the fulfillment option.
+        /// Release notes that describe the changes in this version of the fulfillment option.
         public let releaseNotes: String?
         /// Instructions on how to deploy and use this Helm chart.
         public let usageInstructions: String?
@@ -1720,7 +2005,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct LegalTerm: AWSDecodableShape {
-        /// The legal documents proposed to the buyer as part of this term.
+        /// The legal documents proposed to you as part of this term.
         public let documents: [DocumentItem]
         /// The unique identifier of the term.
         public let id: String
@@ -1742,11 +2027,11 @@ extension MarketplaceDiscovery {
     }
 
     public struct ListFulfillmentOptionsInput: AWSEncodableShape {
-        /// A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
         public let locale: String?
-        /// The maximum number of results that are returned per call. You can use nextToken to get more results.
+        /// The maximum number of fulfillment options to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
         public let maxResults: Int?
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
         /// The unique identifier of the product for which to list fulfillment options.
         public let productId: String
@@ -1779,10 +2064,10 @@ extension MarketplaceDiscovery {
     }
 
     public struct ListFulfillmentOptionsOutput: AWSDecodableShape {
-        /// The fulfillment options available for the product. Each option describes how the buyer can deploy or access the product.
+        /// The fulfillment options available for the product. Each option describes how you can deploy or access the product.
         public let fulfillmentOptions: [FulfillmentOption]
         public let locale: String?
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
 
         @inlinable
@@ -1799,14 +2084,81 @@ extension MarketplaceDiscovery {
         }
     }
 
-    public struct ListPurchaseOptionsInput: AWSEncodableShape {
-        /// Filters to narrow the results. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.
-        public let filters: [PurchaseOptionFilter]?
-        /// A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+    public struct ListListingAttributesInput: AWSEncodableShape {
+        /// The attribute types to retrieve. Specify one or more of the following values:  CASE_STUDY  Case studies associated with the listing.  SPECIALIZATION_DETAIL  Specializations earned for the listing.  TRUST_CENTER_CERTIFICATION  Trust center certifications associated with the listing.  TRUST_CENTER_CONTROL  Trust center controls associated with the listing.  TRUST_CENTER_DOCUMENT  Trust center documents associated with the listing.  TRUST_CENTER_FAQ  The trust center FAQ associated with the listing.  TRUST_CENTER_SOURCE  Trust center sources associated with the listing.  TRUST_CENTER_UPDATE  Trust center updates associated with the listing.
+        public let attributeTypes: [ListingAttributeType]
+        /// The unique identifier of the listing whose attributes are requested.
+        public let listingId: String
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
         public let locale: String?
-        /// The maximum number of results that are returned per call. You can use nextToken to get more results.
+        /// The maximum number of attributes to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
         public let maxResults: Int?
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
+        public let nextToken: String?
+
+        @inlinable
+        public init(attributeTypes: [ListingAttributeType], listingId: String, locale: String? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.attributeTypes = attributeTypes
+            self.listingId = listingId
+            self.locale = locale
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attributeTypes, name: "attributeTypes", parent: name, max: 10)
+            try self.validate(self.attributeTypes, name: "attributeTypes", parent: name, min: 1)
+            try self.validate(self.listingId, name: "listingId", parent: name, max: 255)
+            try self.validate(self.listingId, name: "listingId", parent: name, min: 1)
+            try self.validate(self.listingId, name: "listingId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.locale, name: "locale", parent: name, max: 256)
+            try self.validate(self.locale, name: "locale", parent: name, min: 1)
+            try self.validate(self.locale, name: "locale", parent: name, pattern: "^[^;,]+(\\s*,\\s*[^;,]+){0,1}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[a-zA-Z0-9+/=]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributeTypes = "attributeTypes"
+            case listingId = "listingId"
+            case locale = "locale"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListListingAttributesOutput: AWSDecodableShape {
+        /// The requested attributes. Each entry contains one attribute type.
+        public let listingAttributes: [ListingAttributeResults]
+        /// The locale of the returned content. See Locale for details.
+        public let locale: String?
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
+        public let nextToken: String?
+
+        @inlinable
+        public init(listingAttributes: [ListingAttributeResults], locale: String? = nil, nextToken: String? = nil) {
+            self.listingAttributes = listingAttributes
+            self.locale = locale
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case listingAttributes = "listingAttributes"
+            case locale = "locale"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListPurchaseOptionsInput: AWSEncodableShape {
+        /// Filters to narrow the results. A result must match every filter. Within one filter, a result matches if it has any of the values.
+        public let filters: [PurchaseOptionFilter]?
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+        public let locale: String?
+        /// The maximum number of purchase options to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
+        public let maxResults: Int?
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
 
         @inlinable
@@ -1841,9 +2193,9 @@ extension MarketplaceDiscovery {
     }
 
     public struct ListPurchaseOptionsOutput: AWSDecodableShape {
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
-        /// The purchase options available to the buyer. Each option is either an offer for a single product or an offer set spanning multiple products.
+        /// The purchase options available to you. Each option is either an offer for a single product or an offer set spanning multiple products.
         public let purchaseOptions: [PurchaseOptionSummary]?
 
         @inlinable
@@ -1877,7 +2229,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct ListingBadge: AWSDecodableShape {
-        /// The machine-readable type of the badge.
+        /// The machine-readable type of the badge. See ListingBadgeType for the values.
         public let badgeType: ListingBadgeType
         /// The human-readable name of the badge.
         public let displayName: String
@@ -1925,9 +2277,11 @@ extension MarketplaceDiscovery {
         public let associatedEntities: [ListingSummaryAssociatedEntity]
         /// Badges indicating special attributes of the listing.
         public let badges: [ListingBadge]
+        /// A summary of the case studies associated with the listing. Retrieve the case studies with ListListingAttributes.
+        public let caseStudiesSummary: CaseStudiesSummary?
         /// The name of the catalog that the listing belongs to.
         public let catalog: String
-        /// The categories used to classify this listing into logical groups.
+        /// The categories that classify this listing into logical groups.
         public let categories: [Category]
         /// A summary of fulfillment options available for the listing.
         public let fulfillmentOptionSummaries: [FulfillmentOptionSummary]
@@ -1945,13 +2299,20 @@ extension MarketplaceDiscovery {
         public let publisher: SellerInformation
         /// A summary of customer reviews for the listing.
         public let reviewSummary: ReviewSummary
+        /// The seller engagement options available for this listing, such as buying now, requesting a private offer, or requesting a demo.
+        public let sellerEngagements: [SellerEngagement]?
         /// A 1–3 sentence summary describing the key aspects of the listing.
         public let shortDescription: String
+        /// A summary of trust center sources and certifications associated with the listing.
+        public let trustCenterSummary: TrustCenterSummary?
+        /// A summary of the use cases the listing is written for: the name and identifier of each, without descriptions. The summary is empty when the listing has none.
+        public let useCaseSummary: UseCaseSummary?
 
         @inlinable
-        public init(associatedEntities: [ListingSummaryAssociatedEntity], badges: [ListingBadge], catalog: String, categories: [Category], fulfillmentOptionSummaries: [FulfillmentOptionSummary], listingId: String, listingName: String, logoThumbnailUrl: String, pricingModels: [PricingModel], pricingUnits: [PricingUnit], publisher: SellerInformation, reviewSummary: ReviewSummary, shortDescription: String) {
+        public init(associatedEntities: [ListingSummaryAssociatedEntity], badges: [ListingBadge], caseStudiesSummary: CaseStudiesSummary? = nil, catalog: String, categories: [Category], fulfillmentOptionSummaries: [FulfillmentOptionSummary], listingId: String, listingName: String, logoThumbnailUrl: String, pricingModels: [PricingModel], pricingUnits: [PricingUnit], publisher: SellerInformation, reviewSummary: ReviewSummary, sellerEngagements: [SellerEngagement]? = nil, shortDescription: String, trustCenterSummary: TrustCenterSummary? = nil, useCaseSummary: UseCaseSummary? = nil) {
             self.associatedEntities = associatedEntities
             self.badges = badges
+            self.caseStudiesSummary = caseStudiesSummary
             self.catalog = catalog
             self.categories = categories
             self.fulfillmentOptionSummaries = fulfillmentOptionSummaries
@@ -1962,12 +2323,16 @@ extension MarketplaceDiscovery {
             self.pricingUnits = pricingUnits
             self.publisher = publisher
             self.reviewSummary = reviewSummary
+            self.sellerEngagements = sellerEngagements
             self.shortDescription = shortDescription
+            self.trustCenterSummary = trustCenterSummary
+            self.useCaseSummary = useCaseSummary
         }
 
         private enum CodingKeys: String, CodingKey {
             case associatedEntities = "associatedEntities"
             case badges = "badges"
+            case caseStudiesSummary = "caseStudiesSummary"
             case catalog = "catalog"
             case categories = "categories"
             case fulfillmentOptionSummaries = "fulfillmentOptionSummaries"
@@ -1978,7 +2343,10 @@ extension MarketplaceDiscovery {
             case pricingUnits = "pricingUnits"
             case publisher = "publisher"
             case reviewSummary = "reviewSummary"
+            case sellerEngagements = "sellerEngagements"
             case shortDescription = "shortDescription"
+            case trustCenterSummary = "trustCenterSummary"
+            case useCaseSummary = "useCaseSummary"
         }
     }
 
@@ -2181,7 +2549,7 @@ extension MarketplaceDiscovery {
     public struct PricingModel: AWSDecodableShape {
         /// The human-readable name of the pricing model.
         public let displayName: String
-        /// The machine-readable type of the pricing model.
+        /// The machine-readable type of the pricing model. See PricingModelType for the values.
         public let pricingModelType: PricingModelType
 
         @inlinable
@@ -2310,6 +2678,20 @@ extension MarketplaceDiscovery {
         }
     }
 
+    public struct PurchaseIndicator: AWSDecodableShape {
+        /// The type of purchase indicator.
+        public let indicatorType: PurchaseIndicatorType
+
+        @inlinable
+        public init(indicatorType: PurchaseIndicatorType) {
+            self.indicatorType = indicatorType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case indicatorType = "indicatorType"
+        }
+    }
+
     public struct PurchaseOptionAssociatedEntity: AWSDecodableShape {
         /// Information about the offer associated with the purchase option.
         public let offer: OfferInformation
@@ -2333,7 +2715,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct PurchaseOptionBadge: AWSDecodableShape {
-        /// The machine-readable type of the badge.
+        /// The machine-readable type of the badge. See PurchaseOptionBadgeType for the values.
         public let badgeType: PurchaseOptionBadgeType
         /// The human-readable name of the badge.
         public let displayName: String
@@ -2351,9 +2733,9 @@ extension MarketplaceDiscovery {
     }
 
     public struct PurchaseOptionFilter: AWSEncodableShape {
-        /// The type of filter to apply, such as PRODUCT_ID, VISIBILITY_SCOPE, or PURCHASE_OPTION_TYPE.
+        /// The type of filter to apply. This field has one of the following values:  AVAILABILITY_STATUS  Filters by whether the purchase option is available or expired.  PRODUCT_ID  Filters by product.  PURCHASE_OPTION_TYPE  Filters by offer or offer set.  SELLER_OF_RECORD_PROFILE_ID  Filters by seller.  VISIBILITY_SCOPE  Filters by visibility.   See filterValues for the values that each type accepts.
         public let filterType: PurchaseOptionFilterType
-        /// The values to filter by. Supported values depend on filterType:    PRODUCT_ID – One or more product identifiers to filter by.    SELLER_OF_RECORD_PROFILE_ID – One or more seller profile identifiers to filter by.    PURCHASE_OPTION_TYPE – One or more purchase option types to filter by: OFFER or OFFERSET.    VISIBILITY_SCOPE – The visibility scope to filter by: PRIVATE.    AVAILABILITY_STATUS – One or more availability statuses to filter by: AVAILABLE or EXPIRED.   To retrieve private offers and offer sets visible to you, use VISIBILITY_SCOPE with PRIVATE. OR logic combines multiple values within the same filter.
+        /// The values to filter by. Supported values depend on filterType:  AVAILABILITY_STATUS  One or more availability statuses to filter by: AVAILABLE or EXPIRED.  PRODUCT_ID  One or more product identifiers to filter by.  PURCHASE_OPTION_TYPE  One or more purchase option types to filter by: OFFER or OFFERSET.  SELLER_OF_RECORD_PROFILE_ID  One or more seller profile identifiers to filter by.  VISIBILITY_SCOPE  The visibility scope to filter by: PRIVATE.   To retrieve private offers and offer sets visible to you, use VISIBILITY_SCOPE with PRIVATE. Within one filter, a result matches if it has any of the values.
         public let filterValues: [String]
 
         @inlinable
@@ -2381,9 +2763,9 @@ extension MarketplaceDiscovery {
     public struct PurchaseOptionSummary: AWSDecodableShape {
         /// The products, offers, and offer sets associated with this purchase option.
         public let associatedEntities: [PurchaseOptionAssociatedEntity]
-        /// The date and time when the purchase option became available to the buyer.
+        /// The date and time when the purchase option became available to you.
         public let availableFromTime: Date?
-        /// Badges indicating special attributes of the purchase option, such as private pricing or future dated.
+        /// Badges indicating special attributes of the purchase option, such as private pricing or future-dated.
         public let badges: [PurchaseOptionBadge]?
         /// The name of the catalog that the purchase option belongs to.
         public let catalog: String
@@ -2393,7 +2775,7 @@ extension MarketplaceDiscovery {
         public let purchaseOptionId: String
         /// The display name of the purchase option.
         public let purchaseOptionName: String?
-        /// The type of purchase option. Values are OFFER for a single-product offer or OFFERSET for a bundled offer set.
+        /// The type of purchase option. This field has one of the following values:  OFFER  An offer for a single product.  OFFERSET  An offer set that bundles offers for several products.
         public let purchaseOptionType: PurchaseOptionType
         /// The entity responsible for selling the product under this purchase option.
         public let sellerOfRecord: SellerInformation
@@ -2429,22 +2811,25 @@ extension MarketplaceDiscovery {
         public let description: String?
         /// The machine-readable key identifying the dimension being priced.
         public let dimensionKey: String
-        /// Labels used to categorize this dimension, such as by region.
+        /// Labels that categorize this dimension, such as by region.
         public let dimensionLabels: [DimensionLabel]?
         /// The human-readable name of the dimension.
         public let displayName: String
         /// The price per unit for the dimension.
         public let price: String
+        /// The price overrides for the dimension in individual AWS Regions. When a Regional price is present for an AWS Region, it replaces the default price.
+        public let regionalPrices: [RegionalPrice]
         /// The unit of measurement for the dimension.
         public let unit: String
 
         @inlinable
-        public init(description: String? = nil, dimensionKey: String, dimensionLabels: [DimensionLabel]? = nil, displayName: String, price: String, unit: String) {
+        public init(description: String? = nil, dimensionKey: String, dimensionLabels: [DimensionLabel]? = nil, displayName: String, price: String, regionalPrices: [RegionalPrice], unit: String) {
             self.description = description
             self.dimensionKey = dimensionKey
             self.dimensionLabels = dimensionLabels
             self.displayName = displayName
             self.price = price
+            self.regionalPrices = regionalPrices
             self.unit = unit
         }
 
@@ -2454,6 +2839,7 @@ extension MarketplaceDiscovery {
             case dimensionLabels = "dimensionLabels"
             case displayName = "displayName"
             case price = "price"
+            case regionalPrices = "regionalPrices"
             case unit = "unit"
         }
     }
@@ -2488,8 +2874,30 @@ extension MarketplaceDiscovery {
         }
     }
 
+    public struct RegionalPrice: AWSDecodableShape {
+        /// The human-readable display name of the Region.
+        public let displayName: String
+        /// The per-unit price for the dimension in this Region.
+        public let price: String
+        /// The AWS Region the override applies to.
+        public let region: String
+
+        @inlinable
+        public init(displayName: String, price: String, region: String) {
+            self.displayName = displayName
+            self.price = price
+            self.region = region
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case displayName = "displayName"
+            case price = "price"
+            case region = "region"
+        }
+    }
+
     public struct RenewalTerm: AWSDecodableShape {
-        /// The duration before the agreement end date by which the renewal price is finalized, represented in ISO 8601 format (for example, P30D). Only applicable with PercentageRange.
+        /// The duration before the agreement end date by which the renewal price is finalized, represented in ISO 8601 format (for example, P30D). This field applies only with PercentageRange.
         public let adjustmentDeadline: String?
         /// The unique identifier of the term.
         public let id: String
@@ -2527,11 +2935,11 @@ extension MarketplaceDiscovery {
     }
 
     public struct Resource: AWSDecodableShape {
-        /// The format of the resource content, such as a URL, email address, or text.
+        /// The format of the resource content, such as a URL, email address, or text. This field has one of the following values:  EMAIL  An email address.  LINK  A URL.  OTHER  Text in another format.  PHONE_NUMBER  A phone number.
         public let contentType: ResourceContentType
         /// An optional human-readable label for the resource.
         public let displayName: String?
-        /// The category of the resource, such as manufacturer support or usage instructions.
+        /// The category of the resource, such as manufacturer support or usage instructions. This field has one of the following values:  MANUFACTURER_INSTRUCTIONS  Usage instructions from the seller.  MANUFACTURER_SUPPORT  Support information from the seller.
         public let resourceType: ResourceType
         /// The resource content. Interpretation depends on the content type.
         public let value: String
@@ -2555,11 +2963,11 @@ extension MarketplaceDiscovery {
     public struct ReviewSourceSummary: AWSDecodableShape {
         /// The average rating across all reviews from this source.
         public let averageRating: String
-        /// The machine-readable identifier of the review source.
+        /// The machine-readable identifier of the review source. This field has one of the following values:  AWS_MARKETPLACE  The reviews come from AWS Marketplace.  G2  The reviews come from G2.  PEERSPOT  The reviews come from PeerSpot.
         public let sourceId: ReviewSourceId
-        /// The name of the review source, such as AWS Marketplace.
+        /// The name of the review source. This field has one of the following values:   AWS Marketplace   G2   PeerSpot
         public let sourceName: String
-        /// The URL where the reviews can be accessed at the source.
+        /// The URL where you can read the reviews at their source.
         public let sourceUrl: String?
         /// The total number of reviews available from this source.
         public let totalReviews: Int64
@@ -2583,7 +2991,7 @@ extension MarketplaceDiscovery {
     }
 
     public struct ReviewSummary: AWSDecodableShape {
-        /// Review summaries from different sources, such as AWS Marketplace.
+        /// Review summaries from different sources, such as AWS Marketplace, G2, and PeerSpot.
         public let reviewSourceSummaries: [ReviewSourceSummary]
 
         @inlinable
@@ -2596,9 +3004,41 @@ extension MarketplaceDiscovery {
         }
     }
 
+    public struct SaasCloudFormationDeploymentTemplate: AWSDecodableShape {
+        /// The default CloudFormation stack name used when deploying this template.
+        public let defaultStackName: String
+        /// A description of the deployment template.
+        public let description: String?
+        /// The AWS Identity and Access Management (IAM) policy that you need to deploy this template.
+        public let iamPolicy: String
+        /// The display name of the deployment template.
+        public let templateName: String
+        /// The URL of the CloudFormation deployment template.
+        public let templateUrl: String
+
+        @inlinable
+        public init(defaultStackName: String, description: String? = nil, iamPolicy: String, templateName: String, templateUrl: String) {
+            self.defaultStackName = defaultStackName
+            self.description = description
+            self.iamPolicy = iamPolicy
+            self.templateName = templateName
+            self.templateUrl = templateUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case defaultStackName = "defaultStackName"
+            case description = "description"
+            case iamPolicy = "iamPolicy"
+            case templateName = "templateName"
+            case templateUrl = "templateUrl"
+        }
+    }
+
     public struct SaasFulfillmentOption: AWSDecodableShape {
         /// The date and time when the SaaS product became available for fulfillment.
         public let availableFromTime: Date?
+        /// The AWS CloudFormation deployment templates available for this SaaS product. The list is empty when no deployment templates are available.
+        public let deploymentTemplates: [SaasDeploymentTemplate]
         /// A human-readable name for the fulfillment option type.
         public let fulfillmentOptionDisplayName: String
         /// The unique identifier of the fulfillment option.
@@ -2607,16 +3047,17 @@ extension MarketplaceDiscovery {
         public let fulfillmentOptionType: FulfillmentOptionType
         /// The URL of the seller's software registration landing page.
         public let fulfillmentUrl: String?
-        /// The URL that a buyer uses to launch the seller's SaaS product. This URL is distinct from fulfillmentUrl, which is the seller's software registration landing page.
+        /// The URL that you use to launch the seller's SaaS product. This URL is distinct from fulfillmentUrl, which is the seller's software registration landing page.
         public let launchUrl: String?
-        /// Specifies whether the SaaS product supports quick-launch deployment.
+        /// Specifies whether the SaaS product supports Quick Launch deployment. This field has one of the following values:  DISABLED  The product does not support Quick Launch.  ENABLED  The product supports Quick Launch.
         public let quickLaunch: SaasQuickLaunchStatus
-        /// Instructions on how to access and use this SaaS product.
+        /// Instructions on how you access and use this SaaS product.
         public let usageInstructions: String?
 
         @inlinable
-        public init(availableFromTime: Date? = nil, fulfillmentOptionDisplayName: String, fulfillmentOptionId: String, fulfillmentOptionType: FulfillmentOptionType, fulfillmentUrl: String? = nil, launchUrl: String? = nil, quickLaunch: SaasQuickLaunchStatus, usageInstructions: String? = nil) {
+        public init(availableFromTime: Date? = nil, deploymentTemplates: [SaasDeploymentTemplate], fulfillmentOptionDisplayName: String, fulfillmentOptionId: String, fulfillmentOptionType: FulfillmentOptionType, fulfillmentUrl: String? = nil, launchUrl: String? = nil, quickLaunch: SaasQuickLaunchStatus, usageInstructions: String? = nil) {
             self.availableFromTime = availableFromTime
+            self.deploymentTemplates = deploymentTemplates
             self.fulfillmentOptionDisplayName = fulfillmentOptionDisplayName
             self.fulfillmentOptionId = fulfillmentOptionId
             self.fulfillmentOptionType = fulfillmentOptionType
@@ -2628,6 +3069,7 @@ extension MarketplaceDiscovery {
 
         private enum CodingKeys: String, CodingKey {
             case availableFromTime = "availableFromTime"
+            case deploymentTemplates = "deploymentTemplates"
             case fulfillmentOptionDisplayName = "fulfillmentOptionDisplayName"
             case fulfillmentOptionId = "fulfillmentOptionId"
             case fulfillmentOptionType = "fulfillmentOptionType"
@@ -2647,9 +3089,9 @@ extension MarketplaceDiscovery {
         public let fulfillmentOptionType: FulfillmentOptionType
         /// The version identifier of the fulfillment option.
         public let fulfillmentOptionVersion: String?
-        /// Recommended instance types for training and inference with this algorithm.
+        /// The recommended instance types for training and inference with this algorithm.
         public let recommendation: SageMakerAlgorithmRecommendation?
-        /// Release notes describing changes in this version of the fulfillment option.
+        /// Release notes that describe the changes in this version of the fulfillment option.
         public let releaseNotes: String?
         /// Instructions on how to use this SageMaker algorithm.
         public let usageInstructions: String?
@@ -2677,9 +3119,9 @@ extension MarketplaceDiscovery {
     }
 
     public struct SageMakerAlgorithmRecommendation: AWSDecodableShape {
-        /// The recommended instance type for batch inference.
+        /// The instance type that the seller recommends for batch transform jobs with this algorithm.
         public let recommendedBatchTransformInstanceType: String
-        /// The recommended instance type for real-time inference.
+        /// The instance type that the seller recommends for real-time inference endpoints with this algorithm.
         public let recommendedRealtimeInferenceInstanceType: String?
         /// The recommended instance type for training.
         public let recommendedTrainingInstanceType: String
@@ -2707,11 +3149,11 @@ extension MarketplaceDiscovery {
         public let fulfillmentOptionType: FulfillmentOptionType
         /// The version identifier of the fulfillment option.
         public let fulfillmentOptionVersion: String?
-        /// Recommended instance types for inference with this model.
+        /// The recommended instance types for inference with this model.
         public let recommendation: SageMakerModelRecommendation?
-        /// Release notes describing changes in this version of the fulfillment option.
+        /// Release notes that describe the changes in this version of the fulfillment option.
         public let releaseNotes: String?
-        /// The MIME types that this model accepts as input.
+        /// The Multipurpose Internet Mail Extensions (MIME) types that this model accepts as input.
         public let supportedContentTypes: [String]?
         /// The MIME types that this model returns as output.
         public let supportedResponseMimeTypes: [String]?
@@ -2745,9 +3187,9 @@ extension MarketplaceDiscovery {
     }
 
     public struct SageMakerModelRecommendation: AWSDecodableShape {
-        /// The recommended instance type for batch inference.
+        /// The instance type that the seller recommends for batch transform jobs with this model package.
         public let recommendedBatchTransformInstanceType: String
-        /// The recommended instance type for real-time inference.
+        /// The instance type that the seller recommends for real-time inference endpoints with this model package.
         public let recommendedRealtimeInferenceInstanceType: String?
 
         @inlinable
@@ -2781,13 +3223,13 @@ extension MarketplaceDiscovery {
     }
 
     public struct SearchFacetsInput: AWSEncodableShape {
-        /// A list of specific facet types to retrieve. If empty or null, all available facets are returned.
+        /// The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.
         public let facetTypes: [SearchFacetType]?
-        /// Filters to apply before retrieving facets. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.
+        /// Filters to apply before retrieving facets. A result must match every filter. Within one filter, a result matches if it has any of the values.
         public let filters: [SearchFilter]?
-        /// A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
         public let locale: String?
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
         /// The search query text to filter listings before retrieving facets.
         public let searchText: String?
@@ -2830,7 +3272,7 @@ extension MarketplaceDiscovery {
     public struct SearchFacetsOutput: AWSDecodableShape {
         /// A map of facet types to their corresponding facet values. Each facet value includes a display name, internal value, and count of matching listings.
         public let listingFacets: [SearchFacetType: [ListingFacet]]
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
         /// The total number of listings matching the search criteria.
         public let totalResults: Int64
@@ -2850,9 +3292,9 @@ extension MarketplaceDiscovery {
     }
 
     public struct SearchFilter: AWSEncodableShape {
-        /// The type of filter to apply.
+        /// The type of filter to apply. See filterValues for the supported types and their values.
         public let filterType: SearchFilterType
-        /// The values to filter by. Term filters accept multiple values (OR logic). Range filters (MIN/MAX_AVERAGE_CUSTOMER_RATING) accept a single value between 0.0 and 5.0.
+        /// The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. The supported values for each filterType are as follows:  CATEGORY  One or more category identifiers. Matches listings in those categories.  CERTIFICATES  One or more certification identifiers, such as ISO_27001 or SOC2_TYPE_2. Matches listings that hold those certifications.  DEPLOYED_ON_AWS  The single value DEPLOYED_ON_AWS. Matches listings whose products are deployed on AWS infrastructure.  FULFILLMENT_OPTION_TYPE  One or more fulfillment option types, such as SAAS, AMAZON_MACHINE_IMAGE, or CONTAINER. Matches listings that you can deploy or access in those ways.  MAX_AVERAGE_CUSTOMER_RATING  A single rating between 0.0 and 5.0. Matches listings whose average customer rating is at or below that value.  MIN_AVERAGE_CUSTOMER_RATING  A single rating between 0.0 and 5.0. Matches listings whose average customer rating is at or above that value.  NUMBER_OF_PRODUCTS   SINGLE_PRODUCT or MULTI_PRODUCT. Matches single-product listings or multi-product solutions.  PRICING_MODEL  One or more of BYOL, CONTRACT, FREE, and USAGE. Matches listings with offers that use those pricing models.  PRICING_UNIT  One or more pricing units, such as USERS, HOSTS, or REQUESTS. Matches listings that bill by those units.  PRODUCT_ID  One or more product identifiers. Matches listings that contain those products.  PUBLISHER  One or more publisher identifiers. Matches listings from those sellers.  SELLER_ENGAGEMENT  One or more SellerEngagementType values, such as BUY_NOW or REQUEST_FOR_DEMO. Matches listings that offer those ways to engage with the seller.  SPECIALIZATION  One or more specialization identifiers. Matches listings that earned those specializations.  SPECIALIZATION_CATEGORY  One or more specialization category identifiers. Matches listings that earned a category under a specialization.  TRUST_CENTER  The single value HAS_TRUST_CENTER. Matches listings that have a trust center.   Use SearchFacets to retrieve the values available for CATEGORY, PUBLISHER, CERTIFICATES, SPECIALIZATION, and SPECIALIZATION_CATEGORY.
         public let filterValues: [String]
 
         @inlinable
@@ -2878,19 +3320,19 @@ extension MarketplaceDiscovery {
     }
 
     public struct SearchListingsInput: AWSEncodableShape {
-        /// Filters to narrow search results. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.
+        /// Filters to narrow search results. A result must match every filter. Within one filter, a result matches if it has any of the values.
         public let filters: [SearchFilter]?
-        /// A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+        /// The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
         public let locale: String?
-        /// The maximum number of results that are returned per call. You can use nextToken to get more results.
+        /// The maximum number of listings to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
         public let maxResults: Int?
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
         /// The search query text to find relevant listings.
         public let searchText: String?
-        /// The field to sort results by. Valid values are RELEVANCE and AVERAGE_CUSTOMER_RATING.
+        /// The field to sort results by. If you do not specify a value, the service sorts by RELEVANCE. This field has one of the following values:  AVERAGE_CUSTOMER_RATING  Sorts by average customer rating.  RELEVANCE  Sorts by relevance to the search query.
         public let sortBy: SearchListingsSortBy?
-        /// The sort direction. Valid values are DESCENDING and ASCENDING.
+        /// The sort direction. If you do not specify a value, the service sorts in DESCENDING order. This field has one of the following values:  ASCENDING  Sorts from lowest to highest.  DESCENDING  Sorts from highest to lowest.
         public let sortOrder: SearchListingsSortOrder?
 
         @inlinable
@@ -2936,7 +3378,7 @@ extension MarketplaceDiscovery {
     public struct SearchListingsOutput: AWSDecodableShape {
         /// The listing summaries matching the search criteria. Each summary includes the listing name, description, badges, categories, pricing models, reviews, and associated products.
         public let listingSummaries: [ListingSummary]
-        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        /// If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
         public let nextToken: String?
         /// The total number of listings matching the search criteria.
         public let totalResults: Int64
@@ -2976,7 +3418,7 @@ extension MarketplaceDiscovery {
     public struct SellerEngagement: AWSDecodableShape {
         /// The format of the engagement value, such as a URL.
         public let contentType: SellerEngagementContentType
-        /// The type of engagement, such as REQUEST_FOR_PRIVATE_OFFER or REQUEST_FOR_DEMO.
+        /// The type of engagement. This field has one of the following values:  BUY_NOW  The product is available for immediate purchase.  EXPRESS_PRIVATE_OFFER  You can request an express private offer and accept it immediately.  REQUEST_FOR_DEMO  You can request a demo from the seller.  REQUEST_FOR_PRIVATE_OFFER  You can request a private offer from the seller.  TRY_FOR_FREE  The product offers a free trial.
         public let engagementType: SellerEngagementType
         /// The engagement value, such as a URL to the engagement form.
         public let value: String
@@ -3013,6 +3455,76 @@ extension MarketplaceDiscovery {
         }
     }
 
+    public struct Specialization: AWSDecodableShape {
+        /// The identifiers of the case studies that this specialization cites. Retrieve the case studies with the CASE_STUDY attribute type.
+        public let caseStudyIds: [String]?
+        /// A description of the specialization displayed to you.
+        public let description: String?
+        /// The unique identifier of the specialization.
+        public let specializationId: String
+        /// The name of the specialization displayed to you.
+        public let specializationName: String
+        /// The types that categorize this specialization.
+        public let specializationTypes: [SpecializationTypeDetail]
+
+        @inlinable
+        public init(caseStudyIds: [String]? = nil, description: String? = nil, specializationId: String, specializationName: String, specializationTypes: [SpecializationTypeDetail]) {
+            self.caseStudyIds = caseStudyIds
+            self.description = description
+            self.specializationId = specializationId
+            self.specializationName = specializationName
+            self.specializationTypes = specializationTypes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseStudyIds = "caseStudyIds"
+            case description = "description"
+            case specializationId = "specializationId"
+            case specializationName = "specializationName"
+            case specializationTypes = "specializationTypes"
+        }
+    }
+
+    public struct SpecializationCategory: AWSDecodableShape {
+        /// The identifier of the parent specialization.
+        public let parentSpecializationId: String
+        /// The unique identifier of the category.
+        public let specializationCategoryId: String
+        /// The name of the category displayed to you.
+        public let specializationCategoryName: String
+
+        @inlinable
+        public init(parentSpecializationId: String, specializationCategoryId: String, specializationCategoryName: String) {
+            self.parentSpecializationId = parentSpecializationId
+            self.specializationCategoryId = specializationCategoryId
+            self.specializationCategoryName = specializationCategoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case parentSpecializationId = "parentSpecializationId"
+            case specializationCategoryId = "specializationCategoryId"
+            case specializationCategoryName = "specializationCategoryName"
+        }
+    }
+
+    public struct SpecializationTypeDetail: AWSDecodableShape {
+        /// The name of the specialization type displayed to you.
+        public let displayName: String
+        /// The specialization type.
+        public let specializationType: SpecializationType
+
+        @inlinable
+        public init(displayName: String, specializationType: SpecializationType) {
+            self.displayName = displayName
+            self.specializationType = specializationType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case displayName = "displayName"
+            case specializationType = "specializationType"
+        }
+    }
+
     public struct SupportTerm: AWSDecodableShape {
         /// The unique identifier of the term.
         public let id: String
@@ -3032,6 +3544,220 @@ extension MarketplaceDiscovery {
             case id = "id"
             case refundPolicy = "refundPolicy"
             case type = "type"
+        }
+    }
+
+    public struct TrustCenterCertificationAttribute: AWSDecodableShape {
+        /// The certification type. The set of values is open and can include provider-defined certifications.
+        public let certificationType: String
+        /// The authoritative certification name displayed to you.
+        public let displayName: String
+        /// The URL of the certification logo.
+        public let logoUrl: String
+
+        @inlinable
+        public init(certificationType: String, displayName: String, logoUrl: String) {
+            self.certificationType = certificationType
+            self.displayName = displayName
+            self.logoUrl = logoUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificationType = "certificationType"
+            case displayName = "displayName"
+            case logoUrl = "logoUrl"
+        }
+    }
+
+    public struct TrustCenterCertificationSummary: AWSDecodableShape {
+        /// The certification type. The set of values is open and can include provider-defined certifications.
+        public let certificationType: String
+        /// The certification name displayed to you.
+        public let displayName: String
+        /// The URL of the certification logo.
+        public let logoUrl: String
+
+        @inlinable
+        public init(certificationType: String, displayName: String, logoUrl: String) {
+            self.certificationType = certificationType
+            self.displayName = displayName
+            self.logoUrl = logoUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificationType = "certificationType"
+            case displayName = "displayName"
+            case logoUrl = "logoUrl"
+        }
+    }
+
+    public struct TrustCenterControl: AWSDecodableShape {
+        /// A description of the control.
+        public let description: String?
+        /// The trust center domains to which the control applies.
+        public let domains: [TrustCenterControlDomain]
+        /// The name of the control.
+        public let name: String
+
+        @inlinable
+        public init(description: String? = nil, domains: [TrustCenterControlDomain], name: String) {
+            self.description = description
+            self.domains = domains
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case domains = "domains"
+            case name = "name"
+        }
+    }
+
+    public struct TrustCenterDocumentAttribute: AWSDecodableShape {
+        /// How the document can be accessed.
+        public let accessType: TrustCenterDocumentAccessType
+        /// The format of the document resource value.
+        public let contentType: ResourceContentType
+        /// The document name displayed to you.
+        public let displayName: String?
+        /// The subject area of the document.
+        public let subjectArea: String?
+        /// The URL used to download, view, or request access to the document.
+        public let value: String
+
+        @inlinable
+        public init(accessType: TrustCenterDocumentAccessType, contentType: ResourceContentType, displayName: String? = nil, subjectArea: String? = nil, value: String) {
+            self.accessType = accessType
+            self.contentType = contentType
+            self.displayName = displayName
+            self.subjectArea = subjectArea
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessType = "accessType"
+            case contentType = "contentType"
+            case displayName = "displayName"
+            case subjectArea = "subjectArea"
+            case value = "value"
+        }
+    }
+
+    public struct TrustCenterFaqAttribute: AWSDecodableShape {
+        /// The answer.
+        public let answer: String
+        /// The question.
+        public let question: String
+        /// The subject area of the question.
+        public let subjectArea: String?
+
+        @inlinable
+        public init(answer: String, question: String, subjectArea: String? = nil) {
+            self.answer = answer
+            self.question = question
+            self.subjectArea = subjectArea
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case answer = "answer"
+            case question = "question"
+            case subjectArea = "subjectArea"
+        }
+    }
+
+    public struct TrustCenterSource: AWSDecodableShape {
+        /// The format of the trust center source value.
+        public let contentType: ResourceContentType
+        /// The trust center provider name displayed to you.
+        public let displayName: String?
+        /// The provider hosting the trust center.
+        public let provider: TrustCenterProvider
+        /// The URL of the trust center.
+        public let value: String
+
+        @inlinable
+        public init(contentType: ResourceContentType, displayName: String? = nil, provider: TrustCenterProvider, value: String) {
+            self.contentType = contentType
+            self.displayName = displayName
+            self.provider = provider
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contentType = "contentType"
+            case displayName = "displayName"
+            case provider = "provider"
+            case value = "value"
+        }
+    }
+
+    public struct TrustCenterSourceSummary: AWSDecodableShape {
+        /// The format of the trust center source value.
+        public let contentType: ResourceContentType
+        /// The trust center provider name displayed to you.
+        public let displayName: String?
+        /// The provider hosting the trust center.
+        public let provider: TrustCenterProvider
+        /// The URL of the trust center.
+        public let value: String
+
+        @inlinable
+        public init(contentType: ResourceContentType, displayName: String? = nil, provider: TrustCenterProvider, value: String) {
+            self.contentType = contentType
+            self.displayName = displayName
+            self.provider = provider
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contentType = "contentType"
+            case displayName = "displayName"
+            case provider = "provider"
+            case value = "value"
+        }
+    }
+
+    public struct TrustCenterSummary: AWSDecodableShape {
+        /// A subset of certifications associated with the listing, selected by importance.
+        public let certificationSummaries: [TrustCenterCertificationSummary]
+        /// Trust center source summaries associated with the listing.
+        public let sourceSummaries: [TrustCenterSourceSummary]
+        /// The total number of distinct certifications associated with the listing, including certifications omitted from certificationSummaries.
+        public let totalCertificationCount: Int64
+
+        @inlinable
+        public init(certificationSummaries: [TrustCenterCertificationSummary], sourceSummaries: [TrustCenterSourceSummary], totalCertificationCount: Int64) {
+            self.certificationSummaries = certificationSummaries
+            self.sourceSummaries = sourceSummaries
+            self.totalCertificationCount = totalCertificationCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificationSummaries = "certificationSummaries"
+            case sourceSummaries = "sourceSummaries"
+            case totalCertificationCount = "totalCertificationCount"
+        }
+    }
+
+    public struct TrustCenterUpdateAttribute: AWSDecodableShape {
+        /// The update description.
+        public let description: String
+        /// The time when the update was published.
+        public let publishedTime: Date
+        /// The update title.
+        public let title: String
+
+        @inlinable
+        public init(description: String, publishedTime: Date, title: String) {
+            self.description = description
+            self.publishedTime = publishedTime
+            self.title = title
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case publishedTime = "publishedTime"
+            case title = "title"
         }
     }
 
@@ -3111,6 +3837,52 @@ extension MarketplaceDiscovery {
         }
     }
 
+    public struct UseCaseInformation: AWSDecodableShape {
+        /// The human-readable name of the use case.
+        public let displayName: String
+        /// The machine-readable identifier of the use case.
+        public let value: String
+
+        @inlinable
+        public init(displayName: String, value: String) {
+            self.displayName = displayName
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case displayName = "displayName"
+            case value = "value"
+        }
+    }
+
+    public struct UseCaseSummary: AWSDecodableShape {
+        /// The use cases, in the order the seller defined them.
+        public let useCases: [UseCaseSummaryEntry]
+
+        @inlinable
+        public init(useCases: [UseCaseSummaryEntry]) {
+            self.useCases = useCases
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case useCases = "useCases"
+        }
+    }
+
+    public struct UseCaseSummaryEntry: AWSDecodableShape {
+        /// The name and identifier of the use case.
+        public let useCase: UseCaseInformation
+
+        @inlinable
+        public init(useCase: UseCaseInformation) {
+            self.useCase = useCase
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case useCase = "useCase"
+        }
+    }
+
     public struct ValidityTerm: AWSDecodableShape {
         /// The duration of the agreement, in ISO 8601 format.
         public let agreementDuration: String?
@@ -3167,6 +3939,20 @@ extension MarketplaceDiscovery {
         }
     }
 
+    public struct SaasDeploymentTemplate: AWSDecodableShape {
+        /// An AWS CloudFormation deployment template.
+        public let cloudFormationDeploymentTemplate: SaasCloudFormationDeploymentTemplate?
+
+        @inlinable
+        public init(cloudFormationDeploymentTemplate: SaasCloudFormationDeploymentTemplate? = nil) {
+            self.cloudFormationDeploymentTemplate = cloudFormationDeploymentTemplate
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cloudFormationDeploymentTemplate = "cloudFormationDeploymentTemplate"
+        }
+    }
+
     public struct TermTemplate: AWSDecodableShape {
         /// The installment schedule used to structure payments on the renewal offer.
         public let paymentScheduleTermTemplate: PaymentScheduleTermTemplate?
@@ -3212,15 +3998,15 @@ public struct MarketplaceDiscoveryErrorType: AWSErrorType {
     /// return error code string
     public var errorCode: String { self.error.rawValue }
 
-    /// You don't have sufficient access to perform this action.
+    /// You don't have sufficient access to perform this action. Verify that you have the required permissions.
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
     /// Unexpected error during processing of the request.
     public static var internalServerException: Self { .init(.internalServerException) }
-    /// The specified resource doesn't exist.
+    /// The specified resource doesn't exist. Verify that the identifier is correct.
     public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
-    /// The request was denied due to request throttling.
+    /// The request was denied due to request throttling. Reduce the frequency of your requests and retry.
     public static var throttlingException: Self { .init(.throttlingException) }
-    /// The input fails to satisfy the constraints specified by the service.
+    /// The input fails to satisfy the constraints specified by the service. Check the reason field for the constraint that failed.
     public static var validationException: Self { .init(.validationException) }
 }
 

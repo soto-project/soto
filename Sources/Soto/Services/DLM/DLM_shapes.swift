@@ -25,6 +25,12 @@ import Foundation
 extension DLM {
     // MARK: Enums
 
+    public enum CopyIntervalUnitValues: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case days = "DAYS"
+        case hours = "HOURS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DefaultPoliciesTypeValues: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case all = "ALL"
         case instance = "INSTANCE"
@@ -69,6 +75,11 @@ extension DLM {
         case cloud = "CLOUD"
         case localZone = "LOCAL_ZONE"
         case outpostLocal = "OUTPOST_LOCAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PolicyClassValues: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case multiAvailabilityZonePolicy = "MULTI_AVAILABILITY_ZONE_POLICY"
         public var description: String { return self.rawValue }
     }
 
@@ -185,17 +196,43 @@ extension DLM {
         }
     }
 
+    public struct CopyInterval: AWSEncodableShape & AWSDecodableShape {
+        /// The interval between copies, in the unit that you specify for IntervalUnit.
+        public let interval: Int?
+        /// The unit of time for the copy interval.    HOURS; The interval is specified in hours.    DAYS; The interval is specified in days.
+        public let intervalUnit: CopyIntervalUnitValues?
+
+        @inlinable
+        public init(interval: Int? = nil, intervalUnit: CopyIntervalUnitValues? = nil) {
+            self.interval = interval
+            self.intervalUnit = intervalUnit
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.interval, name: "interval", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case interval = "Interval"
+            case intervalUnit = "IntervalUnit"
+        }
+    }
+
     public struct CreateLifecyclePolicyRequest: AWSEncodableShape {
-        ///  [Default policies only] Indicates whether the policy should copy tags from the source resource
+        ///  [Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource
         /// 			to the snapshot or AMI. If you do not specify a value, the default is false. Default: false
         public let copyTags: Bool?
         ///  [Default policies only] Specifies how often the policy should run and create snapshots or AMIs.
         /// 			The creation frequency can range from 1 to 7 days. If you do not specify a value, the
         /// 			default is 1. Default: 1
         public let createInterval: Int?
+        ///  [MultiAvailabilityZone policies only] Specifies cross-Region copy settings for the policy. You can copy each
+        /// 			snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you
+        /// 			do not want to create cross-Region copies, omit this parameter.
+        public let crossRegionCopyConfiguration: CrossRegionCopyConfiguration?
         ///  [Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify
         /// 			up to 3 destination Regions. If you do not want to create cross-Region copies, omit this
-        /// 			parameter.
+        /// 			parameter.  [MultiAvailabilityZone policies only] Use CrossRegionCopyConfiguration instead.
         public let crossRegionCopyTargets: [CrossRegionCopyTarget]?
         ///  [Default policies only] Specify the type of default policy to create.   To create a default policy for EBS snapshots, that creates snapshots of all volumes in the
         /// 					Region that do not have recent backups, specify VOLUME.   To create a default policy for EBS-backed AMIs, that creates EBS-backed
@@ -205,7 +242,7 @@ extension DLM {
         /// A description of the lifecycle policy. The characters ^[0-9A-Za-z _-]+$ are
         /// 			supported.
         public let description: String?
-        ///  [Default policies only] Specifies exclusion parameters for volumes or instances for which you
+        ///  [Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you
         /// 			do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs
         /// 			for target resources that match any of the specified exclusion parameters.
         public let exclusions: Exclusions?
@@ -223,8 +260,18 @@ extension DLM {
         /// 					true.   If you enable extended deletion (ExtendDeletion=true),
         /// 			you override both default behaviors simultaneously. If you do not specify a value, the default is false. Default: false
         public let extendDeletion: Bool?
+        /// Specifies the class of the lifecycle policy. A policy's class defines its overall
+        /// 			behavior, including target selection, cadence, and retention. Currently, the only
+        /// 			supported class is:    MULTI_AVAILABILITY_ZONE_POLICY - Creates a MultiAvailabilityZone
+        /// 					policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains
+        /// 					only the most recent completed snapshot. If a snapshot takes longer than 15 minutes,
+        /// 					the policy creates the next snapshot as soon as the previous one completes.
+        /// 					MultiAvailabilityZone policies create EBS snapshots only. They do not create
+        /// 					EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.
+        public let policyClass: PolicyClassValues?
         /// The configuration details of the lifecycle policy.  If you create a default policy, you can specify the request parameters either in
-        /// 				the request body, or in the PolicyDetails request structure, but not both.
+        /// 				the request body, or in the PolicyDetails request structure, but not both. If you create a MultiAvailabilityZone policy, specify the request parameters in
+        /// 				the request body. You can't use the PolicyDetails request structure.
         public let policyDetails: PolicyDetails?
         ///  [Default policies only] Specifies how long the policy should retain snapshots or AMIs before
         /// 			deleting them. The retention period can range from 2 to 14 days, but it must be greater
@@ -237,15 +284,17 @@ extension DLM {
         public let tags: [String: String]?
 
         @inlinable
-        public init(copyTags: Bool? = nil, createInterval: Int? = nil, crossRegionCopyTargets: [CrossRegionCopyTarget]? = nil, defaultPolicy: DefaultPolicyTypeValues? = nil, description: String? = nil, exclusions: Exclusions? = nil, executionRoleArn: String? = nil, extendDeletion: Bool? = nil, policyDetails: PolicyDetails? = nil, retainInterval: Int? = nil, state: SettablePolicyStateValues? = nil, tags: [String: String]? = nil) {
+        public init(copyTags: Bool? = nil, createInterval: Int? = nil, crossRegionCopyConfiguration: CrossRegionCopyConfiguration? = nil, crossRegionCopyTargets: [CrossRegionCopyTarget]? = nil, defaultPolicy: DefaultPolicyTypeValues? = nil, description: String? = nil, exclusions: Exclusions? = nil, executionRoleArn: String? = nil, extendDeletion: Bool? = nil, policyClass: PolicyClassValues? = nil, policyDetails: PolicyDetails? = nil, retainInterval: Int? = nil, state: SettablePolicyStateValues? = nil, tags: [String: String]? = nil) {
             self.copyTags = copyTags
             self.createInterval = createInterval
+            self.crossRegionCopyConfiguration = crossRegionCopyConfiguration
             self.crossRegionCopyTargets = crossRegionCopyTargets
             self.defaultPolicy = defaultPolicy
             self.description = description
             self.exclusions = exclusions
             self.executionRoleArn = executionRoleArn
             self.extendDeletion = extendDeletion
+            self.policyClass = policyClass
             self.policyDetails = policyDetails
             self.retainInterval = retainInterval
             self.state = state
@@ -254,6 +303,7 @@ extension DLM {
 
         public func validate(name: String) throws {
             try self.validate(self.createInterval, name: "createInterval", parent: name, min: 1)
+            try self.crossRegionCopyConfiguration?.validate(name: "\(name).crossRegionCopyConfiguration")
             try self.crossRegionCopyTargets?.forEach {
                 try $0.validate(name: "\(name).crossRegionCopyTargets[]")
             }
@@ -262,7 +312,7 @@ extension DLM {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[0-9A-Za-z _-]+$")
             try self.exclusions?.validate(name: "\(name).exclusions")
             try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, max: 2048)
-            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, pattern: "^arn:aws(-[a-z]{1,3}){0,2}:iam::\\d+:role/")
+            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, pattern: "^arn:aws(-[a-z]{1,4}){0,2}:iam::\\d+:role/")
             try self.policyDetails?.validate(name: "\(name).policyDetails")
             try self.validate(self.retainInterval, name: "retainInterval", parent: name, min: 1)
             try self.tags?.forEach {
@@ -279,12 +329,14 @@ extension DLM {
         private enum CodingKeys: String, CodingKey {
             case copyTags = "CopyTags"
             case createInterval = "CreateInterval"
+            case crossRegionCopyConfiguration = "CrossRegionCopyConfiguration"
             case crossRegionCopyTargets = "CrossRegionCopyTargets"
             case defaultPolicy = "DefaultPolicy"
             case description = "Description"
             case exclusions = "Exclusions"
             case executionRoleArn = "ExecutionRoleArn"
             case extendDeletion = "ExtendDeletion"
+            case policyClass = "PolicyClass"
             case policyDetails = "PolicyDetails"
             case retainInterval = "RetainInterval"
             case state = "State"
@@ -308,8 +360,8 @@ extension DLM {
 
     public struct CreateRule: AWSEncodableShape & AWSDecodableShape {
         /// The schedule, as a Cron expression. The schedule interval must be between 1 hour and 1
-        /// 			year. For more information, see the Cron expressions reference in
-        /// 			the Amazon EventBridge User Guide.
+        /// 			year. For more information, see the Cron and rate expressions
+        /// 			in the Amazon EventBridge User Guide.
         public let cronExpression: String?
         /// The interval between snapshots. The supported values are 1, 2, 3, 4, 6, 8, 12, and 24.
         public let interval: Int?
@@ -395,6 +447,38 @@ extension DLM {
             case encryptionConfiguration = "EncryptionConfiguration"
             case retainRule = "RetainRule"
             case target = "Target"
+        }
+    }
+
+    public struct CrossRegionCopyConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies how often the policy copies snapshots to the destination Regions. The first
+        /// 			cross-Region copy is created after the first snapshot of the volume completes in-region.
+        /// 			After that, the policy copies cross-Region at the specified interval, each time copying
+        /// 			the most recent completed snapshot of the volume.
+        public let copyInterval: CopyInterval?
+        /// The destination Regions for the snapshot copies, specified as a list of
+        /// 			CrossRegionCopyTarget. You can specify up to 3 destinations. You can specify
+        /// 			each Region only once, and you can't specify the Region in which the policy is created.
+        public let destinations: [CrossRegionCopyTarget]?
+
+        @inlinable
+        public init(copyInterval: CopyInterval? = nil, destinations: [CrossRegionCopyTarget]? = nil) {
+            self.copyInterval = copyInterval
+            self.destinations = destinations
+        }
+
+        public func validate(name: String) throws {
+            try self.copyInterval?.validate(name: "\(name).copyInterval")
+            try self.destinations?.forEach {
+                try $0.validate(name: "\(name).destinations[]")
+            }
+            try self.validate(self.destinations, name: "destinations", parent: name, max: 3)
+            try self.validate(self.destinations, name: "destinations", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case copyInterval = "CopyInterval"
+            case destinations = "Destinations"
         }
     }
 
@@ -489,7 +573,7 @@ extension DLM {
 
         public func validate(name: String) throws {
             try self.validate(self.cmkArn, name: "cmkArn", parent: name, max: 2048)
-            try self.validate(self.cmkArn, name: "cmkArn", parent: name, pattern: "^arn:aws(-[a-z]{1,3}){0,2}:kms:([a-z]+-){2,3}\\d:\\d+:key/")
+            try self.validate(self.cmkArn, name: "cmkArn", parent: name, pattern: "^arn:aws(-[a-z]{1,4}){0,2}:kms:([a-z]+-){2,3}\\d:\\d+:key/")
             try self.deprecateRule?.validate(name: "\(name).deprecateRule")
             try self.retainRule?.validate(name: "\(name).retainRule")
             try self.validate(self.target, name: "target", parent: name, max: 2048)
@@ -605,7 +689,7 @@ extension DLM {
 
         public func validate(name: String) throws {
             try self.validate(self.cmkArn, name: "cmkArn", parent: name, max: 2048)
-            try self.validate(self.cmkArn, name: "cmkArn", parent: name, pattern: "^arn:aws(-[a-z]{1,3}){0,2}:kms:([a-z]+-){2,3}\\d:\\d+:key/")
+            try self.validate(self.cmkArn, name: "cmkArn", parent: name, pattern: "^arn:aws(-[a-z]{1,4}){0,2}:kms:([a-z]+-){2,3}\\d:\\d+:key/")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -655,7 +739,7 @@ extension DLM {
     public struct EventSource: AWSEncodableShape & AWSDecodableShape {
         /// Information about the event.
         public let parameters: EventParameters?
-        /// The source of the event. Currently only managed CloudWatch Events rules are supported.
+        /// The source of the event. Currently only managed Amazon EventBridge (formerly known as Amazon CloudWatch) events are supported.
         public let type: EventSourceValues?
 
         @inlinable
@@ -675,14 +759,15 @@ extension DLM {
     }
 
     public struct Exclusions: AWSEncodableShape & AWSDecodableShape {
-        ///  [Default policies for EBS snapshots only] Indicates whether to exclude volumes that are attached to
+        ///  [Default and MultiAvailabilityZone policies for EBS snapshots only] Indicates whether to exclude volumes that are attached to
         /// 			instances as the boot volume. If you exclude boot volumes, only volumes attached as data
         /// 			(non-boot) volumes will be backed up by the policy. To exclude boot volumes, specify
         /// 			true.
         public let excludeBootVolumes: Bool?
-        ///  [Default policies for EBS-backed AMIs only] Specifies whether to exclude volumes that have specific tags.
+        ///  [Default and MultiAvailabilityZone policies only] Specifies the tags of the volumes or instances to exclude.
+        /// 			Resources that have any of the specified tags are not targeted by the policy.
         public let excludeTags: [Tag]?
-        ///  [Default policies for EBS snapshots only] Specifies the volume types to exclude. Volumes of the specified
+        ///  [Default and MultiAvailabilityZone policies for EBS snapshots only] Specifies the volume types to exclude. Volumes of the specified
         /// 			types will not be targeted by the policy.
         public let excludeVolumeTypes: [String]?
 
@@ -760,6 +845,10 @@ extension DLM {
     public struct GetLifecyclePoliciesRequest: AWSEncodableShape {
         ///  [Default policies only] Specifies the type of default policy to get. Specify one of the following:    VOLUME - To get only the default policy for EBS snapshots    INSTANCE - To get only the default policy for EBS-backed AMIs    ALL - To get all default policies
         public let defaultPolicyType: DefaultPoliciesTypeValues?
+        /// Specifies the class of policies to get. A policy's class defines its overall behavior,
+        /// 			including target selection, cadence, and retention. Currently, the only supported value is:    MULTI_AVAILABILITY_ZONE_POLICY - To get only the
+        /// 					MultiAvailabilityZone policy.
+        public let policyClass: PolicyClassValues?
         /// The identifiers of the data lifecycle policies.
         public let policyIds: [String]?
         /// The resource type.
@@ -772,8 +861,9 @@ extension DLM {
         public let targetTags: [String]?
 
         @inlinable
-        public init(defaultPolicyType: DefaultPoliciesTypeValues? = nil, policyIds: [String]? = nil, resourceTypes: [ResourceTypeValues]? = nil, state: GettablePolicyStateValues? = nil, tagsToAdd: [String]? = nil, targetTags: [String]? = nil) {
+        public init(defaultPolicyType: DefaultPoliciesTypeValues? = nil, policyClass: PolicyClassValues? = nil, policyIds: [String]? = nil, resourceTypes: [ResourceTypeValues]? = nil, state: GettablePolicyStateValues? = nil, tagsToAdd: [String]? = nil, targetTags: [String]? = nil) {
             self.defaultPolicyType = defaultPolicyType
+            self.policyClass = policyClass
             self.policyIds = policyIds
             self.resourceTypes = resourceTypes
             self.state = state
@@ -785,6 +875,7 @@ extension DLM {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.defaultPolicyType, key: "defaultPolicyType")
+            request.encodeQuery(self.policyClass, key: "policyClass")
             request.encodeQuery(self.policyIds, key: "policyIds")
             request.encodeQuery(self.resourceTypes, key: "resourceTypes")
             request.encodeQuery(self.state, key: "state")
@@ -914,7 +1005,7 @@ extension DLM {
         @OptionalCustomCoding<ISO8601DateCoder>
         public var dateModified: Date?
         /// Indicates whether the policy is a default lifecycle policy or a custom
-        /// 			lifecycle policy.    true - the policy is a default policy.    false - the policy is a custom policy.
+        /// 			lifecycle policy.    true - the policy is a default policy.    false - the policy is a custom policy or a MultiAvailabilityZone policy.
         public let defaultPolicy: Bool?
         /// The description of the lifecycle policy.
         public let description: String?
@@ -923,6 +1014,9 @@ extension DLM {
         public let executionRoleArn: String?
         /// The Amazon Resource Name (ARN) of the policy.
         public let policyArn: String?
+        /// The class of the lifecycle policy. Returned only for policies that have a class.
+        /// 			Currently, the only value returned is MULTI_AVAILABILITY_ZONE_POLICY.
+        public let policyClass: PolicyClassValues?
         /// The configuration of the lifecycle policy
         public let policyDetails: PolicyDetails?
         /// The identifier of the lifecycle policy.
@@ -935,13 +1029,14 @@ extension DLM {
         public let tags: [String: String]?
 
         @inlinable
-        public init(dateCreated: Date? = nil, dateModified: Date? = nil, defaultPolicy: Bool? = nil, description: String? = nil, executionRoleArn: String? = nil, policyArn: String? = nil, policyDetails: PolicyDetails? = nil, policyId: String? = nil, state: GettablePolicyStateValues? = nil, statusMessage: String? = nil, tags: [String: String]? = nil) {
+        public init(dateCreated: Date? = nil, dateModified: Date? = nil, defaultPolicy: Bool? = nil, description: String? = nil, executionRoleArn: String? = nil, policyArn: String? = nil, policyClass: PolicyClassValues? = nil, policyDetails: PolicyDetails? = nil, policyId: String? = nil, state: GettablePolicyStateValues? = nil, statusMessage: String? = nil, tags: [String: String]? = nil) {
             self.dateCreated = dateCreated
             self.dateModified = dateModified
             self.defaultPolicy = defaultPolicy
             self.description = description
             self.executionRoleArn = executionRoleArn
             self.policyArn = policyArn
+            self.policyClass = policyClass
             self.policyDetails = policyDetails
             self.policyId = policyId
             self.state = state
@@ -956,6 +1051,7 @@ extension DLM {
             case description = "Description"
             case executionRoleArn = "ExecutionRoleArn"
             case policyArn = "PolicyArn"
+            case policyClass = "PolicyClass"
             case policyDetails = "PolicyDetails"
             case policyId = "PolicyId"
             case state = "State"
@@ -969,6 +1065,9 @@ extension DLM {
         public let defaultPolicy: Bool?
         /// The description of the lifecycle policy.
         public let description: String?
+        /// The class of the lifecycle policy. Returned only for policies that have a class.
+        /// 			Currently, the only value returned is MULTI_AVAILABILITY_ZONE_POLICY.
+        public let policyClass: PolicyClassValues?
         /// The identifier of the lifecycle policy.
         public let policyId: String?
         /// The type of policy. EBS_SNAPSHOT_MANAGEMENT indicates that the policy
@@ -983,9 +1082,10 @@ extension DLM {
         public let tags: [String: String]?
 
         @inlinable
-        public init(defaultPolicy: Bool? = nil, description: String? = nil, policyId: String? = nil, policyType: PolicyTypeValues? = nil, state: GettablePolicyStateValues? = nil, tags: [String: String]? = nil) {
+        public init(defaultPolicy: Bool? = nil, description: String? = nil, policyClass: PolicyClassValues? = nil, policyId: String? = nil, policyType: PolicyTypeValues? = nil, state: GettablePolicyStateValues? = nil, tags: [String: String]? = nil) {
             self.defaultPolicy = defaultPolicy
             self.description = description
+            self.policyClass = policyClass
             self.policyId = policyId
             self.policyType = policyType
             self.state = state
@@ -995,6 +1095,7 @@ extension DLM {
         private enum CodingKeys: String, CodingKey {
             case defaultPolicy = "DefaultPolicy"
             case description = "Description"
+            case policyClass = "PolicyClass"
             case policyId = "PolicyId"
             case policyType = "PolicyType"
             case state = "State"
@@ -1039,7 +1140,7 @@ extension DLM {
 
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 2048)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z]{1,3}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\\d+:policy/[0-9A-Za-z_-]{1,128}$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\\d+:policy/[0-9A-Za-z_-]{1,128}$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -1101,20 +1202,23 @@ extension DLM {
         ///  [Event-based policies only]  The actions to be performed when the  event-based policy is activated. You can specify
         /// 			only one action per policy.
         public let actions: [Action]?
-        ///  [Default policies only] Indicates whether the policy should copy tags from the source resource
+        ///  [Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource
         /// 			to the snapshot or AMI. If you do not specify a value, the default is false. Default: false
         public let copyTags: Bool?
         ///  [Default policies only] Specifies how often the policy should run and create snapshots or AMIs.
         /// 			The creation frequency can range from 1 to 7 days. If you do not specify a value, the
         /// 			default is 1. Default: 1
         public let createInterval: Int?
+        ///  [MultiAvailabilityZone policies only] Specifies the cross-Region copy settings for the policy, including the copy
+        /// 			interval and destination Regions.
+        public let crossRegionCopyConfiguration: CrossRegionCopyConfiguration?
         ///  [Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify
         /// 			up to 3 destination Regions. If you do not want to create cross-Region copies, omit this
-        /// 			parameter.
+        /// 			parameter.  [MultiAvailabilityZone policies only] Use CrossRegionCopyConfiguration instead.
         public let crossRegionCopyTargets: [CrossRegionCopyTarget]?
         ///  [Event-based policies only]  The event that activates the event-based policy.
         public let eventSource: EventSource?
-        ///  [Default policies only] Specifies exclusion parameters for volumes or instances for which you
+        ///  [Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you
         /// 			do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs
         /// 			for target resources that match any of the specified exclusion parameters.
         public let exclusions: Exclusions?
@@ -1134,7 +1238,7 @@ extension DLM {
         /// 				the default values or the new values that you require. You can't omit this parameter or
         /// 				set its values to null.
         public let parameters: Parameters?
-        /// The type of policy to create. Specify one of the following:    SIMPLIFIED To create a default policy.    STANDARD To create a custom policy.
+        /// The type of policy to create. Specify one of the following:    SIMPLIFIED To create a default or MultiAvailabilityZone policy.    STANDARD To create a custom policy.
         public let policyLanguage: PolicyLanguageValues?
         /// The type of policy. Specify EBS_SNAPSHOT_MANAGEMENT
         /// 			to create a lifecycle policy that manages the lifecycle of Amazon EBS snapshots. Specify IMAGE_MANAGEMENT
@@ -1152,7 +1256,7 @@ extension DLM {
         ///  [Default policies only] Specify the type of default policy to create.   To create a default policy for EBS snapshots, that creates snapshots of all volumes in the
         /// 					Region that do not have recent backups, specify VOLUME.   To create a default policy for EBS-backed AMIs, that creates EBS-backed
         /// 					AMIs from all instances in the Region that do not have recent backups, specify
-        /// 					INSTANCE.
+        /// 					INSTANCE.    [MultiAvailabilityZone policies only] For MultiAvailabilityZone policies, this value is always VOLUME.
         public let resourceType: ResourceTypeValues?
         ///  [Custom snapshot policies only] The target resource type for snapshot and AMI lifecycle policies. Use VOLUME to
         /// 			create snapshots of individual volumes or use INSTANCE to create multi-volume
@@ -1170,10 +1274,11 @@ extension DLM {
         public let targetTags: [Tag]?
 
         @inlinable
-        public init(actions: [Action]? = nil, copyTags: Bool? = nil, createInterval: Int? = nil, crossRegionCopyTargets: [CrossRegionCopyTarget]? = nil, eventSource: EventSource? = nil, exclusions: Exclusions? = nil, extendDeletion: Bool? = nil, parameters: Parameters? = nil, policyLanguage: PolicyLanguageValues? = nil, policyType: PolicyTypeValues? = nil, resourceLocations: [ResourceLocationValues]? = nil, resourceType: ResourceTypeValues? = nil, resourceTypes: [ResourceTypeValues]? = nil, retainInterval: Int? = nil, schedules: [Schedule]? = nil, targetTags: [Tag]? = nil) {
+        public init(actions: [Action]? = nil, copyTags: Bool? = nil, createInterval: Int? = nil, crossRegionCopyConfiguration: CrossRegionCopyConfiguration? = nil, crossRegionCopyTargets: [CrossRegionCopyTarget]? = nil, eventSource: EventSource? = nil, exclusions: Exclusions? = nil, extendDeletion: Bool? = nil, parameters: Parameters? = nil, policyLanguage: PolicyLanguageValues? = nil, policyType: PolicyTypeValues? = nil, resourceLocations: [ResourceLocationValues]? = nil, resourceType: ResourceTypeValues? = nil, resourceTypes: [ResourceTypeValues]? = nil, retainInterval: Int? = nil, schedules: [Schedule]? = nil, targetTags: [Tag]? = nil) {
             self.actions = actions
             self.copyTags = copyTags
             self.createInterval = createInterval
+            self.crossRegionCopyConfiguration = crossRegionCopyConfiguration
             self.crossRegionCopyTargets = crossRegionCopyTargets
             self.eventSource = eventSource
             self.exclusions = exclusions
@@ -1196,6 +1301,7 @@ extension DLM {
             try self.validate(self.actions, name: "actions", parent: name, max: 1)
             try self.validate(self.actions, name: "actions", parent: name, min: 1)
             try self.validate(self.createInterval, name: "createInterval", parent: name, min: 1)
+            try self.crossRegionCopyConfiguration?.validate(name: "\(name).crossRegionCopyConfiguration")
             try self.crossRegionCopyTargets?.forEach {
                 try $0.validate(name: "\(name).crossRegionCopyTargets[]")
             }
@@ -1224,6 +1330,7 @@ extension DLM {
             case actions = "Actions"
             case copyTags = "CopyTags"
             case createInterval = "CreateInterval"
+            case crossRegionCopyConfiguration = "CrossRegionCopyConfiguration"
             case crossRegionCopyTargets = "CrossRegionCopyTargets"
             case eventSource = "EventSource"
             case exclusions = "Exclusions"
@@ -1479,7 +1586,7 @@ extension DLM {
         public func validate(name: String) throws {
             try self.validate(self.executionHandler, name: "executionHandler", parent: name, max: 200)
             try self.validate(self.executionHandler, name: "executionHandler", parent: name, pattern: "^([a-zA-Z0-9_\\-.]{3,128}|[a-zA-Z0-9_\\-.:/]{3,200}|[A-Z0-9_]+)$")
-            try self.validate(self.executionTimeout, name: "executionTimeout", parent: name, max: 120)
+            try self.validate(self.executionTimeout, name: "executionTimeout", parent: name, max: 300)
             try self.validate(self.executionTimeout, name: "executionTimeout", parent: name, min: 10)
             try self.validate(self.maximumRetryCount, name: "maximumRetryCount", parent: name, max: 3)
             try self.validate(self.maximumRetryCount, name: "maximumRetryCount", parent: name, min: 0)
@@ -1575,7 +1682,7 @@ extension DLM {
 
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 2048)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z]{1,3}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\\d+:policy/[0-9A-Za-z_-]{1,128}$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\\d+:policy/[0-9A-Za-z_-]{1,128}$")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -1617,7 +1724,7 @@ extension DLM {
 
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 2048)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z]{1,3}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\\d+:policy/[0-9A-Za-z_-]{1,128}$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\\d+:policy/[0-9A-Za-z_-]{1,128}$")
             try self.tagKeys?.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
@@ -1635,19 +1742,24 @@ extension DLM {
     }
 
     public struct UpdateLifecyclePolicyRequest: AWSEncodableShape {
-        ///  [Default policies only] Indicates whether the policy should copy tags from the source resource
+        ///  [Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource
         /// 			to the snapshot or AMI.
         public let copyTags: Bool?
         ///  [Default policies only] Specifies how often the policy should run and create snapshots or AMIs.
         /// 			The creation frequency can range from 1 to 7 days.
         public let createInterval: Int?
+        ///  [MultiAvailabilityZone policies only] Specifies a new CrossRegionCopyConfiguration for the policy.
+        /// 			The value you specify replaces the existing CrossRegionCopyConfiguration
+        /// 			on the policy. To stop creating cross-Region copies, specify an empty configuration
+        /// 			({}). To leave the existing configuration unchanged, omit this parameter.
+        public let crossRegionCopyConfiguration: CrossRegionCopyConfiguration?
         ///  [Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify
         /// 			up to 3 destination Regions. If you do not want to create cross-Region copies, omit this
-        /// 			parameter.
+        /// 			parameter.  [MultiAvailabilityZone policies only] Use CrossRegionCopyConfiguration instead.
         public let crossRegionCopyTargets: [CrossRegionCopyTarget]?
         /// A description of the lifecycle policy.
         public let description: String?
-        ///  [Default policies only] Specifies exclusion parameters for volumes or instances for which you
+        ///  [Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you
         /// 			do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs
         /// 			for target resources that match any of the specified exclusion parameters.
         public let exclusions: Exclusions?
@@ -1679,9 +1791,10 @@ extension DLM {
         public let state: SettablePolicyStateValues?
 
         @inlinable
-        public init(copyTags: Bool? = nil, createInterval: Int? = nil, crossRegionCopyTargets: [CrossRegionCopyTarget]? = nil, description: String? = nil, exclusions: Exclusions? = nil, executionRoleArn: String? = nil, extendDeletion: Bool? = nil, policyDetails: PolicyDetails? = nil, policyId: String, retainInterval: Int? = nil, state: SettablePolicyStateValues? = nil) {
+        public init(copyTags: Bool? = nil, createInterval: Int? = nil, crossRegionCopyConfiguration: CrossRegionCopyConfiguration? = nil, crossRegionCopyTargets: [CrossRegionCopyTarget]? = nil, description: String? = nil, exclusions: Exclusions? = nil, executionRoleArn: String? = nil, extendDeletion: Bool? = nil, policyDetails: PolicyDetails? = nil, policyId: String, retainInterval: Int? = nil, state: SettablePolicyStateValues? = nil) {
             self.copyTags = copyTags
             self.createInterval = createInterval
+            self.crossRegionCopyConfiguration = crossRegionCopyConfiguration
             self.crossRegionCopyTargets = crossRegionCopyTargets
             self.description = description
             self.exclusions = exclusions
@@ -1698,6 +1811,7 @@ extension DLM {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.copyTags, forKey: .copyTags)
             try container.encodeIfPresent(self.createInterval, forKey: .createInterval)
+            try container.encodeIfPresent(self.crossRegionCopyConfiguration, forKey: .crossRegionCopyConfiguration)
             try container.encodeIfPresent(self.crossRegionCopyTargets, forKey: .crossRegionCopyTargets)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.exclusions, forKey: .exclusions)
@@ -1711,6 +1825,7 @@ extension DLM {
 
         public func validate(name: String) throws {
             try self.validate(self.createInterval, name: "createInterval", parent: name, min: 1)
+            try self.crossRegionCopyConfiguration?.validate(name: "\(name).crossRegionCopyConfiguration")
             try self.crossRegionCopyTargets?.forEach {
                 try $0.validate(name: "\(name).crossRegionCopyTargets[]")
             }
@@ -1719,7 +1834,7 @@ extension DLM {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[0-9A-Za-z _-]+$")
             try self.exclusions?.validate(name: "\(name).exclusions")
             try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, max: 2048)
-            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, pattern: "^arn:aws(-[a-z]{1,3}){0,2}:iam::\\d+:role/")
+            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, pattern: "^arn:aws(-[a-z]{1,4}){0,2}:iam::\\d+:role/")
             try self.policyDetails?.validate(name: "\(name).policyDetails")
             try self.validate(self.policyId, name: "policyId", parent: name, max: 64)
             try self.validate(self.policyId, name: "policyId", parent: name, pattern: "^policy-[a-f0-9]+$")
@@ -1729,6 +1844,7 @@ extension DLM {
         private enum CodingKeys: String, CodingKey {
             case copyTags = "CopyTags"
             case createInterval = "CreateInterval"
+            case crossRegionCopyConfiguration = "CrossRegionCopyConfiguration"
             case crossRegionCopyTargets = "CrossRegionCopyTargets"
             case description = "Description"
             case exclusions = "Exclusions"

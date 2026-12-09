@@ -25,12 +25,136 @@ import Foundation
 extension MarketplaceReporting {
     // MARK: Enums
 
+    public enum DeliveryMethod: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case s3 = "S3"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DeliveryStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createFailed = "Create_Failed"
+        case created = "Created"
+        case deleteFailed = "Delete_Failed"
+        case deleted = "Deleted"
+        case initiated = "Initiated"
+        case pending = "Pending"
+        public var description: String { return self.rawValue }
+    }
+
     // MARK: Shapes
+
+    public struct CreateDataSubscriptionInput: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
+        public let clientToken: String?
+        /// The ARN of the seller dataset to subscribe to. The account in the ARN must be the calling account.
+        public let datasetIdentifier: String
+        /// How the dataset is delivered.
+        public let deliveryMethod: DeliveryMethod
+        /// The ARN of the caller-owned KMS key used to encrypt delivered objects.
+        public let kmsKeyArn: String
+        /// The ARN of the S3 bucket in the caller's account that receives deliveries.
+        public let s3Arn: String
+        /// Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(clientToken: String? = nil, datasetIdentifier: String, deliveryMethod: DeliveryMethod, kmsKeyArn: String, s3Arn: String, tags: [String: String]? = nil) {
+            self.clientToken = clientToken
+            self.datasetIdentifier = datasetIdentifier
+            self.deliveryMethod = deliveryMethod
+            self.kmsKeyArn = kmsKeyArn
+            self.s3Arn = s3Arn
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 128)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.validate(self.datasetIdentifier, name: "datasetIdentifier", parent: name, max: 1023)
+            try self.validate(self.datasetIdentifier, name: "datasetIdentifier", parent: name, min: 1)
+            try self.validate(self.datasetIdentifier, name: "datasetIdentifier", parent: name, pattern: "^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1/Dataset/(BilledRevenue_V1|CollectionsAndDisbursements_V1)|Agreement_V1/Dataset/AgreementsAndRenewals_V1|TaxItem_V1/Dataset/Tax_V1|Usage_V1/Dataset/Usage_V1|Marketing_V1/Dataset/(CustomerAgreements_V1|ListingPerformance_V1|SearchPerformance_V1|BuyWithAws_V1))$")
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/[a-zA-Z0-9-]+$")
+            try self.validate(self.s3Arn, name: "s3Arn", parent: name, max: 2048)
+            try self.validate(self.s3Arn, name: "s3Arn", parent: name, min: 1)
+            try self.validate(self.s3Arn, name: "s3Arn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:s3:::[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9]$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case datasetIdentifier = "datasetIdentifier"
+            case deliveryMethod = "deliveryMethod"
+            case kmsKeyArn = "kmsKeyArn"
+            case s3Arn = "s3Arn"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateDataSubscriptionOutput: AWSDecodableShape {
+        /// The ARN of the created data subscription.
+        public let dataSubscriptionIdentifier: String
+
+        @inlinable
+        public init(dataSubscriptionIdentifier: String) {
+            self.dataSubscriptionIdentifier = dataSubscriptionIdentifier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataSubscriptionIdentifier = "dataSubscriptionIdentifier"
+        }
+    }
+
+    public struct DataSubscriptionSummary: AWSDecodableShape {
+        public let datasetIdentifier: String
+        public let dataSubscriptionIdentifier: String
+
+        @inlinable
+        public init(datasetIdentifier: String, dataSubscriptionIdentifier: String) {
+            self.datasetIdentifier = datasetIdentifier
+            self.dataSubscriptionIdentifier = dataSubscriptionIdentifier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case datasetIdentifier = "datasetIdentifier"
+            case dataSubscriptionIdentifier = "dataSubscriptionIdentifier"
+        }
+    }
+
+    public struct DeleteDataSubscriptionInput: AWSEncodableShape {
+        /// The ARN of the data subscription to delete.
+        public let dataSubscriptionIdentifier: String
+
+        @inlinable
+        public init(dataSubscriptionIdentifier: String) {
+            self.dataSubscriptionIdentifier = dataSubscriptionIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataSubscriptionIdentifier, name: "dataSubscriptionIdentifier", parent: name, max: 1023)
+            try self.validate(self.dataSubscriptionIdentifier, name: "dataSubscriptionIdentifier", parent: name, min: 1)
+            try self.validate(self.dataSubscriptionIdentifier, name: "dataSubscriptionIdentifier", parent: name, pattern: "^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataSubscriptionIdentifier = "dataSubscriptionIdentifier"
+        }
+    }
+
+    public struct DeleteDataSubscriptionOutput: AWSDecodableShape {
+        public init() {}
+    }
 
     public struct GetBuyerDashboardInput: AWSEncodableShape {
         /// The ARN of the requested dashboard.
         public let dashboardIdentifier: String
-        /// Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use *. For example, https://*.amazon.com includes all subdomains under  https://aws.amazon.com.
+        /// Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use *. For example, https://*.amazon.com includes all subdomains under https://aws.amazon.com.
         public let embeddingDomains: [String]
 
         @inlinable
@@ -61,7 +185,7 @@ extension MarketplaceReporting {
     public struct GetBuyerDashboardOutput: AWSDecodableShape {
         /// The ARN of the returned dashboard.
         public let dashboardIdentifier: String
-        /// The fully qualified domains specified in the request. The domains enable access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use *. For example, https://*.amazon.com includes all subdomains under  https://aws.amazon.com.
+        /// The fully qualified domains specified in the request. The domains enable access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use *. For example, https://*.amazon.com includes all subdomains under https://aws.amazon.com.
         public let embeddingDomains: [String]
         /// The dashboard's embedding URL.
         public let embedUrl: String
@@ -79,6 +203,213 @@ extension MarketplaceReporting {
             case embedUrl = "embedUrl"
         }
     }
+
+    public struct GetDataSubscriptionInput: AWSEncodableShape {
+        /// The ARN of the data subscription.
+        public let dataSubscriptionIdentifier: String
+
+        @inlinable
+        public init(dataSubscriptionIdentifier: String) {
+            self.dataSubscriptionIdentifier = dataSubscriptionIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataSubscriptionIdentifier, name: "dataSubscriptionIdentifier", parent: name, max: 1023)
+            try self.validate(self.dataSubscriptionIdentifier, name: "dataSubscriptionIdentifier", parent: name, min: 1)
+            try self.validate(self.dataSubscriptionIdentifier, name: "dataSubscriptionIdentifier", parent: name, pattern: "^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataSubscriptionIdentifier = "dataSubscriptionIdentifier"
+        }
+    }
+
+    public struct GetDataSubscriptionOutput: AWSDecodableShape {
+        /// When the subscription was created.
+        public let createTimestamp: Date
+        public let datasetIdentifier: String
+        public let dataSubscriptionIdentifier: String
+        /// When the subscription was deleted. Present only on deleted subscriptions.
+        public let deleteTimestamp: Date?
+        /// The extract date through which data has been delivered. Absent until the first successful delivery.
+        public let deliveryCompleteness: Date?
+        public let deliveryMethod: DeliveryMethod
+        /// The lifecycle state of the subscription.
+        public let deliveryStatus: DeliveryStatus
+        /// Additional detail about the delivery status, when available.
+        public let deliveryStatusMessage: String?
+        public let kmsKeyArn: String
+        public let s3Arn: String
+
+        @inlinable
+        public init(createTimestamp: Date, datasetIdentifier: String, dataSubscriptionIdentifier: String, deleteTimestamp: Date? = nil, deliveryCompleteness: Date? = nil, deliveryMethod: DeliveryMethod, deliveryStatus: DeliveryStatus, deliveryStatusMessage: String? = nil, kmsKeyArn: String, s3Arn: String) {
+            self.createTimestamp = createTimestamp
+            self.datasetIdentifier = datasetIdentifier
+            self.dataSubscriptionIdentifier = dataSubscriptionIdentifier
+            self.deleteTimestamp = deleteTimestamp
+            self.deliveryCompleteness = deliveryCompleteness
+            self.deliveryMethod = deliveryMethod
+            self.deliveryStatus = deliveryStatus
+            self.deliveryStatusMessage = deliveryStatusMessage
+            self.kmsKeyArn = kmsKeyArn
+            self.s3Arn = s3Arn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createTimestamp = "createTimestamp"
+            case datasetIdentifier = "datasetIdentifier"
+            case dataSubscriptionIdentifier = "dataSubscriptionIdentifier"
+            case deleteTimestamp = "deleteTimestamp"
+            case deliveryCompleteness = "deliveryCompleteness"
+            case deliveryMethod = "deliveryMethod"
+            case deliveryStatus = "deliveryStatus"
+            case deliveryStatusMessage = "deliveryStatusMessage"
+            case kmsKeyArn = "kmsKeyArn"
+            case s3Arn = "s3Arn"
+        }
+    }
+
+    public struct ListDataSubscriptionsInput: AWSEncodableShape {
+        /// The maximum number of subscriptions to return per page.
+        public let maxResults: Int?
+        /// Opaque pagination token from a previous response.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 4096)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListDataSubscriptionsOutput: AWSDecodableShape {
+        /// The data subscriptions owned by the calling account, one summary per subscription. Empty when the account has no active subscriptions.
+        public let dataSubscriptions: [DataSubscriptionSummary]
+        /// Opaque pagination token to fetch the next page. Absent when no more results exist.
+        public let nextToken: String?
+
+        @inlinable
+        public init(dataSubscriptions: [DataSubscriptionSummary], nextToken: String? = nil) {
+            self.dataSubscriptions = dataSubscriptions
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataSubscriptions = "dataSubscriptions"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListTagsForResourceInput: AWSEncodableShape {
+        /// The ARN of the data subscription.
+        public let resourceArn: String
+
+        @inlinable
+        public init(resourceArn: String) {
+            self.resourceArn = resourceArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1023)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceArn = "resourceArn"
+        }
+    }
+
+    public struct ListTagsForResourceOutput: AWSDecodableShape {
+        /// The tags on the subscription.
+        public let tags: [String: String]
+
+        @inlinable
+        public init(tags: [String: String]) {
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tags = "tags"
+        }
+    }
+
+    public struct TagResourceInput: AWSEncodableShape {
+        /// The ARN of the data subscription to tag.
+        public let resourceArn: String
+        /// The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+        public let tags: [String: String]
+
+        @inlinable
+        public init(resourceArn: String, tags: [String: String]) {
+            self.resourceArn = resourceArn
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1023)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$")
+            try self.tags.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceArn = "resourceArn"
+            case tags = "tags"
+        }
+    }
+
+    public struct TagResourceOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct UntagResourceInput: AWSEncodableShape {
+        /// The ARN of the data subscription to untag.
+        public let resourceArn: String
+        /// The tag keys to remove.
+        public let tagKeys: [String]
+
+        @inlinable
+        public init(resourceArn: String, tagKeys: [String]) {
+            self.resourceArn = resourceArn
+            self.tagKeys = tagKeys
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1023)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws:aws-marketplace::[0-9]{12}:AWSMarketplace/ReportingData/(BillingEvent_V1|Agreement_V1|TaxItem_V1|Usage_V1|Marketing_V1)/DataSubscription/ds-[0-9a-z]{15}$")
+            try self.tagKeys.forEach {
+                try validate($0, name: "tagKeys[]", parent: name, max: 128)
+                try validate($0, name: "tagKeys[]", parent: name, min: 1)
+            }
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceArn = "resourceArn"
+            case tagKeys = "tagKeys"
+        }
+    }
+
+    public struct UntagResourceOutput: AWSDecodableShape {
+        public init() {}
+    }
 }
 
 // MARK: - Errors
@@ -88,7 +419,14 @@ public struct MarketplaceReportingErrorType: AWSErrorType {
     enum Code: String {
         case accessDeniedException = "AccessDeniedException"
         case badRequestException = "BadRequestException"
+        case conflictException = "ConflictException"
+        case idempotentParameterMismatchException = "IdempotentParameterMismatchException"
         case internalServerException = "InternalServerException"
+        case kmsKeyAccessException = "KmsKeyAccessException"
+        case resourceNotFoundException = "ResourceNotFoundException"
+        case s3AccessException = "S3AccessException"
+        case serviceQuotaExceededException = "ServiceQuotaExceededException"
+        case throttlingException = "ThrottlingException"
         case unauthorizedException = "UnauthorizedException"
     }
 
@@ -114,8 +452,22 @@ public struct MarketplaceReportingErrorType: AWSErrorType {
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
     /// The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.
     public static var badRequestException: Self { .init(.badRequestException) }
+    /// An active data subscription with the same dataset, delivery method, and destination already exists for the caller.
+    public static var conflictException: Self { .init(.conflictException) }
+    /// The supplied clientToken was used on a prior successful request with different parameters.
+    public static var idempotentParameterMismatchException: Self { .init(.idempotentParameterMismatchException) }
     /// The operation failed due to a server error.
     public static var internalServerException: Self { .init(.internalServerException) }
+    /// The KMS key is not usable by the delivery principal for the destination bucket. Check the key policy.
+    public static var kmsKeyAccessException: Self { .init(.kmsKeyAccessException) }
+    /// The requested data subscription does not exist or is not owned by the calling account.
+    public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
+    /// The destination S3 bucket is not accessible to the delivery principal. Check the bucket policy and ownership.
+    public static var s3AccessException: Self { .init(.s3AccessException) }
+    /// Creating the data subscription would exceed the per-dataset subscription quota for the caller.
+    public static var serviceQuotaExceededException: Self { .init(.serviceQuotaExceededException) }
+    /// The request was throttled. Retry with exponential backoff.
+    public static var throttlingException: Self { .init(.throttlingException) }
     /// You do not have permission to perform this action.
     public static var unauthorizedException: Self { .init(.unauthorizedException) }
 }

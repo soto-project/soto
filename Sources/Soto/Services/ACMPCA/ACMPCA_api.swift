@@ -94,6 +94,38 @@ public struct ACMPCA: AWSService {
 
     // MARK: API Calls
 
+    /// Creates replicas of an ACTIVE multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the request is not valid, for example because the primary CA is not ACTIVE, the operation returns an error and creates no replicas. Amazon Web Services Private CA processes each Region independently and lists the results under Successful or Failed. For more information about failure reasons, see FailedReplica. To use this operation, you must have the acm-pca:CreateCertificateAuthorityReplica permission on the primary CA, and the acm-pca:CreateCertificateAuthority permission in each replica Region. If you tag the replicas, you must also have the acm-pca:TagCertificateAuthority permission in each replica Region. Amazon Web Services Private CA checks acm-pca:CreateCertificateAuthorityReplica once for each replica. If any replica is denied, the whole request is denied and Amazon Web Services Private CA creates no replicas. Amazon Web Services Private CA creates replicas asynchronously. To check the status of each replica, use the ListCertificateAuthorityReplicas operation.
+    @Sendable
+    @inlinable
+    public func batchCreateCertificateAuthorityReplica(_ input: BatchCreateCertificateAuthorityReplicaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateCertificateAuthorityReplicaResponse {
+        try await self.client.execute(
+            operation: "BatchCreateCertificateAuthorityReplica", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates replicas of an ACTIVE multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the request is not valid, for example because the primary CA is not ACTIVE, the operation returns an error and creates no replicas. Amazon Web Services Private CA processes each Region independently and lists the results under Successful or Failed. For more information about failure reasons, see FailedReplica. To use this operation, you must have the acm-pca:CreateCertificateAuthorityReplica permission on the primary CA, and the acm-pca:CreateCertificateAuthority permission in each replica Region. If you tag the replicas, you must also have the acm-pca:TagCertificateAuthority permission in each replica Region. Amazon Web Services Private CA checks acm-pca:CreateCertificateAuthorityReplica once for each replica. If any replica is denied, the whole request is denied and Amazon Web Services Private CA creates no replicas. Amazon Web Services Private CA creates replicas asynchronously. To check the status of each replica, use the ListCertificateAuthorityReplicas operation.
+    ///
+    /// Parameters:
+    ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:  arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    ///   - replicas: The replicas to create, one entry for each replica Region. You can specify up to 20 entries.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchCreateCertificateAuthorityReplica(
+        certificateAuthorityArn: String,
+        replicas: [BatchCreateCertificateAuthorityReplicaRequestEntry],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchCreateCertificateAuthorityReplicaResponse {
+        let input = BatchCreateCertificateAuthorityReplicaRequest(
+            certificateAuthorityArn: certificateAuthorityArn, 
+            replicas: replicas
+        )
+        return try await self.batchCreateCertificateAuthorityReplica(input, logger: logger)
+    }
+
     /// Creates a root or subordinate private certificate authority (CA). You must specify the CA configuration, an optional configuration for Online Certificate Status Protocol (OCSP) and/or a certificate revocation list (CRL), the CA type, and an optional idempotency token to avoid accidental creation of multiple CAs. The CA configuration specifies the name of the algorithm and key size to be used to create the CA private key, the type of signing algorithm that the CA uses, and X.500 subject information. The OCSP configuration can optionally specify a custom URL for the OCSP responder. The CRL configuration specifies the CRL expiration period in days (the validity period of the CRL), the Amazon S3 bucket that will contain the CRL, and a CNAME alias for the S3 bucket that is included in certificates issued by the CA. If successful, this action returns the Amazon Resource Name (ARN) of the CA.  Both Amazon Web Services Private CA and the IAM principal must have permission to write to the S3 bucket that you specify. If the IAM principal making the call does not have permission to write to the bucket, then an exception is thrown. For more information, see Access policies for CRLs in Amazon S3.  Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with encryption. For more information, see Encrypting Your CRLs.
     @Sendable
     @inlinable
@@ -115,8 +147,9 @@ public struct ACMPCA: AWSService {
     ///   - idempotencyToken: Custom string that can be used to distinguish between calls to the CreateCertificateAuthority action. Idempotency tokens for CreateCertificateAuthority time out after five minutes. Therefore, if you call CreateCertificateAuthority multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only certificate authority and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificate authorities.
     ///   - keyStorageSecurityStandard: Specifies a cryptographic key management compliance standard for handling and protecting CA keys. Default: FIPS_140_2_LEVEL_3_OR_HIGHER  Some Amazon Web Services Regions don't support the default value. When you create a CA in these Regions, you must use CCPC_LEVEL_1_OR_HIGHER for the KeyStorageSecurityStandard parameter. If you don't, the operation returns an InvalidArgsException with this message: "A certificate authority cannot be created in this region with the specified security standard." For information about security standard support in different Amazon Web Services Regions, see Storage and security compliance of Amazon Web Services Private CA private keys.
     ///   - revocationConfiguration: Contains information to enable support for Online Certificate Status Protocol (OCSP), certificate revocation list (CRL), both protocols, or neither. By default, both certificate validation mechanisms are disabled. The following requirements apply to revocation configurations.   A configuration disabling CRLs or OCSP must contain only the Enabled=False parameter, and will fail if other parameters such as CustomCname or ExpirationInDays are included.   In a CRL configuration, the S3BucketName parameter must conform to Amazon S3 bucket naming rules.   A configuration containing a custom Canonical Name (CNAME) parameter for CRLs or OCSP must conform to RFC2396 restrictions on the use of special characters in a CNAME.    In a CRL or OCSP configuration, the value of a CNAME parameter must not include a protocol prefix such as "http://" or "https://".    For more information, see the OcspConfiguration and CrlConfiguration types.
+    ///   - serviceAffiliation: Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set UsageMode to SERVICE_AFFILIATED. You can't change the service affiliation after you create the CA.
     ///   - tags: Key-value pairs that will be attached to the new private CA. You can associate up to 50 tags with a private CA. For information using tags with IAM to manage permissions, see Controlling Access Using IAM Tags.
-    ///   - usageMode: Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days. The default value is GENERAL_PURPOSE.
+    ///   - usageMode: Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For SERVICE_AFFILIATED, you must also specify ServiceAffiliation. You can't change the usage mode after you create the CA. The default value is GENERAL_PURPOSE.
     ///   - logger: Logger use during operation
     @inlinable
     public func createCertificateAuthority(
@@ -125,6 +158,7 @@ public struct ACMPCA: AWSService {
         idempotencyToken: String? = nil,
         keyStorageSecurityStandard: KeyStorageSecurityStandard? = nil,
         revocationConfiguration: RevocationConfiguration? = nil,
+        serviceAffiliation: ServiceAffiliation? = nil,
         tags: [Tag]? = nil,
         usageMode: CertificateAuthorityUsageMode? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -135,10 +169,43 @@ public struct ACMPCA: AWSService {
             idempotencyToken: idempotencyToken, 
             keyStorageSecurityStandard: keyStorageSecurityStandard, 
             revocationConfiguration: revocationConfiguration, 
+            serviceAffiliation: serviceAffiliation, 
             tags: tags, 
             usageMode: usageMode
         )
         return try await self.createCertificateAuthority(input, logger: logger)
+    }
+
+    /// Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds.
+    @Sendable
+    @inlinable
+    public func createCertificateAuthorityAssociation(_ input: CreateCertificateAuthorityAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "CreateCertificateAuthorityAssociation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds.
+    ///
+    /// Parameters:
+    ///   - associatedResourceArn: The Amazon Resource Name (ARN) of the Amazon Web Services resource to associate with the private CA.
+    ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) of the service-affiliated private CA to associate the resource with.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createCertificateAuthorityAssociation(
+        associatedResourceArn: String,
+        certificateAuthorityArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = CreateCertificateAuthorityAssociationRequest(
+            associatedResourceArn: associatedResourceArn, 
+            certificateAuthorityArn: certificateAuthorityArn
+        )
+        return try await self.createCertificateAuthorityAssociation(input, logger: logger)
     }
 
     /// Creates an audit report that lists every time that your CA private key is used to issue a certificate. The IssueCertificate and RevokeCertificate actions use the private key. To save the audit report to your designated Amazon S3 bucket, you must create a bucket policy that grants Amazon Web Services Private CA permission to access and write to it. For an example policy, see Prepare an Amazon S3 bucket for audit reports. Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with encryption. For more information, see Encrypting Your Audit Reports.  You can generate a maximum of one report every 30 minutes.
@@ -174,6 +241,44 @@ public struct ACMPCA: AWSService {
             s3BucketName: s3BucketName
         )
         return try await self.createCertificateAuthorityAuditReport(input, logger: logger)
+    }
+
+    /// Creates a replica of an ACTIVE multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify. Call this operation in the Region of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the Region already has a replica, the operation returns a ConflictException. Amazon Web Services Private CA creates the replica in its Region with your credentials. To use this operation, you must also have the acm-pca:CreateCertificateAuthority permission in the replica Region, and the acm-pca:TagCertificateAuthority permission there if you tag the replica. Amazon Web Services Private CA creates replicas asynchronously. To check the status of the replica, use the ListCertificateAuthorityReplicas operation.
+    @Sendable
+    @inlinable
+    public func createCertificateAuthorityReplica(_ input: CreateCertificateAuthorityReplicaRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCertificateAuthorityReplicaResponse {
+        try await self.client.execute(
+            operation: "CreateCertificateAuthorityReplica", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a replica of an ACTIVE multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify. Call this operation in the Region of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the Region already has a replica, the operation returns a ConflictException. Amazon Web Services Private CA creates the replica in its Region with your credentials. To use this operation, you must also have the acm-pca:CreateCertificateAuthority permission in the replica Region, and the acm-pca:TagCertificateAuthority permission there if you tag the replica. Amazon Web Services Private CA creates replicas asynchronously. To check the status of the replica, use the ListCertificateAuthorityReplicas operation.
+    ///
+    /// Parameters:
+    ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:  arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    ///   - idempotencyToken: A unique, case-sensitive string that ensures the request completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one. If you don't specify an idempotency token, the Amazon Web Services SDK generates one for you.
+    ///   - replicaRegion: The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first.
+    ///   - tags: The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createCertificateAuthorityReplica(
+        certificateAuthorityArn: String,
+        idempotencyToken: String? = CreateCertificateAuthorityReplicaRequest.idempotencyToken(),
+        replicaRegion: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateCertificateAuthorityReplicaResponse {
+        let input = CreateCertificateAuthorityReplicaRequest(
+            certificateAuthorityArn: certificateAuthorityArn, 
+            idempotencyToken: idempotencyToken, 
+            replicaRegion: replicaRegion, 
+            tags: tags
+        )
+        return try await self.createCertificateAuthorityReplica(input, logger: logger)
     }
 
     /// Grants one or more permissions on a private CA to the Certificate Manager (ACM) service principal (acm.amazonaws.com). These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon Web Services account as the CA. You can list current permissions with the ListPermissions action and revoke them with the DeletePermission action.  About Permissions    If the private CA and the certificates it issues reside in the same account, you can use CreatePermission to grant permissions for ACM to carry out automatic certificate renewals.   For automatic certificate renewal to succeed, the ACM service principal needs permissions to create, retrieve, and list certificates.   If the private CA and the ACM certificates reside in different accounts, then permissions cannot be used to enable automatic renewals. Instead, the ACM certificate owner must set up a resource-based policy to enable cross-account issuance and renewals. For more information, see Using a Resource Based Policy with Amazon Web Services Private CA.
@@ -244,6 +349,38 @@ public struct ACMPCA: AWSService {
             permanentDeletionTimeInDays: permanentDeletionTimeInDays
         )
         return try await self.deleteCertificateAuthority(input, logger: logger)
+    }
+
+    /// Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds.
+    @Sendable
+    @inlinable
+    public func deleteCertificateAuthorityAssociation(_ input: DeleteCertificateAuthorityAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "DeleteCertificateAuthorityAssociation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds.
+    ///
+    /// Parameters:
+    ///   - associatedResourceArn: The Amazon Resource Name (ARN) of the associated Amazon Web Services resource to remove.
+    ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) of the service-affiliated private CA whose association you want to remove.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteCertificateAuthorityAssociation(
+        associatedResourceArn: String,
+        certificateAuthorityArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DeleteCertificateAuthorityAssociationRequest(
+            associatedResourceArn: associatedResourceArn, 
+            certificateAuthorityArn: certificateAuthorityArn
+        )
+        return try await self.deleteCertificateAuthorityAssociation(input, logger: logger)
     }
 
     /// Revokes permissions on a private CA granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com).  These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon Web Services account as the CA. If you revoke these permissions, ACM will no longer renew the affected certificates automatically. Permissions can be granted with the CreatePermission action and listed with the ListPermissions action.   About Permissions    If the private CA and the certificates it issues reside in the same account, you can use CreatePermission to grant permissions for ACM to carry out automatic certificate renewals.   For automatic certificate renewal to succeed, the ACM service principal needs permissions to create, retrieve, and list certificates.   If the private CA and the ACM certificates reside in different accounts, then permissions cannot be used to enable automatic renewals. Instead, the ACM certificate owner must set up a resource-based policy to enable cross-account issuance and renewals. For more information, see Using a Resource Based Policy with Amazon Web Services Private CA.
@@ -545,6 +682,7 @@ public struct ACMPCA: AWSService {
     ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) that was returned when you called CreateCertificateAuthority. This must be of the form:  arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012
     ///   - csr: The certificate signing request (CSR) for the certificate you want to issue. As an example, you can use the following OpenSSL command to create the CSR and a 2048 bit RSA private key.   openssl req -new -newkey rsa:2048 -days 365 -keyout private/test_cert_priv_key.pem -out csr/test_cert_.csr  If you have a configuration file, you can then use the following OpenSSL command. The usr_cert block in the configuration file contains your X509 version 3 extensions.   openssl req -new -config openssl_rsa.cnf -extensions usr_cert -newkey rsa:2048 -days 365 -keyout private/test_cert_priv_key.pem -out csr/test_cert_.csr  Note: A CSR must provide either a subject name or a subject alternative name or the request will be rejected.
     ///   - idempotencyToken: Alphanumeric string that can be used to distinguish between calls to the IssueCertificate action. Idempotency tokens for IssueCertificate time out after five minutes. Therefore, if you call IssueCertificate multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only one certificate and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificates.
+    ///   - returnValues: Specifies what the response contains. With ARN, the default, the response contains only the ARN of the issued certificate. With CERTIFICATE, the response also contains the issued certificate and its certificate chain. To use CERTIFICATE, you must have the acm-pca:GetCertificate permission on the private CA.
     ///   - signingAlgorithm: The name of the algorithm that will be used to sign the certificate to be issued.  This parameter should not be confused with the SigningAlgorithm parameter used to sign a CSR in the CreateCertificateAuthority action.  The specified signing algorithm family (RSA or ECDSA) must match the algorithm family of the CA's secret key.
     ///   - templateArn: Specifies a custom configuration template to use when issuing a certificate. If this parameter is not provided, Amazon Web Services Private CA defaults to the EndEntityCertificate/V1 template. For CA certificates, you should choose the shortest path length that meets your needs. The path length is indicated by the PathLenN portion of the ARN, where N is the CA depth. Note: The CA depth configured on a subordinate CA certificate must not exceed the limit set by its parents in the CA hierarchy. For a list of TemplateArn values supported by Amazon Web Services Private CA, see Understanding Certificate Templates.
     ///   - validity: Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in days, months, or years. For more information, see Validity in RFC 5280.  This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value. The end of the validity period configured on a certificate must not exceed the limit set on its parents in the CA hierarchy.
@@ -556,6 +694,7 @@ public struct ACMPCA: AWSService {
         certificateAuthorityArn: String,
         csr: AWSBase64Data,
         idempotencyToken: String? = nil,
+        returnValues: IssueCertificateReturnValue? = nil,
         signingAlgorithm: SigningAlgorithm,
         templateArn: String? = nil,
         validity: Validity,
@@ -567,6 +706,7 @@ public struct ACMPCA: AWSService {
             certificateAuthorityArn: certificateAuthorityArn, 
             csr: csr, 
             idempotencyToken: idempotencyToken, 
+            returnValues: returnValues, 
             signingAlgorithm: signingAlgorithm, 
             templateArn: templateArn, 
             validity: validity, 
@@ -608,6 +748,76 @@ public struct ACMPCA: AWSService {
             resourceOwner: resourceOwner
         )
         return try await self.listCertificateAuthorities(input, logger: logger)
+    }
+
+    /// Lists the resource associations for a service-affiliated private certificate authority (CA). Each entry pairs the private CA with an associated Amazon Web Services resource. The results can be paginated.
+    @Sendable
+    @inlinable
+    public func listCertificateAuthorityAssociations(_ input: ListCertificateAuthorityAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificateAuthorityAssociationsResponse {
+        try await self.client.execute(
+            operation: "ListCertificateAuthorityAssociations", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the resource associations for a service-affiliated private certificate authority (CA). Each entry pairs the private CA with an associated Amazon Web Services resource. The results can be paginated.
+    ///
+    /// Parameters:
+    ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) of the service-affiliated private CA whose associations you want to list.
+    ///   - maxResults: Use this parameter when paginating results to specify the maximum number of associations to return in the response on each page. If additional associations exist beyond the number you specify, the NextToken element is sent in the response. Use this NextToken value in a subsequent request to retrieve additional associations.
+    ///   - nextToken: Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the NextToken parameter from the response you just received.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listCertificateAuthorityAssociations(
+        certificateAuthorityArn: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListCertificateAuthorityAssociationsResponse {
+        let input = ListCertificateAuthorityAssociationsRequest(
+            certificateAuthorityArn: certificateAuthorityArn, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listCertificateAuthorityAssociations(input, logger: logger)
+    }
+
+    /// Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. To retrieve additional replicas, use the NextToken value from the response in a subsequent request.
+    @Sendable
+    @inlinable
+    public func listCertificateAuthorityReplicas(_ input: ListCertificateAuthorityReplicasRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCertificateAuthorityReplicasResponse {
+        try await self.client.execute(
+            operation: "ListCertificateAuthorityReplicas", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. To retrieve additional replicas, use the NextToken value from the response in a subsequent request.
+    ///
+    /// Parameters:
+    ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) of the primary CA whose replicas you want to list. This must be of the form:  arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    ///   - maxResults: The maximum number of replicas to return on each page. If more replicas exist, the response includes a NextToken value that you can use in a subsequent request to retrieve them.
+    ///   - nextToken: Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the NextToken parameter from the response you just received.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listCertificateAuthorityReplicas(
+        certificateAuthorityArn: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListCertificateAuthorityReplicasResponse {
+        let input = ListCertificateAuthorityReplicasRequest(
+            certificateAuthorityArn: certificateAuthorityArn, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listCertificateAuthorityReplicas(input, logger: logger)
     }
 
     /// List all permissions on a private CA, if any, granted to the Certificate Manager (ACM) service principal (acm.amazonaws.com).  These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon Web Services account as the CA.  Permissions can be granted with the CreatePermission action and revoked with the DeletePermission action.  About Permissions    If the private CA and the certificates it issues reside in the same account, you can use CreatePermission to grant permissions for ACM to carry out automatic certificate renewals.   For automatic certificate renewal to succeed, the ACM service principal needs permissions to create, retrieve, and list certificates.   If the private CA and the ACM certificates reside in different accounts, then permissions cannot be used to enable automatic renewals. Instead, the ACM certificate owner must set up a resource-based policy to enable cross-account issuance and renewals. For more information, see Using a Resource Based Policy with Amazon Web Services Private CA.
@@ -879,7 +1089,7 @@ public struct ACMPCA: AWSService {
 extension ACMPCA {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: ACMPCA, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -924,6 +1134,80 @@ extension ACMPCA {
             resourceOwner: resourceOwner
         )
         return self.listCertificateAuthoritiesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listCertificateAuthorityAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCertificateAuthorityAssociationsPaginator(
+        _ input: ListCertificateAuthorityAssociationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListCertificateAuthorityAssociationsRequest, ListCertificateAuthorityAssociationsResponse> {
+        return .init(
+            input: input,
+            command: self.listCertificateAuthorityAssociations,
+            inputKey: \ListCertificateAuthorityAssociationsRequest.nextToken,
+            outputKey: \ListCertificateAuthorityAssociationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listCertificateAuthorityAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) of the service-affiliated private CA whose associations you want to list.
+    ///   - maxResults: Use this parameter when paginating results to specify the maximum number of associations to return in the response on each page. If additional associations exist beyond the number you specify, the NextToken element is sent in the response. Use this NextToken value in a subsequent request to retrieve additional associations.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCertificateAuthorityAssociationsPaginator(
+        certificateAuthorityArn: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListCertificateAuthorityAssociationsRequest, ListCertificateAuthorityAssociationsResponse> {
+        let input = ListCertificateAuthorityAssociationsRequest(
+            certificateAuthorityArn: certificateAuthorityArn, 
+            maxResults: maxResults
+        )
+        return self.listCertificateAuthorityAssociationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listCertificateAuthorityReplicas(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCertificateAuthorityReplicasPaginator(
+        _ input: ListCertificateAuthorityReplicasRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListCertificateAuthorityReplicasRequest, ListCertificateAuthorityReplicasResponse> {
+        return .init(
+            input: input,
+            command: self.listCertificateAuthorityReplicas,
+            inputKey: \ListCertificateAuthorityReplicasRequest.nextToken,
+            outputKey: \ListCertificateAuthorityReplicasResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listCertificateAuthorityReplicas(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - certificateAuthorityArn: The Amazon Resource Name (ARN) of the primary CA whose replicas you want to list. This must be of the form:  arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    ///   - maxResults: The maximum number of replicas to return on each page. If more replicas exist, the response includes a NextToken value that you can use in a subsequent request to retrieve them.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCertificateAuthorityReplicasPaginator(
+        certificateAuthorityArn: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListCertificateAuthorityReplicasRequest, ListCertificateAuthorityReplicasResponse> {
+        let input = ListCertificateAuthorityReplicasRequest(
+            certificateAuthorityArn: certificateAuthorityArn, 
+            maxResults: maxResults
+        )
+        return self.listCertificateAuthorityReplicasPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listPermissions(_:logger:)``.
@@ -1008,6 +1292,28 @@ extension ACMPCA.ListCertificateAuthoritiesRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             resourceOwner: self.resourceOwner
+        )
+    }
+}
+
+extension ACMPCA.ListCertificateAuthorityAssociationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ACMPCA.ListCertificateAuthorityAssociationsRequest {
+        return .init(
+            certificateAuthorityArn: self.certificateAuthorityArn,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension ACMPCA.ListCertificateAuthorityReplicasRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ACMPCA.ListCertificateAuthorityReplicasRequest {
+        return .init(
+            certificateAuthorityArn: self.certificateAuthorityArn,
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }

@@ -240,7 +240,7 @@ public struct Braket: AWSService {
     ///   - experimentalCapabilities: Enable experimental capabilities for the quantum task.
     ///   - jobToken: The token for an Amazon Braket hybrid job that associates it with the quantum task.
     ///   - outputS3Bucket: The S3 bucket to store quantum task result files in.
-    ///   - outputS3KeyPrefix: The key prefix for the location in the S3 bucket to store quantum task results in.
+    ///   - outputS3KeyPrefix: The key prefix for the location in the S3 bucket to store quantum task results in. For example, results/. Must not contain path traversal sequences such as ../ or ./. The following characters are not valid in the key prefix:   Braces ({ or })   Brackets ([ or ])   Less than or greater than sign (&lt; or &gt;)   Backslash (\)   Vertical bar or pipe (|)   Caret or circumflex (^)   Tilde (~)   Grave accent or backtick (`)   Percent character (%)   Pound sign (#)   Quotation mark (")   Non-printable ASCII characters (128–255 decimal characters)
     ///   - shots: The number of shots to use for the quantum task.
     ///   - tags: Tags to be added to the quantum task you're creating.
     ///   - logger: Logger use during operation
@@ -713,7 +713,7 @@ public struct Braket: AWSService {
 extension Braket {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Braket, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

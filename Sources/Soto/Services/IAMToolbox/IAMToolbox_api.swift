@@ -80,7 +80,7 @@ public struct IAMToolbox: AWSService {
 
     // MARK: API Calls
 
-    /// Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. Use this operation to understand why a request was denied. Supported services include an authorization ID in the access denied error message. Pass that ID to this operation to retrieve the details. Authorization details are available for at least 24 hours after the denial. To use this operation, you must have the iam:GetRequestAuthorizationDetails permission.
+    /// Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. Use this operation to understand why a request was denied. Supported services include an authorization ID in the access denied error message. Pass that ID to this operation to retrieve the details. To retrieve the content for a policy in the policies list, call GetRequestAuthorizationPolicy. Authorization details are available for at least 24 hours after the denial. To use this operation, you must have the iam:GetRequestAuthorizationDetails permission.
     @Sendable
     @inlinable
     public func getRequestAuthorizationDetails(_ input: GetRequestAuthorizationDetailsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRequestAuthorizationDetailsOutput {
@@ -93,7 +93,7 @@ public struct IAMToolbox: AWSService {
             logger: logger
         )
     }
-    /// Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. Use this operation to understand why a request was denied. Supported services include an authorization ID in the access denied error message. Pass that ID to this operation to retrieve the details. Authorization details are available for at least 24 hours after the denial. To use this operation, you must have the iam:GetRequestAuthorizationDetails permission.
+    /// Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. Use this operation to understand why a request was denied. Supported services include an authorization ID in the access denied error message. Pass that ID to this operation to retrieve the details. To retrieve the content for a policy in the policies list, call GetRequestAuthorizationPolicy. Authorization details are available for at least 24 hours after the denial. To use this operation, you must have the iam:GetRequestAuthorizationDetails permission.
     ///
     /// Parameters:
     ///   - authorizationId: The authorization ID received in the access denied error message. This ID identifies the specific request to retrieve details for.
@@ -111,12 +111,44 @@ public struct IAMToolbox: AWSService {
         )
         return try await self.getRequestAuthorizationDetails(input, logger: logger)
     }
+
+    /// Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy. For some AWS services and policy types, the returned policy document includes all actions relevant to the service that processed the denied request, but might omit actions for other services. Specify the authorization ID from the access denied error message and the policy URI returned by GetRequestAuthorizationDetails for the same authorization ID. Access depends on the account and organization recorded for the principal that made the denied request. If an organization was recorded, the calling principal must belong to that organization. Otherwise, the calling principal must belong to the recorded account. To use this operation, you must have the iam:GetRequestAuthorizationPolicy permission.
+    @Sendable
+    @inlinable
+    public func getRequestAuthorizationPolicy(_ input: GetRequestAuthorizationPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRequestAuthorizationPolicyOutput {
+        try await self.client.execute(
+            operation: "GetRequestAuthorizationPolicy", 
+            path: "/authorization-details/{authorizationId}/policy", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy. For some AWS services and policy types, the returned policy document includes all actions relevant to the service that processed the denied request, but might omit actions for other services. Specify the authorization ID from the access denied error message and the policy URI returned by GetRequestAuthorizationDetails for the same authorization ID. Access depends on the account and organization recorded for the principal that made the denied request. If an organization was recorded, the calling principal must belong to that organization. Otherwise, the calling principal must belong to the recorded account. To use this operation, you must have the iam:GetRequestAuthorizationPolicy permission.
+    ///
+    /// Parameters:
+    ///   - authorizationId: The authorization ID received in the access denied error message. This ID identifies the request whose evaluated policy you want to retrieve.
+    ///   - policyUri: The URI of the policy to retrieve. Use the uri value from the policies list returned by GetRequestAuthorizationDetails for the same authorization ID.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getRequestAuthorizationPolicy(
+        authorizationId: String,
+        policyUri: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetRequestAuthorizationPolicyOutput {
+        let input = GetRequestAuthorizationPolicyInput(
+            authorizationId: authorizationId, 
+            policyUri: policyUri
+        )
+        return try await self.getRequestAuthorizationPolicy(input, logger: logger)
+    }
 }
 
 extension IAMToolbox {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: IAMToolbox, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

@@ -242,6 +242,38 @@ extension CustomerProfiles {
         public var description: String { return self.rawValue }
     }
 
+    public enum IntentDomain: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `default` = "DEFAULT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum IntentErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case insufficientData = "INSUFFICIENT_DATA"
+        case intentNotEnabled = "INTENT_NOT_ENABLED"
+        case internalServerError = "INTERNAL_SERVER_ERROR"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum IntentFilterComparisonOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case contains = "CONTAINS"
+        case equal = "EQUAL"
+        case exclusive = "EXCLUSIVE"
+        case greaterThan = "GREATER_THAN"
+        case greaterThanOrEqual = "GREATER_THAN_OR_EQUAL"
+        case inclusive = "INCLUSIVE"
+        case lessThan = "LESS_THAN"
+        case lessThanOrEqual = "LESS_THAN_OR_EQUAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum IntentType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case lastSearchIntent = "LAST_SEARCH_INTENT"
+        case priceSensitivity = "PRICE_SENSITIVITY"
+        case upgradeUpsellPropensity = "UPGRADE_UPSELL_PROPENSITY"
+        case webSessionSummary = "WEB_SESSION_SUMMARY"
+        public var description: String { return self.rawValue }
+    }
+
     public enum JobScheduleDayOfTheWeek: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case friday = "FRIDAY"
         case monday = "MONDAY"
@@ -748,6 +780,63 @@ extension CustomerProfiles {
         private enum CodingKeys: String, CodingKey {
             case calculatedAttributes = "CalculatedAttributes"
             case profileAttributes = "ProfileAttributes"
+        }
+    }
+
+    public enum IntentConfig: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The configuration of the LAST_SEARCH_INTENT intent type.
+        case lastSearchIntentConfig(LastSearchIntentConfig)
+        /// The configuration of the PRICE_SENSITIVITY intent type.
+        case priceSensitivityConfig(PriceSensitivityConfig)
+        /// The configuration of the UPGRADE_UPSELL_PROPENSITY intent type.
+        case upgradeUpsellPropensityConfig(UpgradeUpsellPropensityConfig)
+        /// The configuration of the WEB_SESSION_SUMMARY intent type.
+        case webSessionSummaryConfig(WebSessionSummaryConfig)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .lastSearchIntentConfig:
+                let value = try container.decode(LastSearchIntentConfig.self, forKey: .lastSearchIntentConfig)
+                self = .lastSearchIntentConfig(value)
+            case .priceSensitivityConfig:
+                let value = try container.decode(PriceSensitivityConfig.self, forKey: .priceSensitivityConfig)
+                self = .priceSensitivityConfig(value)
+            case .upgradeUpsellPropensityConfig:
+                let value = try container.decode(UpgradeUpsellPropensityConfig.self, forKey: .upgradeUpsellPropensityConfig)
+                self = .upgradeUpsellPropensityConfig(value)
+            case .webSessionSummaryConfig:
+                let value = try container.decode(WebSessionSummaryConfig.self, forKey: .webSessionSummaryConfig)
+                self = .webSessionSummaryConfig(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .lastSearchIntentConfig(let value):
+                try container.encode(value, forKey: .lastSearchIntentConfig)
+            case .priceSensitivityConfig(let value):
+                try container.encode(value, forKey: .priceSensitivityConfig)
+            case .upgradeUpsellPropensityConfig(let value):
+                try container.encode(value, forKey: .upgradeUpsellPropensityConfig)
+            case .webSessionSummaryConfig(let value):
+                try container.encode(value, forKey: .webSessionSummaryConfig)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lastSearchIntentConfig = "LastSearchIntentConfig"
+            case priceSensitivityConfig = "PriceSensitivityConfig"
+            case upgradeUpsellPropensityConfig = "UpgradeUpsellPropensityConfig"
+            case webSessionSummaryConfig = "WebSessionSummaryConfig"
         }
     }
 
@@ -1414,6 +1503,79 @@ extension CustomerProfiles {
         }
     }
 
+    public struct BatchGetIntentForProfileRequest: AWSEncodableShape {
+        /// The unique name of the Customer Profiles domain.
+        public let domainName: String
+        /// The intent domain of the intent definition. The only supported value is DEFAULT.
+        public let intentDomain: IntentDomain
+        /// A list of intent types to generate. Intent types that aren't enabled in the intent definition are returned in Errors with the INTENT_NOT_ENABLED error code.
+        public let intents: [IntentType]
+        /// A searchable identifier of a customer profile. You can use a predefined key, such as _profileId, _phone, or _email, or a custom-defined key. For more information, see Key definitions in Customer Profiles object type mappings.
+        public let keyName: String
+        /// A list of key values. Provide one value for each field of the search key.
+        public let keyValues: [String]
+
+        @inlinable
+        public init(domainName: String, intentDomain: IntentDomain, intents: [IntentType], keyName: String, keyValues: [String]) {
+            self.domainName = domainName
+            self.intentDomain = intentDomain
+            self.intents = intents
+            self.keyName = keyName
+            self.keyValues = keyValues
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.intentDomain, key: "IntentDomain")
+            try container.encode(self.intents, forKey: .intents)
+            try container.encode(self.keyName, forKey: .keyName)
+            try container.encode(self.keyValues, forKey: .keyValues)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 64)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 1)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.validate(self.intents, name: "intents", parent: name, max: 10)
+            try self.validate(self.intents, name: "intents", parent: name, min: 1)
+            try self.validate(self.keyName, name: "keyName", parent: name, max: 64)
+            try self.validate(self.keyName, name: "keyName", parent: name, min: 1)
+            try self.validate(self.keyName, name: "keyName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.keyValues.forEach {
+                try validate($0, name: "keyValues[]", parent: name, max: 255)
+                try validate($0, name: "keyValues[]", parent: name, min: 1)
+            }
+            try self.validate(self.keyValues, name: "keyValues", parent: name, max: 10)
+            try self.validate(self.keyValues, name: "keyValues", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case intents = "Intents"
+            case keyName = "KeyName"
+            case keyValues = "KeyValues"
+        }
+    }
+
+    public struct BatchGetIntentForProfileResponse: AWSDecodableShape {
+        /// A list of errors for the requested intent types that couldn't be generated. The list is empty if every requested intent was generated.
+        public let errors: [IntentError]
+        /// A list of the intents that were generated. The list is empty if no intent could be generated.
+        public let intents: [IntentResult]
+
+        @inlinable
+        public init(errors: [IntentError], intents: [IntentResult]) {
+            self.errors = errors
+            self.intents = intents
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case intents = "Intents"
+        }
+    }
+
     public struct BatchGetProfileError: AWSDecodableShape {
         /// Status code for why a specific profile failed.
         public let code: String
@@ -1782,6 +1944,27 @@ extension CustomerProfiles {
             case objectCount = "ObjectCount"
             case range = "Range"
             case threshold = "Threshold"
+        }
+    }
+
+    public struct ConflictException: AWSErrorShape {
+        public let message: String
+        /// The identifier of the resource that caused the conflict, if available.
+        public let resourceId: String?
+        /// The type of the resource that caused the conflict, if available.
+        public let resourceType: String?
+
+        @inlinable
+        public init(message: String, resourceId: String? = nil, resourceType: String? = nil) {
+            self.message = message
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "Message"
+            case resourceId = "ResourceId"
+            case resourceType = "ResourceType"
         }
     }
 
@@ -2173,6 +2356,65 @@ extension CustomerProfiles {
         }
     }
 
+    public struct CreateDomainReplicaDefinitionRequest: AWSEncodableShape {
+        /// The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.
+        public let deadLetterQueueUrl: String?
+        /// The unique name of the domain.
+        public let domainName: String
+        /// The customer managed AWS Key Management Service key ARN in the replica Region. Customer Profiles uses this key to encrypt the domain's data in the replica Region. You cannot change this value after the replica definition is created.
+        public let kmsKey: String
+        /// The Region to replicate the domain to. If you call this API in US East (N. Virginia), this must be US West (Oregon), and the other way around.
+        public let region: String
+
+        @inlinable
+        public init(deadLetterQueueUrl: String? = nil, domainName: String, kmsKey: String, region: String) {
+            self.deadLetterQueueUrl = deadLetterQueueUrl
+            self.domainName = domainName
+            self.kmsKey = kmsKey
+            self.region = region
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.deadLetterQueueUrl, forKey: .deadLetterQueueUrl)
+            request.encodePath(self.domainName, key: "DomainName")
+            try container.encode(self.kmsKey, forKey: .kmsKey)
+            try container.encode(self.region, forKey: .region)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.deadLetterQueueUrl, name: "deadLetterQueueUrl", parent: name, max: 255)
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 64)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 1)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.validate(self.kmsKey, name: "kmsKey", parent: name, max: 255)
+            try self.validate(self.region, name: "region", parent: name, max: 31)
+            try self.validate(self.region, name: "region", parent: name, min: 8)
+            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z]{2,4}(-[a-z]+){1,3}(-[0-9]+)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deadLetterQueueUrl = "DeadLetterQueueUrl"
+            case kmsKey = "KmsKey"
+            case region = "Region"
+        }
+    }
+
+    public struct CreateDomainReplicaDefinitionResponse: AWSDecodableShape {
+        /// The replica definition that was created.
+        public let domainReplicaDefinition: DomainReplicaDefinition
+
+        @inlinable
+        public init(domainReplicaDefinition: DomainReplicaDefinition) {
+            self.domainReplicaDefinition = domainReplicaDefinition
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainReplicaDefinition = "DomainReplicaDefinition"
+        }
+    }
+
     public struct CreateDomainRequest: AWSEncodableShape {
         /// Set to true to enabled data store for this domain.
         public let dataStore: DataStoreRequest?
@@ -2388,6 +2630,8 @@ extension CustomerProfiles {
         public let eventTriggerLimits: EventTriggerLimits?
         /// The unique name of the event trigger.
         public let eventTriggerName: String
+        /// Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.
+        public let intentFilterDefinition: IntentFilterDefinition?
         /// The unique name of the object type.
         public let objectTypeName: String
         /// The destination is triggered only for profiles that meet the criteria of a segment definition.
@@ -2396,12 +2640,13 @@ extension CustomerProfiles {
         public let tags: [String: String]?
 
         @inlinable
-        public init(description: String? = nil, domainName: String, eventTriggerConditions: [EventTriggerCondition], eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String, objectTypeName: String, segmentFilter: String? = nil, tags: [String: String]? = nil) {
+        public init(description: String? = nil, domainName: String, eventTriggerConditions: [EventTriggerCondition], eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String, intentFilterDefinition: IntentFilterDefinition? = nil, objectTypeName: String, segmentFilter: String? = nil, tags: [String: String]? = nil) {
             self.description = description
             self.domainName = domainName
             self.eventTriggerConditions = eventTriggerConditions
             self.eventTriggerLimits = eventTriggerLimits
             self.eventTriggerName = eventTriggerName
+            self.intentFilterDefinition = intentFilterDefinition
             self.objectTypeName = objectTypeName
             self.segmentFilter = segmentFilter
             self.tags = tags
@@ -2415,6 +2660,7 @@ extension CustomerProfiles {
             try container.encode(self.eventTriggerConditions, forKey: .eventTriggerConditions)
             try container.encodeIfPresent(self.eventTriggerLimits, forKey: .eventTriggerLimits)
             request.encodePath(self.eventTriggerName, key: "EventTriggerName")
+            try container.encodeIfPresent(self.intentFilterDefinition, forKey: .intentFilterDefinition)
             try container.encode(self.objectTypeName, forKey: .objectTypeName)
             try container.encodeIfPresent(self.segmentFilter, forKey: .segmentFilter)
             try container.encodeIfPresent(self.tags, forKey: .tags)
@@ -2435,6 +2681,7 @@ extension CustomerProfiles {
             try self.validate(self.eventTriggerName, name: "eventTriggerName", parent: name, max: 64)
             try self.validate(self.eventTriggerName, name: "eventTriggerName", parent: name, min: 1)
             try self.validate(self.eventTriggerName, name: "eventTriggerName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.intentFilterDefinition?.validate(name: "\(name).intentFilterDefinition")
             try self.validate(self.objectTypeName, name: "objectTypeName", parent: name, max: 255)
             try self.validate(self.objectTypeName, name: "objectTypeName", parent: name, min: 1)
             try self.validate(self.objectTypeName, name: "objectTypeName", parent: name, pattern: "^[a-zA-Z_][a-zA-Z_0-9-]*$")
@@ -2455,6 +2702,7 @@ extension CustomerProfiles {
             case description = "Description"
             case eventTriggerConditions = "EventTriggerConditions"
             case eventTriggerLimits = "EventTriggerLimits"
+            case intentFilterDefinition = "IntentFilterDefinition"
             case objectTypeName = "ObjectTypeName"
             case segmentFilter = "SegmentFilter"
             case tags = "Tags"
@@ -2472,6 +2720,8 @@ extension CustomerProfiles {
         public let eventTriggerLimits: EventTriggerLimits?
         /// The unique name of the event trigger.
         public let eventTriggerName: String?
+        /// The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.
+        public let intentFilterDefinition: IntentFilterDefinition?
         /// The timestamp of when the event trigger was most recently updated.
         public let lastUpdatedAt: Date?
         /// The unique name of the object type.
@@ -2482,12 +2732,13 @@ extension CustomerProfiles {
         public let tags: [String: String]?
 
         @inlinable
-        public init(createdAt: Date? = nil, description: String? = nil, eventTriggerConditions: [EventTriggerCondition]? = nil, eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String? = nil, lastUpdatedAt: Date? = nil, objectTypeName: String? = nil, segmentFilter: String? = nil, tags: [String: String]? = nil) {
+        public init(createdAt: Date? = nil, description: String? = nil, eventTriggerConditions: [EventTriggerCondition]? = nil, eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String? = nil, intentFilterDefinition: IntentFilterDefinition? = nil, lastUpdatedAt: Date? = nil, objectTypeName: String? = nil, segmentFilter: String? = nil, tags: [String: String]? = nil) {
             self.createdAt = createdAt
             self.description = description
             self.eventTriggerConditions = eventTriggerConditions
             self.eventTriggerLimits = eventTriggerLimits
             self.eventTriggerName = eventTriggerName
+            self.intentFilterDefinition = intentFilterDefinition
             self.lastUpdatedAt = lastUpdatedAt
             self.objectTypeName = objectTypeName
             self.segmentFilter = segmentFilter
@@ -2500,6 +2751,7 @@ extension CustomerProfiles {
             case eventTriggerConditions = "EventTriggerConditions"
             case eventTriggerLimits = "EventTriggerLimits"
             case eventTriggerName = "EventTriggerName"
+            case intentFilterDefinition = "IntentFilterDefinition"
             case lastUpdatedAt = "LastUpdatedAt"
             case objectTypeName = "ObjectTypeName"
             case segmentFilter = "SegmentFilter"
@@ -3002,7 +3254,7 @@ extension CustomerProfiles {
             try self.validate(self.domainName, name: "domainName", parent: name, min: 1)
             try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
             try self.fields.forEach {
-                try validate($0.value, name: "fields[\"\($0.key)\"]", parent: name, max: 9)
+                try validate($0.value, name: "fields[\"\($0.key)\"]", parent: name, max: 100)
                 try validate($0.value, name: "fields[\"\($0.key)\"]", parent: name, min: 1)
             }
             try self.validate(self.fields, name: "fields", parent: name, max: 2)
@@ -3714,6 +3966,38 @@ extension CustomerProfiles {
         }
     }
 
+    public struct DeleteIntentDefinitionRequest: AWSEncodableShape {
+        /// The unique name of the Customer Profiles domain.
+        public let domainName: String
+        /// The intent domain of the intent definition. The only supported value is DEFAULT.
+        public let intentDomain: IntentDomain
+
+        @inlinable
+        public init(domainName: String, intentDomain: IntentDomain) {
+            self.domainName = domainName
+            self.intentDomain = intentDomain
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.intentDomain, key: "IntentDomain")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 64)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 1)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteIntentDefinitionResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteProfileKeyRequest: AWSEncodableShape {
         /// The unique name of the domain.
         public let domainName: String
@@ -4317,7 +4601,7 @@ extension CustomerProfiles {
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.target, name: "target", parent: name, max: 64)
             try self.validate(self.target, name: "target", parent: name, min: 1)
-            try self.validate(self.target, name: "target", parent: name, pattern: "^(\\d+|\\$[a-z_]+)$")
+            try self.validate(self.target, name: "target", parent: name, pattern: "^(\\d+|\\$[A-Za-z0-9_]+)$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4408,6 +4692,36 @@ extension CustomerProfiles {
             case lastUpdatedAt = "LastUpdatedAt"
             case objectTypeName = "ObjectTypeName"
             case tags = "Tags"
+        }
+    }
+
+    public struct DomainReplicaDefinition: AWSDecodableShape {
+        /// The timestamp of when the replica definition was created.
+        public let createdAt: Date
+        /// The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.
+        public let deadLetterQueueUrl: String?
+        /// The customer managed AWS Key Management Service key ARN in the replica Region that is used to encrypt the domain's data in the replica Region.
+        public let kmsKey: String
+        /// The timestamp of when the replica definition was most recently updated.
+        public let lastUpdatedAt: Date
+        /// The Region that the domain is replicated to.
+        public let region: String
+
+        @inlinable
+        public init(createdAt: Date, deadLetterQueueUrl: String? = nil, kmsKey: String, lastUpdatedAt: Date, region: String) {
+            self.createdAt = createdAt
+            self.deadLetterQueueUrl = deadLetterQueueUrl
+            self.kmsKey = kmsKey
+            self.lastUpdatedAt = lastUpdatedAt
+            self.region = region
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case deadLetterQueueUrl = "DeadLetterQueueUrl"
+            case kmsKey = "KmsKey"
+            case lastUpdatedAt = "LastUpdatedAt"
+            case region = "Region"
         }
     }
 
@@ -5425,6 +5739,51 @@ extension CustomerProfiles {
         }
     }
 
+    public struct GetDomainReplicaDefinitionRequest: AWSEncodableShape {
+        /// The unique name of the domain.
+        public let domainName: String
+        /// The replica Region of the definition to return.
+        public let region: String
+
+        @inlinable
+        public init(domainName: String, region: String) {
+            self.domainName = domainName
+            self.region = region
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.region, key: "Region")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 64)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 1)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.validate(self.region, name: "region", parent: name, max: 31)
+            try self.validate(self.region, name: "region", parent: name, min: 8)
+            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z]{2,4}(-[a-z]+){1,3}(-[0-9]+)?$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetDomainReplicaDefinitionResponse: AWSDecodableShape {
+        /// The replica definition for the specified Region.
+        public let domainReplicaDefinition: DomainReplicaDefinition
+
+        @inlinable
+        public init(domainReplicaDefinition: DomainReplicaDefinition) {
+            self.domainReplicaDefinition = domainReplicaDefinition
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainReplicaDefinition = "DomainReplicaDefinition"
+        }
+    }
+
     public struct GetDomainRequest: AWSEncodableShape {
         /// The unique name of the domain.
         public let domainName: String
@@ -5619,6 +5978,8 @@ extension CustomerProfiles {
         public let eventTriggerLimits: EventTriggerLimits?
         /// The unique name of the event trigger.
         public let eventTriggerName: String?
+        /// The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.
+        public let intentFilterDefinition: IntentFilterDefinition?
         /// The timestamp of when the event trigger was most recently updated.
         public let lastUpdatedAt: Date?
         /// The unique name of the object type.
@@ -5629,12 +5990,13 @@ extension CustomerProfiles {
         public let tags: [String: String]?
 
         @inlinable
-        public init(createdAt: Date? = nil, description: String? = nil, eventTriggerConditions: [EventTriggerCondition]? = nil, eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String? = nil, lastUpdatedAt: Date? = nil, objectTypeName: String? = nil, segmentFilter: String? = nil, tags: [String: String]? = nil) {
+        public init(createdAt: Date? = nil, description: String? = nil, eventTriggerConditions: [EventTriggerCondition]? = nil, eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String? = nil, intentFilterDefinition: IntentFilterDefinition? = nil, lastUpdatedAt: Date? = nil, objectTypeName: String? = nil, segmentFilter: String? = nil, tags: [String: String]? = nil) {
             self.createdAt = createdAt
             self.description = description
             self.eventTriggerConditions = eventTriggerConditions
             self.eventTriggerLimits = eventTriggerLimits
             self.eventTriggerName = eventTriggerName
+            self.intentFilterDefinition = intentFilterDefinition
             self.lastUpdatedAt = lastUpdatedAt
             self.objectTypeName = objectTypeName
             self.segmentFilter = segmentFilter
@@ -5647,6 +6009,7 @@ extension CustomerProfiles {
             case eventTriggerConditions = "EventTriggerConditions"
             case eventTriggerLimits = "EventTriggerLimits"
             case eventTriggerName = "EventTriggerName"
+            case intentFilterDefinition = "IntentFilterDefinition"
             case lastUpdatedAt = "LastUpdatedAt"
             case objectTypeName = "ObjectTypeName"
             case segmentFilter = "SegmentFilter"
@@ -5826,6 +6189,64 @@ extension CustomerProfiles {
             case tags = "Tags"
             case uri = "Uri"
             case workflowId = "WorkflowId"
+        }
+    }
+
+    public struct GetIntentDefinitionRequest: AWSEncodableShape {
+        /// The unique name of the Customer Profiles domain.
+        public let domainName: String
+        /// The intent domain of the intent definition. The only supported value is DEFAULT.
+        public let intentDomain: IntentDomain
+
+        @inlinable
+        public init(domainName: String, intentDomain: IntentDomain) {
+            self.domainName = domainName
+            self.intentDomain = intentDomain
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.intentDomain, key: "IntentDomain")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 64)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 1)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetIntentDefinitionResponse: AWSDecodableShape {
+        /// The timestamp of when the intent definition was created.
+        public let createdAt: Date
+        /// The unique name of the Customer Profiles domain.
+        public let domainName: String
+        /// The intent domain of the intent definition.
+        public let intentDomain: IntentDomain
+        /// The intent configurations of the intent definition.
+        public let intents: [IntentConfig]
+        /// The timestamp of when the intent definition was most recently updated.
+        public let lastUpdatedAt: Date
+
+        @inlinable
+        public init(createdAt: Date, domainName: String, intentDomain: IntentDomain, intents: [IntentConfig], lastUpdatedAt: Date) {
+            self.createdAt = createdAt
+            self.domainName = domainName
+            self.intentDomain = intentDomain
+            self.intents = intents
+            self.lastUpdatedAt = lastUpdatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case domainName = "DomainName"
+            case intentDomain = "IntentDomain"
+            case intents = "Intents"
+            case lastUpdatedAt = "LastUpdatedAt"
         }
     }
 
@@ -6211,6 +6632,10 @@ extension CustomerProfiles {
     public struct GetProfileObjectTypeTemplateResponse: AWSDecodableShape {
         /// Indicates whether a profile should be created when data is received if one doesn’t exist for an object of this type. The default is FALSE. If the AllowProfileCreation flag is set to FALSE, then the service tries to fetch a standard profile and associate this object with the profile. If it is set to TRUE, and if no match is found, then the service creates a new standard profile.
         public let allowProfileCreation: Bool?
+        /// The default maximum number of objects of this object type that can be stored per profile. This default applies when you don't set MaxProfileObjectCount on an object type created from this template. If this value isn't present, no default limit applies.
+        public let defaultMaxProfileObjectCount: Int?
+        /// The timestamp after which DefaultMaxProfileObjectCount takes effect. The default limit applies only to domains created after this time.
+        public let defaultMaxProfileObjectCountEffectiveAfter: Date?
         /// A map of the name and ObjectType field.
         public let fields: [String: ObjectTypeField]?
         /// A list of unique keys that can be used to map data to the profile.
@@ -6221,27 +6646,35 @@ extension CustomerProfiles {
         public let sourceName: String?
         /// The source of the object template.
         public let sourceObject: String?
+        /// Indicates whether the template is store-only. Objects of an object type created from a store-only template are ingested and stored, but the object type can't be used by calculated attributes or event triggers.
+        public let storeOnly: Bool?
         /// A unique identifier for the object template.
         public let templateId: String?
 
         @inlinable
-        public init(allowProfileCreation: Bool? = nil, fields: [String: ObjectTypeField]? = nil, keys: [String: [ObjectTypeKey]]? = nil, sourceLastUpdatedTimestampFormat: String? = nil, sourceName: String? = nil, sourceObject: String? = nil, templateId: String? = nil) {
+        public init(allowProfileCreation: Bool? = nil, defaultMaxProfileObjectCount: Int? = nil, defaultMaxProfileObjectCountEffectiveAfter: Date? = nil, fields: [String: ObjectTypeField]? = nil, keys: [String: [ObjectTypeKey]]? = nil, sourceLastUpdatedTimestampFormat: String? = nil, sourceName: String? = nil, sourceObject: String? = nil, storeOnly: Bool? = nil, templateId: String? = nil) {
             self.allowProfileCreation = allowProfileCreation
+            self.defaultMaxProfileObjectCount = defaultMaxProfileObjectCount
+            self.defaultMaxProfileObjectCountEffectiveAfter = defaultMaxProfileObjectCountEffectiveAfter
             self.fields = fields
             self.keys = keys
             self.sourceLastUpdatedTimestampFormat = sourceLastUpdatedTimestampFormat
             self.sourceName = sourceName
             self.sourceObject = sourceObject
+            self.storeOnly = storeOnly
             self.templateId = templateId
         }
 
         private enum CodingKeys: String, CodingKey {
             case allowProfileCreation = "AllowProfileCreation"
+            case defaultMaxProfileObjectCount = "DefaultMaxProfileObjectCount"
+            case defaultMaxProfileObjectCountEffectiveAfter = "DefaultMaxProfileObjectCountEffectiveAfter"
             case fields = "Fields"
             case keys = "Keys"
             case sourceLastUpdatedTimestampFormat = "SourceLastUpdatedTimestampFormat"
             case sourceName = "SourceName"
             case sourceObject = "SourceObject"
+            case storeOnly = "StoreOnly"
             case templateId = "TemplateId"
         }
     }
@@ -7508,6 +7941,187 @@ extension CustomerProfiles {
         }
     }
 
+    public struct Intent: AWSEncodableShape & AWSDecodableShape {
+        /// The intent domain of the intent. The only supported value is DEFAULT.
+        public let intentDomain: IntentDomain
+        /// The intent type. You can use PRICE_SENSITIVITY, UPGRADE_UPSELL_PROPENSITY, or LAST_SEARCH_INTENT. WEB_SESSION_SUMMARY can't be used in an intent filter.
+        public let type: IntentType
+
+        @inlinable
+        public init(intentDomain: IntentDomain, type: IntentType) {
+            self.intentDomain = intentDomain
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case intentDomain = "IntentDomain"
+            case type = "Type"
+        }
+    }
+
+    public struct IntentError: AWSDecodableShape {
+        /// The error code that describes why the intent couldn't be generated.
+        public let code: IntentErrorCode
+        /// The intent type that couldn't be generated.
+        public let intentType: IntentType
+        /// A message that describes the error.
+        public let message: String?
+
+        @inlinable
+        public init(code: IntentErrorCode, intentType: IntentType, message: String? = nil) {
+            self.code = code
+            self.intentType = intentType
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case intentType = "IntentType"
+            case message = "Message"
+        }
+    }
+
+    public struct IntentFilterCondition: AWSEncodableShape & AWSDecodableShape {
+        /// The operator used to compare the intent against the values. For PRICE_SENSITIVITY and UPGRADE_UPSELL_PROPENSITY, use INCLUSIVE, EXCLUSIVE, EQUAL, GREATER_THAN, GREATER_THAN_OR_EQUAL, LESS_THAN, or LESS_THAN_OR_EQUAL. For LAST_SEARCH_INTENT, use CONTAINS.
+        public let comparisonOperator: IntentFilterComparisonOperator
+        /// The intent to evaluate.
+        public let intent: Intent
+        /// A list of values used for comparison. For PRICE_SENSITIVITY and UPGRADE_UPSELL_PROPENSITY, specify exactly one value, HIGH or LOW. For LAST_SEARCH_INTENT, specify up to 10 search phrases. The condition is met if the last search intent of the profile contains any of the phrases.
+        public let values: [String]
+
+        @inlinable
+        public init(comparisonOperator: IntentFilterComparisonOperator, intent: Intent, values: [String]) {
+            self.comparisonOperator = comparisonOperator
+            self.intent = intent
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.values.forEach {
+                try validate($0, name: "values[]", parent: name, max: 255)
+                try validate($0, name: "values[]", parent: name, min: 1)
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 10)
+            try self.validate(self.values, name: "values", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case comparisonOperator = "ComparisonOperator"
+            case intent = "Intent"
+            case values = "Values"
+        }
+    }
+
+    public struct IntentFilterDefinition: AWSEncodableShape & AWSDecodableShape {
+        /// A list of groups of intent conditions. Only one group is supported.
+        public let groups: [IntentFilterGroup]
+        /// The operator used to combine the groups.
+        public let logicalOperator: EventTriggerLogicalOperator
+
+        @inlinable
+        public init(groups: [IntentFilterGroup], logicalOperator: EventTriggerLogicalOperator) {
+            self.groups = groups
+            self.logicalOperator = logicalOperator
+        }
+
+        public func validate(name: String) throws {
+            try self.groups.forEach {
+                try $0.validate(name: "\(name).groups[]")
+            }
+            try self.validate(self.groups, name: "groups", parent: name, max: 1)
+            try self.validate(self.groups, name: "groups", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groups = "Groups"
+            case logicalOperator = "LogicalOperator"
+        }
+    }
+
+    public struct IntentFilterGroup: AWSEncodableShape & AWSDecodableShape {
+        /// A list of intent conditions. You can specify up to 5 conditions, and each intent type can appear at most once in a group.
+        public let conditions: [IntentFilterCondition]
+        /// The operator used to combine the conditions in the group.
+        public let logicalOperator: EventTriggerLogicalOperator
+
+        @inlinable
+        public init(conditions: [IntentFilterCondition], logicalOperator: EventTriggerLogicalOperator) {
+            self.conditions = conditions
+            self.logicalOperator = logicalOperator
+        }
+
+        public func validate(name: String) throws {
+            try self.conditions.forEach {
+                try $0.validate(name: "\(name).conditions[]")
+            }
+            try self.validate(self.conditions, name: "conditions", parent: name, max: 5)
+            try self.validate(self.conditions, name: "conditions", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case conditions = "Conditions"
+            case logicalOperator = "LogicalOperator"
+        }
+    }
+
+    public struct IntentResult: AWSDecodableShape {
+        /// The intent type.
+        public let intentType: IntentType
+        /// A natural language summary of the intent. This is returned for the WEB_SESSION_SUMMARY and LAST_SEARCH_INTENT intent types.
+        public let summary: String?
+        /// The classification of the intent, such as HIGH or LOW. This is returned for the PRICE_SENSITIVITY and UPGRADE_UPSELL_PROPENSITY intent types.
+        public let value: String?
+
+        @inlinable
+        public init(intentType: IntentType, summary: String? = nil, value: String? = nil) {
+            self.intentType = intentType
+            self.summary = summary
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case intentType = "IntentType"
+            case summary = "Summary"
+            case value = "Value"
+        }
+    }
+
+    public struct IntentTypeGroup: AWSDecodableShape {
+        /// The intent domain.
+        public let intentDomain: IntentDomain
+        /// The intent types that are available for the intent domain.
+        public let types: [IntentTypeInfo]
+
+        @inlinable
+        public init(intentDomain: IntentDomain, types: [IntentTypeInfo]) {
+            self.intentDomain = intentDomain
+            self.types = types
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case intentDomain = "IntentDomain"
+            case types = "Types"
+        }
+    }
+
+    public struct IntentTypeInfo: AWSDecodableShape {
+        /// A description of the intent type.
+        public let description: String
+        /// The intent type.
+        public let intentType: IntentType
+
+        @inlinable
+        public init(description: String, intentType: IntentType) {
+            self.description = description
+            self.intentType = intentType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case intentType = "IntentType"
+        }
+    }
+
     public struct JobSchedule: AWSEncodableShape & AWSDecodableShape {
         /// The day when the Identity Resolution Job should run every week.
         public let dayOfTheWeek: JobScheduleDayOfTheWeek
@@ -7551,6 +8165,20 @@ extension CustomerProfiles {
             case numberOfMatchesFound = "NumberOfMatchesFound"
             case numberOfMergesDone = "NumberOfMergesDone"
             case numberOfProfilesReviewed = "NumberOfProfilesReviewed"
+        }
+    }
+
+    public struct LastSearchIntentConfig: AWSEncodableShape & AWSDecodableShape {
+        /// Whether the intent type is enabled.
+        public let enabled: Bool
+
+        @inlinable
+        public init(enabled: Bool) {
+            self.enabled = enabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
         }
     }
 
@@ -7974,6 +8602,61 @@ extension CustomerProfiles {
         }
     }
 
+    public struct ListDomainReplicaDefinitionsRequest: AWSEncodableShape {
+        /// The unique name of the domain.
+        public let domainName: String
+        /// The maximum number of results to return per page.
+        public let maxResults: Int?
+        /// The token for the next set of results. Use the value returned in the previous
+        /// response in the next request to retrieve the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(domainName: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.domainName = domainName
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodeQuery(self.maxResults, key: "max-results")
+            request.encodeQuery(self.nextToken, key: "next-token")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 64)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 1)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListDomainReplicaDefinitionsResponse: AWSDecodableShape {
+        /// The replica definitions of the domain.
+        public let domainReplicaDefinitions: [DomainReplicaDefinition]
+        /// If there are additional results, this is the token for the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(domainReplicaDefinitions: [DomainReplicaDefinition], nextToken: String? = nil) {
+            self.domainReplicaDefinitions = domainReplicaDefinitions
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainReplicaDefinitions = "DomainReplicaDefinitions"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListDomainsRequest: AWSEncodableShape {
         /// The maximum number of objects returned per page.
         public let maxResults: Int?
@@ -8292,6 +8975,58 @@ extension CustomerProfiles {
 
         @inlinable
         public init(items: [ListIntegrationItem]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "Items"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListIntentTypesRequest: AWSEncodableShape {
+        /// The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.
+        public let intentDomain: IntentDomain?
+        /// The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.
+        public let maxResults: Int?
+        /// The token for the next set of results. Use the value returned in the previous
+        /// response in the next request to retrieve the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(intentDomain: IntentDomain? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.intentDomain = intentDomain
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.intentDomain, key: "intent-domain")
+            request.encodeQuery(self.maxResults, key: "max-results")
+            request.encodeQuery(self.nextToken, key: "next-token")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 10)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListIntentTypesResponse: AWSDecodableShape {
+        /// A list of intent types, grouped by intent domain.
+        public let items: [IntentTypeGroup]
+        /// If there are additional results, this is the token for the next set of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [IntentTypeGroup], nextToken: String? = nil) {
             self.items = items
             self.nextToken = nextToken
         }
@@ -9751,6 +10486,20 @@ extension CustomerProfiles {
         }
     }
 
+    public struct PriceSensitivityConfig: AWSEncodableShape & AWSDecodableShape {
+        /// Whether the intent type is enabled.
+        public let enabled: Bool
+
+        @inlinable
+        public init(enabled: Bool) {
+            self.enabled = enabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
+        }
+    }
+
     public struct Profile: AWSDecodableShape {
         /// An account number that you have assigned to the customer.
         public let accountNumber: String?
@@ -10452,6 +11201,93 @@ extension CustomerProfiles {
             case tags = "Tags"
             case uri = "Uri"
             case workflowId = "WorkflowId"
+        }
+    }
+
+    public struct PutIntentDefinitionRequest: AWSEncodableShape {
+        /// The unique name of the Customer Profiles domain.
+        public let domainName: String
+        /// The intent domain of the intent definition. The only supported value is DEFAULT.
+        public let intentDomain: IntentDomain
+        /// A list of intent configurations. Each entry configures one intent type, and each intent type can appear at most once. At least one intent type must be enabled.
+        public let intents: [IntentConfig]
+        /// The tags used to organize, track, or control access for this resource. You can specify tags only when you create the intent definition. If you specify tags when you update an existing intent definition, the operation returns a BadRequestException.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(domainName: String, intentDomain: IntentDomain, intents: [IntentConfig], tags: [String: String]? = nil) {
+            self.domainName = domainName
+            self.intentDomain = intentDomain
+            self.intents = intents
+            self.tags = tags
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.intentDomain, key: "IntentDomain")
+            try container.encode(self.intents, forKey: .intents)
+            try container.encodeIfPresent(self.tags, forKey: .tags)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 64)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 1)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.validate(self.intents, name: "intents", parent: name, max: 20)
+            try self.validate(self.intents, name: "intents", parent: name, min: 1)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^(?!aws:)[a-zA-Z+-=._:/]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case intents = "Intents"
+            case tags = "Tags"
+        }
+    }
+
+    public struct PutIntentDefinitionResponse: AWSDecodableShape {
+        /// The timestamp of when the intent definition was created.
+        public let createdAt: Date
+        /// The unique name of the Customer Profiles domain.
+        public let domainName: String
+        /// The Amazon Resource Name of the intent definition.
+        public let intentDefinitionArn: String
+        /// The intent domain of the intent definition.
+        public let intentDomain: IntentDomain
+        /// The intent configurations of the intent definition.
+        public let intents: [IntentConfig]
+        /// The timestamp of when the intent definition was most recently updated.
+        public let lastUpdatedAt: Date
+        /// The tags used to organize, track, or control access for this resource.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(createdAt: Date, domainName: String, intentDefinitionArn: String, intentDomain: IntentDomain, intents: [IntentConfig], lastUpdatedAt: Date, tags: [String: String]? = nil) {
+            self.createdAt = createdAt
+            self.domainName = domainName
+            self.intentDefinitionArn = intentDefinitionArn
+            self.intentDomain = intentDomain
+            self.intents = intents
+            self.lastUpdatedAt = lastUpdatedAt
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case domainName = "DomainName"
+            case intentDefinitionArn = "IntentDefinitionArn"
+            case intentDomain = "IntentDomain"
+            case intents = "Intents"
+            case lastUpdatedAt = "LastUpdatedAt"
+            case tags = "Tags"
         }
     }
 
@@ -12676,6 +13512,58 @@ extension CustomerProfiles {
         }
     }
 
+    public struct UpdateDomainReplicaDefinitionRequest: AWSEncodableShape {
+        /// The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications. To remove the dead letter queue, specify an empty string.
+        public let deadLetterQueueUrl: String
+        /// The unique name of the domain.
+        public let domainName: String
+        /// The replica Region of the definition to update.
+        public let region: String
+
+        @inlinable
+        public init(deadLetterQueueUrl: String, domainName: String, region: String) {
+            self.deadLetterQueueUrl = deadLetterQueueUrl
+            self.domainName = domainName
+            self.region = region
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.deadLetterQueueUrl, forKey: .deadLetterQueueUrl)
+            request.encodePath(self.domainName, key: "DomainName")
+            request.encodePath(self.region, key: "Region")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.deadLetterQueueUrl, name: "deadLetterQueueUrl", parent: name, max: 255)
+            try self.validate(self.domainName, name: "domainName", parent: name, max: 64)
+            try self.validate(self.domainName, name: "domainName", parent: name, min: 1)
+            try self.validate(self.domainName, name: "domainName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.validate(self.region, name: "region", parent: name, max: 31)
+            try self.validate(self.region, name: "region", parent: name, min: 8)
+            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z]{2,4}(-[a-z]+){1,3}(-[0-9]+)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deadLetterQueueUrl = "DeadLetterQueueUrl"
+        }
+    }
+
+    public struct UpdateDomainReplicaDefinitionResponse: AWSDecodableShape {
+        /// The updated replica definition.
+        public let domainReplicaDefinition: DomainReplicaDefinition
+
+        @inlinable
+        public init(domainReplicaDefinition: DomainReplicaDefinition) {
+            self.domainReplicaDefinition = domainReplicaDefinition
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case domainReplicaDefinition = "DomainReplicaDefinition"
+        }
+    }
+
     public struct UpdateDomainRequest: AWSEncodableShape {
         /// Set to true to enabled data store for this domain.
         public let dataStore: DataStoreRequest?
@@ -12821,18 +13709,21 @@ extension CustomerProfiles {
         public let eventTriggerLimits: EventTriggerLimits?
         /// The unique name of the event trigger.
         public let eventTriggerName: String
+        /// Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.
+        public let intentFilterDefinition: IntentFilterDefinition?
         /// The unique name of the object type.
         public let objectTypeName: String?
         /// The destination is triggered only for profiles that meet the criteria of a segment definition.
         public let segmentFilter: String?
 
         @inlinable
-        public init(description: String? = nil, domainName: String, eventTriggerConditions: [EventTriggerCondition]? = nil, eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String, objectTypeName: String? = nil, segmentFilter: String? = nil) {
+        public init(description: String? = nil, domainName: String, eventTriggerConditions: [EventTriggerCondition]? = nil, eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String, intentFilterDefinition: IntentFilterDefinition? = nil, objectTypeName: String? = nil, segmentFilter: String? = nil) {
             self.description = description
             self.domainName = domainName
             self.eventTriggerConditions = eventTriggerConditions
             self.eventTriggerLimits = eventTriggerLimits
             self.eventTriggerName = eventTriggerName
+            self.intentFilterDefinition = intentFilterDefinition
             self.objectTypeName = objectTypeName
             self.segmentFilter = segmentFilter
         }
@@ -12845,6 +13736,7 @@ extension CustomerProfiles {
             try container.encodeIfPresent(self.eventTriggerConditions, forKey: .eventTriggerConditions)
             try container.encodeIfPresent(self.eventTriggerLimits, forKey: .eventTriggerLimits)
             request.encodePath(self.eventTriggerName, key: "EventTriggerName")
+            try container.encodeIfPresent(self.intentFilterDefinition, forKey: .intentFilterDefinition)
             try container.encodeIfPresent(self.objectTypeName, forKey: .objectTypeName)
             try container.encodeIfPresent(self.segmentFilter, forKey: .segmentFilter)
         }
@@ -12864,6 +13756,7 @@ extension CustomerProfiles {
             try self.validate(self.eventTriggerName, name: "eventTriggerName", parent: name, max: 64)
             try self.validate(self.eventTriggerName, name: "eventTriggerName", parent: name, min: 1)
             try self.validate(self.eventTriggerName, name: "eventTriggerName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.intentFilterDefinition?.validate(name: "\(name).intentFilterDefinition")
             try self.validate(self.objectTypeName, name: "objectTypeName", parent: name, max: 255)
             try self.validate(self.objectTypeName, name: "objectTypeName", parent: name, min: 1)
             try self.validate(self.objectTypeName, name: "objectTypeName", parent: name, pattern: "^[a-zA-Z_][a-zA-Z_0-9-]*$")
@@ -12876,6 +13769,7 @@ extension CustomerProfiles {
             case description = "Description"
             case eventTriggerConditions = "EventTriggerConditions"
             case eventTriggerLimits = "EventTriggerLimits"
+            case intentFilterDefinition = "IntentFilterDefinition"
             case objectTypeName = "ObjectTypeName"
             case segmentFilter = "SegmentFilter"
         }
@@ -12892,6 +13786,8 @@ extension CustomerProfiles {
         public let eventTriggerLimits: EventTriggerLimits?
         /// The unique name of the event trigger.
         public let eventTriggerName: String?
+        /// The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.
+        public let intentFilterDefinition: IntentFilterDefinition?
         /// The timestamp of when the event trigger was most recently updated.
         public let lastUpdatedAt: Date?
         /// The unique name of the object type.
@@ -12902,12 +13798,13 @@ extension CustomerProfiles {
         public let tags: [String: String]?
 
         @inlinable
-        public init(createdAt: Date? = nil, description: String? = nil, eventTriggerConditions: [EventTriggerCondition]? = nil, eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String? = nil, lastUpdatedAt: Date? = nil, objectTypeName: String? = nil, segmentFilter: String? = nil, tags: [String: String]? = nil) {
+        public init(createdAt: Date? = nil, description: String? = nil, eventTriggerConditions: [EventTriggerCondition]? = nil, eventTriggerLimits: EventTriggerLimits? = nil, eventTriggerName: String? = nil, intentFilterDefinition: IntentFilterDefinition? = nil, lastUpdatedAt: Date? = nil, objectTypeName: String? = nil, segmentFilter: String? = nil, tags: [String: String]? = nil) {
             self.createdAt = createdAt
             self.description = description
             self.eventTriggerConditions = eventTriggerConditions
             self.eventTriggerLimits = eventTriggerLimits
             self.eventTriggerName = eventTriggerName
+            self.intentFilterDefinition = intentFilterDefinition
             self.lastUpdatedAt = lastUpdatedAt
             self.objectTypeName = objectTypeName
             self.segmentFilter = segmentFilter
@@ -12920,6 +13817,7 @@ extension CustomerProfiles {
             case eventTriggerConditions = "EventTriggerConditions"
             case eventTriggerLimits = "EventTriggerLimits"
             case eventTriggerName = "EventTriggerName"
+            case intentFilterDefinition = "IntentFilterDefinition"
             case lastUpdatedAt = "LastUpdatedAt"
             case objectTypeName = "ObjectTypeName"
             case segmentFilter = "SegmentFilter"
@@ -13190,6 +14088,20 @@ extension CustomerProfiles {
         }
     }
 
+    public struct UpgradeUpsellPropensityConfig: AWSEncodableShape & AWSDecodableShape {
+        /// Whether the intent type is enabled.
+        public let enabled: Bool
+
+        @inlinable
+        public init(enabled: Bool) {
+            self.enabled = enabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
+        }
+    }
+
     public struct UploadJobItem: AWSDecodableShape {
         /// The timestamp when the upload job was completed.
         public let completedAt: Date?
@@ -13243,6 +14155,20 @@ extension CustomerProfiles {
         private enum CodingKeys: String, CodingKey {
             case end = "End"
             case start = "Start"
+        }
+    }
+
+    public struct WebSessionSummaryConfig: AWSEncodableShape & AWSDecodableShape {
+        /// Whether the intent type is enabled.
+        public let enabled: Bool
+
+        @inlinable
+        public init(enabled: Bool) {
+            self.enabled = enabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
         }
     }
 
@@ -13315,6 +14241,7 @@ public struct CustomerProfilesErrorType: AWSErrorType {
     enum Code: String {
         case accessDeniedException = "AccessDeniedException"
         case badRequestException = "BadRequestException"
+        case conflictException = "ConflictException"
         case internalServerException = "InternalServerException"
         case resourceNotFoundException = "ResourceNotFoundException"
         case throttlingException = "ThrottlingException"
@@ -13342,12 +14269,20 @@ public struct CustomerProfilesErrorType: AWSErrorType {
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
     /// The input you provided is invalid.
     public static var badRequestException: Self { .init(.badRequestException) }
+    /// The request conflicts with the current state of the resource.
+    public static var conflictException: Self { .init(.conflictException) }
     /// An internal service error occurred.
     public static var internalServerException: Self { .init(.internalServerException) }
     /// The requested resource does not exist, or access was denied.
     public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
     /// You exceeded the maximum number of requests.
     public static var throttlingException: Self { .init(.throttlingException) }
+}
+
+extension CustomerProfilesErrorType: AWSServiceErrorType {
+    public static let errorCodeMap: [String: AWSErrorShape.Type] = [
+        "ConflictException": CustomerProfiles.ConflictException.self
+    ]
 }
 
 extension CustomerProfilesErrorType: Equatable {

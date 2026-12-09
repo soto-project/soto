@@ -620,18 +620,21 @@ public struct IAM: AWSService {
     /// Creates a password for the specified IAM user. A password allows an IAM user to access Amazon Web Services services through the Amazon Web Services Management Console. You can use the CLI, the Amazon Web Services API, or the Users page in the IAM console to create a password for any IAM user. Use ChangePassword to update your own existing password in the My Security Credentials page in the Amazon Web Services Management Console. For more information about managing passwords, see Managing passwords in the IAM User Guide.
     ///
     /// Parameters:
+    ///   - maxSigninSessionDuration: The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses this login profile, which is the IAM user's user name and password. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies. This setting applies only to sessions created through OAuth-based flows (signin:CreateOAuth2Token). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions.  This setting is not supported for the root user.
     ///   - password: The new password for the user. This parameter must be omitted when you make the request with an AssumeRoot session. It is required in all other cases. The regex pattern  that is used to validate this parameter is a string of characters. That string can include almost any printable  ASCII character from the space (\u0020) through the end of the ASCII character range (\u00FF).  You can also include the tab (\u0009), line feed (\u000A), and carriage return (\u000D)  characters. Any of these characters are valid in a password. However, many tools, such  as the Amazon Web Services Management Console, might restrict the ability to type certain characters because they have  special meaning within that tool.
     ///   - passwordResetRequired: Specifies whether the user is required to set a new password on next sign-in.
     ///   - userName: The name of the IAM user to create a password for. The user must already exist. This parameter is optional. If no user name is included, it defaults to the principal making the request. When you make this request with root user credentials, you must use an AssumeRoot session to omit the user name. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
     ///   - logger: Logger use during operation
     @inlinable
     public func createLoginProfile(
+        maxSigninSessionDuration: Int? = nil,
         password: String? = nil,
         passwordResetRequired: Bool? = nil,
         userName: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateLoginProfileResponse {
         let input = CreateLoginProfileRequest(
+            maxSigninSessionDuration: maxSigninSessionDuration, 
             password: password, 
             passwordResetRequired: passwordResetRequired, 
             userName: userName
@@ -639,7 +642,7 @@ public struct IAM: AWSService {
         return try await self.createLoginProfile(input, logger: logger)
     }
 
-    /// Creates an IAM entity to describe an identity provider (IdP) that supports OpenID Connect (OIDC). The OIDC provider that you create with this operation can be used as a principal in a role's trust policy. Such a policy establishes a trust relationship between Amazon Web Services and the OIDC provider. If you are using an OIDC identity provider from Google, Facebook, or Amazon Cognito, you don't need to create a separate IAM identity provider. These OIDC identity providers are already built-in to Amazon Web Services and are available for your use. Instead, you can move directly to creating new roles using your identity provider. To learn more, see Creating a role for web identity or OpenID connect federation in the IAM User Guide. When you create the IAM OIDC provider, you specify the following:   The URL of the OIDC identity provider (IdP) to trust   A list of client IDs (also known as audiences) that identify the application or applications allowed to authenticate using the OIDC provider   A list of tags that are attached to the specified IAM OIDC provider   A list of thumbprints of one or more server certificates that the IdP uses   You get all of this information from the OIDC IdP you want to use to access Amazon Web Services.  Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.   The trust for the OIDC provider is derived from the IAM provider that this operation creates. Therefore, it is best to limit access to the CreateOpenIDConnectProvider operation to highly privileged users.
+    /// Creates an IAM entity to describe an identity provider (IdP) that supports OpenID Connect (OIDC). The OIDC provider that you create with this operation can be used as a principal in a role's trust policy. Such a policy establishes a trust relationship between Amazon Web Services and the OIDC provider. If you are using an OIDC identity provider from Google, Facebook, or Amazon Cognito, you don't need to create a separate IAM identity provider. These OIDC identity providers are already built-in to Amazon Web Services and are available for your use. Instead, you can move directly to creating new roles using your identity provider. To learn more, see Creating a role for web identity or OpenID connect federation in the IAM User Guide. When you create the IAM OIDC provider, you specify the following:   The URL of the OIDC identity provider (IdP) to trust   A list of client IDs (also known as audiences) that identify the application or applications allowed to authenticate using the OIDC provider   A list of tags that are attached to the specified IAM OIDC provider   A list of thumbprints of one or more server certificates that the IdP uses   A trusted identity propagation context provider that defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see ContextProvider.   The ARN of an IAM Identity Center instance to associate with the OIDC provider. If you specify an IAM Identity Center instance, you must also specify a context provider.   You get the URL, client IDs, and thumbprints from the OIDC IdP you want to use to access Amazon Web Services.  Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.   The trust for the OIDC provider is derived from the IAM provider that this operation creates. Therefore, it is best to limit access to the CreateOpenIDConnectProvider operation to highly privileged users.  To control who can configure trusted identity propagation on an OIDC provider, use the iam:EnableIdentityPropagation, iam:EnableIdentityCenterAssociation, iam:RequestIdentityProviderIssuers, iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
     @Sendable
     @inlinable
     public func createOpenIDConnectProvider(_ input: CreateOpenIDConnectProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateOpenIDConnectProviderResponse {
@@ -652,10 +655,12 @@ public struct IAM: AWSService {
             logger: logger
         )
     }
-    /// Creates an IAM entity to describe an identity provider (IdP) that supports OpenID Connect (OIDC). The OIDC provider that you create with this operation can be used as a principal in a role's trust policy. Such a policy establishes a trust relationship between Amazon Web Services and the OIDC provider. If you are using an OIDC identity provider from Google, Facebook, or Amazon Cognito, you don't need to create a separate IAM identity provider. These OIDC identity providers are already built-in to Amazon Web Services and are available for your use. Instead, you can move directly to creating new roles using your identity provider. To learn more, see Creating a role for web identity or OpenID connect federation in the IAM User Guide. When you create the IAM OIDC provider, you specify the following:   The URL of the OIDC identity provider (IdP) to trust   A list of client IDs (also known as audiences) that identify the application or applications allowed to authenticate using the OIDC provider   A list of tags that are attached to the specified IAM OIDC provider   A list of thumbprints of one or more server certificates that the IdP uses   You get all of this information from the OIDC IdP you want to use to access Amazon Web Services.  Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.   The trust for the OIDC provider is derived from the IAM provider that this operation creates. Therefore, it is best to limit access to the CreateOpenIDConnectProvider operation to highly privileged users.
+    /// Creates an IAM entity to describe an identity provider (IdP) that supports OpenID Connect (OIDC). The OIDC provider that you create with this operation can be used as a principal in a role's trust policy. Such a policy establishes a trust relationship between Amazon Web Services and the OIDC provider. If you are using an OIDC identity provider from Google, Facebook, or Amazon Cognito, you don't need to create a separate IAM identity provider. These OIDC identity providers are already built-in to Amazon Web Services and are available for your use. Instead, you can move directly to creating new roles using your identity provider. To learn more, see Creating a role for web identity or OpenID connect federation in the IAM User Guide. When you create the IAM OIDC provider, you specify the following:   The URL of the OIDC identity provider (IdP) to trust   A list of client IDs (also known as audiences) that identify the application or applications allowed to authenticate using the OIDC provider   A list of tags that are attached to the specified IAM OIDC provider   A list of thumbprints of one or more server certificates that the IdP uses   A trusted identity propagation context provider that defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see ContextProvider.   The ARN of an IAM Identity Center instance to associate with the OIDC provider. If you specify an IAM Identity Center instance, you must also specify a context provider.   You get the URL, client IDs, and thumbprints from the OIDC IdP you want to use to access Amazon Web Services.  Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.   The trust for the OIDC provider is derived from the IAM provider that this operation creates. Therefore, it is best to limit access to the CreateOpenIDConnectProvider operation to highly privileged users.  To control who can configure trusted identity propagation on an OIDC provider, use the iam:EnableIdentityPropagation, iam:EnableIdentityCenterAssociation, iam:RequestIdentityProviderIssuers, iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
     ///
     /// Parameters:
     ///   - clientIDList: Provides a list of client IDs, also known as audiences. When a mobile or web app registers with an OpenID Connect provider, they establish a value that identifies the application. This is the value that's sent as the client_id parameter on OAuth requests. You can register multiple client IDs with the same provider. For example, you might have multiple applications that use the same OIDC provider. You cannot register more than 100 client IDs with a single IAM OIDC provider. There is no defined format for a client ID. The CreateOpenIDConnectProviderRequest operation accepts client IDs up to 255 characters long.
+    ///   - contextProvider: The trusted identity propagation context provider configuration to associate with the OpenID Connect (OIDC) provider. The context provider defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see ContextProvider.
+    ///   - identityCenterInstanceArn: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OpenID Connect (OIDC) provider. If you specify this parameter, you must also specify ContextProvider. For the format, see InstanceMetadata in the IAM Identity Center API Reference.
     ///   - tags: A list of tags that you want to attach to the new IAM OpenID Connect (OIDC) provider. Each tag consists of a key name and an associated value. For more information about tagging, see Tagging IAM resources in the IAM User Guide.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request  fails and the resource is not created.
     ///   - thumbprintList: A list of server certificate thumbprints for the OpenID Connect (OIDC) identity provider's server certificates. Typically this list includes only one entry. However, IAM lets you have up to five thumbprints for an OIDC provider. This lets you maintain multiple thumbprints if the identity provider is rotating certificates. This parameter is optional. If it is not included, IAM will retrieve and use the top intermediate certificate authority (CA) thumbprint of the OpenID Connect identity provider server certificate. The server certificate thumbprint is the hex-encoded SHA-1 hash value of the X.509 certificate used by the domain where the OpenID Connect provider makes its keys available. It is always a 40-character string. For example, assume that the OIDC provider is server.example.com and the provider stores its keys at https://keys.server.example.com/openid-connect. In that case, the thumbprint string would be the hex-encoded SHA-1 hash value of the certificate used by https://keys.server.example.com.  For more information about obtaining the OIDC provider thumbprint, see Obtaining the thumbprint for an OpenID Connect provider in the IAM user Guide.  If your OIDC provider's discovery endpoint and JWKS endpoint (jwks_uri) use different certificates or hosts, include the thumbprints for both endpoints in this list.
     ///   - url: The URL of the identity provider. The URL must begin with https:// and should correspond to the iss claim in the provider's OpenID Connect ID tokens. Per the OIDC standard, path components are allowed but query parameters are not. Typically the URL consists of only a hostname, like https://server.example.org or https://example.com. The URL should not contain a port number.  You cannot register the same provider multiple times in a single Amazon Web Services account. If you try to submit a URL that has already been used for an OpenID Connect provider in the Amazon Web Services account, you will get an error.
@@ -663,6 +668,8 @@ public struct IAM: AWSService {
     @inlinable
     public func createOpenIDConnectProvider(
         clientIDList: [String]? = nil,
+        contextProvider: ContextProvider? = nil,
+        identityCenterInstanceArn: String? = nil,
         tags: [Tag]? = nil,
         thumbprintList: [String]? = nil,
         url: String,
@@ -670,6 +677,8 @@ public struct IAM: AWSService {
     ) async throws -> CreateOpenIDConnectProviderResponse {
         let input = CreateOpenIDConnectProviderRequest(
             clientIDList: clientIDList, 
+            contextProvider: contextProvider, 
+            identityCenterInstanceArn: identityCenterInstanceArn, 
             tags: tags, 
             thumbprintList: thumbprintList, 
             url: url
@@ -772,6 +781,7 @@ public struct IAM: AWSService {
     ///   - assumeRolePolicyDocument: The trust relationship policy document that grants an entity permission to assume the role. In IAM, you must provide a JSON policy that has been converted to a string. However, for CloudFormation templates formatted in YAML, you can provide the policy in JSON or YAML format. CloudFormation always converts a YAML policy to JSON format before submitting it to IAM. The regex pattern  used to validate this parameter is a string of characters consisting of the following:   Any printable ASCII  character ranging from the space character (\u0020) through the end of the ASCII character range   The printable characters in the Basic Latin and  Latin-1 Supplement character set  (through \u00FF)   The special characters tab (\u0009), line feed (\u000A), and  carriage return (\u000D)   Upon success, the response includes the same trust policy in JSON format.
     ///   - description: A description of the role.
     ///   - maxSessionDuration: The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours. Anyone who assumes the role from the CLI or API can use the DurationSeconds API parameter or the duration-seconds CLI parameter to request a longer session. The MaxSessionDuration setting determines the maximum duration that can be requested using the DurationSeconds parameter. If users don't specify a value for the DurationSeconds parameter, their security credentials are valid for one hour by default. This applies when you use the AssumeRole* API operations or the assume-role* CLI operations but does not apply when you use those operations to create a console URL. For more information, see Using IAM roles in the IAM User Guide.
+    ///   - maxSigninSessionDuration: The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (signin:CreateOAuth2Token), such as the AWS CLI (aws login), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting is independent of MaxSessionDuration. If this parameter is not set, the default session duration equals the role's MaxSessionDuration.
     ///   - path:  The path to the role. For more information about paths, see IAM Identifiers in the IAM User Guide. This parameter is optional. If it is not included, it defaults to a slash (/). This parameter allows (through its regex pattern) a string of characters consisting  of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (\u0021) through the DEL character (\u007F), including  most punctuation characters, digits, and upper and lowercased letters.
     ///   - permissionsBoundary: The ARN of the managed policy that is used to set the permissions boundary for the role. A permissions boundary policy defines the maximum permissions that identity-based policies can grant to an entity, but does not grant permissions. Permissions boundaries do not define the maximum permissions that a resource-based policy can grant to an entity. To learn more, see Permissions boundaries for IAM entities in the IAM User Guide. For more information about policy types, see Policy types in the IAM User Guide.
     ///   - roleName: The name of the role to create. IAM user, group, role, and policy names must be unique within the account. Names are not distinguished by case. For example, you cannot create resources named both "MyResource" and "myresource". This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
@@ -782,6 +792,7 @@ public struct IAM: AWSService {
         assumeRolePolicyDocument: String,
         description: String? = nil,
         maxSessionDuration: Int? = nil,
+        maxSigninSessionDuration: Int? = nil,
         path: String? = nil,
         permissionsBoundary: String? = nil,
         roleName: String,
@@ -792,6 +803,7 @@ public struct IAM: AWSService {
             assumeRolePolicyDocument: assumeRolePolicyDocument, 
             description: description, 
             maxSessionDuration: maxSessionDuration, 
+            maxSigninSessionDuration: maxSigninSessionDuration, 
             path: path, 
             permissionsBoundary: permissionsBoundary, 
             roleName: roleName, 
@@ -800,7 +812,7 @@ public struct IAM: AWSService {
         return try await self.createRole(input, logger: logger)
     }
 
-    /// Creates an IAM resource that describes an identity provider (IdP) that supports SAML 2.0. The SAML provider resource that you create with this operation can be used as a principal in an IAM role's trust policy. Such a policy can enable federated users who sign in using the SAML IdP to assume the role. You can create an IAM role that supports Web-based single sign-on (SSO) to the Amazon Web Services Management Console or one that supports API access to Amazon Web Services. When you create the SAML provider resource, you upload a SAML metadata document that you get from your IdP. That document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that the IdP sends. You must generate the metadata document using the identity management software that is used as your organization's IdP.  This operation requires Signature Version 4.  For more information, see Enabling SAML 2.0 federated users to access the Amazon Web Services Management Console and About SAML 2.0-based federation in the IAM User Guide.
+    /// Creates an IAM resource that describes an identity provider (IdP) that supports SAML 2.0. The SAML provider resource that you create with this operation can be used as a principal in an IAM role's trust policy. Such a policy can enable federated users who sign in using the SAML IdP to assume the role. You can create an IAM role that supports Web-based single sign-on (SSO) to the Amazon Web Services Management Console or one that supports API access to Amazon Web Services. When you create the SAML provider resource, you upload a SAML metadata document that you get from your IdP. That document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that the IdP sends. You must generate the metadata document using the identity management software that is used as your organization's IdP.  This operation requires Signature Version 4.  For more information, see Enabling SAML 2.0 federated users to access the Amazon Web Services Management Console and About SAML 2.0-based federation in the IAM User Guide. To control who can configure trusted identity propagation on a SAML provider, use the iam:EnableIdentityPropagation, iam:EnableIdentityCenterAssociation, iam:RequestIdentityProviderIssuers, iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
     @Sendable
     @inlinable
     public func createSAMLProvider(_ input: CreateSAMLProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSAMLProviderResponse {
@@ -813,11 +825,13 @@ public struct IAM: AWSService {
             logger: logger
         )
     }
-    /// Creates an IAM resource that describes an identity provider (IdP) that supports SAML 2.0. The SAML provider resource that you create with this operation can be used as a principal in an IAM role's trust policy. Such a policy can enable federated users who sign in using the SAML IdP to assume the role. You can create an IAM role that supports Web-based single sign-on (SSO) to the Amazon Web Services Management Console or one that supports API access to Amazon Web Services. When you create the SAML provider resource, you upload a SAML metadata document that you get from your IdP. That document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that the IdP sends. You must generate the metadata document using the identity management software that is used as your organization's IdP.  This operation requires Signature Version 4.  For more information, see Enabling SAML 2.0 federated users to access the Amazon Web Services Management Console and About SAML 2.0-based federation in the IAM User Guide.
+    /// Creates an IAM resource that describes an identity provider (IdP) that supports SAML 2.0. The SAML provider resource that you create with this operation can be used as a principal in an IAM role's trust policy. Such a policy can enable federated users who sign in using the SAML IdP to assume the role. You can create an IAM role that supports Web-based single sign-on (SSO) to the Amazon Web Services Management Console or one that supports API access to Amazon Web Services. When you create the SAML provider resource, you upload a SAML metadata document that you get from your IdP. That document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that the IdP sends. You must generate the metadata document using the identity management software that is used as your organization's IdP.  This operation requires Signature Version 4.  For more information, see Enabling SAML 2.0 federated users to access the Amazon Web Services Management Console and About SAML 2.0-based federation in the IAM User Guide. To control who can configure trusted identity propagation on a SAML provider, use the iam:EnableIdentityPropagation, iam:EnableIdentityCenterAssociation, iam:RequestIdentityProviderIssuers, iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
     ///
     /// Parameters:
     ///   - addPrivateKey: The private key generated from your external identity provider. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions.
     ///   - assertionEncryptionMode: Specifies the encryption setting for the SAML provider.
+    ///   - contextProvider: The trusted identity propagation context provider configuration to associate with the SAML provider. The context provider defines how the subject is derived and how keys from the provider's SAML assertion are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see ContextProvider.
+    ///   - identityCenterInstanceArn: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. If you specify this parameter, you must also specify ContextProvider. For the format, see InstanceMetadata in the IAM Identity Center API Reference.
     ///   - name: The name of the provider to create. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
     ///   - samlMetadataDocument: An XML document generated by an identity provider (IdP) that supports SAML 2.0. The document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that are received from the IdP. You must generate the metadata document using the identity management software that is used as your organization's IdP. For more information, see About SAML 2.0-based federation in the IAM User Guide
     ///   - tags: A list of tags that you want to attach to the new IAM SAML provider. Each tag consists of a key name and an associated value. For more information about tagging, see Tagging IAM resources in the IAM User Guide.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request  fails and the resource is not created.
@@ -826,6 +840,8 @@ public struct IAM: AWSService {
     public func createSAMLProvider(
         addPrivateKey: String? = nil,
         assertionEncryptionMode: AssertionEncryptionModeType? = nil,
+        contextProvider: ContextProvider? = nil,
+        identityCenterInstanceArn: String? = nil,
         name: String,
         samlMetadataDocument: String,
         tags: [Tag]? = nil,
@@ -834,6 +850,8 @@ public struct IAM: AWSService {
         let input = CreateSAMLProviderRequest(
             addPrivateKey: addPrivateKey, 
             assertionEncryptionMode: assertionEncryptionMode, 
+            contextProvider: contextProvider, 
+            identityCenterInstanceArn: identityCenterInstanceArn, 
             name: name, 
             samlMetadataDocument: samlMetadataDocument, 
             tags: tags
@@ -982,6 +1000,138 @@ public struct IAM: AWSService {
             virtualMFADeviceName: virtualMFADeviceName
         )
         return try await self.createVirtualMFADevice(input, logger: logger)
+    }
+
+    /// Creates a workload identity provider in your account or in your organization, according to ResourceScope. A provider is the issuer and the trust boundary for every workload identifier minted under it. The provider's name must be unique within the collection it is created in. A name conflict returns EntityAlreadyExistsException. IAM creates one JSON Web Token (JWT) outbound signer for each supported signing algorithm along with the provider.
+    @Sendable
+    @inlinable
+    public func createWorkloadIdentityProvider(_ input: CreateWorkloadIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkloadIdentityProviderResponse {
+        try await self.client.execute(
+            operation: "CreateWorkloadIdentityProvider", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a workload identity provider in your account or in your organization, according to ResourceScope. A provider is the issuer and the trust boundary for every workload identifier minted under it. The provider's name must be unique within the collection it is created in. A name conflict returns EntityAlreadyExistsException. IAM creates one JSON Web Token (JWT) outbound signer for each supported signing algorithm along with the provider.
+    ///
+    /// Parameters:
+    ///   - description: A description of the provider. If you omit it, the provider carries no description and responses omit the Description element.
+    ///   - providerName: The friendly name of the provider to create. The name must be unique within the collection the provider is created in, and it becomes the resource name segment of the provider's ARN.
+    ///   - resourceScope: The scope the provider is created at, which is fixed at creation. ACCOUNT creates the provider in your account and ORGANIZATION creates it in your organization. If you do not include this parameter, it defaults to ACCOUNT.
+    ///   - scheme: The naming scheme of the identifiers minted under the provider.    SPIFFE – Renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's WorkloadIdentityDomain.    NONE – Renders the path alone, with neither the spiffe:// prefix nor the domain.
+    ///   - tags: A list of tags that you want to attach to the new provider. Each tag consists of a key name and an associated value. Both members of a tag are required. Tag keys are case sensitive, and two tag keys that differ only in case are rejected with InvalidInputException. For more information about tagging, see Tagging IAM resources in the IAM User Guide.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request  fails and the resource is not created.
+    ///   - workloadIdentityDomain: The domain that roots the identifiers minted under the provider. Use lowercase characters only. This parameter is required when Scheme is SPIFFE, because the domain is the naming root rendered into every identifier. Do not include it when Scheme is NONE.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createWorkloadIdentityProvider(
+        description: String? = nil,
+        providerName: String,
+        resourceScope: WorkloadIdentityProviderScopeType? = nil,
+        scheme: WorkloadIdentityProviderSchemeType,
+        tags: [Tag]? = nil,
+        workloadIdentityDomain: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateWorkloadIdentityProviderResponse {
+        let input = CreateWorkloadIdentityProviderRequest(
+            description: description, 
+            providerName: providerName, 
+            resourceScope: resourceScope, 
+            scheme: scheme, 
+            tags: tags, 
+            workloadIdentityDomain: workloadIdentityDomain
+        )
+        return try await self.createWorkloadIdentityProvider(input, logger: logger)
+    }
+
+    /// Attaches an Amazon Web Services Private CA certificate authority to a workload identity provider as an X.509 outbound signer, in a slot that is empty. An outbound signer is the signing authority a provider uses to issue credentials of one format. It belongs to its provider and has no ARN of its own. IAM groups X.509 signers into slots by key algorithm. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation. The new signer starts in IN_TRANSITION and begins signing after SigningDelayInHours. Until then, the provider issues no X.509 credentials from it. To see the new signer and its StartSigningTime, call GetWorkloadIdentityProvider or ListWorkloadIdentityProviderOutboundSigners. If the slot for the certificate authority's key algorithm already holds any signer, the request fails with EntityAlreadyExistsException. That includes a signer that is disabled, VALIDATING or INACTIVE. To replace the authority in a slot, use UpdateWorkloadIdentityProviderOutboundSigner. To free the slot, use DeleteWorkloadIdentityProviderOutboundSigner. The certificate authority must meet all of the following requirements, and a certificate authority that fails any of them returns InvalidInputException:   It is in the US East (N. Virginia) Amazon Web Services Region, us-east-1.   Its status is ACTIVE.   Its type is ROOT or SUBORDINATE. A subordinate certificate authority must chain up to a root certificate authority, which is the certificate IAM publishes as the trust anchor.   Its key algorithm is one of EC_prime256v1, EC_secp384r1, EC_secp521r1, RSA_2048, RSA_3072 or RSA_4096. ML-DSA and SM2 keys are not supported.   It is a service-affiliated certificate authority created for use with IAM Workload Identity, with a UsageMode of SERVICE_AFFILIATED and a service affiliation code of IAM_WORKLOAD_IDENTITY.   IAM chooses the signature algorithm from the certificate authority's key algorithm rather than from the certificate authority's configured signing algorithm:    EC_prime256v1 signs with ECDSA_SHA_256.    EC_secp384r1 signs with ECDSA_SHA_384.    EC_secp521r1 signs with ECDSA_SHA_512.    RSA_2048 signs with RSASSA_PKCS1_V1_5_SHA_256.    RSA_3072 and RSA_4096 sign with RSASSA_PKCS1_V1_5_SHA_384.    IAM calls Amazon Web Services Private CA with your credentials, so you need the acm-pca permissions on the certificate authority. If the certificate authority is in another account, that certificate authority's resource policy must grant them too.
+    @Sendable
+    @inlinable
+    public func createWorkloadIdentityProviderOutboundSigner(_ input: CreateWorkloadIdentityProviderOutboundSignerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkloadIdentityProviderOutboundSignerResponse {
+        try await self.client.execute(
+            operation: "CreateWorkloadIdentityProviderOutboundSigner", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Attaches an Amazon Web Services Private CA certificate authority to a workload identity provider as an X.509 outbound signer, in a slot that is empty. An outbound signer is the signing authority a provider uses to issue credentials of one format. It belongs to its provider and has no ARN of its own. IAM groups X.509 signers into slots by key algorithm. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation. The new signer starts in IN_TRANSITION and begins signing after SigningDelayInHours. Until then, the provider issues no X.509 credentials from it. To see the new signer and its StartSigningTime, call GetWorkloadIdentityProvider or ListWorkloadIdentityProviderOutboundSigners. If the slot for the certificate authority's key algorithm already holds any signer, the request fails with EntityAlreadyExistsException. That includes a signer that is disabled, VALIDATING or INACTIVE. To replace the authority in a slot, use UpdateWorkloadIdentityProviderOutboundSigner. To free the slot, use DeleteWorkloadIdentityProviderOutboundSigner. The certificate authority must meet all of the following requirements, and a certificate authority that fails any of them returns InvalidInputException:   It is in the US East (N. Virginia) Amazon Web Services Region, us-east-1.   Its status is ACTIVE.   Its type is ROOT or SUBORDINATE. A subordinate certificate authority must chain up to a root certificate authority, which is the certificate IAM publishes as the trust anchor.   Its key algorithm is one of EC_prime256v1, EC_secp384r1, EC_secp521r1, RSA_2048, RSA_3072 or RSA_4096. ML-DSA and SM2 keys are not supported.   It is a service-affiliated certificate authority created for use with IAM Workload Identity, with a UsageMode of SERVICE_AFFILIATED and a service affiliation code of IAM_WORKLOAD_IDENTITY.   IAM chooses the signature algorithm from the certificate authority's key algorithm rather than from the certificate authority's configured signing algorithm:    EC_prime256v1 signs with ECDSA_SHA_256.    EC_secp384r1 signs with ECDSA_SHA_384.    EC_secp521r1 signs with ECDSA_SHA_512.    RSA_2048 signs with RSASSA_PKCS1_V1_5_SHA_256.    RSA_3072 and RSA_4096 sign with RSASSA_PKCS1_V1_5_SHA_384.    IAM calls Amazon Web Services Private CA with your credentials, so you need the acm-pca permissions on the certificate authority. If the certificate authority is in another account, that certificate authority's resource policy must grant them too.
+    ///
+    /// Parameters:
+    ///   - outboundSigner: The certificate authority to attach. Specify the X509 member.
+    ///   - signingDelayInHours: The number of hours before the new signer starts signing. During that time IAM publishes the signer's trust material, so verifiers can obtain it before the signer starts signing. Default: 1.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createWorkloadIdentityProviderOutboundSigner(
+        outboundSigner: WorkloadIdentityOutboundSignerConfiguration,
+        signingDelayInHours: Int? = nil,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateWorkloadIdentityProviderOutboundSignerResponse {
+        let input = CreateWorkloadIdentityProviderOutboundSignerRequest(
+            outboundSigner: outboundSigner, 
+            signingDelayInHours: signingDelayInHours, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.createWorkloadIdentityProviderOutboundSigner(input, logger: logger)
+    }
+
+    /// Creates a workload identity template under a workload identity provider. The operation accepts two mutually exclusive modes, and the member you supply decides which one you are in. TemplateDefinition puts the request in template definition mode, and PathPattern puts it in direct authoring mode. Use template definition mode when a service-owned definition already covers the workload you are onboarding. IAM then renders the pattern and the attestation policy for you, so there is less to get wrong. Use direct authoring mode when no definition covers your case, or when you need a pattern or an attestation policy that the available definitions do not offer.    Template definition mode – You name a service-owned definition through TemplateDefinition and supply only the values that definition leaves open. WorkloadIdentityTemplateDefinitionType carries which values a given definition leaves open and the name it gives each one. IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. In this mode, Tags is the only other request parameter you can supply.    Direct authoring mode – You must supply Name, WorkloadIdentityProviderArn and PathPattern yourself, and you can supply Description, PathPrefix, AttestationPolicy and Tags.   Because the two modes make different members mandatory, no member of this request is unconditionally required, and every parameter below therefore reads Required: No. The per-mode rules are what govern. TemplateDefinition is required in template definition mode and forbidden in direct authoring mode. Name, WorkloadIdentityProviderArn and PathPattern are required in direct authoring mode and forbidden in template definition mode, where IAM renders all three from the definition.  AttestationPolicy is optional on this operation. A policy supplied here is equivalent to one supplied later by PutWorkloadIdentityTemplateAttestationPolicy, and a template created without one admits nothing until a policy is set.
+    @Sendable
+    @inlinable
+    public func createWorkloadIdentityTemplate(_ input: CreateWorkloadIdentityTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateWorkloadIdentityTemplateResponse {
+        try await self.client.execute(
+            operation: "CreateWorkloadIdentityTemplate", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a workload identity template under a workload identity provider. The operation accepts two mutually exclusive modes, and the member you supply decides which one you are in. TemplateDefinition puts the request in template definition mode, and PathPattern puts it in direct authoring mode. Use template definition mode when a service-owned definition already covers the workload you are onboarding. IAM then renders the pattern and the attestation policy for you, so there is less to get wrong. Use direct authoring mode when no definition covers your case, or when you need a pattern or an attestation policy that the available definitions do not offer.    Template definition mode – You name a service-owned definition through TemplateDefinition and supply only the values that definition leaves open. WorkloadIdentityTemplateDefinitionType carries which values a given definition leaves open and the name it gives each one. IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. In this mode, Tags is the only other request parameter you can supply.    Direct authoring mode – You must supply Name, WorkloadIdentityProviderArn and PathPattern yourself, and you can supply Description, PathPrefix, AttestationPolicy and Tags.   Because the two modes make different members mandatory, no member of this request is unconditionally required, and every parameter below therefore reads Required: No. The per-mode rules are what govern. TemplateDefinition is required in template definition mode and forbidden in direct authoring mode. Name, WorkloadIdentityProviderArn and PathPattern are required in direct authoring mode and forbidden in template definition mode, where IAM renders all three from the definition.  AttestationPolicy is optional on this operation. A policy supplied here is equivalent to one supplied later by PutWorkloadIdentityTemplateAttestationPolicy, and a template created without one admits nothing until a policy is set.
+    ///
+    /// Parameters:
+    ///   - attestationPolicy: The attestation policy that decides which workloads can be attested through the template. A policy supplied here is equivalent to one supplied later by PutWorkloadIdentityTemplateAttestationPolicy. Forbidden in template definition mode, where the service renders the policy from the definition.
+    ///   - description: A description of the template. If you omit it, the template carries no description and responses omit the Description element. Forbidden in template definition mode.
+    ///   - name: The name of the template. It is the leaf of the template's own resource ARN and it does not appear in any rendered identifier. Required in direct authoring mode, and forbidden in template definition mode.
+    ///   - pathPattern: The pattern that workload identifiers are rendered from. For the pattern grammar, and for the checks the regular expression cannot express, see WorkloadIdentityTemplatePathPatternType. Required in direct authoring mode, and forbidden in template definition mode, where the service renders it from the definition.
+    ///   - pathPrefix: The namespace between the provider's naming root and the rendered pattern. Segments only, with no leading slash, no trailing slash and no empty segment. Forbidden in template definition mode.
+    ///   - resourceScope: The scope the template is created at. An ORGANIZATION-scoped template belongs to your organization. If you do not include this parameter, it defaults to ACCOUNT. An ORGANIZATION-scoped template must reference an organization-scoped provider. An ACCOUNT-scoped template can reference an account-scoped provider in your account or an organization-scoped provider in your organization. Forbidden in template definition mode.
+    ///   - tags: A list of tags that you want to attach to the new template. Each tag consists of a key name and an associated value. Tag keys are case sensitive, and two tag keys that differ only in case are rejected with InvalidInputException. For more information about tagging, see Tagging IAM resources in the IAM User Guide.  Tags is accepted in both modes. A template definition never carries tags of its own.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request  fails and the resource is not created.
+    ///   - templateDefinition: The service-owned definition to render the template from, carrying only the values that definition leaves open. For the values a definition leaves open and the name of each, see WorkloadIdentityTemplateDefinitionType. Supplying this parameter selects template definition mode. It is forbidden in direct authoring mode.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider to create the template under. Required in direct authoring mode, and forbidden in template definition mode, where the service renders it from the definition.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createWorkloadIdentityTemplate(
+        attestationPolicy: String? = nil,
+        description: String? = nil,
+        name: String? = nil,
+        pathPattern: String? = nil,
+        pathPrefix: String? = nil,
+        resourceScope: WorkloadIdentityResourceScopeType? = nil,
+        tags: [Tag]? = nil,
+        templateDefinition: WorkloadIdentityTemplateDefinitionType? = nil,
+        workloadIdentityProviderArn: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateWorkloadIdentityTemplateResponse {
+        let input = CreateWorkloadIdentityTemplateRequest(
+            attestationPolicy: attestationPolicy, 
+            description: description, 
+            name: name, 
+            pathPattern: pathPattern, 
+            pathPrefix: pathPrefix, 
+            resourceScope: resourceScope, 
+            tags: tags, 
+            templateDefinition: templateDefinition, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.createWorkloadIdentityTemplate(input, logger: logger)
     }
 
     /// Deactivates the specified MFA device and removes it from association with the user name for which it was originally enabled. For more information about creating and working with virtual MFA devices, see Enabling a virtual multi-factor authentication (MFA) device in the IAM User Guide.
@@ -1209,7 +1359,7 @@ public struct IAM: AWSService {
         return try await self.deleteLoginProfile(input, logger: logger)
     }
 
-    /// Deletes an OpenID Connect identity provider (IdP) resource object in IAM. Deleting an IAM OIDC provider resource does not update any roles that reference the provider as a principal in their trust policies. Any attempt to assume a role that references a deleted provider fails. This operation is idempotent; it does not fail or return an error if you call the operation for a provider that does not exist.
+    /// Deletes an OpenID Connect identity provider (IdP) resource object in IAM. Deleting the provider also deletes its trusted identity propagation context provider and removes any IAM Identity Center instance association. Deleting an IAM OIDC provider resource does not update any roles that reference the provider as a principal in their trust policies. Any attempt to assume a role that references a deleted provider fails.
     @Sendable
     @inlinable
     public func deleteOpenIDConnectProvider(_ input: DeleteOpenIDConnectProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -1222,7 +1372,7 @@ public struct IAM: AWSService {
             logger: logger
         )
     }
-    /// Deletes an OpenID Connect identity provider (IdP) resource object in IAM. Deleting an IAM OIDC provider resource does not update any roles that reference the provider as a principal in their trust policies. Any attempt to assume a role that references a deleted provider fails. This operation is idempotent; it does not fail or return an error if you call the operation for a provider that does not exist.
+    /// Deletes an OpenID Connect identity provider (IdP) resource object in IAM. Deleting the provider also deletes its trusted identity propagation context provider and removes any IAM Identity Center instance association. Deleting an IAM OIDC provider resource does not update any roles that reference the provider as a principal in their trust policies. Any attempt to assume a role that references a deleted provider fails.
     ///
     /// Parameters:
     ///   - openIDConnectProviderArn: The Amazon Resource Name (ARN) of the IAM OpenID Connect provider resource object to delete. You can get a list of OpenID Connect provider resource ARNs by using the ListOpenIDConnectProviders operation.
@@ -1691,6 +1841,154 @@ public struct IAM: AWSService {
         return try await self.deleteVirtualMFADevice(input, logger: logger)
     }
 
+    /// Deletes a workload identity provider. The provider must be empty first. A workload identity template that still references it causes DeleteConflictException. Delete every X.509 outbound signer on the provider before you delete the provider itself. A provider that does not exist returns NoSuchEntityException rather than success, so a mis-addressed ARN cannot read as a completed delete. The response carries a DeletionTaskId, a unique token that expires 24 hours after the call. Pass it to GetWorkloadIdentityProviderDeletionStatus to read the status of the deletion.
+    @Sendable
+    @inlinable
+    public func deleteWorkloadIdentityProvider(_ input: DeleteWorkloadIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkloadIdentityProviderResponse {
+        try await self.client.execute(
+            operation: "DeleteWorkloadIdentityProvider", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a workload identity provider. The provider must be empty first. A workload identity template that still references it causes DeleteConflictException. Delete every X.509 outbound signer on the provider before you delete the provider itself. A provider that does not exist returns NoSuchEntityException rather than success, so a mis-addressed ARN cannot read as a completed delete. The response carries a DeletionTaskId, a unique token that expires 24 hours after the call. Pass it to GetWorkloadIdentityProviderDeletionStatus to read the status of the deletion.
+    ///
+    /// Parameters:
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the provider to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteWorkloadIdentityProvider(
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteWorkloadIdentityProviderResponse {
+        let input = DeleteWorkloadIdentityProviderRequest(
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.deleteWorkloadIdentityProvider(input, logger: logger)
+    }
+
+    /// Permanently removes one X.509 outbound signer entry from a workload identity provider. The provider stops signing with that entry's certificate authority, and IAM stops publishing the entry's trust material. The certificate authority itself is not deleted. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.  Credentials issued by a deleted signer can no longer be verified. To stop signing while keeping existing credentials verifiable, use DisableWorkloadIdentityProviderOutboundSigner and wait until the signer is INACTIVE before you delete it.  You can delete a VALIDATING or an INACTIVE entry. IAM rejects an ACTIVE or an IN_TRANSITION entry with InvalidInputException, so disable the signer first. You identify the entry by its certificate authority, through the identifier and the account. IAM removes only that entry, even if the slot holds others. After you delete the last entry in a slot, CreateWorkloadIdentityProviderOutboundSigner can fill the slot again. IAM releases the association in Amazon Web Services Private CA using your credentials. If Amazon Web Services Private CA refuses to release the association, IAM removes nothing. If Amazon Web Services Private CA reports that the association is already gone, the deletion goes ahead. In neither case is the certificate authority or its certificate deleted. The certificate authority remains in Amazon Web Services Private CA in your account, and deleting it there is a separate action that you take yourself. Delete every X.509 outbound signer on a provider before you delete the provider itself.
+    @Sendable
+    @inlinable
+    public func deleteWorkloadIdentityProviderOutboundSigner(_ input: DeleteWorkloadIdentityProviderOutboundSignerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkloadIdentityProviderOutboundSignerResponse {
+        try await self.client.execute(
+            operation: "DeleteWorkloadIdentityProviderOutboundSigner", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Permanently removes one X.509 outbound signer entry from a workload identity provider. The provider stops signing with that entry's certificate authority, and IAM stops publishing the entry's trust material. The certificate authority itself is not deleted. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.  Credentials issued by a deleted signer can no longer be verified. To stop signing while keeping existing credentials verifiable, use DisableWorkloadIdentityProviderOutboundSigner and wait until the signer is INACTIVE before you delete it.  You can delete a VALIDATING or an INACTIVE entry. IAM rejects an ACTIVE or an IN_TRANSITION entry with InvalidInputException, so disable the signer first. You identify the entry by its certificate authority, through the identifier and the account. IAM removes only that entry, even if the slot holds others. After you delete the last entry in a slot, CreateWorkloadIdentityProviderOutboundSigner can fill the slot again. IAM releases the association in Amazon Web Services Private CA using your credentials. If Amazon Web Services Private CA refuses to release the association, IAM removes nothing. If Amazon Web Services Private CA reports that the association is already gone, the deletion goes ahead. In neither case is the certificate authority or its certificate deleted. The certificate authority remains in Amazon Web Services Private CA in your account, and deleting it there is a separate action that you take yourself. Delete every X.509 outbound signer on a provider before you delete the provider itself.
+    ///
+    /// Parameters:
+    ///   - outboundSigner: The certificate authority of the signer to delete. Specify the X509 member. AccountId must match the account recorded for the signer.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteWorkloadIdentityProviderOutboundSigner(
+        outboundSigner: WorkloadIdentityOutboundSignerConfiguration,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteWorkloadIdentityProviderOutboundSignerResponse {
+        let input = DeleteWorkloadIdentityProviderOutboundSignerRequest(
+            outboundSigner: outboundSigner, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.deleteWorkloadIdentityProviderOutboundSigner(input, logger: logger)
+    }
+
+    /// Removes the resource policy from a workload identity provider and leaves the provider in place.  Removing the policy while member accounts hold records bound to this provider leaves those members unable to delete their own records, because DeleteWorkloadIdentityTemplate requires iam:DisassociateWorkloadIdentityTemplate permission on the provider.
+    @Sendable
+    @inlinable
+    public func deleteWorkloadIdentityProviderResourcePolicy(_ input: DeleteWorkloadIdentityProviderResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkloadIdentityProviderResourcePolicyResponse {
+        try await self.client.execute(
+            operation: "DeleteWorkloadIdentityProviderResourcePolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the resource policy from a workload identity provider and leaves the provider in place.  Removing the policy while member accounts hold records bound to this provider leaves those members unable to delete their own records, because DeleteWorkloadIdentityTemplate requires iam:DisassociateWorkloadIdentityTemplate permission on the provider.
+    ///
+    /// Parameters:
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the provider whose resource policy you want to remove.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteWorkloadIdentityProviderResourcePolicy(
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteWorkloadIdentityProviderResourcePolicyResponse {
+        let input = DeleteWorkloadIdentityProviderResourcePolicyRequest(
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.deleteWorkloadIdentityProviderResourcePolicy(input, logger: logger)
+    }
+
+    /// Deletes a workload identity template, addressed by its own ARN. A template that does not exist returns NoSuchEntityException rather than success, so a mis-addressed ARN cannot read as a completed delete.
+    @Sendable
+    @inlinable
+    public func deleteWorkloadIdentityTemplate(_ input: DeleteWorkloadIdentityTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkloadIdentityTemplateResponse {
+        try await self.client.execute(
+            operation: "DeleteWorkloadIdentityTemplate", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a workload identity template, addressed by its own ARN. A template that does not exist returns NoSuchEntityException rather than success, so a mis-addressed ARN cannot read as a completed delete.
+    ///
+    /// Parameters:
+    ///   - workloadIdentityTemplateArn: The Amazon Resource Name (ARN) of the template to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteWorkloadIdentityTemplate(
+        workloadIdentityTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteWorkloadIdentityTemplateResponse {
+        let input = DeleteWorkloadIdentityTemplateRequest(
+            workloadIdentityTemplateArn: workloadIdentityTemplateArn
+        )
+        return try await self.deleteWorkloadIdentityTemplate(input, logger: logger)
+    }
+
+    /// Removes a workload identity template's attestation policy and leaves the template itself in place. The template admits nothing until a policy is set again. A template that holds no policy returns NoSuchEntityException rather than success.
+    @Sendable
+    @inlinable
+    public func deleteWorkloadIdentityTemplateAttestationPolicy(_ input: DeleteWorkloadIdentityTemplateAttestationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteWorkloadIdentityTemplateAttestationPolicyResponse {
+        try await self.client.execute(
+            operation: "DeleteWorkloadIdentityTemplateAttestationPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes a workload identity template's attestation policy and leaves the template itself in place. The template admits nothing until a policy is set again. A template that holds no policy returns NoSuchEntityException rather than success.
+    ///
+    /// Parameters:
+    ///   - workloadIdentityTemplateArn: The Amazon Resource Name (ARN) of the template whose policy is removed.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteWorkloadIdentityTemplateAttestationPolicy(
+        workloadIdentityTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteWorkloadIdentityTemplateAttestationPolicyResponse {
+        let input = DeleteWorkloadIdentityTemplateAttestationPolicyRequest(
+            workloadIdentityTemplateArn: workloadIdentityTemplateArn
+        )
+        return try await self.deleteWorkloadIdentityTemplateAttestationPolicy(input, logger: logger)
+    }
+
     /// Removes the specified managed policy from the specified IAM group. A group can also have inline policies embedded with it. To delete an inline policy, use DeleteGroupPolicy. For information about policies, see Managed policies and inline policies in the IAM User Guide.
     @Sendable
     @inlinable
@@ -1787,6 +2085,32 @@ public struct IAM: AWSService {
         return try await self.detachUserPolicy(input, logger: logger)
     }
 
+    /// Disables your organization's ability to create organization-level resources. An organization-level resource is an IAM resource that your organization owns instead of an individual Amazon Web Services account owning it. After you disable this capability, your organization returns to its default state and cannot create organization-level resources until the management account enables the capability again. The organization-level resources that this capability governs include workload identity providers and workload identity templates that you create with a ResourceScope of ORGANIZATION. Delete your organization's organization-level resources before you call this operation. If any organization-level resource still exists, IAM rejects the request with OrganizationLevelResourcesExistException. To delete an organization-scoped workload identity provider or workload identity template, see DeleteWorkloadIdentityProvider and DeleteWorkloadIdentityTemplate. This operation acts on the organization that the calling account belongs to. Only the management account of that organization can call this operation. A delegated administrator for IAM cannot call it.
+    @Sendable
+    @inlinable
+    public func disableOrganizationLevelResources(_ input: DisableOrganizationLevelResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableOrganizationLevelResourcesResponse {
+        try await self.client.execute(
+            operation: "DisableOrganizationLevelResources", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Disables your organization's ability to create organization-level resources. An organization-level resource is an IAM resource that your organization owns instead of an individual Amazon Web Services account owning it. After you disable this capability, your organization returns to its default state and cannot create organization-level resources until the management account enables the capability again. The organization-level resources that this capability governs include workload identity providers and workload identity templates that you create with a ResourceScope of ORGANIZATION. Delete your organization's organization-level resources before you call this operation. If any organization-level resource still exists, IAM rejects the request with OrganizationLevelResourcesExistException. To delete an organization-scoped workload identity provider or workload identity template, see DeleteWorkloadIdentityProvider and DeleteWorkloadIdentityTemplate. This operation acts on the organization that the calling account belongs to. Only the management account of that organization can call this operation. A delegated administrator for IAM cannot call it.
+    ///
+    /// Parameters:
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disableOrganizationLevelResources(
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisableOrganizationLevelResourcesResponse {
+        let input = DisableOrganizationLevelResourcesRequest(
+        )
+        return try await self.disableOrganizationLevelResources(input, logger: logger)
+    }
+
     /// Disables the management of privileged root user credentials across member accounts in your organization. When you disable this feature, the management account and the delegated administrator for IAM can no longer manage root user credentials for member accounts in your organization.
     @Sendable
     @inlinable
@@ -1852,6 +2176,38 @@ public struct IAM: AWSService {
         )
     }
 
+    /// Immediately stops a workload identity provider from issuing X.509 credentials. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.    It stops every X.509 signer that is signing or waiting to sign – That includes both halves of a rotation in progress, across all slots. A signing entry gets an EndSigningTime of now, and an entry still in IN_TRANSITION stops before it ever signs.    It keeps trust material published for 12 hours – Every stopped entry gets a DiscoveryExpirationTime of now plus 12 hours, so credentials it already issued keep verifying. Stopped entries become VALIDATING, then INACTIVE after 12 hours.    It removes nothing – IAM keeps the certificate authority associations and the signer configuration, so EnableWorkloadIdentityProviderOutboundSigner can resume signing.    It is idempotent – Calling it again while a signer is still VALIDATING succeeds and changes nothing.
+    @Sendable
+    @inlinable
+    public func disableWorkloadIdentityProviderOutboundSigner(_ input: DisableWorkloadIdentityProviderOutboundSignerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisableWorkloadIdentityProviderOutboundSignerResponse {
+        try await self.client.execute(
+            operation: "DisableWorkloadIdentityProviderOutboundSigner", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Immediately stops a workload identity provider from issuing X.509 credentials. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.    It stops every X.509 signer that is signing or waiting to sign – That includes both halves of a rotation in progress, across all slots. A signing entry gets an EndSigningTime of now, and an entry still in IN_TRANSITION stops before it ever signs.    It keeps trust material published for 12 hours – Every stopped entry gets a DiscoveryExpirationTime of now plus 12 hours, so credentials it already issued keep verifying. Stopped entries become VALIDATING, then INACTIVE after 12 hours.    It removes nothing – IAM keeps the certificate authority associations and the signer configuration, so EnableWorkloadIdentityProviderOutboundSigner can resume signing.    It is idempotent – Calling it again while a signer is still VALIDATING succeeds and changes nothing.
+    ///
+    /// Parameters:
+    ///   - signerType: The credential format to disable. The value must be X509. IAM rejects JWT, because IAM manages the outbound signers for JWT credentials, and you cannot disable, enable or delete them.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disableWorkloadIdentityProviderOutboundSigner(
+        signerType: WorkloadIdentityOutboundSignerTypeType,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisableWorkloadIdentityProviderOutboundSignerResponse {
+        let input = DisableWorkloadIdentityProviderOutboundSignerRequest(
+            signerType: signerType, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.disableWorkloadIdentityProviderOutboundSigner(input, logger: logger)
+    }
+
     /// Enables the specified MFA device and associates it with the specified IAM user. When enabled, the MFA device is required for every subsequent login by the IAM user associated with the device.
     @Sendable
     @inlinable
@@ -1888,6 +2244,32 @@ public struct IAM: AWSService {
             userName: userName
         )
         return try await self.enableMFADevice(input, logger: logger)
+    }
+
+    /// Enables your organization to create organization-level resources. An organization-level resource is an IAM resource that your organization owns instead of an individual Amazon Web Services account owning it. Creating organization-level resources is an opt-in capability. Your organization cannot create organization-level resources until the management account enables the capability by calling this operation. The organization-level resources that this capability governs include workload identity providers and workload identity templates that you create with a ResourceScope of ORGANIZATION. For more information, see CreateWorkloadIdentityProvider and CreateWorkloadIdentityTemplate. This operation acts on the organization that the calling account belongs to. Only the management account of that organization can call this operation. A delegated administrator for IAM cannot call it. Before you call this operation, your organization must be configured with the following settings:   You must manage your Amazon Web Services accounts in Organizations.   Your organization must have All features enabled. For more information, see Available feature sets in the Organizations User Guide.   Enable trusted access for Identity and Access Management in Organizations. For details, see IAM and Organizations in the Organizations User Guide.
+    @Sendable
+    @inlinable
+    public func enableOrganizationLevelResources(_ input: EnableOrganizationLevelResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableOrganizationLevelResourcesResponse {
+        try await self.client.execute(
+            operation: "EnableOrganizationLevelResources", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Enables your organization to create organization-level resources. An organization-level resource is an IAM resource that your organization owns instead of an individual Amazon Web Services account owning it. Creating organization-level resources is an opt-in capability. Your organization cannot create organization-level resources until the management account enables the capability by calling this operation. The organization-level resources that this capability governs include workload identity providers and workload identity templates that you create with a ResourceScope of ORGANIZATION. For more information, see CreateWorkloadIdentityProvider and CreateWorkloadIdentityTemplate. This operation acts on the organization that the calling account belongs to. Only the management account of that organization can call this operation. A delegated administrator for IAM cannot call it. Before you call this operation, your organization must be configured with the following settings:   You must manage your Amazon Web Services accounts in Organizations.   Your organization must have All features enabled. For more information, see Available feature sets in the Organizations User Guide.   Enable trusted access for Identity and Access Management in Organizations. For details, see IAM and Organizations in the Organizations User Guide.
+    ///
+    /// Parameters:
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func enableOrganizationLevelResources(
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> EnableOrganizationLevelResourcesResponse {
+        let input = EnableOrganizationLevelResourcesRequest(
+        )
+        return try await self.enableOrganizationLevelResources(input, logger: logger)
     }
 
     /// Enables the management of privileged root user credentials across member accounts in your organization. When you enable root credentials management for centralized root access, the management account and the delegated administrator for IAM can manage root user credentials for member accounts in your organization. Before you enable centralized root access, you must have an account configured with the following settings:   You must manage your Amazon Web Services accounts in Organizations.   Enable trusted access for Identity and Access Management in Organizations. For details, see IAM and Organizations in the Organizations User Guide.
@@ -1953,6 +2335,41 @@ public struct IAM: AWSService {
             serviceConfig: self.config, 
             logger: logger
         )
+    }
+
+    /// Resumes X.509 signing that was stopped with DisableWorkloadIdentityProviderOutboundSigner. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation. In each slot, IAM resumes the entry that stopped signing most recently, even if that entry has already become INACTIVE. Each resumed entry returns to IN_TRANSITION and IAM clears its end and expiration times. The entry starts signing after SigningDelayInHours, so its trust material reaches verifiers again first. Other entries keep retiring on their own schedule. Two rules govern which entries IAM can resume. IAM never resumes an entry that a cancelled rotation stopped before it ever signed, and it does resume an entry that you disabled during its IN_TRANSITION period.  IAM does not recheck the certificate authority when it resumes a signer. Confirm that the certificate authority is still active in Amazon Web Services Private CA before you enable the signer. Otherwise, credentials issued after signing resumes fail.
+    @Sendable
+    @inlinable
+    public func enableWorkloadIdentityProviderOutboundSigner(_ input: EnableWorkloadIdentityProviderOutboundSignerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> EnableWorkloadIdentityProviderOutboundSignerResponse {
+        try await self.client.execute(
+            operation: "EnableWorkloadIdentityProviderOutboundSigner", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Resumes X.509 signing that was stopped with DisableWorkloadIdentityProviderOutboundSigner. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation. In each slot, IAM resumes the entry that stopped signing most recently, even if that entry has already become INACTIVE. Each resumed entry returns to IN_TRANSITION and IAM clears its end and expiration times. The entry starts signing after SigningDelayInHours, so its trust material reaches verifiers again first. Other entries keep retiring on their own schedule. Two rules govern which entries IAM can resume. IAM never resumes an entry that a cancelled rotation stopped before it ever signed, and it does resume an entry that you disabled during its IN_TRANSITION period.  IAM does not recheck the certificate authority when it resumes a signer. Confirm that the certificate authority is still active in Amazon Web Services Private CA before you enable the signer. Otherwise, credentials issued after signing resumes fail.
+    ///
+    /// Parameters:
+    ///   - signerType: The credential format to resume. The value must be X509. IAM rejects JWT, because IAM manages the outbound signers for JWT credentials, and you cannot disable, enable or delete them.
+    ///   - signingDelayInHours: The number of hours before each resumed signer starts signing. Default: 1.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func enableWorkloadIdentityProviderOutboundSigner(
+        signerType: WorkloadIdentityOutboundSignerTypeType,
+        signingDelayInHours: Int? = nil,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> EnableWorkloadIdentityProviderOutboundSignerResponse {
+        let input = EnableWorkloadIdentityProviderOutboundSignerRequest(
+            signerType: signerType, 
+            signingDelayInHours: signingDelayInHours, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.enableWorkloadIdentityProviderOutboundSigner(input, logger: logger)
     }
 
     ///  Generates a credential report for the Amazon Web Services account. For more information about the credential report, see Getting credential reports in the IAM User Guide.
@@ -2859,7 +3276,7 @@ public struct IAM: AWSService {
     /// Retrieves the status of your service-linked role deletion. After you use DeleteServiceLinkedRole to submit a service-linked role for deletion, you can use the DeletionTaskId parameter in GetServiceLinkedRoleDeletionStatus to check the status of the deletion. If the deletion fails, this operation returns the reason that it failed, if that information is returned by the service.
     ///
     /// Parameters:
-    ///   - deletionTaskId: The deletion task identifier. This identifier is returned by the DeleteServiceLinkedRole operation in the format task/aws-service-role///.
+    ///   - deletionTaskId: The deletion task identifier. This identifier is returned by the DeleteServiceLinkedRole operation in the format task/aws-service-role/&lt;service-principal-name&gt;/&lt;role-name&gt;/&lt;task-uuid&gt;.
     ///   - logger: Logger use during operation
     @inlinable
     public func getServiceLinkedRoleDeletionStatus(
@@ -2931,6 +3348,151 @@ public struct IAM: AWSService {
             userName: userName
         )
         return try await self.getUserPolicy(input, logger: logger)
+    }
+
+    /// Retrieves a workload identity provider by ARN, including its tags and its outbound signers.
+    @Sendable
+    @inlinable
+    public func getWorkloadIdentityProvider(_ input: GetWorkloadIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadIdentityProviderResponse {
+        try await self.client.execute(
+            operation: "GetWorkloadIdentityProvider", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a workload identity provider by ARN, including its tags and its outbound signers.
+    ///
+    /// Parameters:
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the provider to read.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getWorkloadIdentityProvider(
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetWorkloadIdentityProviderResponse {
+        let input = GetWorkloadIdentityProviderRequest(
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.getWorkloadIdentityProvider(input, logger: logger)
+    }
+
+    /// Reads the status of the deletion whose identifier DeleteWorkloadIdentityProvider returned. Only the account that sent the delete can read it, and only until the identifier expires.
+    @Sendable
+    @inlinable
+    public func getWorkloadIdentityProviderDeletionStatus(_ input: GetWorkloadIdentityProviderDeletionStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadIdentityProviderDeletionStatusResponse {
+        try await self.client.execute(
+            operation: "GetWorkloadIdentityProviderDeletionStatus", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Reads the status of the deletion whose identifier DeleteWorkloadIdentityProvider returned. Only the account that sent the delete can read it, and only until the identifier expires.
+    ///
+    /// Parameters:
+    ///   - deletionTaskId: The identifier of the deletion to read, which is the value returned by DeleteWorkloadIdentityProvider.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getWorkloadIdentityProviderDeletionStatus(
+        deletionTaskId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetWorkloadIdentityProviderDeletionStatusResponse {
+        let input = GetWorkloadIdentityProviderDeletionStatusRequest(
+            deletionTaskId: deletionTaskId
+        )
+        return try await self.getWorkloadIdentityProviderDeletionStatus(input, logger: logger)
+    }
+
+    /// Reads the resource policy on a workload identity provider.  NoSuchEntityException covers both a provider that does not exist and a provider that has no resource policy.
+    @Sendable
+    @inlinable
+    public func getWorkloadIdentityProviderResourcePolicy(_ input: GetWorkloadIdentityProviderResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadIdentityProviderResourcePolicyResponse {
+        try await self.client.execute(
+            operation: "GetWorkloadIdentityProviderResourcePolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Reads the resource policy on a workload identity provider.  NoSuchEntityException covers both a provider that does not exist and a provider that has no resource policy.
+    ///
+    /// Parameters:
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the provider whose resource policy you want to read.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getWorkloadIdentityProviderResourcePolicy(
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetWorkloadIdentityProviderResourcePolicyResponse {
+        let input = GetWorkloadIdentityProviderResourcePolicyRequest(
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.getWorkloadIdentityProviderResourcePolicy(input, logger: logger)
+    }
+
+    /// Retrieves a workload identity template, including its tags, addressed by its own ARN rather than by any name. The attestation policy is deliberately not returned here. It is read through GetWorkloadIdentityTemplateAttestationPolicy, so a principal that is granted the template read does not thereby learn what the template will attest.
+    @Sendable
+    @inlinable
+    public func getWorkloadIdentityTemplate(_ input: GetWorkloadIdentityTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadIdentityTemplateResponse {
+        try await self.client.execute(
+            operation: "GetWorkloadIdentityTemplate", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a workload identity template, including its tags, addressed by its own ARN rather than by any name. The attestation policy is deliberately not returned here. It is read through GetWorkloadIdentityTemplateAttestationPolicy, so a principal that is granted the template read does not thereby learn what the template will attest.
+    ///
+    /// Parameters:
+    ///   - workloadIdentityTemplateArn: The Amazon Resource Name (ARN) of the template to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getWorkloadIdentityTemplate(
+        workloadIdentityTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetWorkloadIdentityTemplateResponse {
+        let input = GetWorkloadIdentityTemplateRequest(
+            workloadIdentityTemplateArn: workloadIdentityTemplateArn
+        )
+        return try await self.getWorkloadIdentityTemplate(input, logger: logger)
+    }
+
+    /// Retrieves a workload identity template's attestation policy.  NoSuchEntityException covers both a template that does not exist and a template that holds no policy.
+    @Sendable
+    @inlinable
+    public func getWorkloadIdentityTemplateAttestationPolicy(_ input: GetWorkloadIdentityTemplateAttestationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetWorkloadIdentityTemplateAttestationPolicyResponse {
+        try await self.client.execute(
+            operation: "GetWorkloadIdentityTemplateAttestationPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a workload identity template's attestation policy.  NoSuchEntityException covers both a template that does not exist and a template that holds no policy.
+    ///
+    /// Parameters:
+    ///   - workloadIdentityTemplateArn: The Amazon Resource Name (ARN) of the template whose policy is retrieved.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getWorkloadIdentityTemplateAttestationPolicy(
+        workloadIdentityTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetWorkloadIdentityTemplateAttestationPolicyResponse {
+        let input = GetWorkloadIdentityTemplateAttestationPolicyRequest(
+            workloadIdentityTemplateArn: workloadIdentityTemplateArn
+        )
+        return try await self.getWorkloadIdentityTemplateAttestationPolicy(input, logger: logger)
     }
 
     /// Returns information about the access key IDs associated with the specified IAM user. If there is none, the operation returns an empty list. Although each user is limited to a small number of keys, you can still paginate the results using the MaxItems and Marker parameters. If the UserName is not specified, the user name is determined implicitly based on the Amazon Web Services access key ID used to sign the request. If a temporary access key is used, then UserName is required. If a long-term key is assigned to the user, then UserName is not required. This operation works for access keys under the Amazon Web Services account. If the Amazon Web Services account has no associated users, the root user returns it's own access key IDs by running this command.  To ensure the security of your Amazon Web Services account, the secret access key is accessible only during key and user creation.
@@ -4196,6 +4758,187 @@ public struct IAM: AWSService {
         return try await self.listVirtualMFADevices(input, logger: logger)
     }
 
+    /// Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status, including retired (INACTIVE) entries. For an organization-scoped provider, any account in the organization can call this operation.  GetWorkloadIdentityProvider also returns the provider's signers, but at most ten per credential format and without retired entries. Use this operation to see every entry, for example to find retired entries to delete.    One flat list – SignerType on each entry tells you its format and which member of Configuration is set.    Consistent order, not chronological – Signers are returned in the same order on every call, but that order is not by signing time, so a signer recorded later can appear before one recorded earlier. Sort on StartSigningTime if you need time order.    Consistent paging – Signers created or deleted between calls do not shift the page boundary, so each entry appears at most once.    Markers are tied to the request – A marker only works with the same provider ARN, spelled exactly as in the request that returned it.   A provider with no signers returns an empty list with IsTruncated set to false. You can paginate the results using the MaxItems and Marker parameters. If IsTruncated is true, pass the returned Marker in the next request to retrieve the next page, and repeat until IsTruncated is false.
+    @Sendable
+    @inlinable
+    public func listWorkloadIdentityProviderOutboundSigners(_ input: ListWorkloadIdentityProviderOutboundSignersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadIdentityProviderOutboundSignersResponse {
+        try await self.client.execute(
+            operation: "ListWorkloadIdentityProviderOutboundSigners", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status, including retired (INACTIVE) entries. For an organization-scoped provider, any account in the organization can call this operation.  GetWorkloadIdentityProvider also returns the provider's signers, but at most ten per credential format and without retired entries. Use this operation to see every entry, for example to find retired entries to delete.    One flat list – SignerType on each entry tells you its format and which member of Configuration is set.    Consistent order, not chronological – Signers are returned in the same order on every call, but that order is not by signing time, so a signer recorded later can appear before one recorded earlier. Sort on StartSigningTime if you need time order.    Consistent paging – Signers created or deleted between calls do not shift the page boundary, so each entry appears at most once.    Markers are tied to the request – A marker only works with the same provider ARN, spelled exactly as in the request that returned it.   A provider with no signers returns an empty list with IsTruncated set to false. You can paginate the results using the MaxItems and Marker parameters. If IsTruncated is true, pass the returned Marker in the next request to retrieve the next page, and repeat until IsTruncated is false.
+    ///
+    /// Parameters:
+    ///   - marker: Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start. Pass the value unmodified. A marker only works with the same provider ARN, spelled exactly as in the request that returned it.
+    ///   - maxItems: Use this only when paginating results to indicate the  maximum number of items you want in the response. If additional items exist beyond the maximum  you specify, the IsTruncated response element is true. If you do not include this parameter, the number of items defaults to 100. Note that IAM might return fewer results, even when there are more results available. In that case, the IsTruncated response element returns true, and Marker  contains a value to include in the subsequent call that tells the service where to continue  from.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listWorkloadIdentityProviderOutboundSigners(
+        marker: String? = nil,
+        maxItems: Int? = nil,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListWorkloadIdentityProviderOutboundSignersResponse {
+        let input = ListWorkloadIdentityProviderOutboundSignersRequest(
+            marker: marker, 
+            maxItems: maxItems, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.listWorkloadIdentityProviderOutboundSigners(input, logger: logger)
+    }
+
+    /// Lists the tags that are attached to the specified workload identity provider. If no tags are attached to the specified resource, the response contains an empty list. For more information about tagging, see Tagging IAM resources in the IAM User Guide. You can paginate the results using the MaxItems and Marker parameters. If IsTruncated is true, pass the returned Marker in the next request to retrieve the next page.
+    @Sendable
+    @inlinable
+    public func listWorkloadIdentityProviderTags(_ input: ListWorkloadIdentityProviderTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadIdentityProviderTagsResponse {
+        try await self.client.execute(
+            operation: "ListWorkloadIdentityProviderTags", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the tags that are attached to the specified workload identity provider. If no tags are attached to the specified resource, the response contains an empty list. For more information about tagging, see Tagging IAM resources in the IAM User Guide. You can paginate the results using the MaxItems and Marker parameters. If IsTruncated is true, pass the returned Marker in the next request to retrieve the next page.
+    ///
+    /// Parameters:
+    ///   - marker: Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start. Omit it on the first call.
+    ///   - maxItems: Use this only when paginating results to indicate the maximum number of tags you want in the response. If additional tags exist beyond the maximum you specify, the IsTruncated response element is true. There is no default value, so a request that omits this parameter leaves the page size to the service. IAM might return fewer results even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider for which you want to see the list of tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listWorkloadIdentityProviderTags(
+        marker: String? = nil,
+        maxItems: Int? = nil,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListWorkloadIdentityProviderTagsResponse {
+        let input = ListWorkloadIdentityProviderTagsRequest(
+            marker: marker, 
+            maxItems: maxItems, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.listWorkloadIdentityProviderTags(input, logger: logger)
+    }
+
+    /// Lists the workload identity providers in one collection. If there are none, the operation returns an empty list.  ResourceScope selects the collection and defaults to ACCOUNT, matching the create default, so you list an organization's providers by passing ORGANIZATION. You can paginate the results using the MaxItems and Marker parameters.
+    @Sendable
+    @inlinable
+    public func listWorkloadIdentityProviders(_ input: ListWorkloadIdentityProvidersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadIdentityProvidersResponse {
+        try await self.client.execute(
+            operation: "ListWorkloadIdentityProviders", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the workload identity providers in one collection. If there are none, the operation returns an empty list.  ResourceScope selects the collection and defaults to ACCOUNT, matching the create default, so you list an organization's providers by passing ORGANIZATION. You can paginate the results using the MaxItems and Marker parameters.
+    ///
+    /// Parameters:
+    ///   - marker: Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start.
+    ///   - maxItems: Use this only when paginating results to indicate the maximum number of items you want in the response. If additional items exist beyond the maximum you specify, the IsTruncated response element is true. Note that IAM might return fewer results, even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+    ///   - resourceScope: The collection to list. ACCOUNT lists the providers in your account and ORGANIZATION lists the providers in your organization. If you do not include this parameter, it defaults to ACCOUNT.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listWorkloadIdentityProviders(
+        marker: String? = nil,
+        maxItems: Int? = nil,
+        resourceScope: WorkloadIdentityProviderScopeType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListWorkloadIdentityProvidersResponse {
+        let input = ListWorkloadIdentityProvidersRequest(
+            marker: marker, 
+            maxItems: maxItems, 
+            resourceScope: resourceScope
+        )
+        return try await self.listWorkloadIdentityProviders(input, logger: logger)
+    }
+
+    /// Lists the tags that are attached to the specified workload identity template. If no tags are attached to the specified resource, the response contains an empty list. For more information about tagging, see Tagging IAM resources in the IAM User Guide. You can paginate the results using the MaxItems and Marker parameters. If IsTruncated is true, pass the returned Marker in the next request to retrieve the next page.
+    @Sendable
+    @inlinable
+    public func listWorkloadIdentityTemplateTags(_ input: ListWorkloadIdentityTemplateTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadIdentityTemplateTagsResponse {
+        try await self.client.execute(
+            operation: "ListWorkloadIdentityTemplateTags", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the tags that are attached to the specified workload identity template. If no tags are attached to the specified resource, the response contains an empty list. For more information about tagging, see Tagging IAM resources in the IAM User Guide. You can paginate the results using the MaxItems and Marker parameters. If IsTruncated is true, pass the returned Marker in the next request to retrieve the next page.
+    ///
+    /// Parameters:
+    ///   - marker: Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start. Omit it on the first call.
+    ///   - maxItems: Use this only when paginating results to indicate the maximum number of tags you want in the response. If additional tags exist beyond the maximum you specify, the IsTruncated response element is true. There is no default value, so a request that omits this parameter leaves the page size to the service. IAM might return fewer results even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+    ///   - workloadIdentityTemplateArn: The Amazon Resource Name (ARN) of the workload identity template for which you want to see the list of tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listWorkloadIdentityTemplateTags(
+        marker: String? = nil,
+        maxItems: Int? = nil,
+        workloadIdentityTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListWorkloadIdentityTemplateTagsResponse {
+        let input = ListWorkloadIdentityTemplateTagsRequest(
+            marker: marker, 
+            maxItems: maxItems, 
+            workloadIdentityTemplateArn: workloadIdentityTemplateArn
+        )
+        return try await self.listWorkloadIdentityTemplateTags(input, logger: logger)
+    }
+
+    /// Lists the workload identity templates under a workload identity provider. If there are none, the operation returns an empty list. You can paginate the results using the MaxItems and Marker parameters.
+    @Sendable
+    @inlinable
+    public func listWorkloadIdentityTemplates(_ input: ListWorkloadIdentityTemplatesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListWorkloadIdentityTemplatesResponse {
+        try await self.client.execute(
+            operation: "ListWorkloadIdentityTemplates", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the workload identity templates under a workload identity provider. If there are none, the operation returns an empty list. You can paginate the results using the MaxItems and Marker parameters.
+    ///
+    /// Parameters:
+    ///   - filter: A filter expression that narrows the page to templates whose attestation policy admits a given service principal. The only supported attribute is service_principal and the only supported filter type is =, so an expression reads service_principal = "eks.amazonaws.com". The value is the service principal as it is written in a policy, for example eks.amazonaws.com. Whitespace around = is optional. If you omit the filter, the list is not filtered. A filter that is present but blank is rejected. A value that IAM does not recognize as a service principal returns InvalidInputException rather than an empty page.
+    ///   - marker: Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start.
+    ///   - maxItems: Use this only when paginating results to indicate the maximum number of items you want in the response. If additional items exist beyond the maximum you specify, the IsTruncated response element is true. Note that IAM might return fewer results, even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+    ///   - resourceScope: The scope to list templates at.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider whose templates are listed.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listWorkloadIdentityTemplates(
+        filter: String? = nil,
+        marker: String? = nil,
+        maxItems: Int? = nil,
+        resourceScope: WorkloadIdentityResourceScopeType? = nil,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListWorkloadIdentityTemplatesResponse {
+        let input = ListWorkloadIdentityTemplatesRequest(
+            filter: filter, 
+            marker: marker, 
+            maxItems: maxItems, 
+            resourceScope: resourceScope, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.listWorkloadIdentityTemplates(input, logger: logger)
+    }
+
     /// Sets account-level properties for the caller's Amazon Web Services account. Account properties are configuration settings that control account-wide IAM features such as Role Manager. Specify properties as key-value pairs in Namespace/PropertyName format. All properties in a single request must belong to the same namespace. Use GetAccountProperties to view the current properties.
     @Sendable
     @inlinable
@@ -4392,6 +5135,70 @@ public struct IAM: AWSService {
             userName: userName
         )
         return try await self.putUserPolicy(input, logger: logger)
+    }
+
+    /// Attaches a resource policy to a workload identity provider, or replaces the one attached. A provider carries at most one resource policy, and the policy is a property of the provider rather than a resource of its own. A member account binding to an organization-scoped provider needs a matching Allow here for iam:AssociateWorkloadIdentityTemplate or iam:DisassociateWorkloadIdentityTemplate, in addition to its own identity policy.
+    @Sendable
+    @inlinable
+    public func putWorkloadIdentityProviderResourcePolicy(_ input: PutWorkloadIdentityProviderResourcePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutWorkloadIdentityProviderResourcePolicyResponse {
+        try await self.client.execute(
+            operation: "PutWorkloadIdentityProviderResourcePolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Attaches a resource policy to a workload identity provider, or replaces the one attached. A provider carries at most one resource policy, and the policy is a property of the provider rather than a resource of its own. A member account binding to an organization-scoped provider needs a matching Allow here for iam:AssociateWorkloadIdentityTemplate or iam:DisassociateWorkloadIdentityTemplate, in addition to its own identity policy.
+    ///
+    /// Parameters:
+    ///   - policyDocument: The resource policy to attach, written whole. Application-level quotas can bind sooner than the length constraint shown here, in which case the request returns LimitExceededException.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the provider to attach the policy to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putWorkloadIdentityProviderResourcePolicy(
+        policyDocument: String,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutWorkloadIdentityProviderResourcePolicyResponse {
+        let input = PutWorkloadIdentityProviderResourcePolicyRequest(
+            policyDocument: policyDocument, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.putWorkloadIdentityProviderResourcePolicy(input, logger: logger)
+    }
+
+    /// Sets a workload identity template's attestation policy. The operation is an upsert, so any previous policy is superseded.
+    @Sendable
+    @inlinable
+    public func putWorkloadIdentityTemplateAttestationPolicy(_ input: PutWorkloadIdentityTemplateAttestationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutWorkloadIdentityTemplateAttestationPolicyResponse {
+        try await self.client.execute(
+            operation: "PutWorkloadIdentityTemplateAttestationPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets a workload identity template's attestation policy. The operation is an upsert, so any previous policy is superseded.
+    ///
+    /// Parameters:
+    ///   - attestationPolicy: The attestation policy to set on the template. The policy's conditions must fit the template's stored PathPattern. A policy that does not returns InvalidInputException.
+    ///   - workloadIdentityTemplateArn: The Amazon Resource Name (ARN) of the template whose policy is set.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putWorkloadIdentityTemplateAttestationPolicy(
+        attestationPolicy: String,
+        workloadIdentityTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutWorkloadIdentityTemplateAttestationPolicyResponse {
+        let input = PutWorkloadIdentityTemplateAttestationPolicyRequest(
+            attestationPolicy: attestationPolicy, 
+            workloadIdentityTemplateArn: workloadIdentityTemplateArn
+        )
+        return try await self.putWorkloadIdentityTemplateAttestationPolicy(input, logger: logger)
     }
 
     /// Rejects a delegation request, denying the requested temporary access. Once a request is rejected, it cannot be accepted or updated later. Rejected requests expire after 7 days. When rejecting a request, an optional explanation can be added using the Notes request parameter.  For more details, see  Managing Permissions for Delegation Requests.
@@ -5065,6 +5872,70 @@ public struct IAM: AWSService {
         return try await self.tagUser(input, logger: logger)
     }
 
+    /// Adds tags to the specified workload identity provider. A supplied key replaces the value of an existing tag with that key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the provider with two tag keys that differ only in case is rejected with InvalidInputException, whether both keys are in the request or one is already attached. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+    @Sendable
+    @inlinable
+    public func tagWorkloadIdentityProvider(_ input: TagWorkloadIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "TagWorkloadIdentityProvider", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds tags to the specified workload identity provider. A supplied key replaces the value of an existing tag with that key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the provider with two tag keys that differ only in case is rejected with InvalidInputException, whether both keys are in the request or one is already attached. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+    ///
+    /// Parameters:
+    ///   - tags: The tags to add to the workload identity provider. Each tag consists of a key name and an associated value. No member can be null, and IAM rejects a tag key in the reserved aws: namespace.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the provider's tags are not changed.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider to which you want to add tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func tagWorkloadIdentityProvider(
+        tags: [Tag],
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = TagWorkloadIdentityProviderRequest(
+            tags: tags, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.tagWorkloadIdentityProvider(input, logger: logger)
+    }
+
+    /// Adds tags to the specified workload identity template. A supplied key replaces the value of an existing tag with that key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the template with two tag keys that differ only in case is rejected with InvalidInputException, whether both keys are in the request or one is already attached. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+    @Sendable
+    @inlinable
+    public func tagWorkloadIdentityTemplate(_ input: TagWorkloadIdentityTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "TagWorkloadIdentityTemplate", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds tags to the specified workload identity template. A supplied key replaces the value of an existing tag with that key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the template with two tag keys that differ only in case is rejected with InvalidInputException, whether both keys are in the request or one is already attached. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+    ///
+    /// Parameters:
+    ///   - tags: The tags to add to the workload identity template. Each tag consists of a key name and an associated value. No member can be null, and IAM rejects a tag key in the reserved aws: namespace.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the template's tags are not changed.
+    ///   - workloadIdentityTemplateArn: The Amazon Resource Name (ARN) of the workload identity template to which you want to add tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func tagWorkloadIdentityTemplate(
+        tags: [Tag],
+        workloadIdentityTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = TagWorkloadIdentityTemplateRequest(
+            tags: tags, 
+            workloadIdentityTemplateArn: workloadIdentityTemplateArn
+        )
+        return try await self.tagWorkloadIdentityTemplate(input, logger: logger)
+    }
+
     /// Removes the specified tags from the IAM instance profile. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
     @Sendable
     @inlinable
@@ -5321,6 +6192,70 @@ public struct IAM: AWSService {
         return try await self.untagUser(input, logger: logger)
     }
 
+    /// Removes the specified tag keys from the workload identity provider. In a valid request, IAM ignores keys that are not attached to the resource. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+    @Sendable
+    @inlinable
+    public func untagWorkloadIdentityProvider(_ input: UntagWorkloadIdentityProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "UntagWorkloadIdentityProvider", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the specified tag keys from the workload identity provider. In a valid request, IAM ignores keys that are not attached to the resource. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+    ///
+    /// Parameters:
+    ///   - tagKeys: A list of key names as a simple array of strings. The tags with matching keys are removed from the specified workload identity provider. No member can be null.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider from which you want to remove tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func untagWorkloadIdentityProvider(
+        tagKeys: [String],
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = UntagWorkloadIdentityProviderRequest(
+            tagKeys: tagKeys, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.untagWorkloadIdentityProvider(input, logger: logger)
+    }
+
+    /// Removes the specified tag keys from the workload identity template. In a valid request, IAM ignores keys that are not attached to the resource. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+    @Sendable
+    @inlinable
+    public func untagWorkloadIdentityTemplate(_ input: UntagWorkloadIdentityTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "UntagWorkloadIdentityTemplate", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the specified tag keys from the workload identity template. In a valid request, IAM ignores keys that are not attached to the resource. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+    ///
+    /// Parameters:
+    ///   - tagKeys: A list of key names as a simple array of strings. The tags with matching keys are removed from the specified workload identity template. No member can be null.
+    ///   - workloadIdentityTemplateArn: The Amazon Resource Name (ARN) of the workload identity template from which you want to remove tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func untagWorkloadIdentityTemplate(
+        tagKeys: [String],
+        workloadIdentityTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = UntagWorkloadIdentityTemplateRequest(
+            tagKeys: tagKeys, 
+            workloadIdentityTemplateArn: workloadIdentityTemplateArn
+        )
+        return try await self.untagWorkloadIdentityTemplate(input, logger: logger)
+    }
+
     /// Changes the status of the specified access key from Active to Inactive, or vice versa. This operation can be used to disable a user's key as part of a key rotation workflow. If the UserName is not specified, the user name is determined implicitly based on the Amazon Web Services access key ID used to sign the request. If a temporary access key is used, then UserName is required. If a long-term key is assigned to the user, then UserName is not required. This operation works for access keys under the Amazon Web Services account. Consequently, you can use this operation to manage Amazon Web Services account root user credentials even if the Amazon Web Services account has no associated users. For information about rotating keys, see Managing keys and certificates in the IAM User Guide.
     @Sendable
     @inlinable
@@ -5379,7 +6314,7 @@ public struct IAM: AWSService {
     ///   - passwordReusePrevention: Specifies the number of previous passwords that IAM users are prevented from reusing. If you do not specify a value for this parameter, then the operation uses the default value of 0. The result is that IAM users are not prevented from reusing previous passwords.
     ///   - requireLowercaseCharacters: Specifies whether IAM user passwords must contain at least one lowercase character from the ISO basic Latin alphabet (a to z). If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one lowercase character.
     ///   - requireNumbers: Specifies whether IAM user passwords must contain at least one numeric character (0 to 9). If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one numeric character.
-    ///   - requireSymbols: Specifies whether IAM user passwords must contain at least one of the following non-alphanumeric characters: ! @ # $ % ^ & * ( ) _ + - = [ ] { } | ' If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one symbol character.
+    ///   - requireSymbols: Specifies whether IAM user passwords must contain at least one of the following non-alphanumeric characters: ! @ # $ % ^ &amp; * ( ) _ + - = [ ] { } | ' If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one symbol character.
     ///   - requireUppercaseCharacters: Specifies whether IAM user passwords must contain at least one uppercase character from the ISO basic Latin alphabet (A to Z). If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one uppercase character.
     ///   - logger: Logger use during operation
     @inlinable
@@ -5508,7 +6443,7 @@ public struct IAM: AWSService {
         return try await self.updateGroup(input, logger: logger)
     }
 
-    /// Changes the password for the specified IAM user. You can use the CLI, the Amazon Web Services API, or the Users page in the IAM console to change the password for any IAM user. Use ChangePassword to change your own password in the My Security Credentials page in the Amazon Web Services Management Console. For more information about modifying passwords, see Managing passwords in the IAM User Guide.
+    /// Changes the password or the maximum sign-in session duration for the specified IAM user. You can use the CLI, the Amazon Web Services API, or the Users page in the IAM console to change the password for any IAM user. Use ChangePassword to change your own password in the My Security Credentials page in the Amazon Web Services Management Console. For more information about modifying passwords, see Managing passwords in the IAM User Guide.
     @Sendable
     @inlinable
     public func updateLoginProfile(_ input: UpdateLoginProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -5521,26 +6456,73 @@ public struct IAM: AWSService {
             logger: logger
         )
     }
-    /// Changes the password for the specified IAM user. You can use the CLI, the Amazon Web Services API, or the Users page in the IAM console to change the password for any IAM user. Use ChangePassword to change your own password in the My Security Credentials page in the Amazon Web Services Management Console. For more information about modifying passwords, see Managing passwords in the IAM User Guide.
+    /// Changes the password or the maximum sign-in session duration for the specified IAM user. You can use the CLI, the Amazon Web Services API, or the Users page in the IAM console to change the password for any IAM user. Use ChangePassword to change your own password in the My Security Credentials page in the Amazon Web Services Management Console. For more information about modifying passwords, see Managing passwords in the IAM User Guide.
     ///
     /// Parameters:
+    ///   - maxSigninSessionDuration: The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses the specified IAM user's login profile (user name and password). This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting applies only to sessions created through OAuth-based flows (signin:CreateOAuth2Token). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. If you omit both this parameter and ResetMaxSigninSessionDuration, the current setting is unchanged. You cannot specify this parameter and set ResetMaxSigninSessionDuration to true in the same request. If you update only the sign-in session duration, the user's password and PasswordResetRequired setting do not change. Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.  This setting is not supported for the root user.
     ///   - password: The new password for the specified IAM user. The regex pattern  used to validate this parameter is a string of characters consisting of the following:   Any printable ASCII  character ranging from the space character (\u0020) through the end of the ASCII character range   The printable characters in the Basic Latin and  Latin-1 Supplement character set  (through \u00FF)   The special characters tab (\u0009), line feed (\u000A), and  carriage return (\u000D)   However, the format can be further restricted by the account administrator by setting a password policy on the Amazon Web Services account. For more information, see UpdateAccountPasswordPolicy.
     ///   - passwordResetRequired: Allows this new password to be used only once by requiring the specified IAM user to set a new password on next sign-in.
+    ///   - resetMaxSigninSessionDuration: Specifies whether to clear the maximum sign-in session duration on the specified IAM user's login profile. Set this value to true to return the setting to its unset state, so that the existing sign-in session behavior applies. If you set this value to false or omit it, the current setting is not cleared. You cannot set this value to true and specify MaxSigninSessionDuration in the same request. Clearing a setting that is already unset has no effect.
     ///   - userName: The name of the user whose password you want to update. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
     ///   - logger: Logger use during operation
     @inlinable
     public func updateLoginProfile(
+        maxSigninSessionDuration: Int? = nil,
         password: String? = nil,
         passwordResetRequired: Bool? = nil,
+        resetMaxSigninSessionDuration: Bool? = nil,
         userName: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws {
         let input = UpdateLoginProfileRequest(
+            maxSigninSessionDuration: maxSigninSessionDuration, 
             password: password, 
             passwordResetRequired: passwordResetRequired, 
+            resetMaxSigninSessionDuration: resetMaxSigninSessionDuration, 
             userName: userName
         )
         return try await self.updateLoginProfile(input, logger: logger)
+    }
+
+    /// Updates the configuration of an existing IAM OpenID Connect (OIDC) identity provider resource object. Use this operation to set, change, or remove the trusted identity propagation context provider, and to associate or disassociate an IAM Identity Center instance with the provider.  This operation does not update the OIDC provider's server certificate thumbprints. Thumbprints are managed only by the UpdateOpenIDConnectProviderThumbprint operation. To change a provider's thumbprints, call that operation instead.  To remove a configuration rather than replace it, use the RemoveContextProvider and RemoveIdentityCenterInstance parameters. For each configuration, provide either the new value or the corresponding Remove flag in a single request, but not both. For example, specifying both ContextProvider and RemoveContextProvider in the same request is not allowed. A single request can change either the context provider or the IAM Identity Center association, but not both. To change both, make separate UpdateOpenIDConnectProvider requests. To remove the context provider, first remove the IAM Identity Center association in a separate request. To control who can configure trusted identity propagation on an OIDC provider, use the iam:EnableIdentityPropagation, iam:EnableIdentityCenterAssociation, iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
+    @Sendable
+    @inlinable
+    public func updateOpenIDConnectProvider(_ input: UpdateOpenIDConnectProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "UpdateOpenIDConnectProvider", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the configuration of an existing IAM OpenID Connect (OIDC) identity provider resource object. Use this operation to set, change, or remove the trusted identity propagation context provider, and to associate or disassociate an IAM Identity Center instance with the provider.  This operation does not update the OIDC provider's server certificate thumbprints. Thumbprints are managed only by the UpdateOpenIDConnectProviderThumbprint operation. To change a provider's thumbprints, call that operation instead.  To remove a configuration rather than replace it, use the RemoveContextProvider and RemoveIdentityCenterInstance parameters. For each configuration, provide either the new value or the corresponding Remove flag in a single request, but not both. For example, specifying both ContextProvider and RemoveContextProvider in the same request is not allowed. A single request can change either the context provider or the IAM Identity Center association, but not both. To change both, make separate UpdateOpenIDConnectProvider requests. To remove the context provider, first remove the IAM Identity Center association in a separate request. To control who can configure trusted identity propagation on an OIDC provider, use the iam:EnableIdentityPropagation, iam:EnableIdentityCenterAssociation, iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
+    ///
+    /// Parameters:
+    ///   - contextProvider: The trusted identity propagation context provider configuration to set on the OIDC provider. This configuration defines the subject mapping and the source-to-target key mappings that are used when trusted context is injected. For more information, see ContextProvider. To remove the existing context provider instead of replacing it, use RemoveContextProvider. Do not specify both ContextProvider and RemoveContextProvider in the same request.
+    ///   - identityCenterInstanceArn: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider. For the format, see InstanceMetadata in the IAM Identity Center API Reference. To disassociate the currently associated instance instead of changing it, use RemoveIdentityCenterInstance. Do not specify both IdentityCenterInstanceArn and RemoveIdentityCenterInstance in the same request.
+    ///   - openIDConnectProviderArn: The Amazon Resource Name (ARN) of the IAM OIDC provider resource object to update. You can get a list of OIDC provider resource ARNs by using the ListOpenIDConnectProviders operation. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.
+    ///   - removeContextProvider: Specifies whether to remove the existing context provider configuration from the OIDC provider. Set this value to true to remove the context provider. This parameter is mutually exclusive with ContextProvider. In a single request, specify either a new ContextProvider value or RemoveContextProvider, but not both.
+    ///   - removeIdentityCenterInstance: Specifies whether to disassociate the IAM Identity Center instance from the OIDC provider. Set this value to true to remove the association. This parameter is mutually exclusive with IdentityCenterInstanceArn. In a single request, specify either a new IdentityCenterInstanceArn value or RemoveIdentityCenterInstance, but not both.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateOpenIDConnectProvider(
+        contextProvider: ContextProvider? = nil,
+        identityCenterInstanceArn: String? = nil,
+        openIDConnectProviderArn: String,
+        removeContextProvider: Bool? = nil,
+        removeIdentityCenterInstance: Bool? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = UpdateOpenIDConnectProviderRequest(
+            contextProvider: contextProvider, 
+            identityCenterInstanceArn: identityCenterInstanceArn, 
+            openIDConnectProviderArn: openIDConnectProviderArn, 
+            removeContextProvider: removeContextProvider, 
+            removeIdentityCenterInstance: removeIdentityCenterInstance
+        )
+        return try await self.updateOpenIDConnectProvider(input, logger: logger)
     }
 
     /// Replaces the existing list of server certificate thumbprints associated with an OpenID Connect (OIDC) provider resource object with a new list of thumbprints. The list that you pass with this operation completely replaces the existing list of thumbprints. (The lists are not merged.) Typically, you need to update a thumbprint only when the identity provider certificate changes, which occurs rarely. However, if the provider's certificate does change, any attempt to assume an IAM role that specifies the OIDC provider as a principal fails until the certificate thumbprint is updated.  Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.   Trust for the OIDC provider is derived from the provider certificate and is validated by the thumbprint. Therefore, it is best to limit access to the UpdateOpenIDConnectProviderThumbprint operation to highly privileged users.
@@ -5575,7 +6557,7 @@ public struct IAM: AWSService {
         return try await self.updateOpenIDConnectProviderThumbprint(input, logger: logger)
     }
 
-    /// Updates the description or maximum session duration setting of a role.
+    /// Updates the description, maximum session duration, or maximum sign-in session duration of a role. You cannot change the maximum sign-in session duration of a service-linked role.
     @Sendable
     @inlinable
     public func updateRole(_ input: UpdateRoleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRoleResponse {
@@ -5588,23 +6570,29 @@ public struct IAM: AWSService {
             logger: logger
         )
     }
-    /// Updates the description or maximum session duration setting of a role.
+    /// Updates the description, maximum session duration, or maximum sign-in session duration of a role. You cannot change the maximum sign-in session duration of a service-linked role.
     ///
     /// Parameters:
     ///   - description: The new description that you want to apply to the specified role.
     ///   - maxSessionDuration: The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours. Anyone who assumes the role from the CLI or API can use the DurationSeconds API parameter or the duration-seconds CLI parameter to request a longer session. The MaxSessionDuration setting determines the maximum duration that can be requested using the DurationSeconds parameter. If users don't specify a value for the DurationSeconds parameter, their security credentials are valid for one hour by default. This applies when you use the AssumeRole* API operations or the assume-role* CLI operations but does not apply when you use those operations to create a console URL. For more information, see Using IAM roles in the IAM User Guide.  IAM role credentials provided by Amazon EC2 instances assigned to the role are not subject to the specified maximum session duration.
+    ///   - maxSigninSessionDuration: The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (signin:CreateOAuth2Token), such as the AWS CLI (aws login), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and overrides any value currently configured for the role. This setting is independent of MaxSessionDuration. If this parameter is not set, the default session duration equals the role's MaxSessionDuration. If you omit both this parameter and ResetMaxSigninSessionDuration, the current setting is unchanged. You cannot specify this parameter and set ResetMaxSigninSessionDuration to true in the same request. Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.  You cannot set this value on a service-linked role.
+    ///   - resetMaxSigninSessionDuration: Specifies whether to clear the role's maximum sign-in session duration. Set this value to true to return the setting to its unset state, so that the existing sign-in session behavior applies. If you set this value to false or omit it, the current setting is not cleared. You cannot set this value to true and specify MaxSigninSessionDuration in the same request. Clearing a setting that is already unset has no effect.  You cannot reset this value on a service-linked role.
     ///   - roleName: The name of the role that you want to modify.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateRole(
         description: String? = nil,
         maxSessionDuration: Int? = nil,
+        maxSigninSessionDuration: Int? = nil,
+        resetMaxSigninSessionDuration: Bool? = nil,
         roleName: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateRoleResponse {
         let input = UpdateRoleRequest(
             description: description, 
             maxSessionDuration: maxSessionDuration, 
+            maxSigninSessionDuration: maxSigninSessionDuration, 
+            resetMaxSigninSessionDuration: resetMaxSigninSessionDuration, 
             roleName: roleName
         )
         return try await self.updateRole(input, logger: logger)
@@ -5642,7 +6630,7 @@ public struct IAM: AWSService {
         return try await self.updateRoleDescription(input, logger: logger)
     }
 
-    /// Updates the metadata document, SAML encryption settings, and private keys for an existing SAML provider. To rotate private keys, add your new private key and then remove the old key in a separate request.
+    /// Updates the metadata document, SAML encryption settings, and private keys for an existing SAML provider. To rotate private keys, add your new private key and then remove the old key in a separate request. You can also use this operation to set, change, or remove the trusted identity propagation context provider, and to associate or disassociate an IAM Identity Center instance with the provider. To remove a configuration rather than replace it, use the RemoveContextProvider and RemoveIdentityCenterInstance parameters. For each configuration, provide either the new value or the corresponding Remove flag in a single request, but not both. A single request can change either the context provider or the provider metadata, but not both. Provider metadata includes the SAML metadata document, assertion encryption mode, private keys, and IAM Identity Center association. To change both, make separate UpdateSAMLProvider requests. To remove the context provider, first remove the IAM Identity Center association in a separate request. To control who can configure trusted identity propagation on a SAML provider, use the iam:EnableIdentityPropagation, iam:EnableIdentityCenterAssociation, iam:RequestIdentityProviderIssuers, iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
     @Sendable
     @inlinable
     public func updateSAMLProvider(_ input: UpdateSAMLProviderRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSAMLProviderResponse {
@@ -5655,11 +6643,15 @@ public struct IAM: AWSService {
             logger: logger
         )
     }
-    /// Updates the metadata document, SAML encryption settings, and private keys for an existing SAML provider. To rotate private keys, add your new private key and then remove the old key in a separate request.
+    /// Updates the metadata document, SAML encryption settings, and private keys for an existing SAML provider. To rotate private keys, add your new private key and then remove the old key in a separate request. You can also use this operation to set, change, or remove the trusted identity propagation context provider, and to associate or disassociate an IAM Identity Center instance with the provider. To remove a configuration rather than replace it, use the RemoveContextProvider and RemoveIdentityCenterInstance parameters. For each configuration, provide either the new value or the corresponding Remove flag in a single request, but not both. A single request can change either the context provider or the provider metadata, but not both. Provider metadata includes the SAML metadata document, assertion encryption mode, private keys, and IAM Identity Center association. To change both, make separate UpdateSAMLProvider requests. To remove the context provider, first remove the IAM Identity Center association in a separate request. To control who can configure trusted identity propagation on a SAML provider, use the iam:EnableIdentityPropagation, iam:EnableIdentityCenterAssociation, iam:RequestIdentityProviderIssuers, iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
     ///
     /// Parameters:
     ///   - addPrivateKey: Specifies the new private key from your external identity provider. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions.
     ///   - assertionEncryptionMode: Specifies the encryption setting for the SAML provider.
+    ///   - contextProvider: The trusted identity propagation context provider configuration to associate with the SAML provider. This replaces the existing context provider configuration. For more information, see ContextProvider.
+    ///   - identityCenterInstanceArn: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. For the format, see InstanceMetadata in the IAM Identity Center API Reference.
+    ///   - removeContextProvider: Specifies whether to remove the existing trusted identity propagation context provider configuration from the SAML provider. When set to true, the context provider is removed. This parameter is mutually exclusive with ContextProvider.
+    ///   - removeIdentityCenterInstance: Specifies whether to disassociate the IAM Identity Center instance from the SAML provider. When set to true, the instance is disassociated. This parameter is mutually exclusive with IdentityCenterInstanceArn.
     ///   - removePrivateKey: The Key ID of the private key to remove.
     ///   - samlMetadataDocument: An XML document generated by an identity provider (IdP) that supports SAML 2.0. The document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that are received from the IdP. You must generate the metadata document using the identity management software that is used as your IdP.
     ///   - samlProviderArn: The Amazon Resource Name (ARN) of the SAML provider to update. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.
@@ -5668,6 +6660,10 @@ public struct IAM: AWSService {
     public func updateSAMLProvider(
         addPrivateKey: String? = nil,
         assertionEncryptionMode: AssertionEncryptionModeType? = nil,
+        contextProvider: ContextProvider? = nil,
+        identityCenterInstanceArn: String? = nil,
+        removeContextProvider: Bool? = nil,
+        removeIdentityCenterInstance: Bool? = nil,
         removePrivateKey: String? = nil,
         samlMetadataDocument: String? = nil,
         samlProviderArn: String,
@@ -5676,6 +6672,10 @@ public struct IAM: AWSService {
         let input = UpdateSAMLProviderRequest(
             addPrivateKey: addPrivateKey, 
             assertionEncryptionMode: assertionEncryptionMode, 
+            contextProvider: contextProvider, 
+            identityCenterInstanceArn: identityCenterInstanceArn, 
+            removeContextProvider: removeContextProvider, 
+            removeIdentityCenterInstance: removeIdentityCenterInstance, 
             removePrivateKey: removePrivateKey, 
             samlMetadataDocument: samlMetadataDocument, 
             samlProviderArn: samlProviderArn
@@ -5858,6 +6858,41 @@ public struct IAM: AWSService {
         return try await self.updateUser(input, logger: logger)
     }
 
+    /// Rotates the X.509 outbound signer in a slot to a different Amazon Web Services Private CA certificate authority with the same key algorithm. You can also use it to cancel or re-time a rotation that is already in progress. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation. The certificate authority you specify determines what happens:    A new authority – IAM adds a new entry that starts signing after SigningDelayInHours. The current signer keeps signing until that moment and then stops, so there is no gap and no overlap in signing. The current signer stays VALIDATING for 12 hours after it stops, then becomes INACTIVE.    The authority that is currently signing – If a rotation is pending, IAM cancels it and signing continues without interruption. If no rotation is pending, the request makes no change.    The authority that is being rotated in – This changes the rotation's timing. Its start time moves to now plus SigningDelayInHours, and the current signer stops at that same moment. IAM adds no entry. You can shorten the delay, and IAM does not check that the delay leaves verifiers enough time to obtain the new trust material.    An authority whose entry in the slot has stopped signing – An entry that is disabled, VALIDATING or INACTIVE attaches again as the incoming signer, following the rotation process above.   A slot holds at most five entries. When a rotation would exceed that, IAM first deletes the oldest INACTIVE entries in the slot, calling DeleteWorkloadIdentityProviderOutboundSigner on your behalf. Those deletions are permanent even if the rotation then fails. If there are not enough INACTIVE entries, the request fails with LimitExceededException. This operation only rotates within a slot. The certificate authority must therefore use the same key algorithm as the slot's signer, and it must meet the certificate authority requirements listed under CreateWorkloadIdentityProviderOutboundSigner. To start using a different key algorithm, use CreateWorkloadIdentityProviderOutboundSigner to fill that slot.
+    @Sendable
+    @inlinable
+    public func updateWorkloadIdentityProviderOutboundSigner(_ input: UpdateWorkloadIdentityProviderOutboundSignerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateWorkloadIdentityProviderOutboundSignerResponse {
+        try await self.client.execute(
+            operation: "UpdateWorkloadIdentityProviderOutboundSigner", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Rotates the X.509 outbound signer in a slot to a different Amazon Web Services Private CA certificate authority with the same key algorithm. You can also use it to cancel or re-time a rotation that is already in progress. For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation. The certificate authority you specify determines what happens:    A new authority – IAM adds a new entry that starts signing after SigningDelayInHours. The current signer keeps signing until that moment and then stops, so there is no gap and no overlap in signing. The current signer stays VALIDATING for 12 hours after it stops, then becomes INACTIVE.    The authority that is currently signing – If a rotation is pending, IAM cancels it and signing continues without interruption. If no rotation is pending, the request makes no change.    The authority that is being rotated in – This changes the rotation's timing. Its start time moves to now plus SigningDelayInHours, and the current signer stops at that same moment. IAM adds no entry. You can shorten the delay, and IAM does not check that the delay leaves verifiers enough time to obtain the new trust material.    An authority whose entry in the slot has stopped signing – An entry that is disabled, VALIDATING or INACTIVE attaches again as the incoming signer, following the rotation process above.   A slot holds at most five entries. When a rotation would exceed that, IAM first deletes the oldest INACTIVE entries in the slot, calling DeleteWorkloadIdentityProviderOutboundSigner on your behalf. Those deletions are permanent even if the rotation then fails. If there are not enough INACTIVE entries, the request fails with LimitExceededException. This operation only rotates within a slot. The certificate authority must therefore use the same key algorithm as the slot's signer, and it must meet the certificate authority requirements listed under CreateWorkloadIdentityProviderOutboundSigner. To start using a different key algorithm, use CreateWorkloadIdentityProviderOutboundSigner to fill that slot.
+    ///
+    /// Parameters:
+    ///   - outboundSigner: The certificate authority to rotate to. Specify the X509 member.
+    ///   - signingDelayInHours: The number of hours before the incoming authority starts signing. Default: 24.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateWorkloadIdentityProviderOutboundSigner(
+        outboundSigner: WorkloadIdentityOutboundSignerConfiguration,
+        signingDelayInHours: Int? = nil,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateWorkloadIdentityProviderOutboundSignerResponse {
+        let input = UpdateWorkloadIdentityProviderOutboundSignerRequest(
+            outboundSigner: outboundSigner, 
+            signingDelayInHours: signingDelayInHours, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return try await self.updateWorkloadIdentityProviderOutboundSigner(input, logger: logger)
+    }
+
     /// Uploads an SSH public key and associates it with the specified IAM user. The SSH public key uploaded by this operation can be used only for authenticating the associated IAM user to an CodeCommit repository. For more information about using SSH keys to authenticate to an CodeCommit repository, see Set up CodeCommit for SSH connections in the CodeCommit User Guide.
     @Sendable
     @inlinable
@@ -5970,7 +7005,7 @@ public struct IAM: AWSService {
 extension IAM {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: IAM, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -7188,6 +8223,197 @@ extension IAM {
         return self.listVirtualMFADevicesPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityProviderOutboundSigners(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityProviderOutboundSignersPaginator(
+        _ input: ListWorkloadIdentityProviderOutboundSignersRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityProviderOutboundSignersRequest, ListWorkloadIdentityProviderOutboundSignersResponse> {
+        return .init(
+            input: input,
+            command: self.listWorkloadIdentityProviderOutboundSigners,
+            inputKey: \ListWorkloadIdentityProviderOutboundSignersRequest.marker,
+            outputKey: \ListWorkloadIdentityProviderOutboundSignersResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityProviderOutboundSigners(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxItems: Use this only when paginating results to indicate the  maximum number of items you want in the response. If additional items exist beyond the maximum  you specify, the IsTruncated response element is true. If you do not include this parameter, the number of items defaults to 100. Note that IAM might return fewer results, even when there are more results available. In that case, the IsTruncated response element returns true, and Marker  contains a value to include in the subsequent call that tells the service where to continue  from.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityProviderOutboundSignersPaginator(
+        maxItems: Int? = nil,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityProviderOutboundSignersRequest, ListWorkloadIdentityProviderOutboundSignersResponse> {
+        let input = ListWorkloadIdentityProviderOutboundSignersRequest(
+            maxItems: maxItems, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return self.listWorkloadIdentityProviderOutboundSignersPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityProviderTags(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityProviderTagsPaginator(
+        _ input: ListWorkloadIdentityProviderTagsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityProviderTagsRequest, ListWorkloadIdentityProviderTagsResponse> {
+        return .init(
+            input: input,
+            command: self.listWorkloadIdentityProviderTags,
+            inputKey: \ListWorkloadIdentityProviderTagsRequest.marker,
+            outputKey: \ListWorkloadIdentityProviderTagsResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityProviderTags(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxItems: Use this only when paginating results to indicate the maximum number of tags you want in the response. If additional tags exist beyond the maximum you specify, the IsTruncated response element is true. There is no default value, so a request that omits this parameter leaves the page size to the service. IAM might return fewer results even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider for which you want to see the list of tags.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityProviderTagsPaginator(
+        maxItems: Int? = nil,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityProviderTagsRequest, ListWorkloadIdentityProviderTagsResponse> {
+        let input = ListWorkloadIdentityProviderTagsRequest(
+            maxItems: maxItems, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return self.listWorkloadIdentityProviderTagsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityProviders(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityProvidersPaginator(
+        _ input: ListWorkloadIdentityProvidersRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityProvidersRequest, ListWorkloadIdentityProvidersResponse> {
+        return .init(
+            input: input,
+            command: self.listWorkloadIdentityProviders,
+            inputKey: \ListWorkloadIdentityProvidersRequest.marker,
+            outputKey: \ListWorkloadIdentityProvidersResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityProviders(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxItems: Use this only when paginating results to indicate the maximum number of items you want in the response. If additional items exist beyond the maximum you specify, the IsTruncated response element is true. Note that IAM might return fewer results, even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+    ///   - resourceScope: The collection to list. ACCOUNT lists the providers in your account and ORGANIZATION lists the providers in your organization. If you do not include this parameter, it defaults to ACCOUNT.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityProvidersPaginator(
+        maxItems: Int? = nil,
+        resourceScope: WorkloadIdentityProviderScopeType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityProvidersRequest, ListWorkloadIdentityProvidersResponse> {
+        let input = ListWorkloadIdentityProvidersRequest(
+            maxItems: maxItems, 
+            resourceScope: resourceScope
+        )
+        return self.listWorkloadIdentityProvidersPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityTemplateTags(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityTemplateTagsPaginator(
+        _ input: ListWorkloadIdentityTemplateTagsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityTemplateTagsRequest, ListWorkloadIdentityTemplateTagsResponse> {
+        return .init(
+            input: input,
+            command: self.listWorkloadIdentityTemplateTags,
+            inputKey: \ListWorkloadIdentityTemplateTagsRequest.marker,
+            outputKey: \ListWorkloadIdentityTemplateTagsResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityTemplateTags(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxItems: Use this only when paginating results to indicate the maximum number of tags you want in the response. If additional tags exist beyond the maximum you specify, the IsTruncated response element is true. There is no default value, so a request that omits this parameter leaves the page size to the service. IAM might return fewer results even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+    ///   - workloadIdentityTemplateArn: The Amazon Resource Name (ARN) of the workload identity template for which you want to see the list of tags.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityTemplateTagsPaginator(
+        maxItems: Int? = nil,
+        workloadIdentityTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityTemplateTagsRequest, ListWorkloadIdentityTemplateTagsResponse> {
+        let input = ListWorkloadIdentityTemplateTagsRequest(
+            maxItems: maxItems, 
+            workloadIdentityTemplateArn: workloadIdentityTemplateArn
+        )
+        return self.listWorkloadIdentityTemplateTagsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityTemplates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityTemplatesPaginator(
+        _ input: ListWorkloadIdentityTemplatesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityTemplatesRequest, ListWorkloadIdentityTemplatesResponse> {
+        return .init(
+            input: input,
+            command: self.listWorkloadIdentityTemplates,
+            inputKey: \ListWorkloadIdentityTemplatesRequest.marker,
+            outputKey: \ListWorkloadIdentityTemplatesResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listWorkloadIdentityTemplates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filter: A filter expression that narrows the page to templates whose attestation policy admits a given service principal. The only supported attribute is service_principal and the only supported filter type is =, so an expression reads service_principal = "eks.amazonaws.com". The value is the service principal as it is written in a policy, for example eks.amazonaws.com. Whitespace around = is optional. If you omit the filter, the list is not filtered. A filter that is present but blank is rejected. A value that IAM does not recognize as a service principal returns InvalidInputException rather than an empty page.
+    ///   - maxItems: Use this only when paginating results to indicate the maximum number of items you want in the response. If additional items exist beyond the maximum you specify, the IsTruncated response element is true. Note that IAM might return fewer results, even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+    ///   - resourceScope: The scope to list templates at.
+    ///   - workloadIdentityProviderArn: The Amazon Resource Name (ARN) of the workload identity provider whose templates are listed.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listWorkloadIdentityTemplatesPaginator(
+        filter: String? = nil,
+        maxItems: Int? = nil,
+        resourceScope: WorkloadIdentityResourceScopeType? = nil,
+        workloadIdentityProviderArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListWorkloadIdentityTemplatesRequest, ListWorkloadIdentityTemplatesResponse> {
+        let input = ListWorkloadIdentityTemplatesRequest(
+            filter: filter, 
+            maxItems: maxItems, 
+            resourceScope: resourceScope, 
+            workloadIdentityProviderArn: workloadIdentityProviderArn
+        )
+        return self.listWorkloadIdentityTemplatesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``simulateCustomPolicy(_:logger:)``.
     ///
     /// - Parameters:
@@ -7676,6 +8902,63 @@ extension IAM.ListVirtualMFADevicesRequest: AWSPaginateToken {
             assignmentStatus: self.assignmentStatus,
             marker: token,
             maxItems: self.maxItems
+        )
+    }
+}
+
+extension IAM.ListWorkloadIdentityProviderOutboundSignersRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> IAM.ListWorkloadIdentityProviderOutboundSignersRequest {
+        return .init(
+            marker: token,
+            maxItems: self.maxItems,
+            workloadIdentityProviderArn: self.workloadIdentityProviderArn
+        )
+    }
+}
+
+extension IAM.ListWorkloadIdentityProviderTagsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> IAM.ListWorkloadIdentityProviderTagsRequest {
+        return .init(
+            marker: token,
+            maxItems: self.maxItems,
+            workloadIdentityProviderArn: self.workloadIdentityProviderArn
+        )
+    }
+}
+
+extension IAM.ListWorkloadIdentityProvidersRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> IAM.ListWorkloadIdentityProvidersRequest {
+        return .init(
+            marker: token,
+            maxItems: self.maxItems,
+            resourceScope: self.resourceScope
+        )
+    }
+}
+
+extension IAM.ListWorkloadIdentityTemplateTagsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> IAM.ListWorkloadIdentityTemplateTagsRequest {
+        return .init(
+            marker: token,
+            maxItems: self.maxItems,
+            workloadIdentityTemplateArn: self.workloadIdentityTemplateArn
+        )
+    }
+}
+
+extension IAM.ListWorkloadIdentityTemplatesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> IAM.ListWorkloadIdentityTemplatesRequest {
+        return .init(
+            filter: self.filter,
+            marker: token,
+            maxItems: self.maxItems,
+            resourceScope: self.resourceScope,
+            workloadIdentityProviderArn: self.workloadIdentityProviderArn
         )
     }
 }

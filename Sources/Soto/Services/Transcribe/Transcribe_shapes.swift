@@ -25,6 +25,17 @@ import Foundation
 extension Transcribe {
     // MARK: Enums
 
+    public enum BadRequestExceptionReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case audioFileTooLarge = "audioFileTooLarge"
+        case audioTooLong = "audioTooLong"
+        case audioTooShort = "audioTooShort"
+        case invalidAudio = "invalidAudio"
+        case mediaDownloadFailed = "mediaDownloadFailed"
+        case unsupportedAudioFormat = "unsupportedAudioFormat"
+        case unsupportedChannelCount = "unsupportedChannelCount"
+        public var description: String { return self.rawValue }
+    }
+
     public enum BaseModelName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case narrowBand = "NarrowBand"
         case wideBand = "WideBand"
@@ -188,6 +199,11 @@ extension Transcribe {
         public var description: String { return self.rawValue }
     }
 
+    public enum LanguageDetectionMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case identifyLanguage = "IDENTIFY_LANGUAGE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum MediaFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case amr = "amr"
         case flac = "flac"
@@ -325,6 +341,49 @@ extension Transcribe {
         public var description: String { return self.rawValue }
     }
 
+    public enum SyncLanguage: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case de = "de"
+        case en = "en"
+        case es = "es"
+        case fr = "fr"
+        case it = "it"
+        case ja = "ja"
+        case ko = "ko"
+        case pt = "pt"
+        case zhCn = "zh-CN"
+        case zhHk = "zh-HK"
+        case zhTw = "zh-TW"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SyncLanguageCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case deCh = "de-CH"
+        case deDe = "de-DE"
+        case enAb = "en-AB"
+        case enAu = "en-AU"
+        case enGb = "en-GB"
+        case enIe = "en-IE"
+        case enIn = "en-IN"
+        case enNz = "en-NZ"
+        case enUs = "en-US"
+        case enWl = "en-WL"
+        case enZa = "en-ZA"
+        case esEs = "es-ES"
+        case esMx = "es-MX"
+        case esUs = "es-US"
+        case frCa = "fr-CA"
+        case frFr = "fr-FR"
+        case itIt = "it-IT"
+        case jaJp = "ja-JP"
+        case koKr = "ko-KR"
+        case ptBr = "pt-BR"
+        case ptPt = "pt-PT"
+        case zhCn = "zh-CN"
+        case zhHk = "zh-HK"
+        case zhTw = "zh-TW"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ToxicityCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case all = "ALL"
         public var description: String { return self.rawValue }
@@ -433,6 +492,40 @@ extension Transcribe {
         }
     }
 
+    public enum SyncMedia: AWSEncodableShape, Sendable {
+        /// Your audio file, provided inline in the request. The maximum size is 25 MB (26,214,400 bytes) of audio, measured before base64 encoding. If you use an Amazon Web Services SDK, the SDK base64-encodes the bytes for you. If you call the API directly, base64-encode the bytes yourself.
+        case mediaBytes(AWSBase64Data)
+        /// The Amazon S3 location of the media file you want to transcribe. For example:    s3://amzn-s3-demo-bucket/my-media-file.flac     s3://amzn-s3-demo-bucket/media-files/my-media-file.flac    The maximum file size is 500 MB. You must have read permission for the file. The Amazon S3 bucket that contains your input media must be located in the same Amazon Web Services Region where you're making your transcription request.
+        case mediaFileUri(String)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .mediaBytes(let value):
+                try container.encode(value, forKey: .mediaBytes)
+            case .mediaFileUri(let value):
+                try container.encode(value, forKey: .mediaFileUri)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .mediaBytes(let value):
+                try self.validate(value, name: "mediaBytes", parent: name, max: 26214400)
+                try self.validate(value, name: "mediaBytes", parent: name, min: 1)
+            case .mediaFileUri(let value):
+                try self.validate(value, name: "mediaFileUri", parent: name, max: 2000)
+                try self.validate(value, name: "mediaFileUri", parent: name, min: 1)
+                try self.validate(value, name: "mediaFileUri", parent: name, pattern: "^(s3://|http(s*)://).+$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mediaBytes = "MediaBytes"
+            case mediaFileUri = "MediaFileUri"
+        }
+    }
+
     // MARK: Shapes
 
     public struct AbsoluteTimeRange: AWSEncodableShape & AWSDecodableShape {
@@ -469,6 +562,23 @@ extension Transcribe {
             case first = "First"
             case last = "Last"
             case startTime = "StartTime"
+        }
+    }
+
+    public struct BadRequestException: AWSErrorShape {
+        public let message: String?
+        /// A code that identifies why the audio in your request was rejected. Currently, TranscribeAudio returns this field, and only for problems with your audio. It isn't returned for other validation errors. Possible values:    audioTooLong: The audio is longer than the maximum duration of 1 hour.    audioTooShort: The audio is shorter than 0.5 seconds.    audioFileTooLarge: The audio is larger than the maximum size.    unsupportedAudioFormat: The media format isn't supported.    unsupportedChannelCount: You enabled ChannelIdentification and the audio has more than two channels.    invalidAudio: Amazon Transcribe couldn't decode the audio.    mediaDownloadFailed: Amazon Transcribe couldn't download the audio at your MediaFileUri.
+        public let reason: BadRequestExceptionReason?
+
+        @inlinable
+        public init(message: String? = nil, reason: BadRequestExceptionReason? = nil) {
+            self.message = message
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "Message"
+            case reason = "Reason"
         }
     }
 
@@ -762,7 +872,7 @@ extension Transcribe {
     public struct ContentRedaction: AWSEncodableShape & AWSDecodableShape {
         /// Specify which types of personally identifiable information (PII) you want to redact in your transcript. You can include as many types as you'd like, or you can select ALL. If you do not include PiiEntityTypes in your request, all PII is  redacted.
         public let piiEntityTypes: [PiiEntityType]?
-        /// Specify if you want only a redacted transcript, or if you want a redacted and an unredacted transcript. When you choose redacted Amazon Transcribe creates only a redacted transcript. When you choose redacted_and_unredacted Amazon Transcribe creates a redacted and an unredacted transcript (as two separate files).
+        /// Specify if you want only a redacted transcript, or if you want a redacted and an unredacted transcript. When you choose redacted Amazon Transcribe creates only a redacted transcript. When you choose redacted_and_unredacted Amazon Transcribe creates a redacted and an unredacted transcript. For batch jobs, Amazon Transcribe creates two separate files. For TranscribeAudio, Amazon Transcribe returns them in RedactedResults and Results, or writes them as two separate files if you use OutputConfiguration.
         public let redactionOutput: RedactionOutput
         /// Specify the category of information you want to redact; PII (personally identifiable information) is the only valid value. You can use PiiEntityTypes to  choose which types of PII you want to redact. If you do not include PiiEntityTypes in  your request, all PII is redacted.
         public let redactionType: RedactionType
@@ -852,7 +962,7 @@ extension Transcribe {
     public struct CreateLanguageModelRequest: AWSEncodableShape {
         /// The Amazon Transcribe standard language model, or base model, used to create your custom language model. Amazon Transcribe offers two options for base models: Wideband and Narrowband. If the audio you want to transcribe has a sample rate of 16,000 Hz or greater, choose WideBand. To transcribe audio with a sample rate less than 16,000 Hz, choose NarrowBand.
         public let baseModelName: BaseModelName
-        /// Specifies the encryption configuration for your custom language model. Your model artifacts are encrypted with the specified KMS key or with an AWS-owned key if a key is not supplied.
+        /// Specifies the encryption configuration for your custom language model. Your model artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied.
         public let encryptionConfiguration: EncryptionConfiguration?
         /// Contains the Amazon S3 location of the training data you want to use to create a new custom language model, and permissions to access this location. When using InputDataConfig, you must include these sub-parameters: S3Uri, which is the Amazon S3 location of your training data, and DataAccessRoleArn, which is the Amazon Resource Name (ARN) of the role that has permission to access your specified Amazon S3 location. You can optionally include TuningDataS3Uri, which is the Amazon S3 location of your tuning data. If you specify different Amazon S3 locations for training and tuning data, the ARN you use must have permissions to access both locations.
         public let inputDataConfig: InputDataConfig
@@ -1017,7 +1127,7 @@ extension Transcribe {
     public struct CreateVocabularyFilterRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of an IAM role that has permissions to access the Amazon S3 bucket that contains your input files (in this case, your custom vocabulary filter). If you include EncryptionConfiguration in your request, this role must also have permissions to access the specified KMS key. If the role that you specify doesn’t have the appropriate permissions, your request fails. IAM role ARNs have the format arn:partition:iam::account:role/role-name-with-path. For example: arn:aws:iam::111122223333:role/Admin. For more information, see IAM ARNs.
         public let dataAccessRoleArn: String?
-        /// Specifies the encryption configuration for your custom vocabulary filter. Your vocabulary filter artifacts are encrypted with the specified KMS key or with an AWS-owned key if a key is not supplied.
+        /// Specifies the encryption configuration for your custom vocabulary filter. Your vocabulary filter artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied.
         public let encryptionConfiguration: EncryptionConfiguration?
         /// The language code that represents the language of the entries in your vocabulary filter. Each custom vocabulary filter must contain terms in only one language. A custom vocabulary filter can only be used to transcribe files in the same language as the filter. For example, if you create a custom vocabulary filter using US English (en-US), you can only apply this filter to files that contain English audio. For a list of supported languages and their associated language codes, refer to the Supported languages table.
         public let languageCode: LanguageCode
@@ -1111,7 +1221,7 @@ extension Transcribe {
     public struct CreateVocabularyRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of an IAM role that has permissions to access the Amazon S3 bucket that contains your input files (in this case, your custom vocabulary). If you include EncryptionConfiguration in your request, this role must also have permissions to access the specified KMS key. If the role that you specify doesn’t have the appropriate permissions, your request fails. IAM role ARNs have the format arn:partition:iam::account:role/role-name-with-path. For example: arn:aws:iam::111122223333:role/Admin. For more information, see IAM ARNs.
         public let dataAccessRoleArn: String?
-        /// Specifies the encryption configuration for your custom vocabulary. Your vocabulary artifacts are encrypted with the specified KMS key or with an AWS-owned key if a key is not supplied.
+        /// Specifies the encryption configuration for your custom vocabulary. Your vocabulary artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied.
         public let encryptionConfiguration: EncryptionConfiguration?
         /// The language code that represents the language of the entries in your custom vocabulary. Each custom vocabulary must contain terms in only one language. A custom vocabulary can only be used to transcribe files in the same language as the custom vocabulary. For example, if you create a custom vocabulary using US English (en-US), you can only apply this custom vocabulary to files that contain English audio. For a list of supported languages and their associated language codes, refer to the Supported languages table.
         public let languageCode: LanguageCode
@@ -3607,7 +3717,7 @@ extension Transcribe {
     }
 
     public struct StartTranscriptionJobRequest: AWSEncodableShape {
-        /// Makes it possible to redact or flag specified personally identifiable information (PII) in  your transcript. If you use ContentRedaction, you must also include the  sub-parameters: RedactionOutput and RedactionType. You can  optionally include PiiEntityTypes to choose which types of PII you want to redact. If you do not include PiiEntityTypes in your request, all PII is redacted.
+        /// Makes it possible to redact specified personally identifiable information (PII) in  your transcript. If you use ContentRedaction, you must also include the  sub-parameters: RedactionOutput and RedactionType. You can  optionally include PiiEntityTypes to choose which types of PII you want to redact. If you do not include PiiEntityTypes in your request, all PII is redacted.
         public let contentRedaction: ContentRedaction?
         /// Enables automatic language identification in your transcription job request. Use this parameter if your media file contains only one language. If your media contains multiple languages, use IdentifyMultipleLanguages instead. If you include IdentifyLanguage, you can optionally include a list of language codes, using LanguageOptions, that you think may be present in your media file. Including LanguageOptions restricts IdentifyLanguage to only the language options that you specify, which can improve transcription accuracy. If you want to apply a custom language model, a custom vocabulary, or a custom vocabulary filter to your automatic language identification request, include LanguageIdSettings with the relevant sub-parameters (VocabularyName, LanguageModelName, and VocabularyFilterName). If you include LanguageIdSettings, also include LanguageOptions. Note that you must include one of LanguageCode, IdentifyLanguage, or IdentifyMultipleLanguages in your request. If you include more than one of these parameters, your transcription job fails.
         public let identifyLanguage: Bool?
@@ -3845,6 +3955,104 @@ extension Transcribe {
         }
     }
 
+    public struct SyncItem: AWSDecodableShape {
+        /// The audio channel this item came from (ch_0 or ch_1). Present if you enabled ChannelIdentification. Item start and end times are measured from the start of the audio, separately for each channel.
+        public let channelLabel: String?
+        /// The word or punctuation mark. In RedactedResults, Amazon Transcribe replaces redacted words with [PII].
+        public let content: String?
+        /// The time, in seconds from the start of your audio, when this item ends.
+        public let endTime: Double?
+        /// The position of this item in the transcript, starting at 0.
+        public let id: Int?
+        /// The language of this item, as a locale (for example, en-US).
+        public let languageCode: SyncLanguageCode?
+        /// The types of personally identifiable information (PII) that Amazon Transcribe redacted from this item. Present only on redacted items in RedactedResults.
+        public let redactions: [SyncRedaction]?
+        /// The speaker of this item (for example, spk_0). Present if you enabled ShowSpeakerLabels.
+        public let speakerLabel: String?
+        /// The time, in seconds from the start of your audio, when this item starts.
+        public let startTime: Double?
+        /// Indicates whether this item matched a word in your custom vocabulary filter. Present if you included VocabularyFilterSettings.
+        public let vocabularyFilterMatch: Bool?
+
+        @inlinable
+        public init(channelLabel: String? = nil, content: String? = nil, endTime: Double? = nil, id: Int? = nil, languageCode: SyncLanguageCode? = nil, redactions: [SyncRedaction]? = nil, speakerLabel: String? = nil, startTime: Double? = nil, vocabularyFilterMatch: Bool? = nil) {
+            self.channelLabel = channelLabel
+            self.content = content
+            self.endTime = endTime
+            self.id = id
+            self.languageCode = languageCode
+            self.redactions = redactions
+            self.speakerLabel = speakerLabel
+            self.startTime = startTime
+            self.vocabularyFilterMatch = vocabularyFilterMatch
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case channelLabel = "ChannelLabel"
+            case content = "Content"
+            case endTime = "EndTime"
+            case id = "Id"
+            case languageCode = "LanguageCode"
+            case redactions = "Redactions"
+            case speakerLabel = "SpeakerLabel"
+            case startTime = "StartTime"
+            case vocabularyFilterMatch = "VocabularyFilterMatch"
+        }
+    }
+
+    public struct SyncLanguageCodeItem: AWSDecodableShape {
+        /// The total time, in seconds, the identified language is spoken in your audio.
+        public let durationInSeconds: Float?
+        /// The identified language, as a locale (for example, en-US).
+        public let languageCode: SyncLanguageCode?
+
+        @inlinable
+        public init(durationInSeconds: Float? = nil, languageCode: SyncLanguageCode? = nil) {
+            self.durationInSeconds = durationInSeconds
+            self.languageCode = languageCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case durationInSeconds = "DurationInSeconds"
+            case languageCode = "LanguageCode"
+        }
+    }
+
+    public struct SyncOutputConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon S3 location where you want your transcript written. For example:    s3://amzn-s3-demo-bucket/my-transcript.json     s3://amzn-s3-demo-bucket/transcripts/    If the location ends with an object key, Amazon Transcribe writes the transcript to that key. If it is a bucket or ends with a forward slash (/), it's treated as a prefix, and Amazon Transcribe writes the transcript under it to a file named with the request ID of your call and a .json extension. If you use ContentRedaction, Amazon Transcribe writes the redacted transcript to the same location and adds redacted- before the file name (for example, redacted-my-transcript.json). With redacted_and_unredacted, Amazon Transcribe writes both files. If an object already exists at that key, Amazon Transcribe overwrites it. In a response, this is the location where Amazon Transcribe wrote your transcript. If you requested redacted_and_unredacted output, this is the location of the unredacted transcript.
+        public let outputMediaFileUri: String
+
+        @inlinable
+        public init(outputMediaFileUri: String) {
+            self.outputMediaFileUri = outputMediaFileUri
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.outputMediaFileUri, name: "outputMediaFileUri", parent: name, max: 2000)
+            try self.validate(self.outputMediaFileUri, name: "outputMediaFileUri", parent: name, min: 1)
+            try self.validate(self.outputMediaFileUri, name: "outputMediaFileUri", parent: name, pattern: "^(s3://|http(s*)://).+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outputMediaFileUri = "OutputMediaFileUri"
+        }
+    }
+
+    public struct SyncRedaction: AWSDecodableShape {
+        /// The type of PII that was redacted, for example NAME or SSN.
+        public let type: PiiEntityType?
+
+        @inlinable
+        public init(type: PiiEntityType? = nil) {
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case type = "Type"
+        }
+    }
+
     public struct Tag: AWSEncodableShape & AWSDecodableShape {
         /// The first part of a key:value pair that forms a tag associated with a given resource. For example, in the tag Department:Sales, the key is 'Department'.
         public let key: String
@@ -3927,6 +4135,145 @@ extension Transcribe {
         }
     }
 
+    public struct TranscribeAudioMetadata: AWSDecodableShape {
+        /// The language of your transcript, as a locale (for example, en-US). Present if you used LanguageDetectionMode.
+        public let languageCode: SyncLanguageCode?
+        /// The language identified in your audio, and how long it's spoken. Present if you used LanguageDetectionMode.
+        public let languageCodes: [SyncLanguageCodeItem]?
+        /// The format of your audio, as detected by Amazon Transcribe.
+        public let mediaFormat: MediaFormat?
+        /// The sample rate of your audio, in hertz, as detected by Amazon Transcribe.
+        public let mediaSampleRateHertz: Int?
+        /// The number of audio channels in your media. Present if you enabled ChannelIdentification.
+        public let numberOfChannels: Int?
+        /// The number of speakers identified in your audio. Present if you enabled ShowSpeakerLabels.
+        public let speakersCount: Int?
+
+        @inlinable
+        public init(languageCode: SyncLanguageCode? = nil, languageCodes: [SyncLanguageCodeItem]? = nil, mediaFormat: MediaFormat? = nil, mediaSampleRateHertz: Int? = nil, numberOfChannels: Int? = nil, speakersCount: Int? = nil) {
+            self.languageCode = languageCode
+            self.languageCodes = languageCodes
+            self.mediaFormat = mediaFormat
+            self.mediaSampleRateHertz = mediaSampleRateHertz
+            self.numberOfChannels = numberOfChannels
+            self.speakersCount = speakersCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case languageCode = "LanguageCode"
+            case languageCodes = "LanguageCodes"
+            case mediaFormat = "MediaFormat"
+            case mediaSampleRateHertz = "MediaSampleRateHertz"
+            case numberOfChannels = "NumberOfChannels"
+            case speakersCount = "SpeakersCount"
+        }
+    }
+
+    public struct TranscribeAudioRequest: AWSEncodableShape {
+        /// Enables channel identification in multi-channel audio. Each channel is transcribed independently, and each item in the transcript is labeled with its channel. Channel identification supports up to two channels.
+        public let channelIdentification: Bool?
+        /// Redacts personally identifiable information (PII) from your transcript. Amazon Transcribe returns the redacted transcript in RedactedResults. If you set RedactionOutput to redacted_and_unredacted, Amazon Transcribe also returns the unredacted transcript in Results. In Sync, content redaction has these limits:    Languages: English (en), Spanish (es), French (fr), Italian (it), German (de), and Portuguese (pt).    Language identification: If you use LanguageDetectionMode, you must also include LanguageOptions, and every language in it must be one of the languages above. A request that has no LanguageOptions, or that lists a language that isn't supported, returns a BadRequestException.    Regions: Content redaction isn't available in the South America (São Paulo) Region (sa-east-1). It's available in the other Amazon Web Services Regions where Sync is available.
+        public let contentRedaction: ContentRedaction?
+        /// The language spoken in your audio, as a base language code (for example, en or es). Include either Language or LanguageDetectionMode in your request, but not both.
+        public let language: SyncLanguage?
+        /// Enables automatic language identification. Use IDENTIFY_LANGUAGE if your audio contains a single language that you don't know in advance. You can optionally include LanguageOptions to limit identification to languages you think may be present, which can improve accuracy. Amazon Transcribe returns the identified language, as a locale (for example, en-US), in the response metadata. Include either Language or LanguageDetectionMode in your request, but not both.
+        public let languageDetectionMode: LanguageDetectionMode?
+        /// A list of two or more languages that you think may be present in your audio, as base language codes (for example, en and es). Each language can appear only once. A list with only one language returns a BadRequestException. You can use LanguageOptions only with LanguageDetectionMode.
+        public let languageOptions: [SyncLanguage]?
+        /// Specify the maximum number of speakers you want to partition in your media. Note that if your media contains more speakers than the specified number, Amazon Transcribe treats multiple speakers as a single speaker. You can set MaxSpeakerLabels only if ShowSpeakerLabels is true.
+        public let maxSpeakerLabels: Int?
+        /// The audio to transcribe. Specify exactly one of MediaBytes or MediaFileUri. Audio sent in the request (MediaBytes) can be up to 25 MB. Audio in Amazon S3 (MediaFileUri) can be up to 500 MB.
+        public let media: SyncMedia
+        /// Writes the transcript to an Amazon S3 location instead of returning it in the response. If you include OutputConfiguration, the response contains only the output location. You must have write permission for the location you specify.
+        public let outputConfiguration: SyncOutputConfiguration?
+        /// Enables speaker partitioning (diarization) in your transcript. Speaker partitioning labels the speech from individual speakers in your media file. If you set ShowSpeakerLabels to true, you must also include MaxSpeakerLabels. For more information, see Partitioning speakers (diarization).
+        public let showSpeakerLabels: Bool?
+        /// Custom vocabulary filters to apply to your transcript, and how to apply them.
+        public let vocabularyFilterSettings: VocabularyFilterSettings?
+        /// Custom vocabularies to apply to your transcript, with one entry per language. In each entry, you can reference a custom vocabulary you created or provide phrases inline. All entries must use the same type, either all by name or all inline. If you specify Language, include exactly one entry, and its Language must match. If you use LanguageDetectionMode, you can include one entry for each language in LanguageOptions.
+        public let vocabularySettings: [VocabularySettingsEntry]?
+
+        @inlinable
+        public init(channelIdentification: Bool? = nil, contentRedaction: ContentRedaction? = nil, language: SyncLanguage? = nil, languageDetectionMode: LanguageDetectionMode? = nil, languageOptions: [SyncLanguage]? = nil, maxSpeakerLabels: Int? = nil, media: SyncMedia, outputConfiguration: SyncOutputConfiguration? = nil, showSpeakerLabels: Bool? = nil, vocabularyFilterSettings: VocabularyFilterSettings? = nil, vocabularySettings: [VocabularySettingsEntry]? = nil) {
+            self.channelIdentification = channelIdentification
+            self.contentRedaction = contentRedaction
+            self.language = language
+            self.languageDetectionMode = languageDetectionMode
+            self.languageOptions = languageOptions
+            self.maxSpeakerLabels = maxSpeakerLabels
+            self.media = media
+            self.outputConfiguration = outputConfiguration
+            self.showSpeakerLabels = showSpeakerLabels
+            self.vocabularyFilterSettings = vocabularyFilterSettings
+            self.vocabularySettings = vocabularySettings
+        }
+
+        public func validate(name: String) throws {
+            try self.contentRedaction?.validate(name: "\(name).contentRedaction")
+            try self.validate(self.languageOptions, name: "languageOptions", parent: name, min: 1)
+            try self.validate(self.maxSpeakerLabels, name: "maxSpeakerLabels", parent: name, max: 30)
+            try self.validate(self.maxSpeakerLabels, name: "maxSpeakerLabels", parent: name, min: 2)
+            try self.media.validate(name: "\(name).media")
+            try self.outputConfiguration?.validate(name: "\(name).outputConfiguration")
+            try self.vocabularyFilterSettings?.validate(name: "\(name).vocabularyFilterSettings")
+            try self.vocabularySettings?.forEach {
+                try $0.validate(name: "\(name).vocabularySettings[]")
+            }
+            try self.validate(self.vocabularySettings, name: "vocabularySettings", parent: name, max: 5)
+            try self.validate(self.vocabularySettings, name: "vocabularySettings", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case channelIdentification = "ChannelIdentification"
+            case contentRedaction = "ContentRedaction"
+            case language = "Language"
+            case languageDetectionMode = "LanguageDetectionMode"
+            case languageOptions = "LanguageOptions"
+            case maxSpeakerLabels = "MaxSpeakerLabels"
+            case media = "Media"
+            case outputConfiguration = "OutputConfiguration"
+            case showSpeakerLabels = "ShowSpeakerLabels"
+            case vocabularyFilterSettings = "VocabularyFilterSettings"
+            case vocabularySettings = "VocabularySettings"
+        }
+    }
+
+    public struct TranscribeAudioResponse: AWSDecodableShape {
+        /// The Amazon S3 location where your transcript was written. Present only if you included OutputConfiguration in your request. In that case, TranscriptResponse isn't returned.
+        public let outputConfiguration: SyncOutputConfiguration?
+        /// Your transcript and information about your audio. Present only if you didn't include OutputConfiguration in your request.
+        public let transcriptResponse: TranscriptResponse?
+
+        @inlinable
+        public init(outputConfiguration: SyncOutputConfiguration? = nil, transcriptResponse: TranscriptResponse? = nil) {
+            self.outputConfiguration = outputConfiguration
+            self.transcriptResponse = transcriptResponse
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outputConfiguration = "OutputConfiguration"
+            case transcriptResponse = "TranscriptResponse"
+        }
+    }
+
+    public struct TranscribeAudioResults: AWSDecodableShape {
+        /// The words and punctuation in your transcript, with timing and any labels you requested.
+        public let items: [SyncItem]?
+        /// The full text of your transcript. If you enabled ChannelIdentification, the text of channel ch_0 is followed by the text of channel ch_1.
+        public let transcript: String?
+
+        @inlinable
+        public init(items: [SyncItem]? = nil, transcript: String? = nil) {
+            self.items = items
+            self.transcript = transcript
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "Items"
+            case transcript = "Transcript"
+        }
+    }
+
     public struct Transcript: AWSDecodableShape {
         /// The Amazon S3 location of your redacted transcript. You can use this URI to access or download your transcript. If you included OutputBucketName in your transcription job request, this is the URI of that bucket. If you also included OutputKey in your request, your output is located in the path you specified in your request. If you didn't include OutputBucketName in your transcription job request, your transcript is stored in a service-managed bucket, and RedactedTranscriptFileUri provides you with a temporary URI you can use for secure access to your transcript.  Temporary URIs for service-managed Amazon S3 buckets are only valid for 15 minutes. If you get an AccesDenied error, you can get a new temporary URI by running a GetTranscriptionJob or ListTranscriptionJob request.
         public let redactedTranscriptFileUri: String?
@@ -3987,6 +4334,28 @@ extension Transcribe {
             case relativeTimeRange = "RelativeTimeRange"
             case targets = "Targets"
             case transcriptFilterType = "TranscriptFilterType"
+        }
+    }
+
+    public struct TranscriptResponse: AWSDecodableShape {
+        /// Information about your audio, such as the detected language, format, and sample rate.
+        public let metadata: TranscribeAudioMetadata?
+        /// Your transcript with personally identifiable information (PII) redacted. Present only if you included ContentRedaction in your request.
+        public let redactedResults: TranscribeAudioResults?
+        /// Your unredacted transcript. If you set RedactionOutput to redacted, Amazon Transcribe doesn't return this field. Use RedactedResults instead.
+        public let results: TranscribeAudioResults?
+
+        @inlinable
+        public init(metadata: TranscribeAudioMetadata? = nil, redactedResults: TranscribeAudioResults? = nil, results: TranscribeAudioResults? = nil) {
+            self.metadata = metadata
+            self.redactedResults = redactedResults
+            self.results = results
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metadata = "Metadata"
+            case redactedResults = "RedactedResults"
+            case results = "Results"
         }
     }
 
@@ -4260,7 +4629,7 @@ extension Transcribe {
     public struct UpdateLanguageModelRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of an IAM role. If you include EncryptionConfiguration in your request, this role must have permissions to access the specified KMS key. If the role that you specify doesn't have the appropriate permissions, your request fails. IAM role ARNs have the format arn:partition:iam::account:role/role-name-with-path. For example: arn:aws:iam::111122223333:role/Admin. For more information, see IAM ARNs.
         public let dataAccessRoleArn: String?
-        /// Specifies the new encryption configuration for your custom language model. The model artifacts are re-encrypted in place using the specified KMS key or with an AWS-owned key if a key is not supplied.
+        /// Specifies the new encryption configuration for your custom language model. The model artifacts are re-encrypted in place using the specified KMS key or with an Amazon Web Services owned key if a key is not supplied.
         public let encryptionConfiguration: EncryptionConfiguration?
         /// The name of the custom language model you want to update. Model names are case sensitive.
         public let modelName: String
@@ -4385,7 +4754,7 @@ extension Transcribe {
     public struct UpdateVocabularyFilterRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of an IAM role that has permissions to access the Amazon S3 bucket that contains your input files (in this case, your custom vocabulary filter). If you include EncryptionConfiguration in your request, this role must also have permissions to access the specified KMS key. If the role that you specify doesn’t have the appropriate permissions, your request fails. IAM role ARNs have the format arn:partition:iam::account:role/role-name-with-path. For example: arn:aws:iam::111122223333:role/Admin. For more information, see IAM ARNs.
         public let dataAccessRoleArn: String?
-        /// Specifies the new encryption configuration for your custom vocabulary filter. The vocabulary filter artifacts are re-encrypted in place using the specified KMS key or with an AWS-owned key if a key is not supplied.
+        /// Specifies the encryption configuration for your custom vocabulary filter. Your vocabulary filter artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied.
         public let encryptionConfiguration: EncryptionConfiguration?
         /// The Amazon S3 location of the text file that contains your custom vocabulary filter terms. The URI must be located in the same Amazon Web Services Region as the resource you're calling. Here's an example URI path: s3://DOC-EXAMPLE-BUCKET/my-vocab-filter-file.txt  Note that if you include VocabularyFilterFileUri in your request, you cannot use Words; you must choose one or the other.
         public let vocabularyFilterFileUri: String?
@@ -4464,7 +4833,7 @@ extension Transcribe {
     public struct UpdateVocabularyRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of an IAM role that has permissions to access the Amazon S3 bucket that contains your input files (in this case, your custom vocabulary). If you include EncryptionConfiguration in your request, this role must also have permissions to access the specified KMS key. If the role that you specify doesn’t have the appropriate permissions, your request fails. IAM role ARNs have the format arn:partition:iam::account:role/role-name-with-path. For example: arn:aws:iam::111122223333:role/Admin. For more information, see IAM ARNs.
         public let dataAccessRoleArn: String?
-        /// Specifies the new encryption configuration for your custom vocabulary. The vocabulary artifacts are re-encrypted in place using the specified KMS key or with an AWS-owned key if a key is not supplied.
+        /// Specifies the encryption configuration for your custom vocabulary. Your vocabulary artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied.
         public let encryptionConfiguration: EncryptionConfiguration?
         /// The language code that represents the language of the entries in the custom vocabulary you want to update. Each custom vocabulary must contain terms in only one language. A custom vocabulary can only be used to transcribe files in the same language as the custom vocabulary. For example, if you create a custom vocabulary using US English (en-US), you can only apply this custom vocabulary to files that contain English audio. For a list of supported languages and their associated language codes, refer to the Supported languages table.
         public let languageCode: LanguageCode
@@ -4548,6 +4917,39 @@ extension Transcribe {
         }
     }
 
+    public struct VocabularyFilterEntry: AWSEncodableShape {
+        /// The language this custom vocabulary filter applies to, as a base language code (for example, en). Each language can appear in only one entry.
+        public let language: SyncLanguage
+        /// The name of a custom vocabulary filter you created. The filter's language must match this entry's Language. Vocabulary filter names are case sensitive. Include either VocabularyFilterName or Words in each entry, but not both.
+        public let vocabularyFilterName: String?
+        /// The words to filter, provided inline. You don't need to create the vocabulary filter first. Include either Words or VocabularyFilterName in each entry, but not both.
+        public let words: [String]?
+
+        @inlinable
+        public init(language: SyncLanguage, vocabularyFilterName: String? = nil, words: [String]? = nil) {
+            self.language = language
+            self.vocabularyFilterName = vocabularyFilterName
+            self.words = words
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.vocabularyFilterName, name: "vocabularyFilterName", parent: name, max: 200)
+            try self.validate(self.vocabularyFilterName, name: "vocabularyFilterName", parent: name, min: 1)
+            try self.validate(self.vocabularyFilterName, name: "vocabularyFilterName", parent: name, pattern: "^[0-9a-zA-Z._-]+$")
+            try self.words?.forEach {
+                try validate($0, name: "words[]", parent: name, max: 256)
+                try validate($0, name: "words[]", parent: name, min: 1)
+            }
+            try self.validate(self.words, name: "words", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case language = "Language"
+            case vocabularyFilterName = "VocabularyFilterName"
+            case words = "Words"
+        }
+    }
+
     public struct VocabularyFilterInfo: AWSDecodableShape {
         /// The language code that represents the language of the entries in your vocabulary filter. Each custom vocabulary filter must contain terms in only one language. A custom vocabulary filter can only be used to transcribe files in the same language as the filter. For example, if you create a custom vocabulary filter using US English (en-US), you can only apply this filter to files that contain English audio. For a list of supported languages and their associated language codes, refer to the Supported languages table.
         public let languageCode: LanguageCode?
@@ -4567,6 +4969,32 @@ extension Transcribe {
             case languageCode = "LanguageCode"
             case lastModifiedTime = "LastModifiedTime"
             case vocabularyFilterName = "VocabularyFilterName"
+        }
+    }
+
+    public struct VocabularyFilterSettings: AWSEncodableShape {
+        /// Custom vocabulary filters, with one entry per language. In each entry, you can reference a custom vocabulary filter you created or provide words inline. All entries must use the same type, either all by name or all inline. If you specify Language, include exactly one entry, and its Language must match. If you use LanguageDetectionMode, you can include one entry for each language in LanguageOptions.
+        public let filters: [VocabularyFilterEntry]
+        /// Specify how you want your custom vocabulary filter applied to your transcript. To replace words with ***, choose mask. To delete words, choose remove. To flag words without changing them, choose tag.
+        public let vocabularyFilterMethod: VocabularyFilterMethod
+
+        @inlinable
+        public init(filters: [VocabularyFilterEntry], vocabularyFilterMethod: VocabularyFilterMethod) {
+            self.filters = filters
+            self.vocabularyFilterMethod = vocabularyFilterMethod
+        }
+
+        public func validate(name: String) throws {
+            try self.filters.forEach {
+                try $0.validate(name: "\(name).filters[]")
+            }
+            try self.validate(self.filters, name: "filters", parent: name, max: 5)
+            try self.validate(self.filters, name: "filters", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case vocabularyFilterMethod = "VocabularyFilterMethod"
         }
     }
 
@@ -4593,6 +5021,64 @@ extension Transcribe {
             case lastModifiedTime = "LastModifiedTime"
             case vocabularyName = "VocabularyName"
             case vocabularyState = "VocabularyState"
+        }
+    }
+
+    public struct VocabularyPhrase: AWSEncodableShape {
+        /// How the phrase is written in your transcript. If you don't include DisplayAs, the phrase is written as it appears in Text.
+        public let displayAs: String?
+        /// The phrase to recognize in your audio.
+        public let text: String
+
+        @inlinable
+        public init(displayAs: String? = nil, text: String) {
+            self.displayAs = displayAs
+            self.text = text
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.displayAs, name: "displayAs", parent: name, max: 256)
+            try self.validate(self.displayAs, name: "displayAs", parent: name, min: 1)
+            try self.validate(self.text, name: "text", parent: name, max: 256)
+            try self.validate(self.text, name: "text", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case displayAs = "DisplayAs"
+            case text = "Text"
+        }
+    }
+
+    public struct VocabularySettingsEntry: AWSEncodableShape {
+        /// The language this custom vocabulary applies to, as a base language code (for example, en). Each language can appear in only one entry.
+        public let language: SyncLanguage
+        /// Up to 100 phrases to use as a custom vocabulary, provided inline. You don't need to create the vocabulary first. Include either Phrases or VocabularyName in each entry, but not both.
+        public let phrases: [VocabularyPhrase]?
+        /// The name of a custom vocabulary you created. The vocabulary must be in the READY state, and its language must match this entry's Language. Vocabulary names are case sensitive. Include either VocabularyName or Phrases in each entry, but not both.
+        public let vocabularyName: String?
+
+        @inlinable
+        public init(language: SyncLanguage, phrases: [VocabularyPhrase]? = nil, vocabularyName: String? = nil) {
+            self.language = language
+            self.phrases = phrases
+            self.vocabularyName = vocabularyName
+        }
+
+        public func validate(name: String) throws {
+            try self.phrases?.forEach {
+                try $0.validate(name: "\(name).phrases[]")
+            }
+            try self.validate(self.phrases, name: "phrases", parent: name, max: 100)
+            try self.validate(self.phrases, name: "phrases", parent: name, min: 1)
+            try self.validate(self.vocabularyName, name: "vocabularyName", parent: name, max: 200)
+            try self.validate(self.vocabularyName, name: "vocabularyName", parent: name, min: 1)
+            try self.validate(self.vocabularyName, name: "vocabularyName", parent: name, pattern: "^[0-9a-zA-Z._-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case language = "Language"
+            case phrases = "Phrases"
+            case vocabularyName = "VocabularyName"
         }
     }
 }
@@ -4627,7 +5113,7 @@ public struct TranscribeErrorType: AWSErrorType {
     /// return error code string
     public var errorCode: String { self.error.rawValue }
 
-    /// Your request didn't pass one or more validation tests. This can occur when the entity you're trying to delete doesn't exist or if it's in a non-terminal state (such as IN PROGRESS). See the exception message field for more information.
+    /// Your request didn't pass one or more validation tests. This can occur when a parameter has an invalid value, when you combine parameters in a way that isn't supported, when the entity you're trying to delete doesn't exist, or if it's in a non-terminal state (such as IN PROGRESS). See the exception message field for more information.
     public static var badRequestException: Self { .init(.badRequestException) }
     /// A resource already exists with this name. Resource names must be unique within an Amazon Web Services account.
     public static var conflictException: Self { .init(.conflictException) }
@@ -4637,6 +5123,12 @@ public struct TranscribeErrorType: AWSErrorType {
     public static var limitExceededException: Self { .init(.limitExceededException) }
     /// We can't find the requested resource. Check that the specified name is correct and try your request again.
     public static var notFoundException: Self { .init(.notFoundException) }
+}
+
+extension TranscribeErrorType: AWSServiceErrorType {
+    public static let errorCodeMap: [String: AWSErrorShape.Type] = [
+        "BadRequestException": Transcribe.BadRequestException.self
+    ]
 }
 
 extension TranscribeErrorType: Equatable {

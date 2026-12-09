@@ -134,7 +134,7 @@ public struct ElementalInference: AWSService {
     ///
     /// Parameters:
     ///   - entries: The dictionary entries payload. Contains the custom words and phrases for the dictionary. Maximum size is 40,960 characters.
-    ///   - language: The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: eng, fra, ita, deu, spa, por.
+    ///   - language: The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values:    eng – English   fra – French   ita – Italian   deu – German   spa – Spanish   por – Portuguese   ara – Arabic
     ///   - name: A user-friendly name for this dictionary.
     ///   - tags: Optional tags to associate with the dictionary.
     ///   - logger: Logger use during operation
@@ -191,6 +191,167 @@ public struct ElementalInference: AWSService {
             tags: tags
         )
         return try await self.createFeed(input, logger: logger)
+    }
+
+    /// Creates a function. A function analyzes a feed by building a request from the feed's media and metadata, optionally sending that request to an Amazon Bedrock model in your account, and publishing the result to the feed's metadata timeline.  A function runs only after you attach it to a feed as a function output. For more information, see Using functions in the AWS Elemental Inference User Guide.
+    @Sendable
+    @inlinable
+    public func createFunction(_ input: CreateFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateFunctionResponse {
+        try await self.client.execute(
+            operation: "CreateFunction", 
+            path: "/v1/function", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a function. A function analyzes a feed by building a request from the feed's media and metadata, optionally sending that request to an Amazon Bedrock model in your account, and publishing the result to the feed's metadata timeline.  A function runs only after you attach it to a feed as a function output. For more information, see Using functions in the AWS Elemental Inference User Guide.
+    ///
+    /// Parameters:
+    ///   - description: The description of the function. Maximum length: 1,024 characters.
+    ///   - eventBridgeDelivery: Specifies whether Elemental Inference also sends this function's results to Amazon EventBridge. Elemental Inference sends a result only when the result is a JSON object with a top-level eventBridge field set to true. It sends the result, unchanged, as a Function Metadata Generated event to the default event bus in your account, after the result is available from GetMetadata. If the result is larger than 64 KB, the event has resultOmitted set to true in place of the result.  Valid values:   ENABLED – Elemental Inference sends each marked result as an event.   DISABLED (default) – Elemental Inference doesn't send events.   For a Bedrock target, ENABLED requires a response expression, because the model response itself never has a top-level eventBridge field. A feed output that runs a function with ENABLED can't use a fixedInterval trigger shorter than 4 seconds.
+    ///   - name: A name for this function.
+    ///   - requestExpression: The JSONata expression that builds the request. Elemental Inference evaluates it against the media object of the feed, which holds the media and metadata that the function asked for. Maximum length: 5,120 characters.  When you save the function, Elemental Inference evaluates the expression against sample media and rejects it if the evaluation fails. For a Bedrock target, the result must be a JSON object; Elemental Inference doesn't check that the object is a valid request body for the model. The expression can reference at most one of media.transcript, media.contextual, and media.clip. For a passthrough target, it can't reference media.frames.
+    ///   - responseExpression: The JSONata expression that selects what to store. Elemental Inference evaluates it against the result as its root: the model response for a Bedrock target, or the output of the request expression for a passthrough target. If a function has no response expression, Elemental Inference stores the entire result. Maximum length: 5,120 characters.  When you save the function, Elemental Inference checks that the expression is valid JSONata. For a passthrough target, it also evaluates the request and response expressions together against sample media, and rejects them if they produce no value.
+    ///   - tags: The tags to associate with this function.
+    ///   - target: The destination for the request that the function builds.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createFunction(
+        description: String? = nil,
+        eventBridgeDelivery: EventBridgeDeliveryMode? = nil,
+        name: String,
+        requestExpression: String,
+        responseExpression: String? = nil,
+        tags: [String: String]? = nil,
+        target: FunctionTarget,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateFunctionResponse {
+        let input = CreateFunctionRequest(
+            description: description, 
+            eventBridgeDelivery: eventBridgeDelivery, 
+            name: name, 
+            requestExpression: requestExpression, 
+            responseExpression: responseExpression, 
+            tags: tags, 
+            target: target
+        )
+        return try await self.createFunction(input, logger: logger)
+    }
+
+    /// Creates a question set. Use a question set to get answers about content that's specific to your business, in addition to the built-in contextual metadata classifications. A question set contains your own questions. You ask Elemental Inference these questions about each shot or scene of the media in a contextual metadata output, and Elemental Inference answers each question with scores. To use a question set, reference it in the customQuestions property of the contextual metadata configuration of a feed output.  CreateQuestionSet creates the question set with a DRAFT version that contains the questions in the request. To change DRAFT, use UpdateQuestionSet. To publish DRAFT as a numbered version, use CreateQuestionSetVersion. You can't change a published version.  A question set can contain the following types of questions. You must specify at least one question.    yesNo – Elemental Inference answers yes or no.   yesNoPerOption – Elemental Inference answers yes or no for each option.   chooseOne – Elemental Inference chooses one of the options.   A version can contain up to 100 scored items, where each yesNo question, each option of a yesNoPerOption question, and each chooseOne question counts as one item. The name of each question must be unique across all three types.
+    @Sendable
+    @inlinable
+    public func createQuestionSet(_ input: CreateQuestionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQuestionSetResponse {
+        try await self.client.execute(
+            operation: "CreateQuestionSet", 
+            path: "/v1/question-set", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a question set. Use a question set to get answers about content that's specific to your business, in addition to the built-in contextual metadata classifications. A question set contains your own questions. You ask Elemental Inference these questions about each shot or scene of the media in a contextual metadata output, and Elemental Inference answers each question with scores. To use a question set, reference it in the customQuestions property of the contextual metadata configuration of a feed output.  CreateQuestionSet creates the question set with a DRAFT version that contains the questions in the request. To change DRAFT, use UpdateQuestionSet. To publish DRAFT as a numbered version, use CreateQuestionSetVersion. You can't change a published version.  A question set can contain the following types of questions. You must specify at least one question.    yesNo – Elemental Inference answers yes or no.   yesNoPerOption – Elemental Inference answers yes or no for each option.   chooseOne – Elemental Inference chooses one of the options.   A version can contain up to 100 scored items, where each yesNo question, each option of a yesNoPerOption question, and each chooseOne question counts as one item. The name of each question must be unique across all three types.
+    ///
+    /// Parameters:
+    ///   - chooseOne: An array of questions that Elemental Inference answers by choosing one of their options. You can specify up to 10 chooseOne questions. An empty array is the same as omitting this property.
+    ///   - name: A user-friendly name for this question set.
+    ///   - tags: Optional tags to associate with the question set. You can also add tags later, using TagResource.
+    ///   - yesNo: An array of questions that Elemental Inference answers with yes or no. You can specify up to 50 yesNo questions. An empty array is the same as omitting this property.
+    ///   - yesNoPerOption: An array of questions that you ask about each of their options. Elemental Inference answers yes or no for each option. You can specify up to 10 yesNoPerOption questions. An empty array is the same as omitting this property.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createQuestionSet(
+        chooseOne: [ChooseOneQuestion]? = nil,
+        name: String,
+        tags: [String: String]? = nil,
+        yesNo: [YesNoQuestion]? = nil,
+        yesNoPerOption: [YesNoPerOptionQuestion]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateQuestionSetResponse {
+        let input = CreateQuestionSetRequest(
+            chooseOne: chooseOne, 
+            name: name, 
+            tags: tags, 
+            yesNo: yesNo, 
+            yesNoPerOption: yesNoPerOption
+        )
+        return try await self.createQuestionSet(input, logger: logger)
+    }
+
+    /// Publishes the DRAFT version of the specified question set as a new version. The new version has the same name and questions as DRAFT, and you can't change it. DRAFT doesn't change, so you can continue to update it.  Version numbers start at 1, and each new version has the next number. Elemental Inference never reuses a version number, even after you delete that version.  If DRAFT hasn't changed since the latest published version, Elemental Inference doesn't create a version. Instead, it returns the latest version. A change to the name of the question set counts as a change to DRAFT.  A question set can have a limited number of versions. If the question set already has the maximum number of versions, Elemental Inference returns ServiceQuotaExceededException. To free space for a new version, delete a version that you no longer need, or create a new question set.
+    @Sendable
+    @inlinable
+    public func createQuestionSetVersion(_ input: CreateQuestionSetVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQuestionSetVersionResponse {
+        try await self.client.execute(
+            operation: "CreateQuestionSetVersion", 
+            path: "/v1/question-set/{id}/versions", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Publishes the DRAFT version of the specified question set as a new version. The new version has the same name and questions as DRAFT, and you can't change it. DRAFT doesn't change, so you can continue to update it.  Version numbers start at 1, and each new version has the next number. Elemental Inference never reuses a version number, even after you delete that version.  If DRAFT hasn't changed since the latest published version, Elemental Inference doesn't create a version. Instead, it returns the latest version. A change to the name of the question set counts as a change to DRAFT.  A question set can have a limited number of versions. If the question set already has the maximum number of versions, Elemental Inference returns ServiceQuotaExceededException. To free space for a new version, delete a version that you no longer need, or create a new question set.
+    ///
+    /// Parameters:
+    ///   - description: A description of the new version. You can't change the description after Elemental Inference publishes the version. If DRAFT hasn't changed since the latest version, Elemental Inference ignores this value and returns the latest version with its existing description.  The description can be up to 256 characters. It can contain the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: - . ' , @ : ;.
+    ///   - id: The ID of the question set whose DRAFT version you want to publish.
+    ///   - sha256: The SHA-256 hash of the DRAFT version that you want to publish, as returned by GetQuestionSet or UpdateQuestionSet. If you specify this value, Elemental Inference publishes DRAFT only if its current hash matches. If it doesn't match, because DRAFT changed after you retrieved it, the request fails with ConflictException.  If you don't specify this value, Elemental Inference publishes DRAFT as it is when it receives the request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createQuestionSetVersion(
+        description: String? = nil,
+        id: String,
+        sha256: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateQuestionSetVersionResponse {
+        let input = CreateQuestionSetVersionRequest(
+            description: description, 
+            id: id, 
+            sha256: sha256
+        )
+        return try await self.createQuestionSetVersion(input, logger: logger)
+    }
+
+    /// Creates a schedule action on a feed. A schedule action applies configuration changes to the feed at a time that you specify, in the same way as an UpdateFeed request.  Elemental Inference validates the targets of the action when you create it.
+    @Sendable
+    @inlinable
+    public func createScheduleAction(_ input: CreateScheduleActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateScheduleActionResponse {
+        try await self.client.execute(
+            operation: "CreateScheduleAction", 
+            path: "/v1/feed/{id}/schedule-actions", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a schedule action on a feed. A schedule action applies configuration changes to the feed at a time that you specify, in the same way as an UpdateFeed request.  Elemental Inference validates the targets of the action when you create it.
+    ///
+    /// Parameters:
+    ///   - actionName: A name for the schedule action. The name must be unique within the feed. You can reuse the name of an action that you deleted.
+    ///   - id: Specifies the ID of the feed that you want to add the schedule action to.
+    ///   - operations: Specifies the list of configuration changes that you want to make to the feed. Elemental Inference applies all the operations in an action together, in the order that you specify them. If any operation fails, Elemental Inference doesn't apply any of them.
+    ///   - startConfiguration: Specifies when the action runs.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createScheduleAction(
+        actionName: String,
+        id: String,
+        operations: [ScheduleActionOperation],
+        startConfiguration: ScheduleActionStartConfiguration,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateScheduleActionResponse {
+        let input = CreateScheduleActionRequest(
+            actionName: actionName, 
+            id: id, 
+            operations: operations, 
+            startConfiguration: startConfiguration
+        )
+        return try await self.createScheduleAction(input, logger: logger)
     }
 
     /// Deletes the specified dictionary. You cannot delete a dictionary that is referenced by a feed. You must first remove the dictionary reference from the feed's subtitling configuration.
@@ -278,6 +439,128 @@ public struct ElementalInference: AWSService {
             id: id
         )
         return try await self.deleteFeedPolicy(input, logger: logger)
+    }
+
+    /// Deletes a function. If any feed still references the function, the operation returns a ConflictException. A disabled function output still references the function. Use GetFunction to find those feeds, then remove the function output from each one with UpdateFeed, or delete the feed, before retrying.  Deleting a function doesn't delete the metadata that it has already produced.
+    @Sendable
+    @inlinable
+    public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFunctionResponse {
+        try await self.client.execute(
+            operation: "DeleteFunction", 
+            path: "/v1/function/{id}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a function. If any feed still references the function, the operation returns a ConflictException. A disabled function output still references the function. Use GetFunction to find those feeds, then remove the function output from each one with UpdateFeed, or delete the feed, before retrying.  Deleting a function doesn't delete the metadata that it has already produced.
+    ///
+    /// Parameters:
+    ///   - id: The ID of the function.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteFunction(
+        id: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteFunctionResponse {
+        let input = DeleteFunctionRequest(
+            id: id
+        )
+        return try await self.deleteFunction(input, logger: logger)
+    }
+
+    /// Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds.
+    @Sendable
+    @inlinable
+    public func deleteQuestionSet(_ input: DeleteQuestionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQuestionSetResponse {
+        try await self.client.execute(
+            operation: "DeleteQuestionSet", 
+            path: "/v1/question-set/{id}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds.
+    ///
+    /// Parameters:
+    ///   - id: The ID of the question set to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteQuestionSet(
+        id: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteQuestionSetResponse {
+        let input = DeleteQuestionSetRequest(
+            id: id
+        )
+        return try await self.deleteQuestionSet(input, logger: logger)
+    }
+
+    /// Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number.  You can't delete the DRAFT version on its own. To delete DRAFT, delete the question set by using DeleteQuestionSet.  Deleting a version doesn't change the latestVersion of the question set, even if you delete the highest version.
+    @Sendable
+    @inlinable
+    public func deleteQuestionSetVersion(_ input: DeleteQuestionSetVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteQuestionSetVersionResponse {
+        try await self.client.execute(
+            operation: "DeleteQuestionSetVersion", 
+            path: "/v1/question-set/{id}/versions/{questionSetVersion}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number.  You can't delete the DRAFT version on its own. To delete DRAFT, delete the question set by using DeleteQuestionSet.  Deleting a version doesn't change the latestVersion of the question set, even if you delete the highest version.
+    ///
+    /// Parameters:
+    ///   - id: The ID of the question set that contains the version.
+    ///   - questionSetVersion: The number of the published version to delete. You can't specify DRAFT.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteQuestionSetVersion(
+        id: String,
+        questionSetVersion: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteQuestionSetVersionResponse {
+        let input = DeleteQuestionSetVersionRequest(
+            id: id, 
+            questionSetVersion: questionSetVersion
+        )
+        return try await self.deleteQuestionSetVersion(input, logger: logger)
+    }
+
+    /// Deletes a schedule action from a feed. A deleted action never runs. You can delete only an action whose status is PENDING. Deleting an action doesn't reverse changes that the action already made to the feed. When you delete or archive a feed, Elemental Inference deletes all the schedule actions on that feed.
+    @Sendable
+    @inlinable
+    public func deleteScheduleAction(_ input: DeleteScheduleActionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteScheduleActionResponse {
+        try await self.client.execute(
+            operation: "DeleteScheduleAction", 
+            path: "/v1/feed/{id}/schedule-actions", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a schedule action from a feed. A deleted action never runs. You can delete only an action whose status is PENDING. Deleting an action doesn't reverse changes that the action already made to the feed. When you delete or archive a feed, Elemental Inference deletes all the schedule actions on that feed.
+    ///
+    /// Parameters:
+    ///   - actionName: The name of the schedule action that you want to delete.
+    ///   - id: The ID of the feed that holds the schedule action.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteScheduleAction(
+        actionName: String,
+        id: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteScheduleActionResponse {
+        let input = DeleteScheduleActionRequest(
+            actionName: actionName, 
+            id: id
+        )
+        return try await self.deleteScheduleAction(input, logger: logger)
     }
 
     /// Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED.
@@ -460,6 +743,67 @@ public struct ElementalInference: AWSService {
         return try await self.getFixture(input, logger: logger)
     }
 
+    /// Retrieves the details of a function, including its expressions, the media context that Elemental Inference derived from the request expression, and the feeds that currently reference it.
+    @Sendable
+    @inlinable
+    public func getFunction(_ input: GetFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFunctionResponse {
+        try await self.client.execute(
+            operation: "GetFunction", 
+            path: "/v1/function/{id}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the details of a function, including its expressions, the media context that Elemental Inference derived from the request expression, and the feeds that currently reference it.
+    ///
+    /// Parameters:
+    ///   - id: The ID of the function.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getFunction(
+        id: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetFunctionResponse {
+        let input = GetFunctionRequest(
+            id: id
+        )
+        return try await self.getFunction(input, logger: logger)
+    }
+
+    /// Retrieves information about the specified question set at one version. By default, GetQuestionSet returns the DRAFT version. To retrieve a published version, specify questionSetVersion.
+    @Sendable
+    @inlinable
+    public func getQuestionSet(_ input: GetQuestionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetQuestionSetResponse {
+        try await self.client.execute(
+            operation: "GetQuestionSet", 
+            path: "/v1/question-set/{id}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves information about the specified question set at one version. By default, GetQuestionSet returns the DRAFT version. To retrieve a published version, specify questionSetVersion.
+    ///
+    /// Parameters:
+    ///   - id: The ID of the question set to retrieve.
+    ///   - questionSetVersion: The version of the question set to retrieve: DRAFT or the number of a published version. If you don't specify a version, Elemental Inference returns DRAFT.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getQuestionSet(
+        id: String,
+        questionSetVersion: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetQuestionSetResponse {
+        let input = GetQuestionSetRequest(
+            id: id, 
+            questionSetVersion: questionSetVersion
+        )
+        return try await self.getQuestionSet(input, logger: logger)
+    }
+
     /// Lists the dictionaries in your account.
     @Sendable
     @inlinable
@@ -522,6 +866,140 @@ public struct ElementalInference: AWSService {
             nextToken: nextToken
         )
         return try await self.listFeeds(input, logger: logger)
+    }
+
+    /// Lists the functions in this account, in this Region. Each entry is a summary. To get the expressions of a function, use GetFunction.
+    @Sendable
+    @inlinable
+    public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFunctionsResponse {
+        try await self.client.execute(
+            operation: "ListFunctions", 
+            path: "/v1/functions", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the functions in this account, in this Region. Each entry is a summary. To get the expressions of a function, use GetFunction.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of functions to return in one response. Valid range: 1 to 100. The default is 100.
+    ///   - nextToken: The token that identifies the page of results to return. Use the nextToken value from a previous response.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listFunctions(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListFunctionsResponse {
+        let input = ListFunctionsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listFunctions(input, logger: logger)
+    }
+
+    /// Lists the versions of the specified question set. The list starts with the DRAFT version, followed by the published versions from the highest version number to the lowest. The list doesn't include deleted versions.  The response doesn't include the questions in each version. To retrieve them, use GetQuestionSet and specify questionSetVersion.
+    @Sendable
+    @inlinable
+    public func listQuestionSetVersions(_ input: ListQuestionSetVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQuestionSetVersionsResponse {
+        try await self.client.execute(
+            operation: "ListQuestionSetVersions", 
+            path: "/v1/question-set/{id}/versions", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the versions of the specified question set. The list starts with the DRAFT version, followed by the published versions from the highest version number to the lowest. The list doesn't include deleted versions.  The response doesn't include the questions in each version. To retrieve them, use GetQuestionSet and specify questionSetVersion.
+    ///
+    /// Parameters:
+    ///   - id: The ID of the question set whose versions you want to list.
+    ///   - maxResults: The maximum number of results to return per API request. Valid range: 1 to 100.
+    ///   - nextToken: The token that identifies the next batch of results to return.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listQuestionSetVersions(
+        id: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListQuestionSetVersionsResponse {
+        let input = ListQuestionSetVersionsRequest(
+            id: id, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listQuestionSetVersions(input, logger: logger)
+    }
+
+    /// Lists the question sets in your account. The response doesn't include the questions in each question set. To retrieve them, use GetQuestionSet.
+    @Sendable
+    @inlinable
+    public func listQuestionSets(_ input: ListQuestionSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQuestionSetsResponse {
+        try await self.client.execute(
+            operation: "ListQuestionSets", 
+            path: "/v1/question-sets", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the question sets in your account. The response doesn't include the questions in each question set. To retrieve them, use GetQuestionSet.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return per API request. Valid range: 1 to 100.
+    ///   - nextToken: The token that identifies the next batch of results to return.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listQuestionSets(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListQuestionSetsResponse {
+        let input = ListQuestionSetsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listQuestionSets(input, logger: logger)
+    }
+
+    /// Displays a list of the schedule actions on a feed, including the status of each action and, for a failed action, information about why it failed.  Elemental Inference keeps an action whose status is COMPLETED or FAILED for about 48 hours after its scheduled time, and then deletes it automatically.
+    @Sendable
+    @inlinable
+    public func listScheduleActions(_ input: ListScheduleActionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListScheduleActionsResponse {
+        try await self.client.execute(
+            operation: "ListScheduleActions", 
+            path: "/v1/feed/{id}/schedule-actions", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Displays a list of the schedule actions on a feed, including the status of each action and, for a failed action, information about why it failed.  Elemental Inference keeps an action whose status is COMPLETED or FAILED for about 48 hours after its scheduled time, and then deletes it automatically.
+    ///
+    /// Parameters:
+    ///   - id: The ID of the feed that you want to query.
+    ///   - maxResults: The maximum number of results to return for each API request. If you don't specify MaxResults, Elemental Inference returns a maximum of 10 results for each page.
+    ///   - nextToken: The token that identifies the batch of results that you want to see. To see the next batch, submit the request a second time and specify the NextToken value that Elemental Inference returned.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listScheduleActions(
+        id: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListScheduleActionsResponse {
+        let input = ListScheduleActionsRequest(
+            id: id, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listScheduleActions(input, logger: logger)
     }
 
     /// List all tags that are on an Elemental Inference resource in the current region.
@@ -768,12 +1246,100 @@ public struct ElementalInference: AWSService {
         )
         return try await self.updateFeed(input, logger: logger)
     }
+
+    /// Updates a function. Include only the parameters that you want to change; parameters that you don't include aren't affected. Elemental Inference validates the updated expressions in the same way as CreateFunction.  While a feed references the function, you can change only its expressions and its description, and you can set eventBridgeDelivery to DISABLED but not to ENABLED. The request expression must keep referencing the same media context, as reported in contextTypes. Changing an expression changes the behavior of every feed that references the function.
+    @Sendable
+    @inlinable
+    public func updateFunction(_ input: UpdateFunctionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateFunctionResponse {
+        try await self.client.execute(
+            operation: "UpdateFunction", 
+            path: "/v1/function/{id}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates a function. Include only the parameters that you want to change; parameters that you don't include aren't affected. Elemental Inference validates the updated expressions in the same way as CreateFunction.  While a feed references the function, you can change only its expressions and its description, and you can set eventBridgeDelivery to DISABLED but not to ENABLED. The request expression must keep referencing the same media context, as reported in contextTypes. Changing an expression changes the behavior of every feed that references the function.
+    ///
+    /// Parameters:
+    ///   - description: A new description for the function.
+    ///   - eventBridgeDelivery: Specifies whether Elemental Inference also sends this function's marked results to Amazon EventBridge, as described for CreateFunction. If you omit this parameter, the current value is kept. While a feed references the function, you can change this value to DISABLED, but not to ENABLED.
+    ///   - id: The ID of the function.
+    ///   - name: A new name for the function. You can't change the name while the function is referenced by a feed.
+    ///   - requestExpression: A new request expression for the function. Elemental Inference derives contextTypes again from the new expression. While a feed references the function, the new expression must reference the same media context as the current one.
+    ///   - responseExpression: A new response expression for the function. To remove the response expression, specify an empty string. A function with a Bedrock target and eventBridgeDelivery set to ENABLED must keep a response expression.
+    ///   - target: A new target for the function. You can't change the target while the function is referenced by a feed.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateFunction(
+        description: String? = nil,
+        eventBridgeDelivery: EventBridgeDeliveryMode? = nil,
+        id: String,
+        name: String? = nil,
+        requestExpression: String? = nil,
+        responseExpression: String? = nil,
+        target: FunctionTarget? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateFunctionResponse {
+        let input = UpdateFunctionRequest(
+            description: description, 
+            eventBridgeDelivery: eventBridgeDelivery, 
+            id: id, 
+            name: name, 
+            requestExpression: requestExpression, 
+            responseExpression: responseExpression, 
+            target: target
+        )
+        return try await self.updateFunction(input, logger: logger)
+    }
+
+    /// Updates the DRAFT version of the specified question set. UpdateQuestionSet doesn't create a version and doesn't change published versions. To publish the updated DRAFT as a new version, use CreateQuestionSetVersion.  UpdateQuestionSet replaces questions one type at a time. For each of yesNo, yesNoPerOption, and chooseOne: if you omit the array, DRAFT keeps its questions of that type. If you include the array, it replaces all the questions of that type in DRAFT. If you include an empty array, DRAFT no longer has questions of that type. The updated DRAFT must follow the same rules as in CreateQuestionSet, and Elemental Inference applies those rules to the questions that DRAFT keeps as well as to the questions in the request.  Feeds that reference the DRAFT version use the updated questions. To make sure that the questions for a feed don't change, reference a published version instead.
+    @Sendable
+    @inlinable
+    public func updateQuestionSet(_ input: UpdateQuestionSetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQuestionSetResponse {
+        try await self.client.execute(
+            operation: "UpdateQuestionSet", 
+            path: "/v1/question-set/{id}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the DRAFT version of the specified question set. UpdateQuestionSet doesn't create a version and doesn't change published versions. To publish the updated DRAFT as a new version, use CreateQuestionSetVersion.  UpdateQuestionSet replaces questions one type at a time. For each of yesNo, yesNoPerOption, and chooseOne: if you omit the array, DRAFT keeps its questions of that type. If you include the array, it replaces all the questions of that type in DRAFT. If you include an empty array, DRAFT no longer has questions of that type. The updated DRAFT must follow the same rules as in CreateQuestionSet, and Elemental Inference applies those rules to the questions that DRAFT keeps as well as to the questions in the request.  Feeds that reference the DRAFT version use the updated questions. To make sure that the questions for a feed don't change, reference a published version instead.
+    ///
+    /// Parameters:
+    ///   - chooseOne: An array of questions that Elemental Inference answers by choosing one of their options, to replace all the chooseOne questions in DRAFT. You can specify up to 10 chooseOne questions. If not specified, the chooseOne questions are not changed. To remove all the chooseOne questions, specify an empty array.
+    ///   - id: The ID of the question set to update.
+    ///   - name: A new name for the question set. If not specified, the name is not changed.
+    ///   - yesNo: An array of questions that Elemental Inference answers with yes or no, to replace all the yesNo questions in DRAFT. You can specify up to 50 yesNo questions. If not specified, the yesNo questions are not changed. To remove all the yesNo questions, specify an empty array.
+    ///   - yesNoPerOption: An array of questions that you ask about each of their options, to replace all the yesNoPerOption questions in DRAFT. You can specify up to 10 yesNoPerOption questions. If not specified, the yesNoPerOption questions are not changed. To remove all the yesNoPerOption questions, specify an empty array.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateQuestionSet(
+        chooseOne: [ChooseOneQuestion]? = nil,
+        id: String,
+        name: String? = nil,
+        yesNo: [YesNoQuestion]? = nil,
+        yesNoPerOption: [YesNoPerOptionQuestion]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateQuestionSetResponse {
+        let input = UpdateQuestionSetRequest(
+            chooseOne: chooseOne, 
+            id: id, 
+            name: name, 
+            yesNo: yesNo, 
+            yesNoPerOption: yesNoPerOption
+        )
+        return try await self.updateQuestionSet(input, logger: logger)
+    }
 }
 
 extension ElementalInference {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: ElementalInference, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -851,6 +1417,148 @@ extension ElementalInference {
         return self.listFeedsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listFunctions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listFunctionsPaginator(
+        _ input: ListFunctionsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListFunctionsRequest, ListFunctionsResponse> {
+        return .init(
+            input: input,
+            command: self.listFunctions,
+            inputKey: \ListFunctionsRequest.nextToken,
+            outputKey: \ListFunctionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listFunctions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of functions to return in one response. Valid range: 1 to 100. The default is 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listFunctionsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListFunctionsRequest, ListFunctionsResponse> {
+        let input = ListFunctionsRequest(
+            maxResults: maxResults
+        )
+        return self.listFunctionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listQuestionSetVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listQuestionSetVersionsPaginator(
+        _ input: ListQuestionSetVersionsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListQuestionSetVersionsRequest, ListQuestionSetVersionsResponse> {
+        return .init(
+            input: input,
+            command: self.listQuestionSetVersions,
+            inputKey: \ListQuestionSetVersionsRequest.nextToken,
+            outputKey: \ListQuestionSetVersionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listQuestionSetVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - id: The ID of the question set whose versions you want to list.
+    ///   - maxResults: The maximum number of results to return per API request. Valid range: 1 to 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listQuestionSetVersionsPaginator(
+        id: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListQuestionSetVersionsRequest, ListQuestionSetVersionsResponse> {
+        let input = ListQuestionSetVersionsRequest(
+            id: id, 
+            maxResults: maxResults
+        )
+        return self.listQuestionSetVersionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listQuestionSets(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listQuestionSetsPaginator(
+        _ input: ListQuestionSetsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListQuestionSetsRequest, ListQuestionSetsResponse> {
+        return .init(
+            input: input,
+            command: self.listQuestionSets,
+            inputKey: \ListQuestionSetsRequest.nextToken,
+            outputKey: \ListQuestionSetsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listQuestionSets(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return per API request. Valid range: 1 to 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listQuestionSetsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListQuestionSetsRequest, ListQuestionSetsResponse> {
+        let input = ListQuestionSetsRequest(
+            maxResults: maxResults
+        )
+        return self.listQuestionSetsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listScheduleActions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listScheduleActionsPaginator(
+        _ input: ListScheduleActionsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListScheduleActionsRequest, ListScheduleActionsResponse> {
+        return .init(
+            input: input,
+            command: self.listScheduleActions,
+            inputKey: \ListScheduleActionsRequest.nextToken,
+            outputKey: \ListScheduleActionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listScheduleActions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - id: The ID of the feed that you want to query.
+    ///   - maxResults: The maximum number of results to return for each API request. If you don't specify MaxResults, Elemental Inference returns a maximum of 10 results for each page.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listScheduleActionsPaginator(
+        id: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListScheduleActionsRequest, ListScheduleActionsResponse> {
+        let input = ListScheduleActionsRequest(
+            id: id, 
+            maxResults: maxResults
+        )
+        return self.listScheduleActionsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``searchFixtures(_:logger:)``.
     ///
     /// - Parameters:
@@ -912,6 +1620,48 @@ extension ElementalInference.ListFeedsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> ElementalInference.ListFeedsRequest {
         return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension ElementalInference.ListFunctionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ElementalInference.ListFunctionsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension ElementalInference.ListQuestionSetVersionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ElementalInference.ListQuestionSetVersionsRequest {
+        return .init(
+            id: self.id,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension ElementalInference.ListQuestionSetsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ElementalInference.ListQuestionSetsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension ElementalInference.ListScheduleActionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ElementalInference.ListScheduleActionsRequest {
+        return .init(
+            id: self.id,
             maxResults: self.maxResults,
             nextToken: token
         )

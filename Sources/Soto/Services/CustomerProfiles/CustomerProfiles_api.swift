@@ -199,6 +199,47 @@ public struct CustomerProfiles: AWSService {
         return try await self.batchGetCalculatedAttributeForProfile(input, logger: logger)
     }
 
+    /// Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a KeyName and a KeyValues list. The search key must match exactly one profile. If no profile matches the search key, the operation returns a ResourceNotFoundException. If more than one profile matches the search key, the operation returns a BadRequestException. The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in Errors.
+    @Sendable
+    @inlinable
+    public func batchGetIntentForProfile(_ input: BatchGetIntentForProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetIntentForProfileResponse {
+        try await self.client.execute(
+            operation: "BatchGetIntentForProfile", 
+            path: "/domains/{DomainName}/intents/{IntentDomain}/batch-get-for-profile", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a KeyName and a KeyValues list. The search key must match exactly one profile. If no profile matches the search key, the operation returns a ResourceNotFoundException. If more than one profile matches the search key, the operation returns a BadRequestException. The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in Errors.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the Customer Profiles domain.
+    ///   - intentDomain: The intent domain of the intent definition. The only supported value is DEFAULT.
+    ///   - intents: A list of intent types to generate. Intent types that aren't enabled in the intent definition are returned in Errors with the INTENT_NOT_ENABLED error code.
+    ///   - keyName: A searchable identifier of a customer profile. You can use a predefined key, such as _profileId, _phone, or _email, or a custom-defined key. For more information, see Key definitions in Customer Profiles object type mappings.
+    ///   - keyValues: A list of key values. Provide one value for each field of the search key.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetIntentForProfile(
+        domainName: String,
+        intentDomain: IntentDomain,
+        intents: [IntentType],
+        keyName: String,
+        keyValues: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetIntentForProfileResponse {
+        let input = BatchGetIntentForProfileRequest(
+            domainName: domainName, 
+            intentDomain: intentDomain, 
+            intents: intents, 
+            keyName: keyName, 
+            keyValues: keyValues
+        )
+        return try await self.batchGetIntentForProfile(input, logger: logger)
+    }
+
     /// Get a batch of profiles.
     @Sendable
     @inlinable
@@ -422,6 +463,44 @@ public struct CustomerProfiles: AWSService {
         return try await self.createDomainLayout(input, logger: logger)
     }
 
+    /// Creates a replica definition for a domain. The replica definition enables replication of the domain's Customer Profiles configuration to the specified replica Region. This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support. A domain can have only one replica definition. Replication is supported between US East (N. Virginia) and US West (Oregon), so the replica Region is the other Region of this pair. You can create a replica definition only for a domain that contains no profiles, and you cannot create one for a domain that was itself created by replication. After you create a replica definition, you cannot change its KmsKey. If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call connect:DescribeInstanceAttribute on it.
+    @Sendable
+    @inlinable
+    public func createDomainReplicaDefinition(_ input: CreateDomainReplicaDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainReplicaDefinitionResponse {
+        try await self.client.execute(
+            operation: "CreateDomainReplicaDefinition", 
+            path: "/domains/{DomainName}/replica-definitions", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a replica definition for a domain. The replica definition enables replication of the domain's Customer Profiles configuration to the specified replica Region. This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support. A domain can have only one replica definition. Replication is supported between US East (N. Virginia) and US West (Oregon), so the replica Region is the other Region of this pair. You can create a replica definition only for a domain that contains no profiles, and you cannot create one for a domain that was itself created by replication. After you create a replica definition, you cannot change its KmsKey. If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call connect:DescribeInstanceAttribute on it.
+    ///
+    /// Parameters:
+    ///   - deadLetterQueueUrl: The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.
+    ///   - domainName: The unique name of the domain.
+    ///   - kmsKey: The customer managed AWS Key Management Service key ARN in the replica Region. Customer Profiles uses this key to encrypt the domain's data in the replica Region. You cannot change this value after the replica definition is created.
+    ///   - region: The Region to replicate the domain to. If you call this API in US East (N. Virginia), this must be US West (Oregon), and the other way around.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createDomainReplicaDefinition(
+        deadLetterQueueUrl: String? = nil,
+        domainName: String,
+        kmsKey: String,
+        region: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateDomainReplicaDefinitionResponse {
+        let input = CreateDomainReplicaDefinitionRequest(
+            deadLetterQueueUrl: deadLetterQueueUrl, 
+            domainName: domainName, 
+            kmsKey: kmsKey, 
+            region: region
+        )
+        return try await self.createDomainReplicaDefinition(input, logger: logger)
+    }
+
     /// Creates an event stream, which is a subscription to real-time events, such as when profiles are created and updated through Connect Customer Customer Profiles. Each event stream can be associated with only one Kinesis Data Stream destination in the same region and Amazon Web Services account as the customer profiles domain
     @Sendable
     @inlinable
@@ -481,6 +560,7 @@ public struct CustomerProfiles: AWSService {
     ///   - eventTriggerConditions: A list of conditions that determine when an event should trigger the destination.
     ///   - eventTriggerLimits: Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.
     ///   - eventTriggerName: The unique name of the event trigger.
+    ///   - intentFilterDefinition: Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.
     ///   - objectTypeName: The unique name of the object type.
     ///   - segmentFilter: The destination is triggered only for profiles that meet the criteria of a segment definition.
     ///   - tags: An array of key-value pairs to apply to this resource.
@@ -492,6 +572,7 @@ public struct CustomerProfiles: AWSService {
         eventTriggerConditions: [EventTriggerCondition],
         eventTriggerLimits: EventTriggerLimits? = nil,
         eventTriggerName: String,
+        intentFilterDefinition: IntentFilterDefinition? = nil,
         objectTypeName: String,
         segmentFilter: String? = nil,
         tags: [String: String]? = nil,
@@ -503,6 +584,7 @@ public struct CustomerProfiles: AWSService {
             eventTriggerConditions: eventTriggerConditions, 
             eventTriggerLimits: eventTriggerLimits, 
             eventTriggerName: eventTriggerName, 
+            intentFilterDefinition: intentFilterDefinition, 
             objectTypeName: objectTypeName, 
             segmentFilter: segmentFilter, 
             tags: tags
@@ -1178,6 +1260,38 @@ public struct CustomerProfiles: AWSService {
         return try await self.deleteIntegration(input, logger: logger)
     }
 
+    /// Deletes the intent definition for an intent domain in a domain.
+    @Sendable
+    @inlinable
+    public func deleteIntentDefinition(_ input: DeleteIntentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteIntentDefinitionResponse {
+        try await self.client.execute(
+            operation: "DeleteIntentDefinition", 
+            path: "/domains/{DomainName}/intents/{IntentDomain}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the intent definition for an intent domain in a domain.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the Customer Profiles domain.
+    ///   - intentDomain: The intent domain of the intent definition. The only supported value is DEFAULT.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteIntentDefinition(
+        domainName: String,
+        intentDomain: IntentDomain,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteIntentDefinitionResponse {
+        let input = DeleteIntentDefinitionRequest(
+            domainName: domainName, 
+            intentDomain: intentDomain
+        )
+        return try await self.deleteIntentDefinition(input, logger: logger)
+    }
+
     /// Deletes the standard customer profile and all data pertaining to the profile.
     @Sendable
     @inlinable
@@ -1769,6 +1883,38 @@ public struct CustomerProfiles: AWSService {
         return try await self.getDomainObjectType(input, logger: logger)
     }
 
+    /// Returns the replica definition of a domain for the specified replica Region. This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+    @Sendable
+    @inlinable
+    public func getDomainReplicaDefinition(_ input: GetDomainReplicaDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDomainReplicaDefinitionResponse {
+        try await self.client.execute(
+            operation: "GetDomainReplicaDefinition", 
+            path: "/domains/{DomainName}/replica-definitions/{Region}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the replica definition of a domain for the specified replica Region. This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the domain.
+    ///   - region: The replica Region of the definition to return.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getDomainReplicaDefinition(
+        domainName: String,
+        region: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetDomainReplicaDefinitionResponse {
+        let input = GetDomainReplicaDefinitionRequest(
+            domainName: domainName, 
+            region: region
+        )
+        return try await self.getDomainReplicaDefinition(input, logger: logger)
+    }
+
     /// Returns information about the specified event stream in a specific domain.
     @Sendable
     @inlinable
@@ -1895,6 +2041,38 @@ public struct CustomerProfiles: AWSService {
             uri: uri
         )
         return try await self.getIntegration(input, logger: logger)
+    }
+
+    /// Returns the intent definition for an intent domain in a domain.
+    @Sendable
+    @inlinable
+    public func getIntentDefinition(_ input: GetIntentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetIntentDefinitionResponse {
+        try await self.client.execute(
+            operation: "GetIntentDefinition", 
+            path: "/domains/{DomainName}/intents/{IntentDomain}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the intent definition for an intent domain in a domain.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the Customer Profiles domain.
+    ///   - intentDomain: The intent domain of the intent definition. The only supported value is DEFAULT.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getIntentDefinition(
+        domainName: String,
+        intentDomain: IntentDomain,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetIntentDefinitionResponse {
+        let input = GetIntentDefinitionRequest(
+            domainName: domainName, 
+            intentDomain: intentDomain
+        )
+        return try await self.getIntentDefinition(input, logger: logger)
     }
 
     /// Before calling this API, use CreateDomain or UpdateDomain to enable identity resolution: set Matching to true. GetMatches returns potentially matching profiles, based on the results of the latest run of a machine learning process.   The process of matching duplicate profiles. If Matching = true, Amazon Connect Customer Profiles starts a weekly
@@ -2782,6 +2960,41 @@ public struct CustomerProfiles: AWSService {
         return try await self.listDomainObjectTypes(input, logger: logger)
     }
 
+    /// Returns the replica definitions of a domain. This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+    @Sendable
+    @inlinable
+    public func listDomainReplicaDefinitions(_ input: ListDomainReplicaDefinitionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDomainReplicaDefinitionsResponse {
+        try await self.client.execute(
+            operation: "ListDomainReplicaDefinitions", 
+            path: "/domains/{DomainName}/replica-definitions", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the replica definitions of a domain. This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the domain.
+    ///   - maxResults: The maximum number of results to return per page.
+    ///   - nextToken: The token for the next set of results. Use the value returned in the previous
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listDomainReplicaDefinitions(
+        domainName: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListDomainReplicaDefinitionsResponse {
+        let input = ListDomainReplicaDefinitionsRequest(
+            domainName: domainName, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listDomainReplicaDefinitions(input, logger: logger)
+    }
+
     /// Returns a list of all the domains for an AWS account that have been created.
     @Sendable
     @inlinable
@@ -2955,6 +3168,41 @@ public struct CustomerProfiles: AWSService {
             nextToken: nextToken
         )
         return try await self.listIntegrations(input, logger: logger)
+    }
+
+    /// Returns the Predictive Intent types that you can enable in an intent definition, grouped by intent domain.
+    @Sendable
+    @inlinable
+    public func listIntentTypes(_ input: ListIntentTypesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListIntentTypesResponse {
+        try await self.client.execute(
+            operation: "ListIntentTypes", 
+            path: "/intent-types", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the Predictive Intent types that you can enable in an intent definition, grouped by intent domain.
+    ///
+    /// Parameters:
+    ///   - intentDomain: The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.
+    ///   - maxResults: The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.
+    ///   - nextToken: The token for the next set of results. Use the value returned in the previous
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listIntentTypes(
+        intentDomain: IntentDomain? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListIntentTypesResponse {
+        let input = ListIntentTypesRequest(
+            intentDomain: intentDomain, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listIntentTypes(input, logger: logger)
     }
 
     /// The ListObjectTypeAttributeValues API provides access to the most recent distinct values for any specified attribute, making it valuable for real-time data validation and consistency checks within your object types. This API works across domain, supporting both custom and standard object types. The API accepts the object type name, attribute name, and domain name as input parameters and returns values up to the storage limit of approximately 350KB.
@@ -3717,6 +3965,44 @@ public struct CustomerProfiles: AWSService {
         return try await self.putIntegration(input, logger: logger)
     }
 
+    /// Creates or updates the intent definition for an intent domain in a domain. The intent definition specifies which Predictive Intent types are enabled. Each request replaces the full set of intent configurations, so include every intent type that you want to keep. To add or remove tags on an existing intent definition, see TagResource/UntagResource.
+    @Sendable
+    @inlinable
+    public func putIntentDefinition(_ input: PutIntentDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutIntentDefinitionResponse {
+        try await self.client.execute(
+            operation: "PutIntentDefinition", 
+            path: "/domains/{DomainName}/intents/{IntentDomain}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates or updates the intent definition for an intent domain in a domain. The intent definition specifies which Predictive Intent types are enabled. Each request replaces the full set of intent configurations, so include every intent type that you want to keep. To add or remove tags on an existing intent definition, see TagResource/UntagResource.
+    ///
+    /// Parameters:
+    ///   - domainName: The unique name of the Customer Profiles domain.
+    ///   - intentDomain: The intent domain of the intent definition. The only supported value is DEFAULT.
+    ///   - intents: A list of intent configurations. Each entry configures one intent type, and each intent type can appear at most once. At least one intent type must be enabled.
+    ///   - tags: The tags used to organize, track, or control access for this resource. You can specify tags only when you create the intent definition. If you specify tags when you update an existing intent definition, the operation returns a BadRequestException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putIntentDefinition(
+        domainName: String,
+        intentDomain: IntentDomain,
+        intents: [IntentConfig],
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutIntentDefinitionResponse {
+        let input = PutIntentDefinitionRequest(
+            domainName: domainName, 
+            intentDomain: intentDomain, 
+            intents: intents, 
+            tags: tags
+        )
+        return try await self.putIntentDefinition(input, logger: logger)
+    }
+
     /// Adds additional objects to customer profiles of a given ObjectType. When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile. When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition. PutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.
     @Sendable
     @inlinable
@@ -4282,6 +4568,41 @@ public struct CustomerProfiles: AWSService {
         return try await self.updateDomainLayout(input, logger: logger)
     }
 
+    /// Updates the replica definition of a domain for the specified replica Region. Only DeadLetterQueueUrl can be updated. Region and KmsKey cannot be changed. If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call connect:DescribeInstanceAttribute on it. This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+    @Sendable
+    @inlinable
+    public func updateDomainReplicaDefinition(_ input: UpdateDomainReplicaDefinitionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDomainReplicaDefinitionResponse {
+        try await self.client.execute(
+            operation: "UpdateDomainReplicaDefinition", 
+            path: "/domains/{DomainName}/replica-definitions/{Region}", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the replica definition of a domain for the specified replica Region. Only DeadLetterQueueUrl can be updated. Region and KmsKey cannot be changed. If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call connect:DescribeInstanceAttribute on it. This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.
+    ///
+    /// Parameters:
+    ///   - deadLetterQueueUrl: The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications. To remove the dead letter queue, specify an empty string.
+    ///   - domainName: The unique name of the domain.
+    ///   - region: The replica Region of the definition to update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateDomainReplicaDefinition(
+        deadLetterQueueUrl: String,
+        domainName: String,
+        region: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateDomainReplicaDefinitionResponse {
+        let input = UpdateDomainReplicaDefinitionRequest(
+            deadLetterQueueUrl: deadLetterQueueUrl, 
+            domainName: domainName, 
+            region: region
+        )
+        return try await self.updateDomainReplicaDefinition(input, logger: logger)
+    }
+
     /// Update the properties of an Event Trigger.
     @Sendable
     @inlinable
@@ -4303,6 +4624,7 @@ public struct CustomerProfiles: AWSService {
     ///   - eventTriggerConditions: A list of conditions that determine when an event should trigger the destination.
     ///   - eventTriggerLimits: Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.
     ///   - eventTriggerName: The unique name of the event trigger.
+    ///   - intentFilterDefinition: Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.
     ///   - objectTypeName: The unique name of the object type.
     ///   - segmentFilter: The destination is triggered only for profiles that meet the criteria of a segment definition.
     ///   - logger: Logger use during operation
@@ -4313,6 +4635,7 @@ public struct CustomerProfiles: AWSService {
         eventTriggerConditions: [EventTriggerCondition]? = nil,
         eventTriggerLimits: EventTriggerLimits? = nil,
         eventTriggerName: String,
+        intentFilterDefinition: IntentFilterDefinition? = nil,
         objectTypeName: String? = nil,
         segmentFilter: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -4323,6 +4646,7 @@ public struct CustomerProfiles: AWSService {
             eventTriggerConditions: eventTriggerConditions, 
             eventTriggerLimits: eventTriggerLimits, 
             eventTriggerName: eventTriggerName, 
+            intentFilterDefinition: intentFilterDefinition, 
             objectTypeName: objectTypeName, 
             segmentFilter: segmentFilter
         )
@@ -4481,7 +4805,7 @@ public struct CustomerProfiles: AWSService {
 extension CustomerProfiles {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: CustomerProfiles, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -4611,6 +4935,43 @@ extension CustomerProfiles {
         return self.listDomainObjectTypesPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listDomainReplicaDefinitions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDomainReplicaDefinitionsPaginator(
+        _ input: ListDomainReplicaDefinitionsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListDomainReplicaDefinitionsRequest, ListDomainReplicaDefinitionsResponse> {
+        return .init(
+            input: input,
+            command: self.listDomainReplicaDefinitions,
+            inputKey: \ListDomainReplicaDefinitionsRequest.nextToken,
+            outputKey: \ListDomainReplicaDefinitionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listDomainReplicaDefinitions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - domainName: The unique name of the domain.
+    ///   - maxResults: The maximum number of results to return per page.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDomainReplicaDefinitionsPaginator(
+        domainName: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListDomainReplicaDefinitionsRequest, ListDomainReplicaDefinitionsResponse> {
+        let input = ListDomainReplicaDefinitionsRequest(
+            domainName: domainName, 
+            maxResults: maxResults
+        )
+        return self.listDomainReplicaDefinitionsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listEventStreams(_:logger:)``.
     ///
     /// - Parameters:
@@ -4683,6 +5044,43 @@ extension CustomerProfiles {
             maxResults: maxResults
         )
         return self.listEventTriggersPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listIntentTypes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listIntentTypesPaginator(
+        _ input: ListIntentTypesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListIntentTypesRequest, ListIntentTypesResponse> {
+        return .init(
+            input: input,
+            command: self.listIntentTypes,
+            inputKey: \ListIntentTypesRequest.nextToken,
+            outputKey: \ListIntentTypesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listIntentTypes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - intentDomain: The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.
+    ///   - maxResults: The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listIntentTypesPaginator(
+        intentDomain: IntentDomain? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListIntentTypesRequest, ListIntentTypesResponse> {
+        let input = ListIntentTypesRequest(
+            intentDomain: intentDomain, 
+            maxResults: maxResults
+        )
+        return self.listIntentTypesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listObjectTypeAttributes(_:logger:)``.
@@ -5058,6 +5456,17 @@ extension CustomerProfiles.ListDomainObjectTypesRequest: AWSPaginateToken {
     }
 }
 
+extension CustomerProfiles.ListDomainReplicaDefinitionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListDomainReplicaDefinitionsRequest {
+        return .init(
+            domainName: self.domainName,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
 extension CustomerProfiles.ListEventStreamsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListEventStreamsRequest {
@@ -5074,6 +5483,17 @@ extension CustomerProfiles.ListEventTriggersRequest: AWSPaginateToken {
     public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListEventTriggersRequest {
         return .init(
             domainName: self.domainName,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension CustomerProfiles.ListIntentTypesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> CustomerProfiles.ListIntentTypesRequest {
+        return .init(
+            intentDomain: self.intentDomain,
             maxResults: self.maxResults,
             nextToken: token
         )

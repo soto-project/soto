@@ -24,8 +24,8 @@ import Foundation
 
 /// Service object for interacting with AWS Route53 service.
 ///
-/// Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web
-/// 			service. You can use Route 53 to:   Register domain names. For more information, see How domain registration works.   Route internet traffic to the resources for your domain For more information, see How internet traffic is routed to your website or web application.   Check the health of your resources. For more information, see How Route 53 checks the health of your resources.
+/// Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service. Route 53 performs four main functions:    Domain registration – Route 53 lets you register domain names such as example.com.    Domain Name System (DNS) service – Route 53 translates friendly domain names into IP addresses using a global network of authoritative DNS servers, and provides DNS resolution within your VPCs for private hosted zones.    Health checking – Route 53 sends automated requests to your application, over the internet or from within your VPC for private endpoints, to verify that it's reachable, available, and functional.    Resolver – Route 53 Resolver lets you forward DNS queries from a VPC that you created using Amazon VPC to DNS resolvers in your network, and from your network to resolvers in your VPC.   You can use the API to create and manage the following resources:  Public and Private Hosted Zones  A public hosted zone is a container that holds information about how you want to route traffic on the internet for a domain, such as example.com, and its subdomains. A private hosted zone is a container that holds information about how you want to route traffic for a domain and its subdomains within one or more VPCs that you created with the Amazon VPC service.  Reusable Delegation Sets  By default, each hosted zone that you create gets a different set of four name servers—a different delegation set. If you create a lot of hosted zones, maintaining different delegation sets can be difficult and time consuming. Route 53 lets you create a delegation set that you can reuse with multiple hosted zones.  Resource Record Sets  After you create a hosted zone for your domain, such as example.com, you create resource record sets to tell the Domain Name System (DNS) how to route traffic for that domain.  Traffic Policies and Traffic Policy Instances  You can create complex routing configurations, known as traffic policies, that use weighted, latency, failover, and geolocation resource record sets. You can then associate a traffic policy with a domain name or subdomain name, such as www.example.com, by creating a traffic policy instance. When users submit DNS queries for the domain or subdomain, Route 53 responds based on the traffic policy that you used to create the traffic policy instance.  Health Checks  Route 53 health checks monitor the health and performance of your web applications, web servers, and other resources. At regular intervals that you specify, Route 53 submits automated requests to your application, server, or other resource, over the internet or from within your VPC for private endpoints, to verify that it's reachable, available, and functional.  Domain Registrations  When you want to get a new domain name, such as example.com, you can register it with Route 53. You can also transfer the registration for existing domains from other registrars to Route 53.  DNS–DNSSEC  You can protect your domain from DNS spoofing or a man-in-the-middle attack, by configuring Domain Name System Security Extensions (DNSSEC).  Query Logs  You can configure Route 53 to log information about the DNS queries that Route 53 receives, such as the domain or subdomain that was requested, the date and time of the request, and the DNS record type (such as A or AAAA). You can also configure Route 53 Resolver to log information about the DNS queries that originate in Amazon VPCs.  Outbound and Inbound Endpoints, and Rules  You can configure Route 53 Resolver to forward DNS queries from your VPC to your network or vice versa. DNS queries pass through an outbound endpoint on their way from a VPC to your network, and they pass through an inbound endpoint on their way from your network to a VPC. For outbound queries, rules let you specify the domain names that you want to forward to your network and the IP addresses of the DNS resolvers in your network.  Tags  A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and a value, both of which you define. You can use tags for a variety of purposes; one common use is to categorize and track your Route 53 costs.  Profiles  A profile is a named container that groups DNS configurations—such as private hosted zone associations, Resolver rules, and DNS Firewall rule groups—into a single reusable unit. You can associate a profile with multiple VPCs and share it across Amazon Web Services accounts so that each VPC inherits the same DNS settings without requiring individual configuration.  DNS Firewall  A DNS Firewall rule group is an ordered collection of rules that each pair a domain list with an action—allow, block, or alert. You associate rule groups with your VPCs to filter outbound DNS queries made by VPC resources, preventing connections to known-malicious domains or restricting access to only approved domains.   You can also use the Route 53 API to get the current limit on Route 53 objects that you can create, such as hosted zones and health checks. For information about Route 53 concepts and about how to use the Route 53 console, see the
+/// 			Amazon Route 53 Developer Guide.
 public struct Route53: AWSService {
     // MARK: Member variables
 
@@ -257,7 +257,14 @@ public struct Route53: AWSService {
     /// 			single operation. If validation for either the DELETE or the
     /// 				CREATE action fails, then the request is canceled, and the original
     /// 				CNAME record continues to exist.  If you try to delete the same resource record set more than once in a single
-    /// 				change batch, Route 53 returns an InvalidChangeBatch error.   Traffic Flow  To create resource record sets for complex routing configurations, use either the
+    /// 				change batch, Route 53 returns an InvalidChangeBatch error.   Protected Resource Record Sets  If a resource record set protection exists for a name and type, Route 53 rejects any
+    /// 			change in the change batch that creates, updates, or deletes a resource record set with
+    /// 			that name and type. Because change batches are transactional, Route 53 rejects the
+    /// 			entire request and returns an InvalidChangeBatch error. Route 53 identifies
+    /// 			each protected resource record set in the error message and includes the protection's
+    /// 			comment, if any. To make the change, first delete the protection by using
+    /// 				DeleteResourceRecordSetProtections. To see which resource record sets
+    /// 			are protected, use ListResourceRecordSetProtections.  Traffic Flow  To create resource record sets for complex routing configurations, use either the
     /// 			traffic flow visual editor in the Route 53 console or the API actions for traffic
     /// 			policies and traffic policy instances. Save the configuration as a traffic policy, then
     /// 			associate the traffic policy with one or more domain names (such as example.com) or
@@ -311,7 +318,14 @@ public struct Route53: AWSService {
     /// 			single operation. If validation for either the DELETE or the
     /// 				CREATE action fails, then the request is canceled, and the original
     /// 				CNAME record continues to exist.  If you try to delete the same resource record set more than once in a single
-    /// 				change batch, Route 53 returns an InvalidChangeBatch error.   Traffic Flow  To create resource record sets for complex routing configurations, use either the
+    /// 				change batch, Route 53 returns an InvalidChangeBatch error.   Protected Resource Record Sets  If a resource record set protection exists for a name and type, Route 53 rejects any
+    /// 			change in the change batch that creates, updates, or deletes a resource record set with
+    /// 			that name and type. Because change batches are transactional, Route 53 rejects the
+    /// 			entire request and returns an InvalidChangeBatch error. Route 53 identifies
+    /// 			each protected resource record set in the error message and includes the protection's
+    /// 			comment, if any. To make the change, first delete the protection by using
+    /// 				DeleteResourceRecordSetProtections. To see which resource record sets
+    /// 			are protected, use ListResourceRecordSetProtections.  Traffic Flow  To create resource record sets for complex routing configurations, use either the
     /// 			traffic flow visual editor in the Route 53 console or the API actions for traffic
     /// 			policies and traffic policy instances. Save the configuration as a traffic policy, then
     /// 			associate the traffic policy with one or more domain names (such as example.com) or
@@ -353,7 +367,7 @@ public struct Route53: AWSService {
         return try await self.changeResourceRecordSets(input, logger: logger)
     }
 
-    /// Adds, edits, or deletes tags for a health check or a hosted zone. For information about using tags for cost allocation, see Using Cost Allocation
+    /// Adds, edits, or deletes tags for a health check, a health check source, or a hosted zone. For information about using tags for cost allocation, see Using Cost Allocation
     /// 				Tags in the Billing and Cost Management User Guide.
     @Sendable
     @inlinable
@@ -367,14 +381,14 @@ public struct Route53: AWSService {
             logger: logger
         )
     }
-    /// Adds, edits, or deletes tags for a health check or a hosted zone. For information about using tags for cost allocation, see Using Cost Allocation
+    /// Adds, edits, or deletes tags for a health check, a health check source, or a hosted zone. For information about using tags for cost allocation, see Using Cost Allocation
     /// 				Tags in the Billing and Cost Management User Guide.
     ///
     /// Parameters:
     ///   - addTags: A complex type that contains a list of the tags that you want to add to the specified
     ///   - removeTagKeys: A complex type that contains a list of the tags that you want to delete from the
     ///   - resourceId: The ID of the resource for which you want to add, change, or delete tags.
-    ///   - resourceType: The type of the resource.   The resource type for health checks is healthcheck.   The resource type for hosted zones is hostedzone.
+    ///   - resourceType: The type of the resource.   The resource type for health checks is healthcheck.   The resource type for health check sources is healthchecksource.   The resource type for hosted zones is hostedzone.
     ///   - logger: Logger use during operation
     @inlinable
     public func changeTagsForResource(
@@ -429,9 +443,12 @@ public struct Route53: AWSService {
     /// 			balancer, do not create Amazon Route 53 health checks for the EC2 instances. When you
     /// 			register an EC2 instance with a load balancer, you configure settings for an ELB health
     /// 			check, which performs a similar function to a Route 53 health check.  Private Hosted Zones  You can associate health checks with failover resource record sets in a private hosted
-    /// 			zone. Note the following:   Route 53 health checkers are outside the VPC. To check the health of an
-    /// 					endpoint within a VPC by IP address, you must assign a public IP address to the
-    /// 					instance in the VPC.   You can configure a health checker to check the health of an external resource
+    /// 			zone. Note the following:   For a public health check, Route 53 health checkers are outside the VPC. To
+    /// 					check the health of an endpoint within a VPC by IP address, you must assign a
+    /// 					public IP address to the instance in the VPC.   To check the health of an endpoint within a VPC by using a private IP
+    /// 					address, use a private endpoint health check (EndpointType of
+    /// 					PRIVATE). For more information, see
+    /// 					CreateHealthCheckSource.   You can configure a health checker to check the health of an external resource
     /// 					that the instance relies on, such as a database server.   You can create a CloudWatch metric, associate an alarm with the metric, and
     /// 					then create a health check that is based on the state of the alarm. For example,
     /// 					you might create a CloudWatch metric that checks the status of the Amazon EC2
@@ -456,9 +473,12 @@ public struct Route53: AWSService {
     /// 			balancer, do not create Amazon Route 53 health checks for the EC2 instances. When you
     /// 			register an EC2 instance with a load balancer, you configure settings for an ELB health
     /// 			check, which performs a similar function to a Route 53 health check.  Private Hosted Zones  You can associate health checks with failover resource record sets in a private hosted
-    /// 			zone. Note the following:   Route 53 health checkers are outside the VPC. To check the health of an
-    /// 					endpoint within a VPC by IP address, you must assign a public IP address to the
-    /// 					instance in the VPC.   You can configure a health checker to check the health of an external resource
+    /// 			zone. Note the following:   For a public health check, Route 53 health checkers are outside the VPC. To
+    /// 					check the health of an endpoint within a VPC by IP address, you must assign a
+    /// 					public IP address to the instance in the VPC.   To check the health of an endpoint within a VPC by using a private IP
+    /// 					address, use a private endpoint health check (EndpointType of
+    /// 					PRIVATE). For more information, see
+    /// 					CreateHealthCheckSource.   You can configure a health checker to check the health of an external resource
     /// 					that the instance relies on, such as a database server.   You can create a CloudWatch metric, associate an alarm with the metric, and
     /// 					then create a health check that is based on the state of the alarm. For example,
     /// 					you might create a CloudWatch metric that checks the status of the Amazon EC2
@@ -483,6 +503,41 @@ public struct Route53: AWSService {
             healthCheckConfig: healthCheckConfig
         )
         return try await self.createHealthCheck(input, logger: logger)
+    }
+
+    /// Creates a health check source, which defines the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends private endpoint health check requests. To use this operation, you must have the route53:CreateHealthCheckSource permission. You must also have permission to create a service-linked role. Specify a VPC, one subnet in each Availability Zone that Route 53 uses for private endpoint health checks in the Amazon Web Services Region, and one or more security groups for each subnet. The security groups must allow outbound traffic to the endpoints that you want to check. Route 53 creates a health check source asynchronously, and the initial HealthCheckSourceStatus is CREATE_PENDING. Call GetHealthCheckSource until the status is CREATE_COMPLETED before you create health checks that use the source. You can't change the configuration of a health check source after you create it. If AWS Identity and Access Management (IAM) is still deleting the Route 53 service-linked role for your account, the request fails with InvalidInput. Retry after the deletion completes.
+    @Sendable
+    @inlinable
+    public func createHealthCheckSource(_ input: CreateHealthCheckSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateHealthCheckSourceResponse {
+        try await self.client.execute(
+            operation: "CreateHealthCheckSource", 
+            path: "/2013-04-01/healthchecksource", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a health check source, which defines the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends private endpoint health check requests. To use this operation, you must have the route53:CreateHealthCheckSource permission. You must also have permission to create a service-linked role. Specify a VPC, one subnet in each Availability Zone that Route 53 uses for private endpoint health checks in the Amazon Web Services Region, and one or more security groups for each subnet. The security groups must allow outbound traffic to the endpoints that you want to check. Route 53 creates a health check source asynchronously, and the initial HealthCheckSourceStatus is CREATE_PENDING. Call GetHealthCheckSource until the status is CREATE_COMPLETED before you create health checks that use the source. You can't change the configuration of a health check source after you create it. If AWS Identity and Access Management (IAM) is still deleting the Route 53 service-linked role for your account, the request fails with InvalidInput. Retry after the deletion completes.
+    ///
+    /// Parameters:
+    ///   - callerReference: A unique, case-sensitive identifier that ensures that the operation completes no more than one time. If you retry a CreateHealthCheckSource request with the same CallerReference and the same settings as a previous request, Route 53 returns the existing health check source without creating a duplicate. If that health check source has a status of CREATE_FAILED, Route 53 tries to create it again. To create a new health check source after a failure, specify a new value for CallerReference. If a health check source with the same CallerReference already exists and the settings differ, Route 53 returns a HealthCheckSourceAlreadyExists error.
+    ///   - healthCheckSourceConfig: A complex type that contains the virtual private cloud (VPC), subnets, and security groups for the health check source.
+    ///   - tags: A complex type that contains a list of the tags that you want to apply to the health check source when you create it.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createHealthCheckSource(
+        callerReference: String? = CreateHealthCheckSourceRequest.idempotencyToken(),
+        healthCheckSourceConfig: HealthCheckSourceConfig,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateHealthCheckSourceResponse {
+        let input = CreateHealthCheckSourceRequest(
+            callerReference: callerReference, 
+            healthCheckSourceConfig: healthCheckSourceConfig, 
+            tags: tags
+        )
+        return try await self.createHealthCheckSource(input, logger: logger)
     }
 
     /// Creates a new public or private hosted zone. You create records in a public hosted
@@ -550,7 +605,9 @@ public struct Route53: AWSService {
     ///
     /// Parameters:
     ///   - callerReference: A unique string that identifies the request and that allows failed
+    ///   - changeGuardrails: Specify the optional Change Guardrails to turn on for the hosted zone. Each entry specifies the name and status of a guardrail. For the guardrail names and statuses, see ChangeGuardrail. Route 53 turns on the guardrails that the tier of the hosted zone includes, so you don't need to specify them. If you turn on a guardrail that the tier doesn't offer, Route 53 returns an InvalidInput error.
     ///   - delegationSetId: If you want to associate a reusable delegation set with this hosted zone, the ID that
+    ///   - enablePublicDNSFallback: Specifies whether to enable public DNS fallback for the hosted zone. When public DNS fallback is enabled and a query for a domain name in the private hosted zone matches no existing name (NXDOMAIN), Route 53 retries the query against public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type. Set to true to enable public DNS fallback, or false to disable it. The default is false. Public DNS fallback is supported only for private hosted zones. If you specify true for a public hosted zone, the request fails with an InvalidInput error.
     ///   - hostedZoneConfig: (Optional) A complex type that contains the following optional values:   For public and private hosted zones, an optional comment   For private hosted zones, an optional PrivateZone element   If you don't specify a comment or the PrivateZone element, omit
     ///   - name: The name of the domain. Specify a fully qualified domain name, for example,
     ///   - vpc: (Private hosted zones only) A complex type that contains information about the Amazon
@@ -558,7 +615,9 @@ public struct Route53: AWSService {
     @inlinable
     public func createHostedZone(
         callerReference: String,
+        changeGuardrails: [ChangeGuardrail]? = nil,
         delegationSetId: String? = nil,
+        enablePublicDNSFallback: Bool? = nil,
         hostedZoneConfig: HostedZoneConfig? = nil,
         name: String,
         vpc: VPC? = nil,
@@ -566,7 +625,9 @@ public struct Route53: AWSService {
     ) async throws -> CreateHostedZoneResponse {
         let input = CreateHostedZoneRequest(
             callerReference: callerReference, 
+            changeGuardrails: changeGuardrails, 
             delegationSetId: delegationSetId, 
+            enablePublicDNSFallback: enablePublicDNSFallback, 
             hostedZoneConfig: hostedZoneConfig, 
             name: name, 
             vpc: vpc
@@ -783,6 +844,38 @@ public struct Route53: AWSService {
             hostedZoneId: hostedZoneId
         )
         return try await self.createQueryLoggingConfig(input, logger: logger)
+    }
+
+    /// Creates one or more resource record set protections in a hosted zone. A protection applies to every resource record set in the hosted zone that has the specified name and type. While a protection exists, Route 53 rejects any ChangeResourceRecordSets request that creates, updates, or deletes a resource record set with that name and type, and returns an InvalidChangeBatch error. To change a protected resource record set, first delete its protection by using DeleteResourceRecordSetProtections. You can create a protection for a name and type that doesn't have a resource record set yet. In that case, Route 53 also rejects requests to create that resource record set. You can't delete a hosted zone that has protections. To delete the hosted zone, first delete all of its protections by using DeleteResourceRecordSetProtections. The request is atomic. Route 53 either creates all of the protections in the request or none of them. If one or more entries fail, the response is an error that lists the failing entries and the reason that each one failed. Route 53 checks for invalid entries before it checks for existing protections, so if any entry is invalid, the error lists only the invalid entries. The error that Route 53 returns depends on the failures:   If every entry already has a protection, Route 53 returns a ProtectionAlreadyExists error.   For any other combination of failures, Route 53 returns an InvalidResourceRecordSetProtectionBatch error.   You can specify up to 100 protections in one request. The number of protections that you can have in a hosted zone is limited by a quota. If the request would exceed that quota, Route 53 returns a LimitsExceeded error.
+    @Sendable
+    @inlinable
+    public func createResourceRecordSetProtections(_ input: CreateResourceRecordSetProtectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateResourceRecordSetProtectionsResponse {
+        try await self.client.execute(
+            operation: "CreateResourceRecordSetProtections", 
+            path: "/2013-04-01/hostedzone/{HostedZoneId}/rrsetprotection", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates one or more resource record set protections in a hosted zone. A protection applies to every resource record set in the hosted zone that has the specified name and type. While a protection exists, Route 53 rejects any ChangeResourceRecordSets request that creates, updates, or deletes a resource record set with that name and type, and returns an InvalidChangeBatch error. To change a protected resource record set, first delete its protection by using DeleteResourceRecordSetProtections. You can create a protection for a name and type that doesn't have a resource record set yet. In that case, Route 53 also rejects requests to create that resource record set. You can't delete a hosted zone that has protections. To delete the hosted zone, first delete all of its protections by using DeleteResourceRecordSetProtections. The request is atomic. Route 53 either creates all of the protections in the request or none of them. If one or more entries fail, the response is an error that lists the failing entries and the reason that each one failed. Route 53 checks for invalid entries before it checks for existing protections, so if any entry is invalid, the error lists only the invalid entries. The error that Route 53 returns depends on the failures:   If every entry already has a protection, Route 53 returns a ProtectionAlreadyExists error.   For any other combination of failures, Route 53 returns an InvalidResourceRecordSetProtectionBatch error.   You can specify up to 100 protections in one request. The number of protections that you can have in a hosted zone is limited by a quota. If the request would exceed that quota, Route 53 returns a LimitsExceeded error.
+    ///
+    /// Parameters:
+    ///   - hostedZoneId: The ID of the hosted zone that contains the resource record sets that you want to protect.
+    ///   - protections: The protections to create. Each entry specifies a resource record set name and type, and an optional comment. The list must contain at least one entry and can contain up to 100 entries. Each name and type can appear only once in the list.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createResourceRecordSetProtections(
+        hostedZoneId: String,
+        protections: [ResourceRecordSetProtectionConfig],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateResourceRecordSetProtectionsResponse {
+        let input = CreateResourceRecordSetProtectionsRequest(
+            hostedZoneId: hostedZoneId, 
+            protections: protections
+        )
+        return try await self.createResourceRecordSetProtections(input, logger: logger)
     }
 
     /// Creates a delegation set (a group of four name servers) that can be reused by multiple
@@ -1162,6 +1255,35 @@ public struct Route53: AWSService {
         return try await self.deleteHealthCheck(input, logger: logger)
     }
 
+    /// Deletes a health check source. Before you delete a health check source, delete or update any health checks that reference it. Otherwise, the request fails with InvalidInput. The request also fails with InvalidInput if the status of the health check source is CREATE_PENDING or CREATE_IN_PROGRESS. Wait until the status is CREATE_COMPLETED or CREATE_FAILED, and then try again. Route 53 deletes a health check source asynchronously, and the initial HealthCheckSourceStatus is DELETE_PENDING. Call GetHealthCheckSource to track progress. After the deletion completes, GetHealthCheckSource returns NoSuchHealthCheckSource and the health check source no longer appears in the results of ListHealthCheckSources. If you delete a health check source that is already deleted, the request fails with NoSuchHealthCheckSource. To use this operation, you must have the route53:DeleteHealthCheckSource permission. You must also have permission to create a service-linked role.
+    @Sendable
+    @inlinable
+    public func deleteHealthCheckSource(_ input: DeleteHealthCheckSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteHealthCheckSourceResponse {
+        try await self.client.execute(
+            operation: "DeleteHealthCheckSource", 
+            path: "/2013-04-01/healthchecksource/{HealthCheckSourceId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a health check source. Before you delete a health check source, delete or update any health checks that reference it. Otherwise, the request fails with InvalidInput. The request also fails with InvalidInput if the status of the health check source is CREATE_PENDING or CREATE_IN_PROGRESS. Wait until the status is CREATE_COMPLETED or CREATE_FAILED, and then try again. Route 53 deletes a health check source asynchronously, and the initial HealthCheckSourceStatus is DELETE_PENDING. Call GetHealthCheckSource to track progress. After the deletion completes, GetHealthCheckSource returns NoSuchHealthCheckSource and the health check source no longer appears in the results of ListHealthCheckSources. If you delete a health check source that is already deleted, the request fails with NoSuchHealthCheckSource. To use this operation, you must have the route53:DeleteHealthCheckSource permission. You must also have permission to create a service-linked role.
+    ///
+    /// Parameters:
+    ///   - healthCheckSourceId: The ID of the health check source that you want to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteHealthCheckSource(
+        healthCheckSourceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteHealthCheckSourceResponse {
+        let input = DeleteHealthCheckSourceRequest(
+            healthCheckSourceId: healthCheckSourceId
+        )
+        return try await self.deleteHealthCheckSource(input, logger: logger)
+    }
+
     /// Deletes a hosted zone. If the hosted zone was created by another service, such as Cloud Map, see
     /// 				Deleting Public Hosted Zones That Were Created by Another Service in the
     /// 					Amazon Route 53 Developer Guide for information
@@ -1185,7 +1307,9 @@ public struct Route53: AWSService {
     /// 			enabled, you must delete the records and disable DNSSEC before deletion. Attempting to
     /// 			delete a hosted zone with additional records or DNSSEC enabled returns a
     /// 				HostedZoneNotEmpty error. For information about deleting records, see
-    /// 				ChangeResourceRecordSets.  To verify that the hosted zone has been deleted, do one of the following:   Use the GetHostedZone action to request information about the
+    /// 				ChangeResourceRecordSets.  You also can't delete a hosted zone that has resource record set protections. To see
+    /// 			the protections in a hosted zone, use ListResourceRecordSetProtections. To
+    /// 			delete them, use DeleteResourceRecordSetProtections. To verify that the hosted zone has been deleted, do one of the following:   Use the GetHostedZone action to request information about the
     /// 					hosted zone.   Use the ListHostedZones action to get a list of the hosted zones
     /// 					associated with the current Amazon Web Services account.
     @Sendable
@@ -1223,7 +1347,9 @@ public struct Route53: AWSService {
     /// 			enabled, you must delete the records and disable DNSSEC before deletion. Attempting to
     /// 			delete a hosted zone with additional records or DNSSEC enabled returns a
     /// 				HostedZoneNotEmpty error. For information about deleting records, see
-    /// 				ChangeResourceRecordSets.  To verify that the hosted zone has been deleted, do one of the following:   Use the GetHostedZone action to request information about the
+    /// 				ChangeResourceRecordSets.  You also can't delete a hosted zone that has resource record set protections. To see
+    /// 			the protections in a hosted zone, use ListResourceRecordSetProtections. To
+    /// 			delete them, use DeleteResourceRecordSetProtections. To verify that the hosted zone has been deleted, do one of the following:   Use the GetHostedZone action to request information about the
     /// 					hosted zone.   Use the ListHostedZones action to get a list of the hosted zones
     /// 					associated with the current Amazon Web Services account.
     ///
@@ -1310,6 +1436,38 @@ public struct Route53: AWSService {
             id: id
         )
         return try await self.deleteQueryLoggingConfig(input, logger: logger)
+    }
+
+    /// Deletes one or more resource record set protections from a hosted zone. After a protection is deleted, you can change the resource record sets that have that name and type by using ChangeResourceRecordSets. The request is atomic. Route 53 either deletes all of the protections in the request or none of them. If one or more entries fail, for example because no protection exists for the specified name and type, Route 53 returns an InvalidResourceRecordSetProtectionBatch error that lists the failing entries and the reason that each one failed. You can specify up to 100 protections in one request.
+    @Sendable
+    @inlinable
+    public func deleteResourceRecordSetProtections(_ input: DeleteResourceRecordSetProtectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteResourceRecordSetProtectionsResponse {
+        try await self.client.execute(
+            operation: "DeleteResourceRecordSetProtections", 
+            path: "/2013-04-01/hostedzone/{HostedZoneId}/rrsetprotection/delete", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes one or more resource record set protections from a hosted zone. After a protection is deleted, you can change the resource record sets that have that name and type by using ChangeResourceRecordSets. The request is atomic. Route 53 either deletes all of the protections in the request or none of them. If one or more entries fail, for example because no protection exists for the specified name and type, Route 53 returns an InvalidResourceRecordSetProtectionBatch error that lists the failing entries and the reason that each one failed. You can specify up to 100 protections in one request.
+    ///
+    /// Parameters:
+    ///   - hostedZoneId: The ID of the hosted zone that contains the protections that you want to delete.
+    ///   - protections: The name and type of each protection to delete. The list must contain at least one entry and can contain up to 100 entries. Each name and type can appear only once in the list.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteResourceRecordSetProtections(
+        hostedZoneId: String,
+        protections: [ResourceRecordSetProtectionKey],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteResourceRecordSetProtectionsResponse {
+        let input = DeleteResourceRecordSetProtectionsRequest(
+            hostedZoneId: hostedZoneId, 
+            protections: protections
+        )
+        return try await self.deleteResourceRecordSetProtections(input, logger: logger)
     }
 
     /// Deletes a reusable delegation set.  You can delete a reusable delegation set only if it isn't associated with any
@@ -1867,6 +2025,35 @@ public struct Route53: AWSService {
         return try await self.getHealthCheckLastFailureReason(input, logger: logger)
     }
 
+    /// Gets information about a specified health check source, including its status and the virtual private cloud (VPC), subnets, and security groups that it uses.
+    @Sendable
+    @inlinable
+    public func getHealthCheckSource(_ input: GetHealthCheckSourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHealthCheckSourceResponse {
+        try await self.client.execute(
+            operation: "GetHealthCheckSource", 
+            path: "/2013-04-01/healthchecksource/{HealthCheckSourceId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets information about a specified health check source, including its status and the virtual private cloud (VPC), subnets, and security groups that it uses.
+    ///
+    /// Parameters:
+    ///   - healthCheckSourceId: The ID of the health check source that you want to get information about.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getHealthCheckSource(
+        healthCheckSourceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetHealthCheckSourceResponse {
+        let input = GetHealthCheckSourceRequest(
+            healthCheckSourceId: healthCheckSourceId
+        )
+        return try await self.getHealthCheckSource(input, logger: logger)
+    }
+
     /// Gets status of a specified health check.   This API is intended for use during development to diagnose behavior. It doesn’t
     /// 				support production use-cases with high query rates that require immediate and
     /// 				actionable responses.
@@ -1931,6 +2118,38 @@ public struct Route53: AWSService {
             id: id
         )
         return try await self.getHostedZone(input, logger: logger)
+    }
+
+    /// Returns one change batch from the change history of a hosted zone, including every change in the batch. Each resource record set is in the same form that ListResourceRecordSets returns. For example, the name is in lowercase and ends with a dot. For an UPSERT or a DELETE, the response doesn't contain the values that the resource record set had before the change. If the change batch isn't in the hosted zone's retained change history, for example because it's in another hosted zone, it expired, or it's from before RetentionStartsAt, Route 53 returns a NoSuchChange error. If Change History isn't turned on for the hosted zone, Route 53 returns a FeatureNotEnabled error.
+    @Sendable
+    @inlinable
+    public func getHostedZoneChangeBatch(_ input: GetHostedZoneChangeBatchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHostedZoneChangeBatchResponse {
+        try await self.client.execute(
+            operation: "GetHostedZoneChangeBatch", 
+            path: "/2013-04-01/hostedzone/{HostedZoneId}/changebatches/{ChangeId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns one change batch from the change history of a hosted zone, including every change in the batch. Each resource record set is in the same form that ListResourceRecordSets returns. For example, the name is in lowercase and ends with a dot. For an UPSERT or a DELETE, the response doesn't contain the values that the resource record set had before the change. If the change batch isn't in the hosted zone's retained change history, for example because it's in another hosted zone, it expired, or it's from before RetentionStartsAt, Route 53 returns a NoSuchChange error. If Change History isn't turned on for the hosted zone, Route 53 returns a FeatureNotEnabled error.
+    ///
+    /// Parameters:
+    ///   - changeId: The ID of the change batch that you want to get. This is the ID that ChangeResourceRecordSets returns in ChangeInfo/Id. You can specify the ID with or without the /change/ prefix.
+    ///   - hostedZoneId: The ID of the hosted zone that contains the change batch.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getHostedZoneChangeBatch(
+        changeId: String,
+        hostedZoneId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetHostedZoneChangeBatchResponse {
+        let input = GetHostedZoneChangeBatchRequest(
+            changeId: changeId, 
+            hostedZoneId: hostedZoneId
+        )
+        return try await self.getHostedZoneChangeBatch(input, logger: logger)
     }
 
     /// Retrieves the number of hosted zones that are associated with the current Amazon Web Services account.
@@ -2355,6 +2574,38 @@ public struct Route53: AWSService {
         return try await self.listGeoLocations(input, logger: logger)
     }
 
+    /// Retrieves a list of the health check sources that are associated with the current Amazon Web Services account. Results are paginated. To get more results, specify the NextToken value from the previous response for NextToken.
+    @Sendable
+    @inlinable
+    public func listHealthCheckSources(_ input: ListHealthCheckSourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHealthCheckSourcesResponse {
+        try await self.client.execute(
+            operation: "ListHealthCheckSources", 
+            path: "/2013-04-01/healthchecksource", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a list of the health check sources that are associated with the current Amazon Web Services account. Results are paginated. To get more results, specify the NextToken value from the previous response for NextToken.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of health check sources that you want ListHealthCheckSources to return. Route 53 returns a maximum of 100 health check sources. If you specify a value greater than 100, Route 53 returns only the first 100.
+    ///   - nextToken: The NextToken value from the previous response, if it included one. Specify it to get the next group of health check sources.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listHealthCheckSources(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListHealthCheckSourcesResponse {
+        let input = ListHealthCheckSourcesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listHealthCheckSources(input, logger: logger)
+    }
+
     /// Retrieve a list of the health checks that are associated with the current Amazon Web Services account.
     @Sendable
     @inlinable
@@ -2385,6 +2636,88 @@ public struct Route53: AWSService {
             maxItems: maxItems
         )
         return try await self.listHealthChecks(input, logger: logger)
+    }
+
+    /// Retrieves a list of the health checks that use a specified health check source. Results are paginated. If IsTruncated is true, specify the NextMarker value for marker to get more results.
+    @Sendable
+    @inlinable
+    public func listHealthChecksBySource(_ input: ListHealthChecksBySourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHealthChecksBySourceResponse {
+        try await self.client.execute(
+            operation: "ListHealthChecksBySource", 
+            path: "/2013-04-01/healthchecks/source/{HealthCheckSourceId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a list of the health checks that use a specified health check source. Results are paginated. If IsTruncated is true, specify the NextMarker value for marker to get more results.
+    ///
+    /// Parameters:
+    ///   - healthCheckSourceId: The ID of the health check source whose health checks you want to list.
+    ///   - marker: The NextMarker value from the previous response, if the value of IsTruncated was true. Specify it to get the next group of health checks. If IsTruncated was false, there are no more health checks to get.
+    ///   - maxItems: The maximum number of health checks that you want ListHealthChecksBySource to return. Route 53 returns a maximum of 1000 health checks. If you specify a value greater than 1000, Route 53 returns only the first 1000.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listHealthChecksBySource(
+        healthCheckSourceId: String,
+        marker: String? = nil,
+        maxItems: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListHealthChecksBySourceResponse {
+        let input = ListHealthChecksBySourceRequest(
+            healthCheckSourceId: healthCheckSourceId, 
+            marker: marker, 
+            maxItems: maxItems
+        )
+        return try await self.listHealthChecksBySource(input, logger: logger)
+    }
+
+    /// Lists the change batches in an Amazon Route 53 hosted zone. For each change batch, the response contains its change ID, the operation that submitted it, and when and by whom it was submitted. It also contains the request ID, the comment if there is one, and the number of changes. Use this list to review who changed the hosted zone and when. Each change batch records one ChangeResourceRecordSets or CreateHostedZone request. A CreateHostedZone change batch has a ChangeCount of 0. You can read a change batch for 365 days after it was submitted, but not from before the RetentionStartsAt time that GetHostedZone returns in Features/ChangeHistory. If Change History isn't turned on for the hosted zone, Route 53 returns a FeatureNotEnabled error. Results are paginated. To get the next page, use the NextToken value from the response. To get the changes in a change batch, use GetHostedZoneChangeBatch.
+    @Sendable
+    @inlinable
+    public func listHostedZoneChangeBatches(_ input: ListHostedZoneChangeBatchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListHostedZoneChangeBatchesResponse {
+        try await self.client.execute(
+            operation: "ListHostedZoneChangeBatches", 
+            path: "/2013-04-01/hostedzone/{HostedZoneId}/changebatches", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the change batches in an Amazon Route 53 hosted zone. For each change batch, the response contains its change ID, the operation that submitted it, and when and by whom it was submitted. It also contains the request ID, the comment if there is one, and the number of changes. Use this list to review who changed the hosted zone and when. Each change batch records one ChangeResourceRecordSets or CreateHostedZone request. A CreateHostedZone change batch has a ChangeCount of 0. You can read a change batch for 365 days after it was submitted, but not from before the RetentionStartsAt time that GetHostedZone returns in Features/ChangeHistory. If Change History isn't turned on for the hosted zone, Route 53 returns a FeatureNotEnabled error. Results are paginated. To get the next page, use the NextToken value from the response. To get the changes in a change batch, use GetHostedZoneChangeBatch.
+    ///
+    /// Parameters:
+    ///   - hostedZoneId: The ID of the hosted zone that you want to list change batches for.
+    ///   - maxResults: The maximum number of change batches that you want Route 53 to return in this response. Specify a value from 1 to 1,000. If you don't specify a value, Route 53 returns up to 100 change batches.
+    ///   - nextToken: If the response to a previous ListHostedZoneChangeBatches request included a NextToken element, specify that value here to get the next page of results. If the previous request included any of the following parameters, include them with exactly the same values: SubmittedAfter, SubmittedBefore, SortOrder, and StartAfterChangeId. If you don't, Route 53 returns an InvalidInput error. If you don't specify NextToken, Route 53 returns the first page of results. A NextToken expires 24 hours after Route 53 returns it, and you can use it only with the hosted zone that it was returned for.
+    ///   - sortOrder: The order in which you want Route 53 to return change batches. Valid values:    DESCENDING – Newest first. This is the default.    ASCENDING – Oldest first.
+    ///   - startAfterChangeId: Returns the change batches after the specified change batch, not including it. Use this to read new change batches since the last change batch that you processed. If you specify StartAfterChangeId, you must also specify SortOrder ASCENDING, and you can't specify SubmittedAfter or SubmittedBefore. If the change batch has expired, is from before RetentionStartsAt, or isn't in the hosted zone, Route 53 returns an InvalidInput error.
+    ///   - submittedAfter: The start of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-01T00:00:00Z or 2026-12-01T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range includes SubmittedAfter. If you don't specify a value, the range starts at RetentionStartsAt. If you specify a value that's earlier than RetentionStartsAt, Route 53 returns an InvalidInput error that includes the earliest time that you can specify. Because submit times can be slightly out of order, a returned SubmittedAt can fall just outside the range that you requested.
+    ///   - submittedBefore: The end of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-02T00:00:00Z or 2026-12-02T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range excludes SubmittedBefore. The value must be at least one millisecond later than SubmittedAfter, or later than RetentionStartsAt if you omit SubmittedAfter. If the range ends within a few seconds of the current time, a later request for the same range might return more change batches.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listHostedZoneChangeBatches(
+        hostedZoneId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sortOrder: ChangeHistorySortOrder? = nil,
+        startAfterChangeId: String? = nil,
+        submittedAfter: String? = nil,
+        submittedBefore: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListHostedZoneChangeBatchesResponse {
+        let input = ListHostedZoneChangeBatchesRequest(
+            hostedZoneId: hostedZoneId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sortOrder: sortOrder, 
+            startAfterChangeId: startAfterChangeId, 
+            submittedAfter: submittedAfter, 
+            submittedBefore: submittedBefore
+        )
+        return try await self.listHostedZoneChangeBatches(input, logger: logger)
     }
 
     /// Retrieves a list of the public and private hosted zones that are associated with the
@@ -2631,6 +2964,97 @@ public struct Route53: AWSService {
         return try await self.listQueryLoggingConfigs(input, logger: logger)
     }
 
+    /// Lists the individual changes in the change history of a hosted zone. Each entry is one change, with the full resource record set that the change wrote or deleted. To list only the changes to the resource record sets that have a specific name and type, specify RecordName and RecordType. Weighted, latency, and other resource record sets that have the same name and type appear as separate entries, each with its SetIdentifier. A change can take a few seconds to appear in ListResourceRecordSetChanges after it appears in ListHostedZoneChangeBatches. For a complete, ordered list of changes, use ListHostedZoneChangeBatches. Results are paginated. To get the next page, use the NextToken value from the response. If Change History isn't turned on for the hosted zone, Route 53 returns a FeatureNotEnabled error.
+    @Sendable
+    @inlinable
+    public func listResourceRecordSetChanges(_ input: ListResourceRecordSetChangesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceRecordSetChangesResponse {
+        try await self.client.execute(
+            operation: "ListResourceRecordSetChanges", 
+            path: "/2013-04-01/hostedzone/{HostedZoneId}/rrsetchanges", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the individual changes in the change history of a hosted zone. Each entry is one change, with the full resource record set that the change wrote or deleted. To list only the changes to the resource record sets that have a specific name and type, specify RecordName and RecordType. Weighted, latency, and other resource record sets that have the same name and type appear as separate entries, each with its SetIdentifier. A change can take a few seconds to appear in ListResourceRecordSetChanges after it appears in ListHostedZoneChangeBatches. For a complete, ordered list of changes, use ListHostedZoneChangeBatches. Results are paginated. To get the next page, use the NextToken value from the response. If Change History isn't turned on for the hosted zone, Route 53 returns a FeatureNotEnabled error.
+    ///
+    /// Parameters:
+    ///   - hostedZoneId: The ID of the hosted zone that you want to list changes for.
+    ///   - maxResults: The maximum number of changes that you want Route 53 to return in this response. Specify a value from 1 to 100. If you don't specify a value, Route 53 returns up to 100 changes.
+    ///   - nextToken: If the response to a previous ListResourceRecordSetChanges request included a NextToken element, specify that value here to get the next page of results. If the previous request included any of the following parameters, include them with exactly the same values: SubmittedAfter, SubmittedBefore, SortOrder, RecordName, and RecordType. If you don't, Route 53 returns an InvalidInput error. If you don't specify NextToken, Route 53 returns the first page of results. A NextToken expires 24 hours after Route 53 returns it, and you can use it only with the hosted zone that it was returned for.
+    ///   - recordName: The name of the resource record sets that you want to list changes for, for example, www.example.com. The name must be the name of the hosted zone or a subdomain of it. If you specify RecordName, you must also specify RecordType. If you specify neither, the results include every change in the hosted zone.
+    ///   - recordType: The DNS record type of the resource record sets that you want to list changes for. If you specify RecordType, you must also specify RecordName.
+    ///   - sortOrder: The order in which you want Route 53 to return changes. Valid values:    DESCENDING – Newest first. This is the default.    ASCENDING – Oldest first.
+    ///   - submittedAfter: The start of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-01T00:00:00Z or 2026-12-01T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range includes SubmittedAfter. If you don't specify a value, the range starts at RetentionStartsAt. If you specify a value that's earlier than RetentionStartsAt, Route 53 returns an InvalidInput error that includes the earliest time that you can specify. Because submit times can be slightly out of order, a returned SubmittedAt can fall just outside the range that you requested.
+    ///   - submittedBefore: The end of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-02T00:00:00Z or 2026-12-02T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range excludes SubmittedBefore. The value must be at least one millisecond later than SubmittedAfter, or later than RetentionStartsAt if you omit SubmittedAfter. If the range ends within a few seconds of the current time, a later request for the same range might return more changes.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listResourceRecordSetChanges(
+        hostedZoneId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        recordName: String? = nil,
+        recordType: RRType? = nil,
+        sortOrder: ChangeHistorySortOrder? = nil,
+        submittedAfter: String? = nil,
+        submittedBefore: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListResourceRecordSetChangesResponse {
+        let input = ListResourceRecordSetChangesRequest(
+            hostedZoneId: hostedZoneId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            recordName: recordName, 
+            recordType: recordType, 
+            sortOrder: sortOrder, 
+            submittedAfter: submittedAfter, 
+            submittedBefore: submittedBefore
+        )
+        return try await self.listResourceRecordSetChanges(input, logger: logger)
+    }
+
+    /// Lists the resource record set protections in a hosted zone. We recommend using pagination to ensure that the operation returns quickly and successfully. If the response includes a NextToken element, there are more protections to list. To get the next page of results, submit another request and specify the value of NextToken in the NextToken parameter.
+    @Sendable
+    @inlinable
+    public func listResourceRecordSetProtections(_ input: ListResourceRecordSetProtectionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourceRecordSetProtectionsResponse {
+        try await self.client.execute(
+            operation: "ListResourceRecordSetProtections", 
+            path: "/2013-04-01/hostedzone/{HostedZoneId}/rrsetprotection", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the resource record set protections in a hosted zone. We recommend using pagination to ensure that the operation returns quickly and successfully. If the response includes a NextToken element, there are more protections to list. To get the next page of results, submit another request and specify the value of NextToken in the NextToken parameter.
+    ///
+    /// Parameters:
+    ///   - hostedZoneId: The ID of the hosted zone that contains the protections that you want to list.
+    ///   - maxResults: The maximum number of protections that you want Route 53 to return in this response. If you don't specify a value, or if you specify a value greater than 300, Route 53 returns up to 300 protections.
+    ///   - nextToken: If the response to a previous ListResourceRecordSetProtections request included a NextToken element, specify that value here to get the next page of results.
+    ///   - startRecordName: The first resource record set name that you want Route 53 to list protections for. If you don't specify a value, the list starts with the first protection in the hosted zone. If you specify NextToken, Route 53 ignores StartRecordName.
+    ///   - startRecordType: The first resource record set type, within the name specified by StartRecordName, that you want Route 53 to list protections for. If you specify StartRecordType, you must also specify StartRecordName. If you specify NextToken, Route 53 ignores StartRecordType.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listResourceRecordSetProtections(
+        hostedZoneId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        startRecordName: String? = nil,
+        startRecordType: RRType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListResourceRecordSetProtectionsResponse {
+        let input = ListResourceRecordSetProtectionsRequest(
+            hostedZoneId: hostedZoneId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            startRecordName: startRecordName, 
+            startRecordType: startRecordType
+        )
+        return try await self.listResourceRecordSetProtections(input, logger: logger)
+    }
+
     /// Lists the resource record sets in a specified hosted zone.  ListResourceRecordSets returns up to 300 resource record sets at a time
     /// 			in ASCII order, beginning at a position specified by the name and
     /// 				type elements.  Sort order   ListResourceRecordSets sorts results first by DNS name with the labels
@@ -2771,7 +3195,7 @@ public struct Route53: AWSService {
     ///
     /// Parameters:
     ///   - resourceId: The ID of the resource for which you want to retrieve tags.
-    ///   - resourceType: The type of the resource.   The resource type for health checks is healthcheck.   The resource type for hosted zones is hostedzone.
+    ///   - resourceType: The type of the resource.   The resource type for health checks is healthcheck.   The resource type for health check sources is healthchecksource.   The resource type for hosted zones is hostedzone.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTagsForResource(
@@ -2805,7 +3229,7 @@ public struct Route53: AWSService {
     ///
     /// Parameters:
     ///   - resourceIds: A complex type that contains the ResourceId element for each resource for which you
-    ///   - resourceType: The type of the resources.   The resource type for health checks is healthcheck.   The resource type for hosted zones is hostedzone.
+    ///   - resourceType: The type of the resources.   The resource type for health checks is healthcheck.   The resource type for health check sources is healthchecksource.   The resource type for hosted zones is hostedzone.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTagsForResources(
@@ -3177,6 +3601,7 @@ public struct Route53: AWSService {
     ///   - failureThreshold: The number of consecutive health checks that an endpoint must pass or fail for Amazon
     ///   - fullyQualifiedDomainName: Amazon Route 53 behavior depends on whether you specify a value for
     ///   - healthCheckId: The ID for the health check for which you want detailed information. When you created
+    ///   - healthCheckSourceId: The ID of the health check source from which Route 53 sends requests to the endpoint. Applies only to health checks that have an EndpointType of PRIVATE. The health check source must be in the same account and have a status of CREATE_COMPLETED. Each health check source supports a limited number of active health checks. If you reach that limit, specify a different health check source.
     ///   - healthCheckVersion: A sequential counter that Amazon Route 53 sets to 1 when you create a
     ///   - healthThreshold: The number of child health checks that are associated with a CALCULATED
     ///   - insufficientDataHealthStatus: When CloudWatch has insufficient data about the metric to determine the alarm state,
@@ -3197,6 +3622,7 @@ public struct Route53: AWSService {
         failureThreshold: Int? = nil,
         fullyQualifiedDomainName: String? = nil,
         healthCheckId: String,
+        healthCheckSourceId: String? = nil,
         healthCheckVersion: Int64? = nil,
         healthThreshold: Int? = nil,
         insufficientDataHealthStatus: InsufficientDataHealthStatus? = nil,
@@ -3217,6 +3643,7 @@ public struct Route53: AWSService {
             failureThreshold: failureThreshold, 
             fullyQualifiedDomainName: fullyQualifiedDomainName, 
             healthCheckId: healthCheckId, 
+            healthCheckSourceId: healthCheckSourceId, 
             healthCheckVersion: healthCheckVersion, 
             healthThreshold: healthThreshold, 
             insufficientDataHealthStatus: insufficientDataHealthStatus, 
@@ -3263,7 +3690,7 @@ public struct Route53: AWSService {
         return try await self.updateHostedZoneComment(input, logger: logger)
     }
 
-    /// Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery. Accelerated recovery enables you to update DNS records in your public hosted zone even when the us-east-1 region is unavailable.
+    /// Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery and public DNS fallback. Accelerated recovery enables you to update DNS records in your public hosted zone even when the us-east-1 region is unavailable. Public DNS fallback enables Route 53 to retry a query against public DNS when a query for a domain name in a private hosted zone matches no existing name (NXDOMAIN). Fallback does not occur when the name exists but has no record of the requested type. Public DNS fallback is supported only for private hosted zones.
     @Sendable
     @inlinable
     public func updateHostedZoneFeatures(_ input: UpdateHostedZoneFeaturesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHostedZoneFeaturesResponse {
@@ -3276,23 +3703,67 @@ public struct Route53: AWSService {
             logger: logger
         )
     }
-    /// Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery. Accelerated recovery enables you to update DNS records in your public hosted zone even when the us-east-1 region is unavailable.
+    /// Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery and public DNS fallback. Accelerated recovery enables you to update DNS records in your public hosted zone even when the us-east-1 region is unavailable. Public DNS fallback enables Route 53 to retry a query against public DNS when a query for a domain name in a private hosted zone matches no existing name (NXDOMAIN). Fallback does not occur when the name exists but has no record of the requested type. Public DNS fallback is supported only for private hosted zones.
     ///
     /// Parameters:
+    ///   - changeGuardrails: Specify the Change Guardrails to turn on or off for the hosted zone. Each entry specifies the name of a guardrail and one of the following statuses:    ENABLED: Turns on the guardrail.    DISABLED: Turns off the guardrail.   Guardrails that aren't in the request keep their current status. You can turn on an optional guardrail only if the tier of the hosted zone offers it. You can't turn off a guardrail that the tier includes, such as NS_FORMAT_CHECK. In either case, Route 53 returns an InvalidInput error.
+    ///   - dryRun: Specifies whether to validate the request without changing any features. Route 53 returns the same errors as for a real request, but doesn't change the hosted zone. The default is false.
     ///   - enableAcceleratedRecovery: Specifies whether to enable accelerated recovery for the hosted zone. Set to true to enable accelerated recovery, or false to disable it.
+    ///   - enablePublicDNSFallback: Specifies whether to enable public DNS fallback for the hosted zone. Set to true to enable public DNS fallback, or false to disable it. Public DNS fallback applies to the entire hosted zone and to all VPCs that are associated with it. To check whether a change has propagated, call GetHostedZone and review PublicDNSFallbackStatus in the response. Public DNS fallback is supported only for private hosted zones.
     ///   - hostedZoneId: The ID of the hosted zone for which you want to update features. This is the unique identifier for your hosted zone.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateHostedZoneFeatures(
+        changeGuardrails: [ChangeGuardrail]? = nil,
+        dryRun: Bool? = nil,
         enableAcceleratedRecovery: Bool? = nil,
+        enablePublicDNSFallback: Bool? = nil,
         hostedZoneId: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateHostedZoneFeaturesResponse {
         let input = UpdateHostedZoneFeaturesRequest(
+            changeGuardrails: changeGuardrails, 
+            dryRun: dryRun, 
             enableAcceleratedRecovery: enableAcceleratedRecovery, 
+            enablePublicDNSFallback: enablePublicDNSFallback, 
             hostedZoneId: hostedZoneId
         )
         return try await self.updateHostedZoneFeatures(input, logger: logger)
+    }
+
+    /// Changes the tier of a hosted zone. The tier determines which features the hosted zone includes and which optional features you can turn on. For pricing information, see Amazon Route 53 pricing on the AWS website. When the hosted zone moves to a new tier, Route 53 turns on the features that the new tier includes. Route 53 also disables any enabled features that the new tier doesn't include. Before you move a hosted zone to a tier that doesn't offer an optional feature that you turned on, turn off that feature. You can't change the tier of a hosted zone that uses a CloudFront flat-rate pricing plan.
+    @Sendable
+    @inlinable
+    public func updateHostedZoneTier(_ input: UpdateHostedZoneTierRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateHostedZoneTierResponse {
+        try await self.client.execute(
+            operation: "UpdateHostedZoneTier", 
+            path: "/2013-04-01/hostedzone/{HostedZoneId}/tier", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Changes the tier of a hosted zone. The tier determines which features the hosted zone includes and which optional features you can turn on. For pricing information, see Amazon Route 53 pricing on the AWS website. When the hosted zone moves to a new tier, Route 53 turns on the features that the new tier includes. Route 53 also disables any enabled features that the new tier doesn't include. Before you move a hosted zone to a tier that doesn't offer an optional feature that you turned on, turn off that feature. You can't change the tier of a hosted zone that uses a CloudFront flat-rate pricing plan.
+    ///
+    /// Parameters:
+    ///   - dryRun: Specifies whether to validate the request without changing the tier. Route 53 returns the same errors as for a real request, but doesn't change the hosted zone. The default is false.
+    ///   - hostedZoneId: Specify the ID of the hosted zone whose tier you want to change.
+    ///   - hostedZoneTier: Specify the tier to move the hosted zone to. Valid values are the following:    STANDARD: The default tier for new hosted zones.    ADVANCED: A tier that includes Change History and offers more optional features.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateHostedZoneTier(
+        dryRun: Bool? = nil,
+        hostedZoneId: String,
+        hostedZoneTier: HostedZoneTier,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateHostedZoneTierResponse {
+        let input = UpdateHostedZoneTierRequest(
+            dryRun: dryRun, 
+            hostedZoneId: hostedZoneId, 
+            hostedZoneTier: hostedZoneTier
+        )
+        return try await self.updateHostedZoneTier(input, logger: logger)
     }
 
     /// Updates the comment for a specified traffic policy version.
@@ -3398,7 +3869,7 @@ public struct Route53: AWSService {
 extension Route53 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Route53, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -3519,6 +3990,40 @@ extension Route53 {
         return self.listCidrLocationsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listHealthCheckSources(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listHealthCheckSourcesPaginator(
+        _ input: ListHealthCheckSourcesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListHealthCheckSourcesRequest, ListHealthCheckSourcesResponse> {
+        return .init(
+            input: input,
+            command: self.listHealthCheckSources,
+            inputKey: \ListHealthCheckSourcesRequest.nextToken,
+            outputKey: \ListHealthCheckSourcesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listHealthCheckSources(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of health check sources that you want ListHealthCheckSources to return. Route 53 returns a maximum of 100 health check sources. If you specify a value greater than 100, Route 53 returns only the first 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listHealthCheckSourcesPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListHealthCheckSourcesRequest, ListHealthCheckSourcesResponse> {
+        let input = ListHealthCheckSourcesRequest(
+            maxResults: maxResults
+        )
+        return self.listHealthCheckSourcesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listHealthChecks(_:logger:)``.
     ///
     /// - Parameters:
@@ -3551,6 +4056,92 @@ extension Route53 {
             maxItems: maxItems
         )
         return self.listHealthChecksPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listHealthChecksBySource(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listHealthChecksBySourcePaginator(
+        _ input: ListHealthChecksBySourceRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListHealthChecksBySourceRequest, ListHealthChecksBySourceResponse> {
+        return .init(
+            input: input,
+            command: self.listHealthChecksBySource,
+            inputKey: \ListHealthChecksBySourceRequest.marker,
+            outputKey: \ListHealthChecksBySourceResponse.nextMarker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listHealthChecksBySource(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - healthCheckSourceId: The ID of the health check source whose health checks you want to list.
+    ///   - maxItems: The maximum number of health checks that you want ListHealthChecksBySource to return. Route 53 returns a maximum of 1000 health checks. If you specify a value greater than 1000, Route 53 returns only the first 1000.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listHealthChecksBySourcePaginator(
+        healthCheckSourceId: String,
+        maxItems: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListHealthChecksBySourceRequest, ListHealthChecksBySourceResponse> {
+        let input = ListHealthChecksBySourceRequest(
+            healthCheckSourceId: healthCheckSourceId, 
+            maxItems: maxItems
+        )
+        return self.listHealthChecksBySourcePaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listHostedZoneChangeBatches(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listHostedZoneChangeBatchesPaginator(
+        _ input: ListHostedZoneChangeBatchesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListHostedZoneChangeBatchesRequest, ListHostedZoneChangeBatchesResponse> {
+        return .init(
+            input: input,
+            command: self.listHostedZoneChangeBatches,
+            inputKey: \ListHostedZoneChangeBatchesRequest.nextToken,
+            outputKey: \ListHostedZoneChangeBatchesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listHostedZoneChangeBatches(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - hostedZoneId: The ID of the hosted zone that you want to list change batches for.
+    ///   - maxResults: The maximum number of change batches that you want Route 53 to return in this response. Specify a value from 1 to 1,000. If you don't specify a value, Route 53 returns up to 100 change batches.
+    ///   - sortOrder: The order in which you want Route 53 to return change batches. Valid values:    DESCENDING – Newest first. This is the default.    ASCENDING – Oldest first.
+    ///   - startAfterChangeId: Returns the change batches after the specified change batch, not including it. Use this to read new change batches since the last change batch that you processed. If you specify StartAfterChangeId, you must also specify SortOrder ASCENDING, and you can't specify SubmittedAfter or SubmittedBefore. If the change batch has expired, is from before RetentionStartsAt, or isn't in the hosted zone, Route 53 returns an InvalidInput error.
+    ///   - submittedAfter: The start of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-01T00:00:00Z or 2026-12-01T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range includes SubmittedAfter. If you don't specify a value, the range starts at RetentionStartsAt. If you specify a value that's earlier than RetentionStartsAt, Route 53 returns an InvalidInput error that includes the earliest time that you can specify. Because submit times can be slightly out of order, a returned SubmittedAt can fall just outside the range that you requested.
+    ///   - submittedBefore: The end of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-02T00:00:00Z or 2026-12-02T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range excludes SubmittedBefore. The value must be at least one millisecond later than SubmittedAfter, or later than RetentionStartsAt if you omit SubmittedAfter. If the range ends within a few seconds of the current time, a later request for the same range might return more change batches.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listHostedZoneChangeBatchesPaginator(
+        hostedZoneId: String,
+        maxResults: Int? = nil,
+        sortOrder: ChangeHistorySortOrder? = nil,
+        startAfterChangeId: String? = nil,
+        submittedAfter: String? = nil,
+        submittedBefore: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListHostedZoneChangeBatchesRequest, ListHostedZoneChangeBatchesResponse> {
+        let input = ListHostedZoneChangeBatchesRequest(
+            hostedZoneId: hostedZoneId, 
+            maxResults: maxResults, 
+            sortOrder: sortOrder, 
+            startAfterChangeId: startAfterChangeId, 
+            submittedAfter: submittedAfter, 
+            submittedBefore: submittedBefore
+        )
+        return self.listHostedZoneChangeBatchesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listHostedZones(_:logger:)``.
@@ -3629,6 +4220,101 @@ extension Route53 {
         )
         return self.listQueryLoggingConfigsPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``listResourceRecordSetChanges(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listResourceRecordSetChangesPaginator(
+        _ input: ListResourceRecordSetChangesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListResourceRecordSetChangesRequest, ListResourceRecordSetChangesResponse> {
+        return .init(
+            input: input,
+            command: self.listResourceRecordSetChanges,
+            inputKey: \ListResourceRecordSetChangesRequest.nextToken,
+            outputKey: \ListResourceRecordSetChangesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listResourceRecordSetChanges(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - hostedZoneId: The ID of the hosted zone that you want to list changes for.
+    ///   - maxResults: The maximum number of changes that you want Route 53 to return in this response. Specify a value from 1 to 100. If you don't specify a value, Route 53 returns up to 100 changes.
+    ///   - recordName: The name of the resource record sets that you want to list changes for, for example, www.example.com. The name must be the name of the hosted zone or a subdomain of it. If you specify RecordName, you must also specify RecordType. If you specify neither, the results include every change in the hosted zone.
+    ///   - recordType: The DNS record type of the resource record sets that you want to list changes for. If you specify RecordType, you must also specify RecordName.
+    ///   - sortOrder: The order in which you want Route 53 to return changes. Valid values:    DESCENDING – Newest first. This is the default.    ASCENDING – Oldest first.
+    ///   - submittedAfter: The start of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-01T00:00:00Z or 2026-12-01T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range includes SubmittedAfter. If you don't specify a value, the range starts at RetentionStartsAt. If you specify a value that's earlier than RetentionStartsAt, Route 53 returns an InvalidInput error that includes the earliest time that you can specify. Because submit times can be slightly out of order, a returned SubmittedAt can fall just outside the range that you requested.
+    ///   - submittedBefore: The end of the time range, in ISO 8601 format with a UTC offset, for example 2026-12-02T00:00:00Z or 2026-12-02T05:30:00.123+05:30. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range excludes SubmittedBefore. The value must be at least one millisecond later than SubmittedAfter, or later than RetentionStartsAt if you omit SubmittedAfter. If the range ends within a few seconds of the current time, a later request for the same range might return more changes.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listResourceRecordSetChangesPaginator(
+        hostedZoneId: String,
+        maxResults: Int? = nil,
+        recordName: String? = nil,
+        recordType: RRType? = nil,
+        sortOrder: ChangeHistorySortOrder? = nil,
+        submittedAfter: String? = nil,
+        submittedBefore: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListResourceRecordSetChangesRequest, ListResourceRecordSetChangesResponse> {
+        let input = ListResourceRecordSetChangesRequest(
+            hostedZoneId: hostedZoneId, 
+            maxResults: maxResults, 
+            recordName: recordName, 
+            recordType: recordType, 
+            sortOrder: sortOrder, 
+            submittedAfter: submittedAfter, 
+            submittedBefore: submittedBefore
+        )
+        return self.listResourceRecordSetChangesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listResourceRecordSetProtections(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listResourceRecordSetProtectionsPaginator(
+        _ input: ListResourceRecordSetProtectionsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListResourceRecordSetProtectionsRequest, ListResourceRecordSetProtectionsResponse> {
+        return .init(
+            input: input,
+            command: self.listResourceRecordSetProtections,
+            inputKey: \ListResourceRecordSetProtectionsRequest.nextToken,
+            outputKey: \ListResourceRecordSetProtectionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listResourceRecordSetProtections(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - hostedZoneId: The ID of the hosted zone that contains the protections that you want to list.
+    ///   - maxResults: The maximum number of protections that you want Route 53 to return in this response. If you don't specify a value, or if you specify a value greater than 300, Route 53 returns up to 300 protections.
+    ///   - startRecordName: The first resource record set name that you want Route 53 to list protections for. If you don't specify a value, the list starts with the first protection in the hosted zone. If you specify NextToken, Route 53 ignores StartRecordName.
+    ///   - startRecordType: The first resource record set type, within the name specified by StartRecordName, that you want Route 53 to list protections for. If you specify StartRecordType, you must also specify StartRecordName. If you specify NextToken, Route 53 ignores StartRecordType.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listResourceRecordSetProtectionsPaginator(
+        hostedZoneId: String,
+        maxResults: Int? = nil,
+        startRecordName: String? = nil,
+        startRecordType: RRType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListResourceRecordSetProtectionsRequest, ListResourceRecordSetProtectionsResponse> {
+        let input = ListResourceRecordSetProtectionsRequest(
+            hostedZoneId: hostedZoneId, 
+            maxResults: maxResults, 
+            startRecordName: startRecordName, 
+            startRecordType: startRecordType
+        )
+        return self.listResourceRecordSetProtectionsPaginator(input, logger: logger)
+    }
 }
 
 extension Route53.ListCidrBlocksRequest: AWSPaginateToken {
@@ -3664,12 +4350,48 @@ extension Route53.ListCidrLocationsRequest: AWSPaginateToken {
     }
 }
 
+extension Route53.ListHealthCheckSourcesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Route53.ListHealthCheckSourcesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Route53.ListHealthChecksBySourceRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Route53.ListHealthChecksBySourceRequest {
+        return .init(
+            healthCheckSourceId: self.healthCheckSourceId,
+            marker: token,
+            maxItems: self.maxItems
+        )
+    }
+}
+
 extension Route53.ListHealthChecksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Route53.ListHealthChecksRequest {
         return .init(
             marker: token,
             maxItems: self.maxItems
+        )
+    }
+}
+
+extension Route53.ListHostedZoneChangeBatchesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Route53.ListHostedZoneChangeBatchesRequest {
+        return .init(
+            hostedZoneId: self.hostedZoneId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            sortOrder: self.sortOrder,
+            startAfterChangeId: self.startAfterChangeId,
+            submittedAfter: self.submittedAfter,
+            submittedBefore: self.submittedBefore
         )
     }
 }
@@ -3697,10 +4419,115 @@ extension Route53.ListQueryLoggingConfigsRequest: AWSPaginateToken {
     }
 }
 
+extension Route53.ListResourceRecordSetChangesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Route53.ListResourceRecordSetChangesRequest {
+        return .init(
+            hostedZoneId: self.hostedZoneId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            recordName: self.recordName,
+            recordType: self.recordType,
+            sortOrder: self.sortOrder,
+            submittedAfter: self.submittedAfter,
+            submittedBefore: self.submittedBefore
+        )
+    }
+}
+
+extension Route53.ListResourceRecordSetProtectionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Route53.ListResourceRecordSetProtectionsRequest {
+        return .init(
+            hostedZoneId: self.hostedZoneId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            startRecordName: self.startRecordName,
+            startRecordType: self.startRecordType
+        )
+    }
+}
+
 // MARK: Waiters
 
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension Route53 {
+    /// Waiter for operation ``getHealthCheckSource(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilHealthCheckSourceCreated(
+        _ input: GetHealthCheckSourceRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<GetHealthCheckSourceRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESPathMatcher("healthCheckSource.healthCheckSourceStatus", expected: "CREATE_COMPLETED")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("healthCheckSource.healthCheckSourceStatus", expected: "CREATE_FAILED")),
+                .init(state: .retry, matcher: AWSErrorCodeMatcher("NoSuchHealthCheckSource")),
+            ],
+            minDelayTime: .seconds(15),
+            command: self.getHealthCheckSource
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``getHealthCheckSource(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - healthCheckSourceId: The ID of the health check source that you want to get information about.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilHealthCheckSourceCreated(
+        healthCheckSourceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = GetHealthCheckSourceRequest(
+            healthCheckSourceId: healthCheckSourceId
+        )
+        try await self.waitUntilHealthCheckSourceCreated(input, logger: logger)
+    }
+
+    /// Waiter for operation ``getHealthCheckSource(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilHealthCheckSourceDeleted(
+        _ input: GetHealthCheckSourceRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<GetHealthCheckSourceRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: AWSErrorCodeMatcher("NoSuchHealthCheckSource")),
+                .init(state: .success, matcher: try! JMESPathMatcher("healthCheckSource.healthCheckSourceStatus", expected: "DELETE_COMPLETED")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("healthCheckSource.healthCheckSourceStatus", expected: "DELETE_FAILED")),
+            ],
+            minDelayTime: .seconds(15),
+            command: self.getHealthCheckSource
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``getHealthCheckSource(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - healthCheckSourceId: The ID of the health check source that you want to get information about.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilHealthCheckSourceDeleted(
+        healthCheckSourceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = GetHealthCheckSourceRequest(
+            healthCheckSourceId: healthCheckSourceId
+        )
+        try await self.waitUntilHealthCheckSourceDeleted(input, logger: logger)
+    }
+
     /// Waiter for operation ``getChange(_:logger:)``.
     ///
     /// - Parameters:

@@ -91,6 +91,7 @@ extension IAM {
     }
 
     public enum FeatureType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case organizationIamResources = "OrganizationIamResources"
         case rootCredentialsManagement = "RootCredentialsManagement"
         case rootSessions = "RootSessions"
         public var description: String { return self.rawValue }
@@ -288,6 +289,48 @@ extension IAM {
         public var description: String { return self.rawValue }
     }
 
+    public enum WorkloadIdentityOutboundSignerDeletionStatusType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case succeeded = "SUCCEEDED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum WorkloadIdentityOutboundSignerStatusType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case inTransition = "IN_TRANSITION"
+        case inactive = "INACTIVE"
+        case validating = "VALIDATING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum WorkloadIdentityOutboundSignerTypeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case jwt = "JWT"
+        case x509 = "X509"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum WorkloadIdentityProviderSchemeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case none = "NONE"
+        case spiffe = "SPIFFE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum WorkloadIdentityProviderScopeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "ACCOUNT"
+        case organization = "ORGANIZATION"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum WorkloadIdentityResourceScopeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "ACCOUNT"
+        case organization = "ORGANIZATION"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum WorkloadIdentityTemplateDeletionStatusType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case succeeded = "SUCCEEDED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PolicyIdentifier: AWSEncodableShape, Sendable {
         /// An inline policy identifier consisting of a policy name and the entity it is attached to. Wildcard characters (* and ?) in the entity name can match multiple entities.
         case inlinePolicyIdentifier(InlinePolicyIdentifierType)
@@ -324,6 +367,37 @@ extension IAM {
             case inlinePolicyIdentifier = "InlinePolicyIdentifier"
             case policyArn = "PolicyArn"
             case policyType = "PolicyType"
+        }
+    }
+
+    public enum WorkloadIdentityOutboundSignerDetailConfiguration: AWSDecodableShape, Sendable {
+        /// The IAM-managed signing key of the signer. Set when SignerType is JWT.
+        case jwt(WorkloadIdentityJwtSignerConfiguration)
+        /// The Amazon Web Services Private CA certificate authority of the signer. Set when SignerType is X509.
+        case x509(WorkloadIdentityPrivateCa)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .jwt:
+                let value = try container.decode(WorkloadIdentityJwtSignerConfiguration.self, forKey: .jwt)
+                self = .jwt(value)
+            case .x509:
+                let value = try container.decode(WorkloadIdentityPrivateCa.self, forKey: .x509)
+                self = .x509(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case jwt = "Jwt"
+            case x509 = "X509"
         }
     }
 
@@ -774,6 +848,70 @@ extension IAM {
         }
     }
 
+    public struct ContextProvider: AWSEncodableShape & AWSDecodableShape {
+        /// A list of source-to-target key mappings that define how keys from the external identity provider's assertion or token are mapped into trusted context keys. You can specify from 0 to 10 mappings.
+        @OptionalCustomCoding<StandardArrayCoder<ContextProviderKeyDefinition>>
+        public var keyDefinitionList: [ContextProviderKeyDefinition]?
+        /// The source key that is used to derive the subject for the injected trusted context. This value identifies the claim or attribute in the external identity provider's assertion or token that supplies the subject. The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: _ . : / = + - @ #. It can't start or end with a space or contain two spaces in a row.
+        public let subjectSourceKey: String
+        /// The source key that supplies the subject type from the external identity provider's assertion or token. The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: _ . : / = + - @ #. It can't start or end with a space or contain two spaces in a row. This parameter is mutually exclusive with SubjectTypeValue. Specify either SubjectTypeSourceKey or SubjectTypeValue, but not both.
+        public let subjectTypeSourceKey: String?
+        /// A static value for the subject type, such as user or workload. This parameter is optional and is mutually exclusive with SubjectTypeSourceKey. Specify either SubjectTypeValue or SubjectTypeSourceKey, but not both.
+        public let subjectTypeValue: String?
+
+        @inlinable
+        public init(keyDefinitionList: [ContextProviderKeyDefinition]? = nil, subjectSourceKey: String, subjectTypeSourceKey: String? = nil, subjectTypeValue: String? = nil) {
+            self.keyDefinitionList = keyDefinitionList
+            self.subjectSourceKey = subjectSourceKey
+            self.subjectTypeSourceKey = subjectTypeSourceKey
+            self.subjectTypeValue = subjectTypeValue
+        }
+
+        public func validate(name: String) throws {
+            try self.keyDefinitionList?.forEach {
+                try $0.validate(name: "\(name).keyDefinitionList[]")
+            }
+            try self.validate(self.keyDefinitionList, name: "keyDefinitionList", parent: name, max: 10)
+            try self.validate(self.subjectSourceKey, name: "subjectSourceKey", parent: name, max: 128)
+            try self.validate(self.subjectSourceKey, name: "subjectSourceKey", parent: name, min: 1)
+            try self.validate(self.subjectTypeSourceKey, name: "subjectTypeSourceKey", parent: name, max: 128)
+            try self.validate(self.subjectTypeSourceKey, name: "subjectTypeSourceKey", parent: name, min: 1)
+            try self.validate(self.subjectTypeValue, name: "subjectTypeValue", parent: name, max: 128)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case keyDefinitionList = "KeyDefinitionList"
+            case subjectSourceKey = "SubjectSourceKey"
+            case subjectTypeSourceKey = "SubjectTypeSourceKey"
+            case subjectTypeValue = "SubjectTypeValue"
+        }
+    }
+
+    public struct ContextProviderKeyDefinition: AWSEncodableShape & AWSDecodableShape {
+        /// The key in the external identity provider's assertion or token to read the value from. The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: _ . : / = + - @ #. It can't start or end with a space or contain two spaces in a row.
+        public let sourceKey: String
+        /// The trusted context key to map the source value into. The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: _ . : / = + - @ #. It can't start or end with a space or contain two spaces in a row.
+        public let targetKey: String?
+
+        @inlinable
+        public init(sourceKey: String, targetKey: String? = nil) {
+            self.sourceKey = sourceKey
+            self.targetKey = targetKey
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sourceKey, name: "sourceKey", parent: name, max: 128)
+            try self.validate(self.sourceKey, name: "sourceKey", parent: name, min: 1)
+            try self.validate(self.targetKey, name: "targetKey", parent: name, max: 128)
+            try self.validate(self.targetKey, name: "targetKey", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sourceKey = "SourceKey"
+            case targetKey = "TargetKey"
+        }
+    }
+
     public struct CreateAccessKeyRequest: AWSEncodableShape {
         /// The name of the IAM user that the new key will belong to. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
         public let userName: String?
@@ -1004,6 +1142,8 @@ extension IAM {
     }
 
     public struct CreateLoginProfileRequest: AWSEncodableShape {
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses this login profile, which is the IAM user's user name and password. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies. This setting applies only to sessions created through OAuth-based flows (signin:CreateOAuth2Token). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions.  This setting is not supported for the root user.
+        public let maxSigninSessionDuration: Int?
         /// The new password for the user. This parameter must be omitted when you make the request with an AssumeRoot session. It is required in all other cases. The regex pattern  that is used to validate this parameter is a string of characters. That string can include almost any printable  ASCII character from the space (\u0020) through the end of the ASCII character range (\u00FF).  You can also include the tab (\u0009), line feed (\u000A), and carriage return (\u000D)  characters. Any of these characters are valid in a password. However, many tools, such  as the Amazon Web Services Management Console, might restrict the ability to type certain characters because they have  special meaning within that tool.
         public let password: String?
         /// Specifies whether the user is required to set a new password on next sign-in.
@@ -1012,13 +1152,16 @@ extension IAM {
         public let userName: String?
 
         @inlinable
-        public init(password: String? = nil, passwordResetRequired: Bool? = nil, userName: String? = nil) {
+        public init(maxSigninSessionDuration: Int? = nil, password: String? = nil, passwordResetRequired: Bool? = nil, userName: String? = nil) {
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.password = password
             self.passwordResetRequired = passwordResetRequired
             self.userName = userName
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, max: 7776000)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, min: 3600)
             try self.validate(self.password, name: "password", parent: name, max: 128)
             try self.validate(self.password, name: "password", parent: name, min: 1)
             try self.validate(self.password, name: "password", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
@@ -1028,6 +1171,7 @@ extension IAM {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case password = "Password"
             case passwordResetRequired = "PasswordResetRequired"
             case userName = "UserName"
@@ -1052,6 +1196,10 @@ extension IAM {
         /// Provides a list of client IDs, also known as audiences. When a mobile or web app registers with an OpenID Connect provider, they establish a value that identifies the application. This is the value that's sent as the client_id parameter on OAuth requests. You can register multiple client IDs with the same provider. For example, you might have multiple applications that use the same OIDC provider. You cannot register more than 100 client IDs with a single IAM OIDC provider. There is no defined format for a client ID. The CreateOpenIDConnectProviderRequest operation accepts client IDs up to 255 characters long.
         @OptionalCustomCoding<StandardArrayCoder<String>>
         public var clientIDList: [String]?
+        /// The trusted identity propagation context provider configuration to associate with the OpenID Connect (OIDC) provider. The context provider defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see ContextProvider.
+        public let contextProvider: ContextProvider?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OpenID Connect (OIDC) provider. If you specify this parameter, you must also specify ContextProvider. For the format, see InstanceMetadata in the IAM Identity Center API Reference.
+        public let identityCenterInstanceArn: String?
         /// A list of tags that you want to attach to the new IAM OpenID Connect (OIDC) provider. Each tag consists of a key name and an associated value. For more information about tagging, see Tagging IAM resources in the IAM User Guide.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request  fails and the resource is not created.
         @OptionalCustomCoding<StandardArrayCoder<Tag>>
         public var tags: [Tag]?
@@ -1062,8 +1210,10 @@ extension IAM {
         public let url: String
 
         @inlinable
-        public init(clientIDList: [String]? = nil, tags: [Tag]? = nil, thumbprintList: [String]? = nil, url: String) {
+        public init(clientIDList: [String]? = nil, contextProvider: ContextProvider? = nil, identityCenterInstanceArn: String? = nil, tags: [Tag]? = nil, thumbprintList: [String]? = nil, url: String) {
             self.clientIDList = clientIDList
+            self.contextProvider = contextProvider
+            self.identityCenterInstanceArn = identityCenterInstanceArn
             self.tags = tags
             self.thumbprintList = thumbprintList
             self.url = url
@@ -1074,6 +1224,9 @@ extension IAM {
                 try validate($0, name: "clientIDList[]", parent: name, max: 255)
                 try validate($0, name: "clientIDList[]", parent: name, min: 1)
             }
+            try self.contextProvider?.validate(name: "\(name).contextProvider")
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, max: 1224)
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, min: 1)
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -1088,6 +1241,8 @@ extension IAM {
 
         private enum CodingKeys: String, CodingKey {
             case clientIDList = "ClientIDList"
+            case contextProvider = "ContextProvider"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
             case tags = "Tags"
             case thumbprintList = "ThumbprintList"
             case url = "Url"
@@ -1226,6 +1381,8 @@ extension IAM {
         public let description: String?
         /// The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours. Anyone who assumes the role from the CLI or API can use the DurationSeconds API parameter or the duration-seconds CLI parameter to request a longer session. The MaxSessionDuration setting determines the maximum duration that can be requested using the DurationSeconds parameter. If users don't specify a value for the DurationSeconds parameter, their security credentials are valid for one hour by default. This applies when you use the AssumeRole* API operations or the assume-role* CLI operations but does not apply when you use those operations to create a console URL. For more information, see Using IAM roles in the IAM User Guide.
         public let maxSessionDuration: Int?
+        /// The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (signin:CreateOAuth2Token), such as the AWS CLI (aws login), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting is independent of MaxSessionDuration. If this parameter is not set, the default session duration equals the role's MaxSessionDuration.
+        public let maxSigninSessionDuration: Int?
         ///  The path to the role. For more information about paths, see IAM Identifiers in the IAM User Guide. This parameter is optional. If it is not included, it defaults to a slash (/). This parameter allows (through its regex pattern) a string of characters consisting  of either a forward slash (/) by itself or a string that must begin and end with forward slashes. In addition, it can contain any ASCII character from the ! (\u0021) through the DEL character (\u007F), including  most punctuation characters, digits, and upper and lowercased letters.
         public let path: String?
         /// The ARN of the managed policy that is used to set the permissions boundary for the role. A permissions boundary policy defines the maximum permissions that identity-based policies can grant to an entity, but does not grant permissions. Permissions boundaries do not define the maximum permissions that a resource-based policy can grant to an entity. To learn more, see Permissions boundaries for IAM entities in the IAM User Guide. For more information about policy types, see Policy types in the IAM User Guide.
@@ -1237,10 +1394,11 @@ extension IAM {
         public var tags: [Tag]?
 
         @inlinable
-        public init(assumeRolePolicyDocument: String, description: String? = nil, maxSessionDuration: Int? = nil, path: String? = nil, permissionsBoundary: String? = nil, roleName: String, tags: [Tag]? = nil) {
+        public init(assumeRolePolicyDocument: String, description: String? = nil, maxSessionDuration: Int? = nil, maxSigninSessionDuration: Int? = nil, path: String? = nil, permissionsBoundary: String? = nil, roleName: String, tags: [Tag]? = nil) {
             self.assumeRolePolicyDocument = assumeRolePolicyDocument
             self.description = description
             self.maxSessionDuration = maxSessionDuration
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.path = path
             self.permissionsBoundary = permissionsBoundary
             self.roleName = roleName
@@ -1255,6 +1413,8 @@ extension IAM {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$")
             try self.validate(self.maxSessionDuration, name: "maxSessionDuration", parent: name, max: 43200)
             try self.validate(self.maxSessionDuration, name: "maxSessionDuration", parent: name, min: 3600)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, max: 7776000)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, min: 3600)
             try self.validate(self.path, name: "path", parent: name, max: 512)
             try self.validate(self.path, name: "path", parent: name, min: 1)
             try self.validate(self.path, name: "path", parent: name, pattern: "^(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)$")
@@ -1273,6 +1433,7 @@ extension IAM {
             case assumeRolePolicyDocument = "AssumeRolePolicyDocument"
             case description = "Description"
             case maxSessionDuration = "MaxSessionDuration"
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case path = "Path"
             case permissionsBoundary = "PermissionsBoundary"
             case roleName = "RoleName"
@@ -1299,6 +1460,10 @@ extension IAM {
         public let addPrivateKey: String?
         /// Specifies the encryption setting for the SAML provider.
         public let assertionEncryptionMode: AssertionEncryptionModeType?
+        /// The trusted identity propagation context provider configuration to associate with the SAML provider. The context provider defines how the subject is derived and how keys from the provider's SAML assertion are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see ContextProvider.
+        public let contextProvider: ContextProvider?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. If you specify this parameter, you must also specify ContextProvider. For the format, see InstanceMetadata in the IAM Identity Center API Reference.
+        public let identityCenterInstanceArn: String?
         /// The name of the provider to create. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
         public let name: String
         /// An XML document generated by an identity provider (IdP) that supports SAML 2.0. The document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that are received from the IdP. You must generate the metadata document using the identity management software that is used as your organization's IdP. For more information, see About SAML 2.0-based federation in the IAM User Guide
@@ -1308,9 +1473,11 @@ extension IAM {
         public var tags: [Tag]?
 
         @inlinable
-        public init(addPrivateKey: String? = nil, assertionEncryptionMode: AssertionEncryptionModeType? = nil, name: String, samlMetadataDocument: String, tags: [Tag]? = nil) {
+        public init(addPrivateKey: String? = nil, assertionEncryptionMode: AssertionEncryptionModeType? = nil, contextProvider: ContextProvider? = nil, identityCenterInstanceArn: String? = nil, name: String, samlMetadataDocument: String, tags: [Tag]? = nil) {
             self.addPrivateKey = addPrivateKey
             self.assertionEncryptionMode = assertionEncryptionMode
+            self.contextProvider = contextProvider
+            self.identityCenterInstanceArn = identityCenterInstanceArn
             self.name = name
             self.samlMetadataDocument = samlMetadataDocument
             self.tags = tags
@@ -1320,6 +1487,9 @@ extension IAM {
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, max: 16384)
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, min: 1)
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
+            try self.contextProvider?.validate(name: "\(name).contextProvider")
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, max: 1224)
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, max: 128)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[\\w._-]+$")
@@ -1334,6 +1504,8 @@ extension IAM {
         private enum CodingKeys: String, CodingKey {
             case addPrivateKey = "AddPrivateKey"
             case assertionEncryptionMode = "AssertionEncryptionMode"
+            case contextProvider = "ContextProvider"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
             case name = "Name"
             case samlMetadataDocument = "SAMLMetadataDocument"
             case tags = "Tags"
@@ -1552,6 +1724,267 @@ extension IAM {
 
         private enum CodingKeys: String, CodingKey {
             case virtualMFADevice = "VirtualMFADevice"
+        }
+    }
+
+    public struct CreateWorkloadIdentityProviderOutboundSignerRequest: AWSEncodableShape {
+        /// The certificate authority to attach. Specify the X509 member.
+        public let outboundSigner: WorkloadIdentityOutboundSignerConfiguration
+        /// The number of hours before the new signer starts signing. During that time IAM publishes the signer's trust material, so verifiers can obtain it before the signer starts signing. Default: 1.
+        public let signingDelayInHours: Int?
+        /// The Amazon Resource Name (ARN) of the workload identity provider.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(outboundSigner: WorkloadIdentityOutboundSignerConfiguration, signingDelayInHours: Int? = nil, workloadIdentityProviderArn: String) {
+            self.outboundSigner = outboundSigner
+            self.signingDelayInHours = signingDelayInHours
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.outboundSigner.validate(name: "\(name).outboundSigner")
+            try self.validate(self.signingDelayInHours, name: "signingDelayInHours", parent: name, max: 48)
+            try self.validate(self.signingDelayInHours, name: "signingDelayInHours", parent: name, min: 1)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outboundSigner = "OutboundSigner"
+            case signingDelayInHours = "SigningDelayInHours"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct CreateWorkloadIdentityProviderOutboundSignerResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct CreateWorkloadIdentityProviderRequest: AWSEncodableShape {
+        /// A description of the provider. If you omit it, the provider carries no description and responses omit the Description element.
+        public let description: String?
+        /// The friendly name of the provider to create. The name must be unique within the collection the provider is created in, and it becomes the resource name segment of the provider's ARN.
+        public let providerName: String
+        /// The scope the provider is created at, which is fixed at creation. ACCOUNT creates the provider in your account and ORGANIZATION creates it in your organization. If you do not include this parameter, it defaults to ACCOUNT.
+        public let resourceScope: WorkloadIdentityProviderScopeType?
+        /// The naming scheme of the identifiers minted under the provider.    SPIFFE – Renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's WorkloadIdentityDomain.    NONE – Renders the path alone, with neither the spiffe:// prefix nor the domain.
+        public let scheme: WorkloadIdentityProviderSchemeType
+        /// A list of tags that you want to attach to the new provider. Each tag consists of a key name and an associated value. Both members of a tag are required. Tag keys are case sensitive, and two tag keys that differ only in case are rejected with InvalidInputException. For more information about tagging, see Tagging IAM resources in the IAM User Guide.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request  fails and the resource is not created.
+        @OptionalCustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]?
+        /// The domain that roots the identifiers minted under the provider. Use lowercase characters only. This parameter is required when Scheme is SPIFFE, because the domain is the naming root rendered into every identifier. Do not include it when Scheme is NONE.
+        public let workloadIdentityDomain: String?
+
+        @inlinable
+        public init(description: String? = nil, providerName: String, resourceScope: WorkloadIdentityProviderScopeType? = nil, scheme: WorkloadIdentityProviderSchemeType, tags: [Tag]? = nil, workloadIdentityDomain: String? = nil) {
+            self.description = description
+            self.providerName = providerName
+            self.resourceScope = resourceScope
+            self.scheme = scheme
+            self.tags = tags
+            self.workloadIdentityDomain = workloadIdentityDomain
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 255)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$")
+            try self.validate(self.providerName, name: "providerName", parent: name, max: 128)
+            try self.validate(self.providerName, name: "providerName", parent: name, min: 1)
+            try self.validate(self.providerName, name: "providerName", parent: name, pattern: "^[A-Za-z0-9_.-]+$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.workloadIdentityDomain, name: "workloadIdentityDomain", parent: name, max: 64)
+            try self.validate(self.workloadIdentityDomain, name: "workloadIdentityDomain", parent: name, min: 1)
+            try self.validate(self.workloadIdentityDomain, name: "workloadIdentityDomain", parent: name, pattern: "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case providerName = "ProviderName"
+            case resourceScope = "ResourceScope"
+            case scheme = "Scheme"
+            case tags = "Tags"
+            case workloadIdentityDomain = "WorkloadIdentityDomain"
+        }
+    }
+
+    public struct CreateWorkloadIdentityProviderResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) specifying the provider, for example arn:aws:iam::111122223333:workload-identity-provider/PaymentsProd. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.
+        public let arn: String
+        /// The date and time, in ISO 8601 date-time format, when the provider was created.
+        public let createDate: Date
+        /// The description of the provider. Present only when the provider carries one.
+        public let description: String?
+        /// The provider's outbound signing material. On a create this carries the JWT signers only, one for each supported signing algorithm, plus the publishing endpoints. The X509 list is empty, because you attach a certificate authority after the provider exists. Present only when the provider holds signing material.
+        public let outboundSigners: WorkloadIdentityOutboundSigners?
+        /// The unique identifier of the provider, which does not change for the life of the provider. IAM prefixes it with AWPA for an account-scoped provider and AWPO for an organization-scoped provider.
+        public let providerId: String
+        /// The friendly name of the provider, as supplied on the request.
+        public let providerName: String
+        /// The resolved scope of the provider, so ACCOUNT is reported when the request omitted it.
+        public let resourceScope: WorkloadIdentityProviderScopeType
+        /// The naming scheme of the provider. SPIFFE roots every identifier at the provider's domain, and NONE renders the path alone.
+        public let scheme: WorkloadIdentityProviderSchemeType
+        /// The tags attached to the provider. Present only when the provider carries tags. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+        @OptionalCustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]?
+        /// The domain that roots the identifiers minted under the provider. Present only when a domain is claimed.
+        public let workloadIdentityDomain: String?
+
+        @inlinable
+        public init(arn: String, createDate: Date, description: String? = nil, outboundSigners: WorkloadIdentityOutboundSigners? = nil, providerId: String, providerName: String, resourceScope: WorkloadIdentityProviderScopeType, scheme: WorkloadIdentityProviderSchemeType, tags: [Tag]? = nil, workloadIdentityDomain: String? = nil) {
+            self.arn = arn
+            self.createDate = createDate
+            self.description = description
+            self.outboundSigners = outboundSigners
+            self.providerId = providerId
+            self.providerName = providerName
+            self.resourceScope = resourceScope
+            self.scheme = scheme
+            self.tags = tags
+            self.workloadIdentityDomain = workloadIdentityDomain
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createDate = "CreateDate"
+            case description = "Description"
+            case outboundSigners = "OutboundSigners"
+            case providerId = "ProviderId"
+            case providerName = "ProviderName"
+            case resourceScope = "ResourceScope"
+            case scheme = "Scheme"
+            case tags = "Tags"
+            case workloadIdentityDomain = "WorkloadIdentityDomain"
+        }
+    }
+
+    public struct CreateWorkloadIdentityTemplateRequest: AWSEncodableShape {
+        /// The attestation policy that decides which workloads can be attested through the template. A policy supplied here is equivalent to one supplied later by PutWorkloadIdentityTemplateAttestationPolicy. Forbidden in template definition mode, where the service renders the policy from the definition.
+        public let attestationPolicy: String?
+        /// A description of the template. If you omit it, the template carries no description and responses omit the Description element. Forbidden in template definition mode.
+        public let description: String?
+        /// The name of the template. It is the leaf of the template's own resource ARN and it does not appear in any rendered identifier. Required in direct authoring mode, and forbidden in template definition mode.
+        public let name: String?
+        /// The pattern that workload identifiers are rendered from. For the pattern grammar, and for the checks the regular expression cannot express, see WorkloadIdentityTemplatePathPatternType. Required in direct authoring mode, and forbidden in template definition mode, where the service renders it from the definition.
+        public let pathPattern: String?
+        /// The namespace between the provider's naming root and the rendered pattern. Segments only, with no leading slash, no trailing slash and no empty segment. Forbidden in template definition mode.
+        public let pathPrefix: String?
+        /// The scope the template is created at. An ORGANIZATION-scoped template belongs to your organization. If you do not include this parameter, it defaults to ACCOUNT. An ORGANIZATION-scoped template must reference an organization-scoped provider. An ACCOUNT-scoped template can reference an account-scoped provider in your account or an organization-scoped provider in your organization. Forbidden in template definition mode.
+        public let resourceScope: WorkloadIdentityResourceScopeType?
+        /// A list of tags that you want to attach to the new template. Each tag consists of a key name and an associated value. Tag keys are case sensitive, and two tag keys that differ only in case are rejected with InvalidInputException. For more information about tagging, see Tagging IAM resources in the IAM User Guide.  Tags is accepted in both modes. A template definition never carries tags of its own.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request  fails and the resource is not created.
+        @OptionalCustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]?
+        /// The service-owned definition to render the template from, carrying only the values that definition leaves open. For the values a definition leaves open and the name of each, see WorkloadIdentityTemplateDefinitionType. Supplying this parameter selects template definition mode. It is forbidden in direct authoring mode.
+        public let templateDefinition: WorkloadIdentityTemplateDefinitionType?
+        /// The Amazon Resource Name (ARN) of the workload identity provider to create the template under. Required in direct authoring mode, and forbidden in template definition mode, where the service renders it from the definition.
+        public let workloadIdentityProviderArn: String?
+
+        @inlinable
+        public init(attestationPolicy: String? = nil, description: String? = nil, name: String? = nil, pathPattern: String? = nil, pathPrefix: String? = nil, resourceScope: WorkloadIdentityResourceScopeType? = nil, tags: [Tag]? = nil, templateDefinition: WorkloadIdentityTemplateDefinitionType? = nil, workloadIdentityProviderArn: String? = nil) {
+            self.attestationPolicy = attestationPolicy
+            self.description = description
+            self.name = name
+            self.pathPattern = pathPattern
+            self.pathPrefix = pathPrefix
+            self.resourceScope = resourceScope
+            self.tags = tags
+            self.templateDefinition = templateDefinition
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attestationPolicy, name: "attestationPolicy", parent: name, max: 131072)
+            try self.validate(self.attestationPolicy, name: "attestationPolicy", parent: name, min: 1)
+            try self.validate(self.attestationPolicy, name: "attestationPolicy", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
+            try self.validate(self.description, name: "description", parent: name, max: 1000)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z0-9_-]+$")
+            try self.validate(self.pathPattern, name: "pathPattern", parent: name, max: 16384)
+            try self.validate(self.pathPattern, name: "pathPattern", parent: name, min: 3)
+            try self.validate(self.pathPattern, name: "pathPattern", parent: name, pattern: "^(?=.*\\{)(?:\\{[A-Za-z0-9:/._-]+\\}|(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+)(?:/(?:\\{[A-Za-z0-9:/._-]+\\}|(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+))*$")
+            try self.validate(self.pathPrefix, name: "pathPrefix", parent: name, max: 64)
+            try self.validate(self.pathPrefix, name: "pathPrefix", parent: name, min: 1)
+            try self.validate(self.pathPrefix, name: "pathPrefix", parent: name, pattern: "^(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+)*$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.templateDefinition?.validate(name: "\(name).templateDefinition")
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attestationPolicy = "AttestationPolicy"
+            case description = "Description"
+            case name = "Name"
+            case pathPattern = "PathPattern"
+            case pathPrefix = "PathPrefix"
+            case resourceScope = "ResourceScope"
+            case tags = "Tags"
+            case templateDefinition = "TemplateDefinition"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct CreateWorkloadIdentityTemplateResponse: AWSDecodableShape {
+        /// The template's own Amazon Resource Name (ARN). Name is its leaf. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference. For an ORGANIZATION-scoped template, the account segment of the ARN is the organization ID, for example arn:aws:iam::o-abc123def4:workload-identity-template/PaymentsFleet.
+        public let arn: String
+        /// The attestation policy set by this call. Echoed when a policy was set by this call, and omitted otherwise.
+        public let attestationPolicy: String?
+        /// The date and time, in ISO 8601 date-time format, when the template was created.
+        public let createDate: Date
+        /// The description of the template. Omitted when none was supplied.
+        public let description: String?
+        /// The name of the template. In template definition mode, the service renders it from the definition.
+        public let name: String
+        /// The pattern that workload identifiers are rendered from.
+        public let pathPattern: String
+        /// The namespace the pattern sits under. Omitted when none was supplied.
+        public let pathPrefix: String?
+        /// The resolved scope, so you learn which scope applied even when you omitted the parameter.
+        public let resourceScope: WorkloadIdentityResourceScopeType
+        /// The tags attached to the template. Omitted when no tags were supplied. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+        @OptionalCustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]?
+        /// The template's immutable identifier, which is distinct from its ARN. IAM prefixes it with AWTA for an account-scoped template and AWTO for an organization-scoped template. A template that is deleted and recreated under the same name keeps the ARN but gets a new identifier.
+        public let templateId: String
+        /// The Amazon Resource Name (ARN) of the provider the template was created under. In template definition mode, the service renders it from the definition.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(arn: String, attestationPolicy: String? = nil, createDate: Date, description: String? = nil, name: String, pathPattern: String, pathPrefix: String? = nil, resourceScope: WorkloadIdentityResourceScopeType, tags: [Tag]? = nil, templateId: String, workloadIdentityProviderArn: String) {
+            self.arn = arn
+            self.attestationPolicy = attestationPolicy
+            self.createDate = createDate
+            self.description = description
+            self.name = name
+            self.pathPattern = pathPattern
+            self.pathPrefix = pathPrefix
+            self.resourceScope = resourceScope
+            self.tags = tags
+            self.templateId = templateId
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case attestationPolicy = "AttestationPolicy"
+            case createDate = "CreateDate"
+            case description = "Description"
+            case name = "Name"
+            case pathPattern = "PathPattern"
+            case pathPrefix = "PathPrefix"
+            case resourceScope = "ResourceScope"
+            case tags = "Tags"
+            case templateId = "TemplateId"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
         }
     }
 
@@ -2049,7 +2482,7 @@ extension IAM {
     }
 
     public struct DeleteServiceLinkedRoleResponse: AWSDecodableShape {
-        /// The deletion task identifier that you can use to check the status of the deletion. This identifier is returned in the format task/aws-service-role///.
+        /// The deletion task identifier that you can use to check the status of the deletion. This identifier is returned in the format task/aws-service-role/&lt;service-principal-name&gt;/&lt;role-name&gt;/&lt;task-uuid&gt;.
         public let deletionTaskId: String
 
         @inlinable
@@ -2203,6 +2636,168 @@ extension IAM {
         }
     }
 
+    public struct DeleteWorkloadIdentityProviderOutboundSignerRequest: AWSEncodableShape {
+        /// The certificate authority of the signer to delete. Specify the X509 member. AccountId must match the account recorded for the signer.
+        public let outboundSigner: WorkloadIdentityOutboundSignerConfiguration
+        /// The Amazon Resource Name (ARN) of the workload identity provider.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(outboundSigner: WorkloadIdentityOutboundSignerConfiguration, workloadIdentityProviderArn: String) {
+            self.outboundSigner = outboundSigner
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.outboundSigner.validate(name: "\(name).outboundSigner")
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outboundSigner = "OutboundSigner"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct DeleteWorkloadIdentityProviderOutboundSignerResponse: AWSDecodableShape {
+        /// The certificate authority whose signer was removed, exactly as specified in the request.
+        public let outboundSigner: WorkloadIdentityOutboundSignerConfiguration
+        /// The status of the deletion. The value is SUCCEEDED.
+        public let status: WorkloadIdentityOutboundSignerDeletionStatusType
+        /// The provider's Amazon Resource Name (ARN), exactly as specified in the request.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(outboundSigner: WorkloadIdentityOutboundSignerConfiguration, status: WorkloadIdentityOutboundSignerDeletionStatusType, workloadIdentityProviderArn: String) {
+            self.outboundSigner = outboundSigner
+            self.status = status
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outboundSigner = "OutboundSigner"
+            case status = "Status"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct DeleteWorkloadIdentityProviderRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the provider to delete.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(workloadIdentityProviderArn: String) {
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct DeleteWorkloadIdentityProviderResourcePolicyRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the provider whose resource policy you want to remove.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(workloadIdentityProviderArn: String) {
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct DeleteWorkloadIdentityProviderResourcePolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteWorkloadIdentityProviderResponse: AWSDecodableShape {
+        /// The identifier of the deletion. Pass it to GetWorkloadIdentityProviderDeletionStatus to read the deletion's status.
+        public let deletionTaskId: String?
+
+        @inlinable
+        public init(deletionTaskId: String? = nil) {
+            self.deletionTaskId = deletionTaskId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deletionTaskId = "DeletionTaskId"
+        }
+    }
+
+    public struct DeleteWorkloadIdentityTemplateAttestationPolicyRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the template whose policy is removed.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(workloadIdentityTemplateArn: String) {
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
+    public struct DeleteWorkloadIdentityTemplateAttestationPolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteWorkloadIdentityTemplateRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the template to delete.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(workloadIdentityTemplateArn: String) {
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
+    public struct DeleteWorkloadIdentityTemplateResponse: AWSDecodableShape {
+        /// The status of the deletion.
+        public let status: WorkloadIdentityTemplateDeletionStatusType
+        /// The Amazon Resource Name (ARN) of the deleted template.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(status: WorkloadIdentityTemplateDeletionStatusType, workloadIdentityTemplateArn: String) {
+            self.status = status
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
     public struct DeletionTaskFailureReasonType: AWSDecodableShape {
         /// A short description of the reason that the service-linked role deletion failed.
         public let reason: String?
@@ -2300,6 +2895,29 @@ extension IAM {
         }
     }
 
+    public struct DisableOrganizationLevelResourcesRequest: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct DisableOrganizationLevelResourcesResponse: AWSDecodableShape {
+        /// The features that are enabled for your organization after this call. This is the organization's complete set of enabled features, so the feature that you disabled is no longer in the list.
+        @OptionalCustomCoding<StandardArrayCoder<FeatureType>>
+        public var enabledFeatures: [FeatureType]?
+        /// The unique identifier (ID) of the organization that the calling account belongs to.
+        public let organizationId: String?
+
+        @inlinable
+        public init(enabledFeatures: [FeatureType]? = nil, organizationId: String? = nil) {
+            self.enabledFeatures = enabledFeatures
+            self.organizationId = organizationId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabledFeatures = "EnabledFeatures"
+            case organizationId = "OrganizationId"
+        }
+    }
+
     public struct DisableOrganizationsRootCredentialsManagementRequest: AWSEncodableShape {
         public init() {}
     }
@@ -2346,6 +2964,33 @@ extension IAM {
         }
     }
 
+    public struct DisableWorkloadIdentityProviderOutboundSignerRequest: AWSEncodableShape {
+        /// The credential format to disable. The value must be X509. IAM rejects JWT, because IAM manages the outbound signers for JWT credentials, and you cannot disable, enable or delete them.
+        public let signerType: WorkloadIdentityOutboundSignerTypeType
+        /// The Amazon Resource Name (ARN) of the workload identity provider.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(signerType: WorkloadIdentityOutboundSignerTypeType, workloadIdentityProviderArn: String) {
+            self.signerType = signerType
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case signerType = "SignerType"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct DisableWorkloadIdentityProviderOutboundSignerResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct EnableMFADeviceRequest: AWSEncodableShape {
         /// An authentication code emitted by the device.  The format for this parameter is a string of six digits.  Submit your request immediately after generating the authentication codes. If you generate the codes and then wait too long to submit the request, the MFA device successfully associates with the user but the MFA device becomes out of sync. This happens because time-based one-time passwords (TOTP) expire after a short period of time. If this happens, you can resync the device.
         public let authenticationCode1: String
@@ -2384,6 +3029,29 @@ extension IAM {
             case authenticationCode2 = "AuthenticationCode2"
             case serialNumber = "SerialNumber"
             case userName = "UserName"
+        }
+    }
+
+    public struct EnableOrganizationLevelResourcesRequest: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct EnableOrganizationLevelResourcesResponse: AWSDecodableShape {
+        /// The features that are enabled for your organization after this call. This is the organization's complete set of enabled features, not only the feature that you enabled.
+        @OptionalCustomCoding<StandardArrayCoder<FeatureType>>
+        public var enabledFeatures: [FeatureType]?
+        /// The unique identifier (ID) of the organization that the calling account belongs to.
+        public let organizationId: String?
+
+        @inlinable
+        public init(enabledFeatures: [FeatureType]? = nil, organizationId: String? = nil) {
+            self.enabledFeatures = enabledFeatures
+            self.organizationId = organizationId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabledFeatures = "EnabledFeatures"
+            case organizationId = "OrganizationId"
         }
     }
 
@@ -2445,6 +3113,39 @@ extension IAM {
         private enum CodingKeys: String, CodingKey {
             case issuerIdentifier = "IssuerIdentifier"
         }
+    }
+
+    public struct EnableWorkloadIdentityProviderOutboundSignerRequest: AWSEncodableShape {
+        /// The credential format to resume. The value must be X509. IAM rejects JWT, because IAM manages the outbound signers for JWT credentials, and you cannot disable, enable or delete them.
+        public let signerType: WorkloadIdentityOutboundSignerTypeType
+        /// The number of hours before each resumed signer starts signing. Default: 1.
+        public let signingDelayInHours: Int?
+        /// The Amazon Resource Name (ARN) of the workload identity provider.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(signerType: WorkloadIdentityOutboundSignerTypeType, signingDelayInHours: Int? = nil, workloadIdentityProviderArn: String) {
+            self.signerType = signerType
+            self.signingDelayInHours = signingDelayInHours
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.signingDelayInHours, name: "signingDelayInHours", parent: name, max: 48)
+            try self.validate(self.signingDelayInHours, name: "signingDelayInHours", parent: name, min: 1)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case signerType = "SignerType"
+            case signingDelayInHours = "SigningDelayInHours"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct EnableWorkloadIdentityProviderOutboundSignerResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct EntityDetails: AWSDecodableShape {
@@ -3247,8 +3948,14 @@ extension IAM {
         /// A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see CreateOpenIDConnectProvider.
         @OptionalCustomCoding<StandardArrayCoder<String>>
         public var clientIDList: [String]?
+        /// The trusted identity propagation context provider configuration associated with the IAM OIDC provider resource object. For more information, see ContextProvider. This element is returned only when a trusted identity propagation context provider is configured for the OIDC provider.
+        public let contextProvider: ContextProvider?
         /// The date and time when the IAM OIDC provider resource object was created in the Amazon Web Services account.
         public let createDate: Date?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance associated with the IAM OIDC provider resource object. For the format, see InstanceMetadata in the IAM Identity Center API Reference. This element is returned only when an IAM Identity Center instance is associated with the OIDC provider.
+        public let identityCenterInstanceArn: String?
+        /// The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance. For the format, see InstanceMetadata in the IAM Identity Center API Reference. This element is returned only when an IAM Identity Center instance is associated with the OIDC provider.
+        public let identityStoreArn: String?
         /// A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
         @OptionalCustomCoding<StandardArrayCoder<Tag>>
         public var tags: [Tag]?
@@ -3259,9 +3966,12 @@ extension IAM {
         public let url: String?
 
         @inlinable
-        public init(clientIDList: [String]? = nil, createDate: Date? = nil, tags: [Tag]? = nil, thumbprintList: [String]? = nil, url: String? = nil) {
+        public init(clientIDList: [String]? = nil, contextProvider: ContextProvider? = nil, createDate: Date? = nil, identityCenterInstanceArn: String? = nil, identityStoreArn: String? = nil, tags: [Tag]? = nil, thumbprintList: [String]? = nil, url: String? = nil) {
             self.clientIDList = clientIDList
+            self.contextProvider = contextProvider
             self.createDate = createDate
+            self.identityCenterInstanceArn = identityCenterInstanceArn
+            self.identityStoreArn = identityStoreArn
             self.tags = tags
             self.thumbprintList = thumbprintList
             self.url = url
@@ -3269,7 +3979,10 @@ extension IAM {
 
         private enum CodingKeys: String, CodingKey {
             case clientIDList = "ClientIDList"
+            case contextProvider = "ContextProvider"
             case createDate = "CreateDate"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
+            case identityStoreArn = "IdentityStoreArn"
             case tags = "Tags"
             case thumbprintList = "ThumbprintList"
             case url = "Url"
@@ -3589,11 +4302,20 @@ extension IAM {
     public struct GetSAMLProviderResponse: AWSDecodableShape {
         /// Specifies the encryption setting for the SAML provider.
         public let assertionEncryptionMode: AssertionEncryptionModeType?
+        /// The trusted identity propagation context provider configuration associated with the SAML provider. For more information, see ContextProvider. This element is returned only when a trusted identity propagation context provider is configured for the SAML provider.
+        public let contextProvider: ContextProvider?
         /// The date and time when the SAML provider was created.
         public let createDate: Date?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance associated with the SAML provider. For the format, see InstanceMetadata in the IAM Identity Center API Reference. This element is returned only when an IAM Identity Center instance is associated with the SAML provider.
+        public let identityCenterInstanceArn: String?
+        /// The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance. For the format, see InstanceMetadata in the IAM Identity Center API Reference. This element is returned only when an IAM Identity Center instance is associated with the SAML provider.
+        public let identityStoreArn: String?
         /// The private key metadata for the SAML provider.
         @OptionalCustomCoding<StandardArrayCoder<SAMLPrivateKey>>
         public var privateKeyList: [SAMLPrivateKey]?
+        /// The key hashes associated with the SAML provider, grouped by identity provider issuer. For more information, see SAMLKeyHashEntry.
+        @OptionalCustomCoding<StandardArrayCoder<SAMLKeyHashEntry>>
+        public var samlKeyHashes: [SAMLKeyHashEntry]?
         /// The XML metadata document that includes information about an identity provider.
         public let samlMetadataDocument: String?
         /// The unique identifier assigned to the SAML provider.
@@ -3605,10 +4327,14 @@ extension IAM {
         public let validUntil: Date?
 
         @inlinable
-        public init(assertionEncryptionMode: AssertionEncryptionModeType? = nil, createDate: Date? = nil, privateKeyList: [SAMLPrivateKey]? = nil, samlMetadataDocument: String? = nil, samlProviderUUID: String? = nil, tags: [Tag]? = nil, validUntil: Date? = nil) {
+        public init(assertionEncryptionMode: AssertionEncryptionModeType? = nil, contextProvider: ContextProvider? = nil, createDate: Date? = nil, identityCenterInstanceArn: String? = nil, identityStoreArn: String? = nil, privateKeyList: [SAMLPrivateKey]? = nil, samlKeyHashes: [SAMLKeyHashEntry]? = nil, samlMetadataDocument: String? = nil, samlProviderUUID: String? = nil, tags: [Tag]? = nil, validUntil: Date? = nil) {
             self.assertionEncryptionMode = assertionEncryptionMode
+            self.contextProvider = contextProvider
             self.createDate = createDate
+            self.identityCenterInstanceArn = identityCenterInstanceArn
+            self.identityStoreArn = identityStoreArn
             self.privateKeyList = privateKeyList
+            self.samlKeyHashes = samlKeyHashes
             self.samlMetadataDocument = samlMetadataDocument
             self.samlProviderUUID = samlProviderUUID
             self.tags = tags
@@ -3617,8 +4343,12 @@ extension IAM {
 
         private enum CodingKeys: String, CodingKey {
             case assertionEncryptionMode = "AssertionEncryptionMode"
+            case contextProvider = "ContextProvider"
             case createDate = "CreateDate"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
+            case identityStoreArn = "IdentityStoreArn"
             case privateKeyList = "PrivateKeyList"
+            case samlKeyHashes = "SAMLKeyHashes"
             case samlMetadataDocument = "SAMLMetadataDocument"
             case samlProviderUUID = "SAMLProviderUUID"
             case tags = "Tags"
@@ -3859,7 +4589,7 @@ extension IAM {
     }
 
     public struct GetServiceLinkedRoleDeletionStatusRequest: AWSEncodableShape {
-        /// The deletion task identifier. This identifier is returned by the DeleteServiceLinkedRole operation in the format task/aws-service-role///.
+        /// The deletion task identifier. This identifier is returned by the DeleteServiceLinkedRole operation in the format task/aws-service-role/&lt;service-principal-name&gt;/&lt;role-name&gt;/&lt;task-uuid&gt;.
         public let deletionTaskId: String
 
         @inlinable
@@ -3975,6 +4705,257 @@ extension IAM {
 
         private enum CodingKeys: String, CodingKey {
             case user = "User"
+        }
+    }
+
+    public struct GetWorkloadIdentityProviderDeletionStatusRequest: AWSEncodableShape {
+        /// The identifier of the deletion to read, which is the value returned by DeleteWorkloadIdentityProvider.
+        public let deletionTaskId: String
+
+        @inlinable
+        public init(deletionTaskId: String) {
+            self.deletionTaskId = deletionTaskId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.deletionTaskId, name: "deletionTaskId", parent: name, max: 1000)
+            try self.validate(self.deletionTaskId, name: "deletionTaskId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deletionTaskId = "DeletionTaskId"
+        }
+    }
+
+    public struct GetWorkloadIdentityProviderDeletionStatusResponse: AWSDecodableShape {
+        /// The state of the deletion. SUCCEEDED means the deletion completed.
+        public let status: DeletionTaskStatusType
+        /// The Amazon Resource Name (ARN) of the provider the deletion applied to.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(status: DeletionTaskStatusType, workloadIdentityProviderArn: String) {
+            self.status = status
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct GetWorkloadIdentityProviderRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the provider to read.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(workloadIdentityProviderArn: String) {
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct GetWorkloadIdentityProviderResourcePolicyRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the provider whose resource policy you want to read.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(workloadIdentityProviderArn: String) {
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct GetWorkloadIdentityProviderResourcePolicyResponse: AWSDecodableShape {
+        /// The provider's Amazon Resource Name (ARN). Note that this element is named Arn, not WorkloadIdentityProviderArn as on the request.
+        public let arn: String
+        /// The resource policy attached to the provider, returned exactly as stored.
+        public let policyDocument: String
+
+        @inlinable
+        public init(arn: String, policyDocument: String) {
+            self.arn = arn
+            self.policyDocument = policyDocument
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case policyDocument = "PolicyDocument"
+        }
+    }
+
+    public struct GetWorkloadIdentityProviderResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) specifying the provider. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.
+        public let arn: String
+        /// The date and time, in ISO 8601 date-time format, when the provider was created.
+        public let createDate: Date
+        /// The description of the provider. Present only when the provider carries one.
+        public let description: String?
+        /// The provider's outbound signing material. Present only when the provider holds signing material. This element reports at most ten signers per credential format and omits retired entries. To see every entry, including retired ones, call ListWorkloadIdentityProviderOutboundSigners.
+        public let outboundSigners: WorkloadIdentityOutboundSigners?
+        /// The unique identifier of the provider, which does not change for the life of the provider. IAM prefixes it with AWPA for an account-scoped provider and AWPO for an organization-scoped provider.
+        public let providerId: String
+        /// The friendly name of the provider.
+        public let providerName: String
+        /// The scope the provider was created at.
+        public let resourceScope: WorkloadIdentityProviderScopeType
+        /// The naming scheme of the provider. SPIFFE roots every identifier at the provider's domain, and NONE renders the path alone.
+        public let scheme: WorkloadIdentityProviderSchemeType
+        /// The tags attached to the provider. Present only when the provider carries tags. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+        @OptionalCustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]?
+        /// The domain that roots the identifiers minted under the provider. Present only when a domain is claimed.
+        public let workloadIdentityDomain: String?
+
+        @inlinable
+        public init(arn: String, createDate: Date, description: String? = nil, outboundSigners: WorkloadIdentityOutboundSigners? = nil, providerId: String, providerName: String, resourceScope: WorkloadIdentityProviderScopeType, scheme: WorkloadIdentityProviderSchemeType, tags: [Tag]? = nil, workloadIdentityDomain: String? = nil) {
+            self.arn = arn
+            self.createDate = createDate
+            self.description = description
+            self.outboundSigners = outboundSigners
+            self.providerId = providerId
+            self.providerName = providerName
+            self.resourceScope = resourceScope
+            self.scheme = scheme
+            self.tags = tags
+            self.workloadIdentityDomain = workloadIdentityDomain
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createDate = "CreateDate"
+            case description = "Description"
+            case outboundSigners = "OutboundSigners"
+            case providerId = "ProviderId"
+            case providerName = "ProviderName"
+            case resourceScope = "ResourceScope"
+            case scheme = "Scheme"
+            case tags = "Tags"
+            case workloadIdentityDomain = "WorkloadIdentityDomain"
+        }
+    }
+
+    public struct GetWorkloadIdentityTemplateAttestationPolicyRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the template whose policy is retrieved.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(workloadIdentityTemplateArn: String) {
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
+    public struct GetWorkloadIdentityTemplateAttestationPolicyResponse: AWSDecodableShape {
+        /// The template's attestation policy. A success always carries a policy.
+        public let attestationPolicy: String
+        /// The Amazon Resource Name (ARN) of the template, echoed from the request.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(attestationPolicy: String, workloadIdentityTemplateArn: String) {
+            self.attestationPolicy = attestationPolicy
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attestationPolicy = "AttestationPolicy"
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
+    public struct GetWorkloadIdentityTemplateRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the template to retrieve.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(workloadIdentityTemplateArn: String) {
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
+    public struct GetWorkloadIdentityTemplateResponse: AWSDecodableShape {
+        /// The template's own Amazon Resource Name (ARN). For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference. For an ORGANIZATION-scoped template, the account segment of the ARN is the organization ID, for example arn:aws:iam::o-abc123def4:workload-identity-template/PaymentsFleet.
+        public let arn: String
+        /// The date and time, in ISO 8601 date-time format, when the template was created.
+        public let createDate: Date
+        /// The description of the template. Omitted when the template carries none.
+        public let description: String?
+        /// The name of the template.
+        public let name: String
+        /// The pattern that workload identifiers are rendered from.
+        public let pathPattern: String
+        /// The namespace the pattern sits under. Omitted when the template carries none.
+        public let pathPrefix: String?
+        /// The scope the template is stored at.
+        public let resourceScope: WorkloadIdentityResourceScopeType
+        /// The tags attached to the template. Omitted when the template carries none. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+        @OptionalCustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]?
+        /// The template's immutable identifier, which is distinct from its ARN. IAM prefixes it with AWTA for an account-scoped template and AWTO for an organization-scoped template. A template that is deleted and recreated under the same name keeps the ARN but gets a new identifier.
+        public let templateId: String
+        /// The Amazon Resource Name (ARN) of the provider the template was created under.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(arn: String, createDate: Date, description: String? = nil, name: String, pathPattern: String, pathPrefix: String? = nil, resourceScope: WorkloadIdentityResourceScopeType, tags: [Tag]? = nil, templateId: String, workloadIdentityProviderArn: String) {
+            self.arn = arn
+            self.createDate = createDate
+            self.description = description
+            self.name = name
+            self.pathPattern = pathPattern
+            self.pathPrefix = pathPrefix
+            self.resourceScope = resourceScope
+            self.tags = tags
+            self.templateId = templateId
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createDate = "CreateDate"
+            case description = "Description"
+            case name = "Name"
+            case pathPattern = "PathPattern"
+            case pathPrefix = "PathPrefix"
+            case resourceScope = "ResourceScope"
+            case tags = "Tags"
+            case templateId = "TemplateId"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
         }
     }
 
@@ -6120,23 +7101,310 @@ extension IAM {
         }
     }
 
+    public struct ListWorkloadIdentityProviderOutboundSignersRequest: AWSEncodableShape {
+        /// Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start. Pass the value unmodified. A marker only works with the same provider ARN, spelled exactly as in the request that returned it.
+        public let marker: String?
+        /// Use this only when paginating results to indicate the  maximum number of items you want in the response. If additional items exist beyond the maximum  you specify, the IsTruncated response element is true. If you do not include this parameter, the number of items defaults to 100. Note that IAM might return fewer results, even when there are more results available. In that case, the IsTruncated response element returns true, and Marker  contains a value to include in the subsequent call that tells the service where to continue  from.
+        public let maxItems: Int?
+        /// The Amazon Resource Name (ARN) of the workload identity provider.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(marker: String? = nil, maxItems: Int? = nil, workloadIdentityProviderArn: String) {
+            self.marker = marker
+            self.maxItems = maxItems
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.marker, name: "marker", parent: name, max: 320)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+            try self.validate(self.marker, name: "marker", parent: name, pattern: "^[\\u0020-\\u00FF]+$")
+            try self.validate(self.maxItems, name: "maxItems", parent: name, max: 1000)
+            try self.validate(self.maxItems, name: "maxItems", parent: name, min: 1)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marker = "Marker"
+            case maxItems = "MaxItems"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct ListWorkloadIdentityProviderOutboundSignersResponse: AWSDecodableShape {
+        /// A flag that indicates whether there are more items to return. If your  results were truncated, you can make a subsequent pagination request using the Marker request parameter to retrieve more items. Note that IAM might return fewer than the  MaxItems number of results even when there are more results available. We recommend  that you check IsTruncated after every call to ensure that you receive all your  results.
+        public let isTruncated: Bool
+        /// When IsTruncated is true, this element is present and contains the value to use for the Marker parameter in a subsequent  pagination request.
+        public let marker: String?
+        /// The outbound signers on this page. The list is empty when the provider has no signers.
+        @CustomCoding<StandardArrayCoder<WorkloadIdentityOutboundSignerSummary>>
+        public var outboundSigners: [WorkloadIdentityOutboundSignerSummary]
+
+        @inlinable
+        public init(isTruncated: Bool, marker: String? = nil, outboundSigners: [WorkloadIdentityOutboundSignerSummary]) {
+            self.isTruncated = isTruncated
+            self.marker = marker
+            self.outboundSigners = outboundSigners
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case isTruncated = "IsTruncated"
+            case marker = "Marker"
+            case outboundSigners = "OutboundSigners"
+        }
+    }
+
+    public struct ListWorkloadIdentityProviderTagsRequest: AWSEncodableShape {
+        /// Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start. Omit it on the first call.
+        public let marker: String?
+        /// Use this only when paginating results to indicate the maximum number of tags you want in the response. If additional tags exist beyond the maximum you specify, the IsTruncated response element is true. There is no default value, so a request that omits this parameter leaves the page size to the service. IAM might return fewer results even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+        public let maxItems: Int?
+        /// The Amazon Resource Name (ARN) of the workload identity provider for which you want to see the list of tags.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(marker: String? = nil, maxItems: Int? = nil, workloadIdentityProviderArn: String) {
+            self.marker = marker
+            self.maxItems = maxItems
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.marker, name: "marker", parent: name, max: 320)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+            try self.validate(self.marker, name: "marker", parent: name, pattern: "^[\\u0020-\\u00FF]+$")
+            try self.validate(self.maxItems, name: "maxItems", parent: name, max: 1000)
+            try self.validate(self.maxItems, name: "maxItems", parent: name, min: 1)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marker = "Marker"
+            case maxItems = "MaxItems"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct ListWorkloadIdentityProviderTagsResponse: AWSDecodableShape {
+        /// A flag that indicates whether there are more items to return. If your  results were truncated, you can make a subsequent pagination request using the Marker request parameter to retrieve more items. Note that IAM might return fewer than the  MaxItems number of results even when there are more results available. We recommend  that you check IsTruncated after every call to ensure that you receive all your  results.
+        public let isTruncated: Bool?
+        /// When IsTruncated is true, this element is present and contains the value to use for the Marker parameter in a subsequent  pagination request.
+        public let marker: String?
+        /// The tags that are currently attached to the workload identity provider. Each tag consists of a key name and an associated value. The list is empty when the provider carries no tags.
+        @CustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]
+
+        @inlinable
+        public init(isTruncated: Bool? = nil, marker: String? = nil, tags: [Tag]) {
+            self.isTruncated = isTruncated
+            self.marker = marker
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case isTruncated = "IsTruncated"
+            case marker = "Marker"
+            case tags = "Tags"
+        }
+    }
+
+    public struct ListWorkloadIdentityProvidersRequest: AWSEncodableShape {
+        /// Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start.
+        public let marker: String?
+        /// Use this only when paginating results to indicate the maximum number of items you want in the response. If additional items exist beyond the maximum you specify, the IsTruncated response element is true. Note that IAM might return fewer results, even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+        public let maxItems: Int?
+        /// The collection to list. ACCOUNT lists the providers in your account and ORGANIZATION lists the providers in your organization. If you do not include this parameter, it defaults to ACCOUNT.
+        public let resourceScope: WorkloadIdentityProviderScopeType?
+
+        @inlinable
+        public init(marker: String? = nil, maxItems: Int? = nil, resourceScope: WorkloadIdentityProviderScopeType? = nil) {
+            self.marker = marker
+            self.maxItems = maxItems
+            self.resourceScope = resourceScope
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.marker, name: "marker", parent: name, max: 320)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+            try self.validate(self.marker, name: "marker", parent: name, pattern: "^[\\u0020-\\u00FF]+$")
+            try self.validate(self.maxItems, name: "maxItems", parent: name, max: 1000)
+            try self.validate(self.maxItems, name: "maxItems", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marker = "Marker"
+            case maxItems = "MaxItems"
+            case resourceScope = "ResourceScope"
+        }
+    }
+
+    public struct ListWorkloadIdentityProvidersResponse: AWSDecodableShape {
+        /// A flag that indicates whether there are more items to return. If your  results were truncated, you can make a subsequent pagination request using the Marker request parameter to retrieve more items. Note that IAM might return fewer than the  MaxItems number of results even when there are more results available. We recommend  that you check IsTruncated after every call to ensure that you receive all your  results.
+        public let isTruncated: Bool?
+        /// When IsTruncated is true, this element is present and contains the value to use for the Marker parameter in a subsequent  pagination request.
+        public let marker: String?
+        /// A list of providers. The list is empty when the collection holds no provider.
+        @CustomCoding<StandardArrayCoder<WorkloadIdentityProviderListEntry>>
+        public var workloadIdentityProviders: [WorkloadIdentityProviderListEntry]
+
+        @inlinable
+        public init(isTruncated: Bool? = nil, marker: String? = nil, workloadIdentityProviders: [WorkloadIdentityProviderListEntry]) {
+            self.isTruncated = isTruncated
+            self.marker = marker
+            self.workloadIdentityProviders = workloadIdentityProviders
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case isTruncated = "IsTruncated"
+            case marker = "Marker"
+            case workloadIdentityProviders = "WorkloadIdentityProviders"
+        }
+    }
+
+    public struct ListWorkloadIdentityTemplateTagsRequest: AWSEncodableShape {
+        /// Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start. Omit it on the first call.
+        public let marker: String?
+        /// Use this only when paginating results to indicate the maximum number of tags you want in the response. If additional tags exist beyond the maximum you specify, the IsTruncated response element is true. There is no default value, so a request that omits this parameter leaves the page size to the service. IAM might return fewer results even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+        public let maxItems: Int?
+        /// The Amazon Resource Name (ARN) of the workload identity template for which you want to see the list of tags.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(marker: String? = nil, maxItems: Int? = nil, workloadIdentityTemplateArn: String) {
+            self.marker = marker
+            self.maxItems = maxItems
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.marker, name: "marker", parent: name, max: 320)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+            try self.validate(self.marker, name: "marker", parent: name, pattern: "^[\\u0020-\\u00FF]+$")
+            try self.validate(self.maxItems, name: "maxItems", parent: name, max: 1000)
+            try self.validate(self.maxItems, name: "maxItems", parent: name, min: 1)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marker = "Marker"
+            case maxItems = "MaxItems"
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
+    public struct ListWorkloadIdentityTemplateTagsResponse: AWSDecodableShape {
+        /// A flag that indicates whether there are more items to return. If your  results were truncated, you can make a subsequent pagination request using the Marker request parameter to retrieve more items. Note that IAM might return fewer than the  MaxItems number of results even when there are more results available. We recommend  that you check IsTruncated after every call to ensure that you receive all your  results.
+        public let isTruncated: Bool?
+        /// When IsTruncated is true, this element is present and contains the value to use for the Marker parameter in a subsequent  pagination request.
+        public let marker: String?
+        /// The tags that are currently attached to the workload identity template. Each tag consists of a key name and an associated value. The list is empty when the template carries no tags.
+        @CustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]
+
+        @inlinable
+        public init(isTruncated: Bool? = nil, marker: String? = nil, tags: [Tag]) {
+            self.isTruncated = isTruncated
+            self.marker = marker
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case isTruncated = "IsTruncated"
+            case marker = "Marker"
+            case tags = "Tags"
+        }
+    }
+
+    public struct ListWorkloadIdentityTemplatesRequest: AWSEncodableShape {
+        /// A filter expression that narrows the page to templates whose attestation policy admits a given service principal. The only supported attribute is service_principal and the only supported filter type is =, so an expression reads service_principal = "eks.amazonaws.com". The value is the service principal as it is written in a policy, for example eks.amazonaws.com. Whitespace around = is optional. If you omit the filter, the list is not filtered. A filter that is present but blank is rejected. A value that IAM does not recognize as a service principal returns InvalidInputException rather than an empty page.
+        public let filter: String?
+        /// Use this parameter only when paginating results and only after  you receive a response indicating that the results are truncated. Set it to the value of the Marker element in the response that you received to indicate where the next call  should start.
+        public let marker: String?
+        /// Use this only when paginating results to indicate the maximum number of items you want in the response. If additional items exist beyond the maximum you specify, the IsTruncated response element is true. Note that IAM might return fewer results, even when there are more results available. In that case, the IsTruncated response element returns true, and Marker contains a value to include in the subsequent call that tells the service where to continue from.
+        public let maxItems: Int?
+        /// The scope to list templates at.
+        public let resourceScope: WorkloadIdentityResourceScopeType?
+        /// The Amazon Resource Name (ARN) of the workload identity provider whose templates are listed.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(filter: String? = nil, marker: String? = nil, maxItems: Int? = nil, resourceScope: WorkloadIdentityResourceScopeType? = nil, workloadIdentityProviderArn: String) {
+            self.filter = filter
+            self.marker = marker
+            self.maxItems = maxItems
+            self.resourceScope = resourceScope
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.filter, name: "filter", parent: name, max: 256)
+            try self.validate(self.filter, name: "filter", parent: name, min: 1)
+            try self.validate(self.marker, name: "marker", parent: name, max: 320)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+            try self.validate(self.marker, name: "marker", parent: name, pattern: "^[\\u0020-\\u00FF]+$")
+            try self.validate(self.maxItems, name: "maxItems", parent: name, max: 1000)
+            try self.validate(self.maxItems, name: "maxItems", parent: name, min: 1)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
+            case marker = "Marker"
+            case maxItems = "MaxItems"
+            case resourceScope = "ResourceScope"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct ListWorkloadIdentityTemplatesResponse: AWSDecodableShape {
+        /// A flag that indicates whether there are more items to return. If your  results were truncated, you can make a subsequent pagination request using the Marker request parameter to retrieve more items. Note that IAM might return fewer than the  MaxItems number of results even when there are more results available. We recommend  that you check IsTruncated after every call to ensure that you receive all your  results.
+        public let isTruncated: Bool
+        /// When IsTruncated is true, this element is present and contains the value to use for the Marker parameter in a subsequent  pagination request.
+        public let marker: String?
+        /// A list of templates. The list is empty when nothing matches.
+        @CustomCoding<StandardArrayCoder<WorkloadIdentityTemplateSummary>>
+        public var workloadIdentityTemplates: [WorkloadIdentityTemplateSummary]
+
+        @inlinable
+        public init(isTruncated: Bool, marker: String? = nil, workloadIdentityTemplates: [WorkloadIdentityTemplateSummary]) {
+            self.isTruncated = isTruncated
+            self.marker = marker
+            self.workloadIdentityTemplates = workloadIdentityTemplates
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case isTruncated = "IsTruncated"
+            case marker = "Marker"
+            case workloadIdentityTemplates = "WorkloadIdentityTemplates"
+        }
+    }
+
     public struct LoginProfile: AWSDecodableShape {
         /// The date when the password for the user was created.
         public let createDate: Date
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses this login profile (the user name and password). This setting applies only to sessions created through OAuth-based flows (signin:CreateOAuth2Token). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. If no value is configured, the existing sign-in session behavior applies.
+        public let maxSigninSessionDuration: Int?
         /// Specifies whether the user is required to set a new password on next sign-in.
         public let passwordResetRequired: Bool?
         /// The name of the user, which can be used for signing in to the Amazon Web Services Management Console.
         public let userName: String
 
         @inlinable
-        public init(createDate: Date, passwordResetRequired: Bool? = nil, userName: String) {
+        public init(createDate: Date, maxSigninSessionDuration: Int? = nil, passwordResetRequired: Bool? = nil, userName: String) {
             self.createDate = createDate
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.passwordResetRequired = passwordResetRequired
             self.userName = userName
         }
 
         private enum CodingKeys: String, CodingKey {
             case createDate = "CreateDate"
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case passwordResetRequired = "PasswordResetRequired"
             case userName = "UserName"
         }
@@ -6224,14 +7492,18 @@ extension IAM {
 
     public struct OpenIDConnectProviderListEntry: AWSDecodableShape {
         public let arn: String?
+        /// Specifies whether trusted identity propagation is enabled for the OpenID Connect (OIDC) provider. This is true when an IAM Identity Center instance is associated with the provider.
+        public let isTrustedIdentityPropagationEnabled: Bool?
 
         @inlinable
-        public init(arn: String? = nil) {
+        public init(arn: String? = nil, isTrustedIdentityPropagationEnabled: Bool? = nil) {
             self.arn = arn
+            self.isTrustedIdentityPropagationEnabled = isTrustedIdentityPropagationEnabled
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
+            case isTrustedIdentityPropagationEnabled = "IsTrustedIdentityPropagationEnabled"
         }
     }
 
@@ -6327,7 +7599,7 @@ extension IAM {
         public let requireLowercaseCharacters: Bool?
         /// Specifies whether IAM user passwords must contain at least one numeric character (0 to 9).
         public let requireNumbers: Bool?
-        /// Specifies whether IAM user passwords must contain at least one of the following symbols: ! @ # $ % ^ & * ( ) _ + - = [ ] { } | '
+        /// Specifies whether IAM user passwords must contain at least one of the following symbols: ! @ # $ % ^ &amp; * ( ) _ + - = [ ] { } | '
         public let requireSymbols: Bool?
         /// Specifies whether IAM user passwords must contain at least one uppercase character (A to Z).
         public let requireUppercaseCharacters: Bool?
@@ -6792,6 +8064,66 @@ extension IAM {
         }
     }
 
+    public struct PutWorkloadIdentityProviderResourcePolicyRequest: AWSEncodableShape {
+        /// The resource policy to attach, written whole. Application-level quotas can bind sooner than the length constraint shown here, in which case the request returns LimitExceededException.
+        public let policyDocument: String
+        /// The Amazon Resource Name (ARN) of the provider to attach the policy to.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(policyDocument: String, workloadIdentityProviderArn: String) {
+            self.policyDocument = policyDocument
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.policyDocument, name: "policyDocument", parent: name, max: 131072)
+            try self.validate(self.policyDocument, name: "policyDocument", parent: name, min: 1)
+            try self.validate(self.policyDocument, name: "policyDocument", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyDocument = "PolicyDocument"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct PutWorkloadIdentityProviderResourcePolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct PutWorkloadIdentityTemplateAttestationPolicyRequest: AWSEncodableShape {
+        /// The attestation policy to set on the template. The policy's conditions must fit the template's stored PathPattern. A policy that does not returns InvalidInputException.
+        public let attestationPolicy: String
+        /// The Amazon Resource Name (ARN) of the template whose policy is set.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(attestationPolicy: String, workloadIdentityTemplateArn: String) {
+            self.attestationPolicy = attestationPolicy
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attestationPolicy, name: "attestationPolicy", parent: name, max: 131072)
+            try self.validate(self.attestationPolicy, name: "attestationPolicy", parent: name, min: 1)
+            try self.validate(self.attestationPolicy, name: "attestationPolicy", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attestationPolicy = "AttestationPolicy"
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
+    public struct PutWorkloadIdentityTemplateAttestationPolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct RejectDelegationRequestRequest: AWSEncodableShape {
         /// The unique identifier of the delegation request to reject.
         public let delegationRequestId: String
@@ -7047,6 +8379,8 @@ extension IAM {
         public let description: String?
         /// The maximum session duration (in seconds) for the specified role. Anyone who uses the CLI, or API to assume the role can specify the duration using the optional DurationSeconds API parameter or duration-seconds CLI parameter.
         public let maxSessionDuration: Int?
+        /// The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (signin:CreateOAuth2Token), such as the AWS CLI (aws login), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting is independent of MaxSessionDuration. If this setting is not set, the existing session duration behavior applies.
+        public let maxSigninSessionDuration: Int?
         ///  The path to the role. For more information about paths, see IAM identifiers in the IAM User Guide.
         public let path: String
         /// The ARN of the policy used to set the permissions boundary for the role. For more information about permissions boundaries, see Permissions boundaries for IAM identities  in the IAM User Guide.
@@ -7064,12 +8398,13 @@ extension IAM {
         public var tags: [Tag]?
 
         @inlinable
-        public init(arn: String, assumeRolePolicyDocument: String? = nil, createDate: Date, description: String? = nil, maxSessionDuration: Int? = nil, path: String, permissionsBoundary: AttachedPermissionsBoundary? = nil, roleId: String, roleLastUsed: RoleLastUsed? = nil, roleName: String, sourceRoleTemplate: SourceRoleTemplate? = nil, tags: [Tag]? = nil) {
+        public init(arn: String, assumeRolePolicyDocument: String? = nil, createDate: Date, description: String? = nil, maxSessionDuration: Int? = nil, maxSigninSessionDuration: Int? = nil, path: String, permissionsBoundary: AttachedPermissionsBoundary? = nil, roleId: String, roleLastUsed: RoleLastUsed? = nil, roleName: String, sourceRoleTemplate: SourceRoleTemplate? = nil, tags: [Tag]? = nil) {
             self.arn = arn
             self.assumeRolePolicyDocument = assumeRolePolicyDocument
             self.createDate = createDate
             self.description = description
             self.maxSessionDuration = maxSessionDuration
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.path = path
             self.permissionsBoundary = permissionsBoundary
             self.roleId = roleId
@@ -7085,6 +8420,7 @@ extension IAM {
             case createDate = "CreateDate"
             case description = "Description"
             case maxSessionDuration = "MaxSessionDuration"
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case path = "Path"
             case permissionsBoundary = "PermissionsBoundary"
             case roleId = "RoleId"
@@ -7299,6 +8635,25 @@ extension IAM {
         }
     }
 
+    public struct SAMLKeyHashEntry: AWSDecodableShape {
+        /// The issuer URL of the SAML identity provider that the key hashes are associated with.
+        public let issuerURL: String?
+        /// The list of key hashes for the SAML identity provider issuer.
+        @OptionalCustomCoding<StandardArrayCoder<String>>
+        public var keyHashes: [String]?
+
+        @inlinable
+        public init(issuerURL: String? = nil, keyHashes: [String]? = nil) {
+            self.issuerURL = issuerURL
+            self.keyHashes = keyHashes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case issuerURL = "IssuerURL"
+            case keyHashes = "KeyHashes"
+        }
+    }
+
     public struct SAMLPrivateKey: AWSDecodableShape {
         /// The unique identifier for the SAML private key.
         public let keyId: String?
@@ -7322,19 +8677,23 @@ extension IAM {
         public let arn: String?
         /// The date and time when the SAML provider was created.
         public let createDate: Date?
+        /// Specifies whether trusted identity propagation is enabled for the SAML provider. This is true when an IAM Identity Center instance is associated with the provider.
+        public let isTrustedIdentityPropagationEnabled: Bool?
         /// The expiration date and time for the SAML provider.
         public let validUntil: Date?
 
         @inlinable
-        public init(arn: String? = nil, createDate: Date? = nil, validUntil: Date? = nil) {
+        public init(arn: String? = nil, createDate: Date? = nil, isTrustedIdentityPropagationEnabled: Bool? = nil, validUntil: Date? = nil) {
             self.arn = arn
             self.createDate = createDate
+            self.isTrustedIdentityPropagationEnabled = isTrustedIdentityPropagationEnabled
             self.validUntil = validUntil
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "Arn"
             case createDate = "CreateDate"
+            case isTrustedIdentityPropagationEnabled = "IsTrustedIdentityPropagationEnabled"
             case validUntil = "ValidUntil"
         }
     }
@@ -8237,6 +9596,62 @@ extension IAM {
         }
     }
 
+    public struct TagWorkloadIdentityProviderRequest: AWSEncodableShape {
+        /// The tags to add to the workload identity provider. Each tag consists of a key name and an associated value. No member can be null, and IAM rejects a tag key in the reserved aws: namespace.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the provider's tags are not changed.
+        @CustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]
+        /// The Amazon Resource Name (ARN) of the workload identity provider to which you want to add tags.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(tags: [Tag], workloadIdentityProviderArn: String) {
+            self.tags = tags
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.tags.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tags = "Tags"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct TagWorkloadIdentityTemplateRequest: AWSEncodableShape {
+        /// The tags to add to the workload identity template. Each tag consists of a key name and an associated value. No member can be null, and IAM rejects a tag key in the reserved aws: namespace.  If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the template's tags are not changed.
+        @CustomCoding<StandardArrayCoder<Tag>>
+        public var tags: [Tag]
+        /// The Amazon Resource Name (ARN) of the workload identity template to which you want to add tags.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(tags: [Tag], workloadIdentityTemplateArn: String) {
+            self.tags = tags
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.tags.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tags = "Tags"
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
     public struct TrackedActionLastAccessed: AWSDecodableShape {
         /// The name of the tracked action to which access was attempted. Tracked actions are actions that report activity to IAM.
         public let actionName: String?
@@ -8507,6 +9922,66 @@ extension IAM {
         }
     }
 
+    public struct UntagWorkloadIdentityProviderRequest: AWSEncodableShape {
+        /// A list of key names as a simple array of strings. The tags with matching keys are removed from the specified workload identity provider. No member can be null.
+        @CustomCoding<StandardArrayCoder<String>>
+        public var tagKeys: [String]
+        /// The Amazon Resource Name (ARN) of the workload identity provider from which you want to remove tags.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(tagKeys: [String], workloadIdentityProviderArn: String) {
+            self.tagKeys = tagKeys
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.tagKeys.forEach {
+                try validate($0, name: "tagKeys[]", parent: name, max: 128)
+                try validate($0, name: "tagKeys[]", parent: name, min: 1)
+                try validate($0, name: "tagKeys[]", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$")
+            }
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 50)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tagKeys = "TagKeys"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct UntagWorkloadIdentityTemplateRequest: AWSEncodableShape {
+        /// A list of key names as a simple array of strings. The tags with matching keys are removed from the specified workload identity template. No member can be null.
+        @CustomCoding<StandardArrayCoder<String>>
+        public var tagKeys: [String]
+        /// The Amazon Resource Name (ARN) of the workload identity template from which you want to remove tags.
+        public let workloadIdentityTemplateArn: String
+
+        @inlinable
+        public init(tagKeys: [String], workloadIdentityTemplateArn: String) {
+            self.tagKeys = tagKeys
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.tagKeys.forEach {
+                try validate($0, name: "tagKeys[]", parent: name, max: 128)
+                try validate($0, name: "tagKeys[]", parent: name, min: 1)
+                try validate($0, name: "tagKeys[]", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$")
+            }
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 50)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tagKeys = "TagKeys"
+            case workloadIdentityTemplateArn = "WorkloadIdentityTemplateArn"
+        }
+    }
+
     public struct UpdateAccessKeyRequest: AWSEncodableShape {
         /// The access key ID of the secret access key you want to update. This parameter allows (through its regex pattern) a string of characters that can  consist of any upper or lowercased letter or digit.
         public let accessKeyId: String
@@ -8553,7 +10028,7 @@ extension IAM {
         public let requireLowercaseCharacters: Bool?
         /// Specifies whether IAM user passwords must contain at least one numeric character (0 to 9). If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one numeric character.
         public let requireNumbers: Bool?
-        /// Specifies whether IAM user passwords must contain at least one of the following non-alphanumeric characters: ! @ # $ % ^ & * ( ) _ + - = [ ] { } | ' If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one symbol character.
+        /// Specifies whether IAM user passwords must contain at least one of the following non-alphanumeric characters: ! @ # $ % ^ &amp; * ( ) _ + - = [ ] { } | ' If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one symbol character.
         public let requireSymbols: Bool?
         /// Specifies whether IAM user passwords must contain at least one uppercase character from the ISO basic Latin alphabet (A to Z). If you do not specify a value for this parameter, then the operation uses the default value of false. The result is that passwords do not require at least one uppercase character.
         public let requireUppercaseCharacters: Bool?
@@ -8681,21 +10156,29 @@ extension IAM {
     }
 
     public struct UpdateLoginProfileRequest: AWSEncodableShape {
+        /// The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses the specified IAM user's login profile (user name and password). This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting applies only to sessions created through OAuth-based flows (signin:CreateOAuth2Token). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. If you omit both this parameter and ResetMaxSigninSessionDuration, the current setting is unchanged. You cannot specify this parameter and set ResetMaxSigninSessionDuration to true in the same request. If you update only the sign-in session duration, the user's password and PasswordResetRequired setting do not change. Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.  This setting is not supported for the root user.
+        public let maxSigninSessionDuration: Int?
         /// The new password for the specified IAM user. The regex pattern  used to validate this parameter is a string of characters consisting of the following:   Any printable ASCII  character ranging from the space character (\u0020) through the end of the ASCII character range   The printable characters in the Basic Latin and  Latin-1 Supplement character set  (through \u00FF)   The special characters tab (\u0009), line feed (\u000A), and  carriage return (\u000D)   However, the format can be further restricted by the account administrator by setting a password policy on the Amazon Web Services account. For more information, see UpdateAccountPasswordPolicy.
         public let password: String?
         /// Allows this new password to be used only once by requiring the specified IAM user to set a new password on next sign-in.
         public let passwordResetRequired: Bool?
+        /// Specifies whether to clear the maximum sign-in session duration on the specified IAM user's login profile. Set this value to true to return the setting to its unset state, so that the existing sign-in session behavior applies. If you set this value to false or omit it, the current setting is not cleared. You cannot set this value to true and specify MaxSigninSessionDuration in the same request. Clearing a setting that is already unset has no effect.
+        public let resetMaxSigninSessionDuration: Bool?
         /// The name of the user whose password you want to update. This parameter allows (through its regex pattern) a string of characters consisting of upper and lowercase alphanumeric  characters with no spaces. You can also include any of the following characters: _+=,.@-
         public let userName: String
 
         @inlinable
-        public init(password: String? = nil, passwordResetRequired: Bool? = nil, userName: String) {
+        public init(maxSigninSessionDuration: Int? = nil, password: String? = nil, passwordResetRequired: Bool? = nil, resetMaxSigninSessionDuration: Bool? = nil, userName: String) {
+            self.maxSigninSessionDuration = maxSigninSessionDuration
             self.password = password
             self.passwordResetRequired = passwordResetRequired
+            self.resetMaxSigninSessionDuration = resetMaxSigninSessionDuration
             self.userName = userName
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, max: 7776000)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, min: 3600)
             try self.validate(self.password, name: "password", parent: name, max: 128)
             try self.validate(self.password, name: "password", parent: name, min: 1)
             try self.validate(self.password, name: "password", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
@@ -8705,9 +10188,49 @@ extension IAM {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
             case password = "Password"
             case passwordResetRequired = "PasswordResetRequired"
+            case resetMaxSigninSessionDuration = "ResetMaxSigninSessionDuration"
             case userName = "UserName"
+        }
+    }
+
+    public struct UpdateOpenIDConnectProviderRequest: AWSEncodableShape {
+        /// The trusted identity propagation context provider configuration to set on the OIDC provider. This configuration defines the subject mapping and the source-to-target key mappings that are used when trusted context is injected. For more information, see ContextProvider. To remove the existing context provider instead of replacing it, use RemoveContextProvider. Do not specify both ContextProvider and RemoveContextProvider in the same request.
+        public let contextProvider: ContextProvider?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider. For the format, see InstanceMetadata in the IAM Identity Center API Reference. To disassociate the currently associated instance instead of changing it, use RemoveIdentityCenterInstance. Do not specify both IdentityCenterInstanceArn and RemoveIdentityCenterInstance in the same request.
+        public let identityCenterInstanceArn: String?
+        /// The Amazon Resource Name (ARN) of the IAM OIDC provider resource object to update. You can get a list of OIDC provider resource ARNs by using the ListOpenIDConnectProviders operation. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.
+        public let openIDConnectProviderArn: String
+        /// Specifies whether to remove the existing context provider configuration from the OIDC provider. Set this value to true to remove the context provider. This parameter is mutually exclusive with ContextProvider. In a single request, specify either a new ContextProvider value or RemoveContextProvider, but not both.
+        public let removeContextProvider: Bool?
+        /// Specifies whether to disassociate the IAM Identity Center instance from the OIDC provider. Set this value to true to remove the association. This parameter is mutually exclusive with IdentityCenterInstanceArn. In a single request, specify either a new IdentityCenterInstanceArn value or RemoveIdentityCenterInstance, but not both.
+        public let removeIdentityCenterInstance: Bool?
+
+        @inlinable
+        public init(contextProvider: ContextProvider? = nil, identityCenterInstanceArn: String? = nil, openIDConnectProviderArn: String, removeContextProvider: Bool? = nil, removeIdentityCenterInstance: Bool? = nil) {
+            self.contextProvider = contextProvider
+            self.identityCenterInstanceArn = identityCenterInstanceArn
+            self.openIDConnectProviderArn = openIDConnectProviderArn
+            self.removeContextProvider = removeContextProvider
+            self.removeIdentityCenterInstance = removeIdentityCenterInstance
+        }
+
+        public func validate(name: String) throws {
+            try self.contextProvider?.validate(name: "\(name).contextProvider")
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, max: 1224)
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, min: 1)
+            try self.validate(self.openIDConnectProviderArn, name: "openIDConnectProviderArn", parent: name, max: 2048)
+            try self.validate(self.openIDConnectProviderArn, name: "openIDConnectProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextProvider = "ContextProvider"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
+            case openIDConnectProviderArn = "OpenIDConnectProviderArn"
+            case removeContextProvider = "RemoveContextProvider"
+            case removeIdentityCenterInstance = "RemoveIdentityCenterInstance"
         }
     }
 
@@ -8784,13 +10307,19 @@ extension IAM {
         public let description: String?
         /// The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours. Anyone who assumes the role from the CLI or API can use the DurationSeconds API parameter or the duration-seconds CLI parameter to request a longer session. The MaxSessionDuration setting determines the maximum duration that can be requested using the DurationSeconds parameter. If users don't specify a value for the DurationSeconds parameter, their security credentials are valid for one hour by default. This applies when you use the AssumeRole* API operations or the assume-role* CLI operations but does not apply when you use those operations to create a console URL. For more information, see Using IAM roles in the IAM User Guide.  IAM role credentials provided by Amazon EC2 instances assigned to the role are not subject to the specified maximum session duration.
         public let maxSessionDuration: Int?
+        /// The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (signin:CreateOAuth2Token), such as the AWS CLI (aws login), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and overrides any value currently configured for the role. This setting is independent of MaxSessionDuration. If this parameter is not set, the default session duration equals the role's MaxSessionDuration. If you omit both this parameter and ResetMaxSigninSessionDuration, the current setting is unchanged. You cannot specify this parameter and set ResetMaxSigninSessionDuration to true in the same request. Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.  You cannot set this value on a service-linked role.
+        public let maxSigninSessionDuration: Int?
+        /// Specifies whether to clear the role's maximum sign-in session duration. Set this value to true to return the setting to its unset state, so that the existing sign-in session behavior applies. If you set this value to false or omit it, the current setting is not cleared. You cannot set this value to true and specify MaxSigninSessionDuration in the same request. Clearing a setting that is already unset has no effect.  You cannot reset this value on a service-linked role.
+        public let resetMaxSigninSessionDuration: Bool?
         /// The name of the role that you want to modify.
         public let roleName: String
 
         @inlinable
-        public init(description: String? = nil, maxSessionDuration: Int? = nil, roleName: String) {
+        public init(description: String? = nil, maxSessionDuration: Int? = nil, maxSigninSessionDuration: Int? = nil, resetMaxSigninSessionDuration: Bool? = nil, roleName: String) {
             self.description = description
             self.maxSessionDuration = maxSessionDuration
+            self.maxSigninSessionDuration = maxSigninSessionDuration
+            self.resetMaxSigninSessionDuration = resetMaxSigninSessionDuration
             self.roleName = roleName
         }
 
@@ -8799,6 +10328,8 @@ extension IAM {
             try self.validate(self.description, name: "description", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$")
             try self.validate(self.maxSessionDuration, name: "maxSessionDuration", parent: name, max: 43200)
             try self.validate(self.maxSessionDuration, name: "maxSessionDuration", parent: name, min: 3600)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, max: 7776000)
+            try self.validate(self.maxSigninSessionDuration, name: "maxSigninSessionDuration", parent: name, min: 3600)
             try self.validate(self.roleName, name: "roleName", parent: name, max: 64)
             try self.validate(self.roleName, name: "roleName", parent: name, min: 1)
             try self.validate(self.roleName, name: "roleName", parent: name, pattern: "^[\\w+=,.@-]+$")
@@ -8807,6 +10338,8 @@ extension IAM {
         private enum CodingKeys: String, CodingKey {
             case description = "Description"
             case maxSessionDuration = "MaxSessionDuration"
+            case maxSigninSessionDuration = "MaxSigninSessionDuration"
+            case resetMaxSigninSessionDuration = "ResetMaxSigninSessionDuration"
             case roleName = "RoleName"
         }
     }
@@ -8820,6 +10353,14 @@ extension IAM {
         public let addPrivateKey: String?
         /// Specifies the encryption setting for the SAML provider.
         public let assertionEncryptionMode: AssertionEncryptionModeType?
+        /// The trusted identity propagation context provider configuration to associate with the SAML provider. This replaces the existing context provider configuration. For more information, see ContextProvider.
+        public let contextProvider: ContextProvider?
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. For the format, see InstanceMetadata in the IAM Identity Center API Reference.
+        public let identityCenterInstanceArn: String?
+        /// Specifies whether to remove the existing trusted identity propagation context provider configuration from the SAML provider. When set to true, the context provider is removed. This parameter is mutually exclusive with ContextProvider.
+        public let removeContextProvider: Bool?
+        /// Specifies whether to disassociate the IAM Identity Center instance from the SAML provider. When set to true, the instance is disassociated. This parameter is mutually exclusive with IdentityCenterInstanceArn.
+        public let removeIdentityCenterInstance: Bool?
         /// The Key ID of the private key to remove.
         public let removePrivateKey: String?
         /// An XML document generated by an identity provider (IdP) that supports SAML 2.0. The document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that are received from the IdP. You must generate the metadata document using the identity management software that is used as your IdP.
@@ -8828,9 +10369,13 @@ extension IAM {
         public let samlProviderArn: String
 
         @inlinable
-        public init(addPrivateKey: String? = nil, assertionEncryptionMode: AssertionEncryptionModeType? = nil, removePrivateKey: String? = nil, samlMetadataDocument: String? = nil, samlProviderArn: String) {
+        public init(addPrivateKey: String? = nil, assertionEncryptionMode: AssertionEncryptionModeType? = nil, contextProvider: ContextProvider? = nil, identityCenterInstanceArn: String? = nil, removeContextProvider: Bool? = nil, removeIdentityCenterInstance: Bool? = nil, removePrivateKey: String? = nil, samlMetadataDocument: String? = nil, samlProviderArn: String) {
             self.addPrivateKey = addPrivateKey
             self.assertionEncryptionMode = assertionEncryptionMode
+            self.contextProvider = contextProvider
+            self.identityCenterInstanceArn = identityCenterInstanceArn
+            self.removeContextProvider = removeContextProvider
+            self.removeIdentityCenterInstance = removeIdentityCenterInstance
             self.removePrivateKey = removePrivateKey
             self.samlMetadataDocument = samlMetadataDocument
             self.samlProviderArn = samlProviderArn
@@ -8840,6 +10385,9 @@ extension IAM {
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, max: 16384)
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, min: 1)
             try self.validate(self.addPrivateKey, name: "addPrivateKey", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
+            try self.contextProvider?.validate(name: "\(name).contextProvider")
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, max: 1224)
+            try self.validate(self.identityCenterInstanceArn, name: "identityCenterInstanceArn", parent: name, min: 1)
             try self.validate(self.removePrivateKey, name: "removePrivateKey", parent: name, max: 64)
             try self.validate(self.removePrivateKey, name: "removePrivateKey", parent: name, min: 22)
             try self.validate(self.removePrivateKey, name: "removePrivateKey", parent: name, pattern: "^[A-Z0-9]+$")
@@ -8852,6 +10400,10 @@ extension IAM {
         private enum CodingKeys: String, CodingKey {
             case addPrivateKey = "AddPrivateKey"
             case assertionEncryptionMode = "AssertionEncryptionMode"
+            case contextProvider = "ContextProvider"
+            case identityCenterInstanceArn = "IdentityCenterInstanceArn"
+            case removeContextProvider = "RemoveContextProvider"
+            case removeIdentityCenterInstance = "RemoveIdentityCenterInstance"
             case removePrivateKey = "RemovePrivateKey"
             case samlMetadataDocument = "SAMLMetadataDocument"
             case samlProviderArn = "SAMLProviderArn"
@@ -9031,6 +10583,40 @@ extension IAM {
             case newUserName = "NewUserName"
             case userName = "UserName"
         }
+    }
+
+    public struct UpdateWorkloadIdentityProviderOutboundSignerRequest: AWSEncodableShape {
+        /// The certificate authority to rotate to. Specify the X509 member.
+        public let outboundSigner: WorkloadIdentityOutboundSignerConfiguration
+        /// The number of hours before the incoming authority starts signing. Default: 24.
+        public let signingDelayInHours: Int?
+        /// The Amazon Resource Name (ARN) of the workload identity provider.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(outboundSigner: WorkloadIdentityOutboundSignerConfiguration, signingDelayInHours: Int? = nil, workloadIdentityProviderArn: String) {
+            self.outboundSigner = outboundSigner
+            self.signingDelayInHours = signingDelayInHours
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        public func validate(name: String) throws {
+            try self.outboundSigner.validate(name: "\(name).outboundSigner")
+            try self.validate(self.signingDelayInHours, name: "signingDelayInHours", parent: name, max: 48)
+            try self.validate(self.signingDelayInHours, name: "signingDelayInHours", parent: name, min: 1)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, max: 2048)
+            try self.validate(self.workloadIdentityProviderArn, name: "workloadIdentityProviderArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outboundSigner = "OutboundSigner"
+            case signingDelayInHours = "SigningDelayInHours"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct UpdateWorkloadIdentityProviderOutboundSignerResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct UploadSSHPublicKeyRequest: AWSEncodableShape {
@@ -9321,6 +10907,313 @@ extension IAM {
             case user = "User"
         }
     }
+
+    public struct WorkloadIdentityJwtOutboundSignerDetail: AWSDecodableShape {
+        /// The key's own configuration.
+        public let configuration: WorkloadIdentityJwtSignerConfiguration?
+        /// The JSON Web Signature (JWS) algorithm, alg, that the key signs under. It matches both the alg header of the credentials this key issues and the alg of its JWKS entry.
+        public let signingAlgorithm: String?
+        /// The date and time, in ISO 8601 date-time format, when the provider was created. These keys sign from the moment the provider exists, with no propagation wait.
+        public let startSigningTime: Date?
+
+        @inlinable
+        public init(configuration: WorkloadIdentityJwtSignerConfiguration? = nil, signingAlgorithm: String? = nil, startSigningTime: Date? = nil) {
+            self.configuration = configuration
+            self.signingAlgorithm = signingAlgorithm
+            self.startSigningTime = startSigningTime
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "Configuration"
+            case signingAlgorithm = "SigningAlgorithm"
+            case startSigningTime = "StartSigningTime"
+        }
+    }
+
+    public struct WorkloadIdentityJwtSignerConfiguration: AWSDecodableShape {
+        /// The key's algorithm, for example ECC_NIST_P384.
+        public let keyAlgorithm: String
+
+        @inlinable
+        public init(keyAlgorithm: String) {
+            self.keyAlgorithm = keyAlgorithm
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case keyAlgorithm = "KeyAlgorithm"
+        }
+    }
+
+    public struct WorkloadIdentityOutboundSignerSummary: AWSDecodableShape {
+        /// The signer's authority. The X509 member is set for X.509 signers and the Jwt member for JWT signers.
+        public let configuration: WorkloadIdentityOutboundSignerDetailConfiguration?
+        /// The date and time, in ISO 8601 date-time format, when the signer's trust material stops being published. Absent while the trust material remains published. Returned for X.509 signers only.
+        public let discoveryExpirationTime: Date?
+        /// The date and time, in ISO 8601 date-time format, when the signer stops or stopped signing. Absent while there is no end to the signing window. Returned for X.509 signers only.
+        public let endSigningTime: Date?
+        /// The credential format of the signer. It is also the value you pass to DisableWorkloadIdentityProviderOutboundSigner or EnableWorkloadIdentityProviderOutboundSigner to act on the signers of that format.
+        public let signerType: WorkloadIdentityOutboundSignerTypeType
+        /// The JSON Web Signature (JWS) algorithm, alg, that the signer uses. Returned for JWT signers only.
+        public let signingAlgorithm: String?
+        /// The date and time, in ISO 8601 date-time format, when the signer starts or started signing. For JWT signers, this is when the provider was created.
+        public let startSigningTime: Date
+        /// The signer's status. IAM calculates it from the signer's times rather than storing it. The start time counts as inside the signing window and the end time as outside it. Returned for X.509 signers only.    IN_TRANSITION – Attached, but StartSigningTime has not arrived. IAM publishes the signer's trust material so that verifiers can obtain it before the signer starts signing.    ACTIVE – Signing new credentials. This is the only status that issues credentials.    VALIDATING – No longer signing, but IAM still publishes the signer's trust material, so credentials it issued still verify.    INACTIVE – Retired. The signer neither signs nor verifies.
+        public let status: WorkloadIdentityOutboundSignerStatusType?
+
+        @inlinable
+        public init(configuration: WorkloadIdentityOutboundSignerDetailConfiguration? = nil, discoveryExpirationTime: Date? = nil, endSigningTime: Date? = nil, signerType: WorkloadIdentityOutboundSignerTypeType, signingAlgorithm: String? = nil, startSigningTime: Date, status: WorkloadIdentityOutboundSignerStatusType? = nil) {
+            self.configuration = configuration
+            self.discoveryExpirationTime = discoveryExpirationTime
+            self.endSigningTime = endSigningTime
+            self.signerType = signerType
+            self.signingAlgorithm = signingAlgorithm
+            self.startSigningTime = startSigningTime
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "Configuration"
+            case discoveryExpirationTime = "DiscoveryExpirationTime"
+            case endSigningTime = "EndSigningTime"
+            case signerType = "SignerType"
+            case signingAlgorithm = "SigningAlgorithm"
+            case startSigningTime = "StartSigningTime"
+            case status = "Status"
+        }
+    }
+
+    public struct WorkloadIdentityOutboundSigners: AWSDecodableShape {
+        /// The SPIFFE trust bundle endpoint for the provider's trust domain.
+        public let bundleEndpointUrl: String?
+        /// The provider's JSON Web Token (JWT) outbound signers, one for each supported signing algorithm, created with the provider.
+        @OptionalCustomCoding<StandardArrayCoder<WorkloadIdentityJwtOutboundSignerDetail>>
+        public var jwt: [WorkloadIdentityJwtOutboundSignerDetail]?
+        /// The issuer URI of the provider. It matches the iss claim of the JWT SPIFFE Verifiable Identity Document (SVID) credentials that the provider issues, and it is the OpenID Connect (OIDC) discovery root for the provider's JSON Web Key Set (JWKS).
+        public let oidcIssuerUri: String?
+        /// The provider's X.509 outbound signers. The list is empty until a certificate authority is attached.
+        @OptionalCustomCoding<StandardArrayCoder<WorkloadIdentityX509OutboundSignerDetail>>
+        public var x509: [WorkloadIdentityX509OutboundSignerDetail]?
+
+        @inlinable
+        public init(bundleEndpointUrl: String? = nil, jwt: [WorkloadIdentityJwtOutboundSignerDetail]? = nil, oidcIssuerUri: String? = nil, x509: [WorkloadIdentityX509OutboundSignerDetail]? = nil) {
+            self.bundleEndpointUrl = bundleEndpointUrl
+            self.jwt = jwt
+            self.oidcIssuerUri = oidcIssuerUri
+            self.x509 = x509
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bundleEndpointUrl = "BundleEndpointUrl"
+            case jwt = "Jwt"
+            case oidcIssuerUri = "OidcIssuerUri"
+            case x509 = "X509"
+        }
+    }
+
+    public struct WorkloadIdentityPrivateCa: AWSEncodableShape & AWSDecodableShape {
+        /// The account that owns the certificate authority. You must specify it even when the certificate authority is in your own account.
+        public let accountId: String
+        /// The certificate authority's ID, which is the last segment of its Amazon Resource Name (ARN), for example a1b2c3d4-5678-90ab-cdef-EXAMPLE11111. IAM looks the certificate authority up in the Amazon Web Services Region of the IAM endpoint you call.
+        public let certificateAuthorityId: String
+
+        @inlinable
+        public init(accountId: String, certificateAuthorityId: String) {
+            self.accountId = accountId
+            self.certificateAuthorityId = certificateAuthorityId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
+            try self.validate(self.certificateAuthorityId, name: "certificateAuthorityId", parent: name, max: 256)
+            try self.validate(self.certificateAuthorityId, name: "certificateAuthorityId", parent: name, min: 1)
+            try self.validate(self.certificateAuthorityId, name: "certificateAuthorityId", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "AccountId"
+            case certificateAuthorityId = "CertificateAuthorityId"
+        }
+    }
+
+    public struct WorkloadIdentityProviderListEntry: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) specifying the provider. For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.
+        public let arn: String
+        /// The date and time, in ISO 8601 date-time format, when the provider was created.
+        public let createDate: Date
+        /// The description of the provider. Present only when the provider carries one.
+        public let description: String?
+        /// The unique identifier of the provider, which does not change for the life of the provider. IAM prefixes it with AWPA for an account-scoped provider and AWPO for an organization-scoped provider.
+        public let providerId: String
+        /// The friendly name that identifies the provider.
+        public let providerName: String
+        /// The scope the provider was created at.
+        public let resourceScope: WorkloadIdentityProviderScopeType
+        /// The naming scheme of the identifiers minted under the provider. SPIFFE roots every identifier at the provider's domain, and NONE renders the path alone.
+        public let scheme: WorkloadIdentityProviderSchemeType
+        /// The rendered naming root of the provider. Present only when a domain is claimed.
+        public let workloadIdentityDomain: String?
+
+        @inlinable
+        public init(arn: String, createDate: Date, description: String? = nil, providerId: String, providerName: String, resourceScope: WorkloadIdentityProviderScopeType, scheme: WorkloadIdentityProviderSchemeType, workloadIdentityDomain: String? = nil) {
+            self.arn = arn
+            self.createDate = createDate
+            self.description = description
+            self.providerId = providerId
+            self.providerName = providerName
+            self.resourceScope = resourceScope
+            self.scheme = scheme
+            self.workloadIdentityDomain = workloadIdentityDomain
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createDate = "CreateDate"
+            case description = "Description"
+            case providerId = "ProviderId"
+            case providerName = "ProviderName"
+            case resourceScope = "ResourceScope"
+            case scheme = "Scheme"
+            case workloadIdentityDomain = "WorkloadIdentityDomain"
+        }
+    }
+
+    public struct WorkloadIdentityReplacementValueEntry: AWSEncodableShape {
+        /// The values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+        @CustomCoding<StandardArrayCoder<String>>
+        public var values: [String]
+
+        @inlinable
+        public init(values: [String]) {
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.values, name: "values", parent: name, max: 20)
+            try self.validate(self.values, name: "values", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case values = "Values"
+        }
+    }
+
+    public struct WorkloadIdentityTemplateDefinitionType: AWSEncodableShape {
+        /// The values the definition leaves open, keyed by the name the definition gives each one.
+        @OptionalCustomCoding<StandardDictionaryCoder<String, WorkloadIdentityReplacementValueEntry>>
+        public var replacementValues: [String: WorkloadIdentityReplacementValueEntry]?
+        /// The Amazon Resource Name (ARN) of the service-owned template definition to render from.
+        public let templateDefinitionArn: String
+
+        @inlinable
+        public init(replacementValues: [String: WorkloadIdentityReplacementValueEntry]? = nil, templateDefinitionArn: String) {
+            self.replacementValues = replacementValues
+            self.templateDefinitionArn = templateDefinitionArn
+        }
+
+        public func validate(name: String) throws {
+            try self.replacementValues?.forEach {
+                try $0.value.validate(name: "\(name).replacementValues[\"\($0.key)\"]")
+            }
+            try self.validate(self.replacementValues, name: "replacementValues", parent: name, max: 30)
+            try self.validate(self.templateDefinitionArn, name: "templateDefinitionArn", parent: name, max: 2048)
+            try self.validate(self.templateDefinitionArn, name: "templateDefinitionArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case replacementValues = "ReplacementValues"
+            case templateDefinitionArn = "TemplateDefinitionArn"
+        }
+    }
+
+    public struct WorkloadIdentityTemplateSummary: AWSDecodableShape {
+        /// The template's own Amazon Resource Name (ARN). For more information about ARNs, see Amazon Resource Names (ARNs) in the Amazon Web Services General Reference.
+        public let arn: String
+        /// The date and time, in ISO 8601 date-time format, when the template was created.
+        public let createDate: Date
+        /// The description of the template.
+        public let description: String?
+        /// The name of the template, and the leaf of its own resource ARN.
+        public let name: String
+        /// The pattern that workload identifiers are rendered from.
+        public let pathPattern: String
+        /// The namespace the pattern sits under.
+        public let pathPrefix: String?
+        /// The scope the template is stored at.
+        public let resourceScope: WorkloadIdentityResourceScopeType
+        /// The Amazon Resource Name (ARN) of the provider the template was created under.
+        public let workloadIdentityProviderArn: String
+
+        @inlinable
+        public init(arn: String, createDate: Date, description: String? = nil, name: String, pathPattern: String, pathPrefix: String? = nil, resourceScope: WorkloadIdentityResourceScopeType, workloadIdentityProviderArn: String) {
+            self.arn = arn
+            self.createDate = createDate
+            self.description = description
+            self.name = name
+            self.pathPattern = pathPattern
+            self.pathPrefix = pathPrefix
+            self.resourceScope = resourceScope
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createDate = "CreateDate"
+            case description = "Description"
+            case name = "Name"
+            case pathPattern = "PathPattern"
+            case pathPrefix = "PathPrefix"
+            case resourceScope = "ResourceScope"
+            case workloadIdentityProviderArn = "WorkloadIdentityProviderArn"
+        }
+    }
+
+    public struct WorkloadIdentityX509OutboundSignerDetail: AWSDecodableShape {
+        /// The certificate authority that you attached, read back.
+        public let configuration: WorkloadIdentityPrivateCa?
+        /// The date and time, in ISO 8601 date-time format, when the signer's trust material stops being published. Absent while the trust material stays published. Once set, it is later than EndSigningTime, because the trust material outlives the signing window so that credentials the signer already issued keep verifying until they expire.
+        public let discoveryExpirationTime: Date?
+        /// The date and time, in ISO 8601 date-time format, when the signer stops or stopped signing. Absent while the signer has no scheduled end, which is the steady state. It is set once a rotation, a disable or a delete takes the signer out of service.
+        public let endSigningTime: Date?
+        /// The date and time, in ISO 8601 date-time format, when the signer begins or began signing.
+        public let startSigningTime: Date?
+        /// The signer's status, which IAM derives from the signer's times rather than storing. For what each value means, see WorkloadIdentityOutboundSignerSummary.
+        public let status: WorkloadIdentityOutboundSignerStatusType?
+
+        @inlinable
+        public init(configuration: WorkloadIdentityPrivateCa? = nil, discoveryExpirationTime: Date? = nil, endSigningTime: Date? = nil, startSigningTime: Date? = nil, status: WorkloadIdentityOutboundSignerStatusType? = nil) {
+            self.configuration = configuration
+            self.discoveryExpirationTime = discoveryExpirationTime
+            self.endSigningTime = endSigningTime
+            self.startSigningTime = startSigningTime
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuration = "Configuration"
+            case discoveryExpirationTime = "DiscoveryExpirationTime"
+            case endSigningTime = "EndSigningTime"
+            case startSigningTime = "StartSigningTime"
+            case status = "Status"
+        }
+    }
+
+    public struct WorkloadIdentityOutboundSignerConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Web Services Private CA certificate authority of the X.509 signer.
+        public let x509: WorkloadIdentityPrivateCa?
+
+        @inlinable
+        public init(x509: WorkloadIdentityPrivateCa? = nil) {
+            self.x509 = x509
+        }
+
+        public func validate(name: String) throws {
+            try self.x509?.validate(name: "\(name).x509")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case x509 = "X509"
+        }
+    }
 }
 
 // MARK: - Errors
@@ -9353,6 +11246,7 @@ public struct IAMErrorType: AWSErrorType {
         case nameConflictException = "NameConflict"
         case noSuchEntityException = "NoSuchEntity"
         case openIdIdpCommunicationErrorException = "OpenIdIdpCommunicationError"
+        case organizationLevelResourcesExistException = "OrganizationLevelResourcesExistException"
         case organizationNotFoundException = "OrganizationNotFoundException"
         case organizationNotInAllFeaturesModeException = "OrganizationNotInAllFeaturesModeException"
         case passwordPolicyViolationException = "PasswordPolicyViolation"
@@ -9436,6 +11330,8 @@ public struct IAMErrorType: AWSErrorType {
     public static var noSuchEntityException: Self { .init(.noSuchEntityException) }
     /// The request failed because IAM cannot connect to the OpenID Connect identity provider URL.
     public static var openIdIdpCommunicationErrorException: Self { .init(.openIdIdpCommunicationErrorException) }
+    /// The request was rejected because your organization still has organization-level resources. Delete them before you disable organization-level resources for your organization.
+    public static var organizationLevelResourcesExistException: Self { .init(.organizationLevelResourcesExistException) }
     /// The request was rejected because no organization is associated with your account.
     public static var organizationNotFoundException: Self { .init(.organizationNotFoundException) }
     /// The request was rejected because your organization does not have All features enabled. For more information, see Available feature sets in the Organizations User Guide.

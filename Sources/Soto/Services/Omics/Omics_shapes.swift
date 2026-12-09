@@ -297,6 +297,12 @@ extension Omics {
         public var description: String { return self.rawValue }
     }
 
+    public enum RunOutputUriPrefixMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case noneWithOverwrite = "NONE_WITH_OVERWRITE"
+        case serviceDefined = "SERVICE_DEFINED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RunRetentionMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case remove = "REMOVE"
         case retain = "RETAIN"
@@ -1230,7 +1236,7 @@ extension Omics {
     public struct ContainerRegistryMap: AWSEncodableShape & AWSDecodableShape {
         /// Image mappings specify path mappings between the ECR private repository and their corresponding external repositories.
         public let imageMappings: [ImageMapping]?
-        /// Mapping that provides the ECR repository path where upstream container images are pulled and synchronized.
+        /// The mappings between upstream container registries and repository prefixes in your Amazon Elastic Container Registry (Amazon ECR) private registry. The list can include both pull through cache mappings and mappings for registries that Amazon Web Services HealthOmics copies images from.
         public let registryMappings: [RegistryMapping]?
 
         @inlinable
@@ -2553,7 +2559,7 @@ extension Omics {
         public let cacheId: String?
         /// Optional configuration name to use for the workflow run.
         public let configurationName: String?
-        /// Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles).
+        /// Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration).
         public let engineSettings: AWSDocument?
         /// The verbosity level for CloudWatch Logs emitted during each run.
         public let logLevel: RunLogLevel?
@@ -2569,6 +2575,8 @@ extension Omics {
         public let parameters: AWSDocument?
         /// An integer priority for the workflow runs. Higher values correspond to higher priority. A value of 0 corresponds to the lowest priority. Can be overridden per run.
         public let priority: Int?
+        /// Specifies whether each workflow run in the batch can read inputs from Amazon Simple Storage Service (Amazon S3) buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is false.
+        public let requesterPaysEnabled: Bool?
         /// The retention behavior for runs after completion.
         public let retentionMode: RunRetentionMode?
         /// The IAM role ARN that grants HealthOmics permissions to access required Amazon Web Services resources such as Amazon S3 and CloudWatch. The role must have the same permissions required for individual StartRun calls.
@@ -2595,7 +2603,7 @@ extension Omics {
         public let workflowVersionName: String?
 
         @inlinable
-        public init(cacheBehavior: CacheBehavior? = nil, cacheId: String? = nil, configurationName: String? = nil, engineSettings: AWSDocument? = nil, logLevel: RunLogLevel? = nil, name: String? = nil, networkingMode: NetworkingMode? = nil, outputBucketOwnerId: String? = nil, outputUri: String? = nil, parameters: AWSDocument? = nil, priority: Int? = nil, retentionMode: RunRetentionMode? = nil, roleArn: String, runGroupId: String? = nil, runTags: [String: String]? = nil, scratchStorageMode: ScratchStorageMode? = nil, sessionPolicy: String? = nil, storageCapacity: Int? = nil, storageType: StorageType? = nil, workflowId: String, workflowOwnerId: String? = nil, workflowType: WorkflowType? = nil, workflowVersionName: String? = nil) {
+        public init(cacheBehavior: CacheBehavior? = nil, cacheId: String? = nil, configurationName: String? = nil, engineSettings: AWSDocument? = nil, logLevel: RunLogLevel? = nil, name: String? = nil, networkingMode: NetworkingMode? = nil, outputBucketOwnerId: String? = nil, outputUri: String? = nil, parameters: AWSDocument? = nil, priority: Int? = nil, requesterPaysEnabled: Bool? = nil, retentionMode: RunRetentionMode? = nil, roleArn: String, runGroupId: String? = nil, runTags: [String: String]? = nil, scratchStorageMode: ScratchStorageMode? = nil, sessionPolicy: String? = nil, storageCapacity: Int? = nil, storageType: StorageType? = nil, workflowId: String, workflowOwnerId: String? = nil, workflowType: WorkflowType? = nil, workflowVersionName: String? = nil) {
             self.cacheBehavior = cacheBehavior
             self.cacheId = cacheId
             self.configurationName = configurationName
@@ -2607,6 +2615,7 @@ extension Omics {
             self.outputUri = outputUri
             self.parameters = parameters
             self.priority = priority
+            self.requesterPaysEnabled = requesterPaysEnabled
             self.retentionMode = retentionMode
             self.roleArn = roleArn
             self.runGroupId = runGroupId
@@ -2672,6 +2681,7 @@ extension Omics {
             case outputUri = "outputUri"
             case parameters = "parameters"
             case priority = "priority"
+            case requesterPaysEnabled = "requesterPaysEnabled"
             case retentionMode = "retentionMode"
             case roleArn = "roleArn"
             case runGroupId = "runGroupId"
@@ -4708,10 +4718,16 @@ extension Omics {
         public let networkingMode: NetworkingMode?
         /// The run's output URI.
         public let outputUri: String?
+        /// The service returns the value that the StartRun request specified for outputUriPrefixMode. The service returns SERVICE_DEFINED if the request did not specify a value.
+        public let outputUriPrefixMode: RunOutputUriPrefixMode?
         /// The run's parameters.
         public let parameters: AWSDocument?
+        /// For a run that you started with parametersUri, the service returns the location of the run parameters in this field instead of parameters. The value is one of the following values:   A presigned HTTPS URL for the copy of the parameters file that Amazon Web Services HealthOmics stores for the run   The S3 URI that you submitted, if Amazon Web Services HealthOmics has not stored a copy of the file yet or the run failed validation   A presigned URL expires after a limited time. Call GetRun again to get a new URL. Treat the URL as a credential and do not share it. If the run failed because the parameters were not valid, check failureReason and statusMessage.
+        public let parametersUri: String?
         /// The run's priority.
         public let priority: Int?
+        /// Specifies whether this workflow run can read inputs from Amazon S3 buckets that use Requester Pays, as set in the StartRun or StartRunBatch request.
+        public let requesterPaysEnabled: Bool?
         /// The run's resource digests.
         public let resourceDigests: [String: String]?
         /// The run's retention mode.
@@ -4762,7 +4778,7 @@ extension Omics {
         public let workflowVersionName: String?
 
         @inlinable
-        public init(accelerators: Accelerators? = nil, arn: String? = nil, batchId: String? = nil, cacheBehavior: CacheBehavior? = nil, cacheId: String? = nil, configuration: ConfigurationDetails? = nil, creationTime: Date? = nil, definition: String? = nil, digest: String? = nil, engineSettings: AWSDocument? = nil, engineVersion: String? = nil, failureReason: String? = nil, id: String? = nil, logLevel: RunLogLevel? = nil, logLocation: RunLogLocation? = nil, name: String? = nil, networkingMode: NetworkingMode? = nil, outputUri: String? = nil, parameters: AWSDocument? = nil, priority: Int? = nil, resourceDigests: [String: String]? = nil, retentionMode: RunRetentionMode? = nil, roleArn: String? = nil, runGroupId: String? = nil, runId: String? = nil, runOutputUri: String? = nil, scratchStorageMode: ScratchStorageMode? = nil, sessionPolicy: String? = nil, startedBy: String? = nil, startTime: Date? = nil, status: RunStatus? = nil, statusMessage: String? = nil, stopTime: Date? = nil, storageCapacity: Int? = nil, storageType: StorageType? = nil, tags: [String: String]? = nil, uuid: String? = nil, vpcConfig: VpcConfigResponse? = nil, workflowId: String? = nil, workflowOwnerId: String? = nil, workflowType: WorkflowType? = nil, workflowUuid: String? = nil, workflowVersionName: String? = nil) {
+        public init(accelerators: Accelerators? = nil, arn: String? = nil, batchId: String? = nil, cacheBehavior: CacheBehavior? = nil, cacheId: String? = nil, configuration: ConfigurationDetails? = nil, creationTime: Date? = nil, definition: String? = nil, digest: String? = nil, engineSettings: AWSDocument? = nil, engineVersion: String? = nil, failureReason: String? = nil, id: String? = nil, logLevel: RunLogLevel? = nil, logLocation: RunLogLocation? = nil, name: String? = nil, networkingMode: NetworkingMode? = nil, outputUri: String? = nil, outputUriPrefixMode: RunOutputUriPrefixMode? = nil, parameters: AWSDocument? = nil, parametersUri: String? = nil, priority: Int? = nil, requesterPaysEnabled: Bool? = nil, resourceDigests: [String: String]? = nil, retentionMode: RunRetentionMode? = nil, roleArn: String? = nil, runGroupId: String? = nil, runId: String? = nil, runOutputUri: String? = nil, scratchStorageMode: ScratchStorageMode? = nil, sessionPolicy: String? = nil, startedBy: String? = nil, startTime: Date? = nil, status: RunStatus? = nil, statusMessage: String? = nil, stopTime: Date? = nil, storageCapacity: Int? = nil, storageType: StorageType? = nil, tags: [String: String]? = nil, uuid: String? = nil, vpcConfig: VpcConfigResponse? = nil, workflowId: String? = nil, workflowOwnerId: String? = nil, workflowType: WorkflowType? = nil, workflowUuid: String? = nil, workflowVersionName: String? = nil) {
             self.accelerators = accelerators
             self.arn = arn
             self.batchId = batchId
@@ -4781,8 +4797,11 @@ extension Omics {
             self.name = name
             self.networkingMode = networkingMode
             self.outputUri = outputUri
+            self.outputUriPrefixMode = outputUriPrefixMode
             self.parameters = parameters
+            self.parametersUri = parametersUri
             self.priority = priority
+            self.requesterPaysEnabled = requesterPaysEnabled
             self.resourceDigests = resourceDigests
             self.retentionMode = retentionMode
             self.roleArn = roleArn
@@ -4827,8 +4846,11 @@ extension Omics {
             case name = "name"
             case networkingMode = "networkingMode"
             case outputUri = "outputUri"
+            case outputUriPrefixMode = "outputUriPrefixMode"
             case parameters = "parameters"
+            case parametersUri = "parametersUri"
             case priority = "priority"
+            case requesterPaysEnabled = "requesterPaysEnabled"
             case resourceDigests = "resourceDigests"
             case retentionMode = "retentionMode"
             case roleArn = "roleArn"
@@ -5863,7 +5885,7 @@ extension Omics {
     }
 
     public struct InlineSetting: AWSEncodableShape {
-        /// Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles). Overrides defaultRunSetting.engineSettings for this run.
+        /// Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration). Overrides defaultRunSetting.engineSettings for this run.
         public let engineSettings: AWSDocument?
         /// An optional user-friendly name for this run.
         public let name: String?
@@ -8057,6 +8079,8 @@ extension Omics {
     }
 
     public struct RegistryMapping: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that holds the credentials for the upstream registry. You must specify this value when Amazon Elastic Container Registry (Amazon ECR) doesn't support pull through cache for the upstream registry. HealthOmics supports only some of these registries. The workflow role must have permission to call the secretsmanager:GetSecretValue operation on the secret. For more information about the supported registries, see Container images in the Amazon Web Services HealthOmics User Guide.
+        public let credentialArn: String?
         /// Account ID of the account that owns the upstream container image.
         public let ecrAccountId: String?
         /// The repository prefix to use in the ECR private repository.
@@ -8067,7 +8091,8 @@ extension Omics {
         public let upstreamRepositoryPrefix: String?
 
         @inlinable
-        public init(ecrAccountId: String? = nil, ecrRepositoryPrefix: String? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil) {
+        public init(credentialArn: String? = nil, ecrAccountId: String? = nil, ecrRepositoryPrefix: String? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil) {
+            self.credentialArn = credentialArn
             self.ecrAccountId = ecrAccountId
             self.ecrRepositoryPrefix = ecrRepositoryPrefix
             self.upstreamRegistryUrl = upstreamRegistryUrl
@@ -8075,6 +8100,9 @@ extension Omics {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.credentialArn, name: "credentialArn", parent: name, max: 2048)
+            try self.validate(self.credentialArn, name: "credentialArn", parent: name, min: 20)
+            try self.validate(self.credentialArn, name: "credentialArn", parent: name, pattern: "^arn:aws(-\\w+)*:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9\\/_+=.@-]+$")
             try self.validate(self.ecrAccountId, name: "ecrAccountId", parent: name, max: 12)
             try self.validate(self.ecrAccountId, name: "ecrAccountId", parent: name, min: 12)
             try self.validate(self.ecrAccountId, name: "ecrAccountId", parent: name, pattern: "^[0-9]+$")
@@ -8090,6 +8118,7 @@ extension Omics {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case credentialArn = "credentialArn"
             case ecrAccountId = "ecrAccountId"
             case ecrRepositoryPrefix = "ecrRepositoryPrefix"
             case upstreamRegistryUrl = "upstreamRegistryUrl"
@@ -9245,7 +9274,7 @@ extension Omics {
         public let cacheId: String?
         /// Optional configuration name to use for the workflow run.
         public let configurationName: String?
-        /// Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles).
+        /// Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration).
         public let engineSettings: AWSDocument?
         /// A log level for the run.
         public let logLevel: RunLogLevel?
@@ -9255,10 +9284,16 @@ extension Omics {
         public let networkingMode: NetworkingMode?
         /// An output S3 URI for the run. The S3 bucket must be in the same region as the workflow. The role ARN must have permission to write to this S3 bucket.
         public let outputUri: String
-        /// Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation.
+        /// You can control the path prefixes that the service adds beneath outputUri. If you don't specify a value, the service uses SERVICE_DEFINED, which adds a run-specific prefix.
+        public let outputUriPrefixMode: RunOutputUriPrefixMode?
+        /// Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation. To supply the parameters in a file in S3 instead, use parametersUri. Specify either parameters or parametersUri, not both.
         public let parameters: AWSDocument?
+        /// The S3 URI of a JSON file that contains the run parameters. Use this field instead of parameters when your parameters are too large for the request. Specify either parameters or parametersUri, not both. Amazon Web Services HealthOmics validates the file after StartRun returns. If the file isn't valid, Amazon Web Services HealthOmics fails the run with the failure reason INVALID_RUN_PARAMETERS. For more information about permissions, limits, and other requirements, see Amazon Web Services HealthOmics run inputs and Amazon Web Services HealthOmics service quotas in the Amazon Web Services HealthOmics User Guide.
+        public let parametersUri: String?
         /// Use the run priority (highest: 1) to establish the order of runs in a run group when you start a run. If multiple runs share the same priority, the run that was initiated first will have the higher priority. Runs that do not belong to a run group can be assigned a priority. The priorities of these runs are ranked among other runs that are not in a run group. For more information, see Run priority in the Amazon Web Services HealthOmics User Guide.
         public let priority: Int?
+        /// Specifies whether the workflow run that this request starts can read inputs from Amazon S3 buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is false.
+        public let requesterPaysEnabled: Bool?
         /// An idempotency token used to dedupe retry requests so that duplicate runs are not created.
         public let requestId: String
         /// The retention mode for the run. The default value is RETAIN.  Amazon Web Services HealthOmics stores a fixed number of runs that are available to the console and API. In the default mode (RETAIN), you need to remove runs manually when the number of run exceeds the maximum. If you set the retention mode to REMOVE, Amazon Web Services HealthOmics automatically removes runs (that have mode set to REMOVE) when the number of run exceeds the maximum. All run logs are available in CloudWatch logs, if you need information about a run that is no longer available to the API. For more information about retention mode, see Specifying run retention mode in the Amazon Web Services HealthOmics User Guide.
@@ -9289,7 +9324,7 @@ extension Omics {
         public let workflowVersionName: String?
 
         @inlinable
-        public init(cacheBehavior: CacheBehavior? = nil, cacheId: String? = nil, configurationName: String? = nil, engineSettings: AWSDocument? = nil, logLevel: RunLogLevel? = nil, name: String? = nil, networkingMode: NetworkingMode? = nil, outputUri: String, parameters: AWSDocument? = nil, priority: Int? = nil, requestId: String = StartRunRequest.idempotencyToken(), retentionMode: RunRetentionMode? = nil, roleArn: String, runGroupId: String? = nil, runId: String? = nil, scratchStorageMode: ScratchStorageMode? = nil, sessionPolicy: String? = nil, storageCapacity: Int? = nil, storageType: StorageType? = nil, tags: [String: String]? = nil, workflowId: String? = nil, workflowOwnerId: String? = nil, workflowType: WorkflowType? = nil, workflowVersionName: String? = nil) {
+        public init(cacheBehavior: CacheBehavior? = nil, cacheId: String? = nil, configurationName: String? = nil, engineSettings: AWSDocument? = nil, logLevel: RunLogLevel? = nil, name: String? = nil, networkingMode: NetworkingMode? = nil, outputUri: String, outputUriPrefixMode: RunOutputUriPrefixMode? = nil, parameters: AWSDocument? = nil, parametersUri: String? = nil, priority: Int? = nil, requesterPaysEnabled: Bool? = nil, requestId: String = StartRunRequest.idempotencyToken(), retentionMode: RunRetentionMode? = nil, roleArn: String, runGroupId: String? = nil, runId: String? = nil, scratchStorageMode: ScratchStorageMode? = nil, sessionPolicy: String? = nil, storageCapacity: Int? = nil, storageType: StorageType? = nil, tags: [String: String]? = nil, workflowId: String? = nil, workflowOwnerId: String? = nil, workflowType: WorkflowType? = nil, workflowVersionName: String? = nil) {
             self.cacheBehavior = cacheBehavior
             self.cacheId = cacheId
             self.configurationName = configurationName
@@ -9298,8 +9333,11 @@ extension Omics {
             self.name = name
             self.networkingMode = networkingMode
             self.outputUri = outputUri
+            self.outputUriPrefixMode = outputUriPrefixMode
             self.parameters = parameters
+            self.parametersUri = parametersUri
             self.priority = priority
+            self.requesterPaysEnabled = requesterPaysEnabled
             self.requestId = requestId
             self.retentionMode = retentionMode
             self.roleArn = roleArn
@@ -9329,6 +9367,9 @@ extension Omics {
             try self.validate(self.outputUri, name: "outputUri", parent: name, max: 750)
             try self.validate(self.outputUri, name: "outputUri", parent: name, min: 1)
             try self.validate(self.outputUri, name: "outputUri", parent: name, pattern: "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$")
+            try self.validate(self.parametersUri, name: "parametersUri", parent: name, max: 1093)
+            try self.validate(self.parametersUri, name: "parametersUri", parent: name, min: 1)
+            try self.validate(self.parametersUri, name: "parametersUri", parent: name, pattern: "^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/.+$")
             try self.validate(self.requestId, name: "requestId", parent: name, max: 128)
             try self.validate(self.requestId, name: "requestId", parent: name, min: 1)
             try self.validate(self.requestId, name: "requestId", parent: name, pattern: "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$")
@@ -9367,8 +9408,11 @@ extension Omics {
             case name = "name"
             case networkingMode = "networkingMode"
             case outputUri = "outputUri"
+            case outputUriPrefixMode = "outputUriPrefixMode"
             case parameters = "parameters"
+            case parametersUri = "parametersUri"
             case priority = "priority"
+            case requesterPaysEnabled = "requesterPaysEnabled"
             case requestId = "requestId"
             case retentionMode = "retentionMode"
             case roleArn = "roleArn"
@@ -10545,11 +10589,14 @@ extension Omics {
         public let securityGroupIds: [String]?
         /// List of subnet IDs. Maximum of 16 subnets allowed.
         public let subnetIds: [String]?
+        /// The Amazon Web Services account ID of the cross-account VPC owner for RAM-shared VPC configurations.
+        public let vpcOwnerAccountId: String?
 
         @inlinable
-        public init(securityGroupIds: [String]? = nil, subnetIds: [String]? = nil) {
+        public init(securityGroupIds: [String]? = nil, subnetIds: [String]? = nil, vpcOwnerAccountId: String? = nil) {
             self.securityGroupIds = securityGroupIds
             self.subnetIds = subnetIds
+            self.vpcOwnerAccountId = vpcOwnerAccountId
         }
 
         public func validate(name: String) throws {
@@ -10563,11 +10610,15 @@ extension Omics {
                 try validate($0, name: "subnetIds[]", parent: name, min: 8)
                 try validate($0, name: "subnetIds[]", parent: name, pattern: "^subnet-[0-9a-f]+$")
             }
+            try self.validate(self.vpcOwnerAccountId, name: "vpcOwnerAccountId", parent: name, max: 12)
+            try self.validate(self.vpcOwnerAccountId, name: "vpcOwnerAccountId", parent: name, min: 12)
+            try self.validate(self.vpcOwnerAccountId, name: "vpcOwnerAccountId", parent: name, pattern: "^[0-9]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case securityGroupIds = "securityGroupIds"
             case subnetIds = "subnetIds"
+            case vpcOwnerAccountId = "vpcOwnerAccountId"
         }
     }
 
@@ -10578,18 +10629,22 @@ extension Omics {
         public let subnetIds: [String]?
         /// VPC ID computed from the provided subnet IDs.
         public let vpcId: String?
+        /// The Amazon Web Services account ID of the cross-account VPC owner for RAM-shared VPC configurations.
+        public let vpcOwnerAccountId: String?
 
         @inlinable
-        public init(securityGroupIds: [String]? = nil, subnetIds: [String]? = nil, vpcId: String? = nil) {
+        public init(securityGroupIds: [String]? = nil, subnetIds: [String]? = nil, vpcId: String? = nil, vpcOwnerAccountId: String? = nil) {
             self.securityGroupIds = securityGroupIds
             self.subnetIds = subnetIds
             self.vpcId = vpcId
+            self.vpcOwnerAccountId = vpcOwnerAccountId
         }
 
         private enum CodingKeys: String, CodingKey {
             case securityGroupIds = "securityGroupIds"
             case subnetIds = "subnetIds"
             case vpcId = "vpcId"
+            case vpcOwnerAccountId = "vpcOwnerAccountId"
         }
     }
 

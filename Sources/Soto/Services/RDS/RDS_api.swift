@@ -97,6 +97,41 @@ public struct RDS: AWSService {
 
     // MARK: API Calls
 
+    /// Adds an Aurora DB cluster to a DB cluster group. The DB cluster must use the same database engine as the DB cluster group. The DB cluster's maintenance window can't overlap the backup window of the DB cluster group, and its backup retention period must be at least the backup retention period of the DB cluster group.
+    @Sendable
+    @inlinable
+    public func addDBClusterToDBClusterGroup(_ input: AddDBClusterToDBClusterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "AddDBClusterToDBClusterGroup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds an Aurora DB cluster to a DB cluster group. The DB cluster must use the same database engine as the DB cluster group. The DB cluster's maintenance window can't overlap the backup window of the DB cluster group, and its backup retention period must be at least the backup retention period of the DB cluster group.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of the DB cluster group to add the DB cluster to.
+    ///   - dbClusterGroupUpgradeWave: The upgrade wave to assign to the DB cluster in the DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number. To change the wave later, use ModifyDBCluster. Default: 1  Constraints: Must be a value from 1 to 10.
+    ///   - dbClusterIdentifier: The identifier of the DB cluster to add to the DB cluster group.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func addDBClusterToDBClusterGroup(
+        dbClusterGroupIdentifier: String,
+        dbClusterGroupUpgradeWave: Int? = nil,
+        dbClusterIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = AddDBClusterToDBClusterGroupMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterGroupUpgradeWave: dbClusterGroupUpgradeWave, 
+            dbClusterIdentifier: dbClusterIdentifier
+        )
+        return try await self.addDBClusterToDBClusterGroup(input, logger: logger)
+    }
+
     /// Associates an Identity and Access Management (IAM) role with a DB cluster.
     @Sendable
     @inlinable
@@ -247,7 +282,7 @@ public struct RDS: AWSService {
     /// Applies a pending maintenance action to a resource (for example, to a DB instance).
     ///
     /// Parameters:
-    ///   - applyAction: The pending maintenance action to apply to this resource. Valid Values:    ca-certificate-rotation     db-upgrade     hardware-maintenance     os-upgrade     system-update    For more information about these actions, see Maintenance actions for Amazon Aurora or Maintenance actions for Amazon RDS.
+    ///   - applyAction: The pending maintenance action to apply to this resource. Valid Values:    ca-certificate-rotation     db-upgrade     hardware-maintenance     os-upgrade     serverless-platform-version-update     system-update    For more information about these actions, see Maintenance actions for Amazon Aurora or Maintenance actions for Amazon RDS.
     ///   - optInType: A value that specifies the type of opt-in request, or undoes an opt-in request. An opt-in request of type immediate can't be undone. Valid Values:    immediate - Apply the maintenance action immediately.    next-maintenance - Apply the maintenance action during the next maintenance window for the resource.    undo-opt-in - Cancel any existing next-maintenance opt-in requests.
     ///   - resourceIdentifier: The RDS Amazon Resource Name (ARN) of the resource that the pending maintenance action applies to. For information about creating an ARN, see  Constructing an RDS Amazon Resource Name (ARN).
     ///   - logger: Logger use during operation
@@ -343,6 +378,35 @@ public struct RDS: AWSService {
             useEarliestTimeOnPointInTimeUnavailable: useEarliestTimeOnPointInTimeUnavailable
         )
         return try await self.backtrackDBCluster(input, logger: logger)
+    }
+
+    /// Cancels a DB capacity reservation. Amazon RDS changes the state of the reservation to cancelled and stops reporting available capacity for it. Amazon RDS then releases the reserved capacity. A DB instance that uses the reservation keeps running. It continues on unreserved capacity, and Amazon RDS doesn't stop it or modify it. However, Amazon RDS no longer reserves capacity for the DB instance. If Amazon RDS later moves the DB instance to different hardware, for example during hardware maintenance, that move can fail when the Amazon Web Services Region has insufficient capacity for the DB instance class. You can't cancel a reservation in the active state during a capacity commitment. The response of DescribeDBCapacityReservations reports the end of the commitment in CommitmentInfo. Constraints:   The reservation must be in the active, assessing, or delayed state.   The reservation must not be past its end date.
+    @Sendable
+    @inlinable
+    public func cancelDBCapacityReservation(_ input: CancelDBCapacityReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelDBCapacityReservationResponse {
+        try await self.client.execute(
+            operation: "CancelDBCapacityReservation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Cancels a DB capacity reservation. Amazon RDS changes the state of the reservation to cancelled and stops reporting available capacity for it. Amazon RDS then releases the reserved capacity. A DB instance that uses the reservation keeps running. It continues on unreserved capacity, and Amazon RDS doesn't stop it or modify it. However, Amazon RDS no longer reserves capacity for the DB instance. If Amazon RDS later moves the DB instance to different hardware, for example during hardware maintenance, that move can fail when the Amazon Web Services Region has insufficient capacity for the DB instance class. You can't cancel a reservation in the active state during a capacity commitment. The response of DescribeDBCapacityReservations reports the end of the commitment in CommitmentInfo. Constraints:   The reservation must be in the active, assessing, or delayed state.   The reservation must not be past its end date.
+    ///
+    /// Parameters:
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation to cancel. You can specify the identifier, which has the prefix dbcr-, or the reservation name.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func cancelDBCapacityReservation(
+        dbCapacityReservationIdentifier: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CancelDBCapacityReservationResponse {
+        let input = CancelDBCapacityReservationRequest(
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier
+        )
+        return try await self.cancelDBCapacityReservation(input, logger: logger)
     }
 
     /// Cancels an export task in progress that is exporting a snapshot or cluster to Amazon S3. Any data that has already been written to the S3 bucket isn't removed.
@@ -510,7 +574,7 @@ public struct RDS: AWSService {
     /// Copies the specified DB snapshot. The source DB snapshot must be in the available state. You can copy a snapshot from one Amazon Web Services Region to another. In that case, the Amazon Web Services Region where you call the CopyDBSnapshot operation is the destination Amazon Web Services Region for the DB snapshot copy. This command doesn't apply to RDS Custom. For more information about copying snapshots, see Copying a DB Snapshot in the Amazon RDS User Guide.
     ///
     /// Parameters:
-    ///   - copyOptionGroup: Specifies whether to copy the DB option group associated with the source DB snapshot to the target Amazon Web Services account and associate with the target DB snapshot. The associated option group can be copied only with cross-account snapshot copy calls.
+    ///   - copyOptionGroup: Specifies whether to copy the DB option group associated with the source DB snapshot to the target Amazon Web Services account or Amazon Web Services Region and associate it with the target DB snapshot.
     ///   - copyTags: Specifies whether to copy all tags from the source DB snapshot to the target DB snapshot. By default, tags aren't copied.
     ///   - kmsKeyId: The Amazon Web Services KMS key identifier for an encrypted DB snapshot. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. If you copy an encrypted DB snapshot from your Amazon Web Services account, you can specify a value for this parameter to encrypt the copy with a new KMS key. If you don't specify a value for this parameter, then the copy of the DB snapshot is encrypted with the same Amazon Web Services KMS key as the source DB snapshot. If you copy an encrypted DB snapshot that is shared from another Amazon Web Services account, then you must specify a value for this parameter. If you specify this parameter when you copy an unencrypted snapshot, the copy is encrypted. If you copy an encrypted snapshot to a different Amazon Web Services Region, then you must specify an Amazon Web Services KMS key identifier for the destination Amazon Web Services Region. KMS keys are specific to the Amazon Web Services Region that they are created in, and you can't use KMS keys from one Amazon Web Services Region in another Amazon Web Services Region.
     ///   - optionGroupName: The name of an option group to associate with the copy of the snapshot. Specify this option if you are copying a snapshot from one Amazon Web Services Region to another, and your DB instance uses a nondefault option group. If your source DB instance uses Transparent Data Encryption for Oracle or Microsoft SQL Server, you must specify this option when copying across Amazon Web Services Regions. For more information, see Option group considerations in the Amazon RDS User Guide.
@@ -519,6 +583,7 @@ public struct RDS: AWSService {
     ///   - snapshotTarget: Configures the location where RDS will store copied snapshots. Valid Values:    local (Dedicated Local Zone)    outposts (Amazon Web Services Outposts)    region (Amazon Web Services Region)
     ///   - sourceDBSnapshotIdentifier: The identifier for the source DB snapshot. If the source snapshot is in the same Amazon Web Services Region as the copy, specify a valid DB snapshot identifier. For example, you might specify rds:mysql-instance1-snapshot-20130805. If you are copying from a shared manual DB snapshot, this parameter must be the Amazon Resource Name (ARN) of the shared DB snapshot. If the source snapshot is in a different Amazon Web Services Region than the copy, specify a valid DB snapshot ARN. You can also specify an ARN of a snapshot that is in a different account and a different Amazon Web Services Region. For example, you might specify arn:aws:rds:us-west-2:123456789012:snapshot:mysql-instance1-snapshot-20130805. Constraints:   Must specify a valid source snapshot in the "available" state.   Example: rds:mydb-2012-04-02-00-01  Example: arn:aws:rds:us-west-2:123456789012:snapshot:mysql-instance1-snapshot-20130805
     ///   - tags: 
+    ///   - tagSpecifications: Tags to assign to the copied option group. By default, the copied option group isn't tagged. Valid Values:     og - The copied option group.   Constraints:   Can only be specified when CopyOptionGroup is true
     ///   - targetCustomAvailabilityZone: The external custom Availability Zone (CAZ) identifier for the target CAZ. Example: rds-caz-aiqhTgQv.
     ///   - targetDBSnapshotIdentifier: The identifier for the copy of the snapshot. Constraints:   Can't be null, empty, or blank   Must contain from 1 to 255 letters, numbers, or hyphens   First character must be a letter   Can't end with a hyphen or contain two consecutive hyphens   Example: my-db-snapshot
     ///   - logger: Logger use during operation
@@ -533,6 +598,7 @@ public struct RDS: AWSService {
         snapshotTarget: String? = nil,
         sourceDBSnapshotIdentifier: String? = nil,
         tags: [Tag]? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
         targetCustomAvailabilityZone: String? = nil,
         targetDBSnapshotIdentifier: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -547,6 +613,7 @@ public struct RDS: AWSService {
             snapshotTarget: snapshotTarget, 
             sourceDBSnapshotIdentifier: sourceDBSnapshotIdentifier, 
             tags: tags, 
+            tagSpecifications: tagSpecifications, 
             targetCustomAvailabilityZone: targetCustomAvailabilityZone, 
             targetDBSnapshotIdentifier: targetDBSnapshotIdentifier
         )
@@ -616,6 +683,7 @@ public struct RDS: AWSService {
     ///   - targetDBParameterGroupName: The DB parameter group associated with the DB instance in the green environment. To test parameter changes, specify a DB parameter group that is different from the one associated with the source DB instance.
     ///   - targetEngineVersion: The engine version of the database in the green environment. Specify the engine version to upgrade to in the green environment.
     ///   - targetIops: The amount of Provisioned IOPS (input/output operations per second) to allocate for the green DB instance. For information about valid IOPS values, see Amazon RDS DB instance storage in the Amazon RDS User Guide. This setting doesn't apply to Amazon Aurora blue/green deployments.
+    ///   - targetResourceConfigurations: Specifies resource-level configuration overrides for the green environment. Each entry identifies a resource in the blue environment by its Amazon Resource Name (ARN). It defines the desired configuration for the corresponding resource in the green environment. Any resource that you don't include in this parameter retains the same configuration as its counterpart in the blue environment. Use this parameter when one or more resources in the green environment require a different configuration than what they have in the blue environment. Constraints:   You can't specify the same SourceArn in more than one entry.
     ///   - targetStorageThroughput: The storage throughput value for the green DB instance. This setting applies only to the gp3 storage type. This setting doesn't apply to Amazon Aurora blue/green deployments.
     ///   - targetStorageType: The storage type to associate with the green DB instance. Valid Values: gp2 | gp3 | io1 | io2  This setting doesn't apply to Amazon Aurora blue/green deployments.
     ///   - upgradeTargetStorageConfig: Whether to upgrade the storage file system configuration on the green database. This option migrates the green DB instance from the older 32-bit file system to the preferred configuration. For more information, see Upgrading the storage file system for a DB instance.
@@ -631,6 +699,7 @@ public struct RDS: AWSService {
         targetDBParameterGroupName: String? = nil,
         targetEngineVersion: String? = nil,
         targetIops: Int? = nil,
+        targetResourceConfigurations: [TargetResourceConfiguration]? = nil,
         targetStorageThroughput: Int? = nil,
         targetStorageType: String? = nil,
         upgradeTargetStorageConfig: Bool? = nil,
@@ -646,11 +715,56 @@ public struct RDS: AWSService {
             targetDBParameterGroupName: targetDBParameterGroupName, 
             targetEngineVersion: targetEngineVersion, 
             targetIops: targetIops, 
+            targetResourceConfigurations: targetResourceConfigurations, 
             targetStorageThroughput: targetStorageThroughput, 
             targetStorageType: targetStorageType, 
             upgradeTargetStorageConfig: upgradeTargetStorageConfig
         )
         return try await self.createBlueGreenDeployment(input, logger: logger)
+    }
+
+    /// Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and testing. Every branch has a time to live (TTL). When the TTL ends, Amazon RDS deletes the branch. A DB cluster can have up to 50 branches, or up to 10 branches for a free plan account. Branches that are being deleted count toward this quota. For the quota on branches per account, see Quotas for Amazon Aurora in the Amazon Aurora User Guide. CreateBranch returns the branch with the status creating.
+    @Sendable
+    @inlinable
+    public func createBranch(_ input: CreateBranchMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBranchResult {
+        try await self.client.execute(
+            operation: "CreateBranch", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and testing. Every branch has a time to live (TTL). When the TTL ends, Amazon RDS deletes the branch. A DB cluster can have up to 50 branches, or up to 10 branches for a free plan account. Branches that are being deleted count toward this quota. For the quota on branches per account, see Quotas for Amazon Aurora in the Amazon Aurora User Guide. CreateBranch returns the branch with the status creating.
+    ///
+    /// Parameters:
+    ///   - branchName: The name of the branch. The name must be unique among the branches of the root DB cluster. Branch names aren't case-sensitive. Amazon RDS keeps the name in the case that you specify, but a DB cluster can't have two branches whose names differ only in case. The following constraints apply to this parameter:   Must contain from 1 to 63 alphanumeric characters or hyphens.   First character must be a letter.   Example: my-feature-branch
+    ///   - scalingConfiguration: The capacity settings of the branch.
+    ///   - sourceBranchName: The name or Amazon Resource Name (ARN) of the branch to create the branch from. The source branch must belong to the DB cluster that you specify in SourceDBClusterIdentifier. If you don't specify this parameter, Amazon RDS creates the branch from the DB cluster. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.   The source branch must be available.   The source branch can't itself have been created from a branch.   The source branch must expire in at least 3600 seconds (1 hour).   Can't be specified with TtlSeconds.
+    ///   - sourceDBClusterIdentifier: The identifier of the DB cluster to create the branch from. If you specify SourceBranchName, this is the root DB cluster of the source branch. You can specify either of the following:   The name of the DB cluster.   The Amazon Resource Name (ARN) of the DB cluster.   You can't specify the DB cluster of a branch. The following constraints apply to this parameter:   Must match the identifier of an existing DB cluster.   The DB cluster and its writer DB instance must be available.   A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.
+    ///   - tags: Tags to assign to the branch.
+    ///   - ttlSeconds: The number of seconds after the branch is created that Amazon RDS deletes it. Default: 86400 (24 hours) The following constraints apply to this parameter:   Must be a value from 3600 (1 hour) to 7776000 (90 days).   Can't be specified with SourceBranchName. A branch created from a branch expires when its source branch expires.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createBranch(
+        branchName: String,
+        scalingConfiguration: BranchScalingConfiguration? = nil,
+        sourceBranchName: String? = nil,
+        sourceDBClusterIdentifier: String,
+        tags: [Tag]? = nil,
+        ttlSeconds: Int64? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateBranchResult {
+        let input = CreateBranchMessage(
+            branchName: branchName, 
+            scalingConfiguration: scalingConfiguration, 
+            sourceBranchName: sourceBranchName, 
+            sourceDBClusterIdentifier: sourceDBClusterIdentifier, 
+            tags: tags, 
+            ttlSeconds: ttlSeconds
+        )
+        return try await self.createBranch(input, logger: logger)
     }
 
     /// Creates a custom DB engine version (CEV).
@@ -715,7 +829,63 @@ public struct RDS: AWSService {
         return try await self.createCustomDBEngineVersion(input, logger: logger)
     }
 
-    /// Creates a new Amazon Aurora DB cluster or Multi-AZ DB cluster. If you create an Aurora DB cluster, the request creates an empty cluster. You must explicitly create the writer instance for your DB cluster using the CreateDBInstance operation. If you create a Multi-AZ DB cluster, the request creates a writer and two reader DB instances for you, each in a different Availability Zone. You can use the ReplicationSourceIdentifier parameter to create an Amazon Aurora DB cluster as a read replica of another DB cluster or Amazon RDS for MySQL or PostgreSQL DB instance. For more information about Amazon Aurora, see What is Amazon Aurora? in the Amazon Aurora User Guide. You can also use the ReplicationSourceIdentifier parameter to create a Multi-AZ DB cluster read replica with an RDS for MySQL or PostgreSQL DB instance as the source. For more information about Multi-AZ DB clusters, see Multi-AZ DB cluster deployments in the Amazon RDS User Guide. You can use the WithExpressConfiguration parameter to create an Aurora DB Cluster with express configuration and create cluster in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  You can use the AssociatedRoles parameter to associate one or more Amazon Web Services Identity and Access Management (IAM) roles with an Aurora DB cluster. Each associated role lets the DB cluster access other Amazon Web Services on your behalf, such as Amazon S3 for data import and export, or Amazon Web Services Lambda for invoking functions.
+    /// Creates a DB capacity reservation. A DB capacity reservation reserves compute and memory capacity for DB instances of one DB instance class and one database engine. Amazon RDS reserves that capacity in each Availability Zone that you specify. Amazon RDS reserves the same amount of capacity in every Availability Zone in the request. You set that amount with CapacityPerAvailabilityZone, and you set the Availability Zones with AvailabilityZones. The total reserved capacity is CapacityPerAvailabilityZone multiplied by the number of Availability Zones. Specify StartDate and CommitmentDuration together to create a future-dated reservation. A future-dated reservation reserves capacity for a period that starts later. Amazon RDS holds that capacity for the length of the commitment. A future-dated reservation has the following additional constraints:    DBInstanceClass must be a db.c, db.m, db.r, db.t, or db.x DB instance class. The letter after db. gives the DB instance class family. For example, db.x2g.xlarge qualifies, and db.z1d.xlarge doesn't.   If DBInstanceClass is a db.m or db.r DB instance class, it must be from generation 7 or later. The digit after the family letter gives the generation. For example, db.m7g.xlarge qualifies, and db.m5.xlarge doesn't. A db.c, db.t, or db.x DB instance class has no generation requirement.   The reserved capacity must total at least 32 vCPUs in each Availability Zone. Multiply CapacityPerAvailabilityZone by the number of vCPUs of the DB instance class. The product must be 32 or more.    CommitmentDuration must be at least 14 days. For a db.x DB instance class, it must be at least 84 days.    StartDate must be from 5 to 120 days in the future.   Therefore, a DB instance class with 2 vCPUs needs a CapacityPerAvailabilityZone of 16 or more, a class with 4 vCPUs needs 8 or more, a class with 8 vCPUs needs 4 or more, and a class with 16 vCPUs needs 2 or more. For the number of vCPUs of each DB instance class, see DB instance classes in the Amazon RDS User Guide.  You can't modify a future-dated reservation before it starts. You can't cancel a future-dated reservation in the scheduled state. You can't cancel a reservation in the active state during its capacity commitment. Therefore, you can't cancel a future-dated reservation from the time that Amazon RDS schedules it until the commitment ends.
+    @Sendable
+    @inlinable
+    public func createDBCapacityReservation(_ input: CreateDBCapacityReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBCapacityReservationResponse {
+        try await self.client.execute(
+            operation: "CreateDBCapacityReservation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a DB capacity reservation. A DB capacity reservation reserves compute and memory capacity for DB instances of one DB instance class and one database engine. Amazon RDS reserves that capacity in each Availability Zone that you specify. Amazon RDS reserves the same amount of capacity in every Availability Zone in the request. You set that amount with CapacityPerAvailabilityZone, and you set the Availability Zones with AvailabilityZones. The total reserved capacity is CapacityPerAvailabilityZone multiplied by the number of Availability Zones. Specify StartDate and CommitmentDuration together to create a future-dated reservation. A future-dated reservation reserves capacity for a period that starts later. Amazon RDS holds that capacity for the length of the commitment. A future-dated reservation has the following additional constraints:    DBInstanceClass must be a db.c, db.m, db.r, db.t, or db.x DB instance class. The letter after db. gives the DB instance class family. For example, db.x2g.xlarge qualifies, and db.z1d.xlarge doesn't.   If DBInstanceClass is a db.m or db.r DB instance class, it must be from generation 7 or later. The digit after the family letter gives the generation. For example, db.m7g.xlarge qualifies, and db.m5.xlarge doesn't. A db.c, db.t, or db.x DB instance class has no generation requirement.   The reserved capacity must total at least 32 vCPUs in each Availability Zone. Multiply CapacityPerAvailabilityZone by the number of vCPUs of the DB instance class. The product must be 32 or more.    CommitmentDuration must be at least 14 days. For a db.x DB instance class, it must be at least 84 days.    StartDate must be from 5 to 120 days in the future.   Therefore, a DB instance class with 2 vCPUs needs a CapacityPerAvailabilityZone of 16 or more, a class with 4 vCPUs needs 8 or more, a class with 8 vCPUs needs 4 or more, and a class with 16 vCPUs needs 2 or more. For the number of vCPUs of each DB instance class, see DB instance classes in the Amazon RDS User Guide.  You can't modify a future-dated reservation before it starts. You can't cancel a future-dated reservation in the scheduled state. You can't cancel a reservation in the active state during its capacity commitment. Therefore, you can't cancel a future-dated reservation from the time that Amazon RDS schedules it until the commitment ends.
+    ///
+    /// Parameters:
+    ///   - availabilityZones: A list of Availability Zones for the reservation. You can't change the Availability Zones of a reservation after you create it. Reserved capacity in an Availability Zone that no DB instance uses stays unused. Constraints:   Must specify one or more Availability Zones.   Each Availability Zone can appear only once.   Each Availability Zone must be in the Amazon Web Services Region of the request.   Each Availability Zone must have capacity for the requested DB instance class.   Must include two or more Availability Zones to use the reservation for a Multi-AZ DB instance.   A DB instance can use reserved capacity only in an Availability Zone that its DB subnet group covers.   Example: us-east-1a
+    ///   - capacityPerAvailabilityZone: The number of DB instances to reserve in each Availability Zone that you list in AvailabilityZones. Amazon RDS reserves this number of DB instances in every listed Availability Zone. A Single-AZ DB instance uses one unit of reserved capacity, in one Availability Zone. A Multi-AZ DB instance is one DB instance, and it uses one unit of reserved capacity in each of two Availability Zones. Therefore, a Multi-AZ DB instance uses two units in total. A read replica uses one unit of reserved capacity, in the same way as any other DB instance. Amazon RDS reserves capacity in each Availability Zone separately. Reserved capacity in one Availability Zone can't serve a DB instance in another Availability Zone. A request for a DB instance fails when the Availability Zone of the DB instance has no available capacity. Therefore, set this value to the number of DB instances that you want to run at the same time in one Availability Zone. Don't set it to the number that you want in total. This value multiplied by the number of Availability Zones counts against the DB instances quota for your Amazon Web Services account in the Amazon Web Services Region. Your existing DB instances, and the unused capacity of your other reservations, count against the same quota. To find the value of the DB instances quota, see Quotas and constraints for Amazon RDS in the Amazon RDS User Guide. Constraints:   Minimum 1.
+    ///   - commitmentDuration: The length of the capacity commitment that you request for a future-dated reservation, in seconds. Amazon RDS measures this length from StartDate.  Amazon RDS can grant a shorter capacity commitment than you request. Therefore, read CommitmentEndDate in CommitmentInfo for the commitment that Amazon RDS granted.  The commitment doesn't end the reservation. Specify EndDate to set an expiration date. You can't cancel a reservation in the active state during the commitment. Constraints:   Minimum 1209600, which is 14 days. For a db.x DB instance class, such as db.x2g.xlarge, the minimum is 7257600, which is 84 days.   Must be less than 315576000, which is 10 years.   You must also specify StartDate.   Example: 2592000
+    ///   - dbCapacityReservationName: The name of the DB capacity reservation. This name must be unique for your Amazon Web Services account in the Amazon Web Services Region. Constraints:   Must contain from 1 to 63 lowercase letters, digits, or hyphens.   First character must be a lowercase letter.   Can't end with a hyphen or contain two consecutive hyphens.   Can't contain more than 16 groups of characters separated by hyphens.   Can't begin with dbcr-.
+    ///   - dbInstanceClass: The compute and memory capacity to reserve, for example db.m5.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB instance classes in the Amazon RDS User Guide. Constraints:   Must be a DB instance class that the specified Engine supports.   For RDS for Oracle with LicenseModel set to license-included, some DB instance classes aren't supported. Either choose a supported DB instance class, or set LicenseModel to bring-your-own-license.
+    ///   - endDate: The date and time when the reservation expires, in Universal Coordinated Time (UTC). If you don't specify a value, the reservation doesn't expire. To change the expiration of an existing reservation, use ModifyDBCapacityReservation. That operation takes EndDateType along with EndDate. Constraints:   Must be a date and time in the future.   For a future-dated reservation, must be at or after StartDate plus CommitmentDuration. For example, a reservation that starts on 2026-12-01 with a 30-day commitment can't expire before 2026-12-31. To reserve capacity for one calendar month, set CommitmentDuration to 30 days or fewer, not to the length of the month.   Example: 2026-12-31T23:59:59Z
+    ///   - engine: The database engine to reserve capacity for. Valid Values: aurora-mysql | aurora-postgresql | mysql | postgres | mariadb | oracle-ee | oracle-ee-cdb | oracle-se2 | oracle-se2-cdb | sqlserver-ee | sqlserver-se | sqlserver-web | sqlserver-ex | sqlserver-dev-ee | sqlserver-dev-se | db2-ae | db2-ce | db2-se   The Developer Edition engines sqlserver-dev-ee and sqlserver-dev-se support no Multi-AZ DB instance and no read replica. Therefore, a reservation for either engine serves Single-AZ DB instances only.
+    ///   - licenseModel: The license model to reserve capacity for. Specify this parameter only for RDS for Microsoft SQL Server Enterprise Edition, Standard Edition, and Developer Edition, for RDS for Oracle, or for RDS for Db2 Standard Edition and Advanced Edition. Amazon RDS rejects the request for any other engine. This includes Amazon Aurora, the Web and Express editions of RDS for Microsoft SQL Server, and RDS for Db2 Community Edition. Valid Values:   RDS for Microsoft SQL Server Enterprise Edition and Standard Edition - license-included | bring-your-own-media    RDS for Microsoft SQL Server Developer Edition - bring-your-own-license    RDS for Oracle - bring-your-own-license | license-included    RDS for Db2 Standard Edition and Advanced Edition - bring-your-own-license | marketplace-license    A DB instance launches into the reservation only when the license model of the DB instance matches the license model of the reservation. For a reservation that holds no license model, Amazon RDS applies no license model check at launch. For RDS for Microsoft SQL Server Enterprise Edition and Standard Edition, if you don't specify a value, Amazon RDS uses license-included. For RDS for Microsoft SQL Server Developer Edition, if you don't specify a value, Amazon RDS uses bring-your-own-license. That is the only license model that these engines accept, and Amazon RDS rejects any other value. For RDS for Oracle, if you don't specify a value, Amazon RDS uses the only orderable license model for the DB instance class. If more than one license model is orderable, you must specify one. For RDS for Db2 Standard Edition and Advanced Edition, if you don't specify a value, Amazon RDS uses bring-your-own-license. To reserve capacity for Db2 DB instances that you license through Amazon Web Services Marketplace, specify marketplace-license.  For RDS for Oracle, the license models that you can reserve depend on the engine and the DB instance class. RDS for Oracle Enterprise Edition doesn't support license-included.
+    ///   - startDate: The date and time when the reservation starts, in Universal Coordinated Time (UTC). Specify this parameter to create a future-dated reservation. If you don't specify a value, the reservation starts immediately. A reservation that starts later always carries a capacity commitment. Therefore, a request that specifies StartDate must also meet every constraint of a future-dated reservation, including the minimum reserved capacity in each Availability Zone. Constraints:   Must be from 5 to 120 days in the future.   You must also specify CommitmentDuration.   Example: 2026-12-01T00:00:00Z
+    ///   - tags: Tags to assign to the DB capacity reservation.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createDBCapacityReservation(
+        availabilityZones: [String]? = nil,
+        capacityPerAvailabilityZone: Int? = nil,
+        commitmentDuration: Int64? = nil,
+        dbCapacityReservationName: String? = nil,
+        dbInstanceClass: String? = nil,
+        endDate: Date? = nil,
+        engine: String? = nil,
+        licenseModel: String? = nil,
+        startDate: Date? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateDBCapacityReservationResponse {
+        let input = CreateDBCapacityReservationRequest(
+            availabilityZones: availabilityZones, 
+            capacityPerAvailabilityZone: capacityPerAvailabilityZone, 
+            commitmentDuration: commitmentDuration, 
+            dbCapacityReservationName: dbCapacityReservationName, 
+            dbInstanceClass: dbInstanceClass, 
+            endDate: endDate, 
+            engine: engine, 
+            licenseModel: licenseModel, 
+            startDate: startDate, 
+            tags: tags
+        )
+        return try await self.createDBCapacityReservation(input, logger: logger)
+    }
+
+    /// Creates a new Amazon Aurora DB cluster or Multi-AZ DB cluster. If you create an Aurora DB cluster, the request creates an empty cluster. You must explicitly create the writer instance for your DB cluster using the CreateDBInstance operation. If you create a Multi-AZ DB cluster, the request creates a writer and two reader DB instances for you, each in a different Availability Zone. You can use the ReplicationSourceIdentifier parameter to create an Amazon Aurora DB cluster as a read replica of another DB cluster or Amazon RDS for MySQL or PostgreSQL DB instance. For more information about Amazon Aurora, see What is Amazon Aurora? in the Amazon Aurora User Guide. You can also use the ReplicationSourceIdentifier parameter to create a Multi-AZ DB cluster read replica with an RDS for MySQL or PostgreSQL DB instance as the source. For more information about Multi-AZ DB clusters, see Multi-AZ DB cluster deployments in the Amazon RDS User Guide. You can use the WithExpressConfiguration parameter to create an Aurora DB Cluster with express configuration and create cluster in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  To create an Aurora PostgreSQL DB cluster without VPC networking, see EnableVPCNetworking. You can use the AssociatedRoles parameter to associate one or more Amazon Web Services Identity and Access Management (IAM) roles with an Aurora DB cluster. Each associated role lets the DB cluster access other Amazon Web Services on your behalf, such as Amazon S3 for data import and export, or Amazon Web Services Lambda for invoking functions.
     @Sendable
     @inlinable
     public func createDBCluster(_ input: CreateDBClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBClusterResult {
@@ -728,7 +898,7 @@ public struct RDS: AWSService {
             logger: logger
         )
     }
-    /// Creates a new Amazon Aurora DB cluster or Multi-AZ DB cluster. If you create an Aurora DB cluster, the request creates an empty cluster. You must explicitly create the writer instance for your DB cluster using the CreateDBInstance operation. If you create a Multi-AZ DB cluster, the request creates a writer and two reader DB instances for you, each in a different Availability Zone. You can use the ReplicationSourceIdentifier parameter to create an Amazon Aurora DB cluster as a read replica of another DB cluster or Amazon RDS for MySQL or PostgreSQL DB instance. For more information about Amazon Aurora, see What is Amazon Aurora? in the Amazon Aurora User Guide. You can also use the ReplicationSourceIdentifier parameter to create a Multi-AZ DB cluster read replica with an RDS for MySQL or PostgreSQL DB instance as the source. For more information about Multi-AZ DB clusters, see Multi-AZ DB cluster deployments in the Amazon RDS User Guide. You can use the WithExpressConfiguration parameter to create an Aurora DB Cluster with express configuration and create cluster in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  You can use the AssociatedRoles parameter to associate one or more Amazon Web Services Identity and Access Management (IAM) roles with an Aurora DB cluster. Each associated role lets the DB cluster access other Amazon Web Services on your behalf, such as Amazon S3 for data import and export, or Amazon Web Services Lambda for invoking functions.
+    /// Creates a new Amazon Aurora DB cluster or Multi-AZ DB cluster. If you create an Aurora DB cluster, the request creates an empty cluster. You must explicitly create the writer instance for your DB cluster using the CreateDBInstance operation. If you create a Multi-AZ DB cluster, the request creates a writer and two reader DB instances for you, each in a different Availability Zone. You can use the ReplicationSourceIdentifier parameter to create an Amazon Aurora DB cluster as a read replica of another DB cluster or Amazon RDS for MySQL or PostgreSQL DB instance. For more information about Amazon Aurora, see What is Amazon Aurora? in the Amazon Aurora User Guide. You can also use the ReplicationSourceIdentifier parameter to create a Multi-AZ DB cluster read replica with an RDS for MySQL or PostgreSQL DB instance as the source. For more information about Multi-AZ DB clusters, see Multi-AZ DB cluster deployments in the Amazon RDS User Guide. You can use the WithExpressConfiguration parameter to create an Aurora DB Cluster with express configuration and create cluster in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  To create an Aurora PostgreSQL DB cluster without VPC networking, see EnableVPCNetworking. You can use the AssociatedRoles parameter to associate one or more Amazon Web Services Identity and Access Management (IAM) roles with an Aurora DB cluster. Each associated role lets the DB cluster access other Amazon Web Services on your behalf, such as Amazon S3 for data import and export, or Amazon Web Services Lambda for invoking functions.
     ///
     /// Parameters:
     ///   - allocatedStorage: The amount of storage in gibibytes (GiB) to allocate to each DB instance in the Multi-AZ DB cluster. Valid for Cluster Type: Multi-AZ DB clusters only This setting is required to create a Multi-AZ DB cluster.
@@ -746,7 +916,7 @@ public struct RDS: AWSService {
     ///   - dbClusterIdentifier: The identifier for this DB cluster. This parameter is stored as a lowercase string. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must contain from 1 to 63 (for Aurora DB clusters) or 1 to 52 (for Multi-AZ DB clusters) letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Example: my-cluster1
     ///   - dbClusterInstanceClass: The compute and memory capacity of each DB instance in the Multi-AZ DB cluster, for example db.m6gd.xlarge. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes and availability for your engine, see DB instance class in the Amazon RDS User Guide. This setting is required to create a Multi-AZ DB cluster. Valid for Cluster Type: Multi-AZ DB clusters only
     ///   - dbClusterParameterGroupName: The name of the DB cluster parameter group to associate with this DB cluster. If you don't specify a value, then the default DB cluster parameter group for the specified DB engine and version is used. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   If supplied, must match the name of an existing DB cluster parameter group.
-    ///   - dbSubnetGroupName: A DB subnet group to associate with this DB cluster. This setting is required to create a Multi-AZ DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must match the name of an existing DB subnet group.   Example: mydbsubnetgroup
+    ///   - dbSubnetGroupName: A DB subnet group to associate with this DB cluster. This setting is required to create a Multi-AZ DB cluster. Valid only for DB clusters inside a VPC. Don't specify it when you set EnableVPCNetworking to false. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must match the name of an existing DB subnet group.   Example: mydbsubnetgroup
     ///   - dbSystemId: Reserved for future use.
     ///   - deletionProtection: Specifies whether the DB cluster has deletion protection enabled. The database can't be deleted when deletion protection is enabled. By default, deletion protection isn't enabled. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     ///   - domain: The Active Directory directory ID to create the DB cluster in. For Amazon Aurora DB clusters, Amazon RDS can use Kerberos authentication to authenticate users that connect to the DB cluster. For more information, see Kerberos authentication in the Amazon Aurora User Guide. Valid for Cluster Type: Aurora DB clusters only
@@ -755,9 +925,11 @@ public struct RDS: AWSService {
     ///   - enableGlobalWriteForwarding: Specifies whether to enable this DB cluster to forward write operations to the primary cluster of a global cluster (Aurora global database). By default, write operations are not allowed on Aurora DB clusters that are secondary clusters in an Aurora global database. You can set this value only on Aurora DB clusters that are members of an Aurora global database. With this parameter enabled, a secondary cluster can forward writes to the current primary cluster, and the resulting changes are replicated back to this cluster. For the primary DB cluster of an Aurora global database, this value is used immediately if the primary is demoted by a global cluster API operation, but it does nothing until then. Valid for Cluster Type: Aurora DB clusters only
     ///   - enableHttpEndpoint: Specifies whether to enable the HTTP endpoint for the DB cluster. By default, the HTTP endpoint isn't enabled. When enabled, the HTTP endpoint provides a connectionless web service API (RDS Data API) for running SQL queries on the DB cluster. You can also query your database from inside the RDS console with the RDS query editor. For more information, see Using RDS Data API in the Amazon Aurora User Guide. Valid for Cluster Type: Aurora DB clusters only
     ///   - enableIAMDatabaseAuthentication: Specifies whether to enable mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts. By default, mapping isn't enabled. For more information, see  IAM Database Authentication in the Amazon Aurora User Guide or IAM database authentication for MariaDB, MySQL, and PostgreSQL in the Amazon RDS User Guide. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+    ///   - enableInternetAccessGateway: Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC. Set to true only when you set EnableVPCNetworking to false. A DB cluster can't use VPC networking and an internet access gateway at the same time. Default: false. With WithExpressConfiguration, the default is true. To create a DB cluster with express configuration in a VPC, set this parameter to false. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     ///   - enableLimitlessDatabase: Specifies whether to enable Aurora Limitless Database. You must enable Aurora Limitless Database to create a DB shard group. Valid for: Aurora DB clusters only  This setting is no longer used. Instead use the ClusterScalabilityType setting.
     ///   - enableLocalWriteForwarding: Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances. Valid for: Aurora DB clusters only
     ///   - enablePerformanceInsights: Specifies whether to turn on Performance Insights for the DB cluster. For more information, see  Using Amazon Performance Insights in the Amazon RDS User Guide. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+    ///   - enableVPCNetworking: Specifies whether VPC networking is enabled for the DB cluster. Set to false to create a DB cluster without VPC networking. A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set EnableInternetAccessGateway and EnableIAMDatabaseAuthentication to true, and set MasterUserAuthenticationType to iam-db-auth. Default: true. With WithExpressConfiguration, the default is false. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     ///   - engine: The database engine to use for this DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values:    aurora-mysql     aurora-postgresql     mysql     postgres     neptune - For information about using Amazon Neptune, see the  Amazon Neptune User Guide .
     ///   - engineLifecycleSupport: The lifecycle type for this DB cluster.  By default, this value is set to open-source-rds-extended-support, which enrolls your DB cluster into Amazon RDS Extended Support. At the end of standard support, you can avoid charges for Extended Support by setting the value to open-source-rds-extended-support-disabled. In this case, creating the DB cluster will fail if the DB major version is past its end of standard support date.  You can use this setting to enroll your DB cluster into Amazon RDS Extended Support. With RDS Extended Support, you can run the selected major engine version on your DB cluster past the end of standard support for that engine version. For more information, see the following sections:   Amazon Aurora - Amazon RDS Extended Support with Amazon Aurora in the Amazon Aurora User Guide    Amazon RDS - Amazon RDS Extended Support with Amazon RDS in the Amazon RDS User Guide    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values: open-source-rds-extended-support | open-source-rds-extended-support-disabled  Default: open-source-rds-extended-support
     ///   - engineMode: The DB engine mode of the DB cluster, either provisioned or serverless. The serverless engine mode only applies for Aurora Serverless v1 DB clusters. Aurora Serverless v2 DB clusters use the provisioned engine mode. For information about limitations and requirements for Serverless DB clusters, see the following sections in the Amazon Aurora User Guide:    Limitations of Aurora Serverless v1     Requirements for Aurora Serverless v2    Valid for Cluster Type: Aurora DB clusters only
@@ -772,7 +944,7 @@ public struct RDS: AWSService {
     ///   - masterUserSecretKmsKeyId: The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager. This setting is valid only if the master user password is managed by RDS in Amazon Web Services Secrets Manager for the DB cluster. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN. If you don't specify MasterUserSecretKmsKeyId, then the aws/secretsmanager KMS key is used to encrypt the secret. If the secret is in a different Amazon Web Services account, then you can't use the aws/secretsmanager KMS key to encrypt the secret, and you must use a customer managed KMS key. There is a default KMS key for your Amazon Web Services account. Your Amazon Web Services account has a different default KMS key for each Amazon Web Services Region. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     ///   - monitoringInterval: The interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB cluster. To turn off collecting Enhanced Monitoring metrics, specify 0. If MonitoringRoleArn is specified, also set MonitoringInterval to a value other than 0. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values: 0 | 1 | 5 | 10 | 15 | 30 | 60  Default: 0
     ///   - monitoringRoleArn: The Amazon Resource Name (ARN) for the IAM role that permits RDS to send Enhanced Monitoring metrics to Amazon CloudWatch Logs. An example is arn:aws:iam:123456789012:role/emaccess. For information on creating a monitoring role, see Setting up and enabling Enhanced Monitoring in the Amazon RDS User Guide. If MonitoringInterval is set to a value other than 0, supply a MonitoringRoleArn value. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    ///   - networkType: The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL
+    ///   - networkType: The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Don't specify it when you set EnableVPCNetworking to false. Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL
     ///   - optionGroupName: The option group to associate the DB cluster with. DB clusters are associated with a default option group that can't be modified.
     ///   - performanceInsightsKMSKeyId: The Amazon Web Services KMS key identifier for encryption of Performance Insights data. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. If you don't specify a value for PerformanceInsightsKMSKeyId, then Amazon RDS uses your default KMS key. There is a default KMS key for your Amazon Web Services account. Your Amazon Web Services account has a different default KMS key for each Amazon Web Services Region. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     ///   - performanceInsightsRetentionPeriod: The number of days to retain Performance Insights data. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values:    7     month * 31, where month is a number of months from 1-23. Examples: 93 (3 months * 31), 341 (11 months * 31), 589 (19 months * 31)    731    Default: 7 days If you specify a retention period that isn't valid, such as 94, Amazon RDS issues an error.
@@ -789,8 +961,8 @@ public struct RDS: AWSService {
     ///   - storageType: The storage type to associate with the DB cluster. For information on storage types for Aurora DB clusters, see Storage configurations for Amazon Aurora DB clusters. For information on storage types for Multi-AZ DB clusters, see Settings for creating Multi-AZ DB clusters. This setting is required to create a Multi-AZ DB cluster. When specified for a Multi-AZ DB cluster, a value for the Iops parameter is required. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values:   Aurora DB clusters - aurora | aurora-iopt1    Multi-AZ DB clusters - io1 | io2 | gp3    Default:   Aurora DB clusters - aurora    Multi-AZ DB clusters - io1     When you create an Aurora DB cluster with the storage type set to aurora-iopt1, the storage type is returned in the response. The storage type isn't returned when you set it to aurora.
     ///   - tags: Tags to assign to the DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     ///   - tagSpecifications: Tags to assign to resources associated with the DB cluster. Valid Values:     cluster-auto-backup - The DB cluster's automated backup.
-    ///   - vpcSecurityGroupIds: A list of EC2 VPC security groups to associate with this DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
-    ///   - withExpressConfiguration: Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  Valid for Cluster Type: Aurora DB clusters
+    ///   - vpcSecurityGroupIds: A list of EC2 VPC security groups to associate with this DB cluster. Valid only for DB clusters inside a VPC. Don't specify it when you set EnableVPCNetworking to false. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+    ///   - withExpressConfiguration: Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  By default, a DB cluster with express configuration doesn't use VPC networking. You connect to it over the internet through an internet access gateway. To create the DB cluster in a VPC instead, set EnableVPCNetworking to true and EnableInternetAccessGateway to false. You can also specify DBSubnetGroupName, VpcSecurityGroupIds, and NetworkType. If you don't specify DBSubnetGroupName, the DB cluster uses the default DB subnet group for your Amazon Web Services account, in your default VPC. A DB cluster with express configuration in a VPC takes longer to become available than one without VPC networking. Valid for Cluster Type: Aurora DB clusters
     ///   - logger: Logger use during operation
     @inlinable
     public func createDBCluster(
@@ -818,9 +990,11 @@ public struct RDS: AWSService {
         enableGlobalWriteForwarding: Bool? = nil,
         enableHttpEndpoint: Bool? = nil,
         enableIAMDatabaseAuthentication: Bool? = nil,
+        enableInternetAccessGateway: Bool? = nil,
         enableLimitlessDatabase: Bool? = nil,
         enableLocalWriteForwarding: Bool? = nil,
         enablePerformanceInsights: Bool? = nil,
+        enableVPCNetworking: Bool? = nil,
         engine: String? = nil,
         engineLifecycleSupport: String? = nil,
         engineMode: String? = nil,
@@ -881,9 +1055,11 @@ public struct RDS: AWSService {
             enableGlobalWriteForwarding: enableGlobalWriteForwarding, 
             enableHttpEndpoint: enableHttpEndpoint, 
             enableIAMDatabaseAuthentication: enableIAMDatabaseAuthentication, 
+            enableInternetAccessGateway: enableInternetAccessGateway, 
             enableLimitlessDatabase: enableLimitlessDatabase, 
             enableLocalWriteForwarding: enableLocalWriteForwarding, 
             enablePerformanceInsights: enablePerformanceInsights, 
+            enableVPCNetworking: enableVPCNetworking, 
             engine: engine, 
             engineLifecycleSupport: engineLifecycleSupport, 
             engineMode: engineMode, 
@@ -963,6 +1139,106 @@ public struct RDS: AWSService {
             tags: tags
         )
         return try await self.createDBClusterEndpoint(input, logger: logger)
+    }
+
+    /// Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster group, use AddDBClusterToDBClusterGroup to add DB clusters to it.
+    @Sendable
+    @inlinable
+    public func createDBClusterGroup(_ input: CreateDBClusterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBClusterGroupResult {
+        try await self.client.execute(
+            operation: "CreateDBClusterGroup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster group, use AddDBClusterToDBClusterGroup to add DB clusters to it.
+    ///
+    /// Parameters:
+    ///   - adminUsername: The name of the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUsername, you must also specify AdminUserPassword. Default: None. An admin user is required when you enable routing.
+    ///   - adminUserPassword: The password for the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUserPassword, you must also specify AdminUsername. Default: None. An admin user is required when you enable routing.
+    ///   - backupRetentionPeriod: The number of days for which automated backups of the DB cluster group are retained. Default: 1 Constraints: Must be a value from 1 to 35.
+    ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.
+    ///   - dbClusterGroupIdentifier: The identifier for the new DB cluster group. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.
+    ///   - deletionProtection: Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.
+    ///   - enableRouting: Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false
+    ///   - engine: The database engine to use for the DB cluster group. All member DB clusters must use this engine. Valid Values:    aurora-mysql - Aurora MySQL-Compatible Edition    aurora-postgresql - Aurora PostgreSQL-Compatible Edition
+    ///   - preferredBackupWindow: The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, which doesn't overlap the preferred maintenance window. Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.
+    ///   - preferredMaintenanceWindow: The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap the preferred backup window. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.
+    ///   - routingEndpointConfiguration: The settings of the routing endpoint. Specify this parameter only when EnableRouting is true, and include VpcSubnetIds.
+    ///   - tags: Tags to assign to the DB cluster group.
+    ///   - tagSpecifications: Tags to assign to resources associated with the DB cluster group.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createDBClusterGroup(
+        adminUsername: String? = nil,
+        adminUserPassword: String? = nil,
+        backupRetentionPeriod: Int? = nil,
+        copyTagsToSnapshot: Bool? = nil,
+        dbClusterGroupIdentifier: String,
+        deletionProtection: Bool? = nil,
+        enableRouting: Bool? = nil,
+        engine: String,
+        preferredBackupWindow: String? = nil,
+        preferredMaintenanceWindow: String? = nil,
+        routingEndpointConfiguration: RoutingEndpointConfiguration? = nil,
+        tags: [Tag]? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateDBClusterGroupResult {
+        let input = CreateDBClusterGroupMessage(
+            adminUsername: adminUsername, 
+            adminUserPassword: adminUserPassword, 
+            backupRetentionPeriod: backupRetentionPeriod, 
+            copyTagsToSnapshot: copyTagsToSnapshot, 
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            deletionProtection: deletionProtection, 
+            enableRouting: enableRouting, 
+            engine: engine, 
+            preferredBackupWindow: preferredBackupWindow, 
+            preferredMaintenanceWindow: preferredMaintenanceWindow, 
+            routingEndpointConfiguration: routingEndpointConfiguration, 
+            tags: tags, 
+            tagSpecifications: tagSpecifications
+        )
+        return try await self.createDBClusterGroup(input, logger: logger)
+    }
+
+    /// Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot of each member DB cluster.
+    @Sendable
+    @inlinable
+    public func createDBClusterGroupSnapshot(_ input: CreateDBClusterGroupSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBClusterGroupSnapshotResult {
+        try await self.client.execute(
+            operation: "CreateDBClusterGroupSnapshot", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot of each member DB cluster.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of the DB cluster group to create a snapshot of.
+    ///   - dbClusterGroupSnapshotIdentifier: The identifier of the DB cluster group snapshot. This parameter is stored as a lowercase string.
+    ///   - tags: Tags to assign to the DB cluster group snapshot.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createDBClusterGroupSnapshot(
+        dbClusterGroupIdentifier: String,
+        dbClusterGroupSnapshotIdentifier: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateDBClusterGroupSnapshotResult {
+        let input = CreateDBClusterGroupSnapshotMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterGroupSnapshotIdentifier: dbClusterGroupSnapshotIdentifier, 
+            tags: tags
+        )
+        return try await self.createDBClusterGroupSnapshot(input, logger: logger)
     }
 
     /// Creates a new DB cluster parameter group. Parameters in a DB cluster parameter group apply to all of the instances in a DB cluster. A DB cluster parameter group is initially created with the default parameters for the database engine used by instances in the DB cluster. To provide custom values for any of the parameters, you must modify the group after creating it using ModifyDBClusterParameterGroup. Once you've created a DB cluster parameter group, you need to associate it with your DB cluster using ModifyDBCluster. When you associate a new DB cluster parameter group with a running Aurora DB cluster, reboot the DB instances in the DB cluster without failover for the new DB cluster parameter group and associated settings to take effect. When you associate a new DB cluster parameter group with a running Multi-AZ DB cluster, reboot the DB cluster without failover for the new DB cluster parameter group and associated settings to take effect.  After you create a DB cluster parameter group, you should wait at least 5 minutes before creating your first DB cluster that uses that DB cluster parameter group as the default parameter group. This allows Amazon RDS to fully complete the create action before the DB cluster parameter group is used as the default for a new DB cluster. This is especially important for parameters that are critical when creating the default database for a DB cluster, such as the character set for the default database defined by the character_set_database parameter. You can use the Parameter Groups option of the Amazon RDS console or the DescribeDBClusterParameters operation to verify that your DB cluster parameter group has been created or modified.  For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
@@ -1065,6 +1341,7 @@ public struct RDS: AWSService {
     ///   - copyTagsToSnapshot: Specifies whether to copy tags from the DB instance to snapshots of the DB instance. By default, tags are not copied. This setting doesn't apply to Amazon Aurora DB instances. Copying tags to snapshots is managed by the DB cluster. Setting this value for an Aurora DB instance has no effect on the DB cluster setting.
     ///   - customIamInstanceProfile: The instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance. This setting is required for RDS Custom. Constraints:   The profile must exist in your account.   The profile must have an IAM role that Amazon EC2 has permissions to assume.   The instance profile name and the associated IAM role name must start with the prefix AWSRDSCustom.   For the list of permissions required for the IAM role, see  Configure IAM and your VPC in the Amazon RDS User Guide.
     ///   - databaseInsightsMode: The mode of Database Insights to enable for the DB instance.  Aurora DB instances inherit this value from the DB cluster, so you can't change this value.
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation to associate with this DB instance. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the DB instance uses reserved capacity from the specified reservation. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
     ///   - dbClusterIdentifier: The identifier of the DB cluster that this DB instance will belong to. This setting doesn't apply to RDS Custom DB instances.
     ///   - dbInstanceClass: The compute and memory capacity of the DB instance, for example db.m5.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB instance classes in the Amazon RDS User Guide or Aurora DB instance classes in the Amazon Aurora User Guide.
     ///   - dbInstanceIdentifier: The identifier for this DB instance. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Example: mydbinstance
@@ -1135,6 +1412,7 @@ public struct RDS: AWSService {
         copyTagsToSnapshot: Bool? = nil,
         customIamInstanceProfile: String? = nil,
         databaseInsightsMode: DatabaseInsightsMode? = nil,
+        dbCapacityReservationIdentifier: String? = nil,
         dbClusterIdentifier: String? = nil,
         dbInstanceClass: String? = nil,
         dbInstanceIdentifier: String? = nil,
@@ -1205,6 +1483,7 @@ public struct RDS: AWSService {
             copyTagsToSnapshot: copyTagsToSnapshot, 
             customIamInstanceProfile: customIamInstanceProfile, 
             databaseInsightsMode: databaseInsightsMode, 
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
             dbClusterIdentifier: dbClusterIdentifier, 
             dbInstanceClass: dbInstanceClass, 
             dbInstanceIdentifier: dbInstanceIdentifier, 
@@ -1290,6 +1569,7 @@ public struct RDS: AWSService {
     ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the read replica to snapshots of the read replica. By default, tags aren't copied.
     ///   - customIamInstanceProfile: The instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance. The instance profile must meet the following requirements:   The profile must exist in your account.   The profile must have an IAM role that Amazon EC2 has permissions to assume.   The instance profile name and the associated IAM role name must start with the prefix AWSRDSCustom.   For the list of permissions required for the IAM role, see  Configure IAM and your VPC in the Amazon RDS User Guide. This setting is required for RDS Custom DB instances.
     ///   - databaseInsightsMode: The mode of Database Insights to enable for the read replica.  This setting isn't supported.
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation to associate with this read replica. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the read replica uses reserved capacity from the specified reservation. A read replica uses one unit of reserved capacity, in the same way as any other DB instance. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the source DB instance must match it. A read replica inherits its license model from the source DB instance.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
     ///   - dbInstanceClass: The compute and memory capacity of the read replica, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide. Default: Inherits the value from the source DB instance.
     ///   - dbInstanceIdentifier: The DB instance identifier of the read replica. This identifier is the unique key that identifies a DB instance. This parameter is stored as a lowercase string.
     ///   - dbParameterGroupName: The name of the DB parameter group to associate with this read replica DB instance. For the Db2 DB engine, if your source DB instance uses the bring your own license (BYOL) model, then a custom parameter group must be associated with the replica. For a same Amazon Web Services Region replica, if you don't specify a custom parameter group, Amazon RDS associates the custom parameter group associated with the source DB instance. For a cross-Region replica, you must specify a custom parameter group. This custom parameter group must include your IBM Site ID and IBM Customer ID. For more information, see IBM IDs for bring your own license (BYOL) for Db2.  For Single-AZ or Multi-AZ DB instance read replica instances, if you don't specify a value for DBParameterGroupName, then Amazon RDS uses the DBParameterGroup of the source DB instance for a same Region read replica, or the default DBParameterGroup for the specified DB engine for a cross-Region read replica. For Multi-AZ DB cluster same Region read replica instances, if you don't specify a value for DBParameterGroupName, then Amazon RDS uses the default DBParameterGroup. Specifying a parameter group for this operation is only supported for MySQL DB instances for cross-Region read replicas, for Multi-AZ DB cluster read replica instances, for Db2 DB instances, and for Oracle DB instances. It isn't supported for MySQL DB instances for same Region read replicas or for RDS Custom. Constraints:   Must be 1 to 255 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.
@@ -1307,7 +1587,7 @@ public struct RDS: AWSService {
     ///   - enableIAMDatabaseAuthentication: Specifies whether to enable mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts. By default, mapping isn't enabled. For more information about IAM database authentication, see  IAM Database Authentication for MySQL and PostgreSQL in the Amazon RDS User Guide. This setting doesn't apply to RDS Custom DB instances.
     ///   - enablePerformanceInsights: Specifies whether to enable Performance Insights for the read replica. For more information, see Using Amazon Performance Insights in the Amazon RDS User Guide. This setting doesn't apply to RDS Custom DB instances.
     ///   - iops: The amount of Provisioned IOPS (input/output operations per second) to initially allocate for the DB instance.
-    ///   - kmsKeyId: The Amazon Web Services KMS key identifier for an encrypted read replica. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. If you create an encrypted read replica in the same Amazon Web Services Region as the source DB instance or Multi-AZ DB cluster, don't specify a value for this parameter. A read replica in the same Amazon Web Services Region is always encrypted with the same KMS key as the source DB instance or cluster. If you create an encrypted read replica in a different Amazon Web Services Region, then you must specify a KMS key identifier for the destination Amazon Web Services Region. KMS keys are specific to the Amazon Web Services Region that they are created in, and you can't use KMS keys from one Amazon Web Services Region in another Amazon Web Services Region. You can't create an encrypted read replica from an unencrypted DB instance or Multi-AZ DB cluster. This setting doesn't apply to RDS Custom, which uses the same KMS key as the primary replica.
+    ///   - kmsKeyId: The Amazon Web Services KMS key identifier for an encrypted read replica. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. For a read replica in the same Amazon Web Services Region as the source DB instance or Multi-AZ DB cluster, specifying this parameter is optional. If you specify a KMS key identifier, the read replica is encrypted with that KMS key, which can be different from the KMS key of the source. If you don't specify a value for this parameter, the read replica is encrypted with the same KMS key as the source DB instance or Multi-AZ DB cluster. If you create an encrypted read replica in a different Amazon Web Services Region, then you must specify a KMS key identifier for the destination Amazon Web Services Region. KMS keys are specific to the Amazon Web Services Region that they are created in, and you can't use KMS keys from one Amazon Web Services Region in another Amazon Web Services Region. You can't create an encrypted read replica from an unencrypted DB instance or Multi-AZ DB cluster. This setting doesn't apply to RDS Custom, which uses the same KMS key as the primary replica.
     ///   - maxAllocatedStorage: The upper limit in gibibytes (GiB) to which Amazon RDS can automatically scale the storage of the DB instance. For more information about this setting, including limitations that apply to it, see  Managing capacity automatically with Amazon RDS storage autoscaling in the Amazon RDS User Guide.
     ///   - monitoringInterval: The interval, in seconds, between points when Enhanced Monitoring metrics are collected for the read replica. To disable collection of Enhanced Monitoring metrics, specify 0. The default is 0. If MonitoringRoleArn is specified, then you must set MonitoringInterval to a value other than 0. This setting doesn't apply to RDS Custom DB instances. Valid Values: 0, 1, 5, 10, 15, 30, 60  Default: 0
     ///   - monitoringRoleArn: The ARN for the IAM role that permits RDS to send enhanced monitoring metrics to Amazon CloudWatch Logs. For example, arn:aws:iam:123456789012:role/emaccess. For information on creating a monitoring role, go to To create an IAM role for Amazon RDS Enhanced Monitoring in the Amazon RDS User Guide. If MonitoringInterval is set to a value other than 0, then you must supply a MonitoringRoleArn value. This setting doesn't apply to RDS Custom DB instances.
@@ -1342,6 +1622,7 @@ public struct RDS: AWSService {
         copyTagsToSnapshot: Bool? = nil,
         customIamInstanceProfile: String? = nil,
         databaseInsightsMode: DatabaseInsightsMode? = nil,
+        dbCapacityReservationIdentifier: String? = nil,
         dbInstanceClass: String? = nil,
         dbInstanceIdentifier: String? = nil,
         dbParameterGroupName: String? = nil,
@@ -1394,6 +1675,7 @@ public struct RDS: AWSService {
             copyTagsToSnapshot: copyTagsToSnapshot, 
             customIamInstanceProfile: customIamInstanceProfile, 
             databaseInsightsMode: databaseInsightsMode, 
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
             dbInstanceClass: dbInstanceClass, 
             dbInstanceIdentifier: dbInstanceIdentifier, 
             dbParameterGroupName: dbParameterGroupName, 
@@ -1743,6 +2025,53 @@ public struct RDS: AWSService {
         return try await self.createDBSubnetGroup(input, logger: logger)
     }
 
+    /// Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit. Creating a data group is asynchronous. The data group has the status creating until it becomes active.
+    @Sendable
+    @inlinable
+    public func createDataGroup(_ input: CreateDataGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataGroupResult {
+        try await self.client.execute(
+            operation: "CreateDataGroup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit. Creating a data group is asynchronous. The data group has the status creating until it becomes active.
+    ///
+    /// Parameters:
+    ///   - additionalEncryptionContext: An optional set of non-secret key-value pairs that contains additional contextual information about the data. For more information, see Encryption context in the Amazon Web Services Key Management Service Developer Guide. You can only include this parameter if you specify the KmsKeyId parameter.
+    ///   - dataGroupEndpointName: The name of the data group endpoint. The name must be unique in your Amazon Web Services account in the current Amazon Web Services Region. Specify this parameter only when EnableEndpoint is true.
+    ///   - dataGroupName: The name of the data group. The name must be unique within the DB cluster. Constraints:   For Aurora PostgreSQL, must contain from 1 to 36 letters or numbers.   First character must be a letter.   The name isn't case-sensitive. Amazon RDS stores it in lowercase.
+    ///   - dbClusterIdentifier: The identifier of the DB cluster to create the data group in.
+    ///   - enableEndpoint: Specifies whether to create an endpoint for the data group. The data group endpoint stays the same when the data group moves to another DB cluster. If you enable the endpoint, you must also specify DataGroupEndpointName.
+    ///   - kmsKeyId: The Amazon Web Services KMS key identifier for the key to use to encrypt the data group. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. If you don't specify a KMS key, the data group uses the same encryption as the DB cluster.
+    ///   - tags: Tags to assign to the data group.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createDataGroup(
+        additionalEncryptionContext: [String: String]? = nil,
+        dataGroupEndpointName: String? = nil,
+        dataGroupName: String? = nil,
+        dbClusterIdentifier: String? = nil,
+        enableEndpoint: Bool? = nil,
+        kmsKeyId: String? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateDataGroupResult {
+        let input = CreateDataGroupMessage(
+            additionalEncryptionContext: additionalEncryptionContext, 
+            dataGroupEndpointName: dataGroupEndpointName, 
+            dataGroupName: dataGroupName, 
+            dbClusterIdentifier: dbClusterIdentifier, 
+            enableEndpoint: enableEndpoint, 
+            kmsKeyId: kmsKeyId, 
+            tags: tags
+        )
+        return try await self.createDataGroup(input, logger: logger)
+    }
+
     /// Creates an RDS event notification subscription. This operation requires a topic Amazon Resource Name (ARN) created by either the RDS console, the SNS console, or the SNS API. To obtain an ARN with SNS, you must create a topic in Amazon SNS and subscribe to the topic. The ARN is displayed in the SNS console. You can specify the type of source (SourceType) that you want to be notified of and provide a list of RDS sources (SourceIds) that triggers the events. You can also provide a list of event categories (EventCategories) for events that you want to be notified of. For example, you can specify SourceType = db-instance, SourceIds = mydbinstance1, mydbinstance2 and EventCategories = Availability, Backup. If you specify both the SourceType and SourceIds, such as SourceType = db-instance and SourceIds = myDBInstance1, you are notified of all the db-instance events for the specified source. If you specify a SourceType but do not specify SourceIds, you receive notice of the events for that source type for all your RDS sources. If you don't specify either the SourceType or the SourceIds, you are notified of events generated from all RDS sources belonging to your customer account. For more information about subscribing to an event for RDS DB engines, see  Subscribing to Amazon RDS event notification in the Amazon RDS User Guide. For more information about subscribing to an event for Aurora DB engines, see  Subscribing to Amazon RDS event notification in the Amazon Aurora User Guide.
     @Sendable
     @inlinable
@@ -1861,6 +2190,7 @@ public struct RDS: AWSService {
     /// Parameters:
     ///   - additionalEncryptionContext: An optional set of non-secret key–value pairs that contains additional contextual information about the data. For more information, see Encryption context in the Amazon Web Services Key Management Service Developer Guide. You can only include this parameter if you specify the KMSKeyId parameter.
     ///   - dataFilter: Data filtering options for the integration. For more information, see Data filtering for Aurora zero-ETL integrations with Amazon Redshift or Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift.
+    ///   - dataRules: Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.
     ///   - description: A description of the integration.
     ///   - integrationName: The name of the integration.
     ///   - kmsKeyId: The Amazon Web Services Key Management System (Amazon Web Services KMS) key identifier for the key to use to encrypt the integration. If you don't specify an encryption key, RDS uses a default Amazon Web Services owned key.
@@ -1872,6 +2202,7 @@ public struct RDS: AWSService {
     public func createIntegration(
         additionalEncryptionContext: [String: String]? = nil,
         dataFilter: String? = nil,
+        dataRules: String? = nil,
         description: String? = nil,
         integrationName: String? = nil,
         kmsKeyId: String? = nil,
@@ -1883,6 +2214,7 @@ public struct RDS: AWSService {
         let input = CreateIntegrationMessage(
             additionalEncryptionContext: additionalEncryptionContext, 
             dataFilter: dataFilter, 
+            dataRules: dataRules, 
             description: description, 
             integrationName: integrationName, 
             kmsKeyId: kmsKeyId, 
@@ -2019,6 +2351,38 @@ public struct RDS: AWSService {
         return try await self.deleteBlueGreenDeployment(input, logger: logger)
     }
 
+    /// Deletes a branch. Amazon RDS sets the status of the branch to deleting and deletes it asynchronously. You can't delete a branch that other branches were created from. Delete those branches first.
+    @Sendable
+    @inlinable
+    public func deleteBranch(_ input: DeleteBranchMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteBranchResult {
+        try await self.client.execute(
+            operation: "DeleteBranch", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a branch. Amazon RDS sets the status of the branch to deleting and deletes it asynchronously. You can't delete a branch that other branches were created from. Delete those branches first.
+    ///
+    /// Parameters:
+    ///   - branchName: The name or Amazon Resource Name (ARN) of the branch to delete. The branch must belong to the DB cluster that you specify in DBClusterIdentifier. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.
+    ///   - dbClusterIdentifier: The name of the root DB cluster of the branch. Constraints: Must match the name of an existing DB cluster.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteBranch(
+        branchName: String,
+        dbClusterIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteBranchResult {
+        let input = DeleteBranchMessage(
+            branchName: branchName, 
+            dbClusterIdentifier: dbClusterIdentifier
+        )
+        return try await self.deleteBranch(input, logger: logger)
+    }
+
     /// Deletes a custom engine version. To run this command, make sure you meet the following prerequisites:   The CEV must not be the default for RDS Custom. If it is, change the default before running this command.   The CEV must not be associated with an RDS Custom DB instance, RDS Custom instance snapshot, or automated backup of your RDS Custom instance.   Typically, deletion takes a few minutes.  The MediaImport service that imports files from Amazon S3 to create CEVs isn't integrated with Amazon Web Services CloudTrail. If you turn on data logging for Amazon RDS in CloudTrail, calls to the DeleteCustomDbEngineVersion event aren't logged. However, you might see calls from the API gateway that accesses your Amazon S3 bucket. These calls originate from the MediaImport service for the DeleteCustomDbEngineVersion event.  For more information, see Deleting a CEV in the Amazon RDS User Guide.
     @Sendable
     @inlinable
@@ -2051,7 +2415,7 @@ public struct RDS: AWSService {
         return try await self.deleteCustomDBEngineVersion(input, logger: logger)
     }
 
-    /// The DeleteDBCluster action deletes a previously provisioned DB cluster. When you delete a DB cluster, all automated backups for that DB cluster are deleted and can't be recovered. Manual DB cluster snapshots of the specified DB cluster are not deleted. If you're deleting a Multi-AZ DB cluster with read replicas, all cluster members are terminated and read replicas are promoted to standalone instances. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
+    /// The DeleteDBCluster action deletes a previously provisioned DB cluster. When you delete a DB cluster, all automated backups for that DB cluster are deleted and can't be recovered. Manual DB cluster snapshots of the specified DB cluster are not deleted. If you're deleting a Multi-AZ DB cluster with read replicas, all cluster members are terminated and read replicas are promoted to standalone instances. To delete an Amazon Aurora DB cluster and all of its DB instances in a single call, set DeleteDBInstances to true. Otherwise, delete each DB instance in the DB cluster before you delete the DB cluster. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
     @Sendable
     @inlinable
     public func deleteDBCluster(_ input: DeleteDBClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDBClusterResult {
@@ -2064,11 +2428,12 @@ public struct RDS: AWSService {
             logger: logger
         )
     }
-    /// The DeleteDBCluster action deletes a previously provisioned DB cluster. When you delete a DB cluster, all automated backups for that DB cluster are deleted and can't be recovered. Manual DB cluster snapshots of the specified DB cluster are not deleted. If you're deleting a Multi-AZ DB cluster with read replicas, all cluster members are terminated and read replicas are promoted to standalone instances. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
+    /// The DeleteDBCluster action deletes a previously provisioned DB cluster. When you delete a DB cluster, all automated backups for that DB cluster are deleted and can't be recovered. Manual DB cluster snapshots of the specified DB cluster are not deleted. If you're deleting a Multi-AZ DB cluster with read replicas, all cluster members are terminated and read replicas are promoted to standalone instances. To delete an Amazon Aurora DB cluster and all of its DB instances in a single call, set DeleteDBInstances to true. Otherwise, delete each DB instance in the DB cluster before you delete the DB cluster. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
     ///
     /// Parameters:
     ///   - dbClusterIdentifier: The DB cluster identifier for the DB cluster to be deleted. This parameter isn't case-sensitive. Constraints:   Must match an existing DBClusterIdentifier.
     ///   - deleteAutomatedBackups: Specifies whether to remove automated backups immediately after the DB cluster is deleted. This parameter isn't case-sensitive. The default is to remove automated backups immediately after the DB cluster is deleted, unless the Amazon Web Services Backup policy specifies a point-in-time restore rule.
+    ///   - deleteDBInstances: Specifies whether to delete all DB instances in the DB cluster together with the DB cluster. If you set this value to true, RDS deletes every DB instance in the DB cluster and then deletes the DB cluster. You don't need to call DeleteDBInstance for each DB instance first. If you set this value to false or don't specify it, RDS deletes the DB cluster only after you delete each of its DB instances. You must have permission to call DeleteDBInstance on every DB instance in the DB cluster. If RDS can't delete a DB instance in the DB cluster, the request fails and RDS doesn't delete the DB cluster or any of its DB instances. Constraints:   You can't specify this parameter for a DB cluster that is a member of an Aurora global database. Remove the DB cluster from the global database first.   You can't specify this parameter for an Aurora Limitless Database DB cluster.   Deletion protection must be turned off for the DB cluster.   No DB instance in the DB cluster can be in the deleting state or be switching over, be the blue DB instance of an active blue/green deployment, or have an active zero-ETL integration.   No DB instance in the DB cluster can be the source of an Aurora read replica DB cluster, or have a read replica that is being created or a cross-Region read replica that is being restored.   The DB cluster can't be in the stopping state.   If the DB cluster doesn't contain any DB instances, RDS deletes the DB cluster the same way as when you don't specify this parameter. Default: false  Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB clusters only
     ///   - finalDBSnapshotIdentifier: The DB cluster snapshot identifier of the new DB cluster snapshot created when SkipFinalSnapshot is disabled.  If you specify this parameter and also skip the creation of a final DB cluster snapshot with the SkipFinalShapshot parameter, the request results in an error.  Constraints:   Must be 1 to 255 letters, numbers, or hyphens.   First character must be a letter   Can't end with a hyphen or contain two consecutive hyphens
     ///   - skipFinalSnapshot: Specifies whether to skip the creation of a final DB cluster snapshot before RDS deletes the DB cluster. If you set this value to true, RDS doesn't create a final DB cluster snapshot. If you set this value to false or don't specify it, RDS creates a DB cluster snapshot before it deletes the DB cluster. By default, this parameter is disabled, so RDS creates a final DB cluster snapshot.  If SkipFinalSnapshot is disabled, you must specify a value for the FinalDBSnapshotIdentifier parameter.
     ///   - logger: Logger use during operation
@@ -2076,6 +2441,7 @@ public struct RDS: AWSService {
     public func deleteDBCluster(
         dbClusterIdentifier: String? = nil,
         deleteAutomatedBackups: Bool? = nil,
+        deleteDBInstances: Bool? = nil,
         finalDBSnapshotIdentifier: String? = nil,
         skipFinalSnapshot: Bool? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -2083,6 +2449,7 @@ public struct RDS: AWSService {
         let input = DeleteDBClusterMessage(
             dbClusterIdentifier: dbClusterIdentifier, 
             deleteAutomatedBackups: deleteAutomatedBackups, 
+            deleteDBInstances: deleteDBInstances, 
             finalDBSnapshotIdentifier: finalDBSnapshotIdentifier, 
             skipFinalSnapshot: skipFinalSnapshot
         )
@@ -2145,6 +2512,96 @@ public struct RDS: AWSService {
             dbClusterEndpointIdentifier: dbClusterEndpointIdentifier
         )
         return try await self.deleteDBClusterEndpoint(input, logger: logger)
+    }
+
+    /// Deletes a DB cluster group. You can't delete a DB cluster group that has deletion protection enabled. Remove all DB clusters from the DB cluster group with RemoveDBClusterFromDBClusterGroup before you delete it.
+    @Sendable
+    @inlinable
+    public func deleteDBClusterGroup(_ input: DeleteDBClusterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDBClusterGroupResult {
+        try await self.client.execute(
+            operation: "DeleteDBClusterGroup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a DB cluster group. You can't delete a DB cluster group that has deletion protection enabled. Remove all DB clusters from the DB cluster group with RemoveDBClusterFromDBClusterGroup before you delete it.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of the DB cluster group to delete.
+    ///   - deleteAutomatedBackups: Specifies whether to remove the automated backups of the DB cluster group immediately after you delete the DB cluster group. If you keep them, Amazon RDS retains them and you can restore from them with RestoreDBClusterGroupToPointInTime. The default is to remove the automated backups immediately after the DB cluster group is deleted.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteDBClusterGroup(
+        dbClusterGroupIdentifier: String,
+        deleteAutomatedBackups: Bool? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteDBClusterGroupResult {
+        let input = DeleteDBClusterGroupMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            deleteAutomatedBackups: deleteAutomatedBackups
+        )
+        return try await self.deleteDBClusterGroup(input, logger: logger)
+    }
+
+    /// Deletes the automated backups of a DB cluster group.
+    @Sendable
+    @inlinable
+    public func deleteDBClusterGroupAutomatedBackup(_ input: DeleteDBClusterGroupAutomatedBackupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDBClusterGroupAutomatedBackupResult {
+        try await self.client.execute(
+            operation: "DeleteDBClusterGroupAutomatedBackup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the automated backups of a DB cluster group.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupResourceId: The resource ID of the DB cluster group whose automated backups you want to delete. The resource ID identifies the backups even after the DB cluster group is deleted.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteDBClusterGroupAutomatedBackup(
+        dbClusterGroupResourceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteDBClusterGroupAutomatedBackupResult {
+        let input = DeleteDBClusterGroupAutomatedBackupMessage(
+            dbClusterGroupResourceId: dbClusterGroupResourceId
+        )
+        return try await self.deleteDBClusterGroupAutomatedBackup(input, logger: logger)
+    }
+
+    /// Deletes a DB cluster group snapshot.
+    @Sendable
+    @inlinable
+    public func deleteDBClusterGroupSnapshot(_ input: DeleteDBClusterGroupSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDBClusterGroupSnapshotResult {
+        try await self.client.execute(
+            operation: "DeleteDBClusterGroupSnapshot", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a DB cluster group snapshot.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupSnapshotIdentifier: The identifier of the DB cluster group snapshot to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteDBClusterGroupSnapshot(
+        dbClusterGroupSnapshotIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteDBClusterGroupSnapshotResult {
+        let input = DeleteDBClusterGroupSnapshotMessage(
+            dbClusterGroupSnapshotIdentifier: dbClusterGroupSnapshotIdentifier
+        )
+        return try await self.deleteDBClusterGroupSnapshot(input, logger: logger)
     }
 
     /// Deletes a specified DB cluster parameter group. The DB cluster parameter group to be deleted can't be associated with any DB clusters. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
@@ -2478,6 +2935,35 @@ public struct RDS: AWSService {
         return try await self.deleteDBSubnetGroup(input, logger: logger)
     }
 
+    /// Deletes a data group. Before you delete a data group, drop the databases in it. You can delete a data group only when its status is active, create-failed, or inaccessible-encryption-credentials.
+    @Sendable
+    @inlinable
+    public func deleteDataGroup(_ input: DeleteDataGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataGroupResult {
+        try await self.client.execute(
+            operation: "DeleteDataGroup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a data group. Before you delete a data group, drop the databases in it. You can delete a data group only when its status is active, create-failed, or inaccessible-encryption-credentials.
+    ///
+    /// Parameters:
+    ///   - dataGroupIdentifier: The data group to delete. You can specify:   The data group identifier.   The data group ARN.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteDataGroup(
+        dataGroupIdentifier: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteDataGroupResult {
+        let input = DeleteDataGroupMessage(
+            dataGroupIdentifier: dataGroupIdentifier
+        )
+        return try await self.deleteDataGroup(input, logger: logger)
+    }
+
     /// Deletes an RDS event notification subscription.
     @Sendable
     @inlinable
@@ -2734,6 +3220,47 @@ public struct RDS: AWSService {
         return try await self.describeBlueGreenDeployments(input, logger: logger)
     }
 
+    /// Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region. Results are paginated. If more results are available, the response includes a Marker. To get the next page, call DescribeBranches again with that Marker.
+    @Sendable
+    @inlinable
+    public func describeBranches(_ input: DescribeBranchesMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeBranchesResponse {
+        try await self.client.execute(
+            operation: "DescribeBranches", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region. Results are paginated. If more results are available, the response includes a Marker. To get the next page, call DescribeBranches again with that Marker.
+    ///
+    /// Parameters:
+    ///   - branchName: The branch to describe. If you specify it, the response includes only that branch. Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with DBClusterIdentifier. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.
+    ///   - dbClusterIdentifier: The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster. Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.
+    ///   - filters: A filter that specifies one or more branches to describe. Supported Filters:    root-db-cluster-identifier – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.    source-branch – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.    status – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see Status in Branch.   Each filter accepts up to 100 values.
+    ///   - marker: An optional pagination token from a previous DescribeBranches response. If you specify it, the response includes only records beyond the marker, up to the value that you specify in MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the MaxRecords value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeBranches(
+        branchName: String? = nil,
+        dbClusterIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeBranchesResponse {
+        let input = DescribeBranchesMessage(
+            branchName: branchName, 
+            dbClusterIdentifier: dbClusterIdentifier, 
+            filters: filters, 
+            marker: marker, 
+            maxRecords: maxRecords
+        )
+        return try await self.describeBranches(input, logger: logger)
+    }
+
     /// Lists the set of certificate authority (CA) certificates provided by Amazon RDS for this Amazon Web Services account. For more information, see Using SSL/TLS to encrypt a connection to a DB instance in the Amazon RDS User Guide and  Using SSL/TLS to encrypt a connection to a DB cluster in the Amazon Aurora User Guide.
     @Sendable
     @inlinable
@@ -2770,6 +3297,44 @@ public struct RDS: AWSService {
             maxRecords: maxRecords
         )
         return try await self.describeCertificates(input, logger: logger)
+    }
+
+    /// Describes one or more DB capacity reservations. A DB capacity reservation reserves capacity for Amazon RDS DB instances in one or more Availability Zones. If you don't specify a DBCapacityReservationIdentifier, this operation returns information about all DB capacity reservations for your Amazon Web Services account. This operation supports pagination.
+    @Sendable
+    @inlinable
+    public func describeDBCapacityReservations(_ input: DescribeDBCapacityReservationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDBCapacityReservationsResponse {
+        try await self.client.execute(
+            operation: "DescribeDBCapacityReservations", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one or more DB capacity reservations. A DB capacity reservation reserves capacity for Amazon RDS DB instances in one or more Availability Zones. If you don't specify a DBCapacityReservationIdentifier, this operation returns information about all DB capacity reservations for your Amazon Web Services account. This operation supports pagination.
+    ///
+    /// Parameters:
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation to describe. You can specify the identifier, which has the prefix dbcr-, or the reservation name.
+    ///   - filters: A filter that specifies which DB capacity reservations to describe. Supported filters:    db-capacity-reservation-name - Accepts DB capacity reservation names. The response includes only the reservations that these names identify. Use this filter to describe several reservations by name in one request.    state - Accepts reservation states. The response includes only the reservations in these states.    engine - Accepts database engine names. The response includes only the reservations that reserve capacity for these engines.    db-instance-class - Accepts DB instance classes. The response includes only the reservations that reserve capacity for these DB instance classes.    availability-zone - Accepts Availability Zone names. The response includes only the reservations that cover these Availability Zones.   When you specify more than one value for a filter, the response includes the reservations that match any of those values. When you specify more than one filter, the response includes only the reservations that match every filter. Amazon RDS rejects the request when a filter name isn't in this list, or when a filter specifies no values.  The state filter doesn't accept expired. To find an expired reservation, compare EndDate against the current date and time.
+    ///   - marker: An optional pagination token provided by a previous DescribeDBCapacityReservations request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, a pagination token called a marker is included in the response so that you can retrieve the remaining results. Default: 100 Constraints:   Must be a minimum of 20.   Can't exceed 100.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeDBCapacityReservations(
+        dbCapacityReservationIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeDBCapacityReservationsResponse {
+        let input = DescribeDBCapacityReservationsRequest(
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
+            filters: filters, 
+            marker: marker, 
+            maxRecords: maxRecords
+        )
+        return try await self.describeDBCapacityReservations(input, logger: logger)
     }
 
     /// Displays backups for both current and deleted DB clusters. For example, use this operation to find details about automated backups for previously deleted clusters. Current clusters are returned for both the DescribeDBClusterAutomatedBackups and DescribeDBClusters operations. All parameters are optional.
@@ -2895,6 +3460,173 @@ public struct RDS: AWSService {
         return try await self.describeDBClusterEndpoints(input, logger: logger)
     }
 
+    /// Returns the DB clusters that were members of a DB cluster group at a specified point in time, from the automated backups of the DB cluster group, and the time interval during which each DB cluster was a member. Use this operation to find the DB clusters that you can restore to that point in time. You must specify RestoreToTime, and either DBClusterGroupIdentifier or DBClusterGroupResourceId.
+    @Sendable
+    @inlinable
+    public func describeDBClusterGroupAutomatedBackupMembers(_ input: DescribeDBClusterGroupAutomatedBackupMembersMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDBClusterGroupAutomatedBackupMembersResponse {
+        try await self.client.execute(
+            operation: "DescribeDBClusterGroupAutomatedBackupMembers", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the DB clusters that were members of a DB cluster group at a specified point in time, from the automated backups of the DB cluster group, and the time interval during which each DB cluster was a member. Use this operation to find the DB clusters that you can restore to that point in time. You must specify RestoreToTime, and either DBClusterGroupIdentifier or DBClusterGroupResourceId.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of the DB cluster group.
+    ///   - dbClusterGroupResourceId: The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.
+    ///   - dbClusterResourceId: The resource ID of a DB cluster. If you specify it, Amazon RDS returns only the backup members for that DB cluster.
+    ///   - marker: An optional pagination token provided by a previous DescribeDBClusterGroupAutomatedBackupMembers request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+    ///   - restoreToTime: The point in time for which to list the member DB clusters, in Universal Coordinated Time (UTC). Amazon RDS returns the DB clusters that were members of the DB cluster group at that time. This parameter is required. Constraints: Must be within the restore window of the automated backups of the DB cluster group.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeDBClusterGroupAutomatedBackupMembers(
+        dbClusterGroupIdentifier: String? = nil,
+        dbClusterGroupResourceId: String? = nil,
+        dbClusterResourceId: String? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        restoreToTime: Date? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeDBClusterGroupAutomatedBackupMembersResponse {
+        let input = DescribeDBClusterGroupAutomatedBackupMembersMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterGroupResourceId: dbClusterGroupResourceId, 
+            dbClusterResourceId: dbClusterResourceId, 
+            marker: marker, 
+            maxRecords: maxRecords, 
+            restoreToTime: restoreToTime
+        )
+        return try await self.describeDBClusterGroupAutomatedBackupMembers(input, logger: logger)
+    }
+
+    /// Returns the automated backups of DB cluster groups, including retained automated backups of deleted DB cluster groups.
+    @Sendable
+    @inlinable
+    public func describeDBClusterGroupAutomatedBackups(_ input: DescribeDBClusterGroupAutomatedBackupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDBClusterGroupAutomatedBackupsResponse {
+        try await self.client.execute(
+            operation: "DescribeDBClusterGroupAutomatedBackups", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the automated backups of DB cluster groups, including retained automated backups of deleted DB cluster groups.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupIdentifier: The user-supplied identifier of the DB cluster group. If you specify it, Amazon RDS returns the automated backups of DB cluster groups with this identifier, including retained automated backups of deleted DB cluster groups. You can't specify both DBClusterGroupIdentifier and DBClusterGroupResourceId.
+    ///   - dbClusterGroupResourceId: The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.
+    ///   - filters: A filter that specifies one or more automated backups to describe.
+    ///   - marker: An optional pagination token provided by a previous DescribeDBClusterGroupAutomatedBackups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeDBClusterGroupAutomatedBackups(
+        dbClusterGroupIdentifier: String? = nil,
+        dbClusterGroupResourceId: String? = nil,
+        filters: [Filter]? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeDBClusterGroupAutomatedBackupsResponse {
+        let input = DescribeDBClusterGroupAutomatedBackupsMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterGroupResourceId: dbClusterGroupResourceId, 
+            filters: filters, 
+            marker: marker, 
+            maxRecords: maxRecords
+        )
+        return try await self.describeDBClusterGroupAutomatedBackups(input, logger: logger)
+    }
+
+    /// Returns information about DB cluster group snapshots.
+    @Sendable
+    @inlinable
+    public func describeDBClusterGroupSnapshots(_ input: DescribeDBClusterGroupSnapshotsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDBClusterGroupSnapshotsResponse {
+        try await self.client.execute(
+            operation: "DescribeDBClusterGroupSnapshots", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about DB cluster group snapshots.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of a DB cluster group. If you specify it, Amazon RDS returns only snapshots of that DB cluster group.
+    ///   - dbClusterGroupSnapshotIdentifier: The identifier of a DB cluster group snapshot. If you specify it, Amazon RDS returns only information about that snapshot.
+    ///   - filters: A filter that specifies one or more DB cluster group snapshots to describe.
+    ///   - marker: An optional pagination token provided by a previous DescribeDBClusterGroupSnapshots request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+    ///   - snapshotType: The type of DB cluster group snapshots to return. Valid Values:    manual - Snapshots that you created.    automated - Snapshots that Amazon RDS created as automated backups.    awsbackup - Snapshots that Amazon Web Services Backup created.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeDBClusterGroupSnapshots(
+        dbClusterGroupIdentifier: String? = nil,
+        dbClusterGroupSnapshotIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        snapshotType: DBClusterGroupSnapshotType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeDBClusterGroupSnapshotsResponse {
+        let input = DescribeDBClusterGroupSnapshotsMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterGroupSnapshotIdentifier: dbClusterGroupSnapshotIdentifier, 
+            filters: filters, 
+            marker: marker, 
+            maxRecords: maxRecords, 
+            snapshotType: snapshotType
+        )
+        return try await self.describeDBClusterGroupSnapshots(input, logger: logger)
+    }
+
+    /// Returns information about DB cluster groups.
+    @Sendable
+    @inlinable
+    public func describeDBClusterGroups(_ input: DescribeDBClusterGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDBClusterGroupsResponse {
+        try await self.client.execute(
+            operation: "DescribeDBClusterGroups", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about DB cluster groups.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of a DB cluster group. If you specify it, Amazon RDS returns only information about that DB cluster group.
+    ///   - filters: A filter that specifies one or more DB cluster groups to describe.
+    ///   - marker: An optional pagination token provided by a previous DescribeDBClusterGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeDBClusterGroups(
+        dbClusterGroupIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeDBClusterGroupsResponse {
+        let input = DescribeDBClusterGroupsMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            filters: filters, 
+            marker: marker, 
+            maxRecords: maxRecords
+        )
+        return try await self.describeDBClusterGroups(input, logger: logger)
+    }
+
     /// Returns a list of DBClusterParameterGroup descriptions. If a DBClusterParameterGroupName parameter is specified, the list will contain only the description of the specified DB cluster parameter group. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
     @Sendable
     @inlinable
@@ -3001,6 +3733,44 @@ public struct RDS: AWSService {
             dbClusterSnapshotIdentifier: dbClusterSnapshotIdentifier
         )
         return try await self.describeDBClusterSnapshotAttributes(input, logger: logger)
+    }
+
+    /// Returns information about the data groups in DB cluster snapshots.
+    @Sendable
+    @inlinable
+    public func describeDBClusterSnapshotDataGroups(_ input: DescribeDBClusterSnapshotDataGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDBClusterSnapshotDataGroupsResponse {
+        try await self.client.execute(
+            operation: "DescribeDBClusterSnapshotDataGroups", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about the data groups in DB cluster snapshots.
+    ///
+    /// Parameters:
+    ///   - dataGroupIdentifier: The identifier of a data group. If you specify this parameter, Amazon RDS returns only the DB cluster snapshots that contain that data group.
+    ///   - dbClusterSnapshotIdentifier: The identifier of a DB cluster snapshot. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster snapshot.
+    ///   - marker: An optional pagination token provided by a previous DescribeDBClusterSnapshotDataGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeDBClusterSnapshotDataGroups(
+        dataGroupIdentifier: String? = nil,
+        dbClusterSnapshotIdentifier: String? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeDBClusterSnapshotDataGroupsResponse {
+        let input = DescribeDBClusterSnapshotDataGroupsMessage(
+            dataGroupIdentifier: dataGroupIdentifier, 
+            dbClusterSnapshotIdentifier: dbClusterSnapshotIdentifier, 
+            marker: marker, 
+            maxRecords: maxRecords
+        )
+        return try await self.describeDBClusterSnapshotDataGroups(input, logger: logger)
     }
 
     /// Returns information about DB cluster snapshots. This API action supports pagination. For more information on Amazon Aurora DB clusters, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
@@ -3845,6 +4615,88 @@ public struct RDS: AWSService {
             maxRecords: maxRecords
         )
         return try await self.describeDBSubnetGroups(input, logger: logger)
+    }
+
+    /// Returns the times to which you can restore a data group. Specify DataGroupIdentifier to return the restore windows of a data group. To return only the restore window that contains a specific time, also specify RestoreToTime. Or specify DBClusterAutomatedBackupsArn and RestoreToTime to return the data groups that an automated backup contains at that time.
+    @Sendable
+    @inlinable
+    public func describeDataGroupRestoreWindows(_ input: DescribeDataGroupRestoreWindowsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataGroupRestoreWindowsResponse {
+        try await self.client.execute(
+            operation: "DescribeDataGroupRestoreWindows", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the times to which you can restore a data group. Specify DataGroupIdentifier to return the restore windows of a data group. To return only the restore window that contains a specific time, also specify RestoreToTime. Or specify DBClusterAutomatedBackupsArn and RestoreToTime to return the data groups that an automated backup contains at that time.
+    ///
+    /// Parameters:
+    ///   - dataGroupIdentifier: The data group to return restore windows for. You can specify:   The data group identifier.   The data group ARN.
+    ///   - dbClusterAutomatedBackupsArn: The Amazon Resource Name (ARN) of the automated backup of the DB cluster to return data group restore windows for. If you specify this parameter, you must also specify RestoreToTime.
+    ///   - marker: An optional pagination token provided by a previous DescribeDataGroupRestoreWindows request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100.
+    ///   - restoreToTime: The time to return restore windows for, in Universal Coordinated Time (UTC). If you specify DataGroupIdentifier, Amazon RDS returns the restore window of the data group that contains this time. If you specify DBClusterAutomatedBackupsArn, Amazon RDS returns the data groups that the automated backup contains at this time. Required if you specify DBClusterAutomatedBackupsArn.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeDataGroupRestoreWindows(
+        dataGroupIdentifier: String? = nil,
+        dbClusterAutomatedBackupsArn: String? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        restoreToTime: Date? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeDataGroupRestoreWindowsResponse {
+        let input = DescribeDataGroupRestoreWindowsMessage(
+            dataGroupIdentifier: dataGroupIdentifier, 
+            dbClusterAutomatedBackupsArn: dbClusterAutomatedBackupsArn, 
+            marker: marker, 
+            maxRecords: maxRecords, 
+            restoreToTime: restoreToTime
+        )
+        return try await self.describeDataGroupRestoreWindows(input, logger: logger)
+    }
+
+    /// Returns information about data groups.
+    @Sendable
+    @inlinable
+    public func describeDataGroups(_ input: DescribeDataGroupsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeDataGroupsResponse {
+        try await self.client.execute(
+            operation: "DescribeDataGroups", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about data groups.
+    ///
+    /// Parameters:
+    ///   - dataGroupIdentifier: The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:   The data group identifier.   The data group ARN.
+    ///   - dbClusterIdentifier: The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster.
+    ///   - filters: A filter that specifies one or more data groups to describe. Supported Filters:    datagroup-id – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.    datagroup-name – Accepts data group names. The results list only includes information about the data groups with these names.    db-cluster-id – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.    target-db-cluster-id – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.    datagroup-status – Accepts data group statuses. The results list only includes information about the data groups with these statuses.
+    ///   - marker: An optional pagination token provided by a previous DescribeDataGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeDataGroups(
+        dataGroupIdentifier: String? = nil,
+        dbClusterIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeDataGroupsResponse {
+        let input = DescribeDataGroupsMessage(
+            dataGroupIdentifier: dataGroupIdentifier, 
+            dbClusterIdentifier: dbClusterIdentifier, 
+            filters: filters, 
+            marker: marker, 
+            maxRecords: maxRecords
+        )
+        return try await self.describeDataGroups(input, logger: logger)
     }
 
     /// Returns the default engine and system parameter information for the cluster database engine. For more information on Amazon Aurora, see  What is Amazon Aurora? in the Amazon Aurora User Guide.
@@ -4947,7 +5799,45 @@ public struct RDS: AWSService {
         return try await self.modifyCustomDBEngineVersion(input, logger: logger)
     }
 
-    /// Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. You can change one or more settings by specifying these parameters and the new values in the request. For more information on Amazon Aurora DB clusters, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
+    /// Modifies a DB capacity reservation. You can change the reserved capacity in each Availability Zone of the reservation, and you can change the end date of the reservation. You can't change the Availability Zones of an existing reservation. The reservation must be in the active state. A future-dated reservation that hasn't started isn't modifiable, and neither is a reservation that Amazon RDS is already modifying. You must specify CapacityPerAvailabilityZone, EndDateType, or EndDate. A request that specifies none of the three changes nothing, and Amazon RDS rejects it.
+    @Sendable
+    @inlinable
+    public func modifyDBCapacityReservation(_ input: ModifyDBCapacityReservationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDBCapacityReservationResponse {
+        try await self.client.execute(
+            operation: "ModifyDBCapacityReservation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Modifies a DB capacity reservation. You can change the reserved capacity in each Availability Zone of the reservation, and you can change the end date of the reservation. You can't change the Availability Zones of an existing reservation. The reservation must be in the active state. A future-dated reservation that hasn't started isn't modifiable, and neither is a reservation that Amazon RDS is already modifying. You must specify CapacityPerAvailabilityZone, EndDateType, or EndDate. A request that specifies none of the three changes nothing, and Amazon RDS rejects it.
+    ///
+    /// Parameters:
+    ///   - capacityPerAvailabilityZone: The new number of DB instances to reserve in each Availability Zone of the reservation. Amazon RDS applies this number to every Availability Zone of the reservation. An increase reserves more capacity at the time of the request, so it can fail when the Amazon Web Services Region has insufficient capacity. This value multiplied by the number of Availability Zones counts against the DB instances quota for your Amazon Web Services account in the Amazon Web Services Region. Amazon RDS checks the quota only when you increase the value. Constraints:   Minimum 1.   Can't be less than the highest number of DB instances that use the reservation in any single Availability Zone of the reservation. That number includes a DB instance that holds a unit of reserved capacity for a pending modification. To find that number for an Availability Zone, subtract AvailableCapacity from ReservedCapacityPerAvailabilityZone.   During a capacity commitment, can't be less than CommittedCapacityPerAvailabilityZone.
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation to modify. You can specify the identifier, which has the prefix dbcr-, or the reservation name.
+    ///   - endDate: The new end date for the reservation, in Universal Coordinated Time (UTC). Required when EndDateType is limited. Don't specify a value when EndDateType is unlimited. When you specify EndDate, you must also specify EndDateType. Constraints:   Must be a date and time in the future.   During a capacity commitment, must be at or after CommitmentEndDate.
+    ///   - endDateType: The end date type for the reservation. Valid Values:    limited - The reservation has a specific end date. You must also specify EndDate.    unlimited - The reservation doesn't expire. Don't specify EndDate.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func modifyDBCapacityReservation(
+        capacityPerAvailabilityZone: Int? = nil,
+        dbCapacityReservationIdentifier: String? = nil,
+        endDate: Date? = nil,
+        endDateType: EndDateType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ModifyDBCapacityReservationResponse {
+        let input = ModifyDBCapacityReservationRequest(
+            capacityPerAvailabilityZone: capacityPerAvailabilityZone, 
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
+            endDate: endDate, 
+            endDateType: endDateType
+        )
+        return try await self.modifyDBCapacityReservation(input, logger: logger)
+    }
+
+    /// Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. You can change one or more settings by specifying these parameters and the new values in the request. To change the VPC networking configuration of an Aurora PostgreSQL DB cluster, see EnableVPCNetworking. To move an Aurora MySQL or Aurora PostgreSQL DB cluster to a different DB subnet group, in the same VPC or a different VPC, see DBSubnetGroupName. For more information on Amazon Aurora DB clusters, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
     @Sendable
     @inlinable
     public func modifyDBCluster(_ input: ModifyDBClusterMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDBClusterResult {
@@ -4960,7 +5850,7 @@ public struct RDS: AWSService {
             logger: logger
         )
     }
-    /// Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. You can change one or more settings by specifying these parameters and the new values in the request. For more information on Amazon Aurora DB clusters, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
+    /// Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. You can change one or more settings by specifying these parameters and the new values in the request. To change the VPC networking configuration of an Aurora PostgreSQL DB cluster, see EnableVPCNetworking. To move an Aurora MySQL or Aurora PostgreSQL DB cluster to a different DB subnet group, in the same VPC or a different VPC, see DBSubnetGroupName. For more information on Amazon Aurora DB clusters, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
     ///
     /// Parameters:
     ///   - allocatedStorage: The amount of storage in gibibytes (GiB) to allocate to each DB instance in the Multi-AZ DB cluster. Valid for Cluster Type: Multi-AZ DB clusters only
@@ -4975,19 +5865,23 @@ public struct RDS: AWSService {
     ///   - cloudwatchLogsExportConfiguration: The configuration setting for the log types to be enabled for export to CloudWatch Logs for a specific DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters The following values are valid for each DB engine:   Aurora MySQL - audit | error | general | instance | slowquery | iam-db-auth-error    Aurora PostgreSQL - instance | postgresql | iam-db-auth-error    RDS for MySQL - error | general | slowquery | iam-db-auth-error    RDS for PostgreSQL - postgresql | upgrade | iam-db-auth-error    For more information about exporting CloudWatch Logs for Amazon RDS, see  Publishing Database Logs to Amazon CloudWatch Logs in the Amazon RDS User Guide. For more information about exporting CloudWatch Logs for Amazon Aurora, see Publishing Database Logs to Amazon CloudWatch Logs in the Amazon Aurora User Guide.
     ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the DB cluster to snapshots of the DB cluster. The default is not to copy them. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     ///   - databaseInsightsMode: Specifies the mode of Database Insights to enable for the DB cluster. If you change the value from standard to advanced, you must set the PerformanceInsightsEnabled parameter to true and the PerformanceInsightsRetentionPeriod parameter to 465. If you change the value from advanced to standard, you can set the PerformanceInsightsEnabled parameter to true to collect detailed database counter and per-query metrics. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+    ///   - dbClusterGroupUpgradeWave: The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number. You can set this only for a DB cluster that belongs to a DB cluster group. Constraints: Must be a value from 1 to 10.
     ///   - dbClusterIdentifier: The DB cluster identifier for the cluster being modified. This parameter isn't case-sensitive. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must match the identifier of an existing DB cluster.
     ///   - dbClusterInstanceClass: The compute and memory capacity of each DB instance in the Multi-AZ DB cluster, for example db.m6gd.xlarge. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes and availability for your engine, see  DB Instance Class in the Amazon RDS User Guide. Valid for Cluster Type: Multi-AZ DB clusters only
     ///   - dbClusterParameterGroupName: The name of the DB cluster parameter group to use for the DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     ///   - dbInstanceParameterGroupName: The name of the DB parameter group to apply to all instances of the DB cluster.  When you apply a parameter group using the DBInstanceParameterGroupName parameter, the DB cluster isn't rebooted automatically. Also, parameter changes are applied immediately rather than during the next maintenance window.  Valid for Cluster Type: Aurora DB clusters only Default: The existing name setting Constraints:   The DB parameter group must be in the same DB parameter group family as this DB cluster.   The DBInstanceParameterGroupName parameter is valid in combination with the AllowMajorVersionUpgrade parameter for a major version upgrade only.
+    ///   - dbSubnetGroupName: The DB subnet group for the DB cluster. Specify this parameter for one of these purposes:   To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses VPC networking to a different DB subnet group. The new DB subnet group can be in the same VPC or in a different VPC.   To enable VPC networking for an Aurora PostgreSQL DB cluster that uses an internet access gateway. Set EnableVPCNetworking to true and EnableInternetAccessGateway to false.   When you move a DB cluster to a different DB subnet group, you don't need to set EnableVPCNetworking. If you set it to false, Aurora rejects the request. Security groups in VpcSecurityGroupIds must belong to the VPC of the new DB subnet group. If you don't specify VpcSecurityGroupIds, the DB cluster uses the default security group of that VPC. If you don't specify NetworkType, the DB cluster uses IPV4. Both defaults apply even if the DB cluster stays in the same VPC. An outage occurs during the move. The DB cluster uses VPC networking before, during, and after the move, and the move doesn't turn on an internet access gateway. If you specify the DB subnet group that the DB cluster already uses, the DB cluster isn't moved. The change is applied during the next maintenance window unless ApplyImmediately is enabled. Aurora rejects the move if the DB cluster:   Is a member of an Aurora global database.   Uses Aurora Limitless Database.   Is a cross-Region or in-Region read replica, or is the source of one. Aurora Replicas in the DB cluster don't block the move.   Has enhanced binlog (Aurora MySQL), enhanced logical replication (Aurora PostgreSQL), or Babelfish turned on.   Is a target of an RDS Proxy.   Is part of a blue/green deployment.   Is the source of a zero-ETL integration.   Has a database activity stream that isn't stopped.   The move also fails if the DB cluster is switching to a different DB cluster parameter group, or if a change to enhanced binlog, enhanced logical replication, or Babelfish is pending in its DB cluster parameter group. Apply the change, and reboot if required, before you move the DB cluster. If the move fails, Aurora returns the DB cluster to its original DB subnet group and cancels the change. To try again, call ModifyDBCluster again. Aurora can't always return the DB cluster. If the move fails after Aurora starts to update the DB cluster endpoints, or if the rollback fails, the change doesn't complete. If Aurora can't restore the original network configuration, the DB instances in the DB cluster enter the incompatible-network state. In these cases, contact Amazon Web Services Support. Valid for Cluster Type: Aurora DB clusters only Default: If you don't specify this parameter when you enable VPC networking, the DB cluster uses the default DB subnet group for your Amazon Web Services account. Constraints: The DB subnet group must contain a subnet in each Availability Zone that the DB instances in the DB cluster are located in. Example: mydbsubnetgroup
     ///   - deletionProtection: Specifies whether the DB cluster has deletion protection enabled. The database can't be deleted when deletion protection is enabled. By default, deletion protection isn't enabled. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     ///   - domain: The Active Directory directory ID to move the DB cluster to. Specify none to remove the cluster from its current domain. The domain must be created prior to this operation. For more information, see Kerberos Authentication in the Amazon Aurora User Guide. Valid for Cluster Type: Aurora DB clusters only
     ///   - domainIAMRoleName: The name of the IAM role to use when making API calls to the Directory Service. Valid for Cluster Type: Aurora DB clusters only
     ///   - enableGlobalWriteForwarding: Specifies whether to enable this DB cluster to forward write operations to the primary cluster of a global cluster (Aurora global database). By default, write operations are not allowed on Aurora DB clusters that are secondary clusters in an Aurora global database. You can set this value only on Aurora DB clusters that are members of an Aurora global database. With this parameter enabled, a secondary cluster can forward writes to the current primary cluster, and the resulting changes are replicated back to this cluster. For the primary DB cluster of an Aurora global database, this value is used immediately if the primary is demoted by a global cluster API operation, but it does nothing until then. Valid for Cluster Type: Aurora DB clusters only
     ///   - enableHttpEndpoint: Specifies whether to enable the HTTP endpoint for an Aurora Serverless v1 DB cluster. By default, the HTTP endpoint isn't enabled. When enabled, the HTTP endpoint provides a connectionless web service API (RDS Data API) for running SQL queries on the Aurora Serverless v1 DB cluster. You can also query your database from inside the RDS console with the RDS query editor. For more information, see Using RDS Data API in the Amazon Aurora User Guide.  This parameter applies only to Aurora Serverless v1 DB clusters. To enable or disable the HTTP endpoint for an Aurora Serverless v2 or provisioned DB cluster, use the EnableHttpEndpoint and DisableHttpEndpoint operations.  Valid for Cluster Type: Aurora DB clusters only
     ///   - enableIAMDatabaseAuthentication: Specifies whether to enable mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts. By default, mapping isn't enabled. For more information, see  IAM Database Authentication in the Amazon Aurora User Guide or IAM database authentication for MariaDB, MySQL, and PostgreSQL in the Amazon RDS User Guide. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+    ///   - enableInternetAccessGateway: Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC. Set to true together with EnableVPCNetworking set to false to move the DB cluster out of its VPC. Set to false together with EnableVPCNetworking set to true to move the DB cluster into a VPC. A DB cluster can't use VPC networking and an internet access gateway at the same time. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     ///   - enableLimitlessDatabase: Specifies whether to enable Aurora Limitless Database. You must enable Aurora Limitless Database to create a DB shard group. Valid for: Aurora DB clusters only  This setting is no longer used. Instead use the ClusterScalabilityType setting when you create your Aurora Limitless Database DB cluster.
     ///   - enableLocalWriteForwarding: Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances. Valid for: Aurora DB clusters only
     ///   - enablePerformanceInsights: Specifies whether to turn on Performance Insights for the DB cluster. For more information, see  Using Amazon Performance Insights in the Amazon RDS User Guide. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+    ///   - enableVPCNetworking: Specifies whether VPC networking is enabled for the DB cluster. Set to false to disable VPC networking for the DB cluster. A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set EnableInternetAccessGateway and EnableIAMDatabaseAuthentication to true, and set MasterUserAuthenticationType to iam-db-auth. Set to true to re-enable VPC networking for a DB cluster that uses an internet access gateway. You can also specify DBSubnetGroupName, VpcSecurityGroupIds, and NetworkType. The change is applied during the next maintenance window unless ApplyImmediately is enabled. To move a DB cluster that already uses VPC networking to a different DB subnet group, you don't need to set this parameter. Specify DBSubnetGroupName instead. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     ///   - engineLifecycleSupport: The lifecycle type for this DB cluster. You can use this setting to enroll your DB cluster into Amazon RDS Extended Support or to opt out. With RDS Extended Support, you can run the selected major engine version on your DB cluster past the end of standard support for that engine version. For more information, see the following sections:   Amazon Aurora - Amazon RDS Extended Support with Amazon Aurora in the Amazon Aurora User Guide    Amazon RDS - Amazon RDS Extended Support with Amazon RDS in the Amazon RDS User Guide    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values: open-source-rds-extended-support | open-source-rds-extended-support-disabled
     ///   - engineMode: The DB engine mode of the DB cluster, either provisioned or serverless.  The DB engine mode can be modified only from serverless to provisioned.  For more information, see  CreateDBCluster. Valid for Cluster Type: Aurora DB clusters only
     ///   - engineVersion: The version number of the database engine to which you want to upgrade. Changing this parameter results in an outage. The change is applied during the next maintenance window unless ApplyImmediately is enabled. If the cluster that you're modifying has one or more read replicas, all replicas must be running an engine version that's the same or later than the version you specify. To list all of the available engine versions for Aurora MySQL, use the following command:  aws rds describe-db-engine-versions --engine aurora-mysql --query "DBEngineVersions[].EngineVersion"  To list all of the available engine versions for Aurora PostgreSQL, use the following command:  aws rds describe-db-engine-versions --engine aurora-postgresql --query "DBEngineVersions[].EngineVersion"  To list all of the available engine versions for RDS for MySQL, use the following command:  aws rds describe-db-engine-versions --engine mysql --query "DBEngineVersions[].EngineVersion"  To list all of the available engine versions for RDS for PostgreSQL, use the following command:  aws rds describe-db-engine-versions --engine postgres --query "DBEngineVersions[].EngineVersion"  Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
@@ -4998,7 +5892,7 @@ public struct RDS: AWSService {
     ///   - masterUserSecretKmsKeyId: The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager. This setting is valid only if both of the following conditions are met:   The DB cluster doesn't manage the master user password in Amazon Web Services Secrets Manager. If the DB cluster already manages the master user password in Amazon Web Services Secrets Manager, you can't change the KMS key that is used to encrypt the secret.   You are turning on ManageMasterUserPassword to manage the master user password in Amazon Web Services Secrets Manager. If you are turning on ManageMasterUserPassword and don't specify MasterUserSecretKmsKeyId, then the aws/secretsmanager KMS key is used to encrypt the secret. If the secret is in a different Amazon Web Services account, then you can't use the aws/secretsmanager KMS key to encrypt the secret, and you must use a customer managed KMS key.   The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN. There is a default KMS key for your Amazon Web Services account. Your Amazon Web Services account has a different default KMS key for each Amazon Web Services Region. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     ///   - monitoringInterval: The interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB cluster. To turn off collecting Enhanced Monitoring metrics, specify 0. If MonitoringRoleArn is specified, also set MonitoringInterval to a value other than 0. Valid for Cluster Type: Multi-AZ DB clusters only Valid Values: 0 | 1 | 5 | 10 | 15 | 30 | 60  Default: 0
     ///   - monitoringRoleArn: The Amazon Resource Name (ARN) for the IAM role that permits RDS to send Enhanced Monitoring metrics to Amazon CloudWatch Logs. An example is arn:aws:iam:123456789012:role/emaccess. For information on creating a monitoring role, see To create an IAM role for Amazon RDS Enhanced Monitoring in the Amazon RDS User Guide.  If MonitoringInterval is set to a value other than 0, supply a MonitoringRoleArn value. Valid for Cluster Type: Multi-AZ DB clusters only
-    ///   - networkType: The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL
+    ///   - networkType: The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). If the subnets in the DB subnet group support only the IPv4 protocol, you can't set this parameter to DUAL. If you don't specify this parameter when you move the DB cluster to a different DB subnet group with DBSubnetGroupName, the DB cluster uses IPV4, even if it currently uses DUAL. To keep dual-stack mode, specify DUAL. The new DB subnet group must support the network type. Don't specify it when you set EnableVPCNetworking to false. For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL
     ///   - newDBClusterIdentifier: The new DB cluster identifier for the DB cluster when renaming a DB cluster. This value is stored as a lowercase string. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   The first character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Example: my-cluster2
     ///   - optionGroupName: The option group to associate the DB cluster with. DB clusters are associated with a default option group that can't be modified.
     ///   - performanceInsightsKMSKeyId: The Amazon Web Services KMS key identifier for encryption of Performance Insights data. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. If you don't specify a value for PerformanceInsightsKMSKeyId, then Amazon RDS uses your default KMS key. There is a default KMS key for your Amazon Web Services account. Your Amazon Web Services account has a different default KMS key for each Amazon Web Services Region. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
@@ -5010,7 +5904,7 @@ public struct RDS: AWSService {
     ///   - scalingConfiguration: The scaling properties of the DB cluster. You can only modify scaling properties for DB clusters in serverless DB engine mode. Valid for Cluster Type: Aurora DB clusters only
     ///   - serverlessV2ScalingConfiguration: 
     ///   - storageType: The storage type to associate with the DB cluster. For information on storage types for Aurora DB clusters, see Storage configurations for Amazon Aurora DB clusters. For information on storage types for Multi-AZ DB clusters, see Settings for creating Multi-AZ DB clusters. When specified for a Multi-AZ DB cluster, a value for the Iops parameter is required. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values:   Aurora DB clusters - aurora | aurora-iopt1    Multi-AZ DB clusters - io1 | io2 | gp3    Default:   Aurora DB clusters - aurora    Multi-AZ DB clusters - io1
-    ///   - vpcSecurityGroupIds: A list of EC2 VPC security groups to associate with this DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+    ///   - vpcSecurityGroupIds: A list of EC2 VPC security groups to associate with this DB cluster. Valid only for DB clusters inside a VPC. For a DB cluster that uses an internet access gateway, specify this parameter only when you re-enable VPC networking. Set EnableVPCNetworking to true and EnableInternetAccessGateway to false. When you move the DB cluster to a different DB subnet group with DBSubnetGroupName, or re-enable VPC networking, the security groups must belong to the VPC of the DB subnet group. If you leave out this parameter in those requests, the DB cluster uses the default security group of that VPC, even for a move within the same VPC. To keep the current security groups, specify their IDs. If the VPC is a shared VPC, you must specify this parameter. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     ///   - logger: Logger use during operation
     @inlinable
     public func modifyDBCluster(
@@ -5026,19 +5920,23 @@ public struct RDS: AWSService {
         cloudwatchLogsExportConfiguration: CloudwatchLogsExportConfiguration? = nil,
         copyTagsToSnapshot: Bool? = nil,
         databaseInsightsMode: DatabaseInsightsMode? = nil,
+        dbClusterGroupUpgradeWave: Int? = nil,
         dbClusterIdentifier: String? = nil,
         dbClusterInstanceClass: String? = nil,
         dbClusterParameterGroupName: String? = nil,
         dbInstanceParameterGroupName: String? = nil,
+        dbSubnetGroupName: String? = nil,
         deletionProtection: Bool? = nil,
         domain: String? = nil,
         domainIAMRoleName: String? = nil,
         enableGlobalWriteForwarding: Bool? = nil,
         enableHttpEndpoint: Bool? = nil,
         enableIAMDatabaseAuthentication: Bool? = nil,
+        enableInternetAccessGateway: Bool? = nil,
         enableLimitlessDatabase: Bool? = nil,
         enableLocalWriteForwarding: Bool? = nil,
         enablePerformanceInsights: Bool? = nil,
+        enableVPCNetworking: Bool? = nil,
         engineLifecycleSupport: String? = nil,
         engineMode: String? = nil,
         engineVersion: String? = nil,
@@ -5077,19 +5975,23 @@ public struct RDS: AWSService {
             cloudwatchLogsExportConfiguration: cloudwatchLogsExportConfiguration, 
             copyTagsToSnapshot: copyTagsToSnapshot, 
             databaseInsightsMode: databaseInsightsMode, 
+            dbClusterGroupUpgradeWave: dbClusterGroupUpgradeWave, 
             dbClusterIdentifier: dbClusterIdentifier, 
             dbClusterInstanceClass: dbClusterInstanceClass, 
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
             dbInstanceParameterGroupName: dbInstanceParameterGroupName, 
+            dbSubnetGroupName: dbSubnetGroupName, 
             deletionProtection: deletionProtection, 
             domain: domain, 
             domainIAMRoleName: domainIAMRoleName, 
             enableGlobalWriteForwarding: enableGlobalWriteForwarding, 
             enableHttpEndpoint: enableHttpEndpoint, 
             enableIAMDatabaseAuthentication: enableIAMDatabaseAuthentication, 
+            enableInternetAccessGateway: enableInternetAccessGateway, 
             enableLimitlessDatabase: enableLimitlessDatabase, 
             enableLocalWriteForwarding: enableLocalWriteForwarding, 
             enablePerformanceInsights: enablePerformanceInsights, 
+            enableVPCNetworking: enableVPCNetworking, 
             engineLifecycleSupport: engineLifecycleSupport, 
             engineMode: engineMode, 
             engineVersion: engineVersion, 
@@ -5153,6 +6055,68 @@ public struct RDS: AWSService {
             staticMembers: staticMembers
         )
         return try await self.modifyDBClusterEndpoint(input, logger: logger)
+    }
+
+    /// Modifies the settings of a DB cluster group.
+    @Sendable
+    @inlinable
+    public func modifyDBClusterGroup(_ input: ModifyDBClusterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDBClusterGroupResult {
+        try await self.client.execute(
+            operation: "ModifyDBClusterGroup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Modifies the settings of a DB cluster group.
+    ///
+    /// Parameters:
+    ///   - adminUsername: The name of the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUsername, you must also specify AdminUserPassword. Default: None. An admin user is required when you enable routing.
+    ///   - adminUserPassword: The password for the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUserPassword, you must also specify AdminUsername. Default: None. An admin user is required when you enable routing.
+    ///   - applyImmediately: Specifies whether to apply the engine version upgrade as soon as possible, regardless of the PreferredMaintenanceWindow setting for the DB cluster group. If this parameter is disabled, the upgrade is applied during the next maintenance window. Default: false
+    ///   - backupRetentionPeriod: The number of days for which automated backups of the DB cluster group are retained. Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.
+    ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.
+    ///   - dbClusterGroupIdentifier: The identifier of the DB cluster group to modify.
+    ///   - deletionProtection: Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.
+    ///   - enableRouting: Specifies whether to enable or disable routing for the DB cluster group. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration.
+    ///   - engineVersion: The engine version to upgrade the member DB clusters of the DB cluster group to. Until the upgrade is applied, the version is shown in the PendingModifiedValues of the DB cluster group.
+    ///   - preferredBackupWindow: The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group or the preferred maintenance window of any member DB cluster.
+    ///   - preferredMaintenanceWindow: The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.
+    ///   - routingEndpointConfiguration: The settings of the routing endpoint. Specify this parameter with EnableRouting set to true, including VpcSubnetIds, or to change Parameters while routing is enabled.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func modifyDBClusterGroup(
+        adminUsername: String? = nil,
+        adminUserPassword: String? = nil,
+        applyImmediately: Bool? = nil,
+        backupRetentionPeriod: Int? = nil,
+        copyTagsToSnapshot: Bool? = nil,
+        dbClusterGroupIdentifier: String,
+        deletionProtection: Bool? = nil,
+        enableRouting: Bool? = nil,
+        engineVersion: String? = nil,
+        preferredBackupWindow: String? = nil,
+        preferredMaintenanceWindow: String? = nil,
+        routingEndpointConfiguration: RoutingEndpointConfiguration? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ModifyDBClusterGroupResult {
+        let input = ModifyDBClusterGroupMessage(
+            adminUsername: adminUsername, 
+            adminUserPassword: adminUserPassword, 
+            applyImmediately: applyImmediately, 
+            backupRetentionPeriod: backupRetentionPeriod, 
+            copyTagsToSnapshot: copyTagsToSnapshot, 
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            deletionProtection: deletionProtection, 
+            enableRouting: enableRouting, 
+            engineVersion: engineVersion, 
+            preferredBackupWindow: preferredBackupWindow, 
+            preferredMaintenanceWindow: preferredMaintenanceWindow, 
+            routingEndpointConfiguration: routingEndpointConfiguration
+        )
+        return try await self.modifyDBClusterGroup(input, logger: logger)
     }
 
     /// Modifies the parameters of a DB cluster parameter group. To modify more than one parameter, submit a list of the following: ParameterName, ParameterValue, and ApplyMethod. A maximum of 20 parameters can be modified in a single request.  There are two types of parameters - dynamic parameters and static parameters. Changes to dynamic parameters are applied to the DB cluster immediately without a reboot. Changes to static parameters are applied only after the DB cluster is rebooted, which can be done using RebootDBCluster operation. You can use the Parameter Groups option of the Amazon RDS console or the DescribeDBClusterParameters operation to verify that your DB cluster parameter group has been created or modified.  For more information on Amazon Aurora DB clusters, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
@@ -5254,6 +6218,7 @@ public struct RDS: AWSService {
     ///   - cloudwatchLogsExportConfiguration: The log types to be enabled for export to CloudWatch Logs for a specific DB instance. A change to the CloudwatchLogsExportConfiguration parameter is always applied to the DB instance immediately. Therefore, the ApplyImmediately parameter has no effect. This setting doesn't apply to RDS Custom DB instances. The following values are valid for each DB engine:   Aurora MySQL - audit | error | general | slowquery | iam-db-auth-error    Aurora PostgreSQL - postgresql | iam-db-auth-error    RDS for MySQL - error | general | slowquery | iam-db-auth-error    RDS for PostgreSQL - postgresql | upgrade | iam-db-auth-error    For more information about exporting CloudWatch Logs for Amazon RDS, see  Publishing Database Logs to Amazon CloudWatch Logs in the Amazon RDS User Guide. For more information about exporting CloudWatch Logs for Amazon Aurora, see Publishing Database Logs to Amazon CloudWatch Logs in the Amazon Aurora User Guide.
     ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the DB instance to snapshots of the DB instance. By default, tags aren't copied. This setting doesn't apply to Amazon Aurora DB instances. Copying tags to snapshots is managed by the DB cluster. Setting this value for an Aurora DB instance has no effect on the DB cluster setting. For more information, see ModifyDBCluster.
     ///   - databaseInsightsMode: Specifies the mode of Database Insights to enable for the DB instance.  Aurora DB instances inherit this value from the DB cluster, so you can't change this value.
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation for the DB instance to use. You can specify the identifier, which has the prefix dbcr-, or the reservation name. After the modification completes, the DB instance uses reserved capacity from this reservation. You can't change the DB capacity reservation of a DB instance on its own. A request that changes the reservation must also change the DB instance class, the Multi-AZ setting, the license model, or the engine. Therefore, this request always changes the configuration of the DB instance. If the DB instance already uses the reservation that you specify, this requirement doesn't apply. You can then change another setting, such as the Multi-AZ setting, and keep the reservation. For a DB instance that uses no reservation, change DBInstanceClass to the DB instance class that the reservation reserves. A reservation reserves capacity for one DB instance class, so that change moves the DB instance onto the reserved capacity. That change also resizes the DB instance, which interrupts it. If the DB instance already runs the DB instance class that the reservation reserves, change MultiAZ or LicenseModel instead. Only RDS for Oracle and RDS for Microsoft SQL Server accept a change of license model, so MultiAZ is the remaining choice for every other engine.  If you don't specify this parameter, Amazon RDS moves the DB instance to unreserved capacity, and it releases the reserved capacity that the DB instance holds. A request that changes the DB instance class, the Multi-AZ setting, the license model, or the engine moves the DB instance to different hardware, and Amazon RDS places the DB instance on unreserved capacity. Therefore, to keep the DB instance on reserved capacity, specify this parameter in every request that changes any of those settings. The DB instance keeps its current reservation until Amazon RDS applies the modification. Until then, the DBCapacityReservationIdentifier field of the DB instance still reports that reservation, and PendingModifiedValues reports no reservation. Amazon RDS releases the reserved capacity when it moves the DB instance.  Constraints:   If the request changes which DB capacity reservation the DB instance uses, it must also set a new value for DBInstanceClass, MultiAZ, LicenseModel, or Engine. The new value must differ from the current value. The only engine change that ModifyDBInstance supports is a conversion to the CDB architecture. Repeating the current value doesn't satisfy this requirement. This requirement applies both when the DB instance uses no reservation, and when it moves to a different reservation.   The reservation must reserve capacity for the DB instance class that the DB instance uses after the modification, and for the database engine of the DB instance. Therefore, when the request changes DBInstanceClass, the reservation reserves capacity for a DB instance class that the DB instance doesn't use today.   The reservation must be in the active state, and it must not be past its end date.   The reservation must have available capacity in each Availability Zone that the DB instance uses after the modification.   The reservation must cover the Availability Zone of the DB instance, except when the request changes the DB instance from Multi-AZ to Single-AZ.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones.   If the DB instance is already Multi-AZ, the reservation must cover both of its Availability Zones. If the request converts the DB instance to Multi-AZ, the reservation must cover the current Availability Zone of the DB instance, and Amazon RDS chooses the second Availability Zone from the reservation.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it. Amazon RDS checks the license model only when the request specifies LicenseModel.   You can't specify this parameter together with a change to DBSubnetGroupName.   You can't specify this parameter together with a change to both DBInstanceClass and LicenseModel. Submit those changes as two separate requests.   Can't be specified together with a change to DBInstanceClass when the request also changes the DB instance from Multi-AZ to Single-AZ.   When the request changes the DB instance from Multi-AZ to Single-AZ, the reservation must cover either the primary or the secondary Availability Zone of the DB instance. Amazon RDS keeps the DB instance in its primary Availability Zone, and it removes the standby replica. Therefore, the primary Availability Zone keeps its unit of reserved capacity, and the secondary Availability Zone releases its unit.   Can't be specified together with LicenseModel while a modification of the DB instance class or the Multi-AZ setting is pending.   Can't be specified together with DBInstanceClass or MultiAZ while a modification of the license model is pending.   When a modification is already pending, the reservation must reserve capacity for the DB instance as it will be after both the pending modification and the requested modification complete.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.   Isn't supported for an RDS on Outposts DB instance.   If the reservation expires within one week, you must also enable ApplyImmediately. Otherwise, choose a reservation with a later end date.   Amazon RDS holds a unit of reserved capacity for the DB instance when it accepts the request, even when the modification waits for the maintenance window.
     ///   - dbInstanceClass: The new compute and memory capacity of the DB instance, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide or Aurora DB instance classes in the Amazon Aurora User Guide. For RDS Custom, see DB instance class support for RDS Custom for Oracle and  DB instance class support for RDS Custom for SQL Server. If you modify the DB instance class, an outage occurs during the change. The change is applied during the next maintenance window, unless you specify ApplyImmediately in your request.  Default: Uses existing setting Constraints:   If you are modifying the DB instance class and upgrading the engine version at the same time, the currently running engine version must be supported on the specified DB instance class. Otherwise, the operation returns an error. In this case, first run the operation to upgrade the engine version, and then run it again to modify the DB instance class.
     ///   - dbInstanceIdentifier: The identifier of DB instance to modify. This value is stored as a lowercase string. Constraints:   Must match the identifier of an existing DB instance.
     ///   - dbParameterGroupName: The name of the DB parameter group to apply to the DB instance. Changing this setting doesn't result in an outage. The parameter group name itself is changed immediately, but the actual parameter changes are not applied until you reboot the instance without failover. In this case, the DB instance isn't rebooted automatically, and the parameter changes aren't applied during the next maintenance window. However, if you modify dynamic parameters in the newly associated DB parameter group, these changes are applied immediately without a reboot. This setting doesn't apply to RDS Custom DB instances. Default: Uses existing setting Constraints:   Must be in the same DB parameter group family as the DB instance.
@@ -5322,6 +6287,7 @@ public struct RDS: AWSService {
         cloudwatchLogsExportConfiguration: CloudwatchLogsExportConfiguration? = nil,
         copyTagsToSnapshot: Bool? = nil,
         databaseInsightsMode: DatabaseInsightsMode? = nil,
+        dbCapacityReservationIdentifier: String? = nil,
         dbInstanceClass: String? = nil,
         dbInstanceIdentifier: String? = nil,
         dbParameterGroupName: String? = nil,
@@ -5390,6 +6356,7 @@ public struct RDS: AWSService {
             cloudwatchLogsExportConfiguration: cloudwatchLogsExportConfiguration, 
             copyTagsToSnapshot: copyTagsToSnapshot, 
             databaseInsightsMode: databaseInsightsMode, 
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
             dbInstanceClass: dbInstanceClass, 
             dbInstanceIdentifier: dbInstanceIdentifier, 
             dbParameterGroupName: dbParameterGroupName, 
@@ -5788,6 +6755,41 @@ public struct RDS: AWSService {
         return try await self.modifyDBSubnetGroup(input, logger: logger)
     }
 
+    /// Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it. You can modify a data group only when its status is active. To move a data group to another DB cluster, use MoveDataGroup.
+    @Sendable
+    @inlinable
+    public func modifyDataGroup(_ input: ModifyDataGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyDataGroupResult {
+        try await self.client.execute(
+            operation: "ModifyDataGroup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it. You can modify a data group only when its status is active. To move a data group to another DB cluster, use MoveDataGroup.
+    ///
+    /// Parameters:
+    ///   - dataGroupEndpointName: The name of the data group endpoint. The name must be unique in your Amazon Web Services account in the current Amazon Web Services Region. To rename an existing endpoint, specify the new name without EnableEndpoint.
+    ///   - dataGroupIdentifier: The data group to modify. You can specify:   The data group identifier.   The data group ARN.
+    ///   - enableEndpoint: Specifies whether to enable the data group endpoint. To enable the endpoint, specify true and DataGroupEndpointName. To disable it, specify false.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func modifyDataGroup(
+        dataGroupEndpointName: String? = nil,
+        dataGroupIdentifier: String? = nil,
+        enableEndpoint: Bool? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ModifyDataGroupResult {
+        let input = ModifyDataGroupMessage(
+            dataGroupEndpointName: dataGroupEndpointName, 
+            dataGroupIdentifier: dataGroupIdentifier, 
+            enableEndpoint: enableEndpoint
+        )
+        return try await self.modifyDataGroup(input, logger: logger)
+    }
+
     /// Modifies an existing RDS event notification subscription. You can't modify the source identifiers using this call. To change source identifiers for a subscription, use the AddSourceIdentifierToSubscription and RemoveSourceIdentifierFromSubscription calls. You can see a list of the event categories for a given source type (SourceType) in Events in the Amazon RDS User Guide or by using the DescribeEventCategories operation.
     @Sendable
     @inlinable
@@ -5887,6 +6889,7 @@ public struct RDS: AWSService {
     ///
     /// Parameters:
     ///   - dataFilter: A new data filter for the integration. For more information, see Data filtering for Aurora zero-ETL integrations with Amazon Redshift or Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift.
+    ///   - dataRules: New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.
     ///   - description: A new description for the integration.
     ///   - integrationIdentifier: The unique identifier of the integration to modify.
     ///   - integrationName: A new name for the integration.
@@ -5894,6 +6897,7 @@ public struct RDS: AWSService {
     @inlinable
     public func modifyIntegration(
         dataFilter: String? = nil,
+        dataRules: String? = nil,
         description: String? = nil,
         integrationIdentifier: String? = nil,
         integrationName: String? = nil,
@@ -5901,6 +6905,7 @@ public struct RDS: AWSService {
     ) async throws -> Integration {
         let input = ModifyIntegrationMessage(
             dataFilter: dataFilter, 
+            dataRules: dataRules, 
             description: description, 
             integrationIdentifier: integrationIdentifier, 
             integrationName: integrationName
@@ -5991,6 +6996,41 @@ public struct RDS: AWSService {
             tenantDBName: tenantDBName
         )
         return try await self.modifyTenantDatabase(input, logger: logger)
+    }
+
+    /// Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and Amazon Web Services Region. A move has two steps. First, run prepare-move. When the data group status is ready-to-move, run execute-move with the same target DB cluster to complete the move. To cancel a move before you execute it, run cancel-move.
+    @Sendable
+    @inlinable
+    public func moveDataGroup(_ input: MoveDataGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> MoveDataGroupResult {
+        try await self.client.execute(
+            operation: "MoveDataGroup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and Amazon Web Services Region. A move has two steps. First, run prepare-move. When the data group status is ready-to-move, run execute-move with the same target DB cluster to complete the move. To cancel a move before you execute it, run cancel-move.
+    ///
+    /// Parameters:
+    ///   - dataGroupIdentifier: The data group to move. You can specify:   The data group identifier.   The data group ARN.
+    ///   - moveOperation: The move step to run. Valid Values:    prepare-move – Prepares the target DB cluster for the data group. The data group status changes to preparing-for-move, and then to ready-to-move.    execute-move – Moves the data group to the target DB cluster. Specify the same TargetDBClusterIdentifier that you specified for prepare-move.    cancel-move – Cancels a move before you execute it, when the data group status is preparing-for-move or ready-to-move. The data group returns to active on its current DB cluster. You can't cancel a move after the status is move-in-progress.
+    ///   - targetDBClusterIdentifier: The identifier of the DB cluster to move the data group to. Required for prepare-move and execute-move. For execute-move, specify the same DB cluster that you specified for prepare-move.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func moveDataGroup(
+        dataGroupIdentifier: String,
+        moveOperation: MoveDataGroupOperation,
+        targetDBClusterIdentifier: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> MoveDataGroupResult {
+        let input = MoveDataGroupMessage(
+            dataGroupIdentifier: dataGroupIdentifier, 
+            moveOperation: moveOperation, 
+            targetDBClusterIdentifier: targetDBClusterIdentifier
+        )
+        return try await self.moveDataGroup(input, logger: logger)
     }
 
     /// Promotes a read replica DB instance to a standalone DB instance.    Backup duration is a function of the amount of changes to the database since the previous backup. If you plan to promote a read replica to a standalone instance, we recommend that you enable backups and complete at least one backup prior to promotion. In addition, a read replica cannot be promoted to a standalone instance when it is in the backing-up status. If you have enabled backups on your read replica, configure the automated backup window so that daily backups do not interfere with read replica promotion.   This command doesn't apply to Aurora MySQL, Aurora PostgreSQL, or RDS Custom.
@@ -6224,6 +7264,38 @@ public struct RDS: AWSService {
             targetGroupName: targetGroupName
         )
         return try await self.registerDBProxyTargets(input, logger: logger)
+    }
+
+    /// Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a standalone DB cluster.
+    @Sendable
+    @inlinable
+    public func removeDBClusterFromDBClusterGroup(_ input: RemoveDBClusterFromDBClusterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "RemoveDBClusterFromDBClusterGroup", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a standalone DB cluster.
+    ///
+    /// Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of the DB cluster group to remove the DB cluster from.
+    ///   - dbClusterIdentifier: The identifier of the DB cluster to remove from the DB cluster group.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func removeDBClusterFromDBClusterGroup(
+        dbClusterGroupIdentifier: String,
+        dbClusterIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = RemoveDBClusterFromDBClusterGroupMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterIdentifier: dbClusterIdentifier
+        )
+        return try await self.removeDBClusterFromDBClusterGroup(input, logger: logger)
     }
 
     /// Detaches an Aurora secondary cluster from an Aurora global database cluster. The cluster becomes a standalone cluster with read-write capability instead of being read-only and receiving data from a primary cluster in a different Region.  This operation only applies to Aurora DB clusters.
@@ -6627,6 +7699,7 @@ public struct RDS: AWSService {
     ///   - backupRetentionPeriod: The number of days for which automated backups are retained. Specify a minimum value of 1. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Default: Uses existing setting Constraints:   Must be a value from 1 to 35.
     ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the restored DB cluster to snapshots of the restored DB cluster. The default is not to copy them. Valid for: Aurora DB clusters and Multi-AZ DB clusters
     ///   - databaseName: The database name for the restored DB cluster. Valid for: Aurora DB clusters and Multi-AZ DB clusters
+    ///   - dataGroupRestoreConfigurations: A list of the data groups to restore, with optional encryption settings for each one. If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.
     ///   - dbClusterIdentifier: The name of the DB cluster to create from the DB snapshot or DB cluster snapshot. This parameter isn't case-sensitive. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens   First character must be a letter   Can't end with a hyphen or contain two consecutive hyphens   Example: my-snapshot-id  Valid for: Aurora DB clusters and Multi-AZ DB clusters
     ///   - dbClusterInstanceClass: The compute and memory capacity of the each DB instance in the Multi-AZ DB cluster, for example db.m6gd.xlarge. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide.  Valid for: Multi-AZ DB clusters only
     ///   - dbClusterParameterGroupName: The name of the DB cluster parameter group to associate with this DB cluster. If this argument is omitted, the default DB cluster parameter group for the specified engine is used. Constraints:   If supplied, must match the name of an existing default DB cluster parameter group.   Must be 1 to 255 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Valid for: Aurora DB clusters and Multi-AZ DB clusters
@@ -6671,6 +7744,7 @@ public struct RDS: AWSService {
         backupRetentionPeriod: Int? = nil,
         copyTagsToSnapshot: Bool? = nil,
         databaseName: String? = nil,
+        dataGroupRestoreConfigurations: [DataGroupRestoreConfiguration]? = nil,
         dbClusterIdentifier: String? = nil,
         dbClusterInstanceClass: String? = nil,
         dbClusterParameterGroupName: String? = nil,
@@ -6715,6 +7789,7 @@ public struct RDS: AWSService {
             backupRetentionPeriod: backupRetentionPeriod, 
             copyTagsToSnapshot: copyTagsToSnapshot, 
             databaseName: databaseName, 
+            dataGroupRestoreConfigurations: dataGroupRestoreConfigurations, 
             dbClusterIdentifier: dbClusterIdentifier, 
             dbClusterInstanceClass: dbClusterInstanceClass, 
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
@@ -6754,6 +7829,157 @@ public struct RDS: AWSService {
         return try await self.restoreDBClusterFromSnapshot(input, logger: logger)
     }
 
+    /// Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates a DB cluster for each member DB cluster in the snapshot. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance.
+    @Sendable
+    @inlinable
+    public func restoreDBClusterGroupFromSnapshot(_ input: RestoreDBClusterGroupFromSnapshotMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreDBClusterGroupFromSnapshotResult {
+        try await self.client.execute(
+            operation: "RestoreDBClusterGroupFromSnapshot", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates a DB cluster for each member DB cluster in the snapshot. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance.
+    ///
+    /// Parameters:
+    ///   - adminUsername: The name of the admin user that the routing endpoint uses to connect to the member DB clusters. You can specify this parameter only when the source has no admin user. Otherwise, the restored DB cluster group uses the admin user of the source.
+    ///   - adminUserPassword: The password for the admin user. If you specify this parameter without AdminUsername, it changes the password of the admin user that the restored DB cluster group inherits from the source.
+    ///   - backupRetentionPeriod: The number of days for which automated backups of the restored DB cluster group are retained. Default: The backup retention period stored in the DB cluster group snapshot. Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.
+    ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.
+    ///   - dbClusterGroupIdentifier: The identifier for the new DB cluster group. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.
+    ///   - dbClusterGroupSnapshotIdentifier: The identifier of the DB cluster group snapshot to restore from.
+    ///   - deletionProtection: Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.
+    ///   - enableRouting: Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false, even when routing is enabled on the source DB cluster group.
+    ///   - memberClusterOverrides: A list of per-DB cluster settings that override MemberClusterProvisioningConfiguration for specific source DB clusters.
+    ///   - memberClusterProvisioningConfiguration: The settings to use for every DB cluster that Amazon RDS creates in the restored DB cluster group. To use different settings for specific DB clusters, use MemberClusterOverrides.
+    ///   - preferredBackupWindow: The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Default: The preferred backup window stored in the DB cluster group snapshot. Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.
+    ///   - preferredMaintenanceWindow: The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap the preferred backup window. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.
+    ///   - routingEndpointConfiguration: The settings of the routing endpoint. Specify this parameter only when EnableRouting is true, and include VpcSubnetIds.
+    ///   - tags: Tags to assign to the restored DB cluster group.
+    ///   - tagSpecifications: Tags to assign to resources associated with the DB cluster group.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func restoreDBClusterGroupFromSnapshot(
+        adminUsername: String? = nil,
+        adminUserPassword: String? = nil,
+        backupRetentionPeriod: Int? = nil,
+        copyTagsToSnapshot: Bool? = nil,
+        dbClusterGroupIdentifier: String,
+        dbClusterGroupSnapshotIdentifier: String,
+        deletionProtection: Bool? = nil,
+        enableRouting: Bool? = nil,
+        memberClusterOverrides: [MemberClusterOverride]? = nil,
+        memberClusterProvisioningConfiguration: MemberClusterProvisioningConfiguration? = nil,
+        preferredBackupWindow: String? = nil,
+        preferredMaintenanceWindow: String? = nil,
+        routingEndpointConfiguration: RoutingEndpointConfiguration? = nil,
+        tags: [Tag]? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RestoreDBClusterGroupFromSnapshotResult {
+        let input = RestoreDBClusterGroupFromSnapshotMessage(
+            adminUsername: adminUsername, 
+            adminUserPassword: adminUserPassword, 
+            backupRetentionPeriod: backupRetentionPeriod, 
+            copyTagsToSnapshot: copyTagsToSnapshot, 
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterGroupSnapshotIdentifier: dbClusterGroupSnapshotIdentifier, 
+            deletionProtection: deletionProtection, 
+            enableRouting: enableRouting, 
+            memberClusterOverrides: memberClusterOverrides, 
+            memberClusterProvisioningConfiguration: memberClusterProvisioningConfiguration, 
+            preferredBackupWindow: preferredBackupWindow, 
+            preferredMaintenanceWindow: preferredMaintenanceWindow, 
+            routingEndpointConfiguration: routingEndpointConfiguration, 
+            tags: tags, 
+            tagSpecifications: tagSpecifications
+        )
+        return try await self.restoreDBClusterGroupFromSnapshot(input, logger: logger)
+    }
+
+    /// Restores a DB cluster group to a specified point in time. Amazon RDS creates a new DB cluster group and a new DB cluster for each DB cluster that was a member of the source DB cluster group at that time. The source DB cluster group is not affected. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance.
+    @Sendable
+    @inlinable
+    public func restoreDBClusterGroupToPointInTime(_ input: RestoreDBClusterGroupToPointInTimeMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreDBClusterGroupToPointInTimeResult {
+        try await self.client.execute(
+            operation: "RestoreDBClusterGroupToPointInTime", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Restores a DB cluster group to a specified point in time. Amazon RDS creates a new DB cluster group and a new DB cluster for each DB cluster that was a member of the source DB cluster group at that time. The source DB cluster group is not affected. The restored DB clusters have no DB instances. Add DB instances to them with CreateDBInstance.
+    ///
+    /// Parameters:
+    ///   - adminUsername: The name of the admin user that the routing endpoint uses to connect to the member DB clusters. You can specify this parameter only when the source has no admin user. Otherwise, the restored DB cluster group uses the admin user of the source.
+    ///   - adminUserPassword: The password for the admin user. If you specify this parameter without AdminUsername, it changes the password of the admin user that the restored DB cluster group inherits from the source.
+    ///   - backupRetentionPeriod: The number of days for which automated backups of the restored DB cluster group are retained. Default: The backup retention period of the source DB cluster group. Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.
+    ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.
+    ///   - dbClusterGroupIdentifier: The identifier for the new DB cluster group. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.
+    ///   - deletionProtection: Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.
+    ///   - enableRouting: Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false, even when routing is enabled on the source DB cluster group.
+    ///   - memberClusterOverrides: A list of per-DB cluster settings that override MemberClusterProvisioningConfiguration for specific source DB clusters.
+    ///   - memberClusterProvisioningConfiguration: The settings to use for every DB cluster that Amazon RDS creates in the restored DB cluster group. To use different settings for specific DB clusters, use MemberClusterOverrides.
+    ///   - preferredBackupWindow: The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Default: The preferred backup window of the source DB cluster group. Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.
+    ///   - preferredMaintenanceWindow: The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Default: The preferred maintenance window of the source DB cluster group. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.
+    ///   - restoreToTime: The date and time to restore the DB cluster group to, in Universal Coordinated Time (UTC). Constraints: Must be within the restore window of the source DB cluster group. Can't be specified if UseLatestRestorableTime is enabled.
+    ///   - routingEndpointConfiguration: The settings of the routing endpoint. Specify this parameter only when EnableRouting is true, and include VpcSubnetIds.
+    ///   - sourceDBClusterGroupIdentifier: The identifier of the source DB cluster group. Specify either SourceDBClusterGroupIdentifier or SourceDBClusterGroupResourceId.
+    ///   - sourceDBClusterGroupResourceId: The resource ID of the source DB cluster group. Use the resource ID to restore from the retained automated backups of a deleted DB cluster group. Specify either SourceDBClusterGroupIdentifier or SourceDBClusterGroupResourceId.
+    ///   - tags: Tags to assign to the restored DB cluster group.
+    ///   - tagSpecifications: Tags to assign to resources associated with the DB cluster group.
+    ///   - useLatestRestorableTime: Specifies whether to restore the DB cluster group to the latest restorable backup time. Can't be specified if RestoreToTime is specified.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func restoreDBClusterGroupToPointInTime(
+        adminUsername: String? = nil,
+        adminUserPassword: String? = nil,
+        backupRetentionPeriod: Int? = nil,
+        copyTagsToSnapshot: Bool? = nil,
+        dbClusterGroupIdentifier: String,
+        deletionProtection: Bool? = nil,
+        enableRouting: Bool? = nil,
+        memberClusterOverrides: [MemberClusterOverride]? = nil,
+        memberClusterProvisioningConfiguration: MemberClusterProvisioningConfiguration? = nil,
+        preferredBackupWindow: String? = nil,
+        preferredMaintenanceWindow: String? = nil,
+        restoreToTime: Date? = nil,
+        routingEndpointConfiguration: RoutingEndpointConfiguration? = nil,
+        sourceDBClusterGroupIdentifier: String? = nil,
+        sourceDBClusterGroupResourceId: String? = nil,
+        tags: [Tag]? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        useLatestRestorableTime: Bool? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RestoreDBClusterGroupToPointInTimeResult {
+        let input = RestoreDBClusterGroupToPointInTimeMessage(
+            adminUsername: adminUsername, 
+            adminUserPassword: adminUserPassword, 
+            backupRetentionPeriod: backupRetentionPeriod, 
+            copyTagsToSnapshot: copyTagsToSnapshot, 
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            deletionProtection: deletionProtection, 
+            enableRouting: enableRouting, 
+            memberClusterOverrides: memberClusterOverrides, 
+            memberClusterProvisioningConfiguration: memberClusterProvisioningConfiguration, 
+            preferredBackupWindow: preferredBackupWindow, 
+            preferredMaintenanceWindow: preferredMaintenanceWindow, 
+            restoreToTime: restoreToTime, 
+            routingEndpointConfiguration: routingEndpointConfiguration, 
+            sourceDBClusterGroupIdentifier: sourceDBClusterGroupIdentifier, 
+            sourceDBClusterGroupResourceId: sourceDBClusterGroupResourceId, 
+            tags: tags, 
+            tagSpecifications: tagSpecifications, 
+            useLatestRestorableTime: useLatestRestorableTime
+        )
+        return try await self.restoreDBClusterGroupToPointInTime(input, logger: logger)
+    }
+
     /// Restores a DB cluster to an arbitrary point in time. Users can restore to any point in time before LatestRestorableTime for up to BackupRetentionPeriod days. The target DB cluster is created from the source DB cluster with the same configuration as the original DB cluster, except that the new DB cluster is created with the default DB security group. Unless the RestoreType is set to copy-on-write, the restore may occur in a different Availability Zone (AZ) from the original DB cluster. The AZ where RDS restores the DB cluster depends on the AZs in the specified subnet group. You can use the EnableVPCNetworking and EnableInternetAccessGateway parameters together to restore an Aurora PostgreSQL cluster without VPC networking and with internet-based connectivity. These two parameters must always be specified together. Set EnableVPCNetworking to false to disable the VPC network interface (ENI) for the cluster. EnableInternetAccessGateway enables internet-based connectivity through an internet access gateway. IAM database authentication is required and must be enabled using EnableIAMDatabaseAuthentication. Once the cluster is restored, you need to modify the DB cluster to update MasterUserAuthenticationType to iam-db-auth.  You can use the AssociatedRoles parameter to associate one or more Amazon Web Services Identity and Access Management (IAM) roles with an Aurora DB cluster when you restore it to a point in time.  For Aurora, this operation only restores the DB cluster, not the DB instances for that DB cluster. You must invoke the CreateDBInstance operation to create DB instances for the restored DB cluster, specifying the identifier of the restored DB cluster in DBClusterIdentifier. You can create DB instances only after the RestoreDBClusterToPointInTime operation has completed and the DB cluster is available.  For more information on Amazon Aurora DB clusters, see  What is Amazon Aurora? in the Amazon Aurora User Guide. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide.
     @Sendable
     @inlinable
@@ -6774,6 +8000,7 @@ public struct RDS: AWSService {
     ///   - backtrackWindow: The target backtrack window, in seconds. To disable backtracking, set this value to 0. Default: 0 Constraints:   If specified, this value must be set to a number from 0 to 259,200 (72 hours).   Valid for: Aurora MySQL DB clusters only
     ///   - backupRetentionPeriod: The number of days for which automated backups are retained. Specify a minimum value of 1. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Default: Uses existing setting Constraints:   Must be a value from 1 to 35.
     ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the restored DB cluster to snapshots of the restored DB cluster. The default is not to copy them. Valid for: Aurora DB clusters and Multi-AZ DB clusters
+    ///   - dataGroupRestoreConfigurations: A list of the data groups to restore, with optional encryption settings for each one. If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.
     ///   - dbClusterIdentifier: The name of the new DB cluster to be created. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens   First character must be a letter   Can't end with a hyphen or contain two consecutive hyphens   Valid for: Aurora DB clusters and Multi-AZ DB clusters
     ///   - dbClusterInstanceClass: The compute and memory capacity of the each DB instance in the Multi-AZ DB cluster, for example db.m6gd.xlarge. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB instance class in the Amazon RDS User Guide. Valid for: Multi-AZ DB clusters only
     ///   - dbClusterParameterGroupName: The name of the custom DB cluster parameter group to associate with this DB cluster. If the DBClusterParameterGroupName parameter is omitted, the default DB cluster parameter group for the specified engine is used. Constraints:   If supplied, must match the name of an existing DB cluster parameter group.   Must be 1 to 255 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Valid for: Aurora DB clusters and Multi-AZ DB clusters
@@ -6818,6 +8045,7 @@ public struct RDS: AWSService {
         backtrackWindow: Int64? = nil,
         backupRetentionPeriod: Int? = nil,
         copyTagsToSnapshot: Bool? = nil,
+        dataGroupRestoreConfigurations: [DataGroupRestoreConfiguration]? = nil,
         dbClusterIdentifier: String? = nil,
         dbClusterInstanceClass: String? = nil,
         dbClusterParameterGroupName: String? = nil,
@@ -6862,6 +8090,7 @@ public struct RDS: AWSService {
             backtrackWindow: backtrackWindow, 
             backupRetentionPeriod: backupRetentionPeriod, 
             copyTagsToSnapshot: copyTagsToSnapshot, 
+            dataGroupRestoreConfigurations: dataGroupRestoreConfigurations, 
             dbClusterIdentifier: dbClusterIdentifier, 
             dbClusterInstanceClass: dbClusterInstanceClass, 
             dbClusterParameterGroupName: dbClusterParameterGroupName, 
@@ -6928,6 +8157,7 @@ public struct RDS: AWSService {
     ///   - caCertificateIdentifier: The CA certificate identifier to use for the DB instance's server certificate. This setting doesn't apply to RDS Custom DB instances. For more information, see Using SSL/TLS to encrypt a connection to a DB instance in the Amazon RDS User Guide and  Using SSL/TLS to encrypt a connection to a DB cluster in the Amazon Aurora User Guide.
     ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the restored DB instance to snapshots of the DB instance. In most cases, tags aren't copied by default. However, when you restore a DB instance from a DB snapshot, RDS checks whether you specify new tags. If yes, the new tags are added to the restored DB instance. If there are no new tags, RDS looks for the tags from the source DB instance for the DB snapshot, and then adds those tags to the restored DB instance. For more information, see  Copying tags to DB instance snapshots in the Amazon RDS User Guide.
     ///   - customIamInstanceProfile: The instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance. The instance profile must meet the following requirements:   The profile must exist in your account.   The profile must have an IAM role that Amazon EC2 has permissions to assume.   The instance profile name and the associated IAM role name must start with the prefix AWSRDSCustom.   For the list of permissions required for the IAM role, see  Configure IAM and your VPC in the Amazon RDS User Guide. This setting is required for RDS Custom.
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation to associate with this DB instance. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the DB instance uses reserved capacity from the specified reservation. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
     ///   - dbClusterSnapshotIdentifier: The identifier for the Multi-AZ DB cluster snapshot to restore from. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide. Constraints:   Must match the identifier of an existing Multi-AZ DB cluster snapshot.   Can't be specified when DBSnapshotIdentifier is specified.   Must be specified when DBSnapshotIdentifier isn't specified.   If you are restoring from a shared manual Multi-AZ DB cluster snapshot, the DBClusterSnapshotIdentifier must be the ARN of the shared snapshot.   Can't be the identifier of an Aurora DB cluster snapshot.
     ///   - dbInstanceClass: The compute and memory capacity of the Amazon RDS DB instance, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide.  Default: The same DBInstanceClass as the original DB instance.
     ///   - dbInstanceIdentifier: The name of the DB instance to create from the DB snapshot. This parameter isn't case-sensitive. Constraints:   Must contain from 1 to 63 numbers, letters, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Example: my-snapshot-id
@@ -6979,6 +8209,7 @@ public struct RDS: AWSService {
         caCertificateIdentifier: String? = nil,
         copyTagsToSnapshot: Bool? = nil,
         customIamInstanceProfile: String? = nil,
+        dbCapacityReservationIdentifier: String? = nil,
         dbClusterSnapshotIdentifier: String? = nil,
         dbInstanceClass: String? = nil,
         dbInstanceIdentifier: String? = nil,
@@ -7030,6 +8261,7 @@ public struct RDS: AWSService {
             caCertificateIdentifier: caCertificateIdentifier, 
             copyTagsToSnapshot: copyTagsToSnapshot, 
             customIamInstanceProfile: customIamInstanceProfile, 
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
             dbClusterSnapshotIdentifier: dbClusterSnapshotIdentifier, 
             dbInstanceClass: dbInstanceClass, 
             dbInstanceIdentifier: dbInstanceIdentifier, 
@@ -7097,6 +8329,7 @@ public struct RDS: AWSService {
     ///   - caCertificateIdentifier: The CA certificate identifier to use for the DB instance's server certificate. This setting doesn't apply to RDS Custom DB instances. For more information, see Using SSL/TLS to encrypt a connection to a DB instance in the Amazon RDS User Guide and  Using SSL/TLS to encrypt a connection to a DB cluster in the Amazon Aurora User Guide.
     ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the DB instance to snapshots of the DB instance. By default, tags are not copied.
     ///   - databaseInsightsMode: Specifies the mode of Database Insights to enable for the DB instance.  Aurora DB instances inherit this value from the DB cluster, so you can't change this value.
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation to associate with this DB instance. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the DB instance uses reserved capacity from the specified reservation. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
     ///   - dbInstanceClass: The compute and memory capacity of the DB instance, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide.  Importing from Amazon S3 isn't supported on the db.t2.micro DB instance class.
     ///   - dbInstanceIdentifier: The DB instance identifier. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Example: mydbinstance
     ///   - dbName: The name of the database to create when the DB instance is created. Follow the naming rules specified in CreateDBInstance.
@@ -7154,6 +8387,7 @@ public struct RDS: AWSService {
         caCertificateIdentifier: String? = nil,
         copyTagsToSnapshot: Bool? = nil,
         databaseInsightsMode: DatabaseInsightsMode? = nil,
+        dbCapacityReservationIdentifier: String? = nil,
         dbInstanceClass: String? = nil,
         dbInstanceIdentifier: String? = nil,
         dbName: String? = nil,
@@ -7211,6 +8445,7 @@ public struct RDS: AWSService {
             caCertificateIdentifier: caCertificateIdentifier, 
             copyTagsToSnapshot: copyTagsToSnapshot, 
             databaseInsightsMode: databaseInsightsMode, 
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
             dbInstanceClass: dbInstanceClass, 
             dbInstanceIdentifier: dbInstanceIdentifier, 
             dbName: dbName, 
@@ -7286,6 +8521,7 @@ public struct RDS: AWSService {
     ///   - caCertificateIdentifier: The CA certificate identifier to use for the DB instance's server certificate. This setting doesn't apply to RDS Custom DB instances. For more information, see Using SSL/TLS to encrypt a connection to a DB instance in the Amazon RDS User Guide and  Using SSL/TLS to encrypt a connection to a DB cluster in the Amazon Aurora User Guide.
     ///   - copyTagsToSnapshot: Specifies whether to copy all tags from the restored DB instance to snapshots of the DB instance. By default, tags are not copied.
     ///   - customIamInstanceProfile: The instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance. The instance profile must meet the following requirements:   The profile must exist in your account.   The profile must have an IAM role that Amazon EC2 has permissions to assume.   The instance profile name and the associated IAM role name must start with the prefix AWSRDSCustom.   For the list of permissions required for the IAM role, see  Configure IAM and your VPC in the Amazon RDS User Guide. This setting is required for RDS Custom.
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation to associate with this DB instance. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the DB instance uses reserved capacity from the specified reservation. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
     ///   - dbInstanceClass: The compute and memory capacity of the Amazon RDS DB instance, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide. Default: The same DB instance class as the original DB instance.
     ///   - dbName: The database name for the restored DB instance. This parameter doesn't apply to the following DB instances:   RDS Custom   RDS for Db2   RDS for MariaDB   RDS for MySQL
     ///   - dbParameterGroupName: The name of the DB parameter group to associate with this DB instance. If you do not specify a value for DBParameterGroupName, then the default DBParameterGroup for the specified DB engine is used. This setting doesn't apply to RDS Custom. Constraints:   If supplied, must match the name of an existing DB parameter group.   Must be 1 to 255 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.
@@ -7341,6 +8577,7 @@ public struct RDS: AWSService {
         caCertificateIdentifier: String? = nil,
         copyTagsToSnapshot: Bool? = nil,
         customIamInstanceProfile: String? = nil,
+        dbCapacityReservationIdentifier: String? = nil,
         dbInstanceClass: String? = nil,
         dbName: String? = nil,
         dbParameterGroupName: String? = nil,
@@ -7396,6 +8633,7 @@ public struct RDS: AWSService {
             caCertificateIdentifier: caCertificateIdentifier, 
             copyTagsToSnapshot: copyTagsToSnapshot, 
             customIamInstanceProfile: customIamInstanceProfile, 
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
             dbInstanceClass: dbInstanceClass, 
             dbName: dbName, 
             dbParameterGroupName: dbParameterGroupName, 
@@ -7441,6 +8679,41 @@ public struct RDS: AWSService {
             vpcSecurityGroupIds: vpcSecurityGroupIds
         )
         return try await self.restoreDBInstanceToPointInTime(input, logger: logger)
+    }
+
+    /// Resynchronizes the data in an integration with an Amazon S3 Tables target. You can resynchronize all tables in the integration, or specify individual tables to resynchronize.
+    @Sendable
+    @inlinable
+    public func resyncIntegration(_ input: ResyncIntegrationMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> Integration {
+        try await self.client.execute(
+            operation: "ResyncIntegration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Resynchronizes the data in an integration with an Amazon S3 Tables target. You can resynchronize all tables in the integration, or specify individual tables to resynchronize.
+    ///
+    /// Parameters:
+    ///   - fullResync: Specifies whether to resynchronize all tables in the integration. Specify either FullResync or Tables, but not both.
+    ///   - integrationIdentifier: The unique identifier of the integration to resynchronize.
+    ///   - tables: The tables to resynchronize. Each entry is database.schema.table, database.schema.*, or database.*.*. You can specify up to 99 entries. Specify either Tables or FullResync, but not both.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func resyncIntegration(
+        fullResync: Bool? = nil,
+        integrationIdentifier: String,
+        tables: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> Integration {
+        let input = ResyncIntegrationMessage(
+            fullResync: fullResync, 
+            integrationIdentifier: integrationIdentifier, 
+            tables: tables
+        )
+        return try await self.resyncIntegration(input, logger: logger)
     }
 
     /// Revokes ingress from a DBSecurityGroup for previously authorized IP ranges or EC2 or VPC security groups. Required parameters for this API are one of CIDRIP, EC2SecurityGroupId for VPC, or (EC2SecurityGroupOwnerId and either EC2SecurityGroupName or EC2SecurityGroupId).  EC2-Classic was retired on August 15, 2022. If you haven't migrated from EC2-Classic to a VPC, we recommend that you migrate as soon as possible. For more information, see Migrate from EC2-Classic to a VPC in the Amazon EC2 User Guide, the blog EC2-Classic Networking is Retiring – Here’s How to Prepare, and Moving a DB instance not in a VPC into a VPC in the Amazon RDS User Guide.
@@ -7570,14 +8843,17 @@ public struct RDS: AWSService {
     /// Starts an Amazon RDS DB instance that was stopped using the Amazon Web Services console, the stop-db-instance CLI command, or the StopDBInstance operation. For more information, see  Starting an Amazon RDS DB instance That Was Previously Stopped in the Amazon RDS User Guide.   This command doesn't apply to RDS Custom, Aurora MySQL, and Aurora PostgreSQL. For Aurora DB clusters, use StartDBCluster instead.
     ///
     /// Parameters:
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation for the DB instance to use after it starts. You can specify the identifier, which has the prefix dbcr-, or the reservation name. Specify this parameter when the DB instance stopped using a reservation, or when you want the DB instance to use a different reservation. If you omit this parameter, and the DB instance kept a DB capacity reservation when it stopped, Amazon RDS starts the DB instance in that reservation. If that reservation is deleted, ended, or cancelled, the DB instance still starts. Amazon RDS starts the DB instance outside the reservation, on unreserved capacity, and it charges on-demand prices for the DB instance. If that reservation has no available capacity in the Availability Zone of the DB instance, the request fails. Amazon RDS doesn't start the DB instance, and it doesn't wait for capacity in that Availability Zone. Specify a reservation that has available capacity in that Availability Zone, or retry the request after the reservation has available capacity. Constraints:   The reservation must be in the active state.   The reservation must reserve capacity for the DB instance class and the engine of the DB instance.   The reservation must cover the Availability Zone of the DB instance, and it must have available capacity in that Availability Zone.
     ///   - dbInstanceIdentifier: The user-supplied instance identifier.
     ///   - logger: Logger use during operation
     @inlinable
     public func startDBInstance(
+        dbCapacityReservationIdentifier: String? = nil,
         dbInstanceIdentifier: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> StartDBInstanceResult {
         let input = StartDBInstanceMessage(
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
             dbInstanceIdentifier: dbInstanceIdentifier
         )
         return try await self.startDBInstance(input, logger: logger)
@@ -7750,16 +9026,19 @@ public struct RDS: AWSService {
     /// Parameters:
     ///   - dbInstanceIdentifier: The user-supplied instance identifier.
     ///   - dbSnapshotIdentifier: The user-supplied instance identifier of the DB Snapshot created immediately before the DB instance is stopped.
+    ///   - detachFromDBCapacityReservation: Specifies whether the DB instance stops using its DB capacity reservation when the DB instance stops. When you specify true, the DB instance belongs to no reservation after it stops, and a later start launches it outside the reservation. By default, a stopped DB instance keeps its DB capacity reservation, and a later start returns the DB instance to the same reservation. Every stop releases the unit of reserved capacity that the DB instance holds, for either value of this parameter. Another DB instance can then use that capacity. This parameter controls the reservation that the DB instance belongs to, and it does not control the release of the capacity. If the DB instance uses no DB capacity reservation, this parameter has no effect.  Amazon RDS holds no capacity for a stopped DB instance. When the reservation has no available capacity in the Availability Zone of the DB instance, a later start waits for capacity in that Availability Zone. When the DB instance belongs to no reservation, a later start can fail because the Amazon Web Services Region has insufficient capacity for the DB instance class.
     ///   - logger: Logger use during operation
     @inlinable
     public func stopDBInstance(
         dbInstanceIdentifier: String? = nil,
         dbSnapshotIdentifier: String? = nil,
+        detachFromDBCapacityReservation: Bool? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> StopDBInstanceResult {
         let input = StopDBInstanceMessage(
             dbInstanceIdentifier: dbInstanceIdentifier, 
-            dbSnapshotIdentifier: dbSnapshotIdentifier
+            dbSnapshotIdentifier: dbSnapshotIdentifier, 
+            detachFromDBCapacityReservation: detachFromDBCapacityReservation
         )
         return try await self.stopDBInstance(input, logger: logger)
     }
@@ -7890,7 +9169,7 @@ public struct RDS: AWSService {
 extension RDS {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: RDS, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -7940,6 +9219,49 @@ extension RDS {
         return self.describeBlueGreenDeploymentsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``describeBranches(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeBranchesPaginator(
+        _ input: DescribeBranchesMessage,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeBranchesMessage, DescribeBranchesResponse> {
+        return .init(
+            input: input,
+            command: self.describeBranches,
+            inputKey: \DescribeBranchesMessage.marker,
+            outputKey: \DescribeBranchesResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeBranches(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - branchName: The branch to describe. If you specify it, the response includes only that branch. Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with DBClusterIdentifier. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.
+    ///   - dbClusterIdentifier: The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster. Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.
+    ///   - filters: A filter that specifies one or more branches to describe. Supported Filters:    root-db-cluster-identifier – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.    source-branch – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.    status – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see Status in Branch.   Each filter accepts up to 100 values.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the MaxRecords value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeBranchesPaginator(
+        branchName: String? = nil,
+        dbClusterIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeBranchesMessage, DescribeBranchesResponse> {
+        let input = DescribeBranchesMessage(
+            branchName: branchName, 
+            dbClusterIdentifier: dbClusterIdentifier, 
+            filters: filters, 
+            maxRecords: maxRecords
+        )
+        return self.describeBranchesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``describeCertificates(_:logger:)``.
     ///
     /// - Parameters:
@@ -7978,6 +9300,46 @@ extension RDS {
             maxRecords: maxRecords
         )
         return self.describeCertificatesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeDBCapacityReservations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBCapacityReservationsPaginator(
+        _ input: DescribeDBCapacityReservationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeDBCapacityReservationsRequest, DescribeDBCapacityReservationsResponse> {
+        return .init(
+            input: input,
+            command: self.describeDBCapacityReservations,
+            inputKey: \DescribeDBCapacityReservationsRequest.marker,
+            outputKey: \DescribeDBCapacityReservationsResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeDBCapacityReservations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dbCapacityReservationIdentifier: The identifier or the name of the DB capacity reservation to describe. You can specify the identifier, which has the prefix dbcr-, or the reservation name.
+    ///   - filters: A filter that specifies which DB capacity reservations to describe. Supported filters:    db-capacity-reservation-name - Accepts DB capacity reservation names. The response includes only the reservations that these names identify. Use this filter to describe several reservations by name in one request.    state - Accepts reservation states. The response includes only the reservations in these states.    engine - Accepts database engine names. The response includes only the reservations that reserve capacity for these engines.    db-instance-class - Accepts DB instance classes. The response includes only the reservations that reserve capacity for these DB instance classes.    availability-zone - Accepts Availability Zone names. The response includes only the reservations that cover these Availability Zones.   When you specify more than one value for a filter, the response includes the reservations that match any of those values. When you specify more than one filter, the response includes only the reservations that match every filter. Amazon RDS rejects the request when a filter name isn't in this list, or when a filter specifies no values.  The state filter doesn't accept expired. To find an expired reservation, compare EndDate against the current date and time.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, a pagination token called a marker is included in the response so that you can retrieve the remaining results. Default: 100 Constraints:   Must be a minimum of 20.   Can't exceed 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBCapacityReservationsPaginator(
+        dbCapacityReservationIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeDBCapacityReservationsRequest, DescribeDBCapacityReservationsResponse> {
+        let input = DescribeDBCapacityReservationsRequest(
+            dbCapacityReservationIdentifier: dbCapacityReservationIdentifier, 
+            filters: filters, 
+            maxRecords: maxRecords
+        )
+        return self.describeDBCapacityReservationsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``describeDBClusterAutomatedBackups(_:logger:)``.
@@ -8109,6 +9471,181 @@ extension RDS {
         return self.describeDBClusterEndpointsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``describeDBClusterGroupAutomatedBackupMembers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterGroupAutomatedBackupMembersPaginator(
+        _ input: DescribeDBClusterGroupAutomatedBackupMembersMessage,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterGroupAutomatedBackupMembersMessage, DescribeDBClusterGroupAutomatedBackupMembersResponse> {
+        return .init(
+            input: input,
+            command: self.describeDBClusterGroupAutomatedBackupMembers,
+            inputKey: \DescribeDBClusterGroupAutomatedBackupMembersMessage.marker,
+            outputKey: \DescribeDBClusterGroupAutomatedBackupMembersResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeDBClusterGroupAutomatedBackupMembers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of the DB cluster group.
+    ///   - dbClusterGroupResourceId: The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.
+    ///   - dbClusterResourceId: The resource ID of a DB cluster. If you specify it, Amazon RDS returns only the backup members for that DB cluster.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+    ///   - restoreToTime: The point in time for which to list the member DB clusters, in Universal Coordinated Time (UTC). Amazon RDS returns the DB clusters that were members of the DB cluster group at that time. This parameter is required. Constraints: Must be within the restore window of the automated backups of the DB cluster group.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterGroupAutomatedBackupMembersPaginator(
+        dbClusterGroupIdentifier: String? = nil,
+        dbClusterGroupResourceId: String? = nil,
+        dbClusterResourceId: String? = nil,
+        maxRecords: Int? = nil,
+        restoreToTime: Date? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterGroupAutomatedBackupMembersMessage, DescribeDBClusterGroupAutomatedBackupMembersResponse> {
+        let input = DescribeDBClusterGroupAutomatedBackupMembersMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterGroupResourceId: dbClusterGroupResourceId, 
+            dbClusterResourceId: dbClusterResourceId, 
+            maxRecords: maxRecords, 
+            restoreToTime: restoreToTime
+        )
+        return self.describeDBClusterGroupAutomatedBackupMembersPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeDBClusterGroupAutomatedBackups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterGroupAutomatedBackupsPaginator(
+        _ input: DescribeDBClusterGroupAutomatedBackupsMessage,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterGroupAutomatedBackupsMessage, DescribeDBClusterGroupAutomatedBackupsResponse> {
+        return .init(
+            input: input,
+            command: self.describeDBClusterGroupAutomatedBackups,
+            inputKey: \DescribeDBClusterGroupAutomatedBackupsMessage.marker,
+            outputKey: \DescribeDBClusterGroupAutomatedBackupsResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeDBClusterGroupAutomatedBackups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dbClusterGroupIdentifier: The user-supplied identifier of the DB cluster group. If you specify it, Amazon RDS returns the automated backups of DB cluster groups with this identifier, including retained automated backups of deleted DB cluster groups. You can't specify both DBClusterGroupIdentifier and DBClusterGroupResourceId.
+    ///   - dbClusterGroupResourceId: The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.
+    ///   - filters: A filter that specifies one or more automated backups to describe.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterGroupAutomatedBackupsPaginator(
+        dbClusterGroupIdentifier: String? = nil,
+        dbClusterGroupResourceId: String? = nil,
+        filters: [Filter]? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterGroupAutomatedBackupsMessage, DescribeDBClusterGroupAutomatedBackupsResponse> {
+        let input = DescribeDBClusterGroupAutomatedBackupsMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterGroupResourceId: dbClusterGroupResourceId, 
+            filters: filters, 
+            maxRecords: maxRecords
+        )
+        return self.describeDBClusterGroupAutomatedBackupsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeDBClusterGroupSnapshots(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterGroupSnapshotsPaginator(
+        _ input: DescribeDBClusterGroupSnapshotsMessage,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterGroupSnapshotsMessage, DescribeDBClusterGroupSnapshotsResponse> {
+        return .init(
+            input: input,
+            command: self.describeDBClusterGroupSnapshots,
+            inputKey: \DescribeDBClusterGroupSnapshotsMessage.marker,
+            outputKey: \DescribeDBClusterGroupSnapshotsResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeDBClusterGroupSnapshots(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of a DB cluster group. If you specify it, Amazon RDS returns only snapshots of that DB cluster group.
+    ///   - dbClusterGroupSnapshotIdentifier: The identifier of a DB cluster group snapshot. If you specify it, Amazon RDS returns only information about that snapshot.
+    ///   - filters: A filter that specifies one or more DB cluster group snapshots to describe.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+    ///   - snapshotType: The type of DB cluster group snapshots to return. Valid Values:    manual - Snapshots that you created.    automated - Snapshots that Amazon RDS created as automated backups.    awsbackup - Snapshots that Amazon Web Services Backup created.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterGroupSnapshotsPaginator(
+        dbClusterGroupIdentifier: String? = nil,
+        dbClusterGroupSnapshotIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        maxRecords: Int? = nil,
+        snapshotType: DBClusterGroupSnapshotType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterGroupSnapshotsMessage, DescribeDBClusterGroupSnapshotsResponse> {
+        let input = DescribeDBClusterGroupSnapshotsMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            dbClusterGroupSnapshotIdentifier: dbClusterGroupSnapshotIdentifier, 
+            filters: filters, 
+            maxRecords: maxRecords, 
+            snapshotType: snapshotType
+        )
+        return self.describeDBClusterGroupSnapshotsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeDBClusterGroups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterGroupsPaginator(
+        _ input: DescribeDBClusterGroupsMessage,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterGroupsMessage, DescribeDBClusterGroupsResponse> {
+        return .init(
+            input: input,
+            command: self.describeDBClusterGroups,
+            inputKey: \DescribeDBClusterGroupsMessage.marker,
+            outputKey: \DescribeDBClusterGroupsResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeDBClusterGroups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dbClusterGroupIdentifier: The identifier of a DB cluster group. If you specify it, Amazon RDS returns only information about that DB cluster group.
+    ///   - filters: A filter that specifies one or more DB cluster groups to describe.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterGroupsPaginator(
+        dbClusterGroupIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterGroupsMessage, DescribeDBClusterGroupsResponse> {
+        let input = DescribeDBClusterGroupsMessage(
+            dbClusterGroupIdentifier: dbClusterGroupIdentifier, 
+            filters: filters, 
+            maxRecords: maxRecords
+        )
+        return self.describeDBClusterGroupsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``describeDBClusterParameterGroups(_:logger:)``.
     ///
     /// - Parameters:
@@ -8190,6 +9727,46 @@ extension RDS {
             source: source
         )
         return self.describeDBClusterParametersPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeDBClusterSnapshotDataGroups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterSnapshotDataGroupsPaginator(
+        _ input: DescribeDBClusterSnapshotDataGroupsMessage,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterSnapshotDataGroupsMessage, DescribeDBClusterSnapshotDataGroupsResponse> {
+        return .init(
+            input: input,
+            command: self.describeDBClusterSnapshotDataGroups,
+            inputKey: \DescribeDBClusterSnapshotDataGroupsMessage.marker,
+            outputKey: \DescribeDBClusterSnapshotDataGroupsResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeDBClusterSnapshotDataGroups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dataGroupIdentifier: The identifier of a data group. If you specify this parameter, Amazon RDS returns only the DB cluster snapshots that contain that data group.
+    ///   - dbClusterSnapshotIdentifier: The identifier of a DB cluster snapshot. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster snapshot.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDBClusterSnapshotDataGroupsPaginator(
+        dataGroupIdentifier: String? = nil,
+        dbClusterSnapshotIdentifier: String? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeDBClusterSnapshotDataGroupsMessage, DescribeDBClusterSnapshotDataGroupsResponse> {
+        let input = DescribeDBClusterSnapshotDataGroupsMessage(
+            dataGroupIdentifier: dataGroupIdentifier, 
+            dbClusterSnapshotIdentifier: dbClusterSnapshotIdentifier, 
+            maxRecords: maxRecords
+        )
+        return self.describeDBClusterSnapshotDataGroupsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``describeDBClusterSnapshots(_:logger:)``.
@@ -9005,6 +10582,92 @@ extension RDS {
         return self.describeDBSubnetGroupsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``describeDataGroupRestoreWindows(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDataGroupRestoreWindowsPaginator(
+        _ input: DescribeDataGroupRestoreWindowsMessage,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeDataGroupRestoreWindowsMessage, DescribeDataGroupRestoreWindowsResponse> {
+        return .init(
+            input: input,
+            command: self.describeDataGroupRestoreWindows,
+            inputKey: \DescribeDataGroupRestoreWindowsMessage.marker,
+            outputKey: \DescribeDataGroupRestoreWindowsResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeDataGroupRestoreWindows(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dataGroupIdentifier: The data group to return restore windows for. You can specify:   The data group identifier.   The data group ARN.
+    ///   - dbClusterAutomatedBackupsArn: The Amazon Resource Name (ARN) of the automated backup of the DB cluster to return data group restore windows for. If you specify this parameter, you must also specify RestoreToTime.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100.
+    ///   - restoreToTime: The time to return restore windows for, in Universal Coordinated Time (UTC). If you specify DataGroupIdentifier, Amazon RDS returns the restore window of the data group that contains this time. If you specify DBClusterAutomatedBackupsArn, Amazon RDS returns the data groups that the automated backup contains at this time. Required if you specify DBClusterAutomatedBackupsArn.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDataGroupRestoreWindowsPaginator(
+        dataGroupIdentifier: String? = nil,
+        dbClusterAutomatedBackupsArn: String? = nil,
+        maxRecords: Int? = nil,
+        restoreToTime: Date? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeDataGroupRestoreWindowsMessage, DescribeDataGroupRestoreWindowsResponse> {
+        let input = DescribeDataGroupRestoreWindowsMessage(
+            dataGroupIdentifier: dataGroupIdentifier, 
+            dbClusterAutomatedBackupsArn: dbClusterAutomatedBackupsArn, 
+            maxRecords: maxRecords, 
+            restoreToTime: restoreToTime
+        )
+        return self.describeDataGroupRestoreWindowsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeDataGroups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDataGroupsPaginator(
+        _ input: DescribeDataGroupsMessage,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeDataGroupsMessage, DescribeDataGroupsResponse> {
+        return .init(
+            input: input,
+            command: self.describeDataGroups,
+            inputKey: \DescribeDataGroupsMessage.marker,
+            outputKey: \DescribeDataGroupsResponse.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeDataGroups(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dataGroupIdentifier: The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:   The data group identifier.   The data group ARN.
+    ///   - dbClusterIdentifier: The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster.
+    ///   - filters: A filter that specifies one or more data groups to describe. Supported Filters:    datagroup-id – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.    datagroup-name – Accepts data group names. The results list only includes information about the data groups with these names.    db-cluster-id – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.    target-db-cluster-id – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.    datagroup-status – Accepts data group statuses. The results list only includes information about the data groups with these statuses.
+    ///   - maxRecords: The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeDataGroupsPaginator(
+        dataGroupIdentifier: String? = nil,
+        dbClusterIdentifier: String? = nil,
+        filters: [Filter]? = nil,
+        maxRecords: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeDataGroupsMessage, DescribeDataGroupsResponse> {
+        let input = DescribeDataGroupsMessage(
+            dataGroupIdentifier: dataGroupIdentifier, 
+            dbClusterIdentifier: dbClusterIdentifier, 
+            filters: filters, 
+            maxRecords: maxRecords
+        )
+        return self.describeDataGroupsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``describeEngineDefaultClusterParameters(_:logger:)``.
     ///
     /// - Parameters:
@@ -9791,11 +11454,36 @@ extension RDS.DescribeBlueGreenDeploymentsRequest: AWSPaginateToken {
     }
 }
 
+extension RDS.DescribeBranchesMessage: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RDS.DescribeBranchesMessage {
+        return .init(
+            branchName: self.branchName,
+            dbClusterIdentifier: self.dbClusterIdentifier,
+            filters: self.filters,
+            marker: token,
+            maxRecords: self.maxRecords
+        )
+    }
+}
+
 extension RDS.DescribeCertificatesMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeCertificatesMessage {
         return .init(
             certificateIdentifier: self.certificateIdentifier,
+            filters: self.filters,
+            marker: token,
+            maxRecords: self.maxRecords
+        )
+    }
+}
+
+extension RDS.DescribeDBCapacityReservationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RDS.DescribeDBCapacityReservationsRequest {
+        return .init(
+            dbCapacityReservationIdentifier: self.dbCapacityReservationIdentifier,
             filters: self.filters,
             marker: token,
             maxRecords: self.maxRecords
@@ -9842,6 +11530,59 @@ extension RDS.DescribeDBClusterEndpointsMessage: AWSPaginateToken {
     }
 }
 
+extension RDS.DescribeDBClusterGroupAutomatedBackupMembersMessage: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterGroupAutomatedBackupMembersMessage {
+        return .init(
+            dbClusterGroupIdentifier: self.dbClusterGroupIdentifier,
+            dbClusterGroupResourceId: self.dbClusterGroupResourceId,
+            dbClusterResourceId: self.dbClusterResourceId,
+            marker: token,
+            maxRecords: self.maxRecords,
+            restoreToTime: self.restoreToTime
+        )
+    }
+}
+
+extension RDS.DescribeDBClusterGroupAutomatedBackupsMessage: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterGroupAutomatedBackupsMessage {
+        return .init(
+            dbClusterGroupIdentifier: self.dbClusterGroupIdentifier,
+            dbClusterGroupResourceId: self.dbClusterGroupResourceId,
+            filters: self.filters,
+            marker: token,
+            maxRecords: self.maxRecords
+        )
+    }
+}
+
+extension RDS.DescribeDBClusterGroupSnapshotsMessage: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterGroupSnapshotsMessage {
+        return .init(
+            dbClusterGroupIdentifier: self.dbClusterGroupIdentifier,
+            dbClusterGroupSnapshotIdentifier: self.dbClusterGroupSnapshotIdentifier,
+            filters: self.filters,
+            marker: token,
+            maxRecords: self.maxRecords,
+            snapshotType: self.snapshotType
+        )
+    }
+}
+
+extension RDS.DescribeDBClusterGroupsMessage: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterGroupsMessage {
+        return .init(
+            dbClusterGroupIdentifier: self.dbClusterGroupIdentifier,
+            filters: self.filters,
+            marker: token,
+            maxRecords: self.maxRecords
+        )
+    }
+}
+
 extension RDS.DescribeDBClusterParameterGroupsMessage: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterParameterGroupsMessage {
@@ -9863,6 +11604,18 @@ extension RDS.DescribeDBClusterParametersMessage: AWSPaginateToken {
             marker: token,
             maxRecords: self.maxRecords,
             source: self.source
+        )
+    }
+}
+
+extension RDS.DescribeDBClusterSnapshotDataGroupsMessage: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RDS.DescribeDBClusterSnapshotDataGroupsMessage {
+        return .init(
+            dataGroupIdentifier: self.dataGroupIdentifier,
+            dbClusterSnapshotIdentifier: self.dbClusterSnapshotIdentifier,
+            marker: token,
+            maxRecords: self.maxRecords
         )
     }
 }
@@ -10107,6 +11860,32 @@ extension RDS.DescribeDBSubnetGroupsMessage: AWSPaginateToken {
     public func usingPaginationToken(_ token: String) -> RDS.DescribeDBSubnetGroupsMessage {
         return .init(
             dbSubnetGroupName: self.dbSubnetGroupName,
+            filters: self.filters,
+            marker: token,
+            maxRecords: self.maxRecords
+        )
+    }
+}
+
+extension RDS.DescribeDataGroupRestoreWindowsMessage: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RDS.DescribeDataGroupRestoreWindowsMessage {
+        return .init(
+            dataGroupIdentifier: self.dataGroupIdentifier,
+            dbClusterAutomatedBackupsArn: self.dbClusterAutomatedBackupsArn,
+            marker: token,
+            maxRecords: self.maxRecords,
+            restoreToTime: self.restoreToTime
+        )
+    }
+}
+
+extension RDS.DescribeDataGroupsMessage: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> RDS.DescribeDataGroupsMessage {
+        return .init(
+            dataGroupIdentifier: self.dataGroupIdentifier,
+            dbClusterIdentifier: self.dbClusterIdentifier,
             filters: self.filters,
             marker: token,
             maxRecords: self.maxRecords

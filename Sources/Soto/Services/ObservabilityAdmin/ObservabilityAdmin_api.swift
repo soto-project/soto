@@ -114,6 +114,47 @@ public struct ObservabilityAdmin: AWSService {
         return try await self.createCentralizationRuleForOrganization(input, logger: logger)
     }
 
+    /// Creates a connector to a third-party cloud provider. With a connector, you can discover resources in the provider and collect their telemetry. Currently, Microsoft Azure is the only supported provider.
+    @Sendable
+    @inlinable
+    public func createConnector(_ input: CreateConnectorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorOutput {
+        try await self.client.execute(
+            operation: "CreateConnector", 
+            path: "/CreateConnector", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a connector to a third-party cloud provider. With a connector, you can discover resources in the provider and collect their telemetry. Currently, Microsoft Azure is the only supported provider.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same parameters, the service returns the connector from the first request without an error. If you use the same token with different parameters, including different tags, the service returns a ValidationException. This operation is idempotent when you use the same token and parameters.
+    ///   - connectorConfiguration: The configuration for connecting to the third-party cloud provider.
+    ///   - name: The name of the connector. The name must be unique in the account and Region (case-sensitive). If another connector already uses the name, the request fails with a ConflictException. The name can contain letters, digits, hyphens (-), underscores (_) and periods (.), and must start with a letter.
+    ///   - roleArn: The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that CloudWatch assumes to get credentials for the third-party cloud provider. The role must trust the Amazon CloudWatch Observability Admin service principal, observabilityadmin.amazonaws.com. The role must also allow sts:GetWebIdentityToken for the provider's token exchange audience.
+    ///   - tags: The tags that you want to apply to the connector.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createConnector(
+        clientToken: String? = nil,
+        connectorConfiguration: ConnectorConfiguration,
+        name: String,
+        roleArn: String,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateConnectorOutput {
+        let input = CreateConnectorInput(
+            clientToken: clientToken, 
+            connectorConfiguration: connectorConfiguration, 
+            name: name, 
+            roleArn: roleArn, 
+            tags: tags
+        )
+        return try await self.createConnector(input, logger: logger)
+    }
+
     /// Creates a dataset integration for the caller's account in the current region and returns its ARN. To use this operation, you must have permission to access the dataset integration resources through the IAM role specified in the RoleArn parameter. If a dataset integration already exists for the account, this operation fails with a ConflictException.
     @Sendable
     @inlinable
@@ -315,6 +356,35 @@ public struct ObservabilityAdmin: AWSService {
         return try await self.deleteCentralizationRuleForOrganization(input, logger: logger)
     }
 
+    /// Deletes a connector and its telemetry manifest.
+    @Sendable
+    @inlinable
+    public func deleteConnector(_ input: DeleteConnectorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteConnectorOutput {
+        try await self.client.execute(
+            operation: "DeleteConnector", 
+            path: "/DeleteConnector", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a connector and its telemetry manifest.
+    ///
+    /// Parameters:
+    ///   - connectorIdentifier: The connector to delete. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteConnector(
+        connectorIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteConnectorOutput {
+        let input = DeleteConnectorInput(
+            connectorIdentifier: connectorIdentifier
+        )
+        return try await self.deleteConnector(input, logger: logger)
+    }
+
     /// Deletes a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same delete more than once, each call succeeds.
     @Sendable
     @inlinable
@@ -487,6 +557,96 @@ public struct ObservabilityAdmin: AWSService {
             ruleIdentifier: ruleIdentifier
         )
         return try await self.getCentralizationRuleForOrganization(input, logger: logger)
+    }
+
+    /// Retrieves the details of a connector.
+    @Sendable
+    @inlinable
+    public func getConnector(_ input: GetConnectorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectorOutput {
+        try await self.client.execute(
+            operation: "GetConnector", 
+            path: "/GetConnector", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the details of a connector.
+    ///
+    /// Parameters:
+    ///   - connectorIdentifier: The connector. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getConnector(
+        connectorIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetConnectorOutput {
+        let input = GetConnectorInput(
+            connectorIdentifier: connectorIdentifier
+        )
+        return try await self.getConnector(input, logger: logger)
+    }
+
+    /// Retrieves the telemetry manifest of a connector and its current version. If the connector has no telemetry manifest, this operation returns a ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func getConnectorTelemetryManifest(_ input: GetConnectorTelemetryManifestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectorTelemetryManifestOutput {
+        try await self.client.execute(
+            operation: "GetConnectorTelemetryManifest", 
+            path: "/GetConnectorTelemetryManifest", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the telemetry manifest of a connector and its current version. If the connector has no telemetry manifest, this operation returns a ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - connectorIdentifier: The connector. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getConnectorTelemetryManifest(
+        connectorIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetConnectorTelemetryManifestOutput {
+        let input = GetConnectorTelemetryManifestInput(
+            connectorIdentifier: connectorIdentifier
+        )
+        return try await self.getConnectorTelemetryManifest(input, logger: logger)
+    }
+
+    /// Generates the artifacts that you use to create the infrastructure in your cloud provider that delivers the telemetry declared in the connector's telemetry manifest. This operation doesn't change any resources in your cloud provider or in Amazon Web Services.
+    @Sendable
+    @inlinable
+    public func getConnectorTelemetrySetup(_ input: GetConnectorTelemetrySetupInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetConnectorTelemetrySetupOutput {
+        try await self.client.execute(
+            operation: "GetConnectorTelemetrySetup", 
+            path: "/GetConnectorTelemetrySetup", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Generates the artifacts that you use to create the infrastructure in your cloud provider that delivers the telemetry declared in the connector's telemetry manifest. This operation doesn't change any resources in your cloud provider or in Amazon Web Services.
+    ///
+    /// Parameters:
+    ///   - connectorIdentifier: The connector whose telemetry manifest you want to generate the setup from. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+    ///   - format: The format of the setup artifacts. If you omit this value, the service uses the default format for the connector's provider (BICEP for an Azure connector). If the provider doesn't support the format, the service returns a ValidationException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getConnectorTelemetrySetup(
+        connectorIdentifier: String,
+        format: SetupFormat? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetConnectorTelemetrySetupOutput {
+        let input = GetConnectorTelemetrySetupInput(
+            connectorIdentifier: connectorIdentifier, 
+            format: format
+        )
+        return try await self.getConnectorTelemetrySetup(input, logger: logger)
     }
 
     /// Returns the dataset integration for the caller's account in the current region.
@@ -673,6 +833,35 @@ public struct ObservabilityAdmin: AWSService {
         return try await self.getTelemetryRuleForOrganization(input, logger: logger)
     }
 
+    /// Returns the details of a third-party telemetry enrichment, including its status and source configuration.
+    @Sendable
+    @inlinable
+    public func getThirdPartyTelemetryEnrichment(_ input: GetThirdPartyTelemetryEnrichmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetThirdPartyTelemetryEnrichmentOutput {
+        try await self.client.execute(
+            operation: "GetThirdPartyTelemetryEnrichment", 
+            path: "/GetThirdPartyTelemetryEnrichment", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the details of a third-party telemetry enrichment, including its status and source configuration.
+    ///
+    /// Parameters:
+    ///   - telemetryEnrichmentIdentifier: The identifier of the enrichment to return. You can specify one of the following:   The name of the enrichment.   The Amazon Resource Name (ARN) of the enrichment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getThirdPartyTelemetryEnrichment(
+        telemetryEnrichmentIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetThirdPartyTelemetryEnrichmentOutput {
+        let input = GetThirdPartyTelemetryEnrichmentInput(
+            telemetryEnrichmentIdentifier: telemetryEnrichmentIdentifier
+        )
+        return try await self.getThirdPartyTelemetryEnrichment(input, logger: logger)
+    }
+
     /// Lists all centralization rules in your organization. This operation can only be called by the organization's management account or a delegated administrator account.
     @Sendable
     @inlinable
@@ -709,6 +898,38 @@ public struct ObservabilityAdmin: AWSService {
             ruleNamePrefix: ruleNamePrefix
         )
         return try await self.listCentralizationRulesForOrganization(input, logger: logger)
+    }
+
+    /// Lists the connectors in the account and Region. This operation returns results in pages. To get the next page, pass the returned NextToken in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully.
+    @Sendable
+    @inlinable
+    public func listConnectors(_ input: ListConnectorsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConnectorsOutput {
+        try await self.client.execute(
+            operation: "ListConnectors", 
+            path: "/ListConnectors", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the connectors in the account and Region. This operation returns results in pages. To get the next page, pass the returned NextToken in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of connectors to return in one call. The default is 100.
+    ///   - nextToken: The token for the next page of results, returned by a previous call.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listConnectors(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListConnectorsOutput {
+        let input = ListConnectorsInput(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listConnectors(input, logger: logger)
     }
 
     /// Returns the dataset integrations in your account.
@@ -834,6 +1055,44 @@ public struct ObservabilityAdmin: AWSService {
         return try await self.listResourceTelemetryForOrganization(input, logger: logger)
     }
 
+    /// Lists resources in your cloud provider that the connector can access, such as management groups, subscriptions, resource types, Regions, resources, and Event Hubs. Use the results to build a telemetry manifest. This operation returns results in pages. To get the next page, pass the returned NextToken in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully.
+    @Sendable
+    @inlinable
+    public func listResourcesByConnector(_ input: ListResourcesByConnectorInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListResourcesByConnectorOutput {
+        try await self.client.execute(
+            operation: "ListResourcesByConnector", 
+            path: "/ListResourcesByConnector", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists resources in your cloud provider that the connector can access, such as management groups, subscriptions, resource types, Regions, resources, and Event Hubs. Use the results to build a telemetry manifest. This operation returns results in pages. To get the next page, pass the returned NextToken in the next call. We recommend that you use pagination to ensure that the operation returns quickly and successfully.
+    ///
+    /// Parameters:
+    ///   - connectorIdentifier: The connector to use for the query. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+    ///   - maxResults: The maximum number of results to return in one call. For an EventHubs query, a page can contain more results than this value.
+    ///   - nextToken: The token for the next page of results, returned by a previous call.
+    ///   - selector: What to list: one cloud provider, and one type of resource in that provider.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listResourcesByConnector(
+        connectorIdentifier: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        selector: ConnectorQuery,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListResourcesByConnectorOutput {
+        let input = ListResourcesByConnectorInput(
+            connectorIdentifier: connectorIdentifier, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            selector: selector
+        )
+        return try await self.listResourcesByConnector(input, logger: logger)
+    }
+
     /// Lists all S3 Table integrations in your account. We recommend using pagination to ensure that the operation returns quickly and successfully.
     @Sendable
     @inlinable
@@ -866,7 +1125,7 @@ public struct ObservabilityAdmin: AWSService {
         return try await self.listS3TableIntegrations(input, logger: logger)
     }
 
-    ///  Lists all tags attached to the specified resource. Supports telemetry rule resources and telemetry pipeline resources.
+    ///  Lists all tags attached to the specified resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources.
     @Sendable
     @inlinable
     public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
@@ -879,7 +1138,7 @@ public struct ObservabilityAdmin: AWSService {
             logger: logger
         )
     }
-    ///  Lists all tags attached to the specified resource. Supports telemetry rule resources and telemetry pipeline resources.
+    ///  Lists all tags attached to the specified resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources.
     ///
     /// Parameters:
     ///   - resourceARN:  The Amazon Resource Name (ARN) of the telemetry rule resource whose tags you want to list.
@@ -1003,6 +1262,82 @@ public struct ObservabilityAdmin: AWSService {
         return try await self.listTelemetryRulesForOrganization(input, logger: logger)
     }
 
+    /// Returns a summary of each third-party telemetry enrichment in your account and Region. To get the full configuration of an enrichment, use GetThirdPartyTelemetryEnrichment. The results are paginated. To get the next page of results, use NextToken.
+    @Sendable
+    @inlinable
+    public func listThirdPartyTelemetryEnrichments(_ input: ListThirdPartyTelemetryEnrichmentsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListThirdPartyTelemetryEnrichmentsOutput {
+        try await self.client.execute(
+            operation: "ListThirdPartyTelemetryEnrichments", 
+            path: "/ListThirdPartyTelemetryEnrichments", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a summary of each third-party telemetry enrichment in your account and Region. To get the full configuration of an enrichment, use GetThirdPartyTelemetryEnrichment. The results are paginated. To get the next page of results, use NextToken.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return in a single call. If you omit this parameter, the operation returns up to 100 results.
+    ///   - nextToken: The token for the next set of results. A previous call generates this token. If you omit this parameter, the operation returns the first page of results.
+    ///   - status: Returns only the enrichments that have this status. Valid values:    Initializing - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.    Running - The enrichment is active.    Stopped - The enrichment is stopped.    Impaired - The enrichment has a problem. StatusReason describes the problem.
+    ///   - telemetrySource: Returns only the enrichments for this third-party telemetry source.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listThirdPartyTelemetryEnrichments(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        status: ThirdPartyTelemetryEnrichmentStatus? = nil,
+        telemetrySource: ThirdPartyTelemetrySource? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListThirdPartyTelemetryEnrichmentsOutput {
+        let input = ListThirdPartyTelemetryEnrichmentsInput(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            status: status, 
+            telemetrySource: telemetrySource
+        )
+        return try await self.listThirdPartyTelemetryEnrichments(input, logger: logger)
+    }
+
+    /// Creates or replaces the telemetry manifest of a connector. The telemetry manifest declares which resources in your cloud provider to collect telemetry from and which telemetry types to collect. To avoid overwriting changes made by another caller, specify ExpectedVersion.
+    @Sendable
+    @inlinable
+    public func putConnectorTelemetryManifest(_ input: PutConnectorTelemetryManifestInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConnectorTelemetryManifestOutput {
+        try await self.client.execute(
+            operation: "PutConnectorTelemetryManifest", 
+            path: "/PutConnectorTelemetryManifest", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates or replaces the telemetry manifest of a connector. The telemetry manifest declares which resources in your cloud provider to collect telemetry from and which telemetry types to collect. To avoid overwriting changes made by another caller, specify ExpectedVersion.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same telemetry manifest, the service returns the stored version without an error. If you use the same token with a different telemetry manifest, the service returns a ValidationException. This operation is idempotent when you use the same token and parameters.
+    ///   - connectorIdentifier: The connector. Specify one of the following:   The Amazon Resource Name (ARN) of the connector   The ID of the connector
+    ///   - expectedVersion: The version of the telemetry manifest that you expect to replace, as returned by GetConnectorTelemetryManifest. Omit this value when you create the first telemetry manifest. If the value doesn't match the current version, the request fails with a ConflictException.
+    ///   - manifest: The telemetry manifest.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putConnectorTelemetryManifest(
+        clientToken: String? = nil,
+        connectorIdentifier: String,
+        expectedVersion: Int64? = nil,
+        manifest: TelemetryManifest,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutConnectorTelemetryManifestOutput {
+        let input = PutConnectorTelemetryManifestInput(
+            clientToken: clientToken, 
+            connectorIdentifier: connectorIdentifier, 
+            expectedVersion: expectedVersion, 
+            manifest: manifest
+        )
+        return try await self.putConnectorTelemetryManifest(input, logger: logger)
+    }
+
     ///  Enables the resource tags for telemetry feature for your account, which enhances telemetry data with additional resource metadata from Resource Explorer to provide richer context for monitoring and observability.
     @Sendable
     @inlinable
@@ -1080,6 +1415,70 @@ public struct ObservabilityAdmin: AWSService {
         return try await self.startTelemetryEvaluationForOrganization(input, logger: logger)
     }
 
+    /// Starts a refresh of an external-cloud telemetry pipeline. The refresh re-reads the connector's telemetry manifest and re-discovers the sources in scope. The pipeline must be in the ACTIVE or UPDATE_FAILED state, with no refresh already running. You can use GetTelemetryPipeline to track the refresh.
+    @Sendable
+    @inlinable
+    public func startTelemetryPipelineRefresh(_ input: StartTelemetryPipelineRefreshInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTelemetryPipelineRefreshOutput {
+        try await self.client.execute(
+            operation: "StartTelemetryPipelineRefresh", 
+            path: "/StartTelemetryPipelineRefresh", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts a refresh of an external-cloud telemetry pipeline. The refresh re-reads the connector's telemetry manifest and re-discovers the sources in scope. The pipeline must be in the ACTIVE or UPDATE_FAILED state, with no refresh already running. You can use GetTelemetryPipeline to track the refresh.
+    ///
+    /// Parameters:
+    ///   - pipelineIdentifier: The Amazon Resource Name (ARN) of the telemetry pipeline to refresh.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startTelemetryPipelineRefresh(
+        pipelineIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartTelemetryPipelineRefreshOutput {
+        let input = StartTelemetryPipelineRefreshInput(
+            pipelineIdentifier: pipelineIdentifier
+        )
+        return try await self.startTelemetryPipelineRefresh(input, logger: logger)
+    }
+
+    /// Starts a third-party telemetry enrichment. An enrichment adds resource metadata, such as tags, from a third-party telemetry source to the telemetry that CloudWatch receives from the resources of that source. You specify an Amazon Web Services Config connector for your third-party environment, such as a Microsoft Azure tenant. You can use each connector for only one enrichment. To use this operation, you must have the config:PutThirdPartyServiceLinkedConfigurationRecorder permission. If the Amazon Web Services Config service-linked role does not exist in your account, you must also have the iam:CreateServiceLinkedRole permission.
+    @Sendable
+    @inlinable
+    public func startThirdPartyTelemetryEnrichment(_ input: StartThirdPartyTelemetryEnrichmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartThirdPartyTelemetryEnrichmentOutput {
+        try await self.client.execute(
+            operation: "StartThirdPartyTelemetryEnrichment", 
+            path: "/StartThirdPartyTelemetryEnrichment", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts a third-party telemetry enrichment. An enrichment adds resource metadata, such as tags, from a third-party telemetry source to the telemetry that CloudWatch receives from the resources of that source. You specify an Amazon Web Services Config connector for your third-party environment, such as a Microsoft Azure tenant. You can use each connector for only one enrichment. To use this operation, you must have the config:PutThirdPartyServiceLinkedConfigurationRecorder permission. If the Amazon Web Services Config service-linked role does not exist in your account, you must also have the iam:CreateServiceLinkedRole permission.
+    ///
+    /// Parameters:
+    ///   - name: A name for the enrichment. The name must be unique in your account and Region. You can use the name instead of the ARN to identify the enrichment in other operations.
+    ///   - tags: The tags to associate with the enrichment resource.
+    ///   - telemetrySourceConfiguration: The third-party telemetry source to collect resource metadata from. Specify exactly one telemetry source.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startThirdPartyTelemetryEnrichment(
+        name: String,
+        tags: [String: String]? = nil,
+        telemetrySourceConfiguration: TelemetrySourceConfigurationInput,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartThirdPartyTelemetryEnrichmentOutput {
+        let input = StartThirdPartyTelemetryEnrichmentInput(
+            name: name, 
+            tags: tags, 
+            telemetrySourceConfiguration: telemetrySourceConfiguration
+        )
+        return try await self.startThirdPartyTelemetryEnrichment(input, logger: logger)
+    }
+
     ///  Disables the resource tags for telemetry feature for your account, stopping the enhancement of telemetry data with additional resource metadata.
     @Sendable
     @inlinable
@@ -1119,7 +1518,36 @@ public struct ObservabilityAdmin: AWSService {
         )
     }
 
-    ///  Adds or updates tags for a resource. Supports telemetry rule resources and telemetry pipeline resources.
+    /// Stops a third-party telemetry enrichment. CloudWatch stops adding resource metadata from the third-party telemetry source to your telemetry. To use this operation, you must have the config:DeleteServiceLinkedConfigurationRecorder permission.
+    @Sendable
+    @inlinable
+    public func stopThirdPartyTelemetryEnrichment(_ input: StopThirdPartyTelemetryEnrichmentInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopThirdPartyTelemetryEnrichmentOutput {
+        try await self.client.execute(
+            operation: "StopThirdPartyTelemetryEnrichment", 
+            path: "/StopThirdPartyTelemetryEnrichment", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Stops a third-party telemetry enrichment. CloudWatch stops adding resource metadata from the third-party telemetry source to your telemetry. To use this operation, you must have the config:DeleteServiceLinkedConfigurationRecorder permission.
+    ///
+    /// Parameters:
+    ///   - telemetryEnrichmentIdentifier: The identifier of the enrichment to stop. You can specify one of the following:   The name of the enrichment.   The Amazon Resource Name (ARN) of the enrichment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func stopThirdPartyTelemetryEnrichment(
+        telemetryEnrichmentIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StopThirdPartyTelemetryEnrichmentOutput {
+        let input = StopThirdPartyTelemetryEnrichmentInput(
+            telemetryEnrichmentIdentifier: telemetryEnrichmentIdentifier
+        )
+        return try await self.stopThirdPartyTelemetryEnrichment(input, logger: logger)
+    }
+
+    ///  Adds or updates tags for a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources.
     @Sendable
     @inlinable
     public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -1132,7 +1560,7 @@ public struct ObservabilityAdmin: AWSService {
             logger: logger
         )
     }
-    ///  Adds or updates tags for a resource. Supports telemetry rule resources and telemetry pipeline resources.
+    ///  Adds or updates tags for a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources.
     ///
     /// Parameters:
     ///   - resourceARN:  The Amazon Resource Name (ARN) of the telemetry rule resource to tag.
@@ -1186,7 +1614,7 @@ public struct ObservabilityAdmin: AWSService {
         return try await self.testTelemetryPipeline(input, logger: logger)
     }
 
-    ///  Removes tags from a resource. Supports telemetry rule resources and telemetry pipeline resources.
+    ///  Removes tags from a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources.
     @Sendable
     @inlinable
     public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -1199,7 +1627,7 @@ public struct ObservabilityAdmin: AWSService {
             logger: logger
         )
     }
-    ///  Removes tags from a resource. Supports telemetry rule resources and telemetry pipeline resources.
+    ///  Removes tags from a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources.
     ///
     /// Parameters:
     ///   - resourceARN:  The Amazon Resource Name (ARN) of the telemetry rule resource to remove tags from.
@@ -1411,7 +1839,7 @@ public struct ObservabilityAdmin: AWSService {
 extension ObservabilityAdmin {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: ObservabilityAdmin, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1459,6 +1887,40 @@ extension ObservabilityAdmin {
             ruleNamePrefix: ruleNamePrefix
         )
         return self.listCentralizationRulesForOrganizationPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listConnectors(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listConnectorsPaginator(
+        _ input: ListConnectorsInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListConnectorsInput, ListConnectorsOutput> {
+        return .init(
+            input: input,
+            command: self.listConnectors,
+            inputKey: \ListConnectorsInput.nextToken,
+            outputKey: \ListConnectorsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listConnectors(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of connectors to return in one call. The default is 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listConnectorsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListConnectorsInput, ListConnectorsOutput> {
+        let input = ListConnectorsInput(
+            maxResults: maxResults
+        )
+        return self.listConnectorsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listDatasetIntegrations(_:logger:)``.
@@ -1737,6 +2199,46 @@ extension ObservabilityAdmin {
         )
         return self.listTelemetryRulesForOrganizationPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``listThirdPartyTelemetryEnrichments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listThirdPartyTelemetryEnrichmentsPaginator(
+        _ input: ListThirdPartyTelemetryEnrichmentsInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListThirdPartyTelemetryEnrichmentsInput, ListThirdPartyTelemetryEnrichmentsOutput> {
+        return .init(
+            input: input,
+            command: self.listThirdPartyTelemetryEnrichments,
+            inputKey: \ListThirdPartyTelemetryEnrichmentsInput.nextToken,
+            outputKey: \ListThirdPartyTelemetryEnrichmentsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listThirdPartyTelemetryEnrichments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return in a single call. If you omit this parameter, the operation returns up to 100 results.
+    ///   - status: Returns only the enrichments that have this status. Valid values:    Initializing - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.    Running - The enrichment is active.    Stopped - The enrichment is stopped.    Impaired - The enrichment has a problem. StatusReason describes the problem.
+    ///   - telemetrySource: Returns only the enrichments for this third-party telemetry source.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listThirdPartyTelemetryEnrichmentsPaginator(
+        maxResults: Int? = nil,
+        status: ThirdPartyTelemetryEnrichmentStatus? = nil,
+        telemetrySource: ThirdPartyTelemetrySource? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListThirdPartyTelemetryEnrichmentsInput, ListThirdPartyTelemetryEnrichmentsOutput> {
+        let input = ListThirdPartyTelemetryEnrichmentsInput(
+            maxResults: maxResults, 
+            status: status, 
+            telemetrySource: telemetrySource
+        )
+        return self.listThirdPartyTelemetryEnrichmentsPaginator(input, logger: logger)
+    }
 }
 
 extension ObservabilityAdmin.ListCentralizationRulesForOrganizationInput: AWSPaginateToken {
@@ -1747,6 +2249,16 @@ extension ObservabilityAdmin.ListCentralizationRulesForOrganizationInput: AWSPag
             maxResults: self.maxResults,
             nextToken: token,
             ruleNamePrefix: self.ruleNamePrefix
+        )
+    }
+}
+
+extension ObservabilityAdmin.ListConnectorsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListConnectorsInput {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }
@@ -1830,6 +2342,18 @@ extension ObservabilityAdmin.ListTelemetryRulesInput: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             ruleNamePrefix: self.ruleNamePrefix
+        )
+    }
+}
+
+extension ObservabilityAdmin.ListThirdPartyTelemetryEnrichmentsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ObservabilityAdmin.ListThirdPartyTelemetryEnrichmentsInput {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            status: self.status,
+            telemetrySource: self.telemetrySource
         )
     }
 }

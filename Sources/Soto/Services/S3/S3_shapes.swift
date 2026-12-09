@@ -68,6 +68,12 @@ extension S3 {
         public var description: String { return self.rawValue }
     }
 
+    public enum BucketDefaultStorageClass: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case intelligentTiering = "INTELLIGENT_TIERING"
+        case standard = "STANDARD"
+        public var description: String { return self.rawValue }
+    }
+
     public struct BucketLocationConstraint: RawRepresentable, Equatable, Codable, Sendable, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -201,6 +207,10 @@ extension S3 {
         case s3LifecycleexpirationDelete = "s3:LifecycleExpiration:Delete"
         case s3LifecycleexpirationDeletemarkercreated = "s3:LifecycleExpiration:DeleteMarkerCreated"
         case s3Lifecycletransition = "s3:LifecycleTransition"
+        case s3Multipartupload = "s3:MultipartUpload:*"
+        case s3MultipartuploadAborted = "s3:MultipartUpload:Aborted"
+        case s3MultipartuploadPartcopied = "s3:MultipartUpload:PartCopied"
+        case s3MultipartuploadPartuploaded = "s3:MultipartUpload:PartUploaded"
         case s3ObjectaclPut = "s3:ObjectAcl:Put"
         case s3Objectannotation = "s3:ObjectAnnotation:*"
         case s3ObjectannotationDelete = "s3:ObjectAnnotation:Delete"
@@ -309,6 +319,7 @@ extension S3 {
         case eTag = "ETag"
         case encryptionStatus = "EncryptionStatus"
         case intelligentTieringAccessTier = "IntelligentTieringAccessTier"
+        case intelligentTieringReferenceDate = "IntelligentTieringReferenceDate"
         case isMultipartUploaded = "IsMultipartUploaded"
         case lastModifiedDate = "LastModifiedDate"
         case lifecycleExpirationDate = "LifecycleExpirationDate"
@@ -358,6 +369,12 @@ extension S3 {
     public enum MetricsStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disabled = "Disabled"
         case enabled = "Enabled"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum MultipartUploadStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case completed = "COMPLETED"
+        case inProgress = "IN_PROGRESS"
         public var description: String { return self.rawValue }
     }
 
@@ -607,6 +624,12 @@ extension S3 {
         public var description: String { return self.rawValue }
     }
 
+    public enum UseSourceMultiRegionKeyStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "Disabled"
+        case enabled = "Enabled"
+        public var description: String { return self.rawValue }
+    }
+
     public enum `Protocol`: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case http = "http"
         case https = "https"
@@ -829,15 +852,19 @@ extension S3 {
 
     public struct AbortMultipartUploadOutput: AWSDecodableShape {
         public let requestCharged: RequestCharged?
+        /// Version ID of the object. Returns the Version ID of the object for the aborted multipart upload, if bucket versioning is enabled.  This functionality is not supported for directory buckets.
+        public let versionId: String?
 
         @inlinable
-        public init(requestCharged: RequestCharged? = nil) {
+        public init(requestCharged: RequestCharged? = nil, versionId: String? = nil) {
             self.requestCharged = requestCharged
+            self.versionId = versionId
         }
 
         public init(from decoder: Decoder) throws {
             let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
+            self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -1875,7 +1902,7 @@ extension S3 {
         /// the bucket's default KMS customer managed key ID. If you want to explicitly set the  x-amz-server-side-encryption-aws-kms-key-id header, it must match the bucket's default customer managed key (using key ID or ARN, not alias). Your SSE-KMS configuration can only support 1 customer managed key per directory bucket's lifetime.
         /// The Amazon Web Services managed key (aws/s3) isn't supported.   Incorrect key specification results in an HTTP 400 Bad Request error.
         public let ssekmsKeyId: String?
-        /// If the x-amz-storage-class header is not used, the copied object will be stored in the STANDARD Storage Class by default. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.      Directory buckets  - Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.
+        /// If you don't specify a storage class, the copied object is stored in the destination bucket's default storage class, which is STANDARD unless you set a different default. The copy uses the destination bucket's default storage class and does not inherit the storage class of the source object. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. A storage class that you specify on the request takes precedence over the bucket default. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.      Directory buckets  - Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.
         /// Unsupported storage class values won't write a destination object and will respond with the HTTP status code 400 Bad Request.    Amazon S3 on Outposts  - S3 on Outposts only uses the OUTPOSTS Storage Class.    You can use the CopyObject action to change the storage class of an object that is already stored in Amazon S3 by using the x-amz-storage-class header. For more information, see Storage Classes in the Amazon S3 User Guide. Before using an object as a source object for the copy operation, you must restore a copy of it if it meets any of the following conditions:   The storage class of the source object is GLACIER or DEEP_ARCHIVE.   The storage class of the source object is INTELLIGENT_TIERING and it's S3 Intelligent-Tiering access tier is Archive Access or Deep Archive Access.   For more information, see RestoreObject and Copying Objects in the Amazon S3 User Guide.
         public let storageClass: StorageClass?
         /// The tag-set for the object copy in the destination bucket. This value must be used in conjunction with the x-amz-tagging-directive if you choose REPLACE for the x-amz-tagging-directive. If you choose COPY for the x-amz-tagging-directive, you don't need to set the x-amz-tagging header, because the tag-set will be copied from the source object directly. The tag-set must be encoded as URL Query parameters. The default value is the empty value.   Directory buckets - For directory buckets in a CopyObject operation, only the empty tag-set is supported. Any requests that attempt to write non-empty tags into directory buckets will receive a 501 Not Implemented status code.
@@ -2337,9 +2364,11 @@ extension S3 {
         public let ssekmsKeyId: String?
         /// ID for the initiated multipart upload.
         public let uploadId: String?
+        /// Version ID of the object. Returns the Version ID of the object for the initiated multipart upload, if bucket versioning is enabled.  This functionality is not supported for directory buckets.
+        public let versionId: String?
 
         @inlinable
-        public init(abortDate: Date? = nil, abortRuleId: String? = nil, bucket: String? = nil, bucketKeyEnabled: Bool? = nil, checksumAlgorithm: ChecksumAlgorithm? = nil, checksumType: ChecksumType? = nil, key: String? = nil, requestCharged: RequestCharged? = nil, serverSideEncryption: ServerSideEncryption? = nil, sseCustomerAlgorithm: String? = nil, sseCustomerKeyMD5: String? = nil, ssekmsEncryptionContext: String? = nil, ssekmsKeyId: String? = nil, uploadId: String? = nil) {
+        public init(abortDate: Date? = nil, abortRuleId: String? = nil, bucket: String? = nil, bucketKeyEnabled: Bool? = nil, checksumAlgorithm: ChecksumAlgorithm? = nil, checksumType: ChecksumType? = nil, key: String? = nil, requestCharged: RequestCharged? = nil, serverSideEncryption: ServerSideEncryption? = nil, sseCustomerAlgorithm: String? = nil, sseCustomerKeyMD5: String? = nil, ssekmsEncryptionContext: String? = nil, ssekmsKeyId: String? = nil, uploadId: String? = nil, versionId: String? = nil) {
             self.abortDate = abortDate
             self.abortRuleId = abortRuleId
             self.bucket = bucket
@@ -2354,6 +2383,7 @@ extension S3 {
             self.ssekmsEncryptionContext = ssekmsEncryptionContext
             self.ssekmsKeyId = ssekmsKeyId
             self.uploadId = uploadId
+            self.versionId = versionId
         }
 
         public init(from decoder: Decoder) throws {
@@ -2373,6 +2403,7 @@ extension S3 {
             self.ssekmsEncryptionContext = try response.decodeHeaderIfPresent(String.self, key: "x-amz-server-side-encryption-context")
             self.ssekmsKeyId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-server-side-encryption-aws-kms-key-id")
             self.uploadId = try container.decodeIfPresent(String.self, forKey: .uploadId)
+            self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2450,7 +2481,7 @@ extension S3 {
         /// the bucket's default KMS customer managed key ID. If you want to explicitly set the  x-amz-server-side-encryption-aws-kms-key-id header, it must match the bucket's default customer managed key (using key ID or ARN, not alias). Your SSE-KMS configuration can only support 1 customer managed key per directory bucket's lifetime.
         /// The Amazon Web Services managed key (aws/s3) isn't supported.   Incorrect key specification results in an HTTP 400 Bad Request error.
         public let ssekmsKeyId: String?
-        /// By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class. For more information, see Storage Classes in the Amazon S3 User Guide.    Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.   Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.
+        /// If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is STANDARD unless you set a different default. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. A storage class that you specify on the request takes precedence over the bucket default. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class. For more information, see Storage Classes in the Amazon S3 User Guide.    Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.   Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.
         public let storageClass: StorageClass?
         /// The tag-set for the object. The tag-set must be encoded as URL Query parameters.  This functionality is not supported for directory buckets.
         public let tagging: String?
@@ -2640,6 +2671,20 @@ extension S3 {
             case defaultEventHold = "DefaultEventHold"
             case mode = "Mode"
             case years = "Years"
+        }
+    }
+
+    public struct DefaultStorageClassConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The default storage class of the general purpose bucket. Valid values are STANDARD and INTELLIGENT_TIERING.
+        public let defaultStorageClass: BucketDefaultStorageClass
+
+        @inlinable
+        public init(defaultStorageClass: BucketDefaultStorageClass) {
+            self.defaultStorageClass = defaultStorageClass
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case defaultStorageClass = "DefaultStorageClass"
         }
     }
 
@@ -3468,14 +3513,18 @@ extension S3 {
     public struct EncryptionConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// Specifies the ID (Key ARN or Alias ARN) of the customer managed Amazon Web Services KMS key stored in Amazon Web Services Key Management Service (KMS) for the destination bucket. Amazon S3 uses this key to encrypt replica objects. Amazon S3 only supports symmetric encryption KMS keys. For more information, see Asymmetric keys in Amazon Web Services KMS in the Amazon Web Services Key Management Service Developer Guide.
         public let replicaKmsKeyID: String?
+        /// Specifies whether Amazon S3 uses the related multi-Region KMS key in the destination Amazon Web Services Region to encrypt the replica.
+        public let useSourceMultiRegionKey: UseSourceMultiRegionKey?
 
         @inlinable
-        public init(replicaKmsKeyID: String? = nil) {
+        public init(replicaKmsKeyID: String? = nil, useSourceMultiRegionKey: UseSourceMultiRegionKey? = nil) {
             self.replicaKmsKeyID = replicaKmsKeyID
+            self.useSourceMultiRegionKey = useSourceMultiRegionKey
         }
 
         private enum CodingKeys: String, CodingKey {
             case replicaKmsKeyID = "ReplicaKmsKeyID"
+            case useSourceMultiRegionKey = "UseSourceMultiRegionKey"
         }
     }
 
@@ -3484,7 +3533,7 @@ extension S3 {
     }
 
     public struct Error: AWSDecodableShape {
-        /// The error code is a string that uniquely identifies an error condition. It is meant to be read and understood by programs that detect and handle errors by type. The following is a list of Amazon S3 error codes. For more information, see Error responses.      Code: AccessDenied     Description: Access Denied    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: AccountProblem    Description: There is a problem with your Amazon Web Services account that prevents the action from completing successfully. Contact Amazon Web Services Support for further assistance.    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: AllAccessDisabled    Description: All access to this Amazon S3 resource has been disabled. Contact Amazon Web Services Support for further assistance.    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: AmbiguousGrantByEmailAddress    Description: The email address you provided is associated with more than one account.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: AuthorizationHeaderMalformed    Description: The authorization header you provided is invalid.    HTTP Status Code: 400 Bad Request    HTTP Status Code: N/A        Code: BadDigest    Description: The Content-MD5 you specified did not match what we received.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: BucketAlreadyExists    Description: The requested bucket name is not available. The bucket namespace is shared by all users of the system. Please select a different name and try again.    HTTP Status Code: 409 Conflict    SOAP Fault Code Prefix: Client        Code: BucketAlreadyOwnedByYou    Description: The bucket you tried to create already exists, and you own it. Amazon S3 returns this error in all Amazon Web Services Regions except in the North Virginia Region. For legacy compatibility, if you re-create an existing bucket that you already own in the North Virginia Region, Amazon S3 returns 200 OK and resets the bucket access control lists (ACLs).    Code: 409 Conflict (in all Regions except the North Virginia Region)     SOAP Fault Code Prefix: Client        Code: BucketNotEmpty    Description: The bucket you tried to delete is not empty.    HTTP Status Code: 409 Conflict    SOAP Fault Code Prefix: Client        Code: CredentialsNotSupported    Description: This request does not support credentials.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: CrossLocationLoggingProhibited    Description: Cross-location logging not allowed. Buckets in one geographic location cannot log information to a bucket in another location.    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: EntityTooSmall    Description: Your proposed upload is smaller than the minimum allowed object size.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: EntityTooLarge    Description: Your proposed upload exceeds the maximum allowed object size.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: ExpiredToken    Description: The provided token has expired.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: IllegalVersioningConfigurationException     Description: Indicates that the versioning configuration specified in the request is invalid.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: IncompleteBody    Description: You did not provide the number of bytes specified by the Content-Length HTTP header    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: IncorrectNumberOfFilesInPostRequest    Description: POST requires exactly one file upload per request.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InlineDataTooLarge    Description: Inline data exceeds the maximum allowed size.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InternalError    Description: We encountered an internal error. Please try again.    HTTP Status Code: 500 Internal Server Error    SOAP Fault Code Prefix: Server        Code: InvalidAccessKeyId    Description: The Amazon Web Services access key ID you provided does not exist in our records.    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: InvalidAddressingHeader    Description: You must specify the Anonymous role.    HTTP Status Code: N/A    SOAP Fault Code Prefix: Client        Code: InvalidArgument    Description: Invalid Argument    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidBucketName    Description: The specified bucket is not valid.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidBucketState    Description: The request is not valid with the current state of the bucket.    HTTP Status Code: 409 Conflict    SOAP Fault Code Prefix: Client        Code: InvalidDigest    Description: The Content-MD5 you specified is not valid.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidEncryptionAlgorithmError    Description: The encryption request you specified is not valid. The valid value is AES256.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidLocationConstraint    Description: The specified location constraint is not valid. For more information about Regions, see How to Select a Region for Your Buckets.     HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidObjectState    Description: The action is not valid for the current state of the object.    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: InvalidPart    Description: One or more of the specified parts could not be found. The part might not have been uploaded, or the specified entity tag might not have matched the part's entity tag.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidPartOrder    Description: The list of parts was not in ascending order. Parts list must be specified in order by part number.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidPayer    Description: All access to this object has been disabled. Please contact Amazon Web Services Support for further assistance.    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: InvalidPolicyDocument    Description: The content of the form does not meet the conditions specified in the policy document.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidRange    Description: The requested range cannot be satisfied.    HTTP Status Code: 416 Requested Range Not Satisfiable    SOAP Fault Code Prefix: Client        Code: InvalidRequest    Description: Please use AWS4-HMAC-SHA256.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: SOAP requests must be made over an HTTPS connection.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidRequest    Description: Amazon S3 Transfer Acceleration is not supported for buckets with non-DNS compliant names.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Acceleration is not supported for buckets with periods (.) in their names.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Accelerate endpoint only supports virtual style requests.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Accelerate is not configured on this bucket.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Accelerate is disabled on this bucket.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Acceleration is not supported on this bucket. Contact Amazon Web Services Support for more information.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Acceleration cannot be enabled on this bucket. Contact Amazon Web Services Support for more information.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidSecurity    Description: The provided security credentials are not valid.    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: InvalidSOAPRequest    Description: The SOAP request body is invalid.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidStorageClass    Description: The storage class you specified is not valid.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidTargetBucketForLogging    Description: The target bucket for logging does not exist, is not owned by you, or does not have the appropriate grants for the log-delivery group.     HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidToken    Description: The provided token is malformed or otherwise invalid.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: InvalidURI    Description: Couldn't parse the specified URI.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: KeyTooLongError    Description: Your key is too long.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: MalformedACLError    Description: The XML you provided was not well-formed or did not validate against our published schema.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: MalformedPOSTRequest     Description: The body of your POST request is not well-formed multipart/form-data.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: MalformedXML    Description: This happens when the user sends malformed XML (XML that doesn't conform to the published XSD) for the configuration. The error message is, "The XML you provided was not well-formed or did not validate against our published schema."     HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: MaxMessageLengthExceeded    Description: Your request was too big.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: MaxPostPreDataLengthExceededError    Description: Your POST request fields preceding the upload file were too large.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: MetadataTooLarge    Description: Your metadata headers exceed the maximum allowed metadata size.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: MethodNotAllowed    Description: The specified method is not allowed against this resource.    HTTP Status Code: 405 Method Not Allowed    SOAP Fault Code Prefix: Client        Code: MissingAttachment    Description: A SOAP attachment was expected, but none were found.    HTTP Status Code: N/A    SOAP Fault Code Prefix: Client        Code: MissingContentLength    Description: You must provide the Content-Length HTTP header.    HTTP Status Code: 411 Length Required    SOAP Fault Code Prefix: Client        Code: MissingRequestBodyError    Description: This happens when the user sends an empty XML document as a request. The error message is, "Request body is empty."     HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: MissingSecurityElement    Description: The SOAP 1.1 request is missing a security element.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: MissingSecurityHeader    Description: Your request is missing a required header.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: NoLoggingStatusForKey    Description: There is no such thing as a logging status subresource for a key.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: NoSuchBucket    Description: The specified bucket does not exist.    HTTP Status Code: 404 Not Found    SOAP Fault Code Prefix: Client        Code: NoSuchBucketPolicy    Description: The specified bucket does not have a bucket policy.    HTTP Status Code: 404 Not Found    SOAP Fault Code Prefix: Client        Code: NoSuchKey    Description: The specified key does not exist.    HTTP Status Code: 404 Not Found    SOAP Fault Code Prefix: Client        Code: NoSuchLifecycleConfiguration    Description: The lifecycle configuration does not exist.     HTTP Status Code: 404 Not Found    SOAP Fault Code Prefix: Client        Code: NoSuchUpload    Description: The specified multipart upload does not exist. The upload ID might be invalid, or the multipart upload might have been aborted or completed.    HTTP Status Code: 404 Not Found    SOAP Fault Code Prefix: Client        Code: NoSuchVersion     Description: Indicates that the version ID specified in the request does not match an existing version.    HTTP Status Code: 404 Not Found    SOAP Fault Code Prefix: Client        Code: NotImplemented    Description: A header you provided implies functionality that is not implemented.    HTTP Status Code: 501 Not Implemented    SOAP Fault Code Prefix: Server        Code: NotSignedUp    Description: Your account is not signed up for the Amazon S3 service. You must sign up before you can use Amazon S3. You can sign up at the following URL: Amazon S3     HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: OperationAborted    Description: A conflicting conditional action is currently in progress against this resource. Try again.    HTTP Status Code: 409 Conflict    SOAP Fault Code Prefix: Client        Code: PermanentRedirect    Description: The bucket you are attempting to access must be addressed using the specified endpoint. Send all future requests to this endpoint.    HTTP Status Code: 301 Moved Permanently    SOAP Fault Code Prefix: Client        Code: PreconditionFailed    Description: At least one of the preconditions you specified did not hold.    HTTP Status Code: 412 Precondition Failed    SOAP Fault Code Prefix: Client        Code: Redirect    Description: Temporary redirect.    HTTP Status Code: 307 Moved Temporarily    SOAP Fault Code Prefix: Client        Code: RestoreAlreadyInProgress    Description: Object restore is already in progress.    HTTP Status Code: 409 Conflict    SOAP Fault Code Prefix: Client        Code: RequestIsNotMultiPartContent    Description: Bucket POST must be of the enclosure-type multipart/form-data.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: RequestTimeout    Description: Your socket connection to the server was not read from or written to within the timeout period.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: RequestTimeTooSkewed    Description: The difference between the request time and the server's time is too large.    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: RequestTorrentOfBucketError    Description: Requesting the torrent file of a bucket is not permitted.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: SignatureDoesNotMatch    Description: The request signature we calculated does not match the signature you provided. Check your Amazon Web Services secret access key and signing method. For more information, see REST Authentication and SOAP Authentication for details.    HTTP Status Code: 403 Forbidden    SOAP Fault Code Prefix: Client        Code: ServiceUnavailable    Description: Service is unable to handle request.    HTTP Status Code: 503 Service Unavailable    SOAP Fault Code Prefix: Server        Code: SlowDown    Description: Reduce your request rate.    HTTP Status Code: 503 Slow Down    SOAP Fault Code Prefix: Server        Code: TemporaryRedirect    Description: You are being redirected to the bucket while DNS updates.    HTTP Status Code: 307 Moved Temporarily    SOAP Fault Code Prefix: Client        Code: TokenRefreshRequired    Description: The provided token must be refreshed.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: TooManyBuckets    Description: You have attempted to create more buckets than allowed.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: UnexpectedContent    Description: This request does not support content.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: UnresolvableGrantByEmailAddress    Description: The email address you provided does not match any account on record.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client        Code: UserKeyMustBeSpecified    Description: The bucket POST must contain the specified field name. If it is specified, check the order of the fields.    HTTP Status Code: 400 Bad Request    SOAP Fault Code Prefix: Client
+        /// The error code is a string that uniquely identifies an error condition. It is meant to be read and understood by programs that detect and handle errors by type. The following is a list of Amazon S3 error codes. For more information, see Error responses.      Code: AccessDenied     Description: Access Denied    HTTP Status Code: 403 Forbidden        Code: AccountProblem    Description: There is a problem with your Amazon Web Services account that prevents the action from completing successfully. Contact Amazon Web Services Support for further assistance.    HTTP Status Code: 403 Forbidden        Code: AllAccessDisabled    Description: All access to this Amazon S3 resource has been disabled. Contact Amazon Web Services Support for further assistance.    HTTP Status Code: 403 Forbidden        Code: AmbiguousGrantByEmailAddress    Description: The email address you provided is associated with more than one account.    HTTP Status Code: 400 Bad Request        Code: AuthorizationHeaderMalformed    Description: The authorization header you provided is invalid.    HTTP Status Code: 400 Bad Request    HTTP Status Code: N/A        Code: BadDigest    Description: The Content-MD5 you specified did not match what we received.    HTTP Status Code: 400 Bad Request        Code: BucketAlreadyExists    Description: The requested bucket name is not available. The bucket namespace is shared by all users of the system. Please select a different name and try again.    HTTP Status Code: 409 Conflict        Code: BucketAlreadyOwnedByYou    Description: The bucket you tried to create already exists, and you own it. Amazon S3 returns this error in all Amazon Web Services Regions except in the North Virginia Region. For legacy compatibility, if you re-create an existing bucket that you already own in the North Virginia Region, Amazon S3 returns 200 OK and resets the bucket access control lists (ACLs).    Code: 409 Conflict (in all Regions except the North Virginia Region)         Code: BucketNotEmpty    Description: The bucket you tried to delete is not empty.    HTTP Status Code: 409 Conflict        Code: CredentialsNotSupported    Description: This request does not support credentials.    HTTP Status Code: 400 Bad Request        Code: CrossLocationLoggingProhibited    Description: Cross-location logging not allowed. Buckets in one geographic location cannot log information to a bucket in another location.    HTTP Status Code: 403 Forbidden        Code: EntityTooSmall    Description: Your proposed upload is smaller than the minimum allowed object size.    HTTP Status Code: 400 Bad Request        Code: EntityTooLarge    Description: Your proposed upload exceeds the maximum allowed object size.    HTTP Status Code: 400 Bad Request        Code: ExpiredToken    Description: The provided token has expired.    HTTP Status Code: 400 Bad Request        Code: IllegalVersioningConfigurationException     Description: Indicates that the versioning configuration specified in the request is invalid.    HTTP Status Code: 400 Bad Request        Code: IncompleteBody    Description: You did not provide the number of bytes specified by the Content-Length HTTP header    HTTP Status Code: 400 Bad Request        Code: IncorrectNumberOfFilesInPostRequest    Description: POST requires exactly one file upload per request.    HTTP Status Code: 400 Bad Request        Code: InlineDataTooLarge    Description: Inline data exceeds the maximum allowed size.    HTTP Status Code: 400 Bad Request        Code: InternalError    Description: We encountered an internal error. Please try again.    HTTP Status Code: 500 Internal Server Error        Code: InvalidAccessKeyId    Description: The Amazon Web Services access key ID you provided does not exist in our records.    HTTP Status Code: 403 Forbidden        Code: InvalidAddressingHeader    Description: You must specify the Anonymous role.    HTTP Status Code: N/A        Code: InvalidArgument    Description: Invalid Argument    HTTP Status Code: 400 Bad Request        Code: InvalidBucketName    Description: The specified bucket is not valid.    HTTP Status Code: 400 Bad Request        Code: InvalidBucketState    Description: The request is not valid with the current state of the bucket.    HTTP Status Code: 409 Conflict        Code: InvalidDigest    Description: The Content-MD5 you specified is not valid.    HTTP Status Code: 400 Bad Request        Code: InvalidEncryptionAlgorithmError    Description: The encryption request you specified is not valid. The valid value is AES256.    HTTP Status Code: 400 Bad Request        Code: InvalidLocationConstraint    Description: The specified location constraint is not valid. For more information about Regions, see How to Select a Region for Your Buckets.     HTTP Status Code: 400 Bad Request        Code: InvalidObjectState    Description: The action is not valid for the current state of the object.    HTTP Status Code: 403 Forbidden        Code: InvalidPart    Description: One or more of the specified parts could not be found. The part might not have been uploaded, or the specified entity tag might not have matched the part's entity tag.    HTTP Status Code: 400 Bad Request        Code: InvalidPartOrder    Description: The list of parts was not in ascending order. Parts list must be specified in order by part number.    HTTP Status Code: 400 Bad Request        Code: InvalidPayer    Description: All access to this object has been disabled. Please contact Amazon Web Services Support for further assistance.    HTTP Status Code: 403 Forbidden        Code: InvalidPolicyDocument    Description: The content of the form does not meet the conditions specified in the policy document.    HTTP Status Code: 400 Bad Request        Code: InvalidRange    Description: The requested range cannot be satisfied.    HTTP Status Code: 416 Requested Range Not Satisfiable        Code: InvalidRequest    Description: Please use AWS4-HMAC-SHA256.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Acceleration is not supported for buckets with non-DNS compliant names.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Acceleration is not supported for buckets with periods (.) in their names.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Accelerate endpoint only supports virtual style requests.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Accelerate is not configured on this bucket.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Accelerate is disabled on this bucket.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Acceleration is not supported on this bucket. Contact Amazon Web Services Support for more information.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidRequest    Description: Amazon S3 Transfer Acceleration cannot be enabled on this bucket. Contact Amazon Web Services Support for more information.    HTTP Status Code: 400 Bad Request    Code: N/A        Code: InvalidSecurity    Description: The provided security credentials are not valid.    HTTP Status Code: 403 Forbidden        Code: InvalidStorageClass    Description: The storage class you specified is not valid.    HTTP Status Code: 400 Bad Request        Code: InvalidTargetBucketForLogging    Description: The target bucket for logging does not exist, is not owned by you, or does not have the appropriate grants for the log-delivery group.     HTTP Status Code: 400 Bad Request        Code: InvalidToken    Description: The provided token is malformed or otherwise invalid.    HTTP Status Code: 400 Bad Request        Code: InvalidURI    Description: Couldn't parse the specified URI.    HTTP Status Code: 400 Bad Request        Code: KeyTooLongError    Description: Your key is too long.    HTTP Status Code: 400 Bad Request        Code: MalformedACLError    Description: The XML you provided was not well-formed or did not validate against our published schema.    HTTP Status Code: 400 Bad Request        Code: MalformedPOSTRequest     Description: The body of your POST request is not well-formed multipart/form-data.    HTTP Status Code: 400 Bad Request        Code: MalformedXML    Description: This happens when the user sends malformed XML (XML that doesn't conform to the published XSD) for the configuration. The error message is, "The XML you provided was not well-formed or did not validate against our published schema."     HTTP Status Code: 400 Bad Request        Code: MaxMessageLengthExceeded    Description: Your request was too big.    HTTP Status Code: 400 Bad Request        Code: MaxPostPreDataLengthExceededError    Description: Your POST request fields preceding the upload file were too large.    HTTP Status Code: 400 Bad Request        Code: MetadataTooLarge    Description: Your metadata headers exceed the maximum allowed metadata size.    HTTP Status Code: 400 Bad Request        Code: MethodNotAllowed    Description: The specified method is not allowed against this resource.    HTTP Status Code: 405 Method Not Allowed        Code: MissingContentLength    Description: You must provide the Content-Length HTTP header.    HTTP Status Code: 411 Length Required        Code: MissingRequestBodyError    Description: This happens when the user sends an empty XML document as a request. The error message is, "Request body is empty."     HTTP Status Code: 400 Bad Request        Code: MissingSecurityHeader    Description: Your request is missing a required header.    HTTP Status Code: 400 Bad Request        Code: NoLoggingStatusForKey    Description: There is no such thing as a logging status subresource for a key.    HTTP Status Code: 400 Bad Request        Code: NoSuchBucket    Description: The specified bucket does not exist.    HTTP Status Code: 404 Not Found        Code: NoSuchBucketPolicy    Description: The specified bucket does not have a bucket policy.    HTTP Status Code: 404 Not Found        Code: NoSuchKey    Description: The specified key does not exist.    HTTP Status Code: 404 Not Found        Code: NoSuchLifecycleConfiguration    Description: The lifecycle configuration does not exist.     HTTP Status Code: 404 Not Found        Code: NoSuchUpload    Description: The specified multipart upload does not exist. The upload ID might be invalid, or the multipart upload might have been aborted or completed.    HTTP Status Code: 404 Not Found        Code: NoSuchVersion     Description: Indicates that the version ID specified in the request does not match an existing version.    HTTP Status Code: 404 Not Found        Code: NotImplemented    Description: A header you provided implies functionality that is not implemented.    HTTP Status Code: 501 Not Implemented        Code: NotSignedUp    Description: Your account is not signed up for the Amazon S3 service. You must sign up before you can use Amazon S3. You can sign up at the following URL: Amazon S3     HTTP Status Code: 403 Forbidden        Code: OperationAborted    Description: A conflicting conditional action is currently in progress against this resource. Try again.    HTTP Status Code: 409 Conflict        Code: PermanentRedirect    Description: The bucket you are attempting to access must be addressed using the specified endpoint. Send all future requests to this endpoint.    HTTP Status Code: 301 Moved Permanently        Code: PreconditionFailed    Description: At least one of the preconditions you specified did not hold.    HTTP Status Code: 412 Precondition Failed        Code: Redirect    Description: Temporary redirect.    HTTP Status Code: 307 Moved Temporarily        Code: RestoreAlreadyInProgress    Description: Object restore is already in progress.    HTTP Status Code: 409 Conflict        Code: RequestIsNotMultiPartContent    Description: Bucket POST must be of the enclosure-type multipart/form-data.    HTTP Status Code: 400 Bad Request        Code: RequestTimeout    Description: Your socket connection to the server was not read from or written to within the timeout period.    HTTP Status Code: 400 Bad Request        Code: RequestTimeTooSkewed    Description: The difference between the request time and the server's time is too large.    HTTP Status Code: 403 Forbidden        Code: RequestTorrentOfBucketError    Description: Requesting the torrent file of a bucket is not permitted.    HTTP Status Code: 400 Bad Request        Code: SignatureDoesNotMatch    Description: The request signature we calculated does not match the signature you provided. Check your Amazon Web Services secret access key and signing method. For more information, see REST Authentication for details.    HTTP Status Code: 403 Forbidden        Code: ServiceUnavailable    Description: Service is unable to handle request.    HTTP Status Code: 503 Service Unavailable        Code: SlowDown    Description: Reduce your request rate.    HTTP Status Code: 503 Slow Down        Code: TemporaryRedirect    Description: You are being redirected to the bucket while DNS updates.    HTTP Status Code: 307 Moved Temporarily        Code: TokenRefreshRequired    Description: The provided token must be refreshed.    HTTP Status Code: 400 Bad Request        Code: TooManyBuckets    Description: You have attempted to create more buckets than allowed.    HTTP Status Code: 400 Bad Request        Code: UnexpectedContent    Description: This request does not support content.    HTTP Status Code: 400 Bad Request        Code: UnresolvableGrantByEmailAddress    Description: The email address you provided does not match any account on record.    HTTP Status Code: 400 Bad Request        Code: UserKeyMustBeSpecified    Description: The bucket POST must contain the specified field name. If it is specified, check the order of the fields.    HTTP Status Code: 400 Bad Request
         public let code: String?
         /// The error key.
         public let key: String?
@@ -3794,6 +3843,45 @@ extension S3 {
         /// For more information about InvalidAccessPointAliasError, see List of Error Codes.
         public let bucket: String
         /// The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code 403 Forbidden (access denied).
+        public let expectedBucketOwner: String?
+
+        @inlinable
+        public init(bucket: String, expectedBucketOwner: String? = nil) {
+            self.bucket = bucket
+            self.expectedBucketOwner = expectedBucketOwner
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.bucket, key: "Bucket")
+            request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetBucketDefaultStorageClassOutput: AWSDecodableShape {
+        /// The configuration that specifies the default storage class of the general purpose bucket.
+        public let defaultStorageClassConfiguration: DefaultStorageClassConfiguration
+
+        @inlinable
+        public init(defaultStorageClassConfiguration: DefaultStorageClassConfiguration) {
+            self.defaultStorageClassConfiguration = defaultStorageClassConfiguration
+        }
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.singleValueContainer()
+            self.defaultStorageClassConfiguration = try container.decode(DefaultStorageClassConfiguration.self)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetBucketDefaultStorageClassRequest: AWSEncodableShape {
+        /// The name of the general purpose bucket.
+        public let bucket: String
+        /// The Amazon Web Services account ID of the general purpose bucket's owner.
         public let expectedBucketOwner: String?
 
         @inlinable
@@ -5481,6 +5569,158 @@ extension S3 {
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
             request.encodePath(self.key, key: "Key")
             request.encodeHeader(self.requestPayer, key: "x-amz-request-payer")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetPartOutput: AWSDecodableShape {
+        public static let _options: AWSShapeOptions = [.rawPayload]
+        /// Indicates that a range of bytes was specified in the request.
+        public let acceptRanges: String?
+        /// Part data.
+        public let body: AWSHTTPBody
+        /// Indicates whether the multipart upload uses an S3 Bucket Key for server-side encryption with Key Management Service (KMS) keys (SSE-KMS).
+        public let bucketKeyEnabled: Bool?
+        /// The Base64 encoded, 32-bit CRC32 checksum of the part. This checksum is only present if the checksum was uploaded with the object. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumCRC32: String?
+        /// The Base64 encoded, 32-bit CRC32C checksum of the part. This checksum is only present if the checksum was uploaded with the object. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumCRC32C: String?
+        /// The Base64 encoded, 64-bit CRC64NVME checksum of the part. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumCRC64NVME: String?
+        /// The Base64 encoded, 128-bit MD5 digest of the part. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumMD5: String?
+        /// The Base64 encoded, 160-bit SHA1 digest of the part. This checksum is only present if the checksum was uploaded with the object. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumSHA1: String?
+        /// The Base64 encoded, 256-bit SHA256 digest of the part. This checksum is only present if the checksum was uploaded with the object. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumSHA256: String?
+        /// The Base64 encoded, 512-bit SHA512 digest of the part. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumSHA512: String?
+        /// The Base64 encoded, 128-bit XXHASH128 checksum of the part. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumXXHASH128: String?
+        /// The Base64 encoded, 64-bit XXHASH3 checksum of the part. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumXXHASH3: String?
+        /// The Base64 encoded, 64-bit XXHASH64 checksum of the part. For more information, see Checking object integrity in the Amazon S3 User Guide.
+        public let checksumXXHASH64: String?
+        /// The size of the retrieved part in bytes.
+        public let contentLength: Int64?
+        /// The portion of the part that was returned in the response.
+        public let contentRange: String?
+        /// The entity tag of the part.
+        public let eTag: String?
+        /// The status of the multipart upload. Possible values are:    IN_PROGRESS - CompleteMultipartUpload has not been called. The part data exists, and can be overwritten by a subsequent UploadPart call with the same part number.    COMPLETED - CompleteMultipartUpload has been called. The part data is immutable, and the full object exists.
+        public let multipartUploadStatus: MultipartUploadStatus?
+        public let requestCharged: RequestCharged?
+        /// The server-side encryption algorithm used when storing this multipart upload in Amazon S3.
+        public let serverSideEncryption: ServerSideEncryption?
+        /// If present, indicates the ID of the KMS key that was used for object encryption.
+        public let ssekmsKeyId: String?
+        /// Provides storage class information about where this part is stored. For in-progress multipart uploads, this header can return any of the valid values listed for this header.  For completed multipart uploads, GetPart doesn't support the GLACIER, DEEP_ARCHIVE, or INTELLIGENT_TIERING storage classes.
+        public let storageClass: StorageClass?
+        /// Version ID of the object.
+        public let versionId: String?
+
+        @inlinable
+        public init(acceptRanges: String? = nil, body: AWSHTTPBody, bucketKeyEnabled: Bool? = nil, checksumCRC32: String? = nil, checksumCRC32C: String? = nil, checksumCRC64NVME: String? = nil, checksumMD5: String? = nil, checksumSHA1: String? = nil, checksumSHA256: String? = nil, checksumSHA512: String? = nil, checksumXXHASH128: String? = nil, checksumXXHASH3: String? = nil, checksumXXHASH64: String? = nil, contentLength: Int64? = nil, contentRange: String? = nil, eTag: String? = nil, multipartUploadStatus: MultipartUploadStatus? = nil, requestCharged: RequestCharged? = nil, serverSideEncryption: ServerSideEncryption? = nil, ssekmsKeyId: String? = nil, storageClass: StorageClass? = nil, versionId: String? = nil) {
+            self.acceptRanges = acceptRanges
+            self.body = body
+            self.bucketKeyEnabled = bucketKeyEnabled
+            self.checksumCRC32 = checksumCRC32
+            self.checksumCRC32C = checksumCRC32C
+            self.checksumCRC64NVME = checksumCRC64NVME
+            self.checksumMD5 = checksumMD5
+            self.checksumSHA1 = checksumSHA1
+            self.checksumSHA256 = checksumSHA256
+            self.checksumSHA512 = checksumSHA512
+            self.checksumXXHASH128 = checksumXXHASH128
+            self.checksumXXHASH3 = checksumXXHASH3
+            self.checksumXXHASH64 = checksumXXHASH64
+            self.contentLength = contentLength
+            self.contentRange = contentRange
+            self.eTag = eTag
+            self.multipartUploadStatus = multipartUploadStatus
+            self.requestCharged = requestCharged
+            self.serverSideEncryption = serverSideEncryption
+            self.ssekmsKeyId = ssekmsKeyId
+            self.storageClass = storageClass
+            self.versionId = versionId
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.singleValueContainer()
+            self.acceptRanges = try response.decodeHeaderIfPresent(String.self, key: "accept-ranges")
+            self.body = try container.decode(AWSHTTPBody.self)
+            self.bucketKeyEnabled = try response.decodeHeaderIfPresent(Bool.self, key: "x-amz-server-side-encryption-bucket-key-enabled")
+            self.checksumCRC32 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32")
+            self.checksumCRC32C = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc32c")
+            self.checksumCRC64NVME = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-crc64nvme")
+            self.checksumMD5 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-md5")
+            self.checksumSHA1 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-sha1")
+            self.checksumSHA256 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-sha256")
+            self.checksumSHA512 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-sha512")
+            self.checksumXXHASH128 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-xxhash128")
+            self.checksumXXHASH3 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-xxhash3")
+            self.checksumXXHASH64 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-checksum-xxhash64")
+            self.contentLength = try response.decodeHeaderIfPresent(Int64.self, key: "Content-Length")
+            self.contentRange = try response.decodeHeaderIfPresent(String.self, key: "Content-Range")
+            self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
+            self.multipartUploadStatus = try response.decodeHeaderIfPresent(MultipartUploadStatus.self, key: "x-amz-multipart-upload-status")
+            self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
+            self.serverSideEncryption = try response.decodeHeaderIfPresent(ServerSideEncryption.self, key: "x-amz-server-side-encryption")
+            self.ssekmsKeyId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-server-side-encryption-aws-kms-key-id")
+            self.storageClass = try response.decodeHeaderIfPresent(StorageClass.self, key: "x-amz-storage-class")
+            self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetPartRequest: AWSEncodableShape {
+        public static let _options: AWSShapeOptions = [.checksumHeader]
+        /// The name of the bucket containing the part to retrieve.
+        public let bucket: String
+        /// To retrieve the checksum, this mode must be enabled.
+        public let checksumMode: ChecksumMode?
+        /// The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code 403 Forbidden (access denied).
+        public let expectedBucketOwner: String?
+        /// Object key for which the multipart upload was initiated.
+        public let key: String
+        /// Part number of the part to retrieve. This is a positive integer between 1 and 10,000.
+        public let partNumber: Int
+        /// Downloads the specified byte range of a part. For more information about the HTTP Range header, see https://www.rfc-editor.org/rfc/rfc9110.html#name-range.  Amazon S3 doesn't support retrieving multiple ranges of data per GetPart request.
+        public let range: String?
+        public let requestPayer: RequestPayer?
+        /// Upload ID identifying the multipart upload to retrieve the specified part from.
+        public let uploadId: String
+
+        @inlinable
+        public init(bucket: String, checksumMode: ChecksumMode? = nil, expectedBucketOwner: String? = nil, key: String, partNumber: Int, range: String? = nil, requestPayer: RequestPayer? = nil, uploadId: String) {
+            self.bucket = bucket
+            self.checksumMode = checksumMode
+            self.expectedBucketOwner = expectedBucketOwner
+            self.key = key
+            self.partNumber = partNumber
+            self.range = range
+            self.requestPayer = requestPayer
+            self.uploadId = uploadId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.bucket, key: "Bucket")
+            request.encodeHeader(self.checksumMode, key: "x-amz-checksum-mode")
+            request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
+            request.encodePath(self.key, key: "Key")
+            request.encodeQuery(self.partNumber, key: "partNumber")
+            request.encodeHeader(self.range, key: "Range")
+            request.encodeHeader(self.requestPayer, key: "x-amz-request-payer")
+            request.encodeQuery(self.uploadId, key: "uploadId")
         }
 
         public func validate(name: String) throws {
@@ -7548,9 +7788,11 @@ extension S3 {
         public let storageClass: StorageClass?
         /// Upload ID identifying the multipart upload whose parts are being listed.
         public let uploadId: String?
+        /// Version ID of the object. Returns the Version ID of the object for the listed parts, if bucket versioning is enabled.  This functionality is not supported for directory buckets.
+        public let versionId: String?
 
         @inlinable
-        public init(abortDate: Date? = nil, abortRuleId: String? = nil, bucket: String? = nil, checksumAlgorithm: ChecksumAlgorithm? = nil, checksumType: ChecksumType? = nil, initiator: Initiator? = nil, isTruncated: Bool? = nil, key: String? = nil, maxParts: Int? = nil, nextPartNumberMarker: String? = nil, owner: Owner? = nil, partNumberMarker: String? = nil, parts: [Part]? = nil, requestCharged: RequestCharged? = nil, storageClass: StorageClass? = nil, uploadId: String? = nil) {
+        public init(abortDate: Date? = nil, abortRuleId: String? = nil, bucket: String? = nil, checksumAlgorithm: ChecksumAlgorithm? = nil, checksumType: ChecksumType? = nil, initiator: Initiator? = nil, isTruncated: Bool? = nil, key: String? = nil, maxParts: Int? = nil, nextPartNumberMarker: String? = nil, owner: Owner? = nil, partNumberMarker: String? = nil, parts: [Part]? = nil, requestCharged: RequestCharged? = nil, storageClass: StorageClass? = nil, uploadId: String? = nil, versionId: String? = nil) {
             self.abortDate = abortDate
             self.abortRuleId = abortRuleId
             self.bucket = bucket
@@ -7567,6 +7809,7 @@ extension S3 {
             self.requestCharged = requestCharged
             self.storageClass = storageClass
             self.uploadId = uploadId
+            self.versionId = versionId
         }
 
         public init(from decoder: Decoder) throws {
@@ -7588,6 +7831,7 @@ extension S3 {
             self.requestCharged = try response.decodeHeaderIfPresent(RequestCharged.self, key: "x-amz-request-charged")
             self.storageClass = try container.decodeIfPresent(StorageClass.self, forKey: .storageClass)
             self.uploadId = try container.decodeIfPresent(String.self, forKey: .uploadId)
+            self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -7908,9 +8152,11 @@ extension S3 {
         public let storageClass: StorageClass?
         /// Upload ID that identifies the multipart upload.
         public let uploadId: String?
+        /// Version ID of the object. Returns the Version ID of the object for the multipart upload, if bucket versioning is enabled.  This functionality is not supported for directory buckets.
+        public let versionId: String?
 
         @inlinable
-        public init(checksumAlgorithm: ChecksumAlgorithm? = nil, checksumType: ChecksumType? = nil, initiated: Date? = nil, initiator: Initiator? = nil, key: String? = nil, owner: Owner? = nil, storageClass: StorageClass? = nil, uploadId: String? = nil) {
+        public init(checksumAlgorithm: ChecksumAlgorithm? = nil, checksumType: ChecksumType? = nil, initiated: Date? = nil, initiator: Initiator? = nil, key: String? = nil, owner: Owner? = nil, storageClass: StorageClass? = nil, uploadId: String? = nil, versionId: String? = nil) {
             self.checksumAlgorithm = checksumAlgorithm
             self.checksumType = checksumType
             self.initiated = initiated
@@ -7919,6 +8165,7 @@ extension S3 {
             self.owner = owner
             self.storageClass = storageClass
             self.uploadId = uploadId
+            self.versionId = versionId
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -7930,6 +8177,7 @@ extension S3 {
             case owner = "Owner"
             case storageClass = "StorageClass"
             case uploadId = "UploadId"
+            case versionId = "VersionId"
         }
     }
 
@@ -8714,6 +8962,42 @@ extension S3 {
             request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
             request.encodeHeader(self.contentMD5, key: "Content-MD5")
             try container.encode(self.corsConfiguration)
+            request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct PutBucketDefaultStorageClassRequest: AWSEncodableShape {
+        public static let _options: AWSShapeOptions = [.checksumHeader, .checksumRequired, .md5ChecksumHeader]
+        public static let _xmlRootNodeName: String? = "DefaultStorageClassConfiguration"
+        /// The name of the general purpose bucket.
+        public let bucket: String
+        /// Indicates the algorithm that you want Amazon S3 to use to create the checksum. For more information, see  Checking object integrity in the Amazon S3 User Guide.
+        public let checksumAlgorithm: ChecksumAlgorithm?
+        /// The MD5 hash of the PutBucketDefaultStorageClass request body. For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically.
+        public let contentMD5: String?
+        /// The configuration that specifies the default storage class of the general purpose bucket.
+        public let defaultStorageClassConfiguration: DefaultStorageClassConfiguration
+        /// The Amazon Web Services account ID of the general purpose bucket's owner.
+        public let expectedBucketOwner: String?
+
+        @inlinable
+        public init(bucket: String, checksumAlgorithm: ChecksumAlgorithm? = nil, contentMD5: String? = nil, defaultStorageClassConfiguration: DefaultStorageClassConfiguration, expectedBucketOwner: String? = nil) {
+            self.bucket = bucket
+            self.checksumAlgorithm = checksumAlgorithm
+            self.contentMD5 = contentMD5
+            self.defaultStorageClassConfiguration = defaultStorageClassConfiguration
+            self.expectedBucketOwner = expectedBucketOwner
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.singleValueContainer()
+            request.encodePath(self.bucket, key: "Bucket")
+            request.encodeHeader(self.checksumAlgorithm, key: "x-amz-sdk-checksum-algorithm")
+            request.encodeHeader(self.contentMD5, key: "Content-MD5")
+            try container.encode(self.defaultStorageClassConfiguration)
             request.encodeHeader(self.expectedBucketOwner, key: "x-amz-expected-bucket-owner")
         }
 
@@ -9856,7 +10140,7 @@ extension S3 {
         /// the bucket's default KMS customer managed key ID. If you want to explicitly set the  x-amz-server-side-encryption-aws-kms-key-id header, it must match the bucket's default customer managed key (using key ID or ARN, not alias). Your SSE-KMS configuration can only support 1 customer managed key per directory bucket's lifetime.
         /// The Amazon Web Services managed key (aws/s3) isn't supported.   Incorrect key specification results in an HTTP 400 Bad Request error.
         public let ssekmsKeyId: String?
-        /// By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class. For more information, see Storage Classes in the Amazon S3 User Guide.    Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.   Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.
+        /// If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is STANDARD unless you set a different default. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. A storage class that you specify on the request takes precedence over the bucket default. The STANDARD storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class. For more information, see Storage Classes in the Amazon S3 User Guide.    Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.   Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.
         public let storageClass: StorageClass?
         /// The tag-set for the object. The tag-set must be encoded as URL Query parameters. (For example, "Key1=Value1")  This functionality is not supported for directory buckets.
         public let tagging: String?
@@ -10439,14 +10723,102 @@ extension S3 {
     }
 
     public struct ReplicationRuleAndOperator: AWSEncodableShape & AWSDecodableShape {
+        /// A container for specifying filters that exclude matching objects from the replication rule.
+        public let not: ReplicationRuleNotOperator?
         /// An object key name prefix that identifies the subset of objects to which the rule applies.
         public let prefix: String?
         /// An array of tags containing key and value pairs.
         public let tags: [Tag]?
 
         @inlinable
-        public init(prefix: String? = nil, tags: [Tag]? = nil) {
+        public init(not: ReplicationRuleNotOperator? = nil, prefix: String? = nil, tags: [Tag]? = nil) {
+            self.not = not
             self.prefix = prefix
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.not?.validate(name: "\(name).not")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case not = "Not"
+            case prefix = "Prefix"
+            case tags = "Tag"
+        }
+    }
+
+    public struct ReplicationRuleFilter: AWSEncodableShape & AWSDecodableShape {
+        /// A container for specifying rule filters. The filters determine the subset of objects to which the rule applies. This element is required only if you specify more than one filter. For example:    If you specify both a Prefix and a Tag filter, wrap these filters in an And tag.   If you specify a filter based on multiple tags, wrap the Tag elements in an And tag.
+        public let and: ReplicationRuleAndOperator?
+        /// A container for specifying filters that exclude matching objects from the replication rule.
+        public let not: ReplicationRuleNotOperator?
+        /// An object key name prefix that identifies the subset of objects to which the rule applies.  Replacement must be made for object keys containing special characters (such as carriage returns) when using  XML requests. For more information, see  XML related object key constraints.
+        public let prefix: String?
+        /// A container for specifying a tag key and value.  The rule applies only to objects that have the tag in their tag set.
+        public let tag: Tag?
+
+        @inlinable
+        public init(and: ReplicationRuleAndOperator? = nil, not: ReplicationRuleNotOperator? = nil, prefix: String? = nil, tag: Tag? = nil) {
+            self.and = and
+            self.not = not
+            self.prefix = prefix
+            self.tag = tag
+        }
+
+        public func validate(name: String) throws {
+            try self.and?.validate(name: "\(name).and")
+            try self.not?.validate(name: "\(name).not")
+            try self.tag?.validate(name: "\(name).tag")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case and = "And"
+            case not = "Not"
+            case prefix = "Prefix"
+            case tag = "Tag"
+        }
+    }
+
+    public struct ReplicationRuleNotOperator: AWSEncodableShape & AWSDecodableShape {
+        /// A container for specifying prefixes and tags. An object is excluded from the replication rule if it matches any of the specified filters.
+        public let or: ReplicationRuleOrOperator?
+        /// An object key name prefix that identifies objects to exclude from the replication rule.
+        public let prefix: String?
+        /// A tag key and value that identify objects to exclude from the replication rule.
+        public let tag: Tag?
+
+        @inlinable
+        public init(or: ReplicationRuleOrOperator? = nil, prefix: String? = nil, tag: Tag? = nil) {
+            self.or = or
+            self.prefix = prefix
+            self.tag = tag
+        }
+
+        public func validate(name: String) throws {
+            try self.or?.validate(name: "\(name).or")
+            try self.tag?.validate(name: "\(name).tag")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case or = "Or"
+            case prefix = "Prefix"
+            case tag = "Tag"
+        }
+    }
+
+    public struct ReplicationRuleOrOperator: AWSEncodableShape & AWSDecodableShape {
+        /// An array of object key name prefixes.
+        public let prefixes: [String]?
+        /// An array of tags containing key and value pairs.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(prefixes: [String]? = nil, tags: [Tag]? = nil) {
+            self.prefixes = prefixes
             self.tags = tags
         }
 
@@ -10457,35 +10829,8 @@ extension S3 {
         }
 
         private enum CodingKeys: String, CodingKey {
-            case prefix = "Prefix"
+            case prefixes = "Prefix"
             case tags = "Tag"
-        }
-    }
-
-    public struct ReplicationRuleFilter: AWSEncodableShape & AWSDecodableShape {
-        /// A container for specifying rule filters. The filters determine the subset of objects to which the rule applies. This element is required only if you specify more than one filter. For example:    If you specify both a Prefix and a Tag filter, wrap these filters in an And tag.   If you specify a filter based on multiple tags, wrap the Tag elements in an And tag.
-        public let and: ReplicationRuleAndOperator?
-        /// An object key name prefix that identifies the subset of objects to which the rule applies.  Replacement must be made for object keys containing special characters (such as carriage returns) when using  XML requests. For more information, see  XML related object key constraints.
-        public let prefix: String?
-        /// A container for specifying a tag key and value.  The rule applies only to objects that have the tag in their tag set.
-        public let tag: Tag?
-
-        @inlinable
-        public init(and: ReplicationRuleAndOperator? = nil, prefix: String? = nil, tag: Tag? = nil) {
-            self.and = and
-            self.prefix = prefix
-            self.tag = tag
-        }
-
-        public func validate(name: String) throws {
-            try self.and?.validate(name: "\(name).and")
-            try self.tag?.validate(name: "\(name).tag")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case and = "And"
-            case prefix = "Prefix"
-            case tag = "Tag"
         }
     }
 
@@ -11504,9 +11849,11 @@ extension S3 {
         public let sseCustomerKeyMD5: String?
         /// If present, indicates the ID of the KMS key that was used for object encryption.
         public let ssekmsKeyId: String?
+        /// Version ID of the object. Returns the Version ID of the object for the copied part, if bucket versioning is enabled.  This functionality is not supported for directory buckets.
+        public let versionId: String?
 
         @inlinable
-        public init(bucketKeyEnabled: Bool? = nil, copyPartResult: CopyPartResult, copySourceVersionId: String? = nil, requestCharged: RequestCharged? = nil, serverSideEncryption: ServerSideEncryption? = nil, sseCustomerAlgorithm: String? = nil, sseCustomerKeyMD5: String? = nil, ssekmsKeyId: String? = nil) {
+        public init(bucketKeyEnabled: Bool? = nil, copyPartResult: CopyPartResult, copySourceVersionId: String? = nil, requestCharged: RequestCharged? = nil, serverSideEncryption: ServerSideEncryption? = nil, sseCustomerAlgorithm: String? = nil, sseCustomerKeyMD5: String? = nil, ssekmsKeyId: String? = nil, versionId: String? = nil) {
             self.bucketKeyEnabled = bucketKeyEnabled
             self.copyPartResult = copyPartResult
             self.copySourceVersionId = copySourceVersionId
@@ -11515,6 +11862,7 @@ extension S3 {
             self.sseCustomerAlgorithm = sseCustomerAlgorithm
             self.sseCustomerKeyMD5 = sseCustomerKeyMD5
             self.ssekmsKeyId = ssekmsKeyId
+            self.versionId = versionId
         }
 
         public init(from decoder: Decoder) throws {
@@ -11528,6 +11876,7 @@ extension S3 {
             self.sseCustomerAlgorithm = try response.decodeHeaderIfPresent(String.self, key: "x-amz-server-side-encryption-customer-algorithm")
             self.sseCustomerKeyMD5 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-server-side-encryption-customer-key-MD5")
             self.ssekmsKeyId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-server-side-encryption-aws-kms-key-id")
+            self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -11663,9 +12012,11 @@ extension S3 {
         public let sseCustomerKeyMD5: String?
         /// If present, indicates the ID of the KMS key that was used for object encryption.
         public let ssekmsKeyId: String?
+        /// Version ID of the object. Returns the Version ID of the object for the uploaded part, if bucket versioning is enabled.  This functionality is not supported for directory buckets.
+        public let versionId: String?
 
         @inlinable
-        public init(bucketKeyEnabled: Bool? = nil, checksumCRC32: String? = nil, checksumCRC32C: String? = nil, checksumCRC64NVME: String? = nil, checksumMD5: String? = nil, checksumSHA1: String? = nil, checksumSHA256: String? = nil, checksumSHA512: String? = nil, checksumXXHASH128: String? = nil, checksumXXHASH3: String? = nil, checksumXXHASH64: String? = nil, eTag: String? = nil, requestCharged: RequestCharged? = nil, serverSideEncryption: ServerSideEncryption? = nil, sseCustomerAlgorithm: String? = nil, sseCustomerKeyMD5: String? = nil, ssekmsKeyId: String? = nil) {
+        public init(bucketKeyEnabled: Bool? = nil, checksumCRC32: String? = nil, checksumCRC32C: String? = nil, checksumCRC64NVME: String? = nil, checksumMD5: String? = nil, checksumSHA1: String? = nil, checksumSHA256: String? = nil, checksumSHA512: String? = nil, checksumXXHASH128: String? = nil, checksumXXHASH3: String? = nil, checksumXXHASH64: String? = nil, eTag: String? = nil, requestCharged: RequestCharged? = nil, serverSideEncryption: ServerSideEncryption? = nil, sseCustomerAlgorithm: String? = nil, sseCustomerKeyMD5: String? = nil, ssekmsKeyId: String? = nil, versionId: String? = nil) {
             self.bucketKeyEnabled = bucketKeyEnabled
             self.checksumCRC32 = checksumCRC32
             self.checksumCRC32C = checksumCRC32C
@@ -11683,6 +12034,7 @@ extension S3 {
             self.sseCustomerAlgorithm = sseCustomerAlgorithm
             self.sseCustomerKeyMD5 = sseCustomerKeyMD5
             self.ssekmsKeyId = ssekmsKeyId
+            self.versionId = versionId
         }
 
         public init(from decoder: Decoder) throws {
@@ -11704,6 +12056,7 @@ extension S3 {
             self.sseCustomerAlgorithm = try response.decodeHeaderIfPresent(String.self, key: "x-amz-server-side-encryption-customer-algorithm")
             self.sseCustomerKeyMD5 = try response.decodeHeaderIfPresent(String.self, key: "x-amz-server-side-encryption-customer-key-MD5")
             self.ssekmsKeyId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-server-side-encryption-aws-kms-key-id")
+            self.versionId = try response.decodeHeaderIfPresent(String.self, key: "x-amz-version-id")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -11818,6 +12171,20 @@ extension S3 {
         }
 
         private enum CodingKeys: CodingKey {}
+    }
+
+    public struct UseSourceMultiRegionKey: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether Amazon S3 uses the related multi-Region KMS key in the destination Amazon Web Services Region to encrypt the replica.
+        public let status: UseSourceMultiRegionKeyStatus
+
+        @inlinable
+        public init(status: UseSourceMultiRegionKeyStatus) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+        }
     }
 
     public struct VersioningConfiguration: AWSEncodableShape {
@@ -12112,6 +12479,7 @@ public struct S3ErrorType: AWSErrorType {
         case noSuchAnnotation = "NoSuchAnnotation"
         case noSuchBucket = "NoSuchBucket"
         case noSuchKey = "NoSuchKey"
+        case noSuchPart = "NoSuchPart"
         case noSuchUpload = "NoSuchUpload"
         case notFound = "NotFound"
         case objectAlreadyInActiveTierError = "ObjectAlreadyInActiveTierError"
@@ -12154,7 +12522,7 @@ public struct S3ErrorType: AWSErrorType {
     public static var idempotencyParameterMismatch: Self { .init(.idempotencyParameterMismatch) }
     /// The annotation name you provided is invalid.
     public static var invalidAnnotationName: Self { .init(.invalidAnnotationName) }
-    /// Object is archived and inaccessible until restored. If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access tier, or the S3 Intelligent-Tiering Deep Archive Access tier, before you can retrieve the object you must first restore a copy using RestoreObject. Otherwise, this operation returns an InvalidObjectState error. For information about restoring archived objects, see Restoring Archived Objects in the Amazon S3 User Guide.
+    /// Object is archived and inaccessible until restored. Use GetObject to retrieve once restored. If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access tier, or the S3 Intelligent-Tiering Deep Archive Access tier, before you can retrieve the object you must first restore a copy using RestoreObject. Otherwise, this operation returns an InvalidObjectState error. For information about restoring archived objects, see Restoring Archived Objects in the Amazon S3 User Guide.
     public static var invalidObjectState: Self { .init(.invalidObjectState) }
     /// The annotation prefix you provided is invalid.
     public static var invalidPrefix: Self { .init(.invalidPrefix) }
@@ -12168,7 +12536,9 @@ public struct S3ErrorType: AWSErrorType {
     public static var noSuchBucket: Self { .init(.noSuchBucket) }
     /// The specified key does not exist.
     public static var noSuchKey: Self { .init(.noSuchKey) }
-    /// The specified multipart upload does not exist.
+    /// The specified multipart upload part does not exist. Either the part has not been uploaded, or the part number exceeds the number of parts in the completed object.
+    public static var noSuchPart: Self { .init(.noSuchPart) }
+    /// The specified multipart upload does not exist. The upload ID might be invalid, or the multipart upload might have been aborted or completed.
     public static var noSuchUpload: Self { .init(.noSuchUpload) }
     /// The specified content does not exist.
     public static var notFound: Self { .init(.notFound) }

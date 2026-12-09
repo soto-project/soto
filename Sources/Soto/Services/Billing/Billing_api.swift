@@ -80,6 +80,38 @@ public struct Billing: AWSService {
 
     // MARK: API Calls
 
+    /// Private Pricing contracts let eligible payer accounts manage private pricing agreements with Amazon Web Services. This operation associates a private pricing contract with the caller's Amazon Web Services account. The caller must be a payer (management) account listed on the contract. This operation is idempotent, so retrying a request that already succeeded is safe.
+    @Sendable
+    @inlinable
+    public func associateContract(_ input: AssociateContractRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateContractResponse {
+        try await self.client.execute(
+            operation: "AssociateContract", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Private Pricing contracts let eligible payer accounts manage private pricing agreements with Amazon Web Services. This operation associates a private pricing contract with the caller's Amazon Web Services account. The caller must be a payer (management) account listed on the contract. This operation is idempotent, so retrying a request that already succeeded is safe.
+    ///
+    /// Parameters:
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract to associate with your account.
+    ///   - contractDocumentId: The contract ID from the contract document. It can be found in the top right corner of your contract's pages. This value confirms that you have access to the contract you are associating.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateContract(
+        contractArn: String,
+        contractDocumentId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateContractResponse {
+        let input = AssociateContractRequest(
+            contractArn: contractArn, 
+            contractDocumentId: contractDocumentId
+        )
+        return try await self.associateContract(input, logger: logger)
+    }
+
     ///  Associates one or more source billing views with an existing billing view. This allows creating aggregate billing views that combine data from multiple sources.
     @Sendable
     @inlinable
@@ -97,7 +129,7 @@ public struct Billing: AWSService {
     ///
     /// Parameters:
     ///   - arn:  The Amazon Resource Name (ARN) of the billing view to associate source views with.
-    ///   - sourceViews:  A list of ARNs of the source billing views to associate.
+    ///   - sourceViews: A list of ARNs of the source billing views to associate. Source views can be of the following types:    PRIMARY - The billing view that contains all cost management data associated with an account.    CUSTOM - A billing view that a customer creates from one or more source views.    BILLING_GROUP - The billing view for an Billing Conductor billing group.    BILLING_TRANSFER - The billing view for the billing data that a bill transfer account is financially responsible for.    BILLING_TRANSFER_SHOWBACK - The billing view for billing data configured for showback or chargeback purposes.
     ///   - logger: Logger use during operation
     @inlinable
     public func associateSourceViews(
@@ -110,6 +142,41 @@ public struct Billing: AWSService {
             sourceViews: sourceViews
         )
         return try await self.associateSourceViews(input, logger: logger)
+    }
+
+    /// Cancels a contractual investment attestation. This operation is idempotent, so retrying is safe. You can cancel an attestation only while it is still pending (its isCancellable value is true).
+    @Sendable
+    @inlinable
+    public func cancelContractualInvestmentAttestation(_ input: CancelContractualInvestmentAttestationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelContractualInvestmentAttestationResponse {
+        try await self.client.execute(
+            operation: "CancelContractualInvestmentAttestation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Cancels a contractual investment attestation. This operation is idempotent, so retrying is safe. You can cancel an attestation only while it is still pending (its isCancellable value is true).
+    ///
+    /// Parameters:
+    ///   - attestationId: The identifier of the investment attestation to cancel.
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract that contains the attested investment.
+    ///   - reason: The reason for the cancellation. This value can be 1 to 80 characters.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func cancelContractualInvestmentAttestation(
+        attestationId: String,
+        contractArn: String,
+        reason: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CancelContractualInvestmentAttestationResponse {
+        let input = CancelContractualInvestmentAttestationRequest(
+            attestationId: attestationId, 
+            contractArn: contractArn, 
+            reason: reason
+        )
+        return try await self.cancelContractualInvestmentAttestation(input, logger: logger)
     }
 
     ///  Creates a billing view with the specified billing view attributes.
@@ -133,7 +200,7 @@ public struct Billing: AWSService {
     ///   - description:  The description of the billing view.
     ///   - name:  The name of the billing view.
     ///   - resourceTags: A list of key value map specifying tags associated to the billing view being created.
-    ///   - sourceViews: A list of billing views used as the data source for the custom billing view.
+    ///   - sourceViews: A list of billing views used as the data source for the custom billing view. Source views can be of the following types:    PRIMARY - The billing view that contains all cost management data associated with an account.    CUSTOM - A billing view that a customer creates from one or more source views.    BILLING_GROUP - The billing view for an Billing Conductor billing group.    BILLING_TRANSFER - The billing view for the billing data that a bill transfer account is financially responsible for.    BILLING_TRANSFER_SHOWBACK - The billing view for billing data configured for showback or chargeback purposes.
     ///   - logger: Logger use during operation
     @inlinable
     public func createBillingView(
@@ -154,6 +221,59 @@ public struct Billing: AWSService {
             sourceViews: sourceViews
         )
         return try await self.createBillingView(input, logger: logger)
+    }
+
+    /// Creates an attestation that claims an investment award for a completed milestone or outcome within a private pricing contract. Supply a clientToken to make the request idempotent so a safe retry does not create a duplicate attestation. This operation starts an asynchronous review and returns an attestationId while the attestation is pending.
+    @Sendable
+    @inlinable
+    public func createContractualInvestmentAttestation(_ input: CreateContractualInvestmentAttestationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContractualInvestmentAttestationResponse {
+        try await self.client.execute(
+            operation: "CreateContractualInvestmentAttestation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an attestation that claims an investment award for a completed milestone or outcome within a private pricing contract. Supply a clientToken to make the request idempotent so a safe retry does not create a duplicate attestation. This operation starts an asynchronous review and returns an attestationId while the attestation is pending.
+    ///
+    /// Parameters:
+    ///   - additionalRecipients: The email addresses to copy as viewers on the executive approval request.
+    ///   - approverDetails: The details of the executive who authorized the attestation, under the terms of the private pricing contract. The executive receives a click-to-accept email to confirm the attestation.
+    ///   - attestationDetails: The details of the attestation, including the value being claimed and how the resulting investment is distributed across investment accounts.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token and parameters, the retry completes without performing any further actions.
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract that contains the investment being attested.
+    ///   - contractDocumentId: The contract ID from the contract document, located in the top-right corner of the private pricing contract pages. This value confirms that you have access to the contract.
+    ///   - investmentDisbursedAt: The date on which the investment is disbursed to the investment accounts. The disbursement date is subject to review timelines.
+    ///   - investmentId: The identifier of the investment (outcome) being attested.
+    ///   - investmentSummaryId: The identifier of the investment summary being attested. This is the parent to the investmentId.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createContractualInvestmentAttestation(
+        additionalRecipients: [AdditionalRecipient]? = nil,
+        approverDetails: ApproverDetails,
+        attestationDetails: AttestationDetails,
+        clientToken: String? = CreateContractualInvestmentAttestationRequest.idempotencyToken(),
+        contractArn: String,
+        contractDocumentId: String,
+        investmentDisbursedAt: Date? = nil,
+        investmentId: String,
+        investmentSummaryId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateContractualInvestmentAttestationResponse {
+        let input = CreateContractualInvestmentAttestationRequest(
+            additionalRecipients: additionalRecipients, 
+            approverDetails: approverDetails, 
+            attestationDetails: attestationDetails, 
+            clientToken: clientToken, 
+            contractArn: contractArn, 
+            contractDocumentId: contractDocumentId, 
+            investmentDisbursedAt: investmentDisbursedAt, 
+            investmentId: investmentId, 
+            investmentSummaryId: investmentSummaryId
+        )
+        return try await self.createContractualInvestmentAttestation(input, logger: logger)
     }
 
     /// Deletes the specified billing view.
@@ -188,6 +308,35 @@ public struct Billing: AWSService {
         return try await self.deleteBillingView(input, logger: logger)
     }
 
+    /// Removes the association between a private pricing contract and your Amazon Web Services account. The account must have been associated with the contract previously. This operation is idempotent, so retrying is safe.
+    @Sendable
+    @inlinable
+    public func disassociateContract(_ input: DisassociateContractRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateContractResponse {
+        try await self.client.execute(
+            operation: "DisassociateContract", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the association between a private pricing contract and your Amazon Web Services account. The account must have been associated with the contract previously. This operation is idempotent, so retrying is safe.
+    ///
+    /// Parameters:
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract to disassociate from your account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateContract(
+        contractArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateContractResponse {
+        let input = DisassociateContractRequest(
+            contractArn: contractArn
+        )
+        return try await self.disassociateContract(input, logger: logger)
+    }
+
     ///  Removes the association between one or more source billing views and an existing billing view. This allows modifying the composition of aggregate billing views.
     @Sendable
     @inlinable
@@ -220,7 +369,7 @@ public struct Billing: AWSService {
         return try await self.disassociateSourceViews(input, logger: logger)
     }
 
-    /// Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, and per-credit options.
+    /// Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, per-credit options, and which accounts an individual Reserved Instance or Savings Plan is shared with.
     @Sendable
     @inlinable
     public func getBillingPreferences(_ input: GetBillingPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetBillingPreferencesResponse {
@@ -233,11 +382,11 @@ public struct Billing: AWSService {
             logger: logger
         )
     }
-    /// Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, and per-credit options.
+    /// Retrieves billing preferences for the specified feature. Each feature controls a distinct billing capability: which accounts can share Reserved Instances or credits, whether billing alerts are enabled, the historical record of sharing changes, per-credit options, and which accounts an individual Reserved Instance or Savings Plan is shared with.
     ///
     /// Parameters:
-    ///   - features: The feature to retrieve. Specify exactly one value. Valid values: BILLING_ALERTS, RI_SHARING, RI_SHARING_HISTORY, CREDIT_SHARING, CREDIT_SHARING_HISTORY, CREDIT_LEVEL_SHARING, CREDIT_PREFERENCE_OPTIONS.
-    ///   - filters: Filters to narrow results. Specify exactly one filter when supplied. The supported filter name is PREFERENCE_KEY, which accepts 1 to 10 values to match preference keys.
+    ///   - features: The feature to retrieve. Specify exactly one value. Valid values: BILLING_ALERTS, RI_SHARING, RI_SHARING_HISTORY, CREDIT_SHARING, CREDIT_SHARING_HISTORY, CREDIT_LEVEL_SHARING, CREDIT_PREFERENCE_OPTIONS, BENEFIT_LEVEL_SHARING.
+    ///   - filters: Filters to narrow results. Specify exactly one filter when supplied. The supported filter name is PREFERENCE_KEY, which accepts 1 to 10 values to match preference keys. For BENEFIT_LEVEL_SHARING, this filter is required. Specify exactly one value that identifies the Reserved Instance (RI) or Savings Plan (SP), in the form benefit/{ri|sp}/{benefitId}.
     ///   - maxResults: The maximum number of records to return per page. Range: 1 to 50. Default: 50.
     ///   - nextToken: Pagination token from a previous response. Pass the value returned in nextToken to retrieve the next page of results.
     ///   - logger: Logger use during operation
@@ -287,6 +436,35 @@ public struct Billing: AWSService {
         return try await self.getBillingView(input, logger: logger)
     }
 
+    /// Returns information about a specific private pricing contract, including its term (duration), eligible payer accounts, investment accounts, and legal entities. This operation is read-only.
+    @Sendable
+    @inlinable
+    public func getContractInformation(_ input: GetContractInformationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContractInformationResponse {
+        try await self.client.execute(
+            operation: "GetContractInformation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about a specific private pricing contract, including its term (duration), eligible payer accounts, investment accounts, and legal entities. This operation is read-only.
+    ///
+    /// Parameters:
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract to retrieve information about.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getContractInformation(
+        contractArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetContractInformationResponse {
+        let input = GetContractInformationRequest(
+            contractArn: contractArn
+        )
+        return try await self.getContractInformation(input, logger: logger)
+    }
+
     /// Returns the per-billing-month allocation history for credits applied to an Amazon Web Services account's bills. Traverses the consolidated billing family to capture cross-account credit applications. Supports pagination and optional filtering to a single credit.
     @Sendable
     @inlinable
@@ -305,10 +483,10 @@ public struct Billing: AWSService {
     /// Parameters:
     ///   - accountId: The Amazon Web Services account ID whose allocation history to retrieve. Must be a 12-digit numeric string.
     ///   - creditId: Filters the result to a single credit. When omitted, returns allocation entries for all credits.
-    ///   - endDate: Inclusive end date as Unix epoch seconds.
+    ///   - endDate: The exclusive end date of the range, in Unix epoch seconds. To get one billing month, set startDate to the first day of that month. Then set endDate to the first day of the next month. Use 00:00 UTC for both.
     ///   - maxResults: The maximum number of records to return per page. Range: 1 to 1000. Default: 100.
     ///   - nextToken: Pagination token from a previous response. Pass the value returned in nextToken to retrieve the next page of results.
-    ///   - startDate: Inclusive start date as Unix epoch seconds. Must be on or before endDate. The range from startDate to endDate cannot exceed 24 billing months.
+    ///   - startDate: The inclusive start date of the range, in Unix epoch seconds. This value must be earlier than endDate. You get credit allocations for bills whose billing period starts on or after startDate and before endDate. If startDate is in the middle of a billing period, that period isn't included. The range can't exceed 24 calendar months.
     ///   - logger: Logger use during operation
     @inlinable
     public func getCreditAllocationHistory(
@@ -626,6 +804,149 @@ public struct Billing: AWSService {
         return try await self.listBusinessSupportSubscriptionHistory(input, logger: logger)
     }
 
+    /// Lists the private pricing contracts that your Amazon Web Services account is an eligible payer account of. This operation is read-only and paginated.
+    @Sendable
+    @inlinable
+    public func listContracts(_ input: ListContractsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContractsResponse {
+        try await self.client.execute(
+            operation: "ListContracts", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the private pricing contracts that your Amazon Web Services account is an eligible payer account of. This operation is read-only and paginated.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of contracts to return in a single call. Minimum value of 1, maximum value of 100.
+    ///   - nextToken: The pagination token that indicates the next set of results to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listContracts(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListContractsResponse {
+        let input = ListContractsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listContracts(input, logger: logger)
+    }
+
+    /// Lists the investment attestations submitted under a specific private pricing contract. Use this operation to track attestation status, including the terminal statuses DISBURSED, REJECTED, and CANCELLED. This operation is read-only and paginated.
+    @Sendable
+    @inlinable
+    public func listContractualInvestmentAttestations(_ input: ListContractualInvestmentAttestationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContractualInvestmentAttestationsResponse {
+        try await self.client.execute(
+            operation: "ListContractualInvestmentAttestations", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the investment attestations submitted under a specific private pricing contract. Use this operation to track attestation status, including the terminal statuses DISBURSED, REJECTED, and CANCELLED. This operation is read-only and paginated.
+    ///
+    /// Parameters:
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract whose attestations you want to list.
+    ///   - investmentSummaryId: The identifier of a specific investment summary to filter the attestations by. If omitted, attestations for all investment summaries in the contract are returned.
+    ///   - maxResults: The maximum number of attestations to return in a single call. Minimum value of 1, maximum value of 100.
+    ///   - nextToken: The pagination token that indicates the next set of results to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listContractualInvestmentAttestations(
+        contractArn: String,
+        investmentSummaryId: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListContractualInvestmentAttestationsResponse {
+        let input = ListContractualInvestmentAttestationsRequest(
+            contractArn: contractArn, 
+            investmentSummaryId: investmentSummaryId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listContractualInvestmentAttestations(input, logger: logger)
+    }
+
+    /// Lists the investment summaries within a specific private pricing contract. This operation is read-only and paginated.
+    @Sendable
+    @inlinable
+    public func listContractualInvestmentSummaries(_ input: ListContractualInvestmentSummariesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContractualInvestmentSummariesResponse {
+        try await self.client.execute(
+            operation: "ListContractualInvestmentSummaries", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the investment summaries within a specific private pricing contract. This operation is read-only and paginated.
+    ///
+    /// Parameters:
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract whose investment summaries you want to list.
+    ///   - maxResults: The maximum number of investment summaries to return in a single call. Minimum value of 1, maximum value of 100.
+    ///   - nextToken: The pagination token that indicates the next set of results to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listContractualInvestmentSummaries(
+        contractArn: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListContractualInvestmentSummariesResponse {
+        let input = ListContractualInvestmentSummariesRequest(
+            contractArn: contractArn, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listContractualInvestmentSummaries(input, logger: logger)
+    }
+
+    /// Lists the investments within a specific investment summary. This operation is read-only and paginated.
+    @Sendable
+    @inlinable
+    public func listContractualInvestments(_ input: ListContractualInvestmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContractualInvestmentsResponse {
+        try await self.client.execute(
+            operation: "ListContractualInvestments", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the investments within a specific investment summary. This operation is read-only and paginated.
+    ///
+    /// Parameters:
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract that contains the investment summary.
+    ///   - investmentSummaryId: The identifier of the investment summary whose investments you want to list.
+    ///   - maxResults: The maximum number of investments to return in a single call. Minimum value of 1, maximum value of 100.
+    ///   - nextToken: The pagination token that indicates the next set of results to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listContractualInvestments(
+        contractArn: String,
+        investmentSummaryId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListContractualInvestmentsResponse {
+        let input = ListContractualInvestmentsRequest(
+            contractArn: contractArn, 
+            investmentSummaryId: investmentSummaryId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listContractualInvestments(input, logger: logger)
+    }
+
     /// Returns Support-eligible spend broken down at linked account level.
     @Sendable
     @inlinable
@@ -757,6 +1078,44 @@ public struct Billing: AWSService {
         return try await self.redeemCredits(input, logger: logger)
     }
 
+    /// Splits the available balance of a credit into 2 to 99 new credits in the same account, and cancels the original credit. The new credits keep the original credit's end date and applicable products. The available balance is the remaining balance minus any amount reserved for a bill that isn't finalized. The portions must add up to exactly the available balance. Each portion must be at least 100.00 in the currency of the credit. For example, if the credit is in USD, each portion must be at least USD $100.00. A reserved amount stays on the original credit and still applies to that bill. A credit and every credit split from it count toward a limit of 100 credits. After a split, you can't split or transfer the original credit. You can split or transfer its new credits, and you can split a credit after you transfer it. You must own the credit or be the payer of the account that owns it. You can't undo a split. This operation is idempotent and supports a dry run.
+    @Sendable
+    @inlinable
+    public func splitCredit(_ input: SplitCreditRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SplitCreditResponse {
+        try await self.client.execute(
+            operation: "SplitCredit", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Splits the available balance of a credit into 2 to 99 new credits in the same account, and cancels the original credit. The new credits keep the original credit's end date and applicable products. The available balance is the remaining balance minus any amount reserved for a bill that isn't finalized. The portions must add up to exactly the available balance. Each portion must be at least 100.00 in the currency of the credit. For example, if the credit is in USD, each portion must be at least USD $100.00. A reserved amount stays on the original credit and still applies to that bill. A credit and every credit split from it count toward a limit of 100 credits. After a split, you can't split or transfer the original credit. You can split or transfer its new credits, and you can split a credit after you transfer it. You must own the credit or be the payer of the account that owns it. You can't undo a split. This operation is idempotent and supports a dry run.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a successful request with the same client token and parameters, the retry completes without performing any further actions. If you reuse a client token with different parameters, the request fails with a ValidationException.
+    ///   - creditId: The ID of the credit to split.
+    ///   - dryRun: Specifies whether to validate the request and return the result without changing any credit.
+    ///   - portions: The new credits to create, one for each portion, in the order listed.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func splitCredit(
+        clientToken: String? = SplitCreditRequest.idempotencyToken(),
+        creditId: String,
+        dryRun: Bool? = nil,
+        portions: [SplitPortion],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SplitCreditResponse {
+        let input = SplitCreditRequest(
+            clientToken: clientToken, 
+            creditId: creditId, 
+            dryRun: dryRun, 
+            portions: portions
+        )
+        return try await self.splitCredit(input, logger: logger)
+    }
+
     ///  An API operation for adding one or more tags (key-value pairs) to a resource.
     @Sendable
     @inlinable
@@ -787,6 +1146,44 @@ public struct Billing: AWSService {
             resourceTags: resourceTags
         )
         return try await self.tagResource(input, logger: logger)
+    }
+
+    /// Moves a credit to another account in the same consolidated billing family. The credit keeps its ID, balance, end date, and applicable products. Only the account that owns the credit changes. The transfer removes the credit's sharing settings. The new owner or the payer can set them again. Any amount reserved for a bill that isn't finalized moves with the credit and still applies to that bill. You must be the payer of both accounts. You can't transfer a credit that has ended, has no available balance, or is the original credit of a split. A transfer creates no credit, so it doesn't count toward the split limit, and the payer can transfer the credit back. This operation is idempotent and supports a dry run.
+    @Sendable
+    @inlinable
+    public func transferCredit(_ input: TransferCreditRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TransferCreditResponse {
+        try await self.client.execute(
+            operation: "TransferCredit", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Moves a credit to another account in the same consolidated billing family. The credit keeps its ID, balance, end date, and applicable products. Only the account that owns the credit changes. The transfer removes the credit's sharing settings. The new owner or the payer can set them again. Any amount reserved for a bill that isn't finalized moves with the credit and still applies to that bill. You must be the payer of both accounts. You can't transfer a credit that has ended, has no available balance, or is the original credit of a split. A transfer creates no credit, so it doesn't count toward the split limit, and the payer can transfer the credit back. This operation is idempotent and supports a dry run.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a successful request with the same client token and parameters, the retry completes without performing any further actions. If you reuse a client token with different parameters, the request fails with a ValidationException.
+    ///   - creditId: The ID of the credit to transfer.
+    ///   - destinationAccountId: The Amazon Web Services account ID that becomes the owner of the credit. The account must be in your consolidated billing family and must not be the current owner.
+    ///   - dryRun: Specifies whether to validate the request and return the result without changing the credit.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func transferCredit(
+        clientToken: String? = TransferCreditRequest.idempotencyToken(),
+        creditId: String,
+        destinationAccountId: String,
+        dryRun: Bool? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> TransferCreditResponse {
+        let input = TransferCreditRequest(
+            clientToken: clientToken, 
+            creditId: creditId, 
+            destinationAccountId: destinationAccountId, 
+            dryRun: dryRun
+        )
+        return try await self.transferCredit(input, logger: logger)
     }
 
     ///  Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value.
@@ -821,7 +1218,7 @@ public struct Billing: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
-    /// Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged. Sharing keys (RI_SHARING, CREDIT_SHARING, CREDIT_LEVEL_SHARING, and sharing keys under CREDIT_PREFERENCE_OPTIONS) may only be set by the management account of a consolidated billing family. The credit/{creditId}/status key may be set by member accounts for credits they own, or by the management account for any credit in the family.
+    /// Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged. To set sharing keys (RI_SHARING, CREDIT_SHARING, CREDIT_LEVEL_SHARING, BENEFIT_LEVEL_SHARING, and sharing keys under CREDIT_PREFERENCE_OPTIONS), you must use the management account of a consolidated billing family. To set the credit/{creditId}/status key, you must own the credit or use the management account of its family.
     @Sendable
     @inlinable
     public func updateBillingPreferences(_ input: UpdateBillingPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateBillingPreferencesResponse {
@@ -834,11 +1231,11 @@ public struct Billing: AWSService {
             logger: logger
         )
     }
-    /// Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged. Sharing keys (RI_SHARING, CREDIT_SHARING, CREDIT_LEVEL_SHARING, and sharing keys under CREDIT_PREFERENCE_OPTIONS) may only be set by the management account of a consolidated billing family. The credit/{creditId}/status key may be set by member accounts for credits they own, or by the management account for any credit in the family.
+    /// Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged. To set sharing keys (RI_SHARING, CREDIT_SHARING, CREDIT_LEVEL_SHARING, BENEFIT_LEVEL_SHARING, and sharing keys under CREDIT_PREFERENCE_OPTIONS), you must use the management account of a consolidated billing family. To set the credit/{creditId}/status key, you must own the credit or use the management account of its family.
     ///
     /// Parameters:
-    ///   - billingPreferencesPerKey: Key/value pairs to apply. All keys in a single request must be valid for the specified feature and must not be duplicated. For CREDIT_PREFERENCE_OPTIONS, all keys must reference the same creditId.
-    ///   - feature: The feature to update. Valid values: BILLING_ALERTS, RI_SHARING, CREDIT_SHARING, CREDIT_LEVEL_SHARING, CREDIT_PREFERENCE_OPTIONS. The history features (RI_SHARING_HISTORY and CREDIT_SHARING_HISTORY) are read-only and cannot be updated.
+    ///   - billingPreferencesPerKey: Key/value pairs to apply. All keys in a single request must be valid for the specified feature and must not be duplicated. For CREDIT_PREFERENCE_OPTIONS, all keys must reference the same creditId. For BENEFIT_LEVEL_SHARING, all keys must reference the same Reserved Instance or Savings Plan. To share it with the accounts in one Cost Category rule, send these three keys with the value ENABLED:    benefit/{ri|sp}/{benefitId}/sharing/costCategoryArn/{costCategoryArn}     benefit/{ri|sp}/{benefitId}/sharing/ruleName/{ruleName}     benefit/{ri|sp}/{benefitId}/sharing/mode/{prioritized|restricted}    With prioritized, any benefit that the rule's accounts don't use goes to the rest of your consolidated billing family, following your family sharing settings. With restricted, only the owner and the rule's accounts receive it. The Cost Category must belong to your account. To stop sharing, send the same three keys with the value DISABLED. For RI_SHARING and CREDIT_SHARING, you can share benefits by account group. Each rule in a Cost Category is one group. Send exactly one of these group keys with the value ENABLED:    open-sharing - Share across the whole consolidated billing family, with no groups.    costcategory-prioritized/{costCategoryArn} - Share within each group first, then with the rest of the family.    costcategory-restricted/{costCategoryArn} - An account in a group shares only with accounts in the same group.   For RI_SHARING, the costcategory- keys use a Cost Category that supports the billing:rispgroupsharing resource type. To use a Cost Category that supports the billing:benefitgroupsharing resource type, use the benefitgroup-prioritized/ or benefitgroup-restricted/ prefix instead. For CREDIT_SHARING, the Cost Category must support the billing:benefitgroupsharing resource type. The Cost Category must belong to your account. GetBillingPreferences returns the group key that is in effect.
+    ///   - feature: The feature to update. Valid values: BILLING_ALERTS, RI_SHARING, CREDIT_SHARING, CREDIT_LEVEL_SHARING, CREDIT_PREFERENCE_OPTIONS, BENEFIT_LEVEL_SHARING. The history features (RI_SHARING_HISTORY and CREDIT_SHARING_HISTORY) are read-only and cannot be updated.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateBillingPreferences(
@@ -895,7 +1292,7 @@ public struct Billing: AWSService {
 extension Billing {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Billing, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -928,9 +1325,9 @@ extension Billing {
     /// - Parameters:
     ///   - accountId: The Amazon Web Services account ID whose allocation history to retrieve. Must be a 12-digit numeric string.
     ///   - creditId: Filters the result to a single credit. When omitted, returns allocation entries for all credits.
-    ///   - endDate: Inclusive end date as Unix epoch seconds.
+    ///   - endDate: The exclusive end date of the range, in Unix epoch seconds. To get one billing month, set startDate to the first day of that month. Then set endDate to the first day of the next month. Use 00:00 UTC for both.
     ///   - maxResults: The maximum number of records to return per page. Range: 1 to 1000. Default: 100.
-    ///   - startDate: Inclusive start date as Unix epoch seconds. Must be on or before endDate. The range from startDate to endDate cannot exceed 24 billing months.
+    ///   - startDate: The inclusive start date of the range, in Unix epoch seconds. This value must be earlier than endDate. You get credit allocations for bills whose billing period starts on or after startDate and before endDate. If startDate is in the middle of a billing period, that period isn't included. The range can't exceed 24 calendar months.
     ///   - logger: Logger used for logging
     @inlinable
     public func getCreditAllocationHistoryPaginator(
@@ -1129,6 +1526,157 @@ extension Billing {
         return self.listBusinessSupportSubscriptionHistoryPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listContracts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContractsPaginator(
+        _ input: ListContractsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListContractsRequest, ListContractsResponse> {
+        return .init(
+            input: input,
+            command: self.listContracts,
+            inputKey: \ListContractsRequest.nextToken,
+            outputKey: \ListContractsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listContracts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of contracts to return in a single call. Minimum value of 1, maximum value of 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContractsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListContractsRequest, ListContractsResponse> {
+        let input = ListContractsRequest(
+            maxResults: maxResults
+        )
+        return self.listContractsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listContractualInvestmentAttestations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContractualInvestmentAttestationsPaginator(
+        _ input: ListContractualInvestmentAttestationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListContractualInvestmentAttestationsRequest, ListContractualInvestmentAttestationsResponse> {
+        return .init(
+            input: input,
+            command: self.listContractualInvestmentAttestations,
+            inputKey: \ListContractualInvestmentAttestationsRequest.nextToken,
+            outputKey: \ListContractualInvestmentAttestationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listContractualInvestmentAttestations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract whose attestations you want to list.
+    ///   - investmentSummaryId: The identifier of a specific investment summary to filter the attestations by. If omitted, attestations for all investment summaries in the contract are returned.
+    ///   - maxResults: The maximum number of attestations to return in a single call. Minimum value of 1, maximum value of 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContractualInvestmentAttestationsPaginator(
+        contractArn: String,
+        investmentSummaryId: String? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListContractualInvestmentAttestationsRequest, ListContractualInvestmentAttestationsResponse> {
+        let input = ListContractualInvestmentAttestationsRequest(
+            contractArn: contractArn, 
+            investmentSummaryId: investmentSummaryId, 
+            maxResults: maxResults
+        )
+        return self.listContractualInvestmentAttestationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listContractualInvestmentSummaries(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContractualInvestmentSummariesPaginator(
+        _ input: ListContractualInvestmentSummariesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListContractualInvestmentSummariesRequest, ListContractualInvestmentSummariesResponse> {
+        return .init(
+            input: input,
+            command: self.listContractualInvestmentSummaries,
+            inputKey: \ListContractualInvestmentSummariesRequest.nextToken,
+            outputKey: \ListContractualInvestmentSummariesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listContractualInvestmentSummaries(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract whose investment summaries you want to list.
+    ///   - maxResults: The maximum number of investment summaries to return in a single call. Minimum value of 1, maximum value of 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContractualInvestmentSummariesPaginator(
+        contractArn: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListContractualInvestmentSummariesRequest, ListContractualInvestmentSummariesResponse> {
+        let input = ListContractualInvestmentSummariesRequest(
+            contractArn: contractArn, 
+            maxResults: maxResults
+        )
+        return self.listContractualInvestmentSummariesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listContractualInvestments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContractualInvestmentsPaginator(
+        _ input: ListContractualInvestmentsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListContractualInvestmentsRequest, ListContractualInvestmentsResponse> {
+        return .init(
+            input: input,
+            command: self.listContractualInvestments,
+            inputKey: \ListContractualInvestmentsRequest.nextToken,
+            outputKey: \ListContractualInvestmentsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listContractualInvestments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - contractArn: The Amazon Resource Name (ARN) of the contract that contains the investment summary.
+    ///   - investmentSummaryId: The identifier of the investment summary whose investments you want to list.
+    ///   - maxResults: The maximum number of investments to return in a single call. Minimum value of 1, maximum value of 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContractualInvestmentsPaginator(
+        contractArn: String,
+        investmentSummaryId: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListContractualInvestmentsRequest, ListContractualInvestmentsResponse> {
+        let input = ListContractualInvestmentsRequest(
+            contractArn: contractArn, 
+            investmentSummaryId: investmentSummaryId, 
+            maxResults: maxResults
+        )
+        return self.listContractualInvestmentsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listEnterpriseSupportLinkedAccountCharges(_:logger:)``.
     ///
     /// - Parameters:
@@ -1271,6 +1819,51 @@ extension Billing.ListBusinessSupportSubscriptionHistoryRequest: AWSPaginateToke
             maxResults: self.maxResults,
             nextToken: token,
             startDate: self.startDate
+        )
+    }
+}
+
+extension Billing.ListContractsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Billing.ListContractsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Billing.ListContractualInvestmentAttestationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Billing.ListContractualInvestmentAttestationsRequest {
+        return .init(
+            contractArn: self.contractArn,
+            investmentSummaryId: self.investmentSummaryId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Billing.ListContractualInvestmentSummariesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Billing.ListContractualInvestmentSummariesRequest {
+        return .init(
+            contractArn: self.contractArn,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Billing.ListContractualInvestmentsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Billing.ListContractualInvestmentsRequest {
+        return .init(
+            contractArn: self.contractArn,
+            investmentSummaryId: self.investmentSummaryId,
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }

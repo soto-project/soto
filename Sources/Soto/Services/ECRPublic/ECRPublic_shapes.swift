@@ -25,7 +25,18 @@ import Foundation
 extension ECRPublic {
     // MARK: Enums
 
+    public enum FindingSeverity: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case critical = "CRITICAL"
+        case high = "HIGH"
+        case informational = "INFORMATIONAL"
+        case low = "LOW"
+        case medium = "MEDIUM"
+        case undefined = "UNDEFINED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ImageFailureCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case imageNotEligibleForDeletion = "ImageNotEligibleForDeletion"
         case imageNotFound = "ImageNotFound"
         case imageReferencedByManifestList = "ImageReferencedByManifestList"
         case imageTagDoesNotMatchDigest = "ImageTagDoesNotMatchDigest"
@@ -33,6 +44,12 @@ extension ECRPublic {
         case invalidImageTag = "InvalidImageTag"
         case kmsError = "KmsError"
         case missingDigestAndTag = "MissingDigestAndTag"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ImageStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case deprecated = "DEPRECATED"
         public var description: String { return self.rawValue }
     }
 
@@ -48,6 +65,18 @@ extension ECRPublic {
         public var description: String { return self.rawValue }
     }
 
+    public enum PublisherReportGranularity: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case monthly = "MONTHLY"
+        case weekly = "WEEKLY"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PublisherReportType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case summary = "SUMMARY"
+        case trends = "TRENDS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RegistryAliasStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "ACTIVE"
         case pending = "PENDING"
@@ -55,7 +84,155 @@ extension ECRPublic {
         public var description: String { return self.rawValue }
     }
 
+    public enum RegistryPremiumStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RepositoryArtifactType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case helm = "HELM"
+        case image = "IMAGE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RepositoryBadge: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cis = "CIS"
+        case fips = "FIPS"
+        case sbom = "SBOM"
+        case signed = "SIGNED"
+        case stig = "STIG"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RepositoryCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aiMl = "AI_ML"
+        case applicationRuntimes = "APPLICATION_RUNTIMES"
+        case baseImages = "BASE_IMAGES"
+        case ciCdTools = "CI_CD_TOOLS"
+        case databases = "DATABASES"
+        case kubernetesExtensions = "KUBERNETES_EXTENSIONS"
+        case monitoring = "MONITORING"
+        case networking = "NETWORKING"
+        case security = "SECURITY"
+        case streaming = "STREAMING"
+        case webServers = "WEB_SERVERS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RepositoryState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "AVAILABLE"
+        case draft = "DRAFT"
+        case hidden = "HIDDEN"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RepositoryType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case free = "FREE"
+        case premium = "PREMIUM"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ScanStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case complete = "COMPLETE"
+        case failed = "FAILED"
+        case findingsUnavailable = "FINDINGS_UNAVAILABLE"
+        case pending = "PENDING"
+        case scanEligibilityExpired = "SCAN_ELIGIBILITY_EXPIRED"
+        case unsupportedImage = "UNSUPPORTED_IMAGE"
+        public var description: String { return self.rawValue }
+    }
+
     // MARK: Shapes
+
+    public struct AssociateRepositoriesRequest: AWSEncodableShape {
+        /// The name of the repository to associate with the source repository.
+        public let associatedRepositoryName: String
+        /// The type of the repository to associate with the source repository. This must be different from the type of the source repository. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let associatedRepositoryType: RepositoryType
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the repositories to associate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the source repository.
+        public let repositoryName: String
+        /// The type of the source repository. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType
+
+        @inlinable
+        public init(associatedRepositoryName: String, associatedRepositoryType: RepositoryType, registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType) {
+            self.associatedRepositoryName = associatedRepositoryName
+            self.associatedRepositoryType = associatedRepositoryType
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.associatedRepositoryName, name: "associatedRepositoryName", parent: name, max: 205)
+            try self.validate(self.associatedRepositoryName, name: "associatedRepositoryName", parent: name, min: 2)
+            try self.validate(self.associatedRepositoryName, name: "associatedRepositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedRepositoryName = "associatedRepositoryName"
+            case associatedRepositoryType = "associatedRepositoryType"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+        }
+    }
+
+    public struct AssociateRepositoriesResponse: AWSDecodableShape {
+        /// The name of the repository that's associated with the source repository.
+        public let associatedRepositoryName: String?
+        /// The type of the repository that's associated with the source repository.
+        public let associatedRepositoryType: RepositoryType?
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The name of the source repository.
+        public let repositoryName: String?
+        /// The type of the source repository.
+        public let repositoryType: RepositoryType?
+
+        @inlinable
+        public init(associatedRepositoryName: String? = nil, associatedRepositoryType: RepositoryType? = nil, registryId: String? = nil, repositoryName: String? = nil, repositoryType: RepositoryType? = nil) {
+            self.associatedRepositoryName = associatedRepositoryName
+            self.associatedRepositoryType = associatedRepositoryType
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedRepositoryName = "associatedRepositoryName"
+            case associatedRepositoryType = "associatedRepositoryType"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+        }
+    }
+
+    public struct AssociatedRepository: AWSDecodableShape {
+        /// The name of the associated repository.
+        public let repositoryName: String?
+        /// The type of the associated repository.
+        public let repositoryType: RepositoryType?
+
+        @inlinable
+        public init(repositoryName: String? = nil, repositoryType: RepositoryType? = nil) {
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+        }
+    }
 
     public struct AuthorizationData: AWSDecodableShape {
         /// A base64-encoded string that contains authorization data for a public Amazon ECR registry. When the string is decoded, it's presented in the format user:password for public registry authentication using docker login.
@@ -82,12 +259,15 @@ extension ECRPublic {
         public let registryId: String?
         /// The name of the repository that's associated with the image layers to check.
         public let repositoryName: String
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType?
 
         @inlinable
-        public init(layerDigests: [String], registryId: String? = nil, repositoryName: String) {
+        public init(layerDigests: [String], registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType? = nil) {
             self.layerDigests = layerDigests
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
         }
 
         public func validate(name: String) throws {
@@ -100,13 +280,14 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, min: 2)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case layerDigests = "layerDigests"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
         }
     }
 
@@ -135,12 +316,15 @@ extension ECRPublic {
         public let registryId: String?
         /// The repository in a public registry that contains the image to delete.
         public let repositoryName: String
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType?
 
         @inlinable
-        public init(imageIds: [ImageIdentifier], registryId: String? = nil, repositoryName: String) {
+        public init(imageIds: [ImageIdentifier], registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType? = nil) {
             self.imageIds = imageIds
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
         }
 
         public func validate(name: String) throws {
@@ -153,13 +337,14 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, min: 2)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case imageIds = "imageIds"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
         }
     }
 
@@ -188,14 +373,17 @@ extension ECRPublic {
         public let registryId: String?
         /// The name of the repository in a public registry to associate with the image layer.
         public let repositoryName: String
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType?
         /// The upload ID from a previous InitiateLayerUpload operation to associate with the image layer.
         public let uploadId: String
 
         @inlinable
-        public init(layerDigests: [String], registryId: String? = nil, repositoryName: String, uploadId: String) {
+        public init(layerDigests: [String], registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType? = nil, uploadId: String) {
             self.layerDigests = layerDigests
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
             self.uploadId = uploadId
         }
 
@@ -209,7 +397,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, min: 2)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
             try self.validate(self.uploadId, name: "uploadId", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
         }
 
@@ -217,6 +405,7 @@ extension ECRPublic {
             case layerDigests = "layerDigests"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
             case uploadId = "uploadId"
         }
     }
@@ -228,14 +417,17 @@ extension ECRPublic {
         public let registryId: String?
         /// The repository name that's associated with the request.
         public let repositoryName: String?
+        /// The type of the repository.
+        public let repositoryType: RepositoryType?
         /// The upload ID that's associated with the layer.
         public let uploadId: String?
 
         @inlinable
-        public init(layerDigest: String? = nil, registryId: String? = nil, repositoryName: String? = nil, uploadId: String? = nil) {
+        public init(layerDigest: String? = nil, registryId: String? = nil, repositoryName: String? = nil, repositoryType: RepositoryType? = nil, uploadId: String? = nil) {
             self.layerDigest = layerDigest
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
             self.uploadId = uploadId
         }
 
@@ -243,7 +435,112 @@ extension ECRPublic {
             case layerDigest = "layerDigest"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
             case uploadId = "uploadId"
+        }
+    }
+
+    public struct ContainerImageDetails: AWSDecodableShape {
+        /// The architecture of the image.
+        public let architecture: String?
+        /// The image author.
+        public let author: String?
+        /// The digest of the image.
+        public let imageHash: String?
+        /// The image tags that are associated with the image.
+        public let imageTags: [String]?
+        /// The platform of the image.
+        public let platform: String?
+        /// The date and time the image was pushed.
+        public let pushedAt: Date?
+        /// The registry that the image is in.
+        public let registry: String?
+        /// The name of the repository that the image is in.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(architecture: String? = nil, author: String? = nil, imageHash: String? = nil, imageTags: [String]? = nil, platform: String? = nil, pushedAt: Date? = nil, registry: String? = nil, repositoryName: String? = nil) {
+            self.architecture = architecture
+            self.author = author
+            self.imageHash = imageHash
+            self.imageTags = imageTags
+            self.platform = platform
+            self.pushedAt = pushedAt
+            self.registry = registry
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case architecture = "architecture"
+            case author = "author"
+            case imageHash = "imageHash"
+            case imageTags = "imageTags"
+            case platform = "platform"
+            case pushedAt = "pushedAt"
+            case registry = "registry"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct CreatePremiumRepositoryRequest: AWSEncodableShape {
+        /// The details about the premium repository that are publicly visible in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon ECR Public Gallery when it's AVAILABLE and at least one of its Amazon Web Services Marketplace products is public.
+        public let catalogData: RepositoryCatalogDataInput?
+        /// The list of Amazon Web Services Marketplace product IDs for the premium repository. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.
+        public let marketplaceProducts: [String]
+        /// The name to use for the premium repository. You can specify the name on its own (for example nginx-web-app) or prepend a namespace to group the repository into a category (for example project-a/nginx-web-app). You can give a premium repository the same name as a free repository in the same registry.
+        public let repositoryName: String
+        /// The metadata that you apply to the premium repository to help categorize and organize your repositories. Each tag consists of a key and an optional value. You define both of them. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(catalogData: RepositoryCatalogDataInput? = nil, marketplaceProducts: [String], repositoryName: String, tags: [Tag]? = nil) {
+            self.catalogData = catalogData
+            self.marketplaceProducts = marketplaceProducts
+            self.repositoryName = repositoryName
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.catalogData?.validate(name: "\(name).catalogData")
+            try self.marketplaceProducts.forEach {
+                try validate($0, name: "marketplaceProducts[]", parent: name, max: 255)
+                try validate($0, name: "marketplaceProducts[]", parent: name, min: 1)
+                try validate($0, name: "marketplaceProducts[]", parent: name, pattern: "^[A-Za-z0-9_-]+$")
+            }
+            try self.validate(self.marketplaceProducts, name: "marketplaceProducts", parent: name, max: 5)
+            try self.validate(self.marketplaceProducts, name: "marketplaceProducts", parent: name, min: 1)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogData = "catalogData"
+            case marketplaceProducts = "marketplaceProducts"
+            case repositoryName = "repositoryName"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreatePremiumRepositoryResponse: AWSDecodableShape {
+        /// The catalog data for the premium repository that was created.
+        public let catalogData: RepositoryCatalogData?
+        /// The premium repository that was created.
+        public let premiumRepository: PremiumRepository?
+
+        @inlinable
+        public init(catalogData: RepositoryCatalogData? = nil, premiumRepository: PremiumRepository? = nil) {
+            self.catalogData = catalogData
+            self.premiumRepository = premiumRepository
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogData = "catalogData"
+            case premiumRepository = "premiumRepository"
         }
     }
 
@@ -266,7 +563,7 @@ extension ECRPublic {
             try self.catalogData?.validate(name: "\(name).catalogData")
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -281,6 +578,7 @@ extension ECRPublic {
     }
 
     public struct CreateRepositoryResponse: AWSDecodableShape {
+        /// The catalog data for the repository that was created.
         public let catalogData: RepositoryCatalogData?
         /// The repository that was created.
         public let repository: Repository?
@@ -294,6 +592,166 @@ extension ECRPublic {
         private enum CodingKeys: String, CodingKey {
             case catalogData = "catalogData"
             case repository = "repository"
+        }
+    }
+
+    public struct CvssScore: AWSDecodableShape {
+        /// The base CVSS score that's used for the finding.
+        public let baseScore: Double?
+        /// The vector string of the CVSS score.
+        public let scoringVector: String?
+        /// The source of the CVSS score.
+        public let source: String?
+        /// The version of CVSS that's used for the score.
+        public let version: String?
+
+        @inlinable
+        public init(baseScore: Double? = nil, scoringVector: String? = nil, source: String? = nil, version: String? = nil) {
+            self.baseScore = baseScore
+            self.scoringVector = scoringVector
+            self.source = source
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case baseScore = "baseScore"
+            case scoringVector = "scoringVector"
+            case source = "source"
+            case version = "version"
+        }
+    }
+
+    public struct CvssScoreAdjustment: AWSDecodableShape {
+        /// The metric that was used to adjust the CVSS score.
+        public let metric: String?
+        /// The reason that the CVSS score was adjusted.
+        public let reason: String?
+
+        @inlinable
+        public init(metric: String? = nil, reason: String? = nil) {
+            self.metric = metric
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metric = "metric"
+            case reason = "reason"
+        }
+    }
+
+    public struct CvssScoreDetails: AWSDecodableShape {
+        /// An object that contains details about the adjustments to the CVSS score.
+        public let adjustments: [CvssScoreAdjustment]?
+        /// The CVSS score.
+        public let score: Double?
+        /// The source of the CVSS data.
+        public let scoreSource: String?
+        /// The vector for the CVSS score.
+        public let scoringVector: String?
+        /// The CVSS version that's used in scoring.
+        public let version: String?
+
+        @inlinable
+        public init(adjustments: [CvssScoreAdjustment]? = nil, score: Double? = nil, scoreSource: String? = nil, scoringVector: String? = nil, version: String? = nil) {
+            self.adjustments = adjustments
+            self.score = score
+            self.scoreSource = scoreSource
+            self.scoringVector = scoringVector
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case adjustments = "adjustments"
+            case score = "score"
+            case scoreSource = "scoreSource"
+            case scoringVector = "scoringVector"
+            case version = "version"
+        }
+    }
+
+    public struct DeletePremiumRepositoryPolicyRequest: AWSEncodableShape {
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the premium repository policy to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the premium repository that's associated with the repository policy to delete.
+        public let repositoryName: String
+
+        @inlinable
+        public init(registryId: String? = nil, repositoryName: String) {
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct DeletePremiumRepositoryPolicyResponse: AWSDecodableShape {
+        /// The JSON repository policy that was deleted from the premium repository.
+        public let policyText: String?
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The premium repository name that's associated with the request.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(policyText: String? = nil, registryId: String? = nil, repositoryName: String? = nil) {
+            self.policyText = policyText
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyText = "policyText"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct DeletePremiumRepositoryRequest: AWSEncodableShape {
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the premium repository to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the premium repository to delete.
+        public let repositoryName: String
+
+        @inlinable
+        public init(registryId: String? = nil, repositoryName: String) {
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct DeletePremiumRepositoryResponse: AWSDecodableShape {
+        /// The premium repository that was deleted. Only the registryId, repositoryName, repositoryArn, repositoryUri, and createdAt fields are returned.
+        public let premiumRepository: PremiumRepository?
+
+        @inlinable
+        public init(premiumRepository: PremiumRepository? = nil) {
+            self.premiumRepository = premiumRepository
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case premiumRepository = "premiumRepository"
         }
     }
 
@@ -313,7 +771,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -363,7 +821,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -387,6 +845,260 @@ extension ECRPublic {
         }
     }
 
+    public struct DescribeEntitledImageTagsRequest: AWSEncodableShape {
+        /// The maximum number of results that DescribeEntitledImageTags returns in paginated output. When you use this parameter, DescribeEntitledImageTags returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeEntitledImageTags request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, DescribeEntitledImageTags returns up to 100 results and a nextToken value, if applicable.
+        public let maxResults: Int?
+        /// The nextToken value that's returned from a previous paginated DescribeEntitledImageTags request where you used maxResults and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+        public let nextToken: String?
+        /// The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.
+        public let registryAlias: String
+        /// The name of the premium repository that contains the image tags to describe.
+        public let repositoryName: String
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, registryAlias: String, repositoryName: String) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.registryAlias = registryAlias
+            self.repositoryName = repositoryName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.registryAlias, name: "registryAlias", parent: name, max: 50)
+            try self.validate(self.registryAlias, name: "registryAlias", parent: name, min: 2)
+            try self.validate(self.registryAlias, name: "registryAlias", parent: name, pattern: "^[a-z][a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case registryAlias = "registryAlias"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct DescribeEntitledImageTagsResponse: AWSDecodableShape {
+        /// The image tag details for the images in the premium repository.
+        public let imageTagDetails: [EntitledImageTagDetail]
+        /// The nextToken value to include in a future DescribeEntitledImageTags request. When the results of a DescribeEntitledImageTags request exceed maxResults, you can use this value to retrieve the next page of results. If there are no more results to return, this value is null.
+        public let nextToken: String?
+        /// The registry alias that's associated with the request.
+        public let registryAlias: String?
+        /// The name of the premium repository that's associated with the request.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(imageTagDetails: [EntitledImageTagDetail], nextToken: String? = nil, registryAlias: String? = nil, repositoryName: String? = nil) {
+            self.imageTagDetails = imageTagDetails
+            self.nextToken = nextToken
+            self.registryAlias = registryAlias
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case imageTagDetails = "imageTagDetails"
+            case nextToken = "nextToken"
+            case registryAlias = "registryAlias"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct DescribeEntitledImagesRequest: AWSEncodableShape {
+        /// The list of image IDs for the requested premium repository. If you specify images with imageIds, you can't use maxResults or nextToken.
+        public let imageIds: [ImageIdentifier]?
+        /// The maximum number of results that DescribeEntitledImages returns in paginated output. When you use this parameter, DescribeEntitledImages returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeEntitledImages request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, DescribeEntitledImages returns up to 100 results and a nextToken value, if applicable.
+        public let maxResults: Int?
+        /// The nextToken value that's returned from a previous paginated DescribeEntitledImages request where you used maxResults and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+        public let nextToken: String?
+        /// The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.
+        public let registryAlias: String
+        /// The name of the premium repository that contains the images to describe.
+        public let repositoryName: String
+
+        @inlinable
+        public init(imageIds: [ImageIdentifier]? = nil, maxResults: Int? = nil, nextToken: String? = nil, registryAlias: String, repositoryName: String) {
+            self.imageIds = imageIds
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.registryAlias = registryAlias
+            self.repositoryName = repositoryName
+        }
+
+        public func validate(name: String) throws {
+            try self.imageIds?.forEach {
+                try $0.validate(name: "\(name).imageIds[]")
+            }
+            try self.validate(self.imageIds, name: "imageIds", parent: name, max: 100)
+            try self.validate(self.imageIds, name: "imageIds", parent: name, min: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.registryAlias, name: "registryAlias", parent: name, max: 50)
+            try self.validate(self.registryAlias, name: "registryAlias", parent: name, min: 2)
+            try self.validate(self.registryAlias, name: "registryAlias", parent: name, pattern: "^[a-z][a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case imageIds = "imageIds"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case registryAlias = "registryAlias"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct DescribeEntitledImagesResponse: AWSDecodableShape {
+        /// A list of EntitledImageDetail objects that contain data about the images.
+        public let imageDetails: [EntitledImageDetail]
+        /// The nextToken value to include in a future DescribeEntitledImages request. When the results of a DescribeEntitledImages request exceed maxResults, you can use this value to retrieve the next page of results. If there are no more results to return, this value is null.
+        public let nextToken: String?
+        /// The registry alias that's associated with the request.
+        public let registryAlias: String?
+        /// The name of the premium repository that's associated with the request.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(imageDetails: [EntitledImageDetail], nextToken: String? = nil, registryAlias: String? = nil, repositoryName: String? = nil) {
+            self.imageDetails = imageDetails
+            self.nextToken = nextToken
+            self.registryAlias = registryAlias
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case imageDetails = "imageDetails"
+            case nextToken = "nextToken"
+            case registryAlias = "registryAlias"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct DescribeEntitledRepositoriesRequest: AWSEncodableShape {
+        /// The maximum number of results that DescribeEntitledRepositories returns in paginated output. You can specify a value between 1 and 1000. If you don't use this parameter, DescribeEntitledRepositories returns up to 100 results. A page can contain fewer than maxResults results, or none, and still return a nextToken. Keep sending requests until nextToken is null.
+        public let maxResults: Int?
+        /// The nextToken value that's returned from a previous paginated DescribeEntitledRepositories request. Pagination continues from the end of the previous results. A nextToken is valid only for the account that received it. If the request fails with InvalidParameterException because the token no longer matches, start again without a nextToken.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct DescribeEntitledRepositoriesResponse: AWSDecodableShape {
+        /// The nextToken value to include in a future DescribeEntitledRepositories request. When the results of a DescribeEntitledRepositories request exceed maxResults, you can use this value to retrieve the next page of results. If there are no more results to return, this value is null.
+        public let nextToken: String?
+        /// A list of premium repositories that you're entitled to. Each entry is a repository and product pair. A repository that you can access through more than one product appears once for each product, and the same pair can appear on more than one page. Group entries by repositoryArn.
+        public let repositories: [EntitledRepository]
+
+        @inlinable
+        public init(nextToken: String? = nil, repositories: [EntitledRepository]) {
+            self.nextToken = nextToken
+            self.repositories = repositories
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case repositories = "repositories"
+        }
+    }
+
+    public struct DescribeImageScanFindingsRequest: AWSEncodableShape {
+        /// The image ID of the image to describe scan findings for.
+        public let imageId: ImageIdentifier
+        /// The maximum number of results that DescribeImageScanFindings returns in paginated output. When you use this parameter, DescribeImageScanFindings returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeImageScanFindings request with the returned nextToken value. You can specify a value between 1 and 100. If you don't use this parameter, DescribeImageScanFindings returns up to 100 results and a nextToken value, if applicable.
+        public let maxResults: Int?
+        /// The nextToken value that's returned from a previous paginated DescribeImageScanFindings request where you used maxResults and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+        public let nextToken: String?
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The repository that contains the image to describe scan findings for.
+        public let repositoryName: String
+        /// The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify PREMIUM. If you don't specify a type, Amazon ECR uses FREE, and the request fails with ValidationException.
+        public let repositoryType: RepositoryType?
+
+        @inlinable
+        public init(imageId: ImageIdentifier, maxResults: Int? = nil, nextToken: String? = nil, registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType? = nil) {
+            self.imageId = imageId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+        }
+
+        public func validate(name: String) throws {
+            try self.imageId.validate(name: "\(name).imageId")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case imageId = "imageId"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+        }
+    }
+
+    public struct DescribeImageScanFindingsResponse: AWSDecodableShape {
+        /// The image ID that's associated with the request.
+        public let imageId: ImageIdentifier?
+        /// The information about the last completed image scan.
+        public let imageScanFindings: ImageScanFindings?
+        /// The current state of the scan.
+        public let imageScanStatus: ImageScanStatus
+        /// The nextToken value to include in a future DescribeImageScanFindings request. When the results of a DescribeImageScanFindings request exceed maxResults, you can use this value to retrieve the next page of results. If there are no more results to return, this value is null.
+        public let nextToken: String?
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The repository name that's associated with the request.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(imageId: ImageIdentifier? = nil, imageScanFindings: ImageScanFindings? = nil, imageScanStatus: ImageScanStatus, nextToken: String? = nil, registryId: String? = nil, repositoryName: String? = nil) {
+            self.imageId = imageId
+            self.imageScanFindings = imageScanFindings
+            self.imageScanStatus = imageScanStatus
+            self.nextToken = nextToken
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case imageId = "imageId"
+            case imageScanFindings = "imageScanFindings"
+            case imageScanStatus = "imageScanStatus"
+            case nextToken = "nextToken"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
     public struct DescribeImageTagsRequest: AWSEncodableShape {
         /// The maximum number of repository results that's returned by DescribeImageTags in paginated output. When this parameter is used, DescribeImageTags only returns maxResults results in a single page along with a nextToken response element. You can see the remaining results of the initial request by sending another DescribeImageTags request with the returned nextToken value. This value can be between 1 and 1000. If this parameter isn't used, then DescribeImageTags returns up to 100 results and a nextToken value, if applicable. If you specify images with imageIds, you can't use this option.
         public let maxResults: Int?
@@ -396,13 +1108,16 @@ extension ECRPublic {
         public let registryId: String?
         /// The name of the repository that contains the image tag details to describe.
         public let repositoryName: String
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType?
 
         @inlinable
-        public init(maxResults: Int? = nil, nextToken: String? = nil, registryId: String? = nil, repositoryName: String) {
+        public init(maxResults: Int? = nil, nextToken: String? = nil, registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType? = nil) {
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
         }
 
         public func validate(name: String) throws {
@@ -411,7 +1126,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -419,6 +1134,7 @@ extension ECRPublic {
             case nextToken = "nextToken"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
         }
     }
 
@@ -451,14 +1167,17 @@ extension ECRPublic {
         public let registryId: String?
         /// The repository that contains the images to describe.
         public let repositoryName: String
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType?
 
         @inlinable
-        public init(imageIds: [ImageIdentifier]? = nil, maxResults: Int? = nil, nextToken: String? = nil, registryId: String? = nil, repositoryName: String) {
+        public init(imageIds: [ImageIdentifier]? = nil, maxResults: Int? = nil, nextToken: String? = nil, registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType? = nil) {
             self.imageIds = imageIds
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
         }
 
         public func validate(name: String) throws {
@@ -472,7 +1191,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -481,6 +1200,7 @@ extension ECRPublic {
             case nextToken = "nextToken"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
         }
     }
 
@@ -499,6 +1219,63 @@ extension ECRPublic {
         private enum CodingKeys: String, CodingKey {
             case imageDetails = "imageDetails"
             case nextToken = "nextToken"
+        }
+    }
+
+    public struct DescribePremiumRepositoriesRequest: AWSEncodableShape {
+        /// The maximum number of results that DescribePremiumRepositories returns in paginated output. When you use this parameter, DescribePremiumRepositories returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribePremiumRepositories request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, DescribePremiumRepositories returns up to 100 results and a nextToken value, if applicable.
+        public let maxResults: Int?
+        /// The nextToken value that's returned from a previous paginated DescribePremiumRepositories request where you used maxResults and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+        public let nextToken: String?
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the premium repositories to describe. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The names of the premium repositories to describe. If this parameter isn't specified, all premium repositories in the registry are described. If you specify repository names, you can't use maxResults or nextToken.
+        public let repositoryNames: [String]?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, registryId: String? = nil, repositoryNames: [String]? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.registryId = registryId
+            self.repositoryNames = repositoryNames
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.repositoryNames?.forEach {
+                try validate($0, name: "repositoryNames[]", parent: name, max: 205)
+                try validate($0, name: "repositoryNames[]", parent: name, min: 2)
+                try validate($0, name: "repositoryNames[]", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+            }
+            try self.validate(self.repositoryNames, name: "repositoryNames", parent: name, max: 100)
+            try self.validate(self.repositoryNames, name: "repositoryNames", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case registryId = "registryId"
+            case repositoryNames = "repositoryNames"
+        }
+    }
+
+    public struct DescribePremiumRepositoriesResponse: AWSDecodableShape {
+        /// The nextToken value to include in a future DescribePremiumRepositories request. When the results of a DescribePremiumRepositories request exceed maxResults, you can use this value to retrieve the next page of results. If there are no more results to return, this value is null.
+        public let nextToken: String?
+        /// A list of premium repository objects that describe the premium repositories.
+        public let repositories: [PremiumRepository]
+
+        @inlinable
+        public init(nextToken: String? = nil, repositories: [PremiumRepository]) {
+            self.nextToken = nextToken
+            self.repositories = repositories
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case repositories = "repositories"
         }
     }
 
@@ -568,7 +1345,7 @@ extension ECRPublic {
             try self.repositoryNames?.forEach {
                 try validate($0, name: "repositoryNames[]", parent: name, max: 205)
                 try validate($0, name: "repositoryNames[]", parent: name, min: 2)
-                try validate($0, name: "repositoryNames[]", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+                try validate($0, name: "repositoryNames[]", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
             }
             try self.validate(self.repositoryNames, name: "repositoryNames", parent: name, max: 100)
             try self.validate(self.repositoryNames, name: "repositoryNames", parent: name, min: 1)
@@ -600,6 +1377,182 @@ extension ECRPublic {
         }
     }
 
+    public struct DisassociateRepositoriesRequest: AWSEncodableShape {
+        /// The name of the repository to disassociate from the source repository.
+        public let associatedRepositoryName: String
+        /// The type of the repository to disassociate from the source repository. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let associatedRepositoryType: RepositoryType
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the repositories to disassociate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the source repository.
+        public let repositoryName: String
+        /// The type of the source repository. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType
+
+        @inlinable
+        public init(associatedRepositoryName: String, associatedRepositoryType: RepositoryType, registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType) {
+            self.associatedRepositoryName = associatedRepositoryName
+            self.associatedRepositoryType = associatedRepositoryType
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.associatedRepositoryName, name: "associatedRepositoryName", parent: name, max: 205)
+            try self.validate(self.associatedRepositoryName, name: "associatedRepositoryName", parent: name, min: 2)
+            try self.validate(self.associatedRepositoryName, name: "associatedRepositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedRepositoryName = "associatedRepositoryName"
+            case associatedRepositoryType = "associatedRepositoryType"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+        }
+    }
+
+    public struct DisassociateRepositoriesResponse: AWSDecodableShape {
+        /// The name of the repository that was disassociated from the source repository.
+        public let associatedRepositoryName: String?
+        /// The type of the repository that was disassociated from the source repository.
+        public let associatedRepositoryType: RepositoryType?
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The name of the source repository.
+        public let repositoryName: String?
+        /// The type of the source repository.
+        public let repositoryType: RepositoryType?
+
+        @inlinable
+        public init(associatedRepositoryName: String? = nil, associatedRepositoryType: RepositoryType? = nil, registryId: String? = nil, repositoryName: String? = nil, repositoryType: RepositoryType? = nil) {
+            self.associatedRepositoryName = associatedRepositoryName
+            self.associatedRepositoryType = associatedRepositoryType
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedRepositoryName = "associatedRepositoryName"
+            case associatedRepositoryType = "associatedRepositoryType"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+        }
+    }
+
+    public struct EntitledImageDetail: AWSDecodableShape {
+        /// The artifact media type of the image.
+        public let artifactMediaType: String?
+        /// The sha256 digest of the image manifest.
+        public let imageDigest: String?
+        /// The media type of the image manifest.
+        public let imageManifestMediaType: String?
+        /// The date and time that the image was pushed to the repository.
+        public let imagePushedAt: Date?
+        /// The size, in bytes, of the image in the repository. If the image is a manifest list, this is the max size of all manifests in the list.
+        public let imageSizeInBytes: Int64?
+        /// The status of the image. Valid values:    ACTIVE: The image isn't scheduled for deletion.    DEPRECATED: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.
+        public let imageStatus: ImageStatus?
+        /// The list of tags that's associated with this image.
+        public let imageTags: [String]?
+        /// The name of the premium repository where this image belongs.
+        public let repositoryName: String?
+        /// The date and time that the deprecated image is scheduled for deletion. This is the time of the SetImageStatus request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is DEPRECATED.
+        public let scheduledDeletionAt: Date?
+
+        @inlinable
+        public init(artifactMediaType: String? = nil, imageDigest: String? = nil, imageManifestMediaType: String? = nil, imagePushedAt: Date? = nil, imageSizeInBytes: Int64? = nil, imageStatus: ImageStatus? = nil, imageTags: [String]? = nil, repositoryName: String? = nil, scheduledDeletionAt: Date? = nil) {
+            self.artifactMediaType = artifactMediaType
+            self.imageDigest = imageDigest
+            self.imageManifestMediaType = imageManifestMediaType
+            self.imagePushedAt = imagePushedAt
+            self.imageSizeInBytes = imageSizeInBytes
+            self.imageStatus = imageStatus
+            self.imageTags = imageTags
+            self.repositoryName = repositoryName
+            self.scheduledDeletionAt = scheduledDeletionAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case artifactMediaType = "artifactMediaType"
+            case imageDigest = "imageDigest"
+            case imageManifestMediaType = "imageManifestMediaType"
+            case imagePushedAt = "imagePushedAt"
+            case imageSizeInBytes = "imageSizeInBytes"
+            case imageStatus = "imageStatus"
+            case imageTags = "imageTags"
+            case repositoryName = "repositoryName"
+            case scheduledDeletionAt = "scheduledDeletionAt"
+        }
+    }
+
+    public struct EntitledImageTagDetail: AWSDecodableShape {
+        /// The time stamp that indicates when the image tag was created.
+        public let createdAt: Date?
+        /// An object that describes the details of the image.
+        public let imageDetail: ReferencedImageDetail?
+        /// The tag that's associated with the image.
+        public let imageTag: String?
+
+        @inlinable
+        public init(createdAt: Date? = nil, imageDetail: ReferencedImageDetail? = nil, imageTag: String? = nil) {
+            self.createdAt = createdAt
+            self.imageDetail = imageDetail
+            self.imageTag = imageTag
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case imageDetail = "imageDetail"
+            case imageTag = "imageTag"
+        }
+    }
+
+    public struct EntitledRepository: AWSDecodableShape {
+        /// The ID of the Amazon Web Services Marketplace product that gives you access to the premium repository.
+        public let entitledViaProductId: String?
+        /// The registry alias of the publisher that owns the premium repository.
+        public let registryAlias: String?
+        /// The display name of the publisher's registry. This value can be empty.
+        public let registryDisplayName: String?
+        /// The ARN of the premium repository. This ARN doesn't contain an account ID. It has the format arn:aws:ecr-public:::entitled-repository/registry-alias/repository-name.
+        public let repositoryArn: String?
+        /// The name of the premium repository.
+        public let repositoryName: String?
+        /// The URI of the premium repository. Use this URI to pull images from the repository.
+        public let repositoryUri: String?
+        /// The state of the premium repository. Valid values:    AVAILABLE: The repository is shown in the Amazon ECR Public Gallery, and you can pull from it.    HIDDEN: The repository isn't shown in the Amazon ECR Public Gallery, but because you have an active entitlement, you can still pull from it.
+        public let state: RepositoryState?
+
+        @inlinable
+        public init(entitledViaProductId: String? = nil, registryAlias: String? = nil, registryDisplayName: String? = nil, repositoryArn: String? = nil, repositoryName: String? = nil, repositoryUri: String? = nil, state: RepositoryState? = nil) {
+            self.entitledViaProductId = entitledViaProductId
+            self.registryAlias = registryAlias
+            self.registryDisplayName = registryDisplayName
+            self.repositoryArn = repositoryArn
+            self.repositoryName = repositoryName
+            self.repositoryUri = repositoryUri
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entitledViaProductId = "entitledViaProductId"
+            case registryAlias = "registryAlias"
+            case registryDisplayName = "registryDisplayName"
+            case repositoryArn = "repositoryArn"
+            case repositoryName = "repositoryName"
+            case repositoryUri = "repositoryUri"
+            case state = "state"
+        }
+    }
+
     public struct GetAuthorizationTokenRequest: AWSEncodableShape {
         public init() {}
     }
@@ -615,6 +1568,138 @@ extension ECRPublic {
 
         private enum CodingKeys: String, CodingKey {
             case authorizationData = "authorizationData"
+        }
+    }
+
+    public struct GetDownloadUrlForPublisherReportRequest: AWSEncodableShape {
+        /// The ID of the publisher report to download.
+        public let reportId: String
+
+        @inlinable
+        public init(reportId: String) {
+            self.reportId = reportId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.reportId, name: "reportId", parent: name, max: 64)
+            try self.validate(self.reportId, name: "reportId", parent: name, min: 1)
+            try self.validate(self.reportId, name: "reportId", parent: name, pattern: "^[a-z0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case reportId = "reportId"
+        }
+    }
+
+    public struct GetDownloadUrlForPublisherReportResponse: AWSDecodableShape {
+        /// The URL that you can use to download the publisher report. The URL is valid for up to one hour and can expire sooner. If the download fails, call GetDownloadUrlForPublisherReport again.
+        public let downloadUrl: String
+        /// The ID of the publisher report.
+        public let reportId: String
+
+        @inlinable
+        public init(downloadUrl: String, reportId: String) {
+            self.downloadUrl = downloadUrl
+            self.reportId = reportId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case downloadUrl = "downloadUrl"
+            case reportId = "reportId"
+        }
+    }
+
+    public struct GetPremiumRepositoryCatalogDataRequest: AWSEncodableShape {
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the premium repository to retrieve the catalog data for.
+        public let repositoryName: String
+
+        @inlinable
+        public init(registryId: String? = nil, repositoryName: String) {
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct GetPremiumRepositoryCatalogDataResponse: AWSDecodableShape {
+        /// The catalog data that's associated with the premium repository.
+        public let catalogData: RepositoryCatalogData?
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The premium repository name that's associated with the request.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(catalogData: RepositoryCatalogData? = nil, registryId: String? = nil, repositoryName: String? = nil) {
+            self.catalogData = catalogData
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogData = "catalogData"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct GetPremiumRepositoryPolicyRequest: AWSEncodableShape {
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the premium repository with the policy to retrieve.
+        public let repositoryName: String
+
+        @inlinable
+        public init(registryId: String? = nil, repositoryName: String) {
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct GetPremiumRepositoryPolicyResponse: AWSDecodableShape {
+        /// The repository policy text that's associated with the premium repository. The policy text is in JSON format.
+        public let policyText: String?
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The premium repository name that's associated with the request.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(policyText: String? = nil, registryId: String? = nil, repositoryName: String? = nil) {
+            self.policyText = policyText
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyText = "policyText"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
         }
     }
 
@@ -652,7 +1737,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -691,7 +1776,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -733,14 +1818,20 @@ extension ECRPublic {
         public let registryId: String?
         /// The name of the repository that's associated with the image.
         public let repositoryName: String?
+        /// The type of the repository.
+        public let repositoryType: RepositoryType?
+        /// The digest of the manifest that this image refers to as its subject.
+        public let subjectManifestDigest: String?
 
         @inlinable
-        public init(imageId: ImageIdentifier? = nil, imageManifest: String? = nil, imageManifestMediaType: String? = nil, registryId: String? = nil, repositoryName: String? = nil) {
+        public init(imageId: ImageIdentifier? = nil, imageManifest: String? = nil, imageManifestMediaType: String? = nil, registryId: String? = nil, repositoryName: String? = nil, repositoryType: RepositoryType? = nil, subjectManifestDigest: String? = nil) {
             self.imageId = imageId
             self.imageManifest = imageManifest
             self.imageManifestMediaType = imageManifestMediaType
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+            self.subjectManifestDigest = subjectManifestDigest
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -749,6 +1840,8 @@ extension ECRPublic {
             case imageManifestMediaType = "imageManifestMediaType"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+            case subjectManifestDigest = "subjectManifestDigest"
         }
     }
 
@@ -763,23 +1856,35 @@ extension ECRPublic {
         public let imagePushedAt: Date?
         /// The size, in bytes, of the image in the repository. If the image is a manifest list, this is the max size of all manifests in the list.  Beginning with Docker version 1.9, the Docker client compresses image layers before pushing them to a V2 Docker registry. The output of the docker images command shows the uncompressed image size, so it might return a larger image size than the image sizes that are returned by DescribeImages.
         public let imageSizeInBytes: Int64?
+        /// The status of the image. Valid values:    ACTIVE: The image isn't scheduled for deletion.    DEPRECATED: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.
+        public let imageStatus: ImageStatus?
         /// The list of tags that's associated with this image.
         public let imageTags: [String]?
         /// The Amazon Web Services account ID that's associated with the public registry where this image belongs.
         public let registryId: String?
         /// The name of the repository where this image belongs.
         public let repositoryName: String?
+        /// The type of the repository.
+        public let repositoryType: RepositoryType?
+        /// The date and time that the deprecated image is scheduled for deletion. This is the time of the SetImageStatus request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is DEPRECATED.
+        public let scheduledDeletionAt: Date?
+        /// The digest of the manifest that this image refers to as its subject.
+        public let subjectManifestDigest: String?
 
         @inlinable
-        public init(artifactMediaType: String? = nil, imageDigest: String? = nil, imageManifestMediaType: String? = nil, imagePushedAt: Date? = nil, imageSizeInBytes: Int64? = nil, imageTags: [String]? = nil, registryId: String? = nil, repositoryName: String? = nil) {
+        public init(artifactMediaType: String? = nil, imageDigest: String? = nil, imageManifestMediaType: String? = nil, imagePushedAt: Date? = nil, imageSizeInBytes: Int64? = nil, imageStatus: ImageStatus? = nil, imageTags: [String]? = nil, registryId: String? = nil, repositoryName: String? = nil, repositoryType: RepositoryType? = nil, scheduledDeletionAt: Date? = nil, subjectManifestDigest: String? = nil) {
             self.artifactMediaType = artifactMediaType
             self.imageDigest = imageDigest
             self.imageManifestMediaType = imageManifestMediaType
             self.imagePushedAt = imagePushedAt
             self.imageSizeInBytes = imageSizeInBytes
+            self.imageStatus = imageStatus
             self.imageTags = imageTags
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+            self.scheduledDeletionAt = scheduledDeletionAt
+            self.subjectManifestDigest = subjectManifestDigest
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -788,9 +1893,13 @@ extension ECRPublic {
             case imageManifestMediaType = "imageManifestMediaType"
             case imagePushedAt = "imagePushedAt"
             case imageSizeInBytes = "imageSizeInBytes"
+            case imageStatus = "imageStatus"
             case imageTags = "imageTags"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+            case scheduledDeletionAt = "scheduledDeletionAt"
+            case subjectManifestDigest = "subjectManifestDigest"
         }
     }
 
@@ -839,6 +1948,128 @@ extension ECRPublic {
         }
     }
 
+    public struct ImageScanFinding: AWSDecodableShape {
+        /// The Amazon Web Services account ID that's associated with the image.
+        public let awsAccountId: String?
+        /// The description of the finding.
+        public let description: String?
+        /// If a finding discovered in your environment has an exploit available. This value can be YES or NO.
+        public let exploitAvailable: String?
+        /// The ID of the finding.
+        public let findingId: String?
+        /// The date and time that the finding was first observed.
+        public let firstObservedAt: Date?
+        /// Details on whether a fix is available through a version update. This value can be YES, NO, or PARTIAL. A PARTIAL fix means that some, but not all, of the packages identified in the finding have fixes available through updated versions.
+        public let fixAvailable: String?
+        /// The date and time that the finding was last observed.
+        public let lastObservedAt: Date?
+        /// An object that contains the details of a package vulnerability finding.
+        public let packageVulnerabilityDetails: PackageVulnerabilityDetails?
+        /// An object that contains the details about how to remediate a finding.
+        public let remediation: Remediation?
+        /// Contains information about the resources involved in a finding.
+        public let resources: [Resource]?
+        /// The Amazon Inspector score that's assigned to the finding.
+        public let score: Double?
+        /// An object that contains the details of the Amazon Inspector score.
+        public let scoreDetails: ScoreDetails?
+        /// The severity of the finding.
+        public let severity: String?
+        /// The status of the finding.
+        public let status: String?
+        /// The title of the finding.
+        public let title: String?
+        /// The type of the finding.
+        public let type: String?
+        /// The date and time the finding was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(awsAccountId: String? = nil, description: String? = nil, exploitAvailable: String? = nil, findingId: String? = nil, firstObservedAt: Date? = nil, fixAvailable: String? = nil, lastObservedAt: Date? = nil, packageVulnerabilityDetails: PackageVulnerabilityDetails? = nil, remediation: Remediation? = nil, resources: [Resource]? = nil, score: Double? = nil, scoreDetails: ScoreDetails? = nil, severity: String? = nil, status: String? = nil, title: String? = nil, type: String? = nil, updatedAt: Date? = nil) {
+            self.awsAccountId = awsAccountId
+            self.description = description
+            self.exploitAvailable = exploitAvailable
+            self.findingId = findingId
+            self.firstObservedAt = firstObservedAt
+            self.fixAvailable = fixAvailable
+            self.lastObservedAt = lastObservedAt
+            self.packageVulnerabilityDetails = packageVulnerabilityDetails
+            self.remediation = remediation
+            self.resources = resources
+            self.score = score
+            self.scoreDetails = scoreDetails
+            self.severity = severity
+            self.status = status
+            self.title = title
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsAccountId = "awsAccountId"
+            case description = "description"
+            case exploitAvailable = "exploitAvailable"
+            case findingId = "findingId"
+            case firstObservedAt = "firstObservedAt"
+            case fixAvailable = "fixAvailable"
+            case lastObservedAt = "lastObservedAt"
+            case packageVulnerabilityDetails = "packageVulnerabilityDetails"
+            case remediation = "remediation"
+            case resources = "resources"
+            case score = "score"
+            case scoreDetails = "scoreDetails"
+            case severity = "severity"
+            case status = "status"
+            case title = "title"
+            case type = "type"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct ImageScanFindings: AWSDecodableShape {
+        /// The findings from the image scan.
+        public let findings: [ImageScanFinding]?
+        /// The image vulnerability counts, sorted by severity.
+        public let findingSeverityCounts: [FindingSeverity: Int]?
+        /// The time when the last image scan was completed.
+        public let imageScanCompletedAt: Date?
+        /// The time when the vulnerability data was last scanned.
+        public let vulnerabilitySourceUpdatedAt: Date?
+
+        @inlinable
+        public init(findings: [ImageScanFinding]? = nil, findingSeverityCounts: [FindingSeverity: Int]? = nil, imageScanCompletedAt: Date? = nil, vulnerabilitySourceUpdatedAt: Date? = nil) {
+            self.findings = findings
+            self.findingSeverityCounts = findingSeverityCounts
+            self.imageScanCompletedAt = imageScanCompletedAt
+            self.vulnerabilitySourceUpdatedAt = vulnerabilitySourceUpdatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case findings = "findings"
+            case findingSeverityCounts = "findingSeverityCounts"
+            case imageScanCompletedAt = "imageScanCompletedAt"
+            case vulnerabilitySourceUpdatedAt = "vulnerabilitySourceUpdatedAt"
+        }
+    }
+
+    public struct ImageScanStatus: AWSDecodableShape {
+        /// The description of the image scan status.
+        public let description: String?
+        /// The current state of the image scan. Valid values:    ACTIVE: The scan is complete and the findings are available. Amazon ECR keeps the findings up to date as new vulnerabilities are published.    PENDING: The scan is in progress, and the findings aren't available yet.    COMPLETE: The scan completed successfully.    FAILED: The scan failed.    UNSUPPORTED_IMAGE: The image can't be scanned because its media type, operating system, or package manager isn't supported.    FINDINGS_UNAVAILABLE: The findings aren't available for the image.    SCAN_ELIGIBILITY_EXPIRED: The image is no longer eligible for scanning, so its findings aren't updated.
+        public let status: ScanStatus?
+
+        @inlinable
+        public init(description: String? = nil, status: ScanStatus? = nil) {
+            self.description = description
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case status = "status"
+        }
+    }
+
     public struct ImageTagDetail: AWSDecodableShape {
         /// The time stamp that indicates when the image tag was created.
         public let createdAt: Date?
@@ -866,11 +2097,14 @@ extension ECRPublic {
         public let registryId: String?
         /// The name of the repository that you want to upload layers to.
         public let repositoryName: String
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType?
 
         @inlinable
-        public init(registryId: String? = nil, repositoryName: String) {
+        public init(registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType? = nil) {
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
         }
 
         public func validate(name: String) throws {
@@ -878,12 +2112,13 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, min: 2)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
         }
     }
 
@@ -982,6 +2217,55 @@ extension ECRPublic {
         }
     }
 
+    public struct ListPublisherReportsRequest: AWSEncodableShape {
+        /// The time period that each report covers. If you don't specify a granularity, reports of all granularities are listed. Valid values:    WEEKLY: Each report covers one week, from Monday to Sunday.    MONTHLY: Each report covers one calendar month.
+        public let granularity: PublisherReportGranularity?
+        /// The maximum number of results that ListPublisherReports returns in paginated output. When you use this parameter, ListPublisherReports returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another ListPublisherReports request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, ListPublisherReports returns up to 100 results and a nextToken value, if applicable. A page can contain fewer than maxResults reports, so use nextToken to check for more.
+        public let maxResults: Int?
+        /// The nextToken value that's returned from a previous paginated ListPublisherReports request. Pagination continues from the end of the previous results. You must specify the same reportType and granularity values as the request that returned the token; otherwise, the request fails with InvalidParameterException.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+        public let nextToken: String?
+        /// The type of report to list. If you don't specify a type, reports of all types are listed. Valid values:    SUMMARY: The number of pulls and version checks for each image.    TRENDS: The same counts for each image, broken down by the country, cloud provider, client, domain and company of the puller.
+        public let reportType: PublisherReportType?
+
+        @inlinable
+        public init(granularity: PublisherReportGranularity? = nil, maxResults: Int? = nil, nextToken: String? = nil, reportType: PublisherReportType? = nil) {
+            self.granularity = granularity
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.reportType = reportType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case granularity = "granularity"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case reportType = "reportType"
+        }
+    }
+
+    public struct ListPublisherReportsResponse: AWSDecodableShape {
+        /// The nextToken value to include in a future ListPublisherReports request. When the results of a ListPublisherReports request exceed maxResults, you can use this value to retrieve the next page of results. If there are no more results to return, this value is null.
+        public let nextToken: String?
+        /// A list of publisher reports.
+        public let reports: [PublisherReport]
+
+        @inlinable
+        public init(nextToken: String? = nil, reports: [PublisherReport]) {
+            self.nextToken = nextToken
+            self.reports = reports
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case reports = "reports"
+        }
+    }
+
     public struct ListTagsForResourceRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) that identifies the resource to list the tags for. Currently, the supported resource is an Amazon ECR Public repository.
         public let resourceArn: String
@@ -1015,6 +2299,150 @@ extension ECRPublic {
         }
     }
 
+    public struct PackageVulnerabilityDetails: AWSDecodableShape {
+        /// An object that contains details about the CVSS score of a finding.
+        public let cvss: [CvssScore]?
+        /// One or more URLs that contain details about this vulnerability type.
+        public let referenceUrls: [String]?
+        /// One or more vulnerabilities related to the one identified in this finding.
+        public let relatedVulnerabilities: [String]?
+        /// The source of the vulnerability information.
+        public let source: String?
+        /// A URL to the source of the vulnerability information.
+        public let sourceUrl: String?
+        /// The date and time that this vulnerability was first added to the vendor's database.
+        public let vendorCreatedAt: Date?
+        /// The severity the vendor has given to this vulnerability type.
+        public let vendorSeverity: String?
+        /// The date and time the vendor last updated this vulnerability in their database.
+        public let vendorUpdatedAt: Date?
+        /// The ID given to this vulnerability.
+        public let vulnerabilityId: String?
+        /// The packages impacted by this vulnerability.
+        public let vulnerablePackages: [VulnerablePackage]?
+
+        @inlinable
+        public init(cvss: [CvssScore]? = nil, referenceUrls: [String]? = nil, relatedVulnerabilities: [String]? = nil, source: String? = nil, sourceUrl: String? = nil, vendorCreatedAt: Date? = nil, vendorSeverity: String? = nil, vendorUpdatedAt: Date? = nil, vulnerabilityId: String? = nil, vulnerablePackages: [VulnerablePackage]? = nil) {
+            self.cvss = cvss
+            self.referenceUrls = referenceUrls
+            self.relatedVulnerabilities = relatedVulnerabilities
+            self.source = source
+            self.sourceUrl = sourceUrl
+            self.vendorCreatedAt = vendorCreatedAt
+            self.vendorSeverity = vendorSeverity
+            self.vendorUpdatedAt = vendorUpdatedAt
+            self.vulnerabilityId = vulnerabilityId
+            self.vulnerablePackages = vulnerablePackages
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cvss = "cvss"
+            case referenceUrls = "referenceUrls"
+            case relatedVulnerabilities = "relatedVulnerabilities"
+            case source = "source"
+            case sourceUrl = "sourceUrl"
+            case vendorCreatedAt = "vendorCreatedAt"
+            case vendorSeverity = "vendorSeverity"
+            case vendorUpdatedAt = "vendorUpdatedAt"
+            case vulnerabilityId = "vulnerabilityId"
+            case vulnerablePackages = "vulnerablePackages"
+        }
+    }
+
+    public struct PremiumRepository: AWSDecodableShape {
+        /// The repositories that are associated with the premium repository.
+        public let associatedRepositories: [AssociatedRepository]?
+        /// The date and time, in JavaScript date format, when the premium repository was created.
+        public let createdAt: Date?
+        /// The Amazon Web Services Marketplace product IDs for the premium repository.
+        public let marketplaceProducts: [String]?
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the premium repository.
+        public let registryId: String?
+        /// The ARN for the premium repository. The ARN has the format arn:aws:ecr-public::012345678910:premium-repository/repository-name.
+        public let repositoryArn: String?
+        /// The name of the premium repository.
+        public let repositoryName: String?
+        /// The URI of the premium repository. You can use this URI for image push and pull operations.
+        public let repositoryUri: String?
+        /// The state of the premium repository. A premium repository in the DRAFT state is only accessible to you. A premium repository in the AVAILABLE state is listed in the Amazon ECR Public Gallery when at least one of its Amazon Web Services Marketplace products is public. A premium repository in the HIDDEN state isn't listed in the Amazon ECR Public Gallery, but buyers with an active entitlement can still pull from it.
+        public let state: RepositoryState?
+
+        @inlinable
+        public init(associatedRepositories: [AssociatedRepository]? = nil, createdAt: Date? = nil, marketplaceProducts: [String]? = nil, registryId: String? = nil, repositoryArn: String? = nil, repositoryName: String? = nil, repositoryUri: String? = nil, state: RepositoryState? = nil) {
+            self.associatedRepositories = associatedRepositories
+            self.createdAt = createdAt
+            self.marketplaceProducts = marketplaceProducts
+            self.registryId = registryId
+            self.repositoryArn = repositoryArn
+            self.repositoryName = repositoryName
+            self.repositoryUri = repositoryUri
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedRepositories = "associatedRepositories"
+            case createdAt = "createdAt"
+            case marketplaceProducts = "marketplaceProducts"
+            case registryId = "registryId"
+            case repositoryArn = "repositoryArn"
+            case repositoryName = "repositoryName"
+            case repositoryUri = "repositoryUri"
+            case state = "state"
+        }
+    }
+
+    public struct PublisherReport: AWSDecodableShape {
+        /// The date and time that the report was created.
+        public let createdAt: Date
+        /// The time period that the report covers. Valid values:    WEEKLY: Each report covers one week, from Monday to Sunday.    MONTHLY: Each report covers one calendar month.
+        public let granularity: PublisherReportGranularity
+        /// The first and last dates of the time period that the report covers.
+        public let period: PublisherReportPeriod
+        /// The ID of the report. Use this ID with GetDownloadUrlForPublisherReport to download the report.
+        public let reportId: String
+        /// The type of the report. Valid values:    SUMMARY: The number of pulls and version checks for each image.    TRENDS: The same counts for each image, broken down by the country, cloud provider, client, domain and company of the puller.
+        public let reportType: PublisherReportType
+        /// The size of the compressed report file, in bytes.
+        public let sizeInBytes: Int64
+
+        @inlinable
+        public init(createdAt: Date, granularity: PublisherReportGranularity, period: PublisherReportPeriod, reportId: String, reportType: PublisherReportType, sizeInBytes: Int64) {
+            self.createdAt = createdAt
+            self.granularity = granularity
+            self.period = period
+            self.reportId = reportId
+            self.reportType = reportType
+            self.sizeInBytes = sizeInBytes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case granularity = "granularity"
+            case period = "period"
+            case reportId = "reportId"
+            case reportType = "reportType"
+            case sizeInBytes = "sizeInBytes"
+        }
+    }
+
+    public struct PublisherReportPeriod: AWSDecodableShape {
+        /// The last date of the period, in UTC, in the format YYYY-MM-DD. For example, 2026-10-31.
+        public let endDate: String
+        /// The first date of the period, in UTC, in the format YYYY-MM-DD. For example, 2026-10-01.
+        public let startDate: String
+
+        @inlinable
+        public init(endDate: String, startDate: String) {
+            self.endDate = endDate
+            self.startDate = startDate
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endDate = "endDate"
+            case startDate = "startDate"
+        }
+    }
+
     public struct PutImageRequest: AWSEncodableShape {
         /// The image digest of the image manifest that corresponds to the image.
         public let imageDigest: String?
@@ -1022,21 +2450,24 @@ extension ECRPublic {
         public let imageManifest: String
         /// The media type of the image manifest. If you push an image manifest that doesn't contain the mediaType field, you must specify the imageManifestMediaType in the request.
         public let imageManifestMediaType: String?
-        /// The tag to associate with the image. This parameter is required for images that use the Docker Image Manifest V2 Schema 2 or Open Container Initiative (OCI) formats.
+        /// The tag to associate with the image. This parameter is optional.
         public let imageTag: String?
         /// The Amazon Web Services account ID, or registry alias, that's associated with the public registry that contains the repository where the image is put. If you do not specify a registry, the default public registry is assumed.
         public let registryId: String?
         /// The name of the repository where the image is put.
         public let repositoryName: String
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType?
 
         @inlinable
-        public init(imageDigest: String? = nil, imageManifest: String, imageManifestMediaType: String? = nil, imageTag: String? = nil, registryId: String? = nil, repositoryName: String) {
+        public init(imageDigest: String? = nil, imageManifest: String, imageManifestMediaType: String? = nil, imageTag: String? = nil, registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType? = nil) {
             self.imageDigest = imageDigest
             self.imageManifest = imageManifest
             self.imageManifestMediaType = imageManifestMediaType
             self.imageTag = imageTag
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
         }
 
         public func validate(name: String) throws {
@@ -1048,7 +2479,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, min: 2)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1058,6 +2489,7 @@ extension ECRPublic {
             case imageTag = "imageTag"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
         }
     }
 
@@ -1075,21 +2507,141 @@ extension ECRPublic {
         }
     }
 
-    public struct PutRegistryCatalogDataRequest: AWSEncodableShape {
-        /// The display name for a public registry. The display name is shown as the repository author in the Amazon ECR Public Gallery.  The registry display name is only publicly visible in the Amazon ECR Public Gallery for verified accounts.
-        public let displayName: String?
+    public struct PutPremiumRepositoryCatalogDataRequest: AWSEncodableShape {
+        /// An object that contains the catalog data to update for the premium repository. Fields that you leave out aren't changed. To remove the logo, specify an empty logoImageBlob.
+        public let catalogData: RepositoryCatalogDataInput
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the premium repository to create or update the catalog data for.
+        public let repositoryName: String
 
         @inlinable
-        public init(displayName: String? = nil) {
-            self.displayName = displayName
+        public init(catalogData: RepositoryCatalogDataInput, registryId: String? = nil, repositoryName: String) {
+            self.catalogData = catalogData
+            self.registryId = registryId
+            self.repositoryName = repositoryName
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.displayName, name: "displayName", parent: name, max: 100)
+            try self.catalogData.validate(name: "\(name).catalogData")
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case catalogData = "catalogData"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct PutPremiumRepositoryCatalogDataResponse: AWSDecodableShape {
+        /// The full catalog data of the premium repository after the update.
+        public let catalogData: RepositoryCatalogData?
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The premium repository name that's associated with the request.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(catalogData: RepositoryCatalogData? = nil, registryId: String? = nil, repositoryName: String? = nil) {
+            self.catalogData = catalogData
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogData = "catalogData"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct PutPremiumRepositoryProductsRequest: AWSEncodableShape {
+        /// The full list of Amazon Web Services Marketplace product IDs for the premium repository. This list replaces the existing list. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.
+        public let marketplaceProducts: [String]
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the premium repository to set the products for.
+        public let repositoryName: String
+
+        @inlinable
+        public init(marketplaceProducts: [String], registryId: String? = nil, repositoryName: String) {
+            self.marketplaceProducts = marketplaceProducts
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        public func validate(name: String) throws {
+            try self.marketplaceProducts.forEach {
+                try validate($0, name: "marketplaceProducts[]", parent: name, max: 255)
+                try validate($0, name: "marketplaceProducts[]", parent: name, min: 1)
+                try validate($0, name: "marketplaceProducts[]", parent: name, pattern: "^[A-Za-z0-9_-]+$")
+            }
+            try self.validate(self.marketplaceProducts, name: "marketplaceProducts", parent: name, max: 5)
+            try self.validate(self.marketplaceProducts, name: "marketplaceProducts", parent: name, min: 1)
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marketplaceProducts = "marketplaceProducts"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct PutPremiumRepositoryProductsResponse: AWSDecodableShape {
+        /// The list of Amazon Web Services Marketplace product IDs that's now set on the premium repository.
+        public let marketplaceProducts: [String]?
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The premium repository name that's associated with the request.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(marketplaceProducts: [String]? = nil, registryId: String? = nil, repositoryName: String? = nil) {
+            self.marketplaceProducts = marketplaceProducts
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marketplaceProducts = "marketplaceProducts"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct PutRegistryCatalogDataRequest: AWSEncodableShape {
+        /// A description of the public registry. This description is shown in the Amazon ECR Public Gallery.
+        public let description: String?
+        /// The display name for a public registry. The display name is shown as the repository author in the Amazon ECR Public Gallery.  The registry display name is only publicly visible in the Amazon ECR Public Gallery for verified accounts.
+        public let displayName: String?
+        /// The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.
+        public let logoImageBlob: AWSBase64Data?
+
+        @inlinable
+        public init(description: String? = nil, displayName: String? = nil, logoImageBlob: AWSBase64Data? = nil) {
+            self.description = description
+            self.displayName = displayName
+            self.logoImageBlob = logoImageBlob
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.displayName, name: "displayName", parent: name, max: 100)
+            try self.validate(self.logoImageBlob, name: "logoImageBlob", parent: name, max: 512000)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
             case displayName = "displayName"
+            case logoImageBlob = "logoImageBlob"
         }
     }
 
@@ -1127,7 +2679,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1151,6 +2703,24 @@ extension ECRPublic {
         }
     }
 
+    public struct Recommendation: AWSDecodableShape {
+        /// The recommended course of action to remediate the finding.
+        public let text: String?
+        /// The URL address to the CVE remediation recommendations.
+        public let url: String?
+
+        @inlinable
+        public init(text: String? = nil, url: String? = nil) {
+            self.text = text
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case text = "text"
+            case url = "url"
+        }
+    }
+
     public struct ReferencedImageDetail: AWSDecodableShape {
         /// The artifact media type of the image.
         public let artifactMediaType: String?
@@ -1162,14 +2732,20 @@ extension ECRPublic {
         public let imagePushedAt: Date?
         /// The size, in bytes, of the image in the repository. If the image is a manifest list, this is the max size of all manifests in the list.  Beginning with Docker version 1.9, the Docker client compresses image layers before pushing them to a V2 Docker registry. The output of the docker images command shows the uncompressed image size, so it might return a larger image size than the image sizes that are returned by DescribeImages.
         public let imageSizeInBytes: Int64?
+        /// The status of the image. Valid values:    ACTIVE: The image isn't scheduled for deletion.    DEPRECATED: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.
+        public let imageStatus: ImageStatus?
+        /// The date and time that the deprecated image is scheduled for deletion. This is the time of the SetImageStatus request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is DEPRECATED.
+        public let scheduledDeletionAt: Date?
 
         @inlinable
-        public init(artifactMediaType: String? = nil, imageDigest: String? = nil, imageManifestMediaType: String? = nil, imagePushedAt: Date? = nil, imageSizeInBytes: Int64? = nil) {
+        public init(artifactMediaType: String? = nil, imageDigest: String? = nil, imageManifestMediaType: String? = nil, imagePushedAt: Date? = nil, imageSizeInBytes: Int64? = nil, imageStatus: ImageStatus? = nil, scheduledDeletionAt: Date? = nil) {
             self.artifactMediaType = artifactMediaType
             self.imageDigest = imageDigest
             self.imageManifestMediaType = imageManifestMediaType
             self.imagePushedAt = imagePushedAt
             self.imageSizeInBytes = imageSizeInBytes
+            self.imageStatus = imageStatus
+            self.scheduledDeletionAt = scheduledDeletionAt
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1178,12 +2754,18 @@ extension ECRPublic {
             case imageManifestMediaType = "imageManifestMediaType"
             case imagePushedAt = "imagePushedAt"
             case imageSizeInBytes = "imageSizeInBytes"
+            case imageStatus = "imageStatus"
+            case scheduledDeletionAt = "scheduledDeletionAt"
         }
     }
 
     public struct Registry: AWSDecodableShape {
         /// An array of objects that represents the aliases for a public registry.
         public let aliases: [RegistryAlias]
+        /// The URI of the endpoint for the premium repositories in the registry.
+        public let premiumRegistryUri: String?
+        /// Indicates whether the registry is enabled for premium repositories.
+        public let premiumStatus: RegistryPremiumStatus?
         /// The Amazon Resource Name (ARN) of the public registry.
         public let registryArn: String
         /// The Amazon Web Services account ID that's associated with the registry. If you do not specify a registry, the default public registry is assumed.
@@ -1194,8 +2776,10 @@ extension ECRPublic {
         public let verified: Bool
 
         @inlinable
-        public init(aliases: [RegistryAlias], registryArn: String, registryId: String, registryUri: String, verified: Bool) {
+        public init(aliases: [RegistryAlias], premiumRegistryUri: String? = nil, premiumStatus: RegistryPremiumStatus? = nil, registryArn: String, registryId: String, registryUri: String, verified: Bool) {
             self.aliases = aliases
+            self.premiumRegistryUri = premiumRegistryUri
+            self.premiumStatus = premiumStatus
             self.registryArn = registryArn
             self.registryId = registryId
             self.registryUri = registryUri
@@ -1204,6 +2788,8 @@ extension ECRPublic {
 
         private enum CodingKeys: String, CodingKey {
             case aliases = "aliases"
+            case premiumRegistryUri = "premiumRegistryUri"
+            case premiumStatus = "premiumStatus"
             case registryArn = "registryArn"
             case registryId = "registryId"
             case registryUri = "registryUri"
@@ -1238,20 +2824,44 @@ extension ECRPublic {
     }
 
     public struct RegistryCatalogData: AWSDecodableShape {
+        /// The description of the public registry.
+        public let description: String?
         /// The display name for a public registry. This appears on the Amazon ECR Public Gallery.  Only accounts that have the verified account badge can have a registry display name.
         public let displayName: String?
+        /// The URL of the logo for the public registry.
+        public let logoUrl: String?
 
         @inlinable
-        public init(displayName: String? = nil) {
+        public init(description: String? = nil, displayName: String? = nil, logoUrl: String? = nil) {
+            self.description = description
             self.displayName = displayName
+            self.logoUrl = logoUrl
         }
 
         private enum CodingKeys: String, CodingKey {
+            case description = "description"
             case displayName = "displayName"
+            case logoUrl = "logoUrl"
+        }
+    }
+
+    public struct Remediation: AWSDecodableShape {
+        /// An object that contains information about the recommended course of action to remediate the finding.
+        public let recommendation: Recommendation?
+
+        @inlinable
+        public init(recommendation: Recommendation? = nil) {
+            self.recommendation = recommendation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case recommendation = "recommendation"
         }
     }
 
     public struct Repository: AWSDecodableShape {
+        /// The repositories that are associated with this repository.
+        public let associatedRepositories: [AssociatedRepository]?
         /// The date and time, in JavaScript date format, when the repository was created.
         public let createdAt: Date?
         /// The Amazon Web Services account ID that's associated with the public registry that contains the repository.
@@ -1264,7 +2874,8 @@ extension ECRPublic {
         public let repositoryUri: String?
 
         @inlinable
-        public init(createdAt: Date? = nil, registryId: String? = nil, repositoryArn: String? = nil, repositoryName: String? = nil, repositoryUri: String? = nil) {
+        public init(associatedRepositories: [AssociatedRepository]? = nil, createdAt: Date? = nil, registryId: String? = nil, repositoryArn: String? = nil, repositoryName: String? = nil, repositoryUri: String? = nil) {
+            self.associatedRepositories = associatedRepositories
             self.createdAt = createdAt
             self.registryId = registryId
             self.repositoryArn = repositoryArn
@@ -1273,6 +2884,7 @@ extension ECRPublic {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case associatedRepositories = "associatedRepositories"
             case createdAt = "createdAt"
             case registryId = "registryId"
             case repositoryArn = "repositoryArn"
@@ -1286,6 +2898,12 @@ extension ECRPublic {
         public let aboutText: String?
         /// The architecture tags that are associated with the repository.  Only supported operating system tags appear publicly in the Amazon ECR Public Gallery. For more information, see RepositoryCatalogDataInput.
         public let architectures: [String]?
+        /// The types of artifacts that the repository contains, such as IMAGE or HELM.
+        public let artifactTypes: [RepositoryArtifactType]?
+        /// The badges that apply to the repository, such as FIPS or SBOM.
+        public let badges: [RepositoryBadge]?
+        /// The categories that the repository belongs to in the Amazon ECR Public Gallery.
+        public let categories: [RepositoryCategory]?
         /// The short description of the repository.
         public let description: String?
         /// The URL that contains the logo that's associated with the repository.
@@ -1298,9 +2916,12 @@ extension ECRPublic {
         public let usageText: String?
 
         @inlinable
-        public init(aboutText: String? = nil, architectures: [String]? = nil, description: String? = nil, logoUrl: String? = nil, marketplaceCertified: Bool? = nil, operatingSystems: [String]? = nil, usageText: String? = nil) {
+        public init(aboutText: String? = nil, architectures: [String]? = nil, artifactTypes: [RepositoryArtifactType]? = nil, badges: [RepositoryBadge]? = nil, categories: [RepositoryCategory]? = nil, description: String? = nil, logoUrl: String? = nil, marketplaceCertified: Bool? = nil, operatingSystems: [String]? = nil, usageText: String? = nil) {
             self.aboutText = aboutText
             self.architectures = architectures
+            self.artifactTypes = artifactTypes
+            self.badges = badges
+            self.categories = categories
             self.description = description
             self.logoUrl = logoUrl
             self.marketplaceCertified = marketplaceCertified
@@ -1311,6 +2932,9 @@ extension ECRPublic {
         private enum CodingKeys: String, CodingKey {
             case aboutText = "aboutText"
             case architectures = "architectures"
+            case artifactTypes = "artifactTypes"
+            case badges = "badges"
+            case categories = "categories"
             case description = "description"
             case logoUrl = "logoUrl"
             case marketplaceCertified = "marketplaceCertified"
@@ -1324,6 +2948,8 @@ extension ECRPublic {
         public let aboutText: String?
         /// The system architecture that the images in the repository are compatible with. On the Amazon ECR Public Gallery, the following supported architectures appear as badges on the repository and are used as search filters.  If an unsupported tag is added to your repository catalog data, it's associated with the repository and can be retrieved using the API but isn't discoverable in the Amazon ECR Public Gallery.     ARM     ARM 64     x86     x86-64
         public let architectures: [String]?
+        /// The categories that the repository belongs to in the Amazon ECR Public Gallery. You can specify up to three categories, and each category can only be specified once.
+        public let categories: [RepositoryCategory]?
         /// A short description of the contents of the repository. This text appears in both the image details and also when searching for repositories on the Amazon ECR Public Gallery.
         public let description: String?
         /// The base64-encoded repository logo payload.  The repository logo is only publicly visible in the Amazon ECR Public Gallery for verified accounts.
@@ -1334,9 +2960,10 @@ extension ECRPublic {
         public let usageText: String?
 
         @inlinable
-        public init(aboutText: String? = nil, architectures: [String]? = nil, description: String? = nil, logoImageBlob: AWSBase64Data? = nil, operatingSystems: [String]? = nil, usageText: String? = nil) {
+        public init(aboutText: String? = nil, architectures: [String]? = nil, categories: [RepositoryCategory]? = nil, description: String? = nil, logoImageBlob: AWSBase64Data? = nil, operatingSystems: [String]? = nil, usageText: String? = nil) {
             self.aboutText = aboutText
             self.architectures = architectures
+            self.categories = categories
             self.description = description
             self.logoImageBlob = logoImageBlob
             self.operatingSystems = operatingSystems
@@ -1350,6 +2977,7 @@ extension ECRPublic {
                 try validate($0, name: "architectures[]", parent: name, min: 1)
             }
             try self.validate(self.architectures, name: "architectures", parent: name, max: 50)
+            try self.validate(self.categories, name: "categories", parent: name, max: 3)
             try self.validate(self.description, name: "description", parent: name, max: 1024)
             try self.validate(self.logoImageBlob, name: "logoImageBlob", parent: name, max: 512000)
             try self.operatingSystems?.forEach {
@@ -1363,6 +2991,7 @@ extension ECRPublic {
         private enum CodingKeys: String, CodingKey {
             case aboutText = "aboutText"
             case architectures = "architectures"
+            case categories = "categories"
             case description = "description"
             case logoImageBlob = "logoImageBlob"
             case operatingSystems = "operatingSystems"
@@ -1370,10 +2999,186 @@ extension ECRPublic {
         }
     }
 
+    public struct Resource: AWSDecodableShape {
+        /// An object that contains details about the resource involved in a finding.
+        public let details: ResourceDetails?
+        /// The type of resource.
+        public let type: String?
+
+        @inlinable
+        public init(details: ResourceDetails? = nil, type: String? = nil) {
+            self.details = details
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case details = "details"
+            case type = "type"
+        }
+    }
+
+    public struct ResourceDetails: AWSDecodableShape {
+        /// An object that contains details about the container image involved in the finding.
+        public let containerImage: ContainerImageDetails?
+
+        @inlinable
+        public init(containerImage: ContainerImageDetails? = nil) {
+            self.containerImage = containerImage
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case containerImage = "containerImage"
+        }
+    }
+
+    public struct ScoreDetails: AWSDecodableShape {
+        /// An object that contains details about the CVSS score given to a finding.
+        public let cvss: CvssScoreDetails?
+
+        @inlinable
+        public init(cvss: CvssScoreDetails? = nil) {
+            self.cvss = cvss
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cvss = "cvss"
+        }
+    }
+
+    public struct SetImageStatusRequest: AWSEncodableShape {
+        /// The number of days that Amazon ECR waits before it deletes the deprecated image. You can specify a value between 90 and 365. This parameter is required when you set status to DEPRECATED. Don't specify it when you set status to ACTIVE.
+        public let deprecationPeriodDays: Int?
+        /// The image ID of the image to set the status for. If you specify a tag, the tag is resolved to the digest of the image that it currently points to, and the status is set on that image.
+        public let imageId: ImageIdentifier
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the image. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the repository that contains the image.
+        public let repositoryName: String
+        /// The type of the repository. You can set the image status only in a PREMIUM repository.
+        public let repositoryType: RepositoryType
+        /// The status to set on the image. Valid values:    ACTIVE: Cancels a pending deletion. You can do this only before the scheduled deletion time.    DEPRECATED: Schedules the image for deletion after the deprecation period.   After the scheduled deletion time, you can't change the status of the image. If the image is part of a manifest list, Amazon ECR requires that a manifest list is deleted before the images that it references. To deprecate an image that a manifest list references, deprecate the manifest list first, with a scheduled deletion time before the image's. You can't set a manifest list to ACTIVE while it references deprecated images. Requests that break these rules fail with ValidationException.
+        public let status: ImageStatus
+
+        @inlinable
+        public init(deprecationPeriodDays: Int? = nil, imageId: ImageIdentifier, registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType, status: ImageStatus) {
+            self.deprecationPeriodDays = deprecationPeriodDays
+            self.imageId = imageId
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.deprecationPeriodDays, name: "deprecationPeriodDays", parent: name, max: 365)
+            try self.validate(self.deprecationPeriodDays, name: "deprecationPeriodDays", parent: name, min: 90)
+            try self.imageId.validate(name: "\(name).imageId")
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deprecationPeriodDays = "deprecationPeriodDays"
+            case imageId = "imageId"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+            case status = "status"
+        }
+    }
+
+    public struct SetImageStatusResponse: AWSDecodableShape {
+        /// The image ID of the image that the status was set on.
+        public let imageId: ImageIdentifier?
+        /// The repository name that's associated with the request.
+        public let repositoryName: String?
+        /// The type of the repository.
+        public let repositoryType: RepositoryType?
+        /// The date and time that the deprecated image is scheduled for deletion. This is the time of the SetImageStatus request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is DEPRECATED.
+        public let scheduledDeletionAt: Date?
+        /// The status of the image. Valid values:    ACTIVE: The image isn't scheduled for deletion.    DEPRECATED: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.
+        public let status: ImageStatus?
+
+        @inlinable
+        public init(imageId: ImageIdentifier? = nil, repositoryName: String? = nil, repositoryType: RepositoryType? = nil, scheduledDeletionAt: Date? = nil, status: ImageStatus? = nil) {
+            self.imageId = imageId
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+            self.scheduledDeletionAt = scheduledDeletionAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case imageId = "imageId"
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+            case scheduledDeletionAt = "scheduledDeletionAt"
+            case status = "status"
+        }
+    }
+
+    public struct SetPremiumRepositoryPolicyRequest: AWSEncodableShape {
+        /// If the policy that you want to set on a premium repository policy would prevent you from setting another policy in the future, you must force the SetPremiumRepositoryPolicy operation. This prevents accidental premium repository lockouts.
+        public let force: Bool?
+        /// The JSON repository policy text to apply to the premium repository. For more information, see Amazon ECR repository policies in the Amazon Elastic Container Registry Public User Guide.
+        public let policyText: String
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the premium repository to receive the policy.
+        public let repositoryName: String
+
+        @inlinable
+        public init(force: Bool? = nil, policyText: String, registryId: String? = nil, repositoryName: String) {
+            self.force = force
+            self.policyText = policyText
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.policyText, name: "policyText", parent: name, max: 10240)
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case force = "force"
+            case policyText = "policyText"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct SetPremiumRepositoryPolicyResponse: AWSDecodableShape {
+        /// The JSON repository policy text that's applied to the premium repository.
+        public let policyText: String?
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The premium repository name that's associated with the request.
+        public let repositoryName: String?
+
+        @inlinable
+        public init(policyText: String? = nil, registryId: String? = nil, repositoryName: String? = nil) {
+            self.policyText = policyText
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyText = "policyText"
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+        }
+    }
+
     public struct SetRepositoryPolicyRequest: AWSEncodableShape {
         /// If the policy that you want to set on a repository policy would prevent you from setting another policy in the future, you must force the SetRepositoryPolicy operation. This prevents accidental repository lockouts.
         public let force: Bool?
-        /// The JSON repository policy text to apply to the repository. For more information, see Amazon ECR Repository Policies in the Amazon Elastic Container Registry User Guide.
+        /// The JSON repository policy text to apply to the repository. For more information, see Amazon ECR repository policies in the Amazon Elastic Container Registry Public User Guide.
         public let policyText: String
         /// The Amazon Web Services account ID that's associated with the registry that contains the repository. If you do not specify a registry, the default public registry is assumed.
         public let registryId: String?
@@ -1393,7 +3198,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1423,6 +3228,65 @@ extension ECRPublic {
             case policyText = "policyText"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+        }
+    }
+
+    public struct SetRepositoryStateRequest: AWSEncodableShape {
+        /// The Amazon Web Services account ID that's associated with the public registry that contains the repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+        public let registryId: String?
+        /// The name of the repository to set the state for.
+        public let repositoryName: String
+        /// The type of the repository. Currently, you can set the state only for a PREMIUM repository. FREE isn't supported, and the request fails with InvalidParameterException.
+        public let repositoryType: RepositoryType
+        /// The state to set on the repository. Valid values:    AVAILABLE: Entitled buyers can pull from the repository, and it's listed in the Amazon ECR Public Gallery when at least one of its Amazon Web Services Marketplace products is public.    HIDDEN: The repository isn't listed in the Amazon ECR Public Gallery. Buyers with an active entitlement can still pull from it.   A repository can move from DRAFT to AVAILABLE, and between AVAILABLE and HIDDEN. It can't return to DRAFT. Other changes fail with InvalidParameterException. If you specify the current state, the request succeeds and nothing changes.
+        public let state: RepositoryState
+
+        @inlinable
+        public init(registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType, state: RepositoryState) {
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+            self.state = state
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+            case state = "state"
+        }
+    }
+
+    public struct SetRepositoryStateResponse: AWSDecodableShape {
+        /// The registry ID that's associated with the request.
+        public let registryId: String?
+        /// The repository name that's associated with the request.
+        public let repositoryName: String?
+        /// The type of the repository.
+        public let repositoryType: RepositoryType?
+        /// The state of the repository after the update. Valid values:    AVAILABLE: Entitled buyers can pull from the repository, and it's listed in the Amazon ECR Public Gallery when at least one of its Amazon Web Services Marketplace products is public.    HIDDEN: The repository isn't listed in the Amazon ECR Public Gallery. Buyers with an active entitlement can still pull from it.
+        public let state: RepositoryState?
+
+        @inlinable
+        public init(registryId: String? = nil, repositoryName: String? = nil, repositoryType: RepositoryType? = nil, state: RepositoryState? = nil) {
+            self.registryId = registryId
+            self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case registryId = "registryId"
+            case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
+            case state = "state"
         }
     }
 
@@ -1524,16 +3388,19 @@ extension ECRPublic {
         public let registryId: String?
         /// The name of the repository that you're uploading layer parts to.
         public let repositoryName: String
+        /// The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+        public let repositoryType: RepositoryType?
         /// The upload ID from a previous InitiateLayerUpload operation to associate with the layer part upload.
         public let uploadId: String
 
         @inlinable
-        public init(layerPartBlob: AWSBase64Data, partFirstByte: Int64, partLastByte: Int64, registryId: String? = nil, repositoryName: String, uploadId: String) {
+        public init(layerPartBlob: AWSBase64Data, partFirstByte: Int64, partLastByte: Int64, registryId: String? = nil, repositoryName: String, repositoryType: RepositoryType? = nil, uploadId: String) {
             self.layerPartBlob = layerPartBlob
             self.partFirstByte = partFirstByte
             self.partLastByte = partLastByte
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
             self.uploadId = uploadId
         }
 
@@ -1545,7 +3412,7 @@ extension ECRPublic {
             try self.validate(self.registryId, name: "registryId", parent: name, min: 2)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, max: 205)
             try self.validate(self.repositoryName, name: "repositoryName", parent: name, min: 2)
-            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*$")
+            try self.validate(self.repositoryName, name: "repositoryName", parent: name, pattern: "^[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*$")
             try self.validate(self.uploadId, name: "uploadId", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
         }
 
@@ -1555,6 +3422,7 @@ extension ECRPublic {
             case partLastByte = "partLastByte"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
             case uploadId = "uploadId"
         }
     }
@@ -1566,14 +3434,17 @@ extension ECRPublic {
         public let registryId: String?
         /// The repository name that's associated with the request.
         public let repositoryName: String?
+        /// The type of the repository.
+        public let repositoryType: RepositoryType?
         /// The upload ID that's associated with the request.
         public let uploadId: String?
 
         @inlinable
-        public init(lastByteReceived: Int64? = nil, registryId: String? = nil, repositoryName: String? = nil, uploadId: String? = nil) {
+        public init(lastByteReceived: Int64? = nil, registryId: String? = nil, repositoryName: String? = nil, repositoryType: RepositoryType? = nil, uploadId: String? = nil) {
             self.lastByteReceived = lastByteReceived
             self.registryId = registryId
             self.repositoryName = repositoryName
+            self.repositoryType = repositoryType
             self.uploadId = uploadId
         }
 
@@ -1581,7 +3452,54 @@ extension ECRPublic {
             case lastByteReceived = "lastByteReceived"
             case registryId = "registryId"
             case repositoryName = "repositoryName"
+            case repositoryType = "repositoryType"
             case uploadId = "uploadId"
+        }
+    }
+
+    public struct VulnerablePackage: AWSDecodableShape {
+        /// The architecture of the vulnerable package.
+        public let arch: String?
+        /// The epoch of the vulnerable package.
+        public let epoch: Int?
+        /// The file path of the vulnerable package.
+        public let filePath: String?
+        /// The version of the package that contains the vulnerability fix.
+        public let fixedInVersion: String?
+        /// The name of the vulnerable package.
+        public let name: String?
+        /// The package manager of the vulnerable package.
+        public let packageManager: String?
+        /// The release of the vulnerable package.
+        public let release: String?
+        /// The source layer hash of the vulnerable package.
+        public let sourceLayerHash: String?
+        /// The version of the vulnerable package.
+        public let version: String?
+
+        @inlinable
+        public init(arch: String? = nil, epoch: Int? = nil, filePath: String? = nil, fixedInVersion: String? = nil, name: String? = nil, packageManager: String? = nil, release: String? = nil, sourceLayerHash: String? = nil, version: String? = nil) {
+            self.arch = arch
+            self.epoch = epoch
+            self.filePath = filePath
+            self.fixedInVersion = fixedInVersion
+            self.name = name
+            self.packageManager = packageManager
+            self.release = release
+            self.sourceLayerHash = sourceLayerHash
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arch = "arch"
+            case epoch = "epoch"
+            case filePath = "filePath"
+            case fixedInVersion = "fixedInVersion"
+            case name = "name"
+            case packageManager = "packageManager"
+            case release = "release"
+            case sourceLayerHash = "sourceLayerHash"
+            case version = "version"
         }
     }
 }
@@ -1591,7 +3509,12 @@ extension ECRPublic {
 /// Error enum for ECRPublic
 public struct ECRPublicErrorType: AWSErrorType {
     enum Code: String {
+        case associationAlreadyExistsException = "AssociationAlreadyExistsException"
+        case associationNotFoundException = "AssociationNotFoundException"
+        case conflictException = "ConflictException"
+        case deletionNotAllowedException = "DeletionNotAllowedException"
         case emptyUploadException = "EmptyUploadException"
+        case entitlementNotFoundException = "EntitlementNotFoundException"
         case imageAlreadyExistsException = "ImageAlreadyExistsException"
         case imageDigestDoesNotMatchException = "ImageDigestDoesNotMatchException"
         case imageNotFoundException = "ImageNotFoundException"
@@ -1604,6 +3527,7 @@ public struct ECRPublicErrorType: AWSErrorType {
         case layerPartTooSmallException = "LayerPartTooSmallException"
         case layersNotFoundException = "LayersNotFoundException"
         case limitExceededException = "LimitExceededException"
+        case publisherReportNotFoundException = "PublisherReportNotFoundException"
         case referencedImagesNotFoundException = "ReferencedImagesNotFoundException"
         case registryNotFoundException = "RegistryNotFoundException"
         case repositoryAlreadyExistsException = "RepositoryAlreadyExistsException"
@@ -1611,10 +3535,12 @@ public struct ECRPublicErrorType: AWSErrorType {
         case repositoryNotEmptyException = "RepositoryNotEmptyException"
         case repositoryNotFoundException = "RepositoryNotFoundException"
         case repositoryPolicyNotFoundException = "RepositoryPolicyNotFoundException"
+        case scanNotFoundException = "ScanNotFoundException"
         case serverException = "ServerException"
         case tooManyTagsException = "TooManyTagsException"
         case unsupportedCommandException = "UnsupportedCommandException"
         case uploadNotFoundException = "UploadNotFoundException"
+        case validationException = "ValidationException"
     }
 
     private let error: Code
@@ -1635,13 +3561,23 @@ public struct ECRPublicErrorType: AWSErrorType {
     /// return error code string
     public var errorCode: String { self.error.rawValue }
 
+    /// One of the specified repositories is already associated with another repository. A repository can have only one associated repository. Use DisassociateRepositories to remove the existing association, then try again.
+    public static var associationAlreadyExistsException: Self { .init(.associationAlreadyExistsException) }
+    /// The specified repositories aren't associated. Check the repository names and types, and use DescribePremiumRepositories or DescribeRepositories to check the current association.
+    public static var associationNotFoundException: Self { .init(.associationNotFoundException) }
+    /// Another operation is in progress on the same resource. Wait and then retry the request.
+    public static var conflictException: Self { .init(.conflictException) }
+    /// You can't delete this image directly because the premium repository is no longer in the DRAFT state. To remove the image, use SetImageStatus to deprecate it.
+    public static var deletionNotAllowedException: Self { .init(.deletionNotAllowedException) }
     /// The specified layer upload doesn't contain any layer parts.
     public static var emptyUploadException: Self { .init(.emptyUploadException) }
+    /// You don't have an active Amazon Web Services Marketplace entitlement for the specified premium repository, the repository doesn't exist, or the repository isn't available yet. Check the registry alias and repository name, and use DescribeEntitledRepositories to list the premium repositories that you're entitled to.
+    public static var entitlementNotFoundException: Self { .init(.entitlementNotFoundException) }
     /// The specified image has already been pushed, and there were no changes to the manifest or image tag after the last push.
     public static var imageAlreadyExistsException: Self { .init(.imageAlreadyExistsException) }
     /// The specified image digest doesn't match the digest that Amazon ECR calculated for the image.
     public static var imageDigestDoesNotMatchException: Self { .init(.imageDigestDoesNotMatchException) }
-    /// The image requested doesn't exist in the specified repository.
+    /// The image requested doesn't exist in the specified repository. Check the image tag or digest. To list the images in a repository, use DescribeImages or DescribeImageTags, or for a premium repository that you're entitled to, DescribeEntitledImages or DescribeEntitledImageTags.
     public static var imageNotFoundException: Self { .init(.imageNotFoundException) }
     /// The specified image is tagged with a tag that already exists. The repository is configured for tag immutability.
     public static var imageTagAlreadyExistsException: Self { .init(.imageTagAlreadyExistsException) }
@@ -1659,30 +3595,36 @@ public struct ECRPublicErrorType: AWSErrorType {
     public static var layerPartTooSmallException: Self { .init(.layerPartTooSmallException) }
     /// The specified layers can't be found, or the specified layer isn't valid for this repository.
     public static var layersNotFoundException: Self { .init(.layersNotFoundException) }
-    /// The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see Amazon ECR Service Quotas in the Amazon Elastic Container Registry User Guide.
+    /// The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see Amazon ECR Public service quotas in the Amazon Elastic Container Registry Public User Guide.
     public static var limitExceededException: Self { .init(.limitExceededException) }
+    /// The specified publisher report can't be found. Check the report ID, and use ListPublisherReports to list the available reports.
+    public static var publisherReportNotFoundException: Self { .init(.publisherReportNotFoundException) }
     /// The manifest list is referencing an image that doesn't exist.
     public static var referencedImagesNotFoundException: Self { .init(.referencedImagesNotFoundException) }
     /// The registry doesn't exist.
     public static var registryNotFoundException: Self { .init(.registryNotFoundException) }
-    /// The specified repository already exists in the specified registry.
+    /// The specified repository already exists in the specified registry. Choose a different repository name, or use the existing repository.
     public static var repositoryAlreadyExistsException: Self { .init(.repositoryAlreadyExistsException) }
-    /// The repository catalog data doesn't exist.
+    /// The repository catalog data doesn't exist. Use PutRepositoryCatalogData or PutPremiumRepositoryCatalogData to set the catalog data for the repository.
     public static var repositoryCatalogDataNotFoundException: Self { .init(.repositoryCatalogDataNotFoundException) }
-    /// The specified repository contains images. To delete a repository that contains images, you must force the deletion with the force parameter.
+    /// The specified repository contains images. Remove the images from the repository, then try again. For a free repository, you can also delete the repository and its images with the force parameter of DeleteRepository. DeletePremiumRepository doesn't support force.
     public static var repositoryNotEmptyException: Self { .init(.repositoryNotEmptyException) }
     /// The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on the correct registry.
     public static var repositoryNotFoundException: Self { .init(.repositoryNotFoundException) }
-    /// The specified repository and registry combination doesn't have an associated repository policy.
+    /// The specified repository and registry combination doesn't have an associated repository policy. Use SetRepositoryPolicy or SetPremiumRepositoryPolicy to set a policy on the repository.
     public static var repositoryPolicyNotFoundException: Self { .init(.repositoryPolicyNotFoundException) }
-    /// These errors are usually caused by a server-side issue.
+    /// The specified image scan can't be found. Make sure that the image has been scanned.
+    public static var scanNotFoundException: Self { .init(.scanNotFoundException) }
+    /// These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services Support.
     public static var serverException: Self { .init(.serverException) }
-    /// The list of tags on the repository is over the limit. The maximum number of tags that can be applied to a repository is 50.
+    /// The list of tags on the repository is over the limit. A repository can have up to 50 tags. Remove tags with UntagResource, or specify fewer tags, then try again.
     public static var tooManyTagsException: Self { .init(.tooManyTagsException) }
-    /// The action isn't supported in this Region.
+    /// The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and try again in a supported Region.
     public static var unsupportedCommandException: Self { .init(.unsupportedCommandException) }
     /// The upload can't be found, or the specified upload ID isn't valid for this repository.
     public static var uploadNotFoundException: Self { .init(.uploadNotFoundException) }
+    /// There was an error validating the request. Check the request parameters and try again.
+    public static var validationException: Self { .init(.validationException) }
 }
 
 extension ECRPublicErrorType: AWSServiceErrorType {

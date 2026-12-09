@@ -97,12 +97,14 @@ class AWSHTTPRequestTests: XCTestCase {
         operation: String,
         path: String = "/",
         method: HTTPMethod = .POST,
-        input: some AWSEncodableShape
+        input: some AWSEncodableShape,
+        file: StaticString = #filePath,
+        line: UInt = #line
     ) {
         do {
             _ = try AWSHTTPRequest(operation: operation, path: path, method: method, input: input, configuration: config)
         } catch {
-            XCTFail(error.localizedDescription)
+            XCTFail("\(error)", file: file, line: line)
         }
     }
 
@@ -276,11 +278,11 @@ class AWSHTTPRequestTests: XCTestCase {
         let cloudFront = CloudFront(client: Self.client)
         let request = CloudFront.ListTagsForResourceRequest(resource: "test")
         self.testAWSValidationFail(config: cloudFront.config, operation: "ListTagsForResource", input: request)
-        let request2 = CloudFront.ListTagsForResourceRequest(resource: "arn:aws::58979345:test")
+        let request2 = CloudFront.ListTagsForResourceRequest(resource: "arn:aws::589793459001:test")
         self.testAWSValidationFail(config: cloudFront.config, operation: "ListTagsForResource", input: request2)
-        let request3 = CloudFront.ListTagsForResourceRequest(resource: "arn:aws:cloudfront::58979345")
+        let request3 = CloudFront.ListTagsForResourceRequest(resource: "arn:aws:cloudfront::589793459001")
         self.testAWSValidationFail(config: cloudFront.config, operation: "ListTagsForResource", input: request3)
-        let successRequest = CloudFront.ListTagsForResourceRequest(resource: "arn:aws:cloudfront::58979345:test")
+        let successRequest = CloudFront.ListTagsForResourceRequest(resource: "arn:aws:cloudfront::589793459001:test")
         self.testAWSValidationSuccess(config: cloudFront.config, operation: "ListTagsForResource", input: successRequest)
     }
 

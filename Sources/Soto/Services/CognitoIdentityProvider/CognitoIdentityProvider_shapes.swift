@@ -110,6 +110,12 @@ extension CognitoIdentityProvider {
         public var description: String { return self.rawValue }
     }
 
+    public enum CIMDCacheActionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case invalidate = "INVALIDATE"
+        case refresh = "REFRESH"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ChallengeName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case mfa = "Mfa"
         case password = "Password"
@@ -139,6 +145,12 @@ extension CognitoIdentityProvider {
     public enum ChallengeResponse: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case failure = "Failure"
         case success = "Success"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ClientTypeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case dcr = "DCR"
+        case regular = "REGULAR"
         public var description: String { return self.rawValue }
     }
 
@@ -244,6 +256,8 @@ extension CognitoIdentityProvider {
         case allowAdminUserPasswordAuth = "ALLOW_ADMIN_USER_PASSWORD_AUTH"
         case allowCustomAuth = "ALLOW_CUSTOM_AUTH"
         case allowRefreshTokenAuth = "ALLOW_REFRESH_TOKEN_AUTH"
+        case allowTokenExchangeDelegation = "ALLOW_TOKEN_EXCHANGE_DELEGATION"
+        case allowTokenExchangeImpersonation = "ALLOW_TOKEN_EXCHANGE_IMPERSONATION"
         case allowUserAuth = "ALLOW_USER_AUTH"
         case allowUserPasswordAuth = "ALLOW_USER_PASSWORD_AUTH"
         case allowUserSrpAuth = "ALLOW_USER_SRP_AUTH"
@@ -279,6 +293,12 @@ extension CognitoIdentityProvider {
         public var description: String { return self.rawValue }
     }
 
+    public enum IssuedTokenTypeIdentifierType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accessToken = "ACCESS_TOKEN"
+        case idToken = "ID_TOKEN"
+        public var description: String { return self.rawValue }
+    }
+
     public enum IssuerType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case original = "ORIGINAL"
         case updated = "UPDATED"
@@ -306,6 +326,12 @@ extension CognitoIdentityProvider {
         case clientCredentials = "client_credentials"
         case code = "code"
         case implicit = "implicit"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OAuthTokenTypeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case bearer = "Bearer"
+        case notApplicable = "N_A"
         public var description: String { return self.rawValue }
     }
 
@@ -351,6 +377,30 @@ extension CognitoIdentityProvider {
         public var description: String { return self.rawValue }
     }
 
+    public enum ResourceServerManagedByType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cognito = "COGNITO"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RestoreStatusType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsAborted = "AWS_ABORTED"
+        case previewCancelled = "PREVIEW_CANCELLED"
+        case previewExpired = "PREVIEW_EXPIRED"
+        case previewGenerated = "PREVIEW_GENERATED"
+        case previewGenerating = "PREVIEW_GENERATING"
+        case previewGenerationFailed = "PREVIEW_GENERATION_FAILED"
+        case restoreCompleted = "RESTORE_COMPLETED"
+        case restoring = "RESTORING"
+        case temporaryInternalErrorSeeSupportCase = "TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RevokeAssociatedSessionsType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case linked = "LINKED"
+        case none = "NONE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RiskDecisionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case accountTakeover = "AccountTakeover"
         case block = "Block"
@@ -369,6 +419,12 @@ extension CognitoIdentityProvider {
         case tlsV1 = "TLS_V1"
         case tlsV122021 = "TLS_V1_2_2021"
         case tlsV132025 = "TLS_V1_3_2025"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SessionTypeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case sso = "SSO"
+        case token = "TOKEN"
         public var description: String { return self.rawValue }
     }
 
@@ -393,6 +449,13 @@ extension CognitoIdentityProvider {
         case hours = "hours"
         case minutes = "minutes"
         case seconds = "seconds"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TokenTypeIdentifierType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accessToken = "ACCESS_TOKEN"
+        case idToken = "ID_TOKEN"
+        case saml2 = "SAML2"
         public var description: String { return self.rawValue }
     }
 
@@ -425,6 +488,12 @@ extension CognitoIdentityProvider {
         case essentials = "ESSENTIALS"
         case lite = "LITE"
         case plus = "PLUS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum UserSessionTrackingType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
         public var description: String { return self.rawValue }
     }
 
@@ -553,6 +622,26 @@ extension CognitoIdentityProvider {
         private enum CodingKeys: String, CodingKey {
             case actions = "Actions"
             case notifyConfiguration = "NotifyConfiguration"
+        }
+    }
+
+    public struct AcrLevelConfigType: AWSEncodableShape & AWSDecodableShape {
+        /// The custom name for this authentication context class reference (ACR) level. This value is the URI that Amazon Cognito reports in the acr token claim when a user meets this level. The name must be unique across all levels in the user pool, including default names.
+        public let acrValue: String
+
+        @inlinable
+        public init(acrValue: String) {
+            self.acrValue = acrValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.acrValue, name: "acrValue", parent: name, max: 64)
+            try self.validate(self.acrValue, name: "acrValue", parent: name, min: 1)
+            try self.validate(self.acrValue, name: "acrValue", parent: name, pattern: "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case acrValue = "AcrValue"
         }
     }
 
@@ -1225,7 +1314,7 @@ extension CognitoIdentityProvider {
         public let analyticsMetadata: AnalyticsMetadataType?
         /// The authentication flow that you want to initiate. Each AuthFlow has linked AuthParameters that you must submit. The following are some example flows.  USER_AUTH  The entry point for choice-based authentication with passwords, one-time passwords, and WebAuthn authenticators. Request a preferred authentication type or review available authentication types. From the offered authentication types, select one in a challenge response and then authenticate with that method in an additional challenge response. To activate this setting, your user pool must be in the  Essentials tier or higher.  USER_SRP_AUTH  Username-password authentication with the Secure Remote Password (SRP) protocol. For more information, see Use SRP password verification in custom authentication flow.  REFRESH_TOKEN_AUTH and REFRESH_TOKEN  Receive new ID and access tokens when you pass a REFRESH_TOKEN parameter with a valid refresh token as the value. For more information, see Using the refresh token.  CUSTOM_AUTH  Custom authentication with Lambda triggers. For more information, see Custom authentication challenge Lambda triggers.  ADMIN_USER_PASSWORD_AUTH  Server-side username-password authentication with the password sent directly in the request. For more information about client-side and server-side authentication, see SDK authorization models.
         public let authFlow: AuthFlowType
-        /// The authentication parameters. These are inputs corresponding to the AuthFlow that you're invoking. The following are some authentication flows and their parameters. Add a SECRET_HASH parameter if your app client has a client secret. Add DEVICE_KEY if you want to bypass multi-factor authentication with a remembered device.   USER_AUTH     USERNAME (required)    PREFERRED_CHALLENGE. If you don't provide a value for PREFERRED_CHALLENGE, Amazon Cognito responds with the AvailableChallenges parameter that specifies the available sign-in methods.    USER_SRP_AUTH     USERNAME (required)    SRP_A (required)    ADMIN_USER_PASSWORD_AUTH     USERNAME (required)    PASSWORD (required)    REFRESH_TOKEN_AUTH/REFRESH_TOKEN     REFRESH_TOKEN(required)    CUSTOM_AUTH     USERNAME (required)    ChallengeName: SRP_A (when preceding custom authentication with SRP authentication)    SRP_A: (An SRP_A value) (when preceding custom authentication with SRP authentication)     For more information about SECRET_HASH, see Computing secret hash values. For information about DEVICE_KEY, see Working with user devices in your user pool.
+        /// The authentication parameters. These are inputs corresponding to the AuthFlow that you're invoking. The following are some authentication flows and their parameters. Add a SECRET_HASH parameter if your app client has a client secret. Add DEVICE_KEY if you want to bypass multi-factor authentication with a remembered device.   USER_AUTH     USERNAME (required)    PREFERRED_CHALLENGE. If you don't provide a value for PREFERRED_CHALLENGE, Amazon Cognito responds with the AvailableChallenges parameter that specifies the available sign-in methods.    TARGET_ACR_VALUES. An optional, space-separated list of the authentication context class reference (ACR) level URIs that you want the user to reach. List the levels in priority order, from highest to lowest. Amazon Cognito attempts the highest-priority level that the user can satisfy, and falls back through the list. Amazon Cognito ignores any value that it doesn't recognize. If none of the requested values are valid, Amazon Cognito returns an error. Requesting step-up authentication with this parameter requires the Essentials or Plus feature plan. On a lower feature plan, AdminInitiateAuth returns a FeatureUnavailableInTierException. USERNAME is required. When you provide an ACCESS_TOKEN, you must also provide TARGET_ACR_VALUES. Amazon Cognito returns an error if you provide an ACCESS_TOKEN without TARGET_ACR_VALUES. The USERNAME that you provide must match the user that the ACCESS_TOKEN was issued for. For more information about step-up authentication and how Amazon Cognito handles multi-factor authentication requirements, see Step-up authentication with ACR and AMR in the Amazon Cognito Developer Guide.    MAX_AGE. An optional integer that sets the maximum number of seconds allowed since the user last authenticated. If the user's most recent authentication is older than this value, Amazon Cognito discards the authentication-methods credit from any access token that you provide and processes the request as a fresh authentication toward the target level. The access token itself remains valid.    USER_SRP_AUTH     USERNAME (required)    SRP_A (required)    ADMIN_USER_PASSWORD_AUTH     USERNAME (required)    PASSWORD (required)    REFRESH_TOKEN_AUTH/REFRESH_TOKEN     REFRESH_TOKEN(required)    CUSTOM_AUTH     USERNAME (required)    ChallengeName: SRP_A (when preceding custom authentication with SRP authentication)    SRP_A: (An SRP_A value) (when preceding custom authentication with SRP authentication)     For more information about SECRET_HASH, see Computing secret hash values. For information about DEVICE_KEY, see Working with user devices in your user pool.
         public let authParameters: [String: String]?
         /// The ID of the app client where the user wants to sign in.
         public let clientId: String
@@ -1268,7 +1357,7 @@ extension CognitoIdentityProvider {
                 try validate($0.value, name: "clientMetadata[\"\($0.key)\"]", parent: name, max: 131072)
             }
             try self.contextData?.validate(name: "\(name).contextData")
-            try self.validate(self.session, name: "session", parent: name, max: 2048)
+            try self.validate(self.session, name: "session", parent: name, max: 4096)
             try self.validate(self.session, name: "session", parent: name, min: 20)
             try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
             try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
@@ -1543,6 +1632,58 @@ extension CognitoIdentityProvider {
         }
     }
 
+    public struct AdminListUserSessionsRequest: AWSEncodableShape {
+        /// A pagination token that Amazon Cognito returned in a previous response. Use this value to retrieve the next page of results if a NextToken was included in a prior response.
+        public let nextToken: String?
+        /// The username of the user whose sessions you want to list.
+        public let username: String
+        /// The ID of the user pool that contains the user.
+        public let userPoolId: String
+
+        @inlinable
+        public init(nextToken: String? = nil, username: String, userPoolId: String) {
+            self.nextToken = nextToken
+            self.username = username
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 131072)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.username, name: "username", parent: name, max: 128)
+            try self.validate(self.username, name: "username", parent: name, min: 1)
+            try self.validate(self.username, name: "username", parent: name, pattern: "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case username = "Username"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct AdminListUserSessionsResponse: AWSDecodableShape {
+        /// The pagination token to use in a subsequent request to retrieve the next page of results.
+        public let nextToken: String?
+        /// A list of the user's active sessions. Each element describes one token session or SSO session.
+        public let sessions: [SessionDescriptionType]?
+
+        @inlinable
+        public init(nextToken: String? = nil, sessions: [SessionDescriptionType]? = nil) {
+            self.nextToken = nextToken
+            self.sessions = sessions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case sessions = "Sessions"
+        }
+    }
+
     public struct AdminRemoveUserFromGroupRequest: AWSEncodableShape {
         /// The name of the group that you want to remove the user from, for example MyTestGroup.
         public let groupName: String
@@ -1673,7 +1814,7 @@ extension CognitoIdentityProvider {
                 try validate($0.value, name: "clientMetadata[\"\($0.key)\"]", parent: name, max: 131072)
             }
             try self.contextData?.validate(name: "\(name).contextData")
-            try self.validate(self.session, name: "session", parent: name, max: 2048)
+            try self.validate(self.session, name: "session", parent: name, max: 4096)
             try self.validate(self.session, name: "session", parent: name, min: 20)
             try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
             try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
@@ -1695,6 +1836,8 @@ extension CognitoIdentityProvider {
     public struct AdminRespondToAuthChallengeResponse: AWSDecodableShape {
         /// The outcome of a successful authentication process. After your application has passed all challenges, Amazon Cognito returns an AuthenticationResult with the JSON web tokens (JWTs) that indicate successful sign-in.
         public let authenticationResult: AuthenticationResultType?
+        /// This response parameter lists the available authentication challenges that users can select from in choice-based authentication. For example, they might be able to choose between passkey authentication, a one-time password from an SMS message, and a traditional password.
+        public let availableChallenges: [ChallengeNameType]?
         /// The name of the next challenge that you must respond to. Possible challenges include the following:  All of the following challenges require USERNAME and, when the app client has a client secret, SECRET_HASH in the parameters. Include a  DEVICE_KEY for device authentication.     WEB_AUTHN: Respond to the challenge with the results of a successful authentication with a WebAuthn authenticator, or passkey, as  CREDENTIAL. Examples of WebAuthn authenticators include  biometric devices and security keys.    PASSWORD: Respond with the user's password as PASSWORD.    PASSWORD_SRP: Respond with the initial SRP secret as SRP_A.    SELECT_CHALLENGE: Respond with a challenge selection as ANSWER.  It must be one of the challenge types in the AvailableChallenges response  parameter. Add the parameters of the selected challenge, for example USERNAME and SMS_OTP.    SMS_MFA: Respond with the code that your user pool delivered in an SMS message, as SMS_MFA_CODE     EMAIL_MFA: Respond with the code that your user pool delivered in an email message, as EMAIL_MFA_CODE     EMAIL_OTP: Respond with the code that your user pool delivered in an email message, as EMAIL_OTP_CODE .    SMS_OTP: Respond with the code that your user pool delivered in an SMS message, as SMS_OTP_CODE.    PASSWORD_VERIFIER: Respond with the second stage of SRP secrets as PASSWORD_CLAIM_SIGNATURE, PASSWORD_CLAIM_SECRET_BLOCK,  and TIMESTAMP.    CUSTOM_CHALLENGE: This is returned if your custom authentication flow determines that the user should pass another challenge before tokens are issued. The parameters of the challenge are determined by your Lambda function and issued in the ChallengeParameters of a challenge response.    DEVICE_SRP_AUTH: Respond with the initial parameters of device SRP  authentication. For more information, see Signing in with a device.    DEVICE_PASSWORD_VERIFIER: Respond with PASSWORD_CLAIM_SIGNATURE, PASSWORD_CLAIM_SECRET_BLOCK, and TIMESTAMP after client-side SRP calculations. For more information, see Signing in with a device.    NEW_PASSWORD_REQUIRED: For users who are required to change their passwords after successful first login. Respond to this challenge with  NEW_PASSWORD and any required attributes that Amazon Cognito returned in  the requiredAttributes parameter. You can also set values for  attributes that aren't required by your user pool and that your app client  can write. Amazon Cognito only returns this challenge for users who have temporary passwords. When you create passwordless users, you must provide values for all required  attributes.  In a NEW_PASSWORD_REQUIRED challenge response, you can't modify a required attribute that already has a value.
         /// In AdminRespondToAuthChallenge or RespondToAuthChallenge, set a value for any keys that Amazon Cognito returned in the
         /// requiredAttributes parameter, then use the AdminUpdateUserAttributes or UpdateUserAttributes API
@@ -1706,8 +1849,9 @@ extension CognitoIdentityProvider {
         public let session: String?
 
         @inlinable
-        public init(authenticationResult: AuthenticationResultType? = nil, challengeName: ChallengeNameType? = nil, challengeParameters: [String: String]? = nil, session: String? = nil) {
+        public init(authenticationResult: AuthenticationResultType? = nil, availableChallenges: [ChallengeNameType]? = nil, challengeName: ChallengeNameType? = nil, challengeParameters: [String: String]? = nil, session: String? = nil) {
             self.authenticationResult = authenticationResult
+            self.availableChallenges = availableChallenges
             self.challengeName = challengeName
             self.challengeParameters = challengeParameters
             self.session = session
@@ -1715,10 +1859,53 @@ extension CognitoIdentityProvider {
 
         private enum CodingKeys: String, CodingKey {
             case authenticationResult = "AuthenticationResult"
+            case availableChallenges = "AvailableChallenges"
             case challengeName = "ChallengeName"
             case challengeParameters = "ChallengeParameters"
             case session = "Session"
         }
+    }
+
+    public struct AdminRevokeUserSessionRequest: AWSEncodableShape {
+        /// Specifies whether to also revoke the sessions that are linked to the targeted session. NONE, the default, revokes only the targeted session. LINKED also revokes the directly linked session or sessions, interpreted relative to the type of the targeted session: revoking a token session also revokes the parent SSO session it came through, and revoking an SSO session also revokes the token sessions that came through it. The set of linked sessions is eventually consistent, so associated sessions are typically revoked within a few seconds.
+        public let revokeAssociatedSessions: RevokeAssociatedSessionsType?
+        /// The ID of the session to revoke. This is a 28-character string of lowercase letters and digits, prefixed with tkn for a token session or sso for an SSO session.
+        public let sessionId: String
+        /// The username of the user who owns the session. The username must match the user associated with the SessionId, to confirm they are the intended target user.
+        public let username: String
+        /// The ID of the user pool that contains the session.
+        public let userPoolId: String
+
+        @inlinable
+        public init(revokeAssociatedSessions: RevokeAssociatedSessionsType? = nil, sessionId: String, username: String, userPoolId: String) {
+            self.revokeAssociatedSessions = revokeAssociatedSessions
+            self.sessionId = sessionId
+            self.username = username
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sessionId, name: "sessionId", parent: name, max: 28)
+            try self.validate(self.sessionId, name: "sessionId", parent: name, min: 28)
+            try self.validate(self.sessionId, name: "sessionId", parent: name, pattern: "^(tkn|sso)[a-z0-9]{25}$")
+            try self.validate(self.username, name: "username", parent: name, max: 128)
+            try self.validate(self.username, name: "username", parent: name, min: 1)
+            try self.validate(self.username, name: "username", parent: name, pattern: "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case revokeAssociatedSessions = "RevokeAssociatedSessions"
+            case sessionId = "SessionId"
+            case username = "Username"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct AdminRevokeUserSessionResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct AdminSetUserMFAPreferenceRequest: AWSEncodableShape {
@@ -2138,7 +2325,7 @@ extension CognitoIdentityProvider {
 
         public func validate(name: String) throws {
             try self.validate(self.accessToken, name: "accessToken", parent: name, pattern: "^[A-Za-z0-9-_=.]+$")
-            try self.validate(self.session, name: "session", parent: name, max: 2048)
+            try self.validate(self.session, name: "session", parent: name, max: 4096)
             try self.validate(self.session, name: "session", parent: name, min: 20)
         }
 
@@ -2268,6 +2455,123 @@ extension CognitoIdentityProvider {
         }
     }
 
+    public struct CIMDPolicySummaryType: AWSDecodableShape {
+        /// The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy.
+        public let cacheDuration: Int?
+        /// The ID of the CIMD policy.
+        public let cimdPolicyId: String
+        /// The ID of the app client that the CIMD policy is associated with. Amazon Cognito omits this value when the app client no longer exists.
+        public let clientId: String?
+        /// The date and time when the CIMD policy was created.
+        public let creationDate: Date?
+        /// The date and time when the CIMD policy was last modified.
+        public let lastModifiedDate: Date?
+        /// The friendly name of the CIMD policy.
+        public let policyName: String
+
+        @inlinable
+        public init(cacheDuration: Int? = nil, cimdPolicyId: String, clientId: String? = nil, creationDate: Date? = nil, lastModifiedDate: Date? = nil, policyName: String) {
+            self.cacheDuration = cacheDuration
+            self.cimdPolicyId = cimdPolicyId
+            self.clientId = clientId
+            self.creationDate = creationDate
+            self.lastModifiedDate = lastModifiedDate
+            self.policyName = policyName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cacheDuration = "CacheDuration"
+            case cimdPolicyId = "CIMDPolicyId"
+            case clientId = "ClientId"
+            case creationDate = "CreationDate"
+            case lastModifiedDate = "LastModifiedDate"
+            case policyName = "PolicyName"
+        }
+    }
+
+    public struct CIMDPolicyType: AWSDecodableShape {
+        /// The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy.
+        public let cacheDuration: Int?
+        /// The ID of the CIMD policy.
+        public let cimdPolicyId: String
+        /// The ID of the app client that the CIMD policy is associated with. Amazon Cognito omits this value when the app client no longer exists.
+        public let clientId: String?
+        /// The date and time when the CIMD policy was created.
+        public let creationDate: Date?
+        /// The date and time when the CIMD policy was last modified.
+        public let lastModifiedDate: Date?
+        /// The friendly name of the CIMD policy.
+        public let policyName: String
+        /// The HTTPS URL patterns that a client ID metadata document URL must match.
+        public let urlPatterns: [String]?
+        /// The ID of the user pool that contains the CIMD policy.
+        public let userPoolId: String
+
+        @inlinable
+        public init(cacheDuration: Int? = nil, cimdPolicyId: String, clientId: String? = nil, creationDate: Date? = nil, lastModifiedDate: Date? = nil, policyName: String, urlPatterns: [String]? = nil, userPoolId: String) {
+            self.cacheDuration = cacheDuration
+            self.cimdPolicyId = cimdPolicyId
+            self.clientId = clientId
+            self.creationDate = creationDate
+            self.lastModifiedDate = lastModifiedDate
+            self.policyName = policyName
+            self.urlPatterns = urlPatterns
+            self.userPoolId = userPoolId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cacheDuration = "CacheDuration"
+            case cimdPolicyId = "CIMDPolicyId"
+            case clientId = "ClientId"
+            case creationDate = "CreationDate"
+            case lastModifiedDate = "LastModifiedDate"
+            case policyName = "PolicyName"
+            case urlPatterns = "URLPatterns"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct CancelPointInTimeRecoveryRequest: AWSEncodableShape {
+        /// The ID of the recovery that you want to cancel. Amazon Cognito returns this ID in the response to an InitiatePointInTimeRecovery request.
+        public let restoreId: String
+        /// The ID of the user pool that contains the recovery that you want to cancel.
+        public let userPoolId: String
+
+        @inlinable
+        public init(restoreId: String, userPoolId: String) {
+            self.restoreId = restoreId
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.restoreId, name: "restoreId", parent: name, max: 36)
+            try self.validate(self.restoreId, name: "restoreId", parent: name, min: 36)
+            try self.validate(self.restoreId, name: "restoreId", parent: name, pattern: "^[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoreId = "RestoreId"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct CancelPointInTimeRecoveryResponse: AWSDecodableShape {
+        /// The details of the canceled recovery, including its status.
+        public let restoration: RestorationType?
+
+        @inlinable
+        public init(restoration: RestorationType? = nil) {
+            self.restoration = restoration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoration = "Restoration"
+        }
+    }
+
     public struct ChallengeResponseType: AWSDecodableShape {
         /// The type of challenge that your previous authentication request returned in the parameter ChallengeName, for example SMS_MFA.
         public let challengeName: ChallengeName?
@@ -2339,6 +2643,47 @@ extension CognitoIdentityProvider {
             case accessToken = "AccessToken"
             case expiresIn = "ExpiresIn"
             case tokenType = "TokenType"
+        }
+    }
+
+    public struct ClientMetadataURLType: AWSDecodableShape {
+        /// The date and time when Amazon Cognito cached the client metadata document from this URL.
+        public let cachedDate: Date?
+        /// The date and time when the cached client metadata document expires.
+        public let expirationDate: Date?
+        /// The client metadata document URL.
+        public let url: String
+
+        @inlinable
+        public init(cachedDate: Date? = nil, expirationDate: Date? = nil, url: String) {
+            self.cachedDate = cachedDate
+            self.expirationDate = expirationDate
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cachedDate = "CachedDate"
+            case expirationDate = "ExpirationDate"
+            case url = "URL"
+        }
+    }
+
+    public struct ClientSSOSessionConfigType: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum amount of time, in minutes, that this app client silently reuses an existing SSO session, returning a new set of tokens without requiring the user to re-authenticate, measured from the user's last fresh authentication. The minimum value is 0 and the maximum value is 129600 (90 days). The default is 60. A value of 0 means that this app client never silently reuses the SSO session and always re-authenticates the user. The SSO session record and its cookie are still created regardless of this value, and other app clients in the same user pool can still reuse the session.
+        public let maxValidityMinutes: Int
+
+        @inlinable
+        public init(maxValidityMinutes: Int) {
+            self.maxValidityMinutes = maxValidityMinutes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxValidityMinutes, name: "maxValidityMinutes", parent: name, max: 129600)
+            try self.validate(self.maxValidityMinutes, name: "maxValidityMinutes", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxValidityMinutes = "MaxValidityMinutes"
         }
     }
 
@@ -2645,7 +2990,7 @@ extension CognitoIdentityProvider {
             try self.validate(self.secretHash, name: "secretHash", parent: name, max: 128)
             try self.validate(self.secretHash, name: "secretHash", parent: name, min: 1)
             try self.validate(self.secretHash, name: "secretHash", parent: name, pattern: "^[\\w+=/]+$")
-            try self.validate(self.session, name: "session", parent: name, max: 2048)
+            try self.validate(self.session, name: "session", parent: name, max: 4096)
             try self.validate(self.session, name: "session", parent: name, min: 20)
             try self.userContextData?.validate(name: "\(name).userContextData")
             try self.validate(self.username, name: "username", parent: name, max: 128)
@@ -2720,6 +3065,71 @@ extension CognitoIdentityProvider {
         }
     }
 
+    public struct CreateCIMDPolicyRequest: AWSEncodableShape {
+        /// The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).
+        public let cacheDuration: Int?
+        /// The ID of the app client that you want to associate with the CIMD policy.
+        public let clientId: String
+        /// A friendly name for the CIMD policy.
+        public let policyName: String
+        /// One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the * wildcard character.
+        public let urlPatterns: [String]
+        /// The ID of the user pool where you want to create the CIMD policy.
+        public let userPoolId: String
+
+        @inlinable
+        public init(cacheDuration: Int? = nil, clientId: String, policyName: String, urlPatterns: [String], userPoolId: String) {
+            self.cacheDuration = cacheDuration
+            self.clientId = clientId
+            self.policyName = policyName
+            self.urlPatterns = urlPatterns
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.cacheDuration, name: "cacheDuration", parent: name, max: 31556952)
+            try self.validate(self.cacheDuration, name: "cacheDuration", parent: name, min: 86400)
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 128)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.validate(self.clientId, name: "clientId", parent: name, pattern: "^[\\w+]+$")
+            try self.validate(self.policyName, name: "policyName", parent: name, max: 32)
+            try self.validate(self.policyName, name: "policyName", parent: name, min: 1)
+            try self.validate(self.policyName, name: "policyName", parent: name, pattern: "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\p{Z}]+$")
+            try self.urlPatterns.forEach {
+                try validate($0, name: "urlPatterns[]", parent: name, max: 256)
+                try validate($0, name: "urlPatterns[]", parent: name, min: 12)
+                try validate($0, name: "urlPatterns[]", parent: name, pattern: "^https://[!$-;=@-\\[\\]_a-z~]+$")
+            }
+            try self.validate(self.urlPatterns, name: "urlPatterns", parent: name, max: 5)
+            try self.validate(self.urlPatterns, name: "urlPatterns", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cacheDuration = "CacheDuration"
+            case clientId = "ClientId"
+            case policyName = "PolicyName"
+            case urlPatterns = "URLPatterns"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct CreateCIMDPolicyResponse: AWSDecodableShape {
+        /// The CIMD policy that you created.
+        public let cimdPolicy: CIMDPolicyType
+
+        @inlinable
+        public init(cimdPolicy: CIMDPolicyType) {
+            self.cimdPolicy = cimdPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cimdPolicy = "CIMDPolicy"
+        }
+    }
+
     public struct CreateGroupRequest: AWSEncodableShape {
         /// A description of the group that you're creating.
         public let description: String?
@@ -2779,6 +3189,8 @@ extension CognitoIdentityProvider {
     }
 
     public struct CreateIdentityProviderRequest: AWSEncodableShape {
+        /// A mapping between the authentication context class reference (ACR) levels of your user pool and the ACR values of the external OpenID Connect (OIDC) identity provider (IdP). The map is keyed by level, from Level1 through Level4, and each value is the ACR value that the IdP uses for the corresponding level. Amazon Cognito uses this mapping to translate a requested user pool ACR level to the value that the IdP expects, and to map an ACR value that the IdP returns back to a user pool level. When the IdP returns an ACR value that isn't mapped, Amazon Cognito resolves it to the lowest level. Only OIDC IdPs support ACR mapping. Setting AcrMapping is available in all feature plans. It isn't restricted to the Essentials or Plus feature plan.
+        public let acrMapping: [String: String]?
         /// A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.
         public let attributeMapping: [String: String]?
         /// An array of IdP identifiers, for example "IdPIdentifiers": [ "MyIdP", "MyIdP2" ]. Identifiers are friendly names that you can pass in the idp_identifier query parameter of requests to the Authorize endpoint to silently redirect to sign-in with the associated IdP. Identifiers in a domain format also enable the use of email-address matching with SAML providers.
@@ -2796,7 +3208,8 @@ extension CognitoIdentityProvider {
         public let userPoolId: String
 
         @inlinable
-        public init(attributeMapping: [String: String]? = nil, idpIdentifiers: [String]? = nil, providerDetails: [String: String], providerName: String, providerType: IdentityProviderTypeType, userPoolId: String) {
+        public init(acrMapping: [String: String]? = nil, attributeMapping: [String: String]? = nil, idpIdentifiers: [String]? = nil, providerDetails: [String: String], providerName: String, providerType: IdentityProviderTypeType, userPoolId: String) {
+            self.acrMapping = acrMapping
             self.attributeMapping = attributeMapping
             self.idpIdentifiers = idpIdentifiers
             self.providerDetails = providerDetails
@@ -2806,6 +3219,13 @@ extension CognitoIdentityProvider {
         }
 
         public func validate(name: String) throws {
+            try self.acrMapping?.forEach {
+                try validate($0.key, name: "acrMapping.key", parent: name, pattern: "^Level[1-4]$")
+                try validate($0.value, name: "acrMapping[\"\($0.key)\"]", parent: name, max: 64)
+                try validate($0.value, name: "acrMapping[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "acrMapping[\"\($0.key)\"]", parent: name, pattern: "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+$")
+            }
+            try self.validate(self.acrMapping, name: "acrMapping", parent: name, max: 4)
             try self.attributeMapping?.forEach {
                 try validate($0.key, name: "attributeMapping.key", parent: name, max: 32)
                 try validate($0.key, name: "attributeMapping.key", parent: name, min: 1)
@@ -2830,6 +3250,7 @@ extension CognitoIdentityProvider {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acrMapping = "AcrMapping"
             case attributeMapping = "AttributeMapping"
             case idpIdentifiers = "IdpIdentifiers"
             case providerDetails = "ProviderDetails"
@@ -3127,7 +3548,7 @@ extension CognitoIdentityProvider {
         /// a user name and Secure Remote Password (SRP), a user name and password, or a custom authentication process that
         /// you define with Lambda functions.  If you don't specify a value for ExplicitAuthFlows, your app client supports
         /// ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH, and ALLOW_CUSTOM_AUTH.
-        ///   The values for authentication flow options include the following.    ALLOW_USER_AUTH: Enable selection-based sign-in with USER_AUTH. This setting covers username-password, secure remote password (SRP), passwordless, and passkey authentication. This authentiation flow can do username-password and SRP authentication without other ExplicitAuthFlows permitting them. For example users can complete an SRP challenge through USER_AUTH  without the flow USER_SRP_AUTH being active for the app client. This flow doesn't include CUSTOM_AUTH.  To activate this setting, your user pool must be in the  Essentials tier or higher.    ALLOW_ADMIN_USER_PASSWORD_AUTH: Enable admin based user password authentication flow ADMIN_USER_PASSWORD_AUTH. This setting replaces the ADMIN_NO_SRP_AUTH setting. With this authentication flow, your app passes a user name and password to Amazon Cognito in the request, instead of using the Secure  Remote Password (SRP) protocol to securely transmit the password.    ALLOW_CUSTOM_AUTH: Enable Lambda trigger based authentication.    ALLOW_USER_PASSWORD_AUTH: Enable user password-based authentication. In this flow, Amazon Cognito receives the password in the request instead of using the SRP protocol to verify passwords.    ALLOW_USER_SRP_AUTH: Enable SRP-based authentication.    ALLOW_REFRESH_TOKEN_AUTH: Enable authflow to refresh tokens.   In some environments, you will see the values ADMIN_NO_SRP_AUTH, CUSTOM_AUTH_FLOW_ONLY, or USER_PASSWORD_AUTH.
+        ///   The values for authentication flow options include the following.    ALLOW_USER_AUTH: Enable selection-based sign-in with USER_AUTH. This setting covers username-password, secure remote password (SRP), passwordless, and passkey authentication. This authentiation flow can do username-password and SRP authentication without other ExplicitAuthFlows permitting them. For example users can complete an SRP challenge through USER_AUTH  without the flow USER_SRP_AUTH being active for the app client. This flow doesn't include CUSTOM_AUTH.  To activate this setting, your user pool must be in the  Essentials tier or higher.    ALLOW_ADMIN_USER_PASSWORD_AUTH: Enable admin based user password authentication flow ADMIN_USER_PASSWORD_AUTH. This setting replaces the ADMIN_NO_SRP_AUTH setting. With this authentication flow, your app passes a user name and password to Amazon Cognito in the request, instead of using the Secure  Remote Password (SRP) protocol to securely transmit the password.    ALLOW_CUSTOM_AUTH: Enable Lambda trigger based authentication.    ALLOW_USER_PASSWORD_AUTH: Enable user password-based authentication. In this flow, Amazon Cognito receives the password in the request instead of using the SRP protocol to verify passwords.    ALLOW_USER_SRP_AUTH: Enable SRP-based authentication.    ALLOW_REFRESH_TOKEN_AUTH: Enable authflow to refresh tokens.    ALLOW_TOKEN_EXCHANGE_IMPERSONATION – Use this flow to request GetDerivedToken token exchanges without an ActorToken. The issued token represents the subject user directly.    ALLOW_TOKEN_EXCHANGE_DELEGATION – Use this flow to request GetDerivedToken token exchanges that include an ActorToken. The issued token carries an act claim that identifies the intermediary acting on the behalf of the subject.   In some environments, you will see the values ADMIN_NO_SRP_AUTH, CUSTOM_AUTH_FLOW_ONLY, or USER_PASSWORD_AUTH.
         /// You can't assign these legacy ExplicitAuthFlows values to user pool clients at the same time as values that begin with ALLOW_,
         /// like ALLOW_USER_SRP_AUTH.
         public let explicitAuthFlows: [ExplicitAuthFlowsType]?
@@ -3146,6 +3567,8 @@ extension CognitoIdentityProvider {
         public let logoutURLs: [String]?
         /// When ENABLED, suppresses messages that might indicate a valid user exists  when someone attempts sign-in. This parameters sets your preference for the errors and  responses that you want Amazon Cognito APIs to return during authentication, account confirmation, and password recovery when the user doesn't exist in the user pool. When set to ENABLED and the user doesn't exist, authentication returns an error indicating either the username or password was incorrect. Account confirmation and password recovery return a response indicating a code was sent to a simulated destination. When set to LEGACY, those APIs return a UserNotFoundException exception if the user doesn't exist in the user pool. Defaults to LEGACY.
         public let preventUserExistenceErrors: PreventUserExistenceErrorTypes?
+        /// Specifies whether Amazon Cognito stores and manages this app client's secret in Amazon Web Services Secrets Manager instead of returning the plaintext value. Applies only when GenerateSecret is true. When you set this parameter to true, the response returns ClientSecretArn instead of ClientSecret. Amazon Cognito starts the first rotation of the secret right away, and then rotates the secret every 7 days by default. You can change the rotation schedule in Secrets Manager. Defaults to false. If you don't set this parameter, Amazon Cognito doesn't manage the secret in Secrets Manager and returns the plaintext ClientSecret value. The Amazon Cognito console turns on this option by default when it creates an app client with a generated client secret.
+        public let publishSecretsInAWSSecretsManager: Bool?
         /// The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. When you don't specify the ReadAttributes for your app client, your app can read the values of email_verified, phone_number_verified, and the standard attributes of your user pool. When your user pool app client has read access to these default attributes, ReadAttributes doesn't return any information. Amazon Cognito only populates ReadAttributes in the API response if you have specified your own custom set of read attributes.
         public let readAttributes: [String]?
         /// The configuration of your app client for refresh token rotation. When enabled, your app client issues new ID, access, and refresh tokens when users renew their sessions with refresh tokens. When disabled, token refresh issues only ID and access tokens.
@@ -3171,7 +3594,7 @@ extension CognitoIdentityProvider {
         public let writeAttributes: [String]?
 
         @inlinable
-        public init(accessTokenValidity: Int? = nil, allowedOAuthFlows: [OAuthFlowType]? = nil, allowedOAuthFlowsUserPoolClient: Bool? = nil, allowedOAuthScopes: [String]? = nil, analyticsConfiguration: AnalyticsConfigurationType? = nil, authSessionValidity: Int? = nil, callbackURLs: [String]? = nil, clientName: String, clientSecret: String? = nil, defaultRedirectURI: String? = nil, enablePropagateAdditionalUserContextData: Bool? = nil, enableTokenRevocation: Bool? = nil, explicitAuthFlows: [ExplicitAuthFlowsType]? = nil, generateSecret: Bool? = nil, idTokenValidity: Int? = nil, logoutURLs: [String]? = nil, preventUserExistenceErrors: PreventUserExistenceErrorTypes? = nil, readAttributes: [String]? = nil, refreshTokenRotation: RefreshTokenRotationType? = nil, refreshTokenValidity: Int? = nil, supportedIdentityProviders: [String]? = nil, tokenValidityUnits: TokenValidityUnitsType? = nil, userPoolId: String, writeAttributes: [String]? = nil) {
+        public init(accessTokenValidity: Int? = nil, allowedOAuthFlows: [OAuthFlowType]? = nil, allowedOAuthFlowsUserPoolClient: Bool? = nil, allowedOAuthScopes: [String]? = nil, analyticsConfiguration: AnalyticsConfigurationType? = nil, authSessionValidity: Int? = nil, callbackURLs: [String]? = nil, clientName: String, clientSecret: String? = nil, defaultRedirectURI: String? = nil, enablePropagateAdditionalUserContextData: Bool? = nil, enableTokenRevocation: Bool? = nil, explicitAuthFlows: [ExplicitAuthFlowsType]? = nil, generateSecret: Bool? = nil, idTokenValidity: Int? = nil, logoutURLs: [String]? = nil, preventUserExistenceErrors: PreventUserExistenceErrorTypes? = nil, publishSecretsInAWSSecretsManager: Bool? = nil, readAttributes: [String]? = nil, refreshTokenRotation: RefreshTokenRotationType? = nil, refreshTokenValidity: Int? = nil, supportedIdentityProviders: [String]? = nil, tokenValidityUnits: TokenValidityUnitsType? = nil, userPoolId: String, writeAttributes: [String]? = nil) {
             self.accessTokenValidity = accessTokenValidity
             self.allowedOAuthFlows = allowedOAuthFlows
             self.allowedOAuthFlowsUserPoolClient = allowedOAuthFlowsUserPoolClient
@@ -3189,6 +3612,7 @@ extension CognitoIdentityProvider {
             self.idTokenValidity = idTokenValidity
             self.logoutURLs = logoutURLs
             self.preventUserExistenceErrors = preventUserExistenceErrors
+            self.publishSecretsInAWSSecretsManager = publishSecretsInAWSSecretsManager
             self.readAttributes = readAttributes
             self.refreshTokenRotation = refreshTokenRotation
             self.refreshTokenValidity = refreshTokenValidity
@@ -3273,6 +3697,7 @@ extension CognitoIdentityProvider {
             case idTokenValidity = "IdTokenValidity"
             case logoutURLs = "LogoutURLs"
             case preventUserExistenceErrors = "PreventUserExistenceErrors"
+            case publishSecretsInAWSSecretsManager = "PublishSecretsInAWSSecretsManager"
             case readAttributes = "ReadAttributes"
             case refreshTokenRotation = "RefreshTokenRotation"
             case refreshTokenValidity = "RefreshTokenValidity"
@@ -3412,12 +3837,16 @@ extension CognitoIdentityProvider {
     public struct CreateUserPoolRequest: AWSEncodableShape {
         /// The available verified method a user can use to recover their password when they call ForgotPassword. You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. Email MFA is also disqualifying for account recovery with email. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred over email. As a best practice, configure both verified_email and verified_phone_number, with one having a higher priority than the other.
         public let accountRecoverySetting: AccountRecoverySettingType?
+        /// The custom names for the authentication context class reference (ACR) levels in your user pool. Amazon Cognito defines four fixed ACR levels that represent increasing authentication assurance. The combination of authentication factors that satisfies each level is fixed and you can't change it. With this configuration, you customize only the URI name that Amazon Cognito reports for each level in the acr token claim. You can override a subset of the levels. By default, the levels are named urn:cognito:loa:1 through urn:cognito:loa:4, and Amazon Cognito applies the default name to any level that you don't specify. Each name must be unique across all four levels, including any default names that apply to levels you don't override. A name can contain any character that is valid in a URL or a URN. Configuring custom ACR level names requires the Essentials or Plus feature plan. To activate this setting, your user pool must be in the  Essentials tier or higher.
+        public let acrConfiguration: [String: AcrLevelConfigType]?
         /// The configuration for administrative creation of users. Includes the template for the invitation message for new users, the duration of temporary passwords, and permitting self-service sign-up.
         public let adminCreateUserConfig: AdminCreateUserConfigType?
         /// Attributes supported as an alias for this user pool. For more information about alias attributes, see Customizing sign-in attributes.
         public let aliasAttributes: [AliasAttributeType]?
         /// The attributes that you want your user pool to automatically verify. For more information, see Verifying contact information at sign-up.
         public let autoVerifiedAttributes: [VerifiedAttributeType]?
+        /// The dynamic client registration configuration for the user pool. With dynamic client registration, applications can register their own app clients at runtime through the registration endpoint of your user pool domain. To activate this setting, your user pool must be in the  Essentials tier or higher.
+        public let dcrConfiguration: DcrConfigurationType?
         /// When active, DeletionProtection prevents accidental deletion of your user
         /// pool. Before you can delete a user pool that you have protected against deletion, you
         /// must deactivate this feature. When you try to delete a protected user pool in a DeleteUserPool API request,
@@ -3475,11 +3904,13 @@ extension CognitoIdentityProvider {
         public let verificationMessageTemplate: VerificationMessageTemplateType?
 
         @inlinable
-        public init(accountRecoverySetting: AccountRecoverySettingType? = nil, adminCreateUserConfig: AdminCreateUserConfigType? = nil, aliasAttributes: [AliasAttributeType]? = nil, autoVerifiedAttributes: [VerifiedAttributeType]? = nil, deletionProtection: DeletionProtectionType? = nil, deviceConfiguration: DeviceConfigurationType? = nil, emailConfiguration: EmailConfigurationType? = nil, emailVerificationMessage: String? = nil, emailVerificationSubject: String? = nil, issuerConfiguration: IssuerConfigurationType? = nil, keyConfiguration: KeyConfigurationType? = nil, lambdaConfig: LambdaConfigType? = nil, mfaConfiguration: UserPoolMfaType? = nil, policies: UserPoolPolicyType? = nil, poolName: String, schema: [SchemaAttributeType]? = nil, smsAuthenticationMessage: String? = nil, smsConfiguration: SmsConfigurationType? = nil, smsVerificationMessage: String? = nil, userAttributeUpdateSettings: UserAttributeUpdateSettingsType? = nil, usernameAttributes: [UsernameAttributeType]? = nil, usernameConfiguration: UsernameConfigurationType? = nil, userPoolAddOns: UserPoolAddOnsType? = nil, userPoolTags: [String: String]? = nil, userPoolTier: UserPoolTierType? = nil, verificationMessageTemplate: VerificationMessageTemplateType? = nil) {
+        public init(accountRecoverySetting: AccountRecoverySettingType? = nil, acrConfiguration: [String: AcrLevelConfigType]? = nil, adminCreateUserConfig: AdminCreateUserConfigType? = nil, aliasAttributes: [AliasAttributeType]? = nil, autoVerifiedAttributes: [VerifiedAttributeType]? = nil, dcrConfiguration: DcrConfigurationType? = nil, deletionProtection: DeletionProtectionType? = nil, deviceConfiguration: DeviceConfigurationType? = nil, emailConfiguration: EmailConfigurationType? = nil, emailVerificationMessage: String? = nil, emailVerificationSubject: String? = nil, issuerConfiguration: IssuerConfigurationType? = nil, keyConfiguration: KeyConfigurationType? = nil, lambdaConfig: LambdaConfigType? = nil, mfaConfiguration: UserPoolMfaType? = nil, policies: UserPoolPolicyType? = nil, poolName: String, schema: [SchemaAttributeType]? = nil, smsAuthenticationMessage: String? = nil, smsConfiguration: SmsConfigurationType? = nil, smsVerificationMessage: String? = nil, userAttributeUpdateSettings: UserAttributeUpdateSettingsType? = nil, usernameAttributes: [UsernameAttributeType]? = nil, usernameConfiguration: UsernameConfigurationType? = nil, userPoolAddOns: UserPoolAddOnsType? = nil, userPoolTags: [String: String]? = nil, userPoolTier: UserPoolTierType? = nil, verificationMessageTemplate: VerificationMessageTemplateType? = nil) {
             self.accountRecoverySetting = accountRecoverySetting
+            self.acrConfiguration = acrConfiguration
             self.adminCreateUserConfig = adminCreateUserConfig
             self.aliasAttributes = aliasAttributes
             self.autoVerifiedAttributes = autoVerifiedAttributes
+            self.dcrConfiguration = dcrConfiguration
             self.deletionProtection = deletionProtection
             self.deviceConfiguration = deviceConfiguration
             self.emailConfiguration = emailConfiguration
@@ -3506,7 +3937,13 @@ extension CognitoIdentityProvider {
 
         public func validate(name: String) throws {
             try self.accountRecoverySetting?.validate(name: "\(name).accountRecoverySetting")
+            try self.acrConfiguration?.forEach {
+                try validate($0.key, name: "acrConfiguration.key", parent: name, pattern: "^Level[1-4]$")
+                try $0.value.validate(name: "\(name).acrConfiguration[\"\($0.key)\"]")
+            }
+            try self.validate(self.acrConfiguration, name: "acrConfiguration", parent: name, max: 4)
             try self.adminCreateUserConfig?.validate(name: "\(name).adminCreateUserConfig")
+            try self.dcrConfiguration?.validate(name: "\(name).dcrConfiguration")
             try self.emailConfiguration?.validate(name: "\(name).emailConfiguration")
             try self.validate(self.emailVerificationMessage, name: "emailVerificationMessage", parent: name, max: 20000)
             try self.validate(self.emailVerificationMessage, name: "emailVerificationMessage", parent: name, min: 6)
@@ -3542,9 +3979,11 @@ extension CognitoIdentityProvider {
 
         private enum CodingKeys: String, CodingKey {
             case accountRecoverySetting = "AccountRecoverySetting"
+            case acrConfiguration = "AcrConfiguration"
             case adminCreateUserConfig = "AdminCreateUserConfig"
             case aliasAttributes = "AliasAttributes"
             case autoVerifiedAttributes = "AutoVerifiedAttributes"
+            case dcrConfiguration = "DcrConfiguration"
             case deletionProtection = "DeletionProtection"
             case deviceConfiguration = "DeviceConfiguration"
             case emailConfiguration = "EmailConfiguration"
@@ -3654,6 +4093,78 @@ extension CognitoIdentityProvider {
             case lambdaArn = "LambdaArn"
             case lambdaVersion = "LambdaVersion"
         }
+    }
+
+    public struct DcrConfigurationType: AWSEncodableShape & AWSDecodableShape {
+        /// The scopes that an app client created through dynamic client registration can request, in addition to the standard OpenID Connect (OIDC) scopes. You can include custom scopes from your resource servers and aws.cognito.signin.user.admin. Registered app clients can request the OIDC scopes openid, email, phone, and profile without listing them here. If you don't set this value, registered app clients can request only the OIDC scopes. A registered app client can't request the aws.cognito/dcr/register scope, even if you include it in this list.
+        public let allowedScopes: [String]?
+        /// The OAuth grant types that an app client created through authenticated registration can request. If you don't set this value, authenticated registration permits the code and client_credentials grant types. If you set an empty list, Amazon Cognito rejects authenticated registration requests. Dynamic client registration supports the following values. Amazon Cognito accepts implicit in this list but ignores it.  code  Use a code grant flow, which provides an authorization code as the response. This code can be exchanged for access tokens with the /oauth2/token endpoint.  client_credentials  Issue the access token from the /oauth2/token endpoint directly to a non-person user using a combination of the client ID and client secret.
+        public let authenticatedGrantTypes: [OAuthFlowType]?
+        /// Specifies whether dynamic client registration is turned on for the user pool. If you provide a dynamic client registration configuration without this value, Amazon Cognito turns dynamic client registration on.
+        public let enableStatus: StatusType?
+        /// Specifies whether open registration is turned on. When open registration is on, applications can register app clients without an initial access token. The default value is false.
+        public let openDcrEnabled: Bool?
+        /// The OAuth grant types that an app client created through open registration can request. If you don't set this value, open registration permits only the code grant type. If you set an empty list, Amazon Cognito rejects open registration requests. If you add client_credentials, anyone can register an app client that requests machine-to-machine (M2M) access tokens, and you pay for the M2M token requests that those app clients make. Dynamic client registration supports the following values. Amazon Cognito accepts implicit in this list but ignores it.  code  Use a code grant flow, which provides an authorization code as the response. This code can be exchanged for access tokens with the /oauth2/token endpoint.  client_credentials  Issue the access token from the /oauth2/token endpoint directly to a non-person user using a combination of the client ID and client secret.
+        public let openDcrGrantTypes: [OAuthFlowType]?
+
+        @inlinable
+        public init(allowedScopes: [String]? = nil, authenticatedGrantTypes: [OAuthFlowType]? = nil, enableStatus: StatusType? = nil, openDcrEnabled: Bool? = nil, openDcrGrantTypes: [OAuthFlowType]? = nil) {
+            self.allowedScopes = allowedScopes
+            self.authenticatedGrantTypes = authenticatedGrantTypes
+            self.enableStatus = enableStatus
+            self.openDcrEnabled = openDcrEnabled
+            self.openDcrGrantTypes = openDcrGrantTypes
+        }
+
+        public func validate(name: String) throws {
+            try self.allowedScopes?.forEach {
+                try validate($0, name: "allowedScopes[]", parent: name, max: 256)
+                try validate($0, name: "allowedScopes[]", parent: name, min: 1)
+                try validate($0, name: "allowedScopes[]", parent: name, pattern: "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+$")
+            }
+            try self.validate(self.allowedScopes, name: "allowedScopes", parent: name, max: 50)
+            try self.validate(self.authenticatedGrantTypes, name: "authenticatedGrantTypes", parent: name, max: 3)
+            try self.validate(self.openDcrGrantTypes, name: "openDcrGrantTypes", parent: name, max: 3)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case allowedScopes = "AllowedScopes"
+            case authenticatedGrantTypes = "AuthenticatedGrantTypes"
+            case enableStatus = "EnableStatus"
+            case openDcrEnabled = "OpenDcrEnabled"
+            case openDcrGrantTypes = "OpenDcrGrantTypes"
+        }
+    }
+
+    public struct DeleteCIMDPolicyRequest: AWSEncodableShape {
+        /// The ID of the CIMD policy that you want to delete.
+        public let cimdPolicyId: String
+        /// The ID of the user pool that contains the CIMD policy.
+        public let userPoolId: String
+
+        @inlinable
+        public init(cimdPolicyId: String, userPoolId: String) {
+            self.cimdPolicyId = cimdPolicyId
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, max: 64)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, min: 1)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cimdPolicyId = "CIMDPolicyId"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct DeleteCIMDPolicyResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct DeleteGroupRequest: AWSEncodableShape {
@@ -4021,6 +4532,47 @@ extension CognitoIdentityProvider {
         public init() {}
     }
 
+    public struct DescribeCIMDPolicyRequest: AWSEncodableShape {
+        /// The ID of the CIMD policy that you want to describe.
+        public let cimdPolicyId: String
+        /// The ID of the user pool that contains the CIMD policy.
+        public let userPoolId: String
+
+        @inlinable
+        public init(cimdPolicyId: String, userPoolId: String) {
+            self.cimdPolicyId = cimdPolicyId
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, max: 64)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, min: 1)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cimdPolicyId = "CIMDPolicyId"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct DescribeCIMDPolicyResponse: AWSDecodableShape {
+        /// The configuration of the requested CIMD policy.
+        public let cimdPolicy: CIMDPolicyType
+
+        @inlinable
+        public init(cimdPolicy: CIMDPolicyType) {
+            self.cimdPolicy = cimdPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cimdPolicy = "CIMDPolicy"
+        }
+    }
+
     public struct DescribeIdentityProviderRequest: AWSEncodableShape {
         /// The name of the IdP that you want to describe.
         public let providerName: String
@@ -4150,6 +4702,47 @@ extension CognitoIdentityProvider {
         }
     }
 
+    public struct DescribePointInTimeRecoveryRequest: AWSEncodableShape {
+        /// The ID of the recovery that you want to describe. Amazon Cognito returns this ID in the response to an InitiatePointInTimeRecovery request.
+        public let restoreId: String
+        /// The ID of the user pool that contains the recovery that you want to describe.
+        public let userPoolId: String
+
+        @inlinable
+        public init(restoreId: String, userPoolId: String) {
+            self.restoreId = restoreId
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.restoreId, name: "restoreId", parent: name, max: 36)
+            try self.validate(self.restoreId, name: "restoreId", parent: name, min: 36)
+            try self.validate(self.restoreId, name: "restoreId", parent: name, pattern: "^[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoreId = "RestoreId"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct DescribePointInTimeRecoveryResponse: AWSDecodableShape {
+        /// The details of the requested recovery, including its status, the point in time that it restores the user pool to, and the recovery preview.
+        public let restoration: RestorationType?
+
+        @inlinable
+        public init(restoration: RestorationType? = nil) {
+            self.restoration = restoration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoration = "Restoration"
+        }
+    }
+
     public struct DescribeResourceServerRequest: AWSEncodableShape {
         /// A unique resource server identifier for the resource server. The identifier can be an API friendly name like solar-system-data. You can also set an API URL like https://solar-system-data-api.example.com as your identifier. Amazon Cognito represents scopes in the access token in the format $resource-server-identifier/$scope. Longer scope-identifier strings increase the size of your access tokens.
         public let identifier: String
@@ -4265,7 +4858,7 @@ extension CognitoIdentityProvider {
     }
 
     public struct DescribeTermsByClientResponse: AWSDecodableShape {
-        /// A summary of the requested terms documents. Includes a unique identifier for later changes to the terms documents.
+        /// A summary of the requested terms documents, including a unique identifier for later changes to the terms documents.
         public let terms: TermsType?
 
         @inlinable
@@ -5043,6 +5636,131 @@ extension CognitoIdentityProvider {
         }
     }
 
+    public struct GetDerivedTokenRequest: AWSEncodableShape {
+        /// A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an ActorToken, the token that Amazon Cognito issues carries an act claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.
+        public let actorToken: String?
+        /// The name of the third-party identity provider that issued the ActorToken, if the actor token isn't a Amazon Cognito token.
+        public let actorTokenProviderName: String?
+        /// The type of the ActorToken that you provide. Required when you provide an ActorToken. Valid values:    ACCESS_TOKEN – The actor token is an access token.    ID_TOKEN – The actor token is an ID token.    SAML2 – The actor token is a SAML 2.0 assertion.
+        public let actorTokenType: TokenTypeIdentifierType?
+        /// The logical name of the target service where you intend to use the issued token. You can't request both Audiences and Resources in the same request.
+        public let audiences: [String]?
+        /// The ID of the app client that requests the token exchange.
+        public let clientId: String
+        /// The client secret of the requested app client, if the client has a secret.
+        public let clientSecret: String?
+        /// The type of token that you want Amazon Cognito to issue. Valid values:    ACCESS_TOKEN – Issues an access token.    ID_TOKEN – Issues an ID token.   Amazon Cognito can't issue a SAML assertion, so SAML2 isn't a valid value for this parameter.
+        public let requestedTokenType: IssuedTokenTypeIdentifierType?
+        /// The identifier of a resource server in your user pool where you intend to use the issued token. You can't request both Resources and Audiences in the same request.
+        public let resources: [String]?
+        /// The scopes that you want the new token to have. Amazon Cognito issues a token with the intersection of these requested scopes, the scopes of your SubjectToken, and the scopes that are allowed for the requesting app client. If you don't specify any scopes, Amazon Cognito issues a token with the same scopes as your SubjectToken.
+        public let scopes: [String]?
+        /// The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.
+        public let subjectToken: String
+        /// The name of the third-party identity provider that issued the SubjectToken, if the subject token isn't a Amazon Cognito token. Provide this value when your SubjectToken came from a SAML or OIDC provider that you registered with your user pool, so that Amazon Cognito can validate it against that provider's configuration. Omit this parameter for a Amazon Cognito ID or access token.
+        public let subjectTokenProviderName: String?
+        /// The type of the SubjectToken that you want to exchange. Valid values:    ACCESS_TOKEN – The subject token is an access token.    ID_TOKEN – The subject token is an ID token.    SAML2 – The subject token is a SAML 2.0 assertion.
+        public let subjectTokenType: TokenTypeIdentifierType
+
+        @inlinable
+        public init(actorToken: String? = nil, actorTokenProviderName: String? = nil, actorTokenType: TokenTypeIdentifierType? = nil, audiences: [String]? = nil, clientId: String, clientSecret: String? = nil, requestedTokenType: IssuedTokenTypeIdentifierType? = nil, resources: [String]? = nil, scopes: [String]? = nil, subjectToken: String, subjectTokenProviderName: String? = nil, subjectTokenType: TokenTypeIdentifierType) {
+            self.actorToken = actorToken
+            self.actorTokenProviderName = actorTokenProviderName
+            self.actorTokenType = actorTokenType
+            self.audiences = audiences
+            self.clientId = clientId
+            self.clientSecret = clientSecret
+            self.requestedTokenType = requestedTokenType
+            self.resources = resources
+            self.scopes = scopes
+            self.subjectToken = subjectToken
+            self.subjectTokenProviderName = subjectTokenProviderName
+            self.subjectTokenType = subjectTokenType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.actorToken, name: "actorToken", parent: name, max: 131072)
+            try self.validate(self.actorToken, name: "actorToken", parent: name, pattern: "^[A-Za-z0-9-_+/=.]+$")
+            try self.validate(self.actorTokenProviderName, name: "actorTokenProviderName", parent: name, max: 32)
+            try self.validate(self.actorTokenProviderName, name: "actorTokenProviderName", parent: name, min: 1)
+            try self.validate(self.actorTokenProviderName, name: "actorTokenProviderName", parent: name, pattern: "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\p{Z}]+$")
+            try self.audiences?.forEach {
+                try validate($0, name: "audiences[]", parent: name, max: 256)
+                try validate($0, name: "audiences[]", parent: name, min: 1)
+                try validate($0, name: "audiences[]", parent: name, pattern: "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+$")
+            }
+            try self.validate(self.audiences, name: "audiences", parent: name, max: 1)
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 128)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.validate(self.clientId, name: "clientId", parent: name, pattern: "^[\\w+]+$")
+            try self.validate(self.clientSecret, name: "clientSecret", parent: name, max: 64)
+            try self.validate(self.clientSecret, name: "clientSecret", parent: name, min: 24)
+            try self.validate(self.clientSecret, name: "clientSecret", parent: name, pattern: "^[\\w+]+$")
+            try self.resources?.forEach {
+                try validate($0, name: "resources[]", parent: name, max: 256)
+                try validate($0, name: "resources[]", parent: name, min: 1)
+                try validate($0, name: "resources[]", parent: name, pattern: "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+$")
+            }
+            try self.validate(self.resources, name: "resources", parent: name, max: 1)
+            try self.scopes?.forEach {
+                try validate($0, name: "scopes[]", parent: name, max: 256)
+                try validate($0, name: "scopes[]", parent: name, min: 1)
+                try validate($0, name: "scopes[]", parent: name, pattern: "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+$")
+            }
+            try self.validate(self.scopes, name: "scopes", parent: name, max: 50)
+            try self.validate(self.subjectToken, name: "subjectToken", parent: name, max: 131072)
+            try self.validate(self.subjectToken, name: "subjectToken", parent: name, pattern: "^[A-Za-z0-9-_+/=.]+$")
+            try self.validate(self.subjectTokenProviderName, name: "subjectTokenProviderName", parent: name, max: 32)
+            try self.validate(self.subjectTokenProviderName, name: "subjectTokenProviderName", parent: name, min: 1)
+            try self.validate(self.subjectTokenProviderName, name: "subjectTokenProviderName", parent: name, pattern: "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\p{Z}]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actorToken = "ActorToken"
+            case actorTokenProviderName = "ActorTokenProviderName"
+            case actorTokenType = "ActorTokenType"
+            case audiences = "Audiences"
+            case clientId = "ClientId"
+            case clientSecret = "ClientSecret"
+            case requestedTokenType = "RequestedTokenType"
+            case resources = "Resources"
+            case scopes = "Scopes"
+            case subjectToken = "SubjectToken"
+            case subjectTokenProviderName = "SubjectTokenProviderName"
+            case subjectTokenType = "SubjectTokenType"
+        }
+    }
+
+    public struct GetDerivedTokenResponse: AWSDecodableShape {
+        /// The number of seconds until the issued token expires.
+        public let expiresIn: Int?
+        /// The token that Amazon Cognito issued in response to the token exchange request.
+        public let issuedToken: String
+        /// The type of the token in the IssuedToken parameter. Valid values:    ACCESS_TOKEN – The issued token is an access token.    ID_TOKEN – The issued token is an ID token.
+        public let issuedTokenType: IssuedTokenTypeIdentifierType
+        /// The scopes that Amazon Cognito granted in the issued token.
+        public let scopes: [String]?
+        /// The type of the issued token. For example, Bearer.
+        public let tokenType: OAuthTokenTypeType
+
+        @inlinable
+        public init(expiresIn: Int? = nil, issuedToken: String, issuedTokenType: IssuedTokenTypeIdentifierType, scopes: [String]? = nil, tokenType: OAuthTokenTypeType) {
+            self.expiresIn = expiresIn
+            self.issuedToken = issuedToken
+            self.issuedTokenType = issuedTokenType
+            self.scopes = scopes
+            self.tokenType = tokenType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiresIn = "ExpiresIn"
+            case issuedToken = "IssuedToken"
+            case issuedTokenType = "IssuedTokenType"
+            case scopes = "Scopes"
+            case tokenType = "TokenType"
+        }
+    }
+
     public struct GetDeviceRequest: AWSEncodableShape {
         /// A valid access token that Amazon Cognito issued to the currently signed-in user. Must include a scope claim for
         /// aws.cognito.signin.user.admin.
@@ -5461,6 +6179,55 @@ extension CognitoIdentityProvider {
         }
     }
 
+    public struct GetUserPoolClientSessionConfigurationRequest: AWSEncodableShape {
+        /// The ID of the app client where you want to retrieve the session configuration.
+        public let clientId: String
+        /// The ID of the user pool that contains the app client.
+        public let userPoolId: String
+
+        @inlinable
+        public init(clientId: String, userPoolId: String) {
+            self.clientId = clientId
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 128)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.validate(self.clientId, name: "clientId", parent: name, pattern: "^[\\w+]+$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct GetUserPoolClientSessionConfigurationResponse: AWSDecodableShape {
+        /// The ID of the app client that the session configuration applies to.
+        public let clientId: String?
+        /// The SSO session settings for the app client.
+        public let ssoSession: ClientSSOSessionConfigType?
+        /// The ID of the user pool that contains the app client.
+        public let userPoolId: String?
+
+        @inlinable
+        public init(clientId: String? = nil, ssoSession: ClientSSOSessionConfigType? = nil, userPoolId: String? = nil) {
+            self.clientId = clientId
+            self.ssoSession = ssoSession
+            self.userPoolId = userPoolId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case ssoSession = "SSOSession"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
     public struct GetUserPoolMfaConfigRequest: AWSEncodableShape {
         /// The ID of the user pool where you want to query WebAuthn and MFA configuration.
         public let userPoolId: String
@@ -5508,6 +6275,48 @@ extension CognitoIdentityProvider {
             case smsMfaConfiguration = "SmsMfaConfiguration"
             case softwareTokenMfaConfiguration = "SoftwareTokenMfaConfiguration"
             case webAuthnConfiguration = "WebAuthnConfiguration"
+        }
+    }
+
+    public struct GetUserPoolSessionConfigurationRequest: AWSEncodableShape {
+        /// The ID of the user pool where you want to retrieve the session configuration.
+        public let userPoolId: String
+
+        @inlinable
+        public init(userPoolId: String) {
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct GetUserPoolSessionConfigurationResponse: AWSDecodableShape {
+        /// The pool-wide token session settings for the user pool.
+        public let tokenSession: UserPoolTokenSessionConfigType?
+        /// The ID of the user pool that the session configuration applies to.
+        public let userPoolId: String?
+        /// Indicates whether session tracking is enabled for the user pool.
+        public let userSessionTracking: UserSessionTrackingType?
+
+        @inlinable
+        public init(tokenSession: UserPoolTokenSessionConfigType? = nil, userPoolId: String? = nil, userSessionTracking: UserSessionTrackingType? = nil) {
+            self.tokenSession = tokenSession
+            self.userPoolId = userPoolId
+            self.userSessionTracking = userSessionTracking
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tokenSession = "TokenSession"
+            case userPoolId = "UserPoolId"
+            case userSessionTracking = "UserSessionTracking"
         }
     }
 
@@ -5647,6 +6456,8 @@ extension CognitoIdentityProvider {
     }
 
     public struct IdentityProviderType: AWSDecodableShape {
+        /// A mapping between the authentication context class reference (ACR) levels of your user pool and the ACR values of the external OpenID Connect (OIDC) identity provider (IdP), so that your application gets a consistent step-up experience regardless of which IdP authenticated the user. The map is keyed by level, from Level1 through Level4.
+        public let acrMapping: [String: String]?
         /// A mapping of IdP attributes to standard and custom user pool attributes.
         public let attributeMapping: [String: String]?
         /// The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
@@ -5670,7 +6481,8 @@ extension CognitoIdentityProvider {
         public let userPoolId: String?
 
         @inlinable
-        public init(attributeMapping: [String: String]? = nil, creationDate: Date? = nil, idpIdentifiers: [String]? = nil, lastModifiedDate: Date? = nil, providerDetails: [String: String]? = nil, providerName: String? = nil, providerType: IdentityProviderTypeType? = nil, userPoolId: String? = nil) {
+        public init(acrMapping: [String: String]? = nil, attributeMapping: [String: String]? = nil, creationDate: Date? = nil, idpIdentifiers: [String]? = nil, lastModifiedDate: Date? = nil, providerDetails: [String: String]? = nil, providerName: String? = nil, providerType: IdentityProviderTypeType? = nil, userPoolId: String? = nil) {
+            self.acrMapping = acrMapping
             self.attributeMapping = attributeMapping
             self.creationDate = creationDate
             self.idpIdentifiers = idpIdentifiers
@@ -5682,6 +6494,7 @@ extension CognitoIdentityProvider {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acrMapping = "AcrMapping"
             case attributeMapping = "AttributeMapping"
             case creationDate = "CreationDate"
             case idpIdentifiers = "IdpIdentifiers"
@@ -5724,7 +6537,7 @@ extension CognitoIdentityProvider {
         public let analyticsMetadata: AnalyticsMetadataType?
         /// The authentication flow that you want to initiate. Each AuthFlow has linked AuthParameters that you must submit. The following are some example flows.  USER_AUTH  The entry point for choice-based authentication with passwords, one-time passwords, and WebAuthn authenticators. Request a preferred authentication type or review available authentication types. From the offered authentication types, select one in a challenge response and then authenticate with that method in an additional challenge response. To activate this setting, your user pool must be in the  Essentials tier or higher.  USER_SRP_AUTH  Username-password authentication with the Secure Remote Password (SRP) protocol. For more information, see Use SRP password verification in custom authentication flow.  REFRESH_TOKEN_AUTH and REFRESH_TOKEN  Receive new ID and access tokens when you pass a REFRESH_TOKEN parameter with a valid refresh token as the value. For more information, see Using the refresh token.  CUSTOM_AUTH  Custom authentication with Lambda triggers. For more information, see Custom authentication challenge Lambda triggers.  USER_PASSWORD_AUTH  Client-side username-password authentication with the password sent directly in the request. For more information about client-side and server-side authentication, see SDK authorization models.    ADMIN_USER_PASSWORD_AUTH is a flow type of AdminInitiateAuth and isn't valid for InitiateAuth. ADMIN_NO_SRP_AUTH is a legacy server-side username-password flow and isn't valid for InitiateAuth.
         public let authFlow: AuthFlowType
-        /// The authentication parameters. These are inputs corresponding to the AuthFlow that you're invoking. The following are some authentication flows and their parameters. Add a SECRET_HASH parameter if your app client has a client secret. Add DEVICE_KEY if you want to bypass multi-factor authentication with a remembered device.   USER_AUTH     USERNAME (required)    PREFERRED_CHALLENGE. If you don't provide a value for PREFERRED_CHALLENGE, Amazon Cognito responds with the AvailableChallenges parameter that specifies the available sign-in methods.    USER_SRP_AUTH     USERNAME (required)    SRP_A (required)    USER_PASSWORD_AUTH     USERNAME (required)    PASSWORD (required)    REFRESH_TOKEN_AUTH/REFRESH_TOKEN     REFRESH_TOKEN(required)    CUSTOM_AUTH     USERNAME (required)    ChallengeName: SRP_A (when doing SRP authentication before custom challenges)    SRP_A: (An SRP_A value) (when doing SRP authentication before custom challenges)     For more information about SECRET_HASH, see Computing secret hash values. For information about DEVICE_KEY, see Working with user devices in your user pool.
+        /// The authentication parameters. These are inputs corresponding to the AuthFlow that you're invoking. The following are some authentication flows and their parameters. Add a SECRET_HASH parameter if your app client has a client secret. Add DEVICE_KEY if you want to bypass multi-factor authentication with a remembered device.   USER_AUTH     USERNAME (required)    PREFERRED_CHALLENGE. If you don't provide a value for PREFERRED_CHALLENGE, Amazon Cognito responds with the AvailableChallenges parameter that specifies the available sign-in methods.    TARGET_ACR_VALUES. An optional, space-separated list of the authentication context class reference (ACR) level URIs that you want the user to reach. List the levels in priority order, from highest to lowest. Amazon Cognito attempts the highest-priority level that the user can satisfy, and falls back through the list. Amazon Cognito ignores any value that it doesn't recognize. If none of the requested values are valid, Amazon Cognito returns an error. Requesting step-up authentication with this parameter requires the Essentials or Plus feature plan. On a lower feature plan, InitiateAuth returns a FeatureUnavailableInTierException. USERNAME is required. When you provide an ACCESS_TOKEN, you must also provide TARGET_ACR_VALUES. Amazon Cognito returns an error if you provide an ACCESS_TOKEN without TARGET_ACR_VALUES. The USERNAME that you provide must match the user that the ACCESS_TOKEN was issued for. For more information about step-up authentication and how Amazon Cognito handles multi-factor authentication requirements, see Step-up authentication with ACR and AMR in the Amazon Cognito Developer Guide.    MAX_AGE. An optional integer that sets the maximum number of seconds allowed since the user last authenticated. If the user's most recent authentication is older than this value, Amazon Cognito discards the authentication-methods credit from any access token that you provide and processes the request as a fresh authentication toward the target level. The access token itself remains valid.    USER_SRP_AUTH     USERNAME (required)    SRP_A (required)    USER_PASSWORD_AUTH     USERNAME (required)    PASSWORD (required)    REFRESH_TOKEN_AUTH/REFRESH_TOKEN     REFRESH_TOKEN(required)    CUSTOM_AUTH     USERNAME (required)    ChallengeName: SRP_A (when doing SRP authentication before custom challenges)    SRP_A: (An SRP_A value) (when doing SRP authentication before custom challenges)     For more information about SECRET_HASH, see Computing secret hash values. For information about DEVICE_KEY, see Working with user devices in your user pool.
         public let authParameters: [String: String]?
         /// The ID of the app client that your user wants to sign in to.
         public let clientId: String
@@ -5763,7 +6576,7 @@ extension CognitoIdentityProvider {
                 try validate($0.key, name: "clientMetadata.key", parent: name, max: 131072)
                 try validate($0.value, name: "clientMetadata[\"\($0.key)\"]", parent: name, max: 131072)
             }
-            try self.validate(self.session, name: "session", parent: name, max: 2048)
+            try self.validate(self.session, name: "session", parent: name, max: 4096)
             try self.validate(self.session, name: "session", parent: name, min: 20)
             try self.userContextData?.validate(name: "\(name).userContextData")
         }
@@ -5809,6 +6622,44 @@ extension CognitoIdentityProvider {
             case challengeName = "ChallengeName"
             case challengeParameters = "ChallengeParameters"
             case session = "Session"
+        }
+    }
+
+    public struct InitiatePointInTimeRecoveryRequest: AWSEncodableShape {
+        /// The point in time that you want to recover your user pool to. Amazon Cognito reverts changes to user data that occurred after this time. The recovery point must be at least 15 minutes in the past and within the recovery period of your user pool feature plan: up to 1 day in the past with the Essentials feature plan, or up to 14 days in the past with the Plus feature plan.
+        public let restoreTimestamp: Date
+        /// The ID of the user pool that you want to recover.
+        public let userPoolId: String
+
+        @inlinable
+        public init(restoreTimestamp: Date, userPoolId: String) {
+            self.restoreTimestamp = restoreTimestamp
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoreTimestamp = "RestoreTimestamp"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct InitiatePointInTimeRecoveryResponse: AWSDecodableShape {
+        /// The details of the recovery that you initiated. Includes the recovery ID that you can use in later requests to describe, start, or cancel the recovery.
+        public let restoration: RestorationType?
+
+        @inlinable
+        public init(restoration: RestorationType? = nil) {
+            self.restoration = restoration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoration = "Restoration"
         }
     }
 
@@ -6025,6 +6876,113 @@ extension CognitoIdentityProvider {
         }
     }
 
+    public struct ListCIMDPoliciesRequest: AWSEncodableShape {
+        /// The maximum number of CIMD policies that you want Amazon Cognito to return in the response.
+        public let maxResults: Int?
+        /// This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
+        public let nextToken: String?
+        /// The ID of the user pool whose CIMD policies you want to list.
+        public let userPoolId: String
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, userPoolId: String) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 60)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct ListCIMDPoliciesResponse: AWSDecodableShape {
+        /// A summary of each CIMD policy in the user pool.
+        public let cimdPolicies: [CIMDPolicySummaryType]
+        /// The identifier that Amazon Cognito returned with the previous request to this operation. When you include a pagination token in your request, Amazon Cognito returns the next set of items in the list. By use of this token, you can paginate through the full list of items.
+        public let nextToken: String?
+
+        @inlinable
+        public init(cimdPolicies: [CIMDPolicySummaryType], nextToken: String? = nil) {
+            self.cimdPolicies = cimdPolicies
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cimdPolicies = "CIMDPolicies"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListClientMetadataURLsRequest: AWSEncodableShape {
+        /// The ID of the CIMD policy whose client metadata document URLs you want to list.
+        public let cimdPolicyId: String
+        /// The maximum number of URLs that you want Amazon Cognito to return in the response.
+        public let maxResults: Int?
+        /// This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
+        public let nextToken: String?
+        /// The ID of the user pool that contains the CIMD policy.
+        public let userPoolId: String
+
+        @inlinable
+        public init(cimdPolicyId: String, maxResults: Int? = nil, nextToken: String? = nil, userPoolId: String) {
+            self.cimdPolicyId = cimdPolicyId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, max: 64)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, min: 1)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 60)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cimdPolicyId = "CIMDPolicyId"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct ListClientMetadataURLsResponse: AWSDecodableShape {
+        /// The client metadata document URLs for the CIMD policy, with the cache state of each URL.
+        public let clientMetadataURLs: [ClientMetadataURLType]
+        /// The identifier that Amazon Cognito returned with the previous request to this operation. When you include a pagination token in your request, Amazon Cognito returns the next set of items in the list. By use of this token, you can paginate through the full list of items.
+        public let nextToken: String?
+
+        @inlinable
+        public init(clientMetadataURLs: [ClientMetadataURLType], nextToken: String? = nil) {
+            self.clientMetadataURLs = clientMetadataURLs
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientMetadataURLs = "ClientMetadataURLs"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListDevicesRequest: AWSEncodableShape {
         /// A valid access token that Amazon Cognito issued to the currently signed-in user. Must include a scope claim for
         /// aws.cognito.signin.user.admin.
@@ -6190,6 +7148,62 @@ extension CognitoIdentityProvider {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case providers = "Providers"
+        }
+    }
+
+    public struct ListPointInTimeRecoveriesRequest: AWSEncodableShape {
+        /// The maximum number of recoveries that you want Amazon Cognito to return in the response. Valid values are 1 through 60. The default value is 60.
+        public let maxResults: Int?
+        /// This API operation returns a limited number of results. The pagination token is
+        /// an identifier that you can present in an additional API request with the same parameters. When
+        /// you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+        /// Subsequent requests return a new pagination token. By use of this token, you can paginate
+        /// through the full list of items.
+        public let nextToken: String?
+        /// The ID of the user pool where you want to list point-in-time recoveries.
+        public let userPoolId: String
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, userPoolId: String) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 60)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct ListPointInTimeRecoveriesResponse: AWSDecodableShape {
+        /// The identifier that Amazon Cognito returned with the previous request to this operation. When
+        /// you include a pagination token in your request, Amazon Cognito returns the next set of items in
+        /// the list. By use of this token, you can paginate through the full list of items.
+        public let nextToken: String?
+        /// A summary of each requested recovery, including its ID, status, and the point in time that it restores the user pool to.
+        public let restorations: [RestorationDescriptionType]?
+
+        @inlinable
+        public init(nextToken: String? = nil, restorations: [RestorationDescriptionType]? = nil) {
+            self.nextToken = nextToken
+            self.restorations = restorations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case restorations = "Restorations"
         }
     }
 
@@ -6455,6 +7469,8 @@ extension CognitoIdentityProvider {
     }
 
     public struct ListUserPoolClientsRequest: AWSEncodableShape {
+        /// Returns only app clients of this type. For dynamic client registration (DCR) and other app clients, the following values are valid.  REGULAR  An app client not created through dynamic client registration.  DCR  An app client created through dynamic client registration.   If you omit ClientType, the response includes app clients of all types. When you set this filter, a page of results can contain fewer app clients than MaxResults, or none, while the response still includes a NextToken. Continue to request pages until the response has no NextToken. The app clients in the response don't include their type. To get the type of an app client, call DescribeUserPoolClient.
+        public let clientType: ClientTypeType?
         /// The maximum number of app clients that you want Amazon Cognito to return in the response.
         public let maxResults: Int?
         /// This API operation returns a limited number of results. The pagination token is
@@ -6467,7 +7483,8 @@ extension CognitoIdentityProvider {
         public let userPoolId: String
 
         @inlinable
-        public init(maxResults: Int? = nil, nextToken: String? = nil, userPoolId: String) {
+        public init(clientType: ClientTypeType? = nil, maxResults: Int? = nil, nextToken: String? = nil, userPoolId: String) {
+            self.clientType = clientType
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.userPoolId = userPoolId
@@ -6485,6 +7502,7 @@ extension CognitoIdentityProvider {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case clientType = "ClientType"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
             case userPoolId = "UserPoolId"
@@ -6601,6 +7619,49 @@ extension CognitoIdentityProvider {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case userPools = "UserPools"
+        }
+    }
+
+    public struct ListUserSessionsRequest: AWSEncodableShape {
+        /// A valid access token that Amazon Cognito issued to the user whose sessions you want to list. Amazon Cognito derives the user pool and username from this token.
+        public let accessToken: String
+        /// A pagination token that Amazon Cognito returned in a previous response. Use this value to retrieve the next page of results if a NextToken was included in a prior response.
+        public let nextToken: String?
+
+        @inlinable
+        public init(accessToken: String, nextToken: String? = nil) {
+            self.accessToken = accessToken
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accessToken, name: "accessToken", parent: name, pattern: "^[A-Za-z0-9-_=.]+$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 131072)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessToken = "AccessToken"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListUserSessionsResponse: AWSDecodableShape {
+        /// The pagination token to use in a subsequent request to retrieve the next page of results.
+        public let nextToken: String?
+        /// A list of the user's active sessions. Each element describes one token session or SSO session.
+        public let sessions: [SessionDescriptionType]?
+
+        @inlinable
+        public init(nextToken: String? = nil, sessions: [SessionDescriptionType]? = nil) {
+            self.nextToken = nextToken
+            self.sessions = sessions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case sessions = "Sessions"
         }
     }
 
@@ -7342,6 +8403,8 @@ extension CognitoIdentityProvider {
     public struct ResourceServerType: AWSDecodableShape {
         /// A unique resource server identifier for the resource server. The identifier can be an API friendly name like solar-system-data. You can also set an API URL like https://solar-system-data-api.example.com as your identifier. Amazon Cognito represents scopes in the access token in the format $resource-server-identifier/$scope. Longer scope-identifier strings increase the size of your access tokens.
         public let identifier: String?
+        /// This value is reserved for resource servers that Amazon Cognito manages. Resource servers that you create don't have this value.
+        public let managedBy: ResourceServerManagedByType?
         /// The name of the resource server.
         public let name: String?
         /// A list of scopes that are defined for the resource server.
@@ -7350,8 +8413,9 @@ extension CognitoIdentityProvider {
         public let userPoolId: String?
 
         @inlinable
-        public init(identifier: String? = nil, name: String? = nil, scopes: [ResourceServerScopeType]? = nil, userPoolId: String? = nil) {
+        public init(identifier: String? = nil, managedBy: ResourceServerManagedByType? = nil, name: String? = nil, scopes: [ResourceServerScopeType]? = nil, userPoolId: String? = nil) {
             self.identifier = identifier
+            self.managedBy = managedBy
             self.name = name
             self.scopes = scopes
             self.userPoolId = userPoolId
@@ -7359,6 +8423,7 @@ extension CognitoIdentityProvider {
 
         private enum CodingKeys: String, CodingKey {
             case identifier = "Identifier"
+            case managedBy = "ManagedBy"
             case name = "Name"
             case scopes = "Scopes"
             case userPoolId = "UserPoolId"
@@ -7417,7 +8482,7 @@ extension CognitoIdentityProvider {
                 try validate($0.key, name: "clientMetadata.key", parent: name, max: 131072)
                 try validate($0.value, name: "clientMetadata[\"\($0.key)\"]", parent: name, max: 131072)
             }
-            try self.validate(self.session, name: "session", parent: name, max: 2048)
+            try self.validate(self.session, name: "session", parent: name, max: 4096)
             try self.validate(self.session, name: "session", parent: name, min: 20)
             try self.userContextData?.validate(name: "\(name).userContextData")
         }
@@ -7436,6 +8501,8 @@ extension CognitoIdentityProvider {
     public struct RespondToAuthChallengeResponse: AWSDecodableShape {
         /// The outcome of a successful authentication process. After your application has passed all challenges, Amazon Cognito returns an AuthenticationResult with the JSON web tokens (JWTs) that indicate successful sign-in.
         public let authenticationResult: AuthenticationResultType?
+        /// This response parameter lists the available authentication challenges that users can select from in choice-based authentication. For example, they might be able to choose between passkey authentication, a one-time password from an SMS message, and a traditional password.
+        public let availableChallenges: [ChallengeNameType]?
         /// The name of the next challenge that you must respond to. Possible challenges include the following:  All of the following challenges require USERNAME and, when the app client has a client secret, SECRET_HASH in the parameters. Include a  DEVICE_KEY for device authentication.     WEB_AUTHN: Respond to the challenge with the results of a successful authentication with a WebAuthn authenticator, or passkey, as  CREDENTIAL. Examples of WebAuthn authenticators include  biometric devices and security keys.    PASSWORD: Respond with the user's password as PASSWORD.    PASSWORD_SRP: Respond with the initial SRP secret as SRP_A.    SELECT_CHALLENGE: Respond with a challenge selection as ANSWER.  It must be one of the challenge types in the AvailableChallenges response  parameter. Add the parameters of the selected challenge, for example USERNAME and SMS_OTP.    SMS_MFA: Respond with the code that your user pool delivered in an SMS message, as SMS_MFA_CODE     EMAIL_MFA: Respond with the code that your user pool delivered in an email message, as EMAIL_MFA_CODE     EMAIL_OTP: Respond with the code that your user pool delivered in an email message, as EMAIL_OTP_CODE .    SMS_OTP: Respond with the code that your user pool delivered in an SMS message, as SMS_OTP_CODE.    PASSWORD_VERIFIER: Respond with the second stage of SRP secrets as PASSWORD_CLAIM_SIGNATURE, PASSWORD_CLAIM_SECRET_BLOCK,  and TIMESTAMP.    CUSTOM_CHALLENGE: This is returned if your custom authentication flow determines that the user should pass another challenge before tokens are issued. The parameters of the challenge are determined by your Lambda function and issued in the ChallengeParameters of a challenge response.    DEVICE_SRP_AUTH: Respond with the initial parameters of device SRP  authentication. For more information, see Signing in with a device.    DEVICE_PASSWORD_VERIFIER: Respond with PASSWORD_CLAIM_SIGNATURE, PASSWORD_CLAIM_SECRET_BLOCK, and TIMESTAMP after client-side SRP calculations. For more information, see Signing in with a device.    NEW_PASSWORD_REQUIRED: For users who are required to change their passwords after successful first login. Respond to this challenge with  NEW_PASSWORD and any required attributes that Amazon Cognito returned in  the requiredAttributes parameter. You can also set values for  attributes that aren't required by your user pool and that your app client  can write. Amazon Cognito only returns this challenge for users who have temporary passwords. When you create passwordless users, you must provide values for all required  attributes.  In a NEW_PASSWORD_REQUIRED challenge response, you can't modify a required attribute that already has a value.
         /// In AdminRespondToAuthChallenge or RespondToAuthChallenge, set a value for any keys that Amazon Cognito returned in the
         /// requiredAttributes parameter, then use the AdminUpdateUserAttributes or UpdateUserAttributes API
@@ -7447,8 +8514,9 @@ extension CognitoIdentityProvider {
         public let session: String?
 
         @inlinable
-        public init(authenticationResult: AuthenticationResultType? = nil, challengeName: ChallengeNameType? = nil, challengeParameters: [String: String]? = nil, session: String? = nil) {
+        public init(authenticationResult: AuthenticationResultType? = nil, availableChallenges: [ChallengeNameType]? = nil, challengeName: ChallengeNameType? = nil, challengeParameters: [String: String]? = nil, session: String? = nil) {
             self.authenticationResult = authenticationResult
+            self.availableChallenges = availableChallenges
             self.challengeName = challengeName
             self.challengeParameters = challengeParameters
             self.session = session
@@ -7456,9 +8524,88 @@ extension CognitoIdentityProvider {
 
         private enum CodingKeys: String, CodingKey {
             case authenticationResult = "AuthenticationResult"
+            case availableChallenges = "AvailableChallenges"
             case challengeName = "ChallengeName"
             case challengeParameters = "ChallengeParameters"
             case session = "Session"
+        }
+    }
+
+    public struct RestorationDescriptionType: AWSDecodableShape {
+        /// The ID of the recovery.
+        public let restoreId: String?
+        /// The status of the recovery. For a description of each status, see the RestoreStatus parameter of RestorationType.
+        public let restoreStatus: RestoreStatusType?
+        /// The point in time that the recovery restores the user pool to.
+        public let restoreTimestamp: Date?
+
+        @inlinable
+        public init(restoreId: String? = nil, restoreStatus: RestoreStatusType? = nil, restoreTimestamp: Date? = nil) {
+            self.restoreId = restoreId
+            self.restoreStatus = restoreStatus
+            self.restoreTimestamp = restoreTimestamp
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoreId = "RestoreId"
+            case restoreStatus = "RestoreStatus"
+            case restoreTimestamp = "RestoreTimestamp"
+        }
+    }
+
+    public struct RestorationType: AWSDecodableShape {
+        /// The ID of the recovery. Use this ID in requests to describe, start, or cancel the recovery.
+        public let restoreId: String?
+        /// The recovery preview. For each type of entity, the preview shows the number of entities that the recovery creates, updates, and deletes. The preview doesn't include user data. Amazon Cognito returns the preview when it's available.
+        public let restorePreview: [RestorePreviewType]?
+        /// The status of the recovery. Can be one of the following values.  PREVIEW_GENERATING  Amazon Cognito is generating the recovery preview, which might not be available immediately. Write operations in the user pool are paused.  PREVIEW_GENERATED  The recovery preview is ready for review. Write operations in the user pool are paused. Within 24 hours after you initiate the recovery, apply it with a StartPointInTimeRecovery request or discard it with a CancelPointInTimeRecovery request.  PREVIEW_CANCELLED  You canceled the recovery. Amazon Cognito resumed write operations and didn't change your user pool data.  PREVIEW_GENERATION_FAILED  Amazon Cognito couldn't generate the recovery preview. Amazon Cognito resumed write operations and didn't change your user pool data. You can initiate a new recovery.  PREVIEW_EXPIRED  You didn't start or cancel the recovery within 24 hours after you initiated it. Amazon Cognito resumed write operations and didn't change your user pool data.  RESTORING  Amazon Cognito is restoring user data in the user pool to its state at the recovery point. Write operations in the user pool are paused.  RESTORE_COMPLETED  Amazon Cognito restored your user pool to its state at the recovery point and resumed write operations.  TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE  The recovery encountered an internal error. Write operations in the user pool remain paused. Amazon Web Services Support contacts you through a support case to resolve the issue.  AWS_ABORTED  Amazon Cognito stopped the recovery because of an internal failure. Write operations in the user pool remain paused, and you can't cancel or retry the recovery. Amazon Web Services Support contacts you through a support case to resolve the issue.
+        public let restoreStatus: RestoreStatusType?
+        /// The point in time that the recovery restores the user pool to.
+        public let restoreTimestamp: Date?
+        /// The end of the period of changes that the recovery reverts. This time is shortly after the time that you initiated the recovery. The recovery reverts changes to user data that occurred between RestoreTimestamp and TriggerTimestamp.
+        public let triggerTimestamp: Date?
+
+        @inlinable
+        public init(restoreId: String? = nil, restorePreview: [RestorePreviewType]? = nil, restoreStatus: RestoreStatusType? = nil, restoreTimestamp: Date? = nil, triggerTimestamp: Date? = nil) {
+            self.restoreId = restoreId
+            self.restorePreview = restorePreview
+            self.restoreStatus = restoreStatus
+            self.restoreTimestamp = restoreTimestamp
+            self.triggerTimestamp = triggerTimestamp
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoreId = "RestoreId"
+            case restorePreview = "RestorePreview"
+            case restoreStatus = "RestoreStatus"
+            case restoreTimestamp = "RestoreTimestamp"
+            case triggerTimestamp = "TriggerTimestamp"
+        }
+    }
+
+    public struct RestorePreviewType: AWSDecodableShape {
+        /// The number of entities of this type that the recovery creates. These entities existed at the recovery point and were deleted after it.
+        public let createCount: Int64?
+        /// The number of entities of this type that the recovery deletes. These entities were created after the recovery point.
+        public let deleteCount: Int64?
+        /// The type of user pool entity that the recovery changes. Can be one of the following values.  Users  User profiles, including their attributes.  Groups  User pool groups.  User MFAs  The MFA settings of users.  Passkeys  The passkeys that users registered.
+        public let entity: String?
+        /// The number of entities of this type that the recovery reverts to their state at the recovery point. These entities were modified after the recovery point.
+        public let updateCount: Int64?
+
+        @inlinable
+        public init(createCount: Int64? = nil, deleteCount: Int64? = nil, entity: String? = nil, updateCount: Int64? = nil) {
+            self.createCount = createCount
+            self.deleteCount = deleteCount
+            self.entity = entity
+            self.updateCount = updateCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createCount = "CreateCount"
+            case deleteCount = "DeleteCount"
+            case entity = "Entity"
+            case updateCount = "UpdateCount"
         }
     }
 
@@ -7467,13 +8614,16 @@ extension CognitoIdentityProvider {
         public let clientId: String
         /// The client secret of the requested app client, if the client has a secret.
         public let clientSecret: String?
+        /// Specifies whether to also revoke the SSO session that is linked to the token session being revoked. NONE, the default, revokes only the token session that is associated with the refresh token. LINKED also revokes the parent SSO session that the token session came through; the other token sessions that came through that SSO session aren't revoked. LINKED has no effect when session tracking is disabled or when the token session has no parent SSO session.
+        public let revokeAssociatedSessions: RevokeAssociatedSessionsType?
         /// The refresh token that you want to revoke.
         public let token: String
 
         @inlinable
-        public init(clientId: String, clientSecret: String? = nil, token: String) {
+        public init(clientId: String, clientSecret: String? = nil, revokeAssociatedSessions: RevokeAssociatedSessionsType? = nil, token: String) {
             self.clientId = clientId
             self.clientSecret = clientSecret
+            self.revokeAssociatedSessions = revokeAssociatedSessions
             self.token = token
         }
 
@@ -7490,11 +8640,45 @@ extension CognitoIdentityProvider {
         private enum CodingKeys: String, CodingKey {
             case clientId = "ClientId"
             case clientSecret = "ClientSecret"
+            case revokeAssociatedSessions = "RevokeAssociatedSessions"
             case token = "Token"
         }
     }
 
     public struct RevokeTokenResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct RevokeUserSessionRequest: AWSEncodableShape {
+        /// A valid access token that Amazon Cognito issued to the user. Amazon Cognito uses this token to authorize the request and to identify the user.
+        public let accessToken: String
+        /// Specifies whether to also revoke the sessions that are linked to the targeted session. NONE, the default, revokes only the targeted session. LINKED also revokes the directly linked session or sessions, interpreted relative to the type of the targeted session: revoking a token session also revokes the parent SSO session it came through, and revoking an SSO session also revokes the token sessions that came through it. The set of linked sessions is eventually consistent, so associated sessions are typically revoked within a few seconds.
+        public let revokeAssociatedSessions: RevokeAssociatedSessionsType?
+        /// The ID of the session to revoke. This is a 28-character string of lowercase letters and digits, prefixed with tkn for a token session or sso for an SSO session. This value can't identify the caller's own current session.
+        public let sessionId: String
+
+        @inlinable
+        public init(accessToken: String, revokeAssociatedSessions: RevokeAssociatedSessionsType? = nil, sessionId: String) {
+            self.accessToken = accessToken
+            self.revokeAssociatedSessions = revokeAssociatedSessions
+            self.sessionId = sessionId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accessToken, name: "accessToken", parent: name, pattern: "^[A-Za-z0-9-_=.]+$")
+            try self.validate(self.sessionId, name: "sessionId", parent: name, max: 28)
+            try self.validate(self.sessionId, name: "sessionId", parent: name, min: 28)
+            try self.validate(self.sessionId, name: "sessionId", parent: name, pattern: "^(tkn|sso)[a-z0-9]{25}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessToken = "AccessToken"
+            case revokeAssociatedSessions = "RevokeAssociatedSessions"
+            case sessionId = "SessionId"
+        }
+    }
+
+    public struct RevokeUserSessionResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -7661,6 +8845,74 @@ extension CognitoIdentityProvider {
             case numberAttributeConstraints = "NumberAttributeConstraints"
             case required = "Required"
             case stringAttributeConstraints = "StringAttributeConstraints"
+        }
+    }
+
+    public struct SessionDescriptionType: AWSDecodableShape {
+        /// The ID of the app client that the session belongs to.
+        public let clientId: String?
+        /// The date and time when the session was created.
+        public let createDate: Date?
+        /// A description of the device associated with the most recent activity on the session, derived from the parsed user agent (operating system and browser or app). Amazon Cognito overwrites this value on each sign-in, refresh, and rotation. The value can be unknown. The maximum length is 1,024 characters.
+        public let deviceType: String?
+        /// Specifies whether this session matches the access token supplied in the request. This value is always false for the AdminListUserSessions operation, which doesn't take an access token.
+        public let isCurrentSession: Bool?
+        /// The date and time of the most recent activity on the session. For a token session, this is the most recent token refresh or rotation; a new authentication creates a new token session rather than updating an existing one. For an SSO session, this is the most recent authentication, token grant, or token rotation.
+        public let lastActiveDate: Date?
+        /// The IP address associated with the most recent activity on the session. Amazon Cognito overwrites this value on each refresh and rotation. The maximum length is 128 characters.
+        public let lastIPAddress: String?
+        /// The geographic location of the most recent activity on the session, derived from the IP address.
+        public let lastLocation: SessionLocationType?
+        /// For a token session, the ID of the SSO session that the token session originated from. This value is null for sessions that were initiated through the API and didn't come through an SSO session. Amazon Cognito returns this value for token sessions only.
+        public let originSessionId: String?
+        /// The unique identifier for the session. This is a 28-character string of lowercase letters and digits, prefixed with tkn for a token session or sso for an SSO session.
+        public let sessionId: String?
+        /// The type of the session. Valid values are TOKEN and SSO.
+        public let sessionType: SessionTypeType?
+
+        @inlinable
+        public init(clientId: String? = nil, createDate: Date? = nil, deviceType: String? = nil, isCurrentSession: Bool? = nil, lastActiveDate: Date? = nil, lastIPAddress: String? = nil, lastLocation: SessionLocationType? = nil, originSessionId: String? = nil, sessionId: String? = nil, sessionType: SessionTypeType? = nil) {
+            self.clientId = clientId
+            self.createDate = createDate
+            self.deviceType = deviceType
+            self.isCurrentSession = isCurrentSession
+            self.lastActiveDate = lastActiveDate
+            self.lastIPAddress = lastIPAddress
+            self.lastLocation = lastLocation
+            self.originSessionId = originSessionId
+            self.sessionId = sessionId
+            self.sessionType = sessionType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case createDate = "CreateDate"
+            case deviceType = "DeviceType"
+            case isCurrentSession = "IsCurrentSession"
+            case lastActiveDate = "LastActiveDate"
+            case lastIPAddress = "LastIPAddress"
+            case lastLocation = "LastLocation"
+            case originSessionId = "OriginSessionId"
+            case sessionId = "SessionId"
+            case sessionType = "SessionType"
+        }
+    }
+
+    public struct SessionLocationType: AWSDecodableShape {
+        /// The city of the most recent activity on the session, derived from the IP address. This value can be null if geo-IP resolution fails. The maximum length is 256 characters.
+        public let city: String?
+        /// The country of the most recent activity on the session, derived from the IP address and returned in English (for example, United States). This is a country name as returned by the geo-IP database, not an ISO country code, and can be unknown if geo-IP resolution fails.
+        public let country: String?
+
+        @inlinable
+        public init(city: String? = nil, country: String? = nil) {
+            self.city = city
+            self.country = country
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case city = "City"
+            case country = "Country"
         }
     }
 
@@ -7851,6 +9103,60 @@ extension CognitoIdentityProvider {
         public init() {}
     }
 
+    public struct SetUserPoolClientSessionConfigurationRequest: AWSEncodableShape {
+        /// The ID of the app client that you want to configure.
+        public let clientId: String
+        /// The SSO session settings for the app client.
+        public let ssoSession: ClientSSOSessionConfigType
+        /// The ID of the user pool that contains the app client.
+        public let userPoolId: String
+
+        @inlinable
+        public init(clientId: String, ssoSession: ClientSSOSessionConfigType, userPoolId: String) {
+            self.clientId = clientId
+            self.ssoSession = ssoSession
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 128)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.validate(self.clientId, name: "clientId", parent: name, pattern: "^[\\w+]+$")
+            try self.ssoSession.validate(name: "\(name).ssoSession")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case ssoSession = "SSOSession"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct SetUserPoolClientSessionConfigurationResponse: AWSDecodableShape {
+        /// The ID of the app client that the session configuration was applied to.
+        public let clientId: String?
+        /// The SSO session settings that were applied to the app client.
+        public let ssoSession: ClientSSOSessionConfigType?
+        /// The ID of the user pool that contains the app client.
+        public let userPoolId: String?
+
+        @inlinable
+        public init(clientId: String? = nil, ssoSession: ClientSSOSessionConfigType? = nil, userPoolId: String? = nil) {
+            self.clientId = clientId
+            self.ssoSession = ssoSession
+            self.userPoolId = userPoolId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case ssoSession = "SSOSession"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
     public struct SetUserPoolMfaConfigRequest: AWSEncodableShape {
         /// Sets configuration for user pool email message MFA and sign-in with one-time passwords (OTPs). Includes the subject and body of the email message template for sign-in and MFA messages. To activate this setting, your user pool must be in the  Essentials tier or higher.
         public let emailMfaConfiguration: EmailMfaConfigType?
@@ -7921,6 +9227,57 @@ extension CognitoIdentityProvider {
             case smsMfaConfiguration = "SmsMfaConfiguration"
             case softwareTokenMfaConfiguration = "SoftwareTokenMfaConfiguration"
             case webAuthnConfiguration = "WebAuthnConfiguration"
+        }
+    }
+
+    public struct SetUserPoolSessionConfigurationRequest: AWSEncodableShape {
+        /// The pool-wide token session settings to apply.
+        public let tokenSession: UserPoolTokenSessionConfigType
+        /// The ID of the user pool where you want to configure session tracking.
+        public let userPoolId: String
+        /// Specifies whether Amazon Cognito tracks sessions for users in the user pool. Set this value to ENABLED to turn on server-side session tracking, or DISABLED to turn it off. When you set this value to DISABLED while the user pool remains active, existing client-level session configurations are retained but dormant, and are reactivated when you enable tracking again.
+        public let userSessionTracking: UserSessionTrackingType
+
+        @inlinable
+        public init(tokenSession: UserPoolTokenSessionConfigType, userPoolId: String, userSessionTracking: UserSessionTrackingType) {
+            self.tokenSession = tokenSession
+            self.userPoolId = userPoolId
+            self.userSessionTracking = userSessionTracking
+        }
+
+        public func validate(name: String) throws {
+            try self.tokenSession.validate(name: "\(name).tokenSession")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tokenSession = "TokenSession"
+            case userPoolId = "UserPoolId"
+            case userSessionTracking = "UserSessionTracking"
+        }
+    }
+
+    public struct SetUserPoolSessionConfigurationResponse: AWSDecodableShape {
+        /// The pool-wide token session settings that were applied.
+        public let tokenSession: UserPoolTokenSessionConfigType?
+        /// The ID of the user pool that the session configuration was applied to.
+        public let userPoolId: String?
+        /// The session tracking setting that was applied to the user pool.
+        public let userSessionTracking: UserSessionTrackingType?
+
+        @inlinable
+        public init(tokenSession: UserPoolTokenSessionConfigType? = nil, userPoolId: String? = nil, userSessionTracking: UserSessionTrackingType? = nil) {
+            self.tokenSession = tokenSession
+            self.userPoolId = userPoolId
+            self.userSessionTracking = userSessionTracking
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tokenSession = "TokenSession"
+            case userPoolId = "UserPoolId"
+            case userSessionTracking = "UserSessionTracking"
         }
     }
 
@@ -8166,6 +9523,47 @@ extension CognitoIdentityProvider {
         private enum CodingKeys: String, CodingKey {
             case enabled = "Enabled"
             case preferredMfa = "PreferredMfa"
+        }
+    }
+
+    public struct StartPointInTimeRecoveryRequest: AWSEncodableShape {
+        /// The ID of the recovery that you want to start. Amazon Cognito returns this ID in the response to an InitiatePointInTimeRecovery request.
+        public let restoreId: String
+        /// The ID of the user pool that contains the recovery that you want to start.
+        public let userPoolId: String
+
+        @inlinable
+        public init(restoreId: String, userPoolId: String) {
+            self.restoreId = restoreId
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.restoreId, name: "restoreId", parent: name, max: 36)
+            try self.validate(self.restoreId, name: "restoreId", parent: name, min: 36)
+            try self.validate(self.restoreId, name: "restoreId", parent: name, pattern: "^[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoreId = "RestoreId"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct StartPointInTimeRecoveryResponse: AWSDecodableShape {
+        /// The details of the recovery that you started, including its status.
+        public let restoration: RestorationType?
+
+        @inlinable
+        public init(restoration: RestorationType? = nil) {
+            self.restoration = restoration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case restoration = "Restoration"
         }
     }
 
@@ -8565,6 +9963,120 @@ extension CognitoIdentityProvider {
         public init() {}
     }
 
+    public struct UpdateCIMDPolicyRequest: AWSEncodableShape {
+        /// The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).
+        public let cacheDuration: Int?
+        /// The ID of the CIMD policy that you want to update.
+        public let cimdPolicyId: String
+        /// The ID of the app client that you want to associate with the CIMD policy.
+        public let clientId: String
+        /// A friendly name for the CIMD policy.
+        public let policyName: String?
+        /// One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the * wildcard character.
+        public let urlPatterns: [String]
+        /// The ID of the user pool that contains the CIMD policy.
+        public let userPoolId: String
+
+        @inlinable
+        public init(cacheDuration: Int? = nil, cimdPolicyId: String, clientId: String, policyName: String? = nil, urlPatterns: [String], userPoolId: String) {
+            self.cacheDuration = cacheDuration
+            self.cimdPolicyId = cimdPolicyId
+            self.clientId = clientId
+            self.policyName = policyName
+            self.urlPatterns = urlPatterns
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.cacheDuration, name: "cacheDuration", parent: name, max: 31556952)
+            try self.validate(self.cacheDuration, name: "cacheDuration", parent: name, min: 86400)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, max: 64)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, min: 1)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 128)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.validate(self.clientId, name: "clientId", parent: name, pattern: "^[\\w+]+$")
+            try self.validate(self.policyName, name: "policyName", parent: name, max: 32)
+            try self.validate(self.policyName, name: "policyName", parent: name, min: 1)
+            try self.validate(self.policyName, name: "policyName", parent: name, pattern: "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\p{Z}]+$")
+            try self.urlPatterns.forEach {
+                try validate($0, name: "urlPatterns[]", parent: name, max: 256)
+                try validate($0, name: "urlPatterns[]", parent: name, min: 12)
+                try validate($0, name: "urlPatterns[]", parent: name, pattern: "^https://[!$-;=@-\\[\\]_a-z~]+$")
+            }
+            try self.validate(self.urlPatterns, name: "urlPatterns", parent: name, max: 5)
+            try self.validate(self.urlPatterns, name: "urlPatterns", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cacheDuration = "CacheDuration"
+            case cimdPolicyId = "CIMDPolicyId"
+            case clientId = "ClientId"
+            case policyName = "PolicyName"
+            case urlPatterns = "URLPatterns"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct UpdateCIMDPolicyResponse: AWSDecodableShape {
+        /// The updated CIMD policy.
+        public let cimdPolicy: CIMDPolicyType
+
+        @inlinable
+        public init(cimdPolicy: CIMDPolicyType) {
+            self.cimdPolicy = cimdPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cimdPolicy = "CIMDPolicy"
+        }
+    }
+
+    public struct UpdateClientMetadataURLStateRequest: AWSEncodableShape {
+        /// The action to take on the cached client metadata document. REFRESH retrieves the document from the URL again. INVALIDATE removes the cached document.
+        public let action: CIMDCacheActionType
+        /// The ID of the CIMD policy that the URL belongs to.
+        public let cimdPolicyId: String
+        /// The client metadata document URL whose cache state you want to change.
+        public let url: String
+        /// The ID of the user pool that contains the CIMD policy.
+        public let userPoolId: String
+
+        @inlinable
+        public init(action: CIMDCacheActionType, cimdPolicyId: String, url: String, userPoolId: String) {
+            self.action = action
+            self.cimdPolicyId = cimdPolicyId
+            self.url = url
+            self.userPoolId = userPoolId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, max: 64)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, min: 1)
+            try self.validate(self.cimdPolicyId, name: "cimdPolicyId", parent: name, pattern: "^[a-z0-9]+$")
+            try self.validate(self.url, name: "url", parent: name, max: 256)
+            try self.validate(self.url, name: "url", parent: name, min: 12)
+            try self.validate(self.url, name: "url", parent: name, pattern: "^https://[^\\s]+$")
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, max: 55)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, min: 1)
+            try self.validate(self.userPoolId, name: "userPoolId", parent: name, pattern: "^[\\w-]+_[0-9a-zA-Z]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case cimdPolicyId = "CIMDPolicyId"
+            case url = "URL"
+            case userPoolId = "UserPoolId"
+        }
+    }
+
+    public struct UpdateClientMetadataURLStateResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct UpdateDeviceStatusRequest: AWSEncodableShape {
         /// A valid access token that Amazon Cognito issued to the currently signed-in user. Must include a scope claim for
         /// aws.cognito.signin.user.admin.
@@ -8658,6 +10170,8 @@ extension CognitoIdentityProvider {
     }
 
     public struct UpdateIdentityProviderRequest: AWSEncodableShape {
+        /// A mapping between the authentication context class reference (ACR) levels of your user pool and the ACR values of the external OpenID Connect (OIDC) identity provider (IdP). This mapping has the same behavior as it does when you create an identity provider. Only OIDC IdPs support ACR mapping. Setting AcrMapping is available in all feature plans. It isn't restricted to the Essentials or Plus feature plan.
+        public let acrMapping: [String: String]?
         /// A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.
         public let attributeMapping: [String: String]?
         /// An array of IdP identifiers, for example "IdPIdentifiers": [ "MyIdP", "MyIdP2" ]. Identifiers are friendly names that you can pass in the idp_identifier query parameter of requests to the Authorize endpoint to silently redirect to sign-in with the associated IdP. Identifiers in a domain format also enable the use of email-address matching with SAML providers.
@@ -8673,7 +10187,8 @@ extension CognitoIdentityProvider {
         public let userPoolId: String
 
         @inlinable
-        public init(attributeMapping: [String: String]? = nil, idpIdentifiers: [String]? = nil, providerDetails: [String: String]? = nil, providerName: String, userPoolId: String) {
+        public init(acrMapping: [String: String]? = nil, attributeMapping: [String: String]? = nil, idpIdentifiers: [String]? = nil, providerDetails: [String: String]? = nil, providerName: String, userPoolId: String) {
+            self.acrMapping = acrMapping
             self.attributeMapping = attributeMapping
             self.idpIdentifiers = idpIdentifiers
             self.providerDetails = providerDetails
@@ -8682,6 +10197,13 @@ extension CognitoIdentityProvider {
         }
 
         public func validate(name: String) throws {
+            try self.acrMapping?.forEach {
+                try validate($0.key, name: "acrMapping.key", parent: name, pattern: "^Level[1-4]$")
+                try validate($0.value, name: "acrMapping[\"\($0.key)\"]", parent: name, max: 64)
+                try validate($0.value, name: "acrMapping[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "acrMapping[\"\($0.key)\"]", parent: name, pattern: "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+$")
+            }
+            try self.validate(self.acrMapping, name: "acrMapping", parent: name, max: 4)
             try self.attributeMapping?.forEach {
                 try validate($0.key, name: "attributeMapping.key", parent: name, max: 32)
                 try validate($0.key, name: "attributeMapping.key", parent: name, min: 1)
@@ -8706,6 +10228,7 @@ extension CognitoIdentityProvider {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acrMapping = "AcrMapping"
             case attributeMapping = "AttributeMapping"
             case idpIdentifiers = "IdpIdentifiers"
             case providerDetails = "ProviderDetails"
@@ -9031,7 +10554,7 @@ extension CognitoIdentityProvider {
         /// a user name and Secure Remote Password (SRP), a user name and password, or a custom authentication process that
         /// you define with Lambda functions.  If you don't specify a value for ExplicitAuthFlows, your app client supports
         /// ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH, and ALLOW_CUSTOM_AUTH.
-        ///   The values for authentication flow options include the following.    ALLOW_USER_AUTH: Enable selection-based sign-in with USER_AUTH. This setting covers username-password, secure remote password (SRP), passwordless, and passkey authentication. This authentiation flow can do username-password and SRP authentication without other ExplicitAuthFlows permitting them. For example users can complete an SRP challenge through USER_AUTH  without the flow USER_SRP_AUTH being active for the app client. This flow doesn't include CUSTOM_AUTH.  To activate this setting, your user pool must be in the  Essentials tier or higher.    ALLOW_ADMIN_USER_PASSWORD_AUTH: Enable admin based user password authentication flow ADMIN_USER_PASSWORD_AUTH. This setting replaces the ADMIN_NO_SRP_AUTH setting. With this authentication flow, your app passes a user name and password to Amazon Cognito in the request, instead of using the Secure  Remote Password (SRP) protocol to securely transmit the password.    ALLOW_CUSTOM_AUTH: Enable Lambda trigger based authentication.    ALLOW_USER_PASSWORD_AUTH: Enable user password-based authentication. In this flow, Amazon Cognito receives the password in the request instead of using the SRP protocol to verify passwords.    ALLOW_USER_SRP_AUTH: Enable SRP-based authentication.    ALLOW_REFRESH_TOKEN_AUTH: Enable authflow to refresh tokens.   In some environments, you will see the values ADMIN_NO_SRP_AUTH, CUSTOM_AUTH_FLOW_ONLY, or USER_PASSWORD_AUTH.
+        ///   The values for authentication flow options include the following.    ALLOW_USER_AUTH: Enable selection-based sign-in with USER_AUTH. This setting covers username-password, secure remote password (SRP), passwordless, and passkey authentication. This authentiation flow can do username-password and SRP authentication without other ExplicitAuthFlows permitting them. For example users can complete an SRP challenge through USER_AUTH  without the flow USER_SRP_AUTH being active for the app client. This flow doesn't include CUSTOM_AUTH.  To activate this setting, your user pool must be in the  Essentials tier or higher.    ALLOW_ADMIN_USER_PASSWORD_AUTH: Enable admin based user password authentication flow ADMIN_USER_PASSWORD_AUTH. This setting replaces the ADMIN_NO_SRP_AUTH setting. With this authentication flow, your app passes a user name and password to Amazon Cognito in the request, instead of using the Secure  Remote Password (SRP) protocol to securely transmit the password.    ALLOW_CUSTOM_AUTH: Enable Lambda trigger based authentication.    ALLOW_USER_PASSWORD_AUTH: Enable user password-based authentication. In this flow, Amazon Cognito receives the password in the request instead of using the SRP protocol to verify passwords.    ALLOW_USER_SRP_AUTH: Enable SRP-based authentication.    ALLOW_REFRESH_TOKEN_AUTH: Enable authflow to refresh tokens.    ALLOW_TOKEN_EXCHANGE_IMPERSONATION – Use this flow to request GetDerivedToken token exchanges without an ActorToken. The issued token represents the subject user directly.    ALLOW_TOKEN_EXCHANGE_DELEGATION – Use this flow to request GetDerivedToken token exchanges that include an ActorToken. The issued token carries an act claim that identifies the intermediary acting on the behalf of the subject.   In some environments, you will see the values ADMIN_NO_SRP_AUTH, CUSTOM_AUTH_FLOW_ONLY, or USER_PASSWORD_AUTH.
         /// You can't assign these legacy ExplicitAuthFlows values to user pool clients at the same time as values that begin with ALLOW_,
         /// like ALLOW_USER_SRP_AUTH.
         public let explicitAuthFlows: [ExplicitAuthFlowsType]?
@@ -9048,6 +10571,8 @@ extension CognitoIdentityProvider {
         public let logoutURLs: [String]?
         /// When ENABLED, suppresses messages that might indicate a valid user exists  when someone attempts sign-in. This parameters sets your preference for the errors and  responses that you want Amazon Cognito APIs to return during authentication, account confirmation, and password recovery when the user doesn't exist in the user pool. When set to ENABLED and the user doesn't exist, authentication returns an error indicating either the username or password was incorrect. Account confirmation and password recovery return a response indicating a code was sent to a simulated destination. When set to LEGACY, those APIs return a UserNotFoundException exception if the user doesn't exist in the user pool. Defaults to LEGACY.
         public let preventUserExistenceErrors: PreventUserExistenceErrorTypes?
+        /// Specifies whether Amazon Cognito stores and manages this app client's secret in Amazon Web Services Secrets Manager instead of returning the plaintext value. When you set this parameter to true, the response returns ClientSecretArn instead of ClientSecret. By default, Amazon Cognito rotates the secret every 7 days. You can change the rotation schedule in Secrets Manager. Set to true to migrate an existing generated secret into Secrets Manager, or false to move it back to Amazon Cognito and delete the Secrets Manager secret. If you omit this parameter, Amazon Cognito doesn't change how it manages the existing secret. Applies only to app clients that already have a generated secret. When you set it to true, Amazon Cognito starts managing the app client's secret in Secrets Manager and rotates it right away. If the app client has two secrets, that first rotation deletes the older one.  When you set this parameter to false, Amazon Cognito immediately and permanently deletes the Secrets Manager secret. There's no recovery window. Applications that read the secret from Secrets Manager can no longer get it.
+        public let publishSecretsInAWSSecretsManager: Bool?
         /// The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. When you don't specify the ReadAttributes for your app client, your app can read the values of email_verified, phone_number_verified, and the standard attributes of your user pool. When your user pool app client has read access to these default attributes, ReadAttributes doesn't return any information. Amazon Cognito only populates ReadAttributes in the API response if you have specified your own custom set of read attributes.
         public let readAttributes: [String]?
         /// The configuration of your app client for refresh token rotation. When enabled, your app client issues new ID, access, and refresh tokens when users renew their sessions with refresh tokens. When disabled, token refresh issues only ID and access tokens.
@@ -9073,7 +10598,7 @@ extension CognitoIdentityProvider {
         public let writeAttributes: [String]?
 
         @inlinable
-        public init(accessTokenValidity: Int? = nil, allowedOAuthFlows: [OAuthFlowType]? = nil, allowedOAuthFlowsUserPoolClient: Bool? = nil, allowedOAuthScopes: [String]? = nil, analyticsConfiguration: AnalyticsConfigurationType? = nil, authSessionValidity: Int? = nil, callbackURLs: [String]? = nil, clientId: String, clientName: String? = nil, defaultRedirectURI: String? = nil, enablePropagateAdditionalUserContextData: Bool? = nil, enableTokenRevocation: Bool? = nil, explicitAuthFlows: [ExplicitAuthFlowsType]? = nil, idTokenValidity: Int? = nil, logoutURLs: [String]? = nil, preventUserExistenceErrors: PreventUserExistenceErrorTypes? = nil, readAttributes: [String]? = nil, refreshTokenRotation: RefreshTokenRotationType? = nil, refreshTokenValidity: Int? = nil, supportedIdentityProviders: [String]? = nil, tokenValidityUnits: TokenValidityUnitsType? = nil, userPoolId: String, writeAttributes: [String]? = nil) {
+        public init(accessTokenValidity: Int? = nil, allowedOAuthFlows: [OAuthFlowType]? = nil, allowedOAuthFlowsUserPoolClient: Bool? = nil, allowedOAuthScopes: [String]? = nil, analyticsConfiguration: AnalyticsConfigurationType? = nil, authSessionValidity: Int? = nil, callbackURLs: [String]? = nil, clientId: String, clientName: String? = nil, defaultRedirectURI: String? = nil, enablePropagateAdditionalUserContextData: Bool? = nil, enableTokenRevocation: Bool? = nil, explicitAuthFlows: [ExplicitAuthFlowsType]? = nil, idTokenValidity: Int? = nil, logoutURLs: [String]? = nil, preventUserExistenceErrors: PreventUserExistenceErrorTypes? = nil, publishSecretsInAWSSecretsManager: Bool? = nil, readAttributes: [String]? = nil, refreshTokenRotation: RefreshTokenRotationType? = nil, refreshTokenValidity: Int? = nil, supportedIdentityProviders: [String]? = nil, tokenValidityUnits: TokenValidityUnitsType? = nil, userPoolId: String, writeAttributes: [String]? = nil) {
             self.accessTokenValidity = accessTokenValidity
             self.allowedOAuthFlows = allowedOAuthFlows
             self.allowedOAuthFlowsUserPoolClient = allowedOAuthFlowsUserPoolClient
@@ -9090,6 +10615,7 @@ extension CognitoIdentityProvider {
             self.idTokenValidity = idTokenValidity
             self.logoutURLs = logoutURLs
             self.preventUserExistenceErrors = preventUserExistenceErrors
+            self.publishSecretsInAWSSecretsManager = publishSecretsInAWSSecretsManager
             self.readAttributes = readAttributes
             self.refreshTokenRotation = refreshTokenRotation
             self.refreshTokenValidity = refreshTokenValidity
@@ -9173,6 +10699,7 @@ extension CognitoIdentityProvider {
             case idTokenValidity = "IdTokenValidity"
             case logoutURLs = "LogoutURLs"
             case preventUserExistenceErrors = "PreventUserExistenceErrors"
+            case publishSecretsInAWSSecretsManager = "PublishSecretsInAWSSecretsManager"
             case readAttributes = "ReadAttributes"
             case refreshTokenRotation = "RefreshTokenRotation"
             case refreshTokenValidity = "RefreshTokenValidity"
@@ -9307,10 +10834,14 @@ extension CognitoIdentityProvider {
     public struct UpdateUserPoolRequest: AWSEncodableShape {
         /// The available verified method a user can use to recover their password when they call ForgotPassword. You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
         public let accountRecoverySetting: AccountRecoverySettingType?
+        /// The custom names for the authentication context class reference (ACR) levels in your user pool. This configuration has the same behavior as it does when you create a user pool: you customize only the URI name that Amazon Cognito reports for each of the four fixed ACR levels, and any level that you don't specify keeps its default name. Each name must be unique across all four levels, including default names. Configuring custom ACR level names requires the Essentials or Plus feature plan. To activate this setting, your user pool must be in the  Essentials tier or higher.
+        public let acrConfiguration: [String: AcrLevelConfigType]?
         /// The configuration for administrative creation of users. Includes the template for the invitation message for new users, the duration of temporary passwords, and permitting self-service sign-up.
         public let adminCreateUserConfig: AdminCreateUserConfigType?
         /// The attributes that you want your user pool to automatically verify. Possible values: email, phone_number. For more information see Verifying contact information at sign-up.
         public let autoVerifiedAttributes: [VerifiedAttributeType]?
+        /// The dynamic client registration configuration for the user pool. With dynamic client registration, applications can register their own app clients at runtime through the registration endpoint of your user pool domain. To activate this setting, your user pool must be in the  Essentials tier or higher. If you omit this parameter, Amazon Cognito keeps the existing configuration. If you include it, Amazon Cognito replaces the existing configuration with the one that you provide. Members that you omit revert to their default values, and an omitted EnableStatus turns dynamic client registration on. To change the feature plan of the user pool to Lite, you must also set EnableStatus to Disabled.
+        public let dcrConfiguration: DcrConfigurationType?
         /// When active, DeletionProtection prevents accidental deletion of your user
         /// pool. Before you can delete a user pool that you have protected against deletion, you
         /// must deactivate this feature. When you try to delete a protected user pool in a DeleteUserPool API request,
@@ -9364,10 +10895,12 @@ extension CognitoIdentityProvider {
         public let verificationMessageTemplate: VerificationMessageTemplateType?
 
         @inlinable
-        public init(accountRecoverySetting: AccountRecoverySettingType? = nil, adminCreateUserConfig: AdminCreateUserConfigType? = nil, autoVerifiedAttributes: [VerifiedAttributeType]? = nil, deletionProtection: DeletionProtectionType? = nil, deviceConfiguration: DeviceConfigurationType? = nil, emailConfiguration: EmailConfigurationType? = nil, emailVerificationMessage: String? = nil, emailVerificationSubject: String? = nil, issuerConfiguration: IssuerConfigurationType? = nil, keyConfiguration: KeyConfigurationType? = nil, lambdaConfig: LambdaConfigType? = nil, mfaConfiguration: UserPoolMfaType? = nil, policies: UserPoolPolicyType? = nil, poolName: String? = nil, smsAuthenticationMessage: String? = nil, smsConfiguration: SmsConfigurationType? = nil, smsVerificationMessage: String? = nil, userAttributeUpdateSettings: UserAttributeUpdateSettingsType? = nil, userPoolAddOns: UserPoolAddOnsType? = nil, userPoolId: String, userPoolTags: [String: String]? = nil, userPoolTier: UserPoolTierType? = nil, verificationMessageTemplate: VerificationMessageTemplateType? = nil) {
+        public init(accountRecoverySetting: AccountRecoverySettingType? = nil, acrConfiguration: [String: AcrLevelConfigType]? = nil, adminCreateUserConfig: AdminCreateUserConfigType? = nil, autoVerifiedAttributes: [VerifiedAttributeType]? = nil, dcrConfiguration: DcrConfigurationType? = nil, deletionProtection: DeletionProtectionType? = nil, deviceConfiguration: DeviceConfigurationType? = nil, emailConfiguration: EmailConfigurationType? = nil, emailVerificationMessage: String? = nil, emailVerificationSubject: String? = nil, issuerConfiguration: IssuerConfigurationType? = nil, keyConfiguration: KeyConfigurationType? = nil, lambdaConfig: LambdaConfigType? = nil, mfaConfiguration: UserPoolMfaType? = nil, policies: UserPoolPolicyType? = nil, poolName: String? = nil, smsAuthenticationMessage: String? = nil, smsConfiguration: SmsConfigurationType? = nil, smsVerificationMessage: String? = nil, userAttributeUpdateSettings: UserAttributeUpdateSettingsType? = nil, userPoolAddOns: UserPoolAddOnsType? = nil, userPoolId: String, userPoolTags: [String: String]? = nil, userPoolTier: UserPoolTierType? = nil, verificationMessageTemplate: VerificationMessageTemplateType? = nil) {
             self.accountRecoverySetting = accountRecoverySetting
+            self.acrConfiguration = acrConfiguration
             self.adminCreateUserConfig = adminCreateUserConfig
             self.autoVerifiedAttributes = autoVerifiedAttributes
+            self.dcrConfiguration = dcrConfiguration
             self.deletionProtection = deletionProtection
             self.deviceConfiguration = deviceConfiguration
             self.emailConfiguration = emailConfiguration
@@ -9392,7 +10925,13 @@ extension CognitoIdentityProvider {
 
         public func validate(name: String) throws {
             try self.accountRecoverySetting?.validate(name: "\(name).accountRecoverySetting")
+            try self.acrConfiguration?.forEach {
+                try validate($0.key, name: "acrConfiguration.key", parent: name, pattern: "^Level[1-4]$")
+                try $0.value.validate(name: "\(name).acrConfiguration[\"\($0.key)\"]")
+            }
+            try self.validate(self.acrConfiguration, name: "acrConfiguration", parent: name, max: 4)
             try self.adminCreateUserConfig?.validate(name: "\(name).adminCreateUserConfig")
+            try self.dcrConfiguration?.validate(name: "\(name).dcrConfiguration")
             try self.emailConfiguration?.validate(name: "\(name).emailConfiguration")
             try self.validate(self.emailVerificationMessage, name: "emailVerificationMessage", parent: name, max: 20000)
             try self.validate(self.emailVerificationMessage, name: "emailVerificationMessage", parent: name, min: 6)
@@ -9426,8 +10965,10 @@ extension CognitoIdentityProvider {
 
         private enum CodingKeys: String, CodingKey {
             case accountRecoverySetting = "AccountRecoverySetting"
+            case acrConfiguration = "AcrConfiguration"
             case adminCreateUserConfig = "AdminCreateUserConfig"
             case autoVerifiedAttributes = "AutoVerifiedAttributes"
+            case dcrConfiguration = "DcrConfiguration"
             case deletionProtection = "DeletionProtection"
             case deviceConfiguration = "DeviceConfiguration"
             case emailConfiguration = "EmailConfiguration"
@@ -9633,6 +11174,10 @@ extension CognitoIdentityProvider {
         public let clientName: String?
         /// The app client secret.
         public let clientSecret: String?
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that stores this app client's secret, when Amazon Cognito manages the secret in Secrets Manager. Retrieve the secret from Secrets Manager by this ARN. The SecretString value is a JSON object with userPoolId, userPoolClientId, and clientSecretValue fields. Use clientSecretValue as the app client secret. Amazon Cognito returns this ARN instead of ClientSecret for app clients whose secret it manages in Secrets Manager.
+        public let clientSecretArn: String?
+        /// How the app client was created.  REGULAR  The app client wasn't created through dynamic client registration. For example, you created it with CreateUserPoolClient.  DCR  An application registered the app client through dynamic client registration. These app clients don't support client secret operations such as AddUserPoolClientSecret, and they can't hold the aws.cognito/dcr/register scope.
+        public let clientType: ClientTypeType?
         /// The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
         /// human-readable format like ISO 8601 or a Java Date object.
         public let creationDate: Date?
@@ -9647,7 +11192,7 @@ extension CognitoIdentityProvider {
         /// a user name and Secure Remote Password (SRP), a user name and password, or a custom authentication process that
         /// you define with Lambda functions.  If you don't specify a value for ExplicitAuthFlows, your app client supports
         /// ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH, and ALLOW_CUSTOM_AUTH.
-        ///   The values for authentication flow options include the following.    ALLOW_USER_AUTH: Enable selection-based sign-in with USER_AUTH. This setting covers username-password, secure remote password (SRP), passwordless, and passkey authentication. This authentiation flow can do username-password and SRP authentication without other ExplicitAuthFlows permitting them. For example users can complete an SRP challenge through USER_AUTH  without the flow USER_SRP_AUTH being active for the app client. This flow doesn't include CUSTOM_AUTH.  To activate this setting, your user pool must be in the  Essentials tier or higher.    ALLOW_ADMIN_USER_PASSWORD_AUTH: Enable admin based user password authentication flow ADMIN_USER_PASSWORD_AUTH. This setting replaces the ADMIN_NO_SRP_AUTH setting. With this authentication flow, your app passes a user name and password to Amazon Cognito in the request, instead of using the Secure  Remote Password (SRP) protocol to securely transmit the password.    ALLOW_CUSTOM_AUTH: Enable Lambda trigger based authentication.    ALLOW_USER_PASSWORD_AUTH: Enable user password-based authentication. In this flow, Amazon Cognito receives the password in the request instead of using the SRP protocol to verify passwords.    ALLOW_USER_SRP_AUTH: Enable SRP-based authentication.    ALLOW_REFRESH_TOKEN_AUTH: Enable authflow to refresh tokens.   In some environments, you will see the values ADMIN_NO_SRP_AUTH, CUSTOM_AUTH_FLOW_ONLY, or USER_PASSWORD_AUTH.
+        ///   The values for authentication flow options include the following.    ALLOW_USER_AUTH: Enable selection-based sign-in with USER_AUTH. This setting covers username-password, secure remote password (SRP), passwordless, and passkey authentication. This authentiation flow can do username-password and SRP authentication without other ExplicitAuthFlows permitting them. For example users can complete an SRP challenge through USER_AUTH  without the flow USER_SRP_AUTH being active for the app client. This flow doesn't include CUSTOM_AUTH.  To activate this setting, your user pool must be in the  Essentials tier or higher.    ALLOW_ADMIN_USER_PASSWORD_AUTH: Enable admin based user password authentication flow ADMIN_USER_PASSWORD_AUTH. This setting replaces the ADMIN_NO_SRP_AUTH setting. With this authentication flow, your app passes a user name and password to Amazon Cognito in the request, instead of using the Secure  Remote Password (SRP) protocol to securely transmit the password.    ALLOW_CUSTOM_AUTH: Enable Lambda trigger based authentication.    ALLOW_USER_PASSWORD_AUTH: Enable user password-based authentication. In this flow, Amazon Cognito receives the password in the request instead of using the SRP protocol to verify passwords.    ALLOW_USER_SRP_AUTH: Enable SRP-based authentication.    ALLOW_REFRESH_TOKEN_AUTH: Enable authflow to refresh tokens.    ALLOW_TOKEN_EXCHANGE_IMPERSONATION – Use this flow to request GetDerivedToken token exchanges without an ActorToken. The issued token represents the subject user directly.    ALLOW_TOKEN_EXCHANGE_DELEGATION – Use this flow to request GetDerivedToken token exchanges that include an ActorToken. The issued token carries an act claim that identifies the intermediary acting on the behalf of the subject.   In some environments, you will see the values ADMIN_NO_SRP_AUTH, CUSTOM_AUTH_FLOW_ONLY, or USER_PASSWORD_AUTH.
         /// You can't assign these legacy ExplicitAuthFlows values to user pool clients at the same time as values that begin with ALLOW_,
         /// like ALLOW_USER_SRP_AUTH.
         public let explicitAuthFlows: [ExplicitAuthFlowsType]?
@@ -9692,7 +11237,7 @@ extension CognitoIdentityProvider {
         public let writeAttributes: [String]?
 
         @inlinable
-        public init(accessTokenValidity: Int? = nil, allowedOAuthFlows: [OAuthFlowType]? = nil, allowedOAuthFlowsUserPoolClient: Bool? = nil, allowedOAuthScopes: [String]? = nil, analyticsConfiguration: AnalyticsConfigurationType? = nil, authSessionValidity: Int? = nil, callbackURLs: [String]? = nil, clientId: String? = nil, clientName: String? = nil, clientSecret: String? = nil, creationDate: Date? = nil, defaultRedirectURI: String? = nil, enablePropagateAdditionalUserContextData: Bool? = nil, enableTokenRevocation: Bool? = nil, explicitAuthFlows: [ExplicitAuthFlowsType]? = nil, idTokenValidity: Int? = nil, lastModifiedDate: Date? = nil, logoutURLs: [String]? = nil, preventUserExistenceErrors: PreventUserExistenceErrorTypes? = nil, readAttributes: [String]? = nil, refreshTokenRotation: RefreshTokenRotationType? = nil, refreshTokenValidity: Int? = nil, supportedIdentityProviders: [String]? = nil, tokenValidityUnits: TokenValidityUnitsType? = nil, userPoolId: String? = nil, writeAttributes: [String]? = nil) {
+        public init(accessTokenValidity: Int? = nil, allowedOAuthFlows: [OAuthFlowType]? = nil, allowedOAuthFlowsUserPoolClient: Bool? = nil, allowedOAuthScopes: [String]? = nil, analyticsConfiguration: AnalyticsConfigurationType? = nil, authSessionValidity: Int? = nil, callbackURLs: [String]? = nil, clientId: String? = nil, clientName: String? = nil, clientSecret: String? = nil, clientSecretArn: String? = nil, clientType: ClientTypeType? = nil, creationDate: Date? = nil, defaultRedirectURI: String? = nil, enablePropagateAdditionalUserContextData: Bool? = nil, enableTokenRevocation: Bool? = nil, explicitAuthFlows: [ExplicitAuthFlowsType]? = nil, idTokenValidity: Int? = nil, lastModifiedDate: Date? = nil, logoutURLs: [String]? = nil, preventUserExistenceErrors: PreventUserExistenceErrorTypes? = nil, readAttributes: [String]? = nil, refreshTokenRotation: RefreshTokenRotationType? = nil, refreshTokenValidity: Int? = nil, supportedIdentityProviders: [String]? = nil, tokenValidityUnits: TokenValidityUnitsType? = nil, userPoolId: String? = nil, writeAttributes: [String]? = nil) {
             self.accessTokenValidity = accessTokenValidity
             self.allowedOAuthFlows = allowedOAuthFlows
             self.allowedOAuthFlowsUserPoolClient = allowedOAuthFlowsUserPoolClient
@@ -9703,6 +11248,8 @@ extension CognitoIdentityProvider {
             self.clientId = clientId
             self.clientName = clientName
             self.clientSecret = clientSecret
+            self.clientSecretArn = clientSecretArn
+            self.clientType = clientType
             self.creationDate = creationDate
             self.defaultRedirectURI = defaultRedirectURI
             self.enablePropagateAdditionalUserContextData = enablePropagateAdditionalUserContextData
@@ -9732,6 +11279,8 @@ extension CognitoIdentityProvider {
             case clientId = "ClientId"
             case clientName = "ClientName"
             case clientSecret = "ClientSecret"
+            case clientSecretArn = "ClientSecretArn"
+            case clientType = "ClientType"
             case creationDate = "CreationDate"
             case defaultRedirectURI = "DefaultRedirectURI"
             case enablePropagateAdditionalUserContextData = "EnablePropagateAdditionalUserContextData"
@@ -9852,9 +11401,30 @@ extension CognitoIdentityProvider {
         }
     }
 
+    public struct UserPoolTokenSessionConfigType: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum number of active token sessions that a user can have across the user pool. The minimum value is 1 and the maximum value is 100. The default is 20. When a user reaches this limit, the next successful authentication automatically evicts that user's least recently used token session before it creates the new session. Lowering this value doesn't evict existing sessions on its own; the user is brought back within the limit on their next sign-in.
+        public let maxPerUser: Int
+
+        @inlinable
+        public init(maxPerUser: Int) {
+            self.maxPerUser = maxPerUser
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxPerUser, name: "maxPerUser", parent: name, max: 100)
+            try self.validate(self.maxPerUser, name: "maxPerUser", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxPerUser = "MaxPerUser"
+        }
+    }
+
     public struct UserPoolType: AWSDecodableShape {
         /// The available verified method a user can use to recover their password when they call ForgotPassword. You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
         public let accountRecoverySetting: AccountRecoverySettingType?
+        /// The names of the authentication context class reference (ACR) levels for the user pool. Amazon Cognito always returns the effective configuration, with default names merged in for any level that you haven't customized. Configuring custom ACR level names requires the Essentials or Plus feature plan. To activate this setting, your user pool must be in the  Essentials tier or higher.
+        public let acrConfiguration: [String: AcrLevelConfigType]?
         /// The configuration for AdminCreateUser requests.
         public let adminCreateUserConfig: AdminCreateUserConfigType?
         /// Attributes supported as an alias for this user pool. An alias is an attribute that users can enter as an alternative username. Possible values: phone_number, email, or preferred_username.
@@ -9868,6 +11438,8 @@ extension CognitoIdentityProvider {
         public let creationDate: Date?
         /// A custom domain name that you provide to Amazon Cognito. This parameter applies only if you use a custom domain to host the sign-up and sign-in pages for your application. An example of a custom domain name might be auth.example.com. For more information about adding a custom domain to your user pool, see Using Your Own Domain for the Hosted UI.
         public let customDomain: String?
+        /// The dynamic client registration configuration for the user pool. With dynamic client registration, applications can register their own app clients at runtime through the registration endpoint of your user pool domain. To activate this setting, your user pool must be in the  Essentials tier or higher.
+        public let dcrConfiguration: DcrConfigurationType?
         /// When active, DeletionProtection prevents accidental deletion of your user
         /// pool. Before you can delete a user pool that you have protected against deletion, you
         /// must deactivate this feature. When you try to delete a protected user pool in a DeleteUserPool API request,
@@ -9940,14 +11512,16 @@ extension CognitoIdentityProvider {
         public let verificationMessageTemplate: VerificationMessageTemplateType?
 
         @inlinable
-        public init(accountRecoverySetting: AccountRecoverySettingType? = nil, adminCreateUserConfig: AdminCreateUserConfigType? = nil, aliasAttributes: [AliasAttributeType]? = nil, arn: String? = nil, autoVerifiedAttributes: [VerifiedAttributeType]? = nil, creationDate: Date? = nil, customDomain: String? = nil, deletionProtection: DeletionProtectionType? = nil, deviceConfiguration: DeviceConfigurationType? = nil, domain: String? = nil, emailConfiguration: EmailConfigurationType? = nil, emailConfigurationFailure: String? = nil, emailVerificationMessage: String? = nil, emailVerificationSubject: String? = nil, estimatedNumberOfUsers: Int? = nil, id: String? = nil, issuerConfiguration: IssuerConfigurationType? = nil, keyConfiguration: KeyConfigurationType? = nil, lambdaConfig: LambdaConfigType? = nil, lastModifiedDate: Date? = nil, mfaConfiguration: UserPoolMfaType? = nil, name: String? = nil, policies: UserPoolPolicyType? = nil, schemaAttributes: [SchemaAttributeType]? = nil, smsAuthenticationMessage: String? = nil, smsConfiguration: SmsConfigurationType? = nil, smsConfigurationFailure: String? = nil, smsVerificationMessage: String? = nil, userAttributeUpdateSettings: UserAttributeUpdateSettingsType? = nil, usernameAttributes: [UsernameAttributeType]? = nil, usernameConfiguration: UsernameConfigurationType? = nil, userPoolAddOns: UserPoolAddOnsType? = nil, userPoolTags: [String: String]? = nil, userPoolTier: UserPoolTierType? = nil, verificationMessageTemplate: VerificationMessageTemplateType? = nil) {
+        public init(accountRecoverySetting: AccountRecoverySettingType? = nil, acrConfiguration: [String: AcrLevelConfigType]? = nil, adminCreateUserConfig: AdminCreateUserConfigType? = nil, aliasAttributes: [AliasAttributeType]? = nil, arn: String? = nil, autoVerifiedAttributes: [VerifiedAttributeType]? = nil, creationDate: Date? = nil, customDomain: String? = nil, dcrConfiguration: DcrConfigurationType? = nil, deletionProtection: DeletionProtectionType? = nil, deviceConfiguration: DeviceConfigurationType? = nil, domain: String? = nil, emailConfiguration: EmailConfigurationType? = nil, emailConfigurationFailure: String? = nil, emailVerificationMessage: String? = nil, emailVerificationSubject: String? = nil, estimatedNumberOfUsers: Int? = nil, id: String? = nil, issuerConfiguration: IssuerConfigurationType? = nil, keyConfiguration: KeyConfigurationType? = nil, lambdaConfig: LambdaConfigType? = nil, lastModifiedDate: Date? = nil, mfaConfiguration: UserPoolMfaType? = nil, name: String? = nil, policies: UserPoolPolicyType? = nil, schemaAttributes: [SchemaAttributeType]? = nil, smsAuthenticationMessage: String? = nil, smsConfiguration: SmsConfigurationType? = nil, smsConfigurationFailure: String? = nil, smsVerificationMessage: String? = nil, userAttributeUpdateSettings: UserAttributeUpdateSettingsType? = nil, usernameAttributes: [UsernameAttributeType]? = nil, usernameConfiguration: UsernameConfigurationType? = nil, userPoolAddOns: UserPoolAddOnsType? = nil, userPoolTags: [String: String]? = nil, userPoolTier: UserPoolTierType? = nil, verificationMessageTemplate: VerificationMessageTemplateType? = nil) {
             self.accountRecoverySetting = accountRecoverySetting
+            self.acrConfiguration = acrConfiguration
             self.adminCreateUserConfig = adminCreateUserConfig
             self.aliasAttributes = aliasAttributes
             self.arn = arn
             self.autoVerifiedAttributes = autoVerifiedAttributes
             self.creationDate = creationDate
             self.customDomain = customDomain
+            self.dcrConfiguration = dcrConfiguration
             self.deletionProtection = deletionProtection
             self.deviceConfiguration = deviceConfiguration
             self.domain = domain
@@ -9981,14 +11555,16 @@ extension CognitoIdentityProvider {
 
         @available(*, deprecated, message: "Members status have been deprecated")
         @inlinable
-        public init(accountRecoverySetting: AccountRecoverySettingType? = nil, adminCreateUserConfig: AdminCreateUserConfigType? = nil, aliasAttributes: [AliasAttributeType]? = nil, arn: String? = nil, autoVerifiedAttributes: [VerifiedAttributeType]? = nil, creationDate: Date? = nil, customDomain: String? = nil, deletionProtection: DeletionProtectionType? = nil, deviceConfiguration: DeviceConfigurationType? = nil, domain: String? = nil, emailConfiguration: EmailConfigurationType? = nil, emailConfigurationFailure: String? = nil, emailVerificationMessage: String? = nil, emailVerificationSubject: String? = nil, estimatedNumberOfUsers: Int? = nil, id: String? = nil, issuerConfiguration: IssuerConfigurationType? = nil, keyConfiguration: KeyConfigurationType? = nil, lambdaConfig: LambdaConfigType? = nil, lastModifiedDate: Date? = nil, mfaConfiguration: UserPoolMfaType? = nil, name: String? = nil, policies: UserPoolPolicyType? = nil, schemaAttributes: [SchemaAttributeType]? = nil, smsAuthenticationMessage: String? = nil, smsConfiguration: SmsConfigurationType? = nil, smsConfigurationFailure: String? = nil, smsVerificationMessage: String? = nil, status: StatusType? = nil, userAttributeUpdateSettings: UserAttributeUpdateSettingsType? = nil, usernameAttributes: [UsernameAttributeType]? = nil, usernameConfiguration: UsernameConfigurationType? = nil, userPoolAddOns: UserPoolAddOnsType? = nil, userPoolTags: [String: String]? = nil, userPoolTier: UserPoolTierType? = nil, verificationMessageTemplate: VerificationMessageTemplateType? = nil) {
+        public init(accountRecoverySetting: AccountRecoverySettingType? = nil, acrConfiguration: [String: AcrLevelConfigType]? = nil, adminCreateUserConfig: AdminCreateUserConfigType? = nil, aliasAttributes: [AliasAttributeType]? = nil, arn: String? = nil, autoVerifiedAttributes: [VerifiedAttributeType]? = nil, creationDate: Date? = nil, customDomain: String? = nil, dcrConfiguration: DcrConfigurationType? = nil, deletionProtection: DeletionProtectionType? = nil, deviceConfiguration: DeviceConfigurationType? = nil, domain: String? = nil, emailConfiguration: EmailConfigurationType? = nil, emailConfigurationFailure: String? = nil, emailVerificationMessage: String? = nil, emailVerificationSubject: String? = nil, estimatedNumberOfUsers: Int? = nil, id: String? = nil, issuerConfiguration: IssuerConfigurationType? = nil, keyConfiguration: KeyConfigurationType? = nil, lambdaConfig: LambdaConfigType? = nil, lastModifiedDate: Date? = nil, mfaConfiguration: UserPoolMfaType? = nil, name: String? = nil, policies: UserPoolPolicyType? = nil, schemaAttributes: [SchemaAttributeType]? = nil, smsAuthenticationMessage: String? = nil, smsConfiguration: SmsConfigurationType? = nil, smsConfigurationFailure: String? = nil, smsVerificationMessage: String? = nil, status: StatusType? = nil, userAttributeUpdateSettings: UserAttributeUpdateSettingsType? = nil, usernameAttributes: [UsernameAttributeType]? = nil, usernameConfiguration: UsernameConfigurationType? = nil, userPoolAddOns: UserPoolAddOnsType? = nil, userPoolTags: [String: String]? = nil, userPoolTier: UserPoolTierType? = nil, verificationMessageTemplate: VerificationMessageTemplateType? = nil) {
             self.accountRecoverySetting = accountRecoverySetting
+            self.acrConfiguration = acrConfiguration
             self.adminCreateUserConfig = adminCreateUserConfig
             self.aliasAttributes = aliasAttributes
             self.arn = arn
             self.autoVerifiedAttributes = autoVerifiedAttributes
             self.creationDate = creationDate
             self.customDomain = customDomain
+            self.dcrConfiguration = dcrConfiguration
             self.deletionProtection = deletionProtection
             self.deviceConfiguration = deviceConfiguration
             self.domain = domain
@@ -10022,12 +11598,14 @@ extension CognitoIdentityProvider {
 
         private enum CodingKeys: String, CodingKey {
             case accountRecoverySetting = "AccountRecoverySetting"
+            case acrConfiguration = "AcrConfiguration"
             case adminCreateUserConfig = "AdminCreateUserConfig"
             case aliasAttributes = "AliasAttributes"
             case arn = "Arn"
             case autoVerifiedAttributes = "AutoVerifiedAttributes"
             case creationDate = "CreationDate"
             case customDomain = "CustomDomain"
+            case dcrConfiguration = "DcrConfiguration"
             case deletionProtection = "DeletionProtection"
             case deviceConfiguration = "DeviceConfiguration"
             case domain = "Domain"
@@ -10188,7 +11766,7 @@ extension CognitoIdentityProvider {
         public func validate(name: String) throws {
             try self.validate(self.accessToken, name: "accessToken", parent: name, pattern: "^[A-Za-z0-9-_=.]+$")
             try self.validate(self.friendlyDeviceName, name: "friendlyDeviceName", parent: name, max: 131072)
-            try self.validate(self.session, name: "session", parent: name, max: 2048)
+            try self.validate(self.session, name: "session", parent: name, max: 4096)
             try self.validate(self.session, name: "session", parent: name, min: 20)
             try self.validate(self.userCode, name: "userCode", parent: name, max: 6)
             try self.validate(self.userCode, name: "userCode", parent: name, min: 6)
@@ -10342,6 +11920,7 @@ public struct CognitoIdentityProviderErrorType: AWSErrorType {
     enum Code: String {
         case accessDeniedException = "AccessDeniedException"
         case aliasExistsException = "AliasExistsException"
+        case cachedCIMDURLDoesNotExistException = "CachedCIMDURLDoesNotExistException"
         case codeDeliveryFailureException = "CodeDeliveryFailureException"
         case codeMismatchException = "CodeMismatchException"
         case concurrentModificationException = "ConcurrentModificationException"
@@ -10423,6 +12002,8 @@ public struct CognitoIdentityProviderErrorType: AWSErrorType {
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
     /// This exception is thrown when a user tries to confirm the account with an email address or phone number that has already been supplied as an alias for a different user profile. This exception indicates that an account with this email address or phone already exists in a user pool that you've configured to use email address or phone number as a sign-in alias.
     public static var aliasExistsException: Self { .init(.aliasExistsException) }
+    /// This exception is thrown when Amazon Cognito doesn't have a cached client metadata document for the URL in the request.
+    public static var cachedCIMDURLDoesNotExistException: Self { .init(.cachedCIMDURLDoesNotExistException) }
     /// This exception is thrown when a verification code fails to deliver successfully.
     public static var codeDeliveryFailureException: Self { .init(.codeDeliveryFailureException) }
     /// This exception is thrown if the provided code doesn't match what the server was expecting.
@@ -10437,7 +12018,7 @@ public struct CognitoIdentityProviderErrorType: AWSErrorType {
     public static var enableSoftwareTokenMFAException: Self { .init(.enableSoftwareTokenMFAException) }
     /// This exception is thrown if a code has expired.
     public static var expiredCodeException: Self { .init(.expiredCodeException) }
-    /// This exception is thrown when a feature you attempted to configure isn't available in your current feature plan.
+    /// This exception is thrown when a feature that you attempted to use or configure isn't included in your user pool's current feature plan. This can occur when:   You configure a feature that your feature plan doesn't support.   You make a request that uses a feature that requires a higher feature plan.   To resolve this issue, upgrade your user pool to a feature plan that includes the feature.
     public static var featureUnavailableInTierException: Self { .init(.featureUnavailableInTierException) }
     /// This exception is thrown when WAF doesn't allow your request based on a web ACL that's associated with your user pool.
     public static var forbiddenException: Self { .init(.forbiddenException) }

@@ -79,6 +79,35 @@ public struct S3Tables: AWSService {
 
     // MARK: API Calls
 
+    /// Completes the migration of a table. The table's most recent migration must be in the succeeded, failed or cancelled state. After you complete the migration, you can't sync the table again, and you can write to and maintain the table as you do any other table: compaction starts, and unreferenced file removal follows the table bucket's configuration. You can't undo this operation. Calling it again for the same table returns a ConflictException.  Permissions    You must have the s3tables:CompleteTableMigration permission to use this operation.
+    @Sendable
+    @inlinable
+    public func completeTableMigration(_ input: CompleteTableMigrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "CompleteTableMigration", 
+            path: "/complete-table-migration", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Completes the migration of a table. The table's most recent migration must be in the succeeded, failed or cancelled state. After you complete the migration, you can't sync the table again, and you can write to and maintain the table as you do any other table: compaction starts, and unreferenced file removal follows the table bucket's configuration. You can't undo this operation. Calling it again for the same table returns a ConflictException.  Permissions    You must have the s3tables:CompleteTableMigration permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - tableARN: The Amazon Resource Name (ARN) of the migrated table to complete the migration of.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func completeTableMigration(
+        tableARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = CompleteTableMigrationRequest(
+            tableARN: tableARN
+        )
+        return try await self.completeTableMigration(input, logger: logger)
+    }
+
     /// Creates a namespace. A namespace is a logical grouping of tables within your table bucket, which you can use to organize tables. For more information, see Create a namespace in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:CreateNamespace permission to use this operation.
     @Sendable
     @inlinable
@@ -229,6 +258,35 @@ public struct S3Tables: AWSService {
             tableBucketARN: tableBucketARN
         )
         return try await self.deleteNamespace(input, logger: logger)
+    }
+
+    /// Deletes an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:DeleteStorageLensConfiguration permission to use this operation. For more information, see Setting Amazon S3 Storage Lens for Tables permissions in the Amazon Simple Storage Service User Guide.
+    @Sendable
+    @inlinable
+    public func deleteStorageLensConfiguration(_ input: DeleteStorageLensConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "DeleteStorageLensConfiguration", 
+            path: "/storagelens/{storageLensId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:DeleteStorageLensConfiguration permission to use this operation. For more information, see Setting Amazon S3 Storage Lens for Tables permissions in the Amazon Simple Storage Service User Guide.
+    ///
+    /// Parameters:
+    ///   - storageLensId: The ID of the S3 Storage Lens configuration.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteStorageLensConfiguration(
+        storageLensId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DeleteStorageLensConfigurationRequest(
+            storageLensId: storageLensId
+        )
+        return try await self.deleteStorageLensConfiguration(input, logger: logger)
     }
 
     /// Deletes a table. For more information, see Deleting an Amazon S3 table in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:DeleteTable permission to use this operation.
@@ -484,6 +542,67 @@ public struct S3Tables: AWSService {
         return try await self.deleteTableReplication(input, logger: logger)
     }
 
+    /// Disassociates a replica table from replication, making it a standalone writable table. Any in-progress replication to the table stops, and in-flight commits fail without being committed to the table. Disassociating a table from replication is permanent and can't be reversed. You can only disassociate a replica table. If you call this operation on a table that isn't a replica table, including a table that you have already disassociated, the request fails. After you disassociate a table from replication, you can write to the table as you do any other table. GetTable no longer returns managedByService and managedTableInformation for the table, and ListTables no longer returns managedByService for it. On the source table, GetTableReplicationStatus reports a failure for this destination the next time replication to it is attempted. Disassociating a table from replication doesn't change its maintenance configuration. Review the maintenance settings of the table, such as compaction, after you disassociate it.  Permissions  You must have the s3tables:DisassociateTableReplication permission to use this operation.
+    @Sendable
+    @inlinable
+    public func disassociateTableReplication(_ input: DisassociateTableReplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateTableReplicationResponse {
+        try await self.client.execute(
+            operation: "DisassociateTableReplication", 
+            path: "/table-replication/disassociate", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Disassociates a replica table from replication, making it a standalone writable table. Any in-progress replication to the table stops, and in-flight commits fail without being committed to the table. Disassociating a table from replication is permanent and can't be reversed. You can only disassociate a replica table. If you call this operation on a table that isn't a replica table, including a table that you have already disassociated, the request fails. After you disassociate a table from replication, you can write to the table as you do any other table. GetTable no longer returns managedByService and managedTableInformation for the table, and ListTables no longer returns managedByService for it. On the source table, GetTableReplicationStatus reports a failure for this destination the next time replication to it is attempted. Disassociating a table from replication doesn't change its maintenance configuration. Review the maintenance settings of the table, such as compaction, after you disassociate it.  Permissions  You must have the s3tables:DisassociateTableReplication permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - tableArn: The Amazon Resource Name (ARN) of the replica table to disassociate from replication.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateTableReplication(
+        tableArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateTableReplicationResponse {
+        let input = DisassociateTableReplicationRequest(
+            tableArn: tableArn
+        )
+        return try await self.disassociateTableReplication(input, logger: logger)
+    }
+
+    /// Gets the current state of a table's channel in Amazon S3 Tables. The operation returns the following information about the channel:   The state of the channel   The approximate number of rows that the channel has buffered and not yet committed to the table   An error code and a message that describe the error, if an error blocks commits   The default channel is created the first time that PutRows writes to the table. Until then, GetChannel fails with a NotFoundException error.  Permissions  To use this operation, you must have the s3tables:GetChannel permission on the table.
+    @Sendable
+    @inlinable
+    public func getChannel(_ input: GetChannelRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetChannelResponse {
+        try await self.client.execute(
+            operation: "GetChannel", 
+            path: "/tables/channel", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the current state of a table's channel in Amazon S3 Tables. The operation returns the following information about the channel:   The state of the channel   The approximate number of rows that the channel has buffered and not yet committed to the table   An error code and a message that describe the error, if an error blocks commits   The default channel is created the first time that PutRows writes to the table. Until then, GetChannel fails with a NotFoundException error.  Permissions  To use this operation, you must have the s3tables:GetChannel permission on the table.
+    ///
+    /// Parameters:
+    ///   - channelId: The identifier of the channel whose state you want to get. If you don't specify a channel, the operation uses default. Only default is supported.
+    ///   - tableARN: The Amazon Resource Name (ARN) of the table that the channel belongs to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getChannel(
+        channelId: String? = nil,
+        tableARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetChannelResponse {
+        let input = GetChannelRequest(
+            channelId: channelId, 
+            tableARN: tableARN
+        )
+        return try await self.getChannel(input, logger: logger)
+    }
+
     /// Gets details about a namespace. For more information, see Table namespaces in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetNamespace permission to use this operation.
     @Sendable
     @inlinable
@@ -514,6 +633,35 @@ public struct S3Tables: AWSService {
             tableBucketARN: tableBucketARN
         )
         return try await self.getNamespace(input, logger: logger)
+    }
+
+    /// Gets an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables in the Amazon Simple Storage Service User Guide. For a complete list of S3 Storage Lens for Tables metrics, see Amazon S3 Storage Lens for Tables metrics glossary in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetStorageLensConfiguration permission to use this operation. For more information, see Setting Amazon S3 Storage Lens for Tables permissions in the Amazon Simple Storage Service User Guide.
+    @Sendable
+    @inlinable
+    public func getStorageLensConfiguration(_ input: GetStorageLensConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetStorageLensConfigurationResponse {
+        try await self.client.execute(
+            operation: "GetStorageLensConfiguration", 
+            path: "/storagelens/{storageLensId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables in the Amazon Simple Storage Service User Guide. For a complete list of S3 Storage Lens for Tables metrics, see Amazon S3 Storage Lens for Tables metrics glossary in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetStorageLensConfiguration permission to use this operation. For more information, see Setting Amazon S3 Storage Lens for Tables permissions in the Amazon Simple Storage Service User Guide.
+    ///
+    /// Parameters:
+    ///   - storageLensId: The ID of the S3 Storage Lens configuration.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getStorageLensConfiguration(
+        storageLensId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetStorageLensConfigurationResponse {
+        let input = GetStorageLensConfigurationRequest(
+            storageLensId: storageLensId
+        )
+        return try await self.getStorageLensConfiguration(input, logger: logger)
     }
 
     /// Gets details about a table. For more information, see S3 Tables in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTable permission to use this operation.
@@ -610,6 +758,35 @@ public struct S3Tables: AWSService {
             tableBucketARN: tableBucketARN
         )
         return try await self.getTableBucketEncryption(input, logger: logger)
+    }
+
+    /// Gets the server access logging configuration for a table bucket. For more information, see Server access logging for table buckets in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTableBucketLogging permission to use this operation.
+    @Sendable
+    @inlinable
+    public func getTableBucketLogging(_ input: GetTableBucketLoggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableBucketLoggingResponse {
+        try await self.client.execute(
+            operation: "GetTableBucketLogging", 
+            path: "/buckets/{tableBucketARN}/logging", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the server access logging configuration for a table bucket. For more information, see Server access logging for table buckets in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTableBucketLogging permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - tableBucketARN: The Amazon Resource Name (ARN) of the table bucket.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getTableBucketLogging(
+        tableBucketARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetTableBucketLoggingResponse {
+        let input = GetTableBucketLoggingRequest(
+            tableBucketARN: tableBucketARN
+        )
+        return try await self.getTableBucketLogging(input, logger: logger)
     }
 
     /// Gets details about a maintenance configuration for a given table bucket. For more information, see Amazon S3 table bucket maintenance in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTableBucketMaintenanceConfiguration permission to use this operation.
@@ -897,6 +1074,38 @@ public struct S3Tables: AWSService {
         return try await self.getTableMetadataLocation(input, logger: logger)
     }
 
+    /// Gets the details of a migration, including its state, the reason it failed, its statistics and the location of its reports. Identify the migration by its migrationId, or specify the tableARN of a destination table to get that table's most recent migration.  Permissions    You must have the s3tables:GetTableMigration permission to use this operation.
+    @Sendable
+    @inlinable
+    public func getTableMigration(_ input: GetTableMigrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTableMigrationResponse {
+        try await self.client.execute(
+            operation: "GetTableMigration", 
+            path: "/get-table-migration", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the details of a migration, including its state, the reason it failed, its statistics and the location of its reports. Identify the migration by its migrationId, or specify the tableARN of a destination table to get that table's most recent migration.  Permissions    You must have the s3tables:GetTableMigration permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - migrationId: The ID of the migration to get. Specify either migrationId or tableARN, not both.
+    ///   - tableARN: The Amazon Resource Name (ARN) of the destination table. Gets the table's most recent migration. Specify either tableARN or migrationId, not both.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getTableMigration(
+        migrationId: String? = nil,
+        tableARN: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetTableMigrationResponse {
+        let input = GetTableMigrationRequest(
+            migrationId: migrationId, 
+            tableARN: tableARN
+        )
+        return try await self.getTableMigration(input, logger: logger)
+    }
+
     /// Gets details about a table policy. For more information, see Viewing a table policy in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:GetTablePolicy permission to use this operation.
     @Sendable
     @inlinable
@@ -1121,6 +1330,35 @@ public struct S3Tables: AWSService {
         return try await self.listNamespaces(input, logger: logger)
     }
 
+    /// Lists the Amazon S3 Storage Lens for Tables configurations in your account whose home Region is the Region that you send the request to. For more information, see Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables in the Amazon Simple Storage Service User Guide. Results are paginated. To get the next page of results, pass the nextToken from a response in your next request. Continue until a response has no nextToken.  Permissions  You must have the s3tables:ListStorageLensConfigurations permission to use this operation. For more information, see Setting Amazon S3 Storage Lens for Tables permissions in the Amazon Simple Storage Service User Guide.
+    @Sendable
+    @inlinable
+    public func listStorageLensConfigurations(_ input: ListStorageLensConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListStorageLensConfigurationsResponse {
+        try await self.client.execute(
+            operation: "ListStorageLensConfigurations", 
+            path: "/storagelens", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the Amazon S3 Storage Lens for Tables configurations in your account whose home Region is the Region that you send the request to. For more information, see Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables in the Amazon Simple Storage Service User Guide. Results are paginated. To get the next page of results, pass the nextToken from a response in your next request. Continue until a response has no nextToken.  Permissions  You must have the s3tables:ListStorageLensConfigurations permission to use this operation. For more information, see Setting Amazon S3 Storage Lens for Tables permissions in the Amazon Simple Storage Service User Guide.
+    ///
+    /// Parameters:
+    ///   - nextToken: The nextToken from a previous response, to get the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listStorageLensConfigurations(
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListStorageLensConfigurationsResponse {
+        let input = ListStorageLensConfigurationsRequest(
+            nextToken: nextToken
+        )
+        return try await self.listStorageLensConfigurations(input, logger: logger)
+    }
+
     /// Lists table buckets for your account. For more information, see S3 Table buckets in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:ListTableBuckets permission to use this operation.
     @Sendable
     @inlinable
@@ -1157,6 +1395,56 @@ public struct S3Tables: AWSService {
             type: type
         )
         return try await self.listTableBuckets(input, logger: logger)
+    }
+
+    /// Lists the migrations whose destination is in a table bucket, a namespace or a table. Specify a tableBucketARN to list the migrations into a table bucket, and add a namespace, or a namespace and a name, to narrow the list. Or specify a tableARN to list the migrations into a table. Migrations are listed newest first. Results are paginated: use maxResults to set the page size, and pass the nextToken from a response to retrieve the next page of results. A page can contain fewer migrations than maxResults, or none, and still return a nextToken. Continue until a response has no nextToken.  Permissions    You must have the s3tables:ListTableMigrations permission to use this operation.
+    @Sendable
+    @inlinable
+    public func listTableMigrations(_ input: ListTableMigrationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTableMigrationsResponse {
+        try await self.client.execute(
+            operation: "ListTableMigrations", 
+            path: "/list-table-migrations", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the migrations whose destination is in a table bucket, a namespace or a table. Specify a tableBucketARN to list the migrations into a table bucket, and add a namespace, or a namespace and a name, to narrow the list. Or specify a tableARN to list the migrations into a table. Migrations are listed newest first. Results are paginated: use maxResults to set the page size, and pass the nextToken from a response to retrieve the next page of results. A page can contain fewer migrations than maxResults, or none, and still return a nextToken. Continue until a response has no nextToken.  Permissions    You must have the s3tables:ListTableMigrations permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - hasValidPlan: The hasValidPlan value to filter the list by. Whichever value you specify, ListTableMigrations lists a migration only after planning records a result.
+    ///   - maxResults: The maximum number of migrations to return, from 1 to 1,000. If you don't specify a value, the default is 100.
+    ///   - name: The name of the table to list migrations for. Requires tableBucketARN and namespace.
+    ///   - namespace: The namespace to list migrations for. Requires tableBucketARN.
+    ///   - nextToken: The nextToken from a previous response, to get the next page of results.
+    ///   - state: The state to filter the list by. For the valid values, see the state member of GetTableMigration.
+    ///   - tableARN: The Amazon Resource Name (ARN) of the table to list migrations for. The list includes the migrations into this table. To also list migrations into an earlier table of the same name, specify tableBucketARN, namespace and name instead. Specify either tableARN or tableBucketARN, not both.
+    ///   - tableBucketARN: The Amazon Resource Name (ARN) of the table bucket to list migrations for.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listTableMigrations(
+        hasValidPlan: Bool? = nil,
+        maxResults: Int? = nil,
+        name: String? = nil,
+        namespace: String? = nil,
+        nextToken: String? = nil,
+        state: MigrationState? = nil,
+        tableARN: String? = nil,
+        tableBucketARN: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListTableMigrationsResponse {
+        let input = ListTableMigrationsRequest(
+            hasValidPlan: hasValidPlan, 
+            maxResults: maxResults, 
+            name: name, 
+            namespace: namespace, 
+            nextToken: nextToken, 
+            state: state, 
+            tableARN: tableARN, 
+            tableBucketARN: tableBucketARN
+        )
+        return try await self.listTableMigrations(input, logger: logger)
     }
 
     /// List tables in the given table bucket. For more information, see S3 Tables in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:ListTables permission to use this operation.
@@ -1200,7 +1488,7 @@ public struct S3Tables: AWSService {
         return try await self.listTables(input, logger: logger)
     }
 
-    /// Lists all of the tags applied to a specified Amazon S3 Tables resource. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to resources.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables and table buckets, you must have the s3tables:ListTagsForResource permission to use this operation.
+    /// Lists all of the tags applied to a specified Amazon S3 Tables resource. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to resources.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the s3tables:ListTagsForResource permission to use this operation.
     @Sendable
     @inlinable
     public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
@@ -1213,10 +1501,10 @@ public struct S3Tables: AWSService {
             logger: logger
         )
     }
-    /// Lists all of the tags applied to a specified Amazon S3 Tables resource. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to resources.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables and table buckets, you must have the s3tables:ListTagsForResource permission to use this operation.
+    /// Lists all of the tags applied to a specified Amazon S3 Tables resource. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to resources.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the s3tables:ListTagsForResource permission to use this operation.
     ///
     /// Parameters:
-    ///   - resourceArn: The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you want to list tags for. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
+    ///   - resourceArn: The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you want to list tags for. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTagsForResource(
@@ -1227,6 +1515,82 @@ public struct S3Tables: AWSService {
             resourceArn: resourceArn
         )
         return try await self.listTagsForResource(input, logger: logger)
+    }
+
+    /// The PutRows operation writes rows to a channel of a table in Amazon S3 Tables, so that you can stream data into the table. The following limits apply to each request:   The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a BadRequestException error.   The maximum number of rows in a payload is 500,000. If the payload contains more rows, the request fails with a BadRequestException error.   Only the default channel is supported. If you specify any other channelId, the request fails with a BadRequestException error.   You can gzip-compress the request body and set Content-Encoding: gzip. The 50 MiB limit applies to the request body and, if the body is compressed, also to the decompressed body. The data decoded from the payload is also limited to 50 MiB. To send Avro, set payloadFormat to AVRO. The payload of each request must be a single Apache Avro Object Container File (OCF) with at least one row. To write more files, send a separate request for each one. Each field of the writer schema must match a column of the table. The row limit counts the rows in the file.  Permissions  To use this operation, you must have all of the following permissions on the table. Amazon S3 Tables doesn't have a separate s3tables:PutRows permission.    s3tables:GetTableData     s3tables:PutTableData     s3tables:GetTableMetadataLocation     s3tables:UpdateTableMetadataLocation
+    @Sendable
+    @inlinable
+    public func putRows(_ input: PutRowsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutRowsResponse {
+        try await self.client.execute(
+            operation: "PutRows", 
+            path: "/tables/rows", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// The PutRows operation writes rows to a channel of a table in Amazon S3 Tables, so that you can stream data into the table. The following limits apply to each request:   The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a BadRequestException error.   The maximum number of rows in a payload is 500,000. If the payload contains more rows, the request fails with a BadRequestException error.   Only the default channel is supported. If you specify any other channelId, the request fails with a BadRequestException error.   You can gzip-compress the request body and set Content-Encoding: gzip. The 50 MiB limit applies to the request body and, if the body is compressed, also to the decompressed body. The data decoded from the payload is also limited to 50 MiB. To send Avro, set payloadFormat to AVRO. The payload of each request must be a single Apache Avro Object Container File (OCF) with at least one row. To write more files, send a separate request for each one. Each field of the writer schema must match a column of the table. The row limit counts the rows in the file.  Permissions  To use this operation, you must have all of the following permissions on the table. Amazon S3 Tables doesn't have a separate s3tables:PutRows permission.    s3tables:GetTableData     s3tables:PutTableData     s3tables:GetTableMetadataLocation     s3tables:UpdateTableMetadataLocation
+    ///
+    /// Parameters:
+    ///   - channelId: The identifier of the channel to write rows to. If you don't specify a channel, the operation uses default. Only default is supported.
+    ///   - checksumAlgorithm: (Optional) The algorithm to use to calculate the checksum of the payload. Each PutRows request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a BadRequestException error.
+    ///   - payload: The rows to write, encoded in the format that you specify in payloadFormat. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 500,000.
+    ///   - payloadFormat: Specifies the format of the rows in payload. The following values are valid:    JSON – Newline-delimited JSON: each row is one JSON object on its own line.    AVRO – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table.
+    ///   - tableARN: The Amazon Resource Name (ARN) of the table to write rows to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putRows(
+        channelId: String? = nil,
+        checksumAlgorithm: ChecksumAlgorithm? = nil,
+        payload: AWSHTTPBody,
+        payloadFormat: PayloadFormat,
+        tableARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutRowsResponse {
+        let input = PutRowsRequest(
+            channelId: channelId, 
+            checksumAlgorithm: checksumAlgorithm, 
+            payload: payload, 
+            payloadFormat: payloadFormat, 
+            tableARN: tableARN
+        )
+        return try await self.putRows(input, logger: logger)
+    }
+
+    /// Creates a new Amazon S3 Storage Lens for Tables configuration, or replaces an existing configuration that has the same ID. A configuration reports daily metrics about how the data in your table buckets is stored, accessed, and maintained. For more information, see Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables in the Amazon Simple Storage Service User Guide. For a complete list of S3 Storage Lens for Tables metrics, see Amazon S3 Storage Lens for Tables metrics glossary in the Amazon Simple Storage Service User Guide. The Amazon Web Services Region that you send the request to becomes the configuration's home Region, and you can't change it later. You can create a configuration only in a supported home Region.  Permissions  To use this operation, you must have the following permissions:    s3tables:PutStorageLensConfiguration     s3tables:TagResource – Required if you specify tags.    s3tables:UntagResource – Required if the request removes tags from an existing configuration.    s3tables:CreateTableBucket and s3tables:PutTableBucketPolicy – Required if you enable storageLensTableDestination. S3 Storage Lens uses them to create the Amazon Web Services managed table bucket aws-s3 in your account.    organizations:DescribeOrganization and organizations:ListAWSServiceAccessForOrganization – Required if you specify awsOrg.    organizations:ListDelegatedAdministrators – Required if you specify awsOrg in a delegated administrator account.    iam:CreateServiceLinkedRole – Required if you specify awsOrg and the service-linked role AWSServiceRoleForS3StorageLens doesn't exist in your account.   For more information, see Setting Amazon S3 Storage Lens for Tables permissions in the Amazon Simple Storage Service User Guide.
+    @Sendable
+    @inlinable
+    public func putStorageLensConfiguration(_ input: PutStorageLensConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutStorageLensConfigurationResponse {
+        try await self.client.execute(
+            operation: "PutStorageLensConfiguration", 
+            path: "/storagelens/{storageLensId}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a new Amazon S3 Storage Lens for Tables configuration, or replaces an existing configuration that has the same ID. A configuration reports daily metrics about how the data in your table buckets is stored, accessed, and maintained. For more information, see Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables in the Amazon Simple Storage Service User Guide. For a complete list of S3 Storage Lens for Tables metrics, see Amazon S3 Storage Lens for Tables metrics glossary in the Amazon Simple Storage Service User Guide. The Amazon Web Services Region that you send the request to becomes the configuration's home Region, and you can't change it later. You can create a configuration only in a supported home Region.  Permissions  To use this operation, you must have the following permissions:    s3tables:PutStorageLensConfiguration     s3tables:TagResource – Required if you specify tags.    s3tables:UntagResource – Required if the request removes tags from an existing configuration.    s3tables:CreateTableBucket and s3tables:PutTableBucketPolicy – Required if you enable storageLensTableDestination. S3 Storage Lens uses them to create the Amazon Web Services managed table bucket aws-s3 in your account.    organizations:DescribeOrganization and organizations:ListAWSServiceAccessForOrganization – Required if you specify awsOrg.    organizations:ListDelegatedAdministrators – Required if you specify awsOrg in a delegated administrator account.    iam:CreateServiceLinkedRole – Required if you specify awsOrg and the service-linked role AWSServiceRoleForS3StorageLens doesn't exist in your account.   For more information, see Setting Amazon S3 Storage Lens for Tables permissions in the Amazon Simple Storage Service User Guide.
+    ///
+    /// Parameters:
+    ///   - storageLensConfiguration: The S3 Storage Lens configuration.
+    ///   - storageLensId: The ID of the S3 Storage Lens configuration. It must match the id in storageLensConfiguration.
+    ///   - tags: A map of user-defined tags that you would like to apply to the S3 Storage Lens configuration. A tag is a key-value pair that you apply to your resources. Tags can help you organize, track costs for, and control access to resources. For more information, see Tagging for cost allocation or attribute-based access control (ABAC). If you specify tags for an existing configuration, they replace all of its tags. To remove all of its tags, specify an empty map. If you don't specify tags, the existing tags don't change. A configuration can have up to 50 tags.  You must have the s3tables:TagResource permission in addition to the s3tables:PutStorageLensConfiguration permission to apply tags. To remove tags from an existing configuration, you must also have the s3tables:UntagResource permission.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putStorageLensConfiguration(
+        storageLensConfiguration: StorageLensConfiguration,
+        storageLensId: String,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutStorageLensConfigurationResponse {
+        let input = PutStorageLensConfigurationRequest(
+            storageLensConfiguration: storageLensConfiguration, 
+            storageLensId: storageLensId, 
+            tags: tags
+        )
+        return try await self.putStorageLensConfiguration(input, logger: logger)
     }
 
     /// Sets the encryption configuration for a table bucket.  Permissions  You must have the s3tables:PutTableBucketEncryption permission to use this operation.  If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see Permissions requirements for S3 Tables SSE-KMS encryption in the Amazon Simple Storage Service User Guide.
@@ -1259,6 +1623,38 @@ public struct S3Tables: AWSService {
             tableBucketARN: tableBucketARN
         )
         return try await self.putTableBucketEncryption(input, logger: logger)
+    }
+
+    /// Sets, updates, or removes the server access logging configuration for a table bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the table bucket and its tables to the target general purpose bucket that you specify. To disable logging, call this operation with an empty tableBucketLoggingStatus. For more information, see Server access logging for table buckets in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:PutTableBucketLogging permission to use this operation.
+    @Sendable
+    @inlinable
+    public func putTableBucketLogging(_ input: PutTableBucketLoggingRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "PutTableBucketLogging", 
+            path: "/buckets/{tableBucketARN}/logging", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets, updates, or removes the server access logging configuration for a table bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the table bucket and its tables to the target general purpose bucket that you specify. To disable logging, call this operation with an empty tableBucketLoggingStatus. For more information, see Server access logging for table buckets in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:PutTableBucketLogging permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - tableBucketARN: The Amazon Resource Name (ARN) of the table bucket.
+    ///   - tableBucketLoggingStatus: The logging status to apply to the table bucket. To disable logging, specify an empty tableBucketLoggingStatus.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putTableBucketLogging(
+        tableBucketARN: String,
+        tableBucketLoggingStatus: TableBucketLoggingStatus,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = PutTableBucketLoggingRequest(
+            tableBucketARN: tableBucketARN, 
+            tableBucketLoggingStatus: tableBucketLoggingStatus
+        )
+        return try await self.putTableBucketLogging(input, logger: logger)
     }
 
     /// Creates a new maintenance configuration or replaces an existing maintenance configuration for a table bucket. For more information, see Amazon S3 table bucket maintenance in the Amazon Simple Storage Service User Guide.  Permissions  You must have the s3tables:PutTableBucketMaintenanceConfiguration permission to use this operation.
@@ -1614,7 +2010,92 @@ public struct S3Tables: AWSService {
         return try await self.renameTable(input, logger: logger)
     }
 
-    /// Applies one or more user-defined tags to an Amazon S3 Tables resource or updates existing tags. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 tags for each S3 resource.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables and table buckets, you must have the s3tables:TagResource permission to use this operation.
+    /// Starts migrating an Amazon Web Services Glue Data Catalog table into a new table in a table bucket. The migration runs asynchronously: this operation returns the migration ID and its initial state, and you track progress with GetTableMigration. The namespace must already exist. If a table with the specified name already exists, the request fails with a ConflictException. The request has no client token. If a request times out, call ListTableMigrations to check whether the migration started before you retry. The migration creates the table during planning and commits data to it as it runs. Until you call CompleteTableMigration, you can read the table, but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it remain. The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the bucket that you specify in migrationOutput. If you set reviewMigrationPlan to true, the migration waits in the pendingReview state so that you can review the reports, and continues only when you call UpdateTableMigration with requestedState set to queued. Otherwise, it continues to migrate the data, and writes the object migration report when the migration ends. If planning fails, the migration writes no object migration report.  Permissions    You must have the s3tables:StartTableMigration permission to use this operation.   You must have the iam:PassRole permission on the role that you specify in roleARN, with a condition that allows passing it to migration.s3tables.amazonaws.com. Set the iam:AssociatedResourceArn condition key to the table bucket ARN.   If destinationTable specifies SSE-KMS encryption, you must have the kms:DescribeKey and kms:GenerateDataKey permissions on the KMS key. You must also grant the S3 Tables maintenance principal access to the key. For more information, see Permissions requirements for S3 Tables SSE-KMS encryption.
+    @Sendable
+    @inlinable
+    public func startTableMigration(_ input: StartTableMigrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTableMigrationResponse {
+        try await self.client.execute(
+            operation: "StartTableMigration", 
+            path: "/start-table-migration", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts migrating an Amazon Web Services Glue Data Catalog table into a new table in a table bucket. The migration runs asynchronously: this operation returns the migration ID and its initial state, and you track progress with GetTableMigration. The namespace must already exist. If a table with the specified name already exists, the request fails with a ConflictException. The request has no client token. If a request times out, call ListTableMigrations to check whether the migration started before you retry. The migration creates the table during planning and commits data to it as it runs. Until you call CompleteTableMigration, you can read the table, but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it remain. The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the bucket that you specify in migrationOutput. If you set reviewMigrationPlan to true, the migration waits in the pendingReview state so that you can review the reports, and continues only when you call UpdateTableMigration with requestedState set to queued. Otherwise, it continues to migrate the data, and writes the object migration report when the migration ends. If planning fails, the migration writes no object migration report.  Permissions    You must have the s3tables:StartTableMigration permission to use this operation.   You must have the iam:PassRole permission on the role that you specify in roleARN, with a condition that allows passing it to migration.s3tables.amazonaws.com. Set the iam:AssociatedResourceArn condition key to the table bucket ARN.   If destinationTable specifies SSE-KMS encryption, you must have the kms:DescribeKey and kms:GenerateDataKey permissions on the KMS key. You must also grant the S3 Tables maintenance principal access to the key. For more information, see Permissions requirements for S3 Tables SSE-KMS encryption.
+    ///
+    /// Parameters:
+    ///   - dataMigration: The maintenance settings and migration policies for the destination table.
+    ///   - destinationTable: The table to create and migrate the source into.
+    ///   - migrationOutput: The bucket and prefixes that the migration writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.
+    ///   - reviewMigrationPlan: Specifies whether the migration waits in the pendingReview state, so that you can review the compatibility reports before it migrates any data. Valid values:    true - The migration waits in pendingReview until you call UpdateTableMigration with requestedState set to queued. If you don't continue or cancel the migration within 30 days, the migration fails with internalError.    false - The migration continues without waiting for review. This is the default.
+    ///   - roleARN: The Amazon Resource Name (ARN) of the IAM role that the migration uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow migration.s3tables.amazonaws.com to assume it. You can limit the trust policy to the destination table bucket with the aws:SourceArn and aws:SourceAccount condition keys.
+    ///   - source: The source table to migrate.
+    ///   - sourceType: The type of the source. It must match the member that you set in source.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startTableMigration(
+        dataMigration: DataMigrationSettings? = nil,
+        destinationTable: DestinationTable,
+        migrationOutput: MigrationOutputConfiguration,
+        reviewMigrationPlan: Bool? = nil,
+        roleARN: String,
+        source: SourceConfiguration,
+        sourceType: MigrationSourceType,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartTableMigrationResponse {
+        let input = StartTableMigrationRequest(
+            dataMigration: dataMigration, 
+            destinationTable: destinationTable, 
+            migrationOutput: migrationOutput, 
+            reviewMigrationPlan: reviewMigrationPlan, 
+            roleARN: roleARN, 
+            source: source, 
+            sourceType: sourceType
+        )
+        return try await self.startTableMigration(input, logger: logger)
+    }
+
+    /// Migrates the changes in the source table since the previous start or sync, such as added and deleted source objects, into the destination table. The sync runs asynchronously: this operation returns the migration ID of the sync and its initial state, and you track progress with GetTableMigration. A sync uses the source, destination, and data migration settings of the table's migration, and plans the work and writes its reports in the same way as StartTableMigration. You can sync after a start or sync that succeeded, failed, or was cancelled, if an earlier start or sync of the table has a valid plan (hasValidPlan). You can't sync a table while a start or sync is in progress for it, and you can sync a table until you call CompleteTableMigration for it. If you overwrite a source object after an earlier migration migrated it, the sync fails. If no earlier start or sync of the table has a valid plan, you can't sync the table. To migrate it again, delete the destination table and start a new migration.  Permissions    You must have the s3tables:SyncTableMigration permission to use this operation.   You must have the iam:PassRole permission on the role that you specify in roleARN, with a condition that allows passing it to migration.s3tables.amazonaws.com. Set the iam:AssociatedResourceArn condition key to the table ARN.
+    @Sendable
+    @inlinable
+    public func syncTableMigration(_ input: SyncTableMigrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SyncTableMigrationResponse {
+        try await self.client.execute(
+            operation: "SyncTableMigration", 
+            path: "/sync-table-migration", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Migrates the changes in the source table since the previous start or sync, such as added and deleted source objects, into the destination table. The sync runs asynchronously: this operation returns the migration ID of the sync and its initial state, and you track progress with GetTableMigration. A sync uses the source, destination, and data migration settings of the table's migration, and plans the work and writes its reports in the same way as StartTableMigration. You can sync after a start or sync that succeeded, failed, or was cancelled, if an earlier start or sync of the table has a valid plan (hasValidPlan). You can't sync a table while a start or sync is in progress for it, and you can sync a table until you call CompleteTableMigration for it. If you overwrite a source object after an earlier migration migrated it, the sync fails. If no earlier start or sync of the table has a valid plan, you can't sync the table. To migrate it again, delete the destination table and start a new migration.  Permissions    You must have the s3tables:SyncTableMigration permission to use this operation.   You must have the iam:PassRole permission on the role that you specify in roleARN, with a condition that allows passing it to migration.s3tables.amazonaws.com. Set the iam:AssociatedResourceArn condition key to the table ARN.
+    ///
+    /// Parameters:
+    ///   - migrationOutput: The bucket and prefixes that the sync writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.
+    ///   - reviewMigrationPlan: Specifies whether the sync waits in the pendingReview state, so that you can review the compatibility reports before it migrates any data. Valid values:    true - The sync waits in pendingReview until you call UpdateTableMigration with requestedState set to queued. If you don't continue or cancel the sync within 30 days, the sync fails with internalError.    false - The sync continues without waiting for review. This is the default.
+    ///   - roleARN: The Amazon Resource Name (ARN) of the IAM role that the sync uses to read the source table and its data and to write the destination table and the reports. The role must be in your account, and its trust policy must allow migration.s3tables.amazonaws.com to assume it. You can limit the trust policy to the destination table bucket with the aws:SourceArn and aws:SourceAccount condition keys.
+    ///   - tableARN: The Amazon Resource Name (ARN) of the destination table to sync. The table must have a migration, and you must not have called CompleteTableMigration for it.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func syncTableMigration(
+        migrationOutput: MigrationOutputConfiguration,
+        reviewMigrationPlan: Bool? = nil,
+        roleARN: String,
+        tableARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SyncTableMigrationResponse {
+        let input = SyncTableMigrationRequest(
+            migrationOutput: migrationOutput, 
+            reviewMigrationPlan: reviewMigrationPlan, 
+            roleARN: roleARN, 
+            tableARN: tableARN
+        )
+        return try await self.syncTableMigration(input, logger: logger)
+    }
+
+    /// Applies one or more user-defined tags to an Amazon S3 Tables resource or updates existing tags. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 tags for each S3 resource.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the s3tables:TagResource permission to use this operation.
     @Sendable
     @inlinable
     public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
@@ -1627,10 +2108,10 @@ public struct S3Tables: AWSService {
             logger: logger
         )
     }
-    /// Applies one or more user-defined tags to an Amazon S3 Tables resource or updates existing tags. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 tags for each S3 resource.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables and table buckets, you must have the s3tables:TagResource permission to use this operation.
+    /// Applies one or more user-defined tags to an Amazon S3 Tables resource or updates existing tags. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 tags for each S3 resource.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the s3tables:TagResource permission to use this operation.
     ///
     /// Parameters:
-    ///   - resourceArn: The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're applying tags to. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
+    ///   - resourceArn: The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're applying tags to. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
     ///   - tags: The user-defined tag that you want to add to the specified S3 Tables resource. For more information, see Tagging for cost allocation or attribute-based access control (ABAC).
     ///   - logger: Logger use during operation
     @inlinable
@@ -1646,7 +2127,7 @@ public struct S3Tables: AWSService {
         return try await self.tagResource(input, logger: logger)
     }
 
-    /// Removes the specified user-defined tags from an Amazon S3 Tables resource. You can pass one or more tag keys.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables and table buckets, you must have the s3tables:UntagResource permission to use this operation.
+    /// Removes the specified user-defined tags from an Amazon S3 Tables resource. You can pass one or more tag keys.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the s3tables:UntagResource permission to use this operation.
     @Sendable
     @inlinable
     public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
@@ -1659,10 +2140,10 @@ public struct S3Tables: AWSService {
             logger: logger
         )
     }
-    /// Removes the specified user-defined tags from an Amazon S3 Tables resource. You can pass one or more tag keys.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables and table buckets, you must have the s3tables:UntagResource permission to use this operation.
+    /// Removes the specified user-defined tags from an Amazon S3 Tables resource. You can pass one or more tag keys.   For a list of S3 resources that support tagging, see Managing tags for Amazon S3 resources.   Permissions  For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the s3tables:UntagResource permission to use this operation.
     ///
     /// Parameters:
-    ///   - resourceArn: The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're removing tags from. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
+    ///   - resourceArn: The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're removing tags from. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see Managing tags for Amazon S3 resources.
     ///   - tagKeys: The array of tag keys that you're removing from the S3 Tables resource. For more information, see Tagging for cost allocation or attribute-based access control (ABAC).
     ///   - logger: Logger use during operation
     @inlinable
@@ -1718,12 +2199,50 @@ public struct S3Tables: AWSService {
         )
         return try await self.updateTableMetadataLocation(input, logger: logger)
     }
+
+    /// Requests a state change for a migration. Identify the migration by its migrationId or by the tableARN of its destination table. Set requestedState to queued to continue a migration in the pendingReview state. The migration then moves to queued or migrating. Set it to cancelled to cancel a migration that's new, planning, pendingReview, queued, or migrating. A migration in the new state moves directly to cancelled. From the other states, the migration moves to cancelling and finishes the work in progress. It then ends in the cancelled state, or in the failed state if any objects failed to migrate. Data that the migration already committed stays in the destination table. If you request queued for a migration that's already queued or migrating, the request fails with a ConflictException. From any other state except pendingReview, it fails with a BadRequestException.  Permissions    You must have the s3tables:UpdateTableMigration permission to use this operation.
+    @Sendable
+    @inlinable
+    public func updateTableMigration(_ input: UpdateTableMigrationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTableMigrationResponse {
+        try await self.client.execute(
+            operation: "UpdateTableMigration", 
+            path: "/update-table-migration", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Requests a state change for a migration. Identify the migration by its migrationId or by the tableARN of its destination table. Set requestedState to queued to continue a migration in the pendingReview state. The migration then moves to queued or migrating. Set it to cancelled to cancel a migration that's new, planning, pendingReview, queued, or migrating. A migration in the new state moves directly to cancelled. From the other states, the migration moves to cancelling and finishes the work in progress. It then ends in the cancelled state, or in the failed state if any objects failed to migrate. Data that the migration already committed stays in the destination table. If you request queued for a migration that's already queued or migrating, the request fails with a ConflictException. From any other state except pendingReview, it fails with a BadRequestException.  Permissions    You must have the s3tables:UpdateTableMigration permission to use this operation.
+    ///
+    /// Parameters:
+    ///   - migrationId: The ID of the migration to update. Specify either migrationId or tableARN, not both.
+    ///   - requestedState: The state to move the migration to: queued to continue a migration in the pendingReview state, or cancelled to cancel a migration in the new, planning, pendingReview, queued, or migrating state.
+    ///   - tableARN: The Amazon Resource Name (ARN) of the destination table. Updates the table's most recent migration. Until the migration creates the destination table, specify migrationId. Specify either tableARN or migrationId, not both.
+    ///   - updateDescription: A description of the update, up to 1,024 characters, with no control characters. GetTableMigration doesn't return it.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateTableMigration(
+        migrationId: String? = nil,
+        requestedState: MigrationRequestedState,
+        tableARN: String? = nil,
+        updateDescription: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateTableMigrationResponse {
+        let input = UpdateTableMigrationRequest(
+            migrationId: migrationId, 
+            requestedState: requestedState, 
+            tableARN: tableARN, 
+            updateDescription: updateDescription
+        )
+        return try await self.updateTableMigration(input, logger: logger)
+    }
 }
 
 extension S3Tables {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: S3Tables, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1773,6 +2292,37 @@ extension S3Tables {
         return self.listNamespacesPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listStorageLensConfigurations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listStorageLensConfigurationsPaginator(
+        _ input: ListStorageLensConfigurationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListStorageLensConfigurationsRequest, ListStorageLensConfigurationsResponse> {
+        return .init(
+            input: input,
+            command: self.listStorageLensConfigurations,
+            inputKey: \ListStorageLensConfigurationsRequest.nextToken,
+            outputKey: \ListStorageLensConfigurationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listStorageLensConfigurations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listStorageLensConfigurationsPaginator(
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListStorageLensConfigurationsRequest, ListStorageLensConfigurationsResponse> {
+        let input = ListStorageLensConfigurationsRequest(
+        )
+        return self.listStorageLensConfigurationsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listTableBuckets(_:logger:)``.
     ///
     /// - Parameters:
@@ -1811,6 +2361,58 @@ extension S3Tables {
             type: type
         )
         return self.listTableBucketsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listTableMigrations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTableMigrationsPaginator(
+        _ input: ListTableMigrationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListTableMigrationsRequest, ListTableMigrationsResponse> {
+        return .init(
+            input: input,
+            command: self.listTableMigrations,
+            inputKey: \ListTableMigrationsRequest.nextToken,
+            outputKey: \ListTableMigrationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listTableMigrations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - hasValidPlan: The hasValidPlan value to filter the list by. Whichever value you specify, ListTableMigrations lists a migration only after planning records a result.
+    ///   - maxResults: The maximum number of migrations to return, from 1 to 1,000. If you don't specify a value, the default is 100.
+    ///   - name: The name of the table to list migrations for. Requires tableBucketARN and namespace.
+    ///   - namespace: The namespace to list migrations for. Requires tableBucketARN.
+    ///   - state: The state to filter the list by. For the valid values, see the state member of GetTableMigration.
+    ///   - tableARN: The Amazon Resource Name (ARN) of the table to list migrations for. The list includes the migrations into this table. To also list migrations into an earlier table of the same name, specify tableBucketARN, namespace and name instead. Specify either tableARN or tableBucketARN, not both.
+    ///   - tableBucketARN: The Amazon Resource Name (ARN) of the table bucket to list migrations for.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTableMigrationsPaginator(
+        hasValidPlan: Bool? = nil,
+        maxResults: Int? = nil,
+        name: String? = nil,
+        namespace: String? = nil,
+        state: MigrationState? = nil,
+        tableARN: String? = nil,
+        tableBucketARN: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListTableMigrationsRequest, ListTableMigrationsResponse> {
+        let input = ListTableMigrationsRequest(
+            hasValidPlan: hasValidPlan, 
+            maxResults: maxResults, 
+            name: name, 
+            namespace: namespace, 
+            state: state, 
+            tableARN: tableARN, 
+            tableBucketARN: tableBucketARN
+        )
+        return self.listTableMigrationsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listTables(_:logger:)``.
@@ -1869,6 +2471,15 @@ extension S3Tables.ListNamespacesRequest: AWSPaginateToken {
     }
 }
 
+extension S3Tables.ListStorageLensConfigurationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> S3Tables.ListStorageLensConfigurationsRequest {
+        return .init(
+            nextToken: token
+        )
+    }
+}
+
 extension S3Tables.ListTableBucketsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> S3Tables.ListTableBucketsRequest {
@@ -1877,6 +2488,22 @@ extension S3Tables.ListTableBucketsRequest: AWSPaginateToken {
             maxBuckets: self.maxBuckets,
             prefix: self.prefix,
             type: self.type
+        )
+    }
+}
+
+extension S3Tables.ListTableMigrationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> S3Tables.ListTableMigrationsRequest {
+        return .init(
+            hasValidPlan: self.hasValidPlan,
+            maxResults: self.maxResults,
+            name: self.name,
+            namespace: self.namespace,
+            nextToken: token,
+            state: self.state,
+            tableARN: self.tableARN,
+            tableBucketARN: self.tableBucketARN
         )
     }
 }

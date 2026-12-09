@@ -139,9 +139,10 @@ public struct DLM: AWSService {
 
     // MARK: API Calls
 
-    /// Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle Manager supports the following policy types:   Custom EBS snapshot policy   Custom EBS-backed AMI policy   Cross-account copy event policy   Default policy for EBS snapshots   Default policy for EBS-backed AMIs   For more information, see
+    /// Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle Manager supports the following policy types:   Custom EBS snapshot policy   Custom EBS-backed AMI policy   Cross-account copy event policy   Default policy for EBS snapshots   Default policy for EBS-backed AMIs   MultiAvailabilityZone policy for EBS snapshots   For more information, see
     /// 			Default policies vs custom policies.  If you create a default policy, you can specify the request parameters either in
-    /// 				the request body, or in the PolicyDetails request structure, but not both.
+    /// 				the request body, or in the PolicyDetails request structure, but not both. If you create a MultiAvailabilityZone policy, specify the request parameters in
+    /// 				the request body. You can't use the PolicyDetails request structure.
     @Sendable
     @inlinable
     public func createLifecyclePolicy(_ input: CreateLifecyclePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLifecyclePolicyResponse {
@@ -154,19 +155,22 @@ public struct DLM: AWSService {
             logger: logger
         )
     }
-    /// Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle Manager supports the following policy types:   Custom EBS snapshot policy   Custom EBS-backed AMI policy   Cross-account copy event policy   Default policy for EBS snapshots   Default policy for EBS-backed AMIs   For more information, see
+    /// Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle Manager supports the following policy types:   Custom EBS snapshot policy   Custom EBS-backed AMI policy   Cross-account copy event policy   Default policy for EBS snapshots   Default policy for EBS-backed AMIs   MultiAvailabilityZone policy for EBS snapshots   For more information, see
     /// 			Default policies vs custom policies.  If you create a default policy, you can specify the request parameters either in
-    /// 				the request body, or in the PolicyDetails request structure, but not both.
+    /// 				the request body, or in the PolicyDetails request structure, but not both. If you create a MultiAvailabilityZone policy, specify the request parameters in
+    /// 				the request body. You can't use the PolicyDetails request structure.
     ///
     /// Parameters:
-    ///   - copyTags:  [Default policies only] Indicates whether the policy should copy tags from the source resource
+    ///   - copyTags:  [Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource
     ///   - createInterval:  [Default policies only] Specifies how often the policy should run and create snapshots or AMIs.
+    ///   - crossRegionCopyConfiguration:  [MultiAvailabilityZone policies only] Specifies cross-Region copy settings for the policy. You can copy each
     ///   - crossRegionCopyTargets:  [Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify
     ///   - defaultPolicy:  [Default policies only] Specify the type of default policy to create.   To create a default policy for EBS snapshots, that creates snapshots of all volumes in the
     ///   - description: A description of the lifecycle policy. The characters ^[0-9A-Za-z _-]+$ are
-    ///   - exclusions:  [Default policies only] Specifies exclusion parameters for volumes or instances for which you
+    ///   - exclusions:  [Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you
     ///   - executionRoleArn: The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by
     ///   - extendDeletion:  [Default policies only] Defines the snapshot or AMI retention behavior for the policy if the
+    ///   - policyClass: Specifies the class of the lifecycle policy. A policy's class defines its overall
     ///   - policyDetails: The configuration details of the lifecycle policy.  If you create a default policy, you can specify the request parameters either in
     ///   - retainInterval:  [Default policies only] Specifies how long the policy should retain snapshots or AMIs before
     ///   - state: The activation state of the lifecycle policy after creation.
@@ -176,12 +180,14 @@ public struct DLM: AWSService {
     public func createLifecyclePolicy(
         copyTags: Bool? = nil,
         createInterval: Int? = nil,
+        crossRegionCopyConfiguration: CrossRegionCopyConfiguration? = nil,
         crossRegionCopyTargets: [CrossRegionCopyTarget]? = nil,
         defaultPolicy: DefaultPolicyTypeValues? = nil,
         description: String? = nil,
         exclusions: Exclusions? = nil,
         executionRoleArn: String? = nil,
         extendDeletion: Bool? = nil,
+        policyClass: PolicyClassValues? = nil,
         policyDetails: PolicyDetails? = nil,
         retainInterval: Int? = nil,
         state: SettablePolicyStateValues? = nil,
@@ -191,12 +197,14 @@ public struct DLM: AWSService {
         let input = CreateLifecyclePolicyRequest(
             copyTags: copyTags, 
             createInterval: createInterval, 
+            crossRegionCopyConfiguration: crossRegionCopyConfiguration, 
             crossRegionCopyTargets: crossRegionCopyTargets, 
             defaultPolicy: defaultPolicy, 
             description: description, 
             exclusions: exclusions, 
             executionRoleArn: executionRoleArn, 
             extendDeletion: extendDeletion, 
+            policyClass: policyClass, 
             policyDetails: policyDetails, 
             retainInterval: retainInterval, 
             state: state, 
@@ -255,6 +263,7 @@ public struct DLM: AWSService {
     ///
     /// Parameters:
     ///   - defaultPolicyType:  [Default policies only] Specifies the type of default policy to get. Specify one of the following:    VOLUME - To get only the default policy for EBS snapshots    INSTANCE - To get only the default policy for EBS-backed AMIs    ALL - To get all default policies
+    ///   - policyClass: Specifies the class of policies to get. A policy's class defines its overall behavior,
     ///   - policyIds: The identifiers of the data lifecycle policies.
     ///   - resourceTypes: The resource type.
     ///   - state: The activation state.
@@ -264,6 +273,7 @@ public struct DLM: AWSService {
     @inlinable
     public func getLifecyclePolicies(
         defaultPolicyType: DefaultPoliciesTypeValues? = nil,
+        policyClass: PolicyClassValues? = nil,
         policyIds: [String]? = nil,
         resourceTypes: [ResourceTypeValues]? = nil,
         state: GettablePolicyStateValues? = nil,
@@ -273,6 +283,7 @@ public struct DLM: AWSService {
     ) async throws -> GetLifecyclePoliciesResponse {
         let input = GetLifecyclePoliciesRequest(
             defaultPolicyType: defaultPolicyType, 
+            policyClass: policyClass, 
             policyIds: policyIds, 
             resourceTypes: resourceTypes, 
             state: state, 
@@ -422,11 +433,12 @@ public struct DLM: AWSService {
     /// 			policies.
     ///
     /// Parameters:
-    ///   - copyTags:  [Default policies only] Indicates whether the policy should copy tags from the source resource
+    ///   - copyTags:  [Default and MultiAvailabilityZone policies only] Indicates whether the policy should copy tags from the source resource
     ///   - createInterval:  [Default policies only] Specifies how often the policy should run and create snapshots or AMIs.
+    ///   - crossRegionCopyConfiguration:  [MultiAvailabilityZone policies only] Specifies a new CrossRegionCopyConfiguration for the policy.
     ///   - crossRegionCopyTargets:  [Default policies only] Specifies destination Regions for snapshot or AMI copies. You can specify
     ///   - description: A description of the lifecycle policy.
-    ///   - exclusions:  [Default policies only] Specifies exclusion parameters for volumes or instances for which you
+    ///   - exclusions:  [Default and MultiAvailabilityZone policies only] Specifies exclusion parameters for volumes or instances for which you
     ///   - executionRoleArn: The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by
     ///   - extendDeletion:  [Default policies only] Defines the snapshot or AMI retention behavior for the policy if the
     ///   - policyDetails: The configuration of the lifecycle policy. You cannot update the policy type or the
@@ -438,6 +450,7 @@ public struct DLM: AWSService {
     public func updateLifecyclePolicy(
         copyTags: Bool? = nil,
         createInterval: Int? = nil,
+        crossRegionCopyConfiguration: CrossRegionCopyConfiguration? = nil,
         crossRegionCopyTargets: [CrossRegionCopyTarget]? = nil,
         description: String? = nil,
         exclusions: Exclusions? = nil,
@@ -452,6 +465,7 @@ public struct DLM: AWSService {
         let input = UpdateLifecyclePolicyRequest(
             copyTags: copyTags, 
             createInterval: createInterval, 
+            crossRegionCopyConfiguration: crossRegionCopyConfiguration, 
             crossRegionCopyTargets: crossRegionCopyTargets, 
             description: description, 
             exclusions: exclusions, 
@@ -469,7 +483,7 @@ public struct DLM: AWSService {
 extension DLM {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: DLM, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

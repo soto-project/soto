@@ -329,6 +329,38 @@ public struct EC2: AWSService {
         return try await self.acceptTransitGatewayPeeringAttachment(input, logger: logger)
     }
 
+    /// Accepts an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM). The attachment must be in the pendingAcceptance state. To reject the attachment, use RejectTransitGatewaySseConnectAttachment.
+    @Sendable
+    @inlinable
+    public func acceptTransitGatewaySseConnectAttachment(_ input: AcceptTransitGatewaySseConnectAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptTransitGatewaySseConnectAttachmentResult {
+        try await self.client.execute(
+            operation: "AcceptTransitGatewaySseConnectAttachment", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Accepts an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM). The attachment must be in the pendingAcceptance state. To reject the attachment, use RejectTransitGatewaySseConnectAttachment.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - transitGatewayAttachmentId: The ID of the SSE Connect attachment to accept.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func acceptTransitGatewaySseConnectAttachment(
+        dryRun: Bool? = nil,
+        transitGatewayAttachmentId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AcceptTransitGatewaySseConnectAttachmentResult {
+        let input = AcceptTransitGatewaySseConnectAttachmentRequest(
+            dryRun: dryRun, 
+            transitGatewayAttachmentId: transitGatewayAttachmentId
+        )
+        return try await self.acceptTransitGatewaySseConnectAttachment(input, logger: logger)
+    }
+
     /// Accepts a request to attach a VPC to a transit gateway. The VPC attachment must be in the pendingAcceptance state. Use DescribeTransitGatewayVpcAttachments to view your pending VPC attachment requests. Use RejectTransitGatewayVpcAttachment to reject a VPC attachment request.
     @Sendable
     @inlinable
@@ -379,24 +411,27 @@ public struct EC2: AWSService {
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - serviceId: The ID of the VPC endpoint service.
-    ///   - vpcEndpointIds: The IDs of the interface VPC endpoints.
+    ///   - transitGatewayAttachmentIds: The IDs of the transit gateway attachments to accept. This parameter is supported only for
+    ///   - vpcEndpointIds: The IDs of the interface VPC endpoints. You must specify either VpcEndpointIds or TransitGatewayAttachmentIds,
     ///   - logger: Logger use during operation
     @inlinable
     public func acceptVpcEndpointConnections(
         dryRun: Bool? = nil,
         serviceId: String? = nil,
+        transitGatewayAttachmentIds: [String]? = nil,
         vpcEndpointIds: [String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> AcceptVpcEndpointConnectionsResult {
         let input = AcceptVpcEndpointConnectionsRequest(
             dryRun: dryRun, 
             serviceId: serviceId, 
+            transitGatewayAttachmentIds: transitGatewayAttachmentIds, 
             vpcEndpointIds: vpcEndpointIds
         )
         return try await self.acceptVpcEndpointConnections(input, logger: logger)
     }
 
-    /// Accept a VPC peering connection request. To accept a request, the VPC peering connection must be in the pending-acceptance state, and you must be the owner of the peer VPC. Use DescribeVpcPeeringConnections to view your outstanding VPC peering connection requests. For an inter-Region VPC peering connection request, you must accept the VPC peering connection in the Region of the accepter VPC.
+    /// Accept a VPC peering connection request. To accept a request, the VPC peering connection must be in the pending-acceptance state, and you must be the owner of the peer VPC. Use DescribeVpcPeeringConnections to view your outstanding VPC peering connection requests. For an inter-Region VPC peering connection request, you must accept the VPC peering connection in the Region of the accepter VPC. If the requester allows multipath resilience, accepting the request also allows multipath resilience for the accepter VPC, and the multipathResilienceStatus of the VPC peering connection becomes enabled. Additional charges apply. For more information, see Amazon VPC pricing. To stop allowing multipath resilience for the accepter VPC, use ModifyVpcPeeringConnectionOptions and set AllowMultipathResilience to false.
     @Sendable
     @inlinable
     public func acceptVpcPeeringConnection(_ input: AcceptVpcPeeringConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptVpcPeeringConnectionResult {
@@ -409,7 +444,7 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Accept a VPC peering connection request. To accept a request, the VPC peering connection must be in the pending-acceptance state, and you must be the owner of the peer VPC. Use DescribeVpcPeeringConnections to view your outstanding VPC peering connection requests. For an inter-Region VPC peering connection request, you must accept the VPC peering connection in the Region of the accepter VPC.
+    /// Accept a VPC peering connection request. To accept a request, the VPC peering connection must be in the pending-acceptance state, and you must be the owner of the peer VPC. Use DescribeVpcPeeringConnections to view your outstanding VPC peering connection requests. For an inter-Region VPC peering connection request, you must accept the VPC peering connection in the Region of the accepter VPC. If the requester allows multipath resilience, accepting the request also allows multipath resilience for the accepter VPC, and the multipathResilienceStatus of the VPC peering connection becomes enabled. Additional charges apply. For more information, see Amazon VPC pricing. To stop allowing multipath resilience for the accepter VPC, use ModifyVpcPeeringConnectionOptions and set AllowMultipathResilience to false.
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
@@ -1206,6 +1241,41 @@ public struct EC2: AWSService {
         return try await self.associateIpamResourceDiscovery(input, logger: logger)
     }
 
+    /// Associates an additional KMS key with an encrypted Amazon EBS snapshot. With the associated key, you have a second, independent way to access the snapshot's data, in addition to the key the snapshot is already encrypted under. Associating a key doesn't re-encrypt the snapshot or grant access to its original key. For more information, see Associated KMS keys in the Amazon EBS User Guide.
+    @Sendable
+    @inlinable
+    public func associateKmsKeyId(_ input: AssociateKmsKeyIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateKmsKeyIdResult {
+        try await self.client.execute(
+            operation: "AssociateKmsKeyId", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates an additional KMS key with an encrypted Amazon EBS snapshot. With the associated key, you have a second, independent way to access the snapshot's data, in addition to the key the snapshot is already encrypted under. Associating a key doesn't re-encrypt the snapshot or grant access to its original key. For more information, see Associated KMS keys in the Amazon EBS User Guide.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - kmsKeyId: The ID, alias, or ARN of the KMS key to associate with the snapshot. You can specify a key ID, key alias, key ARN, or alias ARN.
+    ///   - snapshotId: The ID of the Amazon EBS snapshot.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateKmsKeyId(
+        dryRun: Bool? = nil,
+        kmsKeyId: String? = nil,
+        snapshotId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateKmsKeyIdResult {
+        let input = AssociateKmsKeyIdRequest(
+            dryRun: dryRun, 
+            kmsKeyId: kmsKeyId, 
+            snapshotId: snapshotId
+        )
+        return try await self.associateKmsKeyId(input, logger: logger)
+    }
+
     /// Associates Elastic IP addresses (EIPs) and private IPv4 addresses with a public NAT gateway. For more information,  see Work with NAT gateways in the Amazon VPC User Guide. By default, you can associate up to 2 Elastic IP addresses per public NAT gateway. You can increase the limit by requesting a quota adjustment.  For more information, see Elastic IP address quotas in the Amazon VPC User Guide.  When you associate an EIP or secondary EIPs with a public NAT gateway, the network border group of the EIPs  must match the network border group of the Availability Zone (AZ) that the public NAT gateway is in. If it's not the same,  the EIP will fail to associate. You can see the network border group for the subnet's AZ by viewing the details of the subnet. Similarly, you can view the network border group of an EIP by viewing the details of the EIP address. For more information  about network border groups and EIPs, see Allocate an Elastic IP address in the Amazon VPC User Guide.
     @Sendable
     @inlinable
@@ -1248,6 +1318,47 @@ public struct EC2: AWSService {
             privateIpAddresses: privateIpAddresses
         )
         return try await self.associateNatGatewayAddress(input, logger: logger)
+    }
+
+    /// Associates a flex cost allocation policy with one or more network resources. You can associate the policy directly with specific resources by resource ID, or you can associate it with a scope of resources in an account, Amazon VPC, or subnet. The following limits apply:   A request can associate up to 20 resources.   A policy can have up to 100 active associations.   A network resource can have only one active association, across all policies. If a resource is already associated, the response includes it in the failures with the code ResourceAlreadyAssociated.
+    @Sendable
+    @inlinable
+    public func associateNetworkingFlexCostAllocationPolicy(_ input: AssociateNetworkingFlexCostAllocationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateNetworkingFlexCostAllocationPolicyResult {
+        try await self.client.execute(
+            operation: "AssociateNetworkingFlexCostAllocationPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates a flex cost allocation policy with one or more network resources. You can associate the policy directly with specific resources by resource ID, or you can associate it with a scope of resources in an account, Amazon VPC, or subnet. The following limits apply:   A request can associate up to 20 resources.   A policy can have up to 100 active associations.   A network resource can have only one active association, across all policies. If a resource is already associated, the response includes it in the failures with the code ResourceAlreadyAssociated.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensuring idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - fcaPolicyId: The ID of the flex cost allocation policy to associate. This parameter is required.
+    ///   - networkResourceIds: The IDs of the network resources to associate with the policy. You can specify from 1 to 20 resource IDs. You must specify NetworkResourceIds, NetworkResourceScope, or both. A request can include at most 20 distinct resources in total.
+    ///   - networkResourceScope: The scope of network resources to associate with the policy. Use a scope to associate the policy with the resources in an account, Amazon VPC, or subnet. You must specify NetworkResourceScope, NetworkResourceIds, or both.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateNetworkingFlexCostAllocationPolicy(
+        clientToken: String? = AssociateNetworkingFlexCostAllocationPolicyRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        fcaPolicyId: String? = nil,
+        networkResourceIds: [String]? = nil,
+        networkResourceScope: FlexCostAllocationNetworkResourceScope? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateNetworkingFlexCostAllocationPolicyResult {
+        let input = AssociateNetworkingFlexCostAllocationPolicyRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            fcaPolicyId: fcaPolicyId, 
+            networkResourceIds: networkResourceIds, 
+            networkResourceScope: networkResourceScope
+        )
+        return try await self.associateNetworkingFlexCostAllocationPolicy(input, logger: logger)
     }
 
     /// Associates a route server with a VPC to enable dynamic route updates. A route server association is the connection established between a route server and a VPC. For more information see Dynamic routing in your VPC with VPC Route Server in the Amazon VPC User Guide.
@@ -2627,7 +2738,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - clientToken: Unique, case-sensitive identifier you provide to ensure idempotency of the request. For more information, see Ensuring idempotency in Amazon EC2 API requests in the Amazon EC2 API Reference.
-    ///   - copyImageTags: Specifies whether to copy your user-defined AMI tags to the new AMI. The following tags are not be copied:   System tags (prefixed with aws:)   For public and shared AMIs, user-defined tags that are attached by other Amazon Web Services accounts   Default: Your user-defined AMI tags are not copied.
+    ///   - copyImageTags: Specifies whether to copy your user-defined AMI tags to the new AMI. The following tags are not be copied:   System tags (prefixed with aws:)   For public and shared AMIs, user-defined tags that are attached by other Amazon Web Services accounts, except tags with the ec2:SharedTag/ prefix. For more information about tag sharing, see Sharing tags in the Amazon EC2 User Guide.   Default: Your user-defined AMI tags are not copied.
     ///   - description: A description for the new AMI.
     ///   - destinationAvailabilityZone: The Local Zone for the new AMI (for example, cn-north-1-pkx-1a). Only one of DestinationAvailabilityZone, DestinationAvailabilityZoneId, or DestinationOutpostArn can be specified.
     ///   - destinationAvailabilityZoneId: The ID of the Local Zone for the new AMI (for example, cnn1-pkx1-az1). Only one of DestinationAvailabilityZone, DestinationAvailabilityZoneId, or DestinationOutpostArn can be specified.
@@ -2698,11 +2809,11 @@ public struct EC2: AWSService {
     ///   - description: A description for the EBS snapshot.
     ///   - destinationAvailabilityZone: The Local Zone, for example, cn-north-1-pkx-1a to which to copy the  snapshot.  Only supported when copying a snapshot to a Local Zone.
     ///   - destinationOutpostArn: The Amazon Resource Name (ARN) of the Outpost to which to copy the snapshot.  Only supported when copying a snapshot to an Outpost.  For more information, see  		Copy snapshots from an Amazon Web Services Region to an Outpost in the  Amazon EBS User Guide.
-    ///   - destinationRegion: The destination Region to use in the PresignedUrl parameter of a snapshot copy operation. This parameter is only valid for specifying the destination Region in a PresignedUrl parameter, where it is required. The snapshot copy is sent to the regional endpoint that you sent the HTTP 	request to (for example, ec2.us-east-1.amazonaws.com). With the CLI, this is specified using the --region parameter or the default Region in your Amazon Web Services configuration file.
+    ///   - destinationRegion: Deprecated.
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - encrypted: To encrypt a copy of an unencrypted snapshot if encryption by default is not enabled,  enable encryption using this parameter. Otherwise, omit this parameter. Copies of encrypted  snapshots are encrypted, even if you omit this parameter and encryption by default is not  enabled. You cannot set this parameter to false. For more information, see Amazon EBS encryption in the  Amazon EBS User Guide.
     ///   - kmsKeyId: The identifier of the KMS key to use for Amazon EBS encryption. If this parameter is not specified, your KMS key for Amazon EBS is used. If KmsKeyId is specified, the encrypted state must be true. You can specify the KMS key using any of the following:   Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.   Key alias. For example, alias/ExampleAlias.   Key ARN. For example, arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.   Alias ARN. For example, arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.   Amazon Web Services authenticates the KMS key asynchronously. Therefore, if you specify an ID, alias, or ARN that is not valid,  the action can appear to complete, but eventually fails.
-    ///   - presignedUrl: When you copy an encrypted source snapshot using the Amazon EC2 Query API, you must supply a pre-signed URL. This parameter is optional for unencrypted snapshots. For more information, see Query requests. The PresignedUrl should use the snapshot source endpoint, the CopySnapshot action, and include the SourceRegion, SourceSnapshotId, and DestinationRegion parameters. The PresignedUrl must be signed using Amazon Web Services Signature Version 4. Because EBS snapshots are stored in Amazon S3, the signing algorithm for this parameter uses the same logic that is described in  Authenticating Requests: Using Query Parameters (Amazon Web Services Signature Version 4) in the Amazon S3 API Reference. An invalid or improperly signed PresignedUrl will cause the copy operation to fail asynchronously, and the snapshot will move to an error state.
+    ///   - presignedUrl: Deprecated.
     ///   - sourceRegion: The ID of the Region that contains the snapshot to be copied.
     ///   - sourceSnapshotId: The ID of the EBS snapshot to copy.
     ///   - tagSpecifications: The tags to apply to the new snapshot.
@@ -2759,13 +2870,13 @@ public struct EC2: AWSService {
     ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the  request. For more information, see  Ensure Idempotency.
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - encrypted: Indicates whether to encrypt the volume copy. If the source volume is encrypted, the  service always encrypts the copy regardless of this value. Set to true to  encrypt a copy of an unencrypted source volume during the copy operation. If you set  Encrypted to true but do not specify KmsKeyId, the  service uses the default KMS key for EBS encryption in your account.
-    ///   - iops: The number of I/O operations per second (IOPS) to provision for the volume copy.  Required for io1 and io2 volumes. Optional for gp3  volumes. Omit for all other volume types. Full provisioned IOPS performance can be  achieved only once the volume copy is fully initialized.  Valid ranges:   gp3: 3,000 (default) - 80,000 IOPS   io1: 100 - 64,000 IOPS   io2: 100 - 256,000 IOPS
+    ///   - iops: The number of I/O operations per second (IOPS) to provision for the volume copy.  Required for io1, io2, and io2a volumes. Optional for  gp3 and gp3a volumes. Omit for all other volume types. Full provisioned IOPS performance can be  achieved only once the volume copy is fully initialized.  Valid ranges:   gp3: 3,000 (default) - 80,000 IOPS   gp3a: 1,000 - 80,000 IOPS. Default: 3,000    io1: 100 - 64,000 IOPS   io2: 100 - 256,000 IOPS   io2a: 100 - 256,000 IOPS
     ///   - kmsKeyId: The identifier of the KMS key to use for encryption of the volume copy. Specify a  symmetric encryption KMS key. You can specify a KMS key using the key ID, key ARN, alias  name, or alias ARN. If you set Encrypted to true but do not  specify this parameter, the service uses the default KMS key for EBS encryption in your  account. For cross-account volume copies, this must be a KMS key in the calling  account.
-    ///   - multiAttachEnabled: Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable  Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same  Availability Zone simultaneously. Supported with io1 and io2 volumes only. For more  information, see  Amazon EBS Multi-Attach.
-    ///   - size: The size of the volume copy, in GiBs. The size must be equal to or greater than the  size of the source volume. If not specified, the size defaults to the size of the source  volume. Maximum supported sizes:   gp2: 16,384 GiB   gp3: 65,536 GiB   io1: 16,384 GiB   io2: 65,536 GiB   st1 and sc1: 16,384 GiB   standard: 1024 GiB
+    ///   - multiAttachEnabled: Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable  Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same  Availability Zone simultaneously. Supported with io1, io2, and io2a volumes only. For more  information, see  Amazon EBS Multi-Attach.
+    ///   - size: The size of the volume copy, in GiBs. The size must be equal to or greater than the  size of the source volume. If not specified, the size defaults to the size of the source  volume. Maximum supported sizes:   gp2: 16,384 GiB   gp3: 65,536 GiB   gp3a: 65,536 GiB   io1: 16,384 GiB   io2: 65,536 GiB   io2a: 65,536 GiB   st1 and sc1: 16,384 GiB   standard: 1024 GiB
     ///   - sourceVolumeId: The ID of the source EBS volume to copy.
     ///   - tagSpecifications: The tags to apply to the volume copy during creation.
-    ///   - throughput: The throughput to provision for the volume copy, in MiB/s. Supported for gp3  volumes only. Omit for all other volume types. Full provisioned throughput performance can be  achieved only once the volume copy is fully initialized. Valid Range: 125 - 2000 MiB/s
+    ///   - throughput: The throughput to provision for the volume copy, in MiB/s. Supported for gp3  and gp3a volumes only. Omit for all other volume types. Full provisioned throughput performance can be  achieved only once the volume copy is fully initialized. Valid Range: 125 - 2000 MiB/s
     ///   - volumeType: The volume type for the volume copy. If not specified, the volume type defaults to  gp2.
     ///   - logger: Logger use during operation
     @inlinable
@@ -3197,10 +3308,13 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - allocationStrategy: The strategy used by the Capacity Reservation Fleet to determine which of the
+    ///   - availabilityZone: Reserved for internal use.
+    ///   - availabilityZoneId: Reserved for internal use.
     ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
     ///   - endDate: The date and time at which the Capacity Reservation Fleet expires. When the Capacity
     ///   - instanceMatchCriteria: Indicates the type of instance launches that the Capacity Reservation Fleet accepts.
+    ///   - instanceRequirements: Reserved for internal use.
     ///   - instanceTypeSpecifications: Information about the instance types for which to reserve the capacity.
     ///   - tagSpecifications: The tags to assign to the Capacity Reservation Fleet. The tags are automatically
     ///   - tenancy: Indicates the tenancy of the Capacity Reservation Fleet. All Capacity Reservations in
@@ -3209,10 +3323,13 @@ public struct EC2: AWSService {
     @inlinable
     public func createCapacityReservationFleet(
         allocationStrategy: String? = nil,
+        availabilityZone: String? = nil,
+        availabilityZoneId: String? = nil,
         clientToken: String? = CreateCapacityReservationFleetRequest.idempotencyToken(),
         dryRun: Bool? = nil,
         endDate: Date? = nil,
         instanceMatchCriteria: FleetInstanceMatchCriteria? = nil,
+        instanceRequirements: InstanceRequirementsRequest? = nil,
         instanceTypeSpecifications: [ReservationFleetInstanceSpecification]? = nil,
         tagSpecifications: [TagSpecification]? = nil,
         tenancy: FleetCapacityReservationTenancy? = nil,
@@ -3221,10 +3338,13 @@ public struct EC2: AWSService {
     ) async throws -> CreateCapacityReservationFleetResult {
         let input = CreateCapacityReservationFleetRequest(
             allocationStrategy: allocationStrategy, 
+            availabilityZone: availabilityZone, 
+            availabilityZoneId: availabilityZoneId, 
             clientToken: clientToken, 
             dryRun: dryRun, 
             endDate: endDate, 
             instanceMatchCriteria: instanceMatchCriteria, 
+            instanceRequirements: instanceRequirements, 
             instanceTypeSpecifications: instanceTypeSpecifications, 
             tagSpecifications: tagSpecifications, 
             tenancy: tenancy, 
@@ -3837,14 +3957,14 @@ public struct EC2: AWSService {
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - logDestination: The destination for the flow log data. The meaning of this parameter depends on the destination type.   If the destination type is cloud-watch-logs, specify the ARN of a CloudWatch Logs log group. For example: arn:aws:logs:region:account_id:log-group:my_group  Alternatively, use the LogGroupName parameter.   If the destination type is s3, specify the ARN of an S3 bucket. For example: arn:aws:s3:::my_bucket/my_subfolder/ The subfolder is optional. Note that you can't use AWSLogs as a subfolder name.   If the destination type is kinesis-data-firehose, specify the ARN of a Kinesis Data Firehose delivery stream. For example: arn:aws:firehose:region:account_id:deliverystream:my_stream
     ///   - logDestinationType: The type of destination for the flow log data. Default: cloud-watch-logs
-    ///   - logFormat: The fields to include in the flow log record. List the fields in the order in which they should appear. If you omit this parameter, the flow log is created using the default format. If you specify this parameter, you must include at least one field. For more information about the available fields, see Flow log records  in the Amazon VPC User Guide or Transit Gateway Flow Log records in the Amazon Web Services Transit Gateway Guide. Specify the fields using the ${field-id} format, separated by spaces.
+    ///   - logFormat: The fields to include in the flow log record. List the fields in the order in which they should appear. If you omit this parameter, the flow log is created using the default format. If you specify this parameter, you must include at least one field. For more information about the available fields, see Flow log records  in the Amazon VPC User Guide, Transit Gateway Flow Log records in the Amazon Web Services Transit Gateway Guide, or Cloud WAN Flow Log records in the Amazon Web Services Cloud WAN User Guide. Specify the fields using the ${field-id} format, separated by spaces.
     ///   - logGroupName: The name of a new or existing CloudWatch Logs log group where Amazon EC2 publishes your flow logs. This parameter is valid only if the destination type is cloud-watch-logs.
-    ///   - maxAggregationInterval: The maximum interval of time during which a flow of packets is captured and aggregated into a flow log record.  The possible values are 60 seconds (1 minute) or 600 seconds (10 minutes). This parameter must be 60 seconds for transit gateway resource types. When a network interface is attached to a Nitro-based instance, the aggregation interval is always 60 seconds or less, regardless of the value that you specify. Default: 600
+    ///   - maxAggregationInterval: The maximum interval of time during which a flow of packets is captured and aggregated into a flow log record.  The possible values are 60 seconds (1 minute) or 600 seconds (10 minutes). This parameter must be 60 seconds for transit gateway and Cloud WAN resource types. When a network interface is attached to a Nitro-based instance, the aggregation interval is always 60 seconds or less, regardless of the value that you specify. Default: 600
     ///   - resourceIds: The IDs of the resources to monitor. For example, if the resource type is VPC, specify the IDs of the VPCs. Constraints: Maximum of 25 for transit gateway resource types. Maximum of 300 for the other resource types.
     ///   - resourceType: The type of resource to monitor.
     ///   - tagFieldSpecifications: The tag configuration associated with the Flow Logs Amazon EC2 Tags feature fields in your custom log format.
     ///   - tagSpecifications: The tags to apply to the flow logs.
-    ///   - trafficType: The type of traffic to monitor (accepted traffic, rejected traffic, or all traffic). This parameter is not supported for transit gateway resource types. It is required for the other resource types.
+    ///   - trafficType: The type of traffic to monitor (accepted traffic, rejected traffic, or all traffic). This parameter is not supported for transit gateway or Cloud WAN resource types. It is required for the other resource types.
     ///   - logger: Logger use during operation
     @inlinable
     public func createFlowLogs(
@@ -3985,7 +4105,7 @@ public struct EC2: AWSService {
         return try await self.createImage(input, logger: logger)
     }
 
-    /// Creates a report that shows how your image is used across other Amazon Web Services accounts. The report provides visibility into which accounts are using the specified image, and how many resources (EC2 instances or launch templates) are referencing it. For more information, see View your AMI usage in the Amazon EC2 User Guide.
+    /// Creates a report that shows how your image is used across other Amazon Web Services accounts. The report provides visibility into which accounts are using the specified image, and how many resources (EC2 instances, EC2 launch templates, Image Builder image recipes, or Image Builder container recipes) are referencing it. For more information, see View your AMI usage in the Amazon EC2 User Guide.
     @Sendable
     @inlinable
     public func createImageUsageReport(_ input: CreateImageUsageReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateImageUsageReportResult {
@@ -3998,7 +4118,7 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Creates a report that shows how your image is used across other Amazon Web Services accounts. The report provides visibility into which accounts are using the specified image, and how many resources (EC2 instances or launch templates) are referencing it. For more information, see View your AMI usage in the Amazon EC2 User Guide.
+    /// Creates a report that shows how your image is used across other Amazon Web Services accounts. The report provides visibility into which accounts are using the specified image, and how many resources (EC2 instances, EC2 launch templates, Image Builder image recipes, or Image Builder container recipes) are referencing it. For more information, see View your AMI usage in the Amazon EC2 User Guide.
     ///
     /// Parameters:
     ///   - accountIds: The Amazon Web Services account IDs to include in the report. To include all accounts, omit this parameter.
@@ -4347,7 +4467,7 @@ public struct EC2: AWSService {
     ///   - dryRun: Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
     ///   - ipamId: The ID of the IPAM to associate with the internet registry.
     ///   - organizationHandle: The organization handle at the internet registry (for example, a RIPE NCC organization ID or ARIN Org ID).
-    ///   - rir: The Regional Internet Registry to associate with. Possible values:    ripe - RIPE NCC (Europe, the Middle East, and Central Asia).    apnic - APNIC (Asia Pacific).    arin - ARIN (North America).    lacnic - LACNIC (Latin America and the Caribbean).
+    ///   - rir: The internet registry to associate with. Possible values:    ripe - RIPE NCC (Europe, the Middle East, and Central Asia).    apnic - APNIC (Asia Pacific).    arin - ARIN (North America).    lacnic - LACNIC (Latin America and the Caribbean).    nicbr - NIC.br (Brazil).
     ///   - tagSpecifications: The tags to assign to the internet registry association.
     ///   - logger: Logger use during operation
     @inlinable
@@ -5207,6 +5327,44 @@ public struct EC2: AWSService {
         return try await self.createManagedPrefixList(input, logger: logger)
     }
 
+    /// Creates a metric category. A metric category is a set of additional metrics that you can associate with an instance that has detailed monitoring enabled. For more information, see Use metric categories for additional metrics in the Amazon EC2 User Guide.
+    @Sendable
+    @inlinable
+    public func createMetricCategory(_ input: CreateMetricCategoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateMetricCategoryResult {
+        try await self.client.execute(
+            operation: "CreateMetricCategory", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a metric category. A metric category is a set of additional metrics that you can associate with an instance that has detailed monitoring enabled. For more information, see Use metric categories for additional metrics in the Amazon EC2 User Guide.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - metrics: The names of the metrics to include in the metric category. Specify each metric by its Amazon CloudWatch metric name or its OpenTelemetry metric name. The two names for a measurement are separate entries, and you can include both. In Regions where Amazon CloudWatch OpenTelemetry metrics aren't available, you can't specify OpenTelemetry metric names.
+    ///   - tagSpecifications: The tags to apply to the metric category during creation.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createMetricCategory(
+        clientToken: String? = CreateMetricCategoryRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        metrics: [String]? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateMetricCategoryResult {
+        let input = CreateMetricCategoryRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            metrics: metrics, 
+            tagSpecifications: tagSpecifications
+        )
+        return try await self.createMetricCategory(input, logger: logger)
+    }
+
     /// Creates a NAT gateway in the specified subnet. This action creates a network interface in the specified subnet with a private IP address from the IP address range of the subnet. You can create either a public NAT gateway or a private NAT gateway. With a public NAT gateway, internet-bound traffic from a private subnet can be routed to the NAT gateway, so that instances in a private subnet can connect to the internet. With a private NAT gateway, private communication is routed across VPCs and on-premises networks through a transit gateway or virtual private gateway. Common use cases include running large workloads behind a small pool of allowlisted IPv4 addresses, preserving private IPv4 addresses, and communicating between overlapping networks. For more information, see NAT gateways in the Amazon VPC User Guide.  When you create a public NAT gateway and assign it an EIP or secondary EIPs,  the network border group of the EIPs must match the network border group of the Availability Zone (AZ)  that the public NAT gateway is in. If it's not the same, the NAT gateway will fail to launch.  You can see the network border group for the subnet's AZ by viewing the details of the subnet.  Similarly, you can view the network border group of an EIP by viewing the details of the EIP address.  For more information about network border groups and EIPs, see Allocate an Elastic IP address  in the Amazon VPC User Guide.
     @Sendable
     @inlinable
@@ -5598,6 +5756,59 @@ public struct EC2: AWSService {
             permission: permission
         )
         return try await self.createNetworkInterfacePermission(input, logger: logger)
+    }
+
+    /// Creates a flex cost allocation policy for Networking Flexible Cost Allocation (FCA), a feature of Amazon Virtual Private Cloud (Amazon VPC). The policy allocates the charges of a shared networking resource at the reporting granularity that you specify. You can create a policy for one of the following resource types: NAT gateways, Amazon VPC peering connections, or EC2 instances. Policies can allocate data transfer charges for all three types, and data processing charges for NAT gateways. You can have up to 100 policies per account in each Amazon Web Services Region, plus one additional policy per network resource type created by a declarative policy, for a maximum of 103 policies in an Amazon Web Services Region.
+    @Sendable
+    @inlinable
+    public func createNetworkingFlexCostAllocationPolicy(_ input: CreateNetworkingFlexCostAllocationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNetworkingFlexCostAllocationPolicyResult {
+        try await self.client.execute(
+            operation: "CreateNetworkingFlexCostAllocationPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a flex cost allocation policy for Networking Flexible Cost Allocation (FCA), a feature of Amazon Virtual Private Cloud (Amazon VPC). The policy allocates the charges of a shared networking resource at the reporting granularity that you specify. You can create a policy for one of the following resource types: NAT gateways, Amazon VPC peering connections, or EC2 instances. Policies can allocate data transfer charges for all three types, and data processing charges for NAT gateways. You can have up to 100 policies per account in each Amazon Web Services Region, plus one additional policy per network resource type created by a declarative policy, for a maximum of 103 policies in an Amazon Web Services Region.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensuring idempotency.
+    ///   - description: A description for the policy. The description can be up to 1024 characters long.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - instanceFcaPolicyDocument: The policy document that defines cost allocation for EC2 instances. Provide this document when NetworkResourceType is ec2.
+    ///   - natFcaPolicyDocument: The policy document that defines cost allocation for NAT gateways. Provide this document when NetworkResourceType is natgw.
+    ///   - networkResourceType: The type of network resource that the policy applies to. This parameter is required. Valid values are natgw (NAT gateway), pcx (Amazon VPC peering connection), and ec2 (EC2 instance). Specify the policy document that matches the resource type: NatFcaPolicyDocument for natgw, InstanceFcaPolicyDocument for ec2, or PcxFcaPolicyDocument for pcx. Don't specify a policy document for a different resource type.
+    ///   - pcxFcaPolicyDocument: The policy document that defines cost allocation for Amazon VPC peering connections. Provide this document when NetworkResourceType is pcx.
+    ///   - showBackEnabled: Specifies whether showback reporting is enabled for the policy. Default: true
+    ///   - tagSpecifications: The tags to assign to the policy.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createNetworkingFlexCostAllocationPolicy(
+        clientToken: String? = CreateNetworkingFlexCostAllocationPolicyRequest.idempotencyToken(),
+        description: String? = nil,
+        dryRun: Bool? = nil,
+        instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument? = nil,
+        natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument? = nil,
+        networkResourceType: FlexCostAllocationNetworkResourceType? = nil,
+        pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument? = nil,
+        showBackEnabled: Bool? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateNetworkingFlexCostAllocationPolicyResult {
+        let input = CreateNetworkingFlexCostAllocationPolicyRequest(
+            clientToken: clientToken, 
+            description: description, 
+            dryRun: dryRun, 
+            instanceFcaPolicyDocument: instanceFcaPolicyDocument, 
+            natFcaPolicyDocument: natFcaPolicyDocument, 
+            networkResourceType: networkResourceType, 
+            pcxFcaPolicyDocument: pcxFcaPolicyDocument, 
+            showBackEnabled: showBackEnabled, 
+            tagSpecifications: tagSpecifications
+        )
+        return try await self.createNetworkingFlexCostAllocationPolicy(input, logger: logger)
     }
 
     /// Creates a placement group in which to launch instances. The strategy of the placement group determines how the instances are organized within the group.  A cluster placement group is a logical grouping of instances within a single Availability Zone that benefit from low network latency, high network throughput. A spread placement group places instances on distinct hardware. A partition placement group places groups of instances in different partitions, where instances in one partition do not share the same hardware with instances in another partition. A precision-time placement group places instances on supported hardware with direct access to high-precision time sources in Amazon Web Services infrastructure. For more information, see Placement groups in the Amazon EC2 User Guide.
@@ -6072,7 +6283,7 @@ public struct EC2: AWSService {
         return try await self.createRouteTable(input, logger: logger)
     }
 
-    /// Creates a secondary network. The allowed size for a secondary network CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses).
+    /// Creates a secondary network.
     @Sendable
     @inlinable
     public func createSecondaryNetwork(_ input: CreateSecondaryNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecondaryNetworkResult {
@@ -6085,35 +6296,164 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Creates a secondary network. The allowed size for a secondary network CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses).
+    /// Creates a secondary network.
     ///
     /// Parameters:
+    ///   - availabilityZone: The Availability Zone or Local Zone where you run the secondary network. You must specify either AvailabilityZone or AvailabilityZoneId, but not both. Supported only for virtual-edge secondary networks.
+    ///   - availabilityZoneId: The ID of the Availability Zone or Local Zone where you run the secondary network. You must specify either AvailabilityZone or AvailabilityZoneId, but not both. This option is preferred over AvailabilityZone because it provides a consistent identifier across Amazon Web Services accounts. Supported only for virtual-edge secondary networks.
     ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - defaultNativeVlan: The default native VLAN ID for the secondary network. Secondary subnets that you create in the secondary network use this VLAN. Valid values are from 1 to 4094. The default is 1. Supported only for virtual-edge secondary networks.
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - ipv4CidrBlock: The IPv4 CIDR block for the secondary network. The CIDR block size must be between /12 and /28.
-    ///   - networkType: The type of secondary network.
+    ///   - ipv4CidrBlock: The IPv4 CIDR block for the secondary network. The allowed size for the CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Required for rdma secondary networks, and not supported for virtual-edge secondary networks.
+    ///   - networkType: The type of secondary network. To create a virtual edge network, specify virtual-edge.
     ///   - tagSpecifications: The tags to assign to the secondary network.
+    ///   - vlanMode: The VLAN mode of the secondary network. Required for virtual-edge secondary networks, and not supported for rdma secondary networks.
     ///   - logger: Logger use during operation
     @inlinable
     public func createSecondaryNetwork(
+        availabilityZone: String? = nil,
+        availabilityZoneId: String? = nil,
         clientToken: String? = CreateSecondaryNetworkRequest.idempotencyToken(),
+        defaultNativeVlan: Int? = nil,
         dryRun: Bool? = nil,
         ipv4CidrBlock: String? = nil,
         networkType: SecondaryNetworkType? = nil,
         tagSpecifications: [TagSpecification]? = nil,
+        vlanMode: SecondaryNetworkVlanMode? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateSecondaryNetworkResult {
         let input = CreateSecondaryNetworkRequest(
+            availabilityZone: availabilityZone, 
+            availabilityZoneId: availabilityZoneId, 
             clientToken: clientToken, 
+            defaultNativeVlan: defaultNativeVlan, 
             dryRun: dryRun, 
             ipv4CidrBlock: ipv4CidrBlock, 
             networkType: networkType, 
-            tagSpecifications: tagSpecifications
+            tagSpecifications: tagSpecifications, 
+            vlanMode: vlanMode
         )
         return try await self.createSecondaryNetwork(input, logger: logger)
     }
 
-    /// Creates a secondary subnet in a secondary network. A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its CIDR block. The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses and the last IP address in each secondary subnet for internal use.
+    /// Creates a secondary network ACL in a secondary network. A secondary network ACL provides stateless filtering of inbound and outbound traffic for the secondary subnets that it is associated with. A secondary network ACL doesn't filter traffic between instances in the same secondary subnet. Traffic that matches no entry is denied. This operation is supported only for virtual-edge secondary networks.
+    @Sendable
+    @inlinable
+    public func createSecondaryNetworkAcl(_ input: CreateSecondaryNetworkAclRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecondaryNetworkAclResult {
+        try await self.client.execute(
+            operation: "CreateSecondaryNetworkAcl", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a secondary network ACL in a secondary network. A secondary network ACL provides stateless filtering of inbound and outbound traffic for the secondary subnets that it is associated with. A secondary network ACL doesn't filter traffic between instances in the same secondary subnet. Traffic that matches no entry is denied. This operation is supported only for virtual-edge secondary networks.
+    ///
+    /// Parameters:
+    ///   - addressType: The address family of the secondary network ACL.
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - secondaryNetworkId: The ID of the secondary network in which to create the secondary network ACL.
+    ///   - tagSpecifications: The tags to assign to the secondary network ACL.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createSecondaryNetworkAcl(
+        addressType: SecondaryNetworkAclAddressType? = nil,
+        clientToken: String? = CreateSecondaryNetworkAclRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        secondaryNetworkId: String? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateSecondaryNetworkAclResult {
+        let input = CreateSecondaryNetworkAclRequest(
+            addressType: addressType, 
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            secondaryNetworkId: secondaryNetworkId, 
+            tagSpecifications: tagSpecifications
+        )
+        return try await self.createSecondaryNetworkAcl(input, logger: logger)
+    }
+
+    /// Associates a secondary network ACL with a secondary subnet. The secondary network ACL and the secondary subnet must belong to the same secondary network. The address family of the secondary network ACL must match the address family of the secondary subnet's CIDR block. This operation is supported only for secondary subnets in virtual-edge secondary networks.
+    @Sendable
+    @inlinable
+    public func createSecondaryNetworkAclAssociation(_ input: CreateSecondaryNetworkAclAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecondaryNetworkAclAssociationResult {
+        try await self.client.execute(
+            operation: "CreateSecondaryNetworkAclAssociation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates a secondary network ACL with a secondary subnet. The secondary network ACL and the secondary subnet must belong to the same secondary network. The address family of the secondary network ACL must match the address family of the secondary subnet's CIDR block. This operation is supported only for secondary subnets in virtual-edge secondary networks.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - secondaryNetworkAclId: The ID of the secondary network ACL.
+    ///   - secondarySubnetId: The ID of the secondary subnet.
+    ///   - tagSpecifications: The tags to assign to the secondary network ACL association.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createSecondaryNetworkAclAssociation(
+        clientToken: String? = CreateSecondaryNetworkAclAssociationRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        secondaryNetworkAclId: String? = nil,
+        secondarySubnetId: String? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateSecondaryNetworkAclAssociationResult {
+        let input = CreateSecondaryNetworkAclAssociationRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            secondaryNetworkAclId: secondaryNetworkAclId, 
+            secondarySubnetId: secondarySubnetId, 
+            tagSpecifications: tagSpecifications
+        )
+        return try await self.createSecondaryNetworkAclAssociation(input, logger: logger)
+    }
+
+    /// Creates one or more entries in a secondary network ACL. Each secondary network ACL has a set of numbered ingress entries and a separate set of numbered egress entries. When determining whether a packet is allowed in or out of a secondary subnet that is associated with the secondary network ACL, we process the entries in ascending order by rule number. Each entry must have a unique combination of direction and rule number in the secondary network ACL.
+    @Sendable
+    @inlinable
+    public func createSecondaryNetworkAclEntries(_ input: CreateSecondaryNetworkAclEntriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecondaryNetworkAclEntriesResult {
+        try await self.client.execute(
+            operation: "CreateSecondaryNetworkAclEntries", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates one or more entries in a secondary network ACL. Each secondary network ACL has a set of numbered ingress entries and a separate set of numbered egress entries. When determining whether a packet is allowed in or out of a secondary subnet that is associated with the secondary network ACL, we process the entries in ascending order by rule number. Each entry must have a unique combination of direction and rule number in the secondary network ACL.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - entries: The entries to create.
+    ///   - secondaryNetworkAclId: The ID of the secondary network ACL.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createSecondaryNetworkAclEntries(
+        dryRun: Bool? = nil,
+        entries: [SecondaryNetworkAclEntryRequest]? = nil,
+        secondaryNetworkAclId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateSecondaryNetworkAclEntriesResult {
+        let input = CreateSecondaryNetworkAclEntriesRequest(
+            dryRun: dryRun, 
+            entries: entries, 
+            secondaryNetworkAclId: secondaryNetworkAclId
+        )
+        return try await self.createSecondaryNetworkAclEntries(input, logger: logger)
+    }
+
+    /// Creates a secondary subnet in a secondary network. A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its CIDR block. For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon Web Services reserves IP addresses in each secondary subnet for internal use. In an rdma secondary subnet, Amazon Web Services reserves the first four IP addresses and the last IP address. In a virtual-edge secondary subnet, Amazon Web Services reserves the first five IP addresses and the last IP address.
     @Sendable
     @inlinable
     public func createSecondarySubnet(_ input: CreateSecondarySubnetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSecondarySubnetResult {
@@ -6126,14 +6466,15 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Creates a secondary subnet in a secondary network. A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its CIDR block. The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses and the last IP address in each secondary subnet for internal use.
+    /// Creates a secondary subnet in a secondary network. A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its CIDR block. For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon Web Services reserves IP addresses in each secondary subnet for internal use. In an rdma secondary subnet, Amazon Web Services reserves the first four IP addresses and the last IP address. In a virtual-edge secondary subnet, Amazon Web Services reserves the first five IP addresses and the last IP address.
     ///
     /// Parameters:
-    ///   - availabilityZone: The Availability Zone for the secondary subnet. You cannot specify both AvailabilityZone and AvailabilityZoneId in the same request.
-    ///   - availabilityZoneId: The ID of the Availability Zone for the secondary subnet. This option is preferred over AvailabilityZone as it provides a consistent identifier across Amazon Web Services accounts. You cannot specify both AvailabilityZone and AvailabilityZoneId in the same request.
+    ///   - availabilityZone: The Availability Zone for the secondary subnet. You must specify either AvailabilityZone or AvailabilityZoneId, but not both. For a secondary subnet in a virtual-edge secondary network, specify the Availability Zone that you specified when you created the secondary network.
+    ///   - availabilityZoneId: The ID of the Availability Zone for the secondary subnet. You must specify either AvailabilityZone or AvailabilityZoneId, but not both. For a secondary subnet in a virtual-edge secondary network, specify the Availability Zone that you specified when you created the secondary network. This option is preferred over AvailabilityZone because it provides a consistent identifier across Amazon Web Services accounts.
     ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - ipv4CidrBlock: The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between /12 and /28.
+    ///   - ipv4CidrBlock: The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block is between /28 netmask and /12 netmask.
+    ///   - ipv6CidrBlock: The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between /44 and /64. Supported only for virtual-edge secondary networks.
     ///   - secondaryNetworkId: The ID of the secondary network in which to create the secondary subnet.
     ///   - tagSpecifications: The tags to assign to the secondary subnet.
     ///   - logger: Logger use during operation
@@ -6144,6 +6485,7 @@ public struct EC2: AWSService {
         clientToken: String? = CreateSecondarySubnetRequest.idempotencyToken(),
         dryRun: Bool? = nil,
         ipv4CidrBlock: String? = nil,
+        ipv6CidrBlock: String? = nil,
         secondaryNetworkId: String? = nil,
         tagSpecifications: [TagSpecification]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -6154,6 +6496,7 @@ public struct EC2: AWSService {
             clientToken: clientToken, 
             dryRun: dryRun, 
             ipv4CidrBlock: ipv4CidrBlock, 
+            ipv6CidrBlock: ipv6CidrBlock, 
             secondaryNetworkId: secondaryNetworkId, 
             tagSpecifications: tagSpecifications
         )
@@ -6995,6 +7338,50 @@ public struct EC2: AWSService {
         return try await self.createTransitGatewayMulticastDomain(input, logger: logger)
     }
 
+    /// Creates a network function attachment that connects the specified transit gateway to a Gateway Load Balancer endpoint service. Traffic that you route to the attachment is sent to the network function appliances behind the endpoint service. To use this operation, you must be the owner of the transit gateway. You can create one network function attachment for each combination of transit gateway and endpoint service. The attachment remains in the pendingAcceptance state until the endpoint service owner accepts the endpoint connection.
+    @Sendable
+    @inlinable
+    public func createTransitGatewayNetworkFunctionAttachment(_ input: CreateTransitGatewayNetworkFunctionAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTransitGatewayNetworkFunctionAttachmentResult {
+        try await self.client.execute(
+            operation: "CreateTransitGatewayNetworkFunctionAttachment", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a network function attachment that connects the specified transit gateway to a Gateway Load Balancer endpoint service. Traffic that you route to the attachment is sent to the network function appliances behind the endpoint service. To use this operation, you must be the owner of the transit gateway. You can create one network function attachment for each combination of transit gateway and endpoint service. The attachment remains in the pendingAcceptance state until the endpoint service owner accepts the endpoint connection.
+    ///
+    /// Parameters:
+    ///   - availabilityZoneIds: The IDs of the Availability Zones for the attachment. You must specify at least one Availability Zone, using this parameter, AvailabilityZones, or both. Each Availability Zone must be supported by both the transit gateway and the endpoint service.
+    ///   - availabilityZones: The names of the Availability Zones for the attachment. You must specify at least one Availability Zone, using this parameter, AvailabilityZoneIds, or both. Each Availability Zone must be supported by both the transit gateway and the endpoint service.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - serviceName: The name of the Gateway Load Balancer endpoint service.
+    ///   - tagSpecifications: The tags to apply to the network function attachment.
+    ///   - transitGatewayId: The ID of the transit gateway. The transit gateway must be in the available state.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createTransitGatewayNetworkFunctionAttachment(
+        availabilityZoneIds: [String]? = nil,
+        availabilityZones: [String]? = nil,
+        dryRun: Bool? = nil,
+        serviceName: String? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        transitGatewayId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateTransitGatewayNetworkFunctionAttachmentResult {
+        let input = CreateTransitGatewayNetworkFunctionAttachmentRequest(
+            availabilityZoneIds: availabilityZoneIds, 
+            availabilityZones: availabilityZones, 
+            dryRun: dryRun, 
+            serviceName: serviceName, 
+            tagSpecifications: tagSpecifications, 
+            transitGatewayId: transitGatewayId
+        )
+        return try await self.createTransitGatewayNetworkFunctionAttachment(input, logger: logger)
+    }
+
     /// Requests a transit gateway peering attachment between the specified transit gateway (requester) and a peer transit gateway (accepter). The peer transit gateway can be in  your account or a different Amazon Web Services account. After you create the peering attachment, the owner of the accepter transit gateway  must accept the attachment request.
     @Sendable
     @inlinable
@@ -7547,6 +7934,267 @@ public struct EC2: AWSService {
         return try await self.createVerifiedAccessTrustProvider(input, logger: logger)
     }
 
+    /// Creates a virtual edge network gateway in a secondary network. The secondary network must have the network type virtual-edge. The virtual edge network gateway is in the same Availability Zone as the secondary network.
+    @Sendable
+    @inlinable
+    public func createVirtualEdgeNetworkGateway(_ input: CreateVirtualEdgeNetworkGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualEdgeNetworkGatewayResult {
+        try await self.client.execute(
+            operation: "CreateVirtualEdgeNetworkGateway", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a virtual edge network gateway in a secondary network. The secondary network must have the network type virtual-edge. The virtual edge network gateway is in the same Availability Zone as the secondary network.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - secondaryNetworkId: The ID of the secondary network in which to create the virtual edge network gateway.
+    ///   - tagSpecifications: The tags to assign to the virtual edge network gateway.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createVirtualEdgeNetworkGateway(
+        clientToken: String? = CreateVirtualEdgeNetworkGatewayRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        secondaryNetworkId: String? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateVirtualEdgeNetworkGatewayResult {
+        let input = CreateVirtualEdgeNetworkGatewayRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            secondaryNetworkId: secondaryNetworkId, 
+            tagSpecifications: tagSpecifications
+        )
+        return try await self.createVirtualEdgeNetworkGateway(input, logger: logger)
+    }
+
+    /// Creates an allowed advertisement for a virtual edge network gateway. An allowed advertisement specifies a CIDR block that the virtual edge network gateway is allowed to advertise, and where the CIDR block can be advertised. Specify one of the following combinations:    IpamPoolId and exactly one of Ipv4CidrBlock or Ipv6CidrBlock, to allow a CIDR block from an IPAM pool.   Exactly one of Ipv4NetmaskLength or Ipv6NetmaskLength, without IpamPoolId or a CIDR block, to have Amazon allocate a CIDR block of that size for you.
+    @Sendable
+    @inlinable
+    public func createVirtualEdgeNetworkGatewayAllowedAdvertisement(_ input: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult {
+        try await self.client.execute(
+            operation: "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an allowed advertisement for a virtual edge network gateway. An allowed advertisement specifies a CIDR block that the virtual edge network gateway is allowed to advertise, and where the CIDR block can be advertised. Specify one of the following combinations:    IpamPoolId and exactly one of Ipv4CidrBlock or Ipv6CidrBlock, to allow a CIDR block from an IPAM pool.   Exactly one of Ipv4NetmaskLength or Ipv6NetmaskLength, without IpamPoolId or a CIDR block, to have Amazon allocate a CIDR block of that size for you.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - ipamPoolId: The ID of the IPAM pool that manages the CIDR block to advertise. If you specify IpamPoolId, you must also specify Ipv4CidrBlock or Ipv6CidrBlock.
+    ///   - ipv4CidrBlock: The IPv4 CIDR block that the virtual edge network gateway is allowed to advertise. The CIDR block must be within a CIDR provisioned to the IPAM pool that you specify in IpamPoolId, and its prefix length must be /24 or shorter. The CIDR block must not overlap with an existing allowed advertisement from the same IPAM pool in the same Availability Zone.
+    ///   - ipv4NetmaskLength: The netmask length of the IPv4 CIDR block for Amazon to allocate. Valid values are from 28 to 30. You can't specify Ipv4NetmaskLength with IpamPoolId or a CIDR block. When you specify a netmask length, the only supported type is internet.
+    ///   - ipv6CidrBlock: The IPv6 CIDR block that the virtual edge network gateway is allowed to advertise. The CIDR block must be within a CIDR provisioned to the IPAM pool that you specify in IpamPoolId, and its prefix length must be /48 or shorter. The CIDR block must not overlap with an existing allowed advertisement from the same IPAM pool in the same Availability Zone.
+    ///   - ipv6NetmaskLength: The netmask length of the IPv6 CIDR block for Amazon to allocate. Valid values are from 52 to 64. You can't specify Ipv6NetmaskLength with IpamPoolId or a CIDR block. When you specify a netmask length, the only supported type is internet.
+    ///   - types: The locations where the CIDR block can be advertised. internet also includes aws-global-network, so you can't specify both. If you specify a netmask length instead of an IPAM pool and CIDR block, the only supported type is internet. The type defaults to internet if you omit this parameter. Otherwise, you must specify at least one type.
+    ///   - virtualEdgeNetworkGatewayId: The ID of the virtual edge network gateway.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createVirtualEdgeNetworkGatewayAllowedAdvertisement(
+        dryRun: Bool? = nil,
+        ipamPoolId: String? = nil,
+        ipv4CidrBlock: String? = nil,
+        ipv4NetmaskLength: Int? = nil,
+        ipv6CidrBlock: String? = nil,
+        ipv6NetmaskLength: Int? = nil,
+        types: [VirtualEdgeNetworkGatewayAllowedAdvertisementType]? = nil,
+        virtualEdgeNetworkGatewayId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult {
+        let input = CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest(
+            dryRun: dryRun, 
+            ipamPoolId: ipamPoolId, 
+            ipv4CidrBlock: ipv4CidrBlock, 
+            ipv4NetmaskLength: ipv4NetmaskLength, 
+            ipv6CidrBlock: ipv6CidrBlock, 
+            ipv6NetmaskLength: ipv6NetmaskLength, 
+            types: types, 
+            virtualEdgeNetworkGatewayId: virtualEdgeNetworkGatewayId
+        )
+        return try await self.createVirtualEdgeNetworkGatewayAllowedAdvertisement(input, logger: logger)
+    }
+
+    /// Creates a route table for a virtual edge network gateway.
+    @Sendable
+    @inlinable
+    public func createVirtualEdgeNetworkGatewayRouteTable(_ input: CreateVirtualEdgeNetworkGatewayRouteTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualEdgeNetworkGatewayRouteTableResult {
+        try await self.client.execute(
+            operation: "CreateVirtualEdgeNetworkGatewayRouteTable", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a route table for a virtual edge network gateway.
+    ///
+    /// Parameters:
+    ///   - addressType: The address family of the route table.
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - tagSpecifications: The tags to assign to the virtual edge network gateway route table.
+    ///   - virtualEdgeNetworkGatewayId: The ID of the virtual edge network gateway in which to create the route table.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createVirtualEdgeNetworkGatewayRouteTable(
+        addressType: VirtualEdgeNetworkGatewayRouteTableAddressType? = nil,
+        clientToken: String? = CreateVirtualEdgeNetworkGatewayRouteTableRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        virtualEdgeNetworkGatewayId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateVirtualEdgeNetworkGatewayRouteTableResult {
+        let input = CreateVirtualEdgeNetworkGatewayRouteTableRequest(
+            addressType: addressType, 
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            tagSpecifications: tagSpecifications, 
+            virtualEdgeNetworkGatewayId: virtualEdgeNetworkGatewayId
+        )
+        return try await self.createVirtualEdgeNetworkGatewayRouteTable(input, logger: logger)
+    }
+
+    /// Associates a virtual edge network gateway route table with a secondary subnet. The secondary subnet must be in the same secondary network as the route table. The address family of the route table must match the address family of the secondary subnet CIDR block.
+    @Sendable
+    @inlinable
+    public func createVirtualEdgeNetworkGatewayRouteTableAssociation(_ input: CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult {
+        try await self.client.execute(
+            operation: "CreateVirtualEdgeNetworkGatewayRouteTableAssociation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates a virtual edge network gateway route table with a secondary subnet. The secondary subnet must be in the same secondary network as the route table. The address family of the route table must match the address family of the secondary subnet CIDR block.
+    ///
+    /// Parameters:
+    ///   - bgpOptions: The BGP options for routes advertised by route server peers in the secondary subnet.
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - secondarySubnetId: The ID of the secondary subnet.
+    ///   - tagSpecifications: The tags to assign to the virtual edge network gateway route table association.
+    ///   - virtualEdgeNetworkGatewayRouteTableId: The ID of the virtual edge network gateway route table.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createVirtualEdgeNetworkGatewayRouteTableAssociation(
+        bgpOptions: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest? = nil,
+        clientToken: String? = CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        secondarySubnetId: String? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        virtualEdgeNetworkGatewayRouteTableId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult {
+        let input = CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest(
+            bgpOptions: bgpOptions, 
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            secondarySubnetId: secondarySubnetId, 
+            tagSpecifications: tagSpecifications, 
+            virtualEdgeNetworkGatewayRouteTableId: virtualEdgeNetworkGatewayRouteTableId
+        )
+        return try await self.createVirtualEdgeNetworkGatewayRouteTableAssociation(input, logger: logger)
+    }
+
+    /// Creates one or more static routes in a virtual edge network gateway route table. The request creates all of the specified routes or none of them. Each destination CIDR block must be unique in the request and must not already exist in the route table.
+    @Sendable
+    @inlinable
+    public func createVirtualEdgeNetworkGatewayRoutes(_ input: CreateVirtualEdgeNetworkGatewayRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualEdgeNetworkGatewayRoutesResult {
+        try await self.client.execute(
+            operation: "CreateVirtualEdgeNetworkGatewayRoutes", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates one or more static routes in a virtual edge network gateway route table. The request creates all of the specified routes or none of them. Each destination CIDR block must be unique in the request and must not already exist in the route table.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - routes: The routes to create.
+    ///   - virtualEdgeNetworkGatewayRouteTableId: The ID of the virtual edge network gateway route table.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createVirtualEdgeNetworkGatewayRoutes(
+        dryRun: Bool? = nil,
+        routes: [VirtualEdgeNetworkGatewayRouteRequest]? = nil,
+        virtualEdgeNetworkGatewayRouteTableId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateVirtualEdgeNetworkGatewayRoutesResult {
+        let input = CreateVirtualEdgeNetworkGatewayRoutesRequest(
+            dryRun: dryRun, 
+            routes: routes, 
+            virtualEdgeNetworkGatewayRouteTableId: virtualEdgeNetworkGatewayRouteTableId
+        )
+        return try await self.createVirtualEdgeNetworkGatewayRoutes(input, logger: logger)
+    }
+
+    /// Creates a virtual edge network route server peer in a secondary subnet. A route server peer authorizes Border Gateway Protocol (BGP) sessions between a route server endpoint and your instances that run a BGP daemon in the secondary subnet. Each secondary subnet has two route server endpoints, endpoint-1 and endpoint-2. Each route server peer connects to one endpoint, so for redundancy, create a route server peer for each endpoint with the same settings.
+    @Sendable
+    @inlinable
+    public func createVirtualEdgeNetworkRouteServerPeer(_ input: CreateVirtualEdgeNetworkRouteServerPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVirtualEdgeNetworkRouteServerPeerResult {
+        try await self.client.execute(
+            operation: "CreateVirtualEdgeNetworkRouteServerPeer", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a virtual edge network route server peer in a secondary subnet. A route server peer authorizes Border Gateway Protocol (BGP) sessions between a route server endpoint and your instances that run a BGP daemon in the secondary subnet. Each secondary subnet has two route server endpoints, endpoint-1 and endpoint-2. Each route server peer connects to one endpoint, so for redundancy, create a route server peer for each endpoint with the same settings.
+    ///
+    /// Parameters:
+    ///   - amazonSideAsn: The autonomous system number (ASN) for the Amazon side of the BGP session. The ASN must be a private ASN in the range 64512-65534 or 4200000000-4294967294.
+    ///   - bgpOptions: The BGP options for the route server peer.
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - ipv4PeerAddressRange: The IPv4 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint. Specify Ipv4PeerAddressRange for an IPv4 secondary subnet or Ipv6PeerAddressRange for an IPv6 secondary subnet, but not both. The range must be within the CIDR block of the secondary subnet and must not include the subnet's reserved IP addresses. It must not overlap the peer address range of another route server peer on the same route server endpoint. Route server peers on different endpoints can use the same range, which is the expected configuration for a redundant pair.
+    ///   - ipv6PeerAddressRange: The IPv6 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint. Specify Ipv4PeerAddressRange for an IPv4 secondary subnet or Ipv6PeerAddressRange for an IPv6 secondary subnet, but not both. The range must be within the CIDR block of the secondary subnet and must not include the subnet's reserved IP addresses. It must not overlap the peer address range of another route server peer on the same route server endpoint. Route server peers on different endpoints can use the same range, which is the expected configuration for a redundant pair.
+    ///   - routeServerEndpoint: The route server endpoint in the secondary subnet to peer with. Each route server peer connects to one endpoint, and each endpoint is an independent BGP speaker. For redundancy, create a route server peer for each endpoint, with the same peer address range, ASNs, and BGP options. If you create a peer for only one endpoint, BGP sessions to the other endpoint don't come up and you have no route server redundancy.
+    ///   - secondarySubnetId: The ID of the secondary subnet in which to create the route server peer.
+    ///   - tagSpecifications: The tags to assign to the route server peer.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createVirtualEdgeNetworkRouteServerPeer(
+        amazonSideAsn: Int64? = nil,
+        bgpOptions: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest? = nil,
+        clientToken: String? = CreateVirtualEdgeNetworkRouteServerPeerRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        ipv4PeerAddressRange: String? = nil,
+        ipv6PeerAddressRange: String? = nil,
+        routeServerEndpoint: VirtualEdgeNetworkRouteServerPeerEndpoint? = nil,
+        secondarySubnetId: String? = nil,
+        tagSpecifications: [TagSpecification]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateVirtualEdgeNetworkRouteServerPeerResult {
+        let input = CreateVirtualEdgeNetworkRouteServerPeerRequest(
+            amazonSideAsn: amazonSideAsn, 
+            bgpOptions: bgpOptions, 
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            ipv4PeerAddressRange: ipv4PeerAddressRange, 
+            ipv6PeerAddressRange: ipv6PeerAddressRange, 
+            routeServerEndpoint: routeServerEndpoint, 
+            secondarySubnetId: secondarySubnetId, 
+            tagSpecifications: tagSpecifications
+        )
+        return try await self.createVirtualEdgeNetworkRouteServerPeer(input, logger: logger)
+    }
+
     /// Creates an EBS volume that can be attached to an instance in the same Availability Zone. You can create a new empty volume or restore a volume from an EBS snapshot. Any Amazon Web Services Marketplace product codes from the snapshot are propagated to the volume. You can create encrypted volumes. Encrypted volumes must be attached to instances that  support Amazon EBS encryption. Volumes that are created from encrypted snapshots are also automatically  encrypted. For more information, see Amazon EBS encryption in the Amazon EBS User Guide. You can tag your volumes during creation. For more information, see Tag your Amazon EC2 resources in the Amazon EC2 User Guide. For more information, see Create an Amazon EBS volume in the Amazon EBS User Guide.
     @Sendable
     @inlinable
@@ -7563,22 +8211,24 @@ public struct EC2: AWSService {
     /// Creates an EBS volume that can be attached to an instance in the same Availability Zone. You can create a new empty volume or restore a volume from an EBS snapshot. Any Amazon Web Services Marketplace product codes from the snapshot are propagated to the volume. You can create encrypted volumes. Encrypted volumes must be attached to instances that  support Amazon EBS encryption. Volumes that are created from encrypted snapshots are also automatically  encrypted. For more information, see Amazon EBS encryption in the Amazon EBS User Guide. You can tag your volumes during creation. For more information, see Tag your Amazon EC2 resources in the Amazon EC2 User Guide. For more information, see Create an Amazon EBS volume in the Amazon EBS User Guide.
     ///
     /// Parameters:
-    ///   - availabilityZone: The ID of the Availability Zone in which to create the volume. For example, us-east-1a. Either AvailabilityZone or AvailabilityZoneId must be specified, but not both.
+    ///   - availabilityZone: The name of the Availability Zone in which to create the volume. For example, us-east-1a. Either AvailabilityZone or AvailabilityZoneId must be specified, but not both.
     ///   - availabilityZoneId: The ID of the Availability Zone in which to create the volume. For example, use1-az1. Either AvailabilityZone or AvailabilityZoneId must be specified, but not both.
     ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency  of the request. For more information, see Ensure  Idempotency.
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - encrypted: Indicates whether the volume should be encrypted.  The effect of setting the encryption state to true depends on
-    ///   - iops: The number of I/O operations per second (IOPS) to provision for the volume.  Required for io1 and io2 volumes. Optional for gp3  volumes. Omit for all other volume types.  Valid ranges:   gp3: 3,000 (default) - 80,000 IOPS   io1: 100 - 64,000 IOPS   io2: 100 - 256,000 IOPS
+    ///   - iops: The number of I/O operations per second (IOPS) to provision for the volume.  Required for io1, io2, and io2a volumes. Optional for  gp3 and gp3a volumes. Omit for all other volume types.  Valid ranges:   gp3: 3,000 (default) - 80,000 IOPS   gp3a: 1,000 - 80,000 IOPS. Default: 3,000    io1: 100 - 64,000 IOPS   io2: 100 - 256,000 IOPS   io2a: 100 - 256,000 IOPS
     ///   - kmsKeyId: The identifier of the KMS key to use for Amazon EBS encryption. If this parameter is not specified, your KMS key for Amazon EBS is used. If KmsKeyId is specified, the encrypted state must be true. You can specify the KMS key using any of the following:   Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.   Key alias. For example, alias/ExampleAlias.   Key ARN. For example, arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.   Alias ARN. For example, arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.   Amazon Web Services authenticates the KMS key asynchronously. Therefore, if you specify an ID, alias, or ARN that is not valid,  the action can appear to complete, but eventually fails.
-    ///   - multiAttachEnabled: Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the  volume to up to 16 Instances built on the Nitro System in the same Availability Zone. This parameter is  	supported with io1 and io2 volumes only. For more information,  	see  		Amazon EBS Multi-Attach in the Amazon EBS User Guide.
+    ///   - multiAttachEnabled: Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the  volume to up to 16 Instances built on the Nitro System in the same Availability Zone. This parameter is  	supported with io1, io2, and io2a volumes only. For more information,  	see  		Amazon EBS Multi-Attach in the Amazon EBS User Guide.
+    ///   - multiAvailabilityZoneConfiguration: The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.
     ///   - operator: Reserved for internal use.
     ///   - outpostArn: The Amazon Resource Name (ARN) of the Outpost on which to create the volume. If you intend to use a volume with an instance running on an outpost, then you must  create the volume on the same outpost as the instance. You can't use a volume created  in an Amazon Web Services Region with an instance on an Amazon Web Services outpost, or the other way around.
-    ///   - size: The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size, and you can specify a volume size  that is equal to or larger than the snapshot size. Valid sizes:   gp2: 1 - 16,384 GiB   gp3: 1 - 65,536 GiB   io1: 4 - 16,384 GiB   io2: 4 - 65,536 GiB   st1 and sc1: 125 - 16,384 GiB   standard: 1 - 1024 GiB
+    ///   - size: The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size, and you can specify a volume size  that is equal to or larger than the snapshot size. Valid sizes:   gp2: 1 - 16,384 GiB   gp3: 1 - 65,536 GiB   gp3a: 1 - 65,536 GiB   io1: 4 - 16,384 GiB   io2: 4 - 65,536 GiB   io2a: 4 - 65,536 GiB   st1 and sc1: 125 - 16,384 GiB   standard: 1 - 1024 GiB
     ///   - snapshotId: The snapshot from which to create the volume. You must specify either a snapshot ID or a volume size.
     ///   - tagSpecifications: The tags to apply to the volume during creation.
-    ///   - throughput: The throughput to provision for the volume, in MiB/s. Supported for gp3  volumes only. Omit for all other volume types. Valid Range: 125 - 2000 MiB/s
+    ///   - throughput: The throughput to provision for the volume, in MiB/s. Supported for gp3  and gp3a volumes only. Omit for all other volume types. Valid Range: 125 - 2000 MiB/s
+    ///   - trimOnAttach: Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use TrimState in the attachments of the volume using DescribeVolumes. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see Amazon EBS TRIM in the Amazon EBS User Guide. If you omit this parameter, the default is enabled for gp3a and io2a volumes, and disabled for gp2, gp3, io1, io2, sc1, and st1 volumes. Valid values:    enabled: The volume reports TRIM support to the operating system.    disabled: The volume does not report TRIM support to the operating system.
     ///   - volumeInitializationRate: Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download  the snapshot blocks from Amazon S3 to the volume. This is also known as volume  initialization. Specifying a volume initialization rate ensures that the volume is  initialized at a predictable and consistent rate after creation. This parameter is supported only for volumes created from snapshots. Omit this parameter  if:   You want to create the volume using fast snapshot restore. You must specify a snapshot  that is enabled for fast snapshot restore. In this case, the volume is fully initialized at  creation.  If you specify a snapshot that is enabled for fast snapshot restore and a volume initialization rate,  the volume will be initialized at the specified rate instead of fast snapshot restore.    You want to create a volume that is initialized at the default rate.   For more information, see  Initialize Amazon EBS volumes in the Amazon EC2 User Guide. Valid range: 100 - 300 MiB/s
-    ///   - volumeType: The volume type. This parameter can be one of the following values:   General Purpose SSD: gp2 | gp3    Provisioned IOPS SSD: io1 | io2    Throughput Optimized HDD: st1    Cold HDD: sc1    Magnetic: standard     Throughput Optimized HDD (st1) and Cold HDD (sc1) volumes can't be used as boot volumes.  For more information, see Amazon EBS volume types in the Amazon EBS User Guide. Default: gp2
+    ///   - volumeType: The volume type. This parameter can be one of the following values:   General Purpose SSD: gp2 | gp3    General Purpose Adaptive SSD: gp3a    Provisioned IOPS SSD: io1 | io2    Provisioned IOPS Adaptive SSD: io2a    Throughput Optimized HDD: st1    Cold HDD: sc1    Magnetic: standard     Throughput Optimized HDD (st1) and Cold HDD (sc1) volumes can't be used as boot volumes.  For more information, see Amazon EBS volume types in the Amazon EBS User Guide. Default: gp2
     ///   - logger: Logger use during operation
     @inlinable
     public func createVolume(
@@ -7590,12 +8240,14 @@ public struct EC2: AWSService {
         iops: Int? = nil,
         kmsKeyId: String? = nil,
         multiAttachEnabled: Bool? = nil,
+        multiAvailabilityZoneConfiguration: MultiAvailabilityZoneVolumeConfigurationRequest? = nil,
         operator: OperatorRequest? = nil,
         outpostArn: String? = nil,
         size: Int? = nil,
         snapshotId: String? = nil,
         tagSpecifications: [TagSpecification]? = nil,
         throughput: Int? = nil,
+        trimOnAttach: TrimOnAttach? = nil,
         volumeInitializationRate: Int? = nil,
         volumeType: VolumeType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -7609,12 +8261,14 @@ public struct EC2: AWSService {
             iops: iops, 
             kmsKeyId: kmsKeyId, 
             multiAttachEnabled: multiAttachEnabled, 
+            multiAvailabilityZoneConfiguration: multiAvailabilityZoneConfiguration, 
             operator: `operator`, 
             outpostArn: outpostArn, 
             size: size, 
             snapshotId: snapshotId, 
             tagSpecifications: tagSpecifications, 
             throughput: throughput, 
+            trimOnAttach: trimOnAttach, 
             volumeInitializationRate: volumeInitializationRate, 
             volumeType: volumeType
         )
@@ -7944,7 +8598,7 @@ public struct EC2: AWSService {
 
     /// Requests a VPC peering connection between two VPCs: a requester VPC that you own and
     /// 		  an accepter VPC with which to create the connection. The accepter VPC can belong to
-    /// 		  another Amazon Web Services account and can be in a different Region to the requester VPC.  The requester VPC and accepter VPC cannot have overlapping CIDR blocks.  Limitations and rules apply to a VPC peering connection. For more information, see  the VPC peering limitations in the VPC Peering Guide.  The owner of the accepter VPC must accept the peering request to activate the peering connection. The VPC peering connection request expires after 7 days, after which it cannot be accepted or rejected. If you create a VPC peering connection request between VPCs with overlapping CIDR blocks, the VPC peering connection has a status of failed.
+    /// 		  another Amazon Web Services account and can be in a different Region to the requester VPC.  The requester VPC and accepter VPC cannot have overlapping CIDR blocks.  Limitations and rules apply to a VPC peering connection. For more information, see  the VPC peering limitations in the VPC Peering Guide.  The owner of the accepter VPC must accept the peering request to activate the peering connection. The VPC peering connection request expires after 7 days, after which it cannot be accepted or rejected. Multipath resilience replicates the traffic of an inter-Region VPC peering connection across multiple network paths. If you create a VPC peering connection request between VPCs with overlapping CIDR blocks, the VPC peering connection has a status of failed.
     @Sendable
     @inlinable
     public func createVpcPeeringConnection(_ input: CreateVpcPeeringConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVpcPeeringConnectionResult {
@@ -7959,13 +8613,14 @@ public struct EC2: AWSService {
     }
     /// Requests a VPC peering connection between two VPCs: a requester VPC that you own and
     /// 		  an accepter VPC with which to create the connection. The accepter VPC can belong to
-    /// 		  another Amazon Web Services account and can be in a different Region to the requester VPC.  The requester VPC and accepter VPC cannot have overlapping CIDR blocks.  Limitations and rules apply to a VPC peering connection. For more information, see  the VPC peering limitations in the VPC Peering Guide.  The owner of the accepter VPC must accept the peering request to activate the peering connection. The VPC peering connection request expires after 7 days, after which it cannot be accepted or rejected. If you create a VPC peering connection request between VPCs with overlapping CIDR blocks, the VPC peering connection has a status of failed.
+    /// 		  another Amazon Web Services account and can be in a different Region to the requester VPC.  The requester VPC and accepter VPC cannot have overlapping CIDR blocks.  Limitations and rules apply to a VPC peering connection. For more information, see  the VPC peering limitations in the VPC Peering Guide.  The owner of the accepter VPC must accept the peering request to activate the peering connection. The VPC peering connection request expires after 7 days, after which it cannot be accepted or rejected. Multipath resilience replicates the traffic of an inter-Region VPC peering connection across multiple network paths. If you create a VPC peering connection request between VPCs with overlapping CIDR blocks, the VPC peering connection has a status of failed.
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - peerOwnerId: The Amazon Web Services account ID of the owner of the accepter VPC. Default: Your Amazon Web Services account ID
     ///   - peerRegion: The Region code for the accepter VPC, if the accepter VPC is located in a Region other than the Region in which you make the request. Default: The Region in which you make the request.
     ///   - peerVpcId: The ID of the VPC with which you are creating the VPC peering connection. You must
+    ///   - requesterPeeringConnectionOptions: The VPC peering connection options to apply to the requester VPC.
     ///   - tagSpecifications: The tags to assign to the peering connection.
     ///   - vpcId: The ID of the requester VPC. You must specify this parameter in the
     ///   - logger: Logger use during operation
@@ -7975,6 +8630,7 @@ public struct EC2: AWSService {
         peerOwnerId: String? = nil,
         peerRegion: String? = nil,
         peerVpcId: String? = nil,
+        requesterPeeringConnectionOptions: CreatePeeringConnectionOptionsRequest? = nil,
         tagSpecifications: [TagSpecification]? = nil,
         vpcId: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -7984,6 +8640,7 @@ public struct EC2: AWSService {
             peerOwnerId: peerOwnerId, 
             peerRegion: peerRegion, 
             peerVpcId: peerVpcId, 
+            requesterPeeringConnectionOptions: requesterPeeringConnectionOptions, 
             tagSpecifications: tagSpecifications, 
             vpcId: vpcId
         )
@@ -9431,6 +10088,38 @@ public struct EC2: AWSService {
         return try await self.deleteManagedPrefixList(input, logger: logger)
     }
 
+    /// Deletes the specified metric category. Associations between the metric category and your instances are removed asynchronously. For more information, see Use metric categories for additional metrics in the Amazon EC2 User Guide.
+    @Sendable
+    @inlinable
+    public func deleteMetricCategory(_ input: DeleteMetricCategoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteMetricCategoryResult {
+        try await self.client.execute(
+            operation: "DeleteMetricCategory", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the specified metric category. Associations between the metric category and your instances are removed asynchronously. For more information, see Use metric categories for additional metrics in the Amazon EC2 User Guide.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - metricCategoryId: The ID of the metric category.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteMetricCategory(
+        dryRun: Bool? = nil,
+        metricCategoryId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteMetricCategoryResult {
+        let input = DeleteMetricCategoryRequest(
+            dryRun: dryRun, 
+            metricCategoryId: metricCategoryId
+        )
+        return try await self.deleteMetricCategory(input, logger: logger)
+    }
+
     /// Deletes the specified NAT gateway. Deleting a public NAT gateway disassociates its Elastic IP address,  but does not release the address from your account. Deleting a NAT gateway does not delete any NAT gateway  routes in your route tables.
     @Sendable
     @inlinable
@@ -9728,6 +10417,38 @@ public struct EC2: AWSService {
         return try await self.deleteNetworkInterfacePermission(input, logger: logger)
     }
 
+    /// Deletes one or more flex cost allocation policies.
+    @Sendable
+    @inlinable
+    public func deleteNetworkingFlexCostAllocationPolicies(_ input: DeleteNetworkingFlexCostAllocationPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkingFlexCostAllocationPoliciesResult {
+        try await self.client.execute(
+            operation: "DeleteNetworkingFlexCostAllocationPolicies", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes one or more flex cost allocation policies.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - fcaPolicyIds: The IDs of the flex cost allocation policies to delete. You can specify up to 50 policy IDs. This parameter is required.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteNetworkingFlexCostAllocationPolicies(
+        dryRun: Bool? = nil,
+        fcaPolicyIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteNetworkingFlexCostAllocationPoliciesResult {
+        let input = DeleteNetworkingFlexCostAllocationPoliciesRequest(
+            dryRun: dryRun, 
+            fcaPolicyIds: fcaPolicyIds
+        )
+        return try await self.deleteNetworkingFlexCostAllocationPolicies(input, logger: logger)
+    }
+
     /// Deletes the specified placement group. You must terminate all instances in the placement group before you can delete the placement group. You cannot delete a placement group that is a parent of a cluster placement group. Delete the cluster placement groups first. For more information, see Placement groups in the Amazon EC2 User Guide.
     @Sendable
     @inlinable
@@ -9998,7 +10719,7 @@ public struct EC2: AWSService {
         return try await self.deleteRouteTable(input, logger: logger)
     }
 
-    /// Deletes a secondary network. You must delete all secondary subnets in the secondary network before you can delete the secondary network.
+    /// Deletes a secondary network. You must delete all secondary subnets, virtual edge network gateways, and secondary network ACLs in the secondary network before you can delete the secondary network.
     @Sendable
     @inlinable
     public func deleteSecondaryNetwork(_ input: DeleteSecondaryNetworkRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecondaryNetworkResult {
@@ -10011,7 +10732,7 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Deletes a secondary network. You must delete all secondary subnets in the secondary network before you can delete the secondary network.
+    /// Deletes a secondary network. You must delete all secondary subnets, virtual edge network gateways, and secondary network ACLs in the secondary network before you can delete the secondary network.
     ///
     /// Parameters:
     ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
@@ -10033,7 +10754,112 @@ public struct EC2: AWSService {
         return try await self.deleteSecondaryNetwork(input, logger: logger)
     }
 
-    /// Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.
+    /// Deletes a secondary network ACL. You must delete all associations for the secondary network ACL before you can delete it. You don't need to delete its entries first.
+    @Sendable
+    @inlinable
+    public func deleteSecondaryNetworkAcl(_ input: DeleteSecondaryNetworkAclRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecondaryNetworkAclResult {
+        try await self.client.execute(
+            operation: "DeleteSecondaryNetworkAcl", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a secondary network ACL. You must delete all associations for the secondary network ACL before you can delete it. You don't need to delete its entries first.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - secondaryNetworkAclId: The ID of the secondary network ACL.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteSecondaryNetworkAcl(
+        clientToken: String? = DeleteSecondaryNetworkAclRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        secondaryNetworkAclId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteSecondaryNetworkAclResult {
+        let input = DeleteSecondaryNetworkAclRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            secondaryNetworkAclId: secondaryNetworkAclId
+        )
+        return try await self.deleteSecondaryNetworkAcl(input, logger: logger)
+    }
+
+    /// Deletes an association between a secondary network ACL and a secondary subnet. A secondary subnet that isn't associated with a secondary network ACL denies all inbound and outbound traffic.
+    @Sendable
+    @inlinable
+    public func deleteSecondaryNetworkAclAssociation(_ input: DeleteSecondaryNetworkAclAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecondaryNetworkAclAssociationResult {
+        try await self.client.execute(
+            operation: "DeleteSecondaryNetworkAclAssociation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an association between a secondary network ACL and a secondary subnet. A secondary subnet that isn't associated with a secondary network ACL denies all inbound and outbound traffic.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - secondaryNetworkAclAssociationId: The ID of the secondary network ACL association.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteSecondaryNetworkAclAssociation(
+        clientToken: String? = DeleteSecondaryNetworkAclAssociationRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        secondaryNetworkAclAssociationId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteSecondaryNetworkAclAssociationResult {
+        let input = DeleteSecondaryNetworkAclAssociationRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            secondaryNetworkAclAssociationId: secondaryNetworkAclAssociationId
+        )
+        return try await self.deleteSecondaryNetworkAclAssociation(input, logger: logger)
+    }
+
+    /// Deletes one or more entries from a secondary network ACL. You identify each entry by its direction and rule number.
+    @Sendable
+    @inlinable
+    public func deleteSecondaryNetworkAclEntries(_ input: DeleteSecondaryNetworkAclEntriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecondaryNetworkAclEntriesResult {
+        try await self.client.execute(
+            operation: "DeleteSecondaryNetworkAclEntries", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes one or more entries from a secondary network ACL. You identify each entry by its direction and rule number.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - entries: The entries to delete. Each entry must exist in the secondary network ACL.
+    ///   - secondaryNetworkAclId: The ID of the secondary network ACL.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteSecondaryNetworkAclEntries(
+        dryRun: Bool? = nil,
+        entries: [SecondaryNetworkAclEntryKeyRequest]? = nil,
+        secondaryNetworkAclId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteSecondaryNetworkAclEntriesResult {
+        let input = DeleteSecondaryNetworkAclEntriesRequest(
+            dryRun: dryRun, 
+            entries: entries, 
+            secondaryNetworkAclId: secondaryNetworkAclId
+        )
+        return try await self.deleteSecondaryNetworkAclEntries(input, logger: logger)
+    }
+
+    /// Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion. A virtual-edge secondary subnet also must not have a route table association, route server peers, or a secondary network ACL association prior to deletion.
     @Sendable
     @inlinable
     public func deleteSecondarySubnet(_ input: DeleteSecondarySubnetRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSecondarySubnetResult {
@@ -10046,7 +10872,7 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.
+    /// Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion. A virtual-edge secondary subnet also must not have a route table association, route server peers, or a secondary network ACL association prior to deletion.
     ///
     /// Parameters:
     ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
@@ -10622,6 +11448,38 @@ public struct EC2: AWSService {
         return try await self.deleteTransitGatewayMulticastDomain(input, logger: logger)
     }
 
+    /// Deletes the specified network function attachment. The attachment must be in the available or pendingAcceptance state.
+    @Sendable
+    @inlinable
+    public func deleteTransitGatewayNetworkFunctionAttachment(_ input: DeleteTransitGatewayNetworkFunctionAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTransitGatewayNetworkFunctionAttachmentResult {
+        try await self.client.execute(
+            operation: "DeleteTransitGatewayNetworkFunctionAttachment", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the specified network function attachment. The attachment must be in the available or pendingAcceptance state.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - transitGatewayAttachmentId: The ID of the network function attachment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteTransitGatewayNetworkFunctionAttachment(
+        dryRun: Bool? = nil,
+        transitGatewayAttachmentId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteTransitGatewayNetworkFunctionAttachmentResult {
+        let input = DeleteTransitGatewayNetworkFunctionAttachmentRequest(
+            dryRun: dryRun, 
+            transitGatewayAttachmentId: transitGatewayAttachmentId
+        )
+        return try await self.deleteTransitGatewayNetworkFunctionAttachment(input, logger: logger)
+    }
+
     /// Deletes a transit gateway peering attachment.
     @Sendable
     @inlinable
@@ -10791,7 +11649,7 @@ public struct EC2: AWSService {
         return try await self.deleteTransitGatewayRoute(input, logger: logger)
     }
 
-    /// Deletes the specified transit gateway route table. If there are any route tables associated with the transit gateway route table, you must first run DisassociateRouteTable before you can delete the transit gateway route table. This removes any route tables associated with the transit gateway route table.
+    /// Deletes the specified transit gateway route table. Before you can delete a transit gateway route table, you must disassociate all attachments from it by using DisassociateTransitGatewayRouteTable and wait for the disassociations to complete. You can't delete a transit gateway route table that is the default association route table or default propagation route table for the transit gateway. To change the default route tables, use ModifyTransitGateway.
     @Sendable
     @inlinable
     public func deleteTransitGatewayRouteTable(_ input: DeleteTransitGatewayRouteTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTransitGatewayRouteTableResult {
@@ -10804,7 +11662,7 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Deletes the specified transit gateway route table. If there are any route tables associated with the transit gateway route table, you must first run DisassociateRouteTable before you can delete the transit gateway route table. This removes any route tables associated with the transit gateway route table.
+    /// Deletes the specified transit gateway route table. Before you can delete a transit gateway route table, you must disassociate all attachments from it by using DisassociateTransitGatewayRouteTable and wait for the disassociations to complete. You can't delete a transit gateway route table that is the default association route table or default propagation route table for the transit gateway. To change the default route tables, use ModifyTransitGateway.
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
@@ -11025,6 +11883,222 @@ public struct EC2: AWSService {
             verifiedAccessTrustProviderId: verifiedAccessTrustProviderId
         )
         return try await self.deleteVerifiedAccessTrustProvider(input, logger: logger)
+    }
+
+    /// Deletes a virtual edge network gateway. A virtual edge network gateway must not have any route tables or allowed advertisements prior to deletion.
+    @Sendable
+    @inlinable
+    public func deleteVirtualEdgeNetworkGateway(_ input: DeleteVirtualEdgeNetworkGatewayRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualEdgeNetworkGatewayResult {
+        try await self.client.execute(
+            operation: "DeleteVirtualEdgeNetworkGateway", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a virtual edge network gateway. A virtual edge network gateway must not have any route tables or allowed advertisements prior to deletion.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - virtualEdgeNetworkGatewayId: The ID of the virtual edge network gateway.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteVirtualEdgeNetworkGateway(
+        clientToken: String? = DeleteVirtualEdgeNetworkGatewayRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        virtualEdgeNetworkGatewayId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteVirtualEdgeNetworkGatewayResult {
+        let input = DeleteVirtualEdgeNetworkGatewayRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            virtualEdgeNetworkGatewayId: virtualEdgeNetworkGatewayId
+        )
+        return try await self.deleteVirtualEdgeNetworkGateway(input, logger: logger)
+    }
+
+    /// Deletes an allowed advertisement from a virtual edge network gateway. An allowed advertisement is identified by the ID of the virtual edge network gateway and its CIDR block. An allowed advertisement must not be used by a secondary subnet, and must not cover an advertised route, prior to deletion.
+    @Sendable
+    @inlinable
+    public func deleteVirtualEdgeNetworkGatewayAllowedAdvertisement(_ input: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult {
+        try await self.client.execute(
+            operation: "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an allowed advertisement from a virtual edge network gateway. An allowed advertisement is identified by the ID of the virtual edge network gateway and its CIDR block. An allowed advertisement must not be used by a secondary subnet, and must not cover an advertised route, prior to deletion.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - ipv4CidrBlock: The IPv4 CIDR block of the allowed advertisement. You must specify either Ipv4CidrBlock or Ipv6CidrBlock, but not both.
+    ///   - ipv6CidrBlock: The IPv6 CIDR block of the allowed advertisement. You must specify either Ipv4CidrBlock or Ipv6CidrBlock, but not both.
+    ///   - virtualEdgeNetworkGatewayId: The ID of the virtual edge network gateway.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteVirtualEdgeNetworkGatewayAllowedAdvertisement(
+        dryRun: Bool? = nil,
+        ipv4CidrBlock: String? = nil,
+        ipv6CidrBlock: String? = nil,
+        virtualEdgeNetworkGatewayId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult {
+        let input = DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest(
+            dryRun: dryRun, 
+            ipv4CidrBlock: ipv4CidrBlock, 
+            ipv6CidrBlock: ipv6CidrBlock, 
+            virtualEdgeNetworkGatewayId: virtualEdgeNetworkGatewayId
+        )
+        return try await self.deleteVirtualEdgeNetworkGatewayAllowedAdvertisement(input, logger: logger)
+    }
+
+    /// Deletes a virtual edge network gateway route table. A route table must not have any route table associations prior to deletion. You don't need to delete the routes in the route table first.
+    @Sendable
+    @inlinable
+    public func deleteVirtualEdgeNetworkGatewayRouteTable(_ input: DeleteVirtualEdgeNetworkGatewayRouteTableRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualEdgeNetworkGatewayRouteTableResult {
+        try await self.client.execute(
+            operation: "DeleteVirtualEdgeNetworkGatewayRouteTable", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a virtual edge network gateway route table. A route table must not have any route table associations prior to deletion. You don't need to delete the routes in the route table first.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - virtualEdgeNetworkGatewayRouteTableId: The ID of the virtual edge network gateway route table.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteVirtualEdgeNetworkGatewayRouteTable(
+        clientToken: String? = DeleteVirtualEdgeNetworkGatewayRouteTableRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        virtualEdgeNetworkGatewayRouteTableId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteVirtualEdgeNetworkGatewayRouteTableResult {
+        let input = DeleteVirtualEdgeNetworkGatewayRouteTableRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            virtualEdgeNetworkGatewayRouteTableId: virtualEdgeNetworkGatewayRouteTableId
+        )
+        return try await self.deleteVirtualEdgeNetworkGatewayRouteTable(input, logger: logger)
+    }
+
+    /// Deletes an association between a virtual edge network gateway route table and a secondary subnet.
+    @Sendable
+    @inlinable
+    public func deleteVirtualEdgeNetworkGatewayRouteTableAssociation(_ input: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult {
+        try await self.client.execute(
+            operation: "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an association between a virtual edge network gateway route table and a secondary subnet.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - virtualEdgeNetworkGatewayRouteTableAssociationId: The ID of the virtual edge network gateway route table association.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteVirtualEdgeNetworkGatewayRouteTableAssociation(
+        clientToken: String? = DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        virtualEdgeNetworkGatewayRouteTableAssociationId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult {
+        let input = DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            virtualEdgeNetworkGatewayRouteTableAssociationId: virtualEdgeNetworkGatewayRouteTableAssociationId
+        )
+        return try await self.deleteVirtualEdgeNetworkGatewayRouteTableAssociation(input, logger: logger)
+    }
+
+    /// Deletes one or more static routes from a virtual edge network gateway route table. You identify each route by its destination CIDR block. Route deletions are atomic: either all of the specified routes are deleted or none of them are.
+    @Sendable
+    @inlinable
+    public func deleteVirtualEdgeNetworkGatewayRoutes(_ input: DeleteVirtualEdgeNetworkGatewayRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualEdgeNetworkGatewayRoutesResult {
+        try await self.client.execute(
+            operation: "DeleteVirtualEdgeNetworkGatewayRoutes", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes one or more static routes from a virtual edge network gateway route table. You identify each route by its destination CIDR block. Route deletions are atomic: either all of the specified routes are deleted or none of them are.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - ipv4DestinationCidrBlocks: The IPv4 destination CIDR blocks of the routes to delete. You must specify either Ipv4DestinationCidrBlocks or Ipv6DestinationCidrBlocks, but not both.
+    ///   - ipv6DestinationCidrBlocks: The IPv6 destination CIDR blocks of the routes to delete. You must specify either Ipv4DestinationCidrBlocks or Ipv6DestinationCidrBlocks, but not both.
+    ///   - virtualEdgeNetworkGatewayRouteTableId: The ID of the virtual edge network gateway route table.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteVirtualEdgeNetworkGatewayRoutes(
+        dryRun: Bool? = nil,
+        ipv4DestinationCidrBlocks: [String]? = nil,
+        ipv6DestinationCidrBlocks: [String]? = nil,
+        virtualEdgeNetworkGatewayRouteTableId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteVirtualEdgeNetworkGatewayRoutesResult {
+        let input = DeleteVirtualEdgeNetworkGatewayRoutesRequest(
+            dryRun: dryRun, 
+            ipv4DestinationCidrBlocks: ipv4DestinationCidrBlocks, 
+            ipv6DestinationCidrBlocks: ipv6DestinationCidrBlocks, 
+            virtualEdgeNetworkGatewayRouteTableId: virtualEdgeNetworkGatewayRouteTableId
+        )
+        return try await self.deleteVirtualEdgeNetworkGatewayRoutes(input, logger: logger)
+    }
+
+    /// Deletes a virtual edge network route server peer.
+    @Sendable
+    @inlinable
+    public func deleteVirtualEdgeNetworkRouteServerPeer(_ input: DeleteVirtualEdgeNetworkRouteServerPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVirtualEdgeNetworkRouteServerPeerResult {
+        try await self.client.execute(
+            operation: "DeleteVirtualEdgeNetworkRouteServerPeer", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a virtual edge network route server peer.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensure Idempotency.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - virtualEdgeNetworkRouteServerPeerId: The ID of the route server peer.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteVirtualEdgeNetworkRouteServerPeer(
+        clientToken: String? = DeleteVirtualEdgeNetworkRouteServerPeerRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        virtualEdgeNetworkRouteServerPeerId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteVirtualEdgeNetworkRouteServerPeerResult {
+        let input = DeleteVirtualEdgeNetworkRouteServerPeerRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            virtualEdgeNetworkRouteServerPeerId: virtualEdgeNetworkRouteServerPeerId
+        )
+        return try await self.deleteVirtualEdgeNetworkRouteServerPeer(input, logger: logger)
     }
 
     /// Deletes the specified EBS volume. The volume must be in the available state (not attached to an instance). The volume can remain in the deleting state for several minutes. For more information, see Delete an Amazon EBS volume in the Amazon EBS User Guide.
@@ -12293,6 +13367,7 @@ public struct EC2: AWSService {
     ///   - endDateRange: The latest end date for the Capacity Block offering.
     ///   - instanceCount: The number of instances for which to reserve capacity. Each Capacity Block can have up
     ///   - instanceType: The type of instance for which the Capacity Block offering reserves capacity.
+    ///   - instanceTypePreferences: List of instance type preferences for the Capacity Block offering search. Accepts one
     ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,  see Pagination.
     ///   - nextToken: The token to use to retrieve the next page of results.
     ///   - startDateRange: The earliest start date for the Capacity Block offering.
@@ -12307,6 +13382,7 @@ public struct EC2: AWSService {
         endDateRange: Date? = nil,
         instanceCount: Int? = nil,
         instanceType: String? = nil,
+        instanceTypePreferences: [CapacityBlockInstanceTypePreference]? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
         startDateRange: Date? = nil,
@@ -12321,6 +13397,7 @@ public struct EC2: AWSService {
             endDateRange: endDateRange, 
             instanceCount: instanceCount, 
             instanceType: instanceType, 
+            instanceTypePreferences: instanceTypePreferences, 
             maxResults: maxResults, 
             nextToken: nextToken, 
             startDateRange: startDateRange, 
@@ -14004,7 +15081,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,
-    ///   - filters: The filters.    account-id - A 12-digit Amazon Web Services account ID.    creation-time - The time when the report was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2025-11-29T11:04:43.305Z. You can use a wildcard (*), for example, 2025-11-29T*, which matches an entire day.    resource-type - The resource type (ec2:Instance | ec2:LaunchTemplate).
+    ///   - filters: The filters.    account-id - A 12-digit Amazon Web Services account ID.    creation-time - The time when the report was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2025-11-29T11:04:43.305Z. You can use a wildcard (*), for example, 2025-11-29T*, which matches an entire day.    resource-type - The resource type (ec2:Instance | ec2:LaunchTemplate | imagebuilder:ImageRecipe | imagebuilder:ContainerRecipe).
     ///   - imageIds: The IDs of the images for filtering the report entries. If specified, only report entries containing these images are returned.
     ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.
     ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
@@ -14093,7 +15170,7 @@ public struct EC2: AWSService {
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,
     ///   - executableUsers: Scopes the images by users with explicit launch permissions. Specify an Amazon Web Services account ID, self (the sender of the request), or all (public AMIs).   If you specify an Amazon Web Services account ID that is not your own, only AMIs shared with that specific Amazon Web Services account ID are returned. However, AMIs that are shared with the account’s organization or organizational unit (OU) are not returned.   If you specify self or your own Amazon Web Services account ID, AMIs shared with your account are returned. In addition, AMIs that are shared with the organization or OU of which you are member are also returned.    If you specify all, all public AMIs are returned.
-    ///   - filters: The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | gp2 | gp3 | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
+    ///   - filters: The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | io2a | gp2 | gp3 |  gp3a | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    scan-result.critical-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a critical severity finding on the AMI.    scan-result.finding-scan-date - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.    scan-result.high-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a high severity finding on the AMI.    scan-result.highest-finding-severity-label - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels:    informational - CVSS score of 0.    low - CVSS score of 0.1 to 3.9.    medium - CVSS score of 4.0 to 6.9.    high - CVSS score of 7.0 to 8.9.    critical - CVSS score of 9.0 to 10.0.      scan-result.informational-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an informational severity finding on the AMI.    scan-result.low-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a low severity finding on the AMI.    scan-result.medium-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a medium severity finding on the AMI.    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
     ///   - imageIds: The image IDs. Default: Describes all images available to you.
     ///   - includeDeprecated: Specifies whether to include deprecated AMIs. Default: No deprecated AMIs are included in the response.  If you are the AMI owner, all deprecated AMIs appear in the response regardless of what you specify for this parameter.
     ///   - includeDisabled: Specifies whether to include disabled AMIs. Default: No disabled AMIs are included in the response.
@@ -15873,6 +16950,47 @@ public struct EC2: AWSService {
         return try await self.describeManagedPrefixLists(input, logger: logger)
     }
 
+    /// Describes the specified metric categories, or all of your metric categories. For more information, see Use metric categories for additional metrics in the Amazon EC2 User Guide.
+    @Sendable
+    @inlinable
+    public func describeMetricCategories(_ input: DescribeMetricCategoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeMetricCategoriesResult {
+        try await self.client.execute(
+            operation: "DescribeMetricCategories", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the specified metric categories, or all of your metric categories. For more information, see Use metric categories for additional metrics in the Amazon EC2 User Guide.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters.    metric-name - The name of a metric in the metric category.
+    ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see Pagination. Valid range: 5 - 100.
+    ///   - metricCategoryIds: The IDs of the metric categories. If you specify IDs, you can't specify MaxResults or NextToken.
+    ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeMetricCategories(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        metricCategoryIds: [String]? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeMetricCategoriesResult {
+        let input = DescribeMetricCategoriesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            metricCategoryIds: metricCategoryIds, 
+            nextToken: nextToken
+        )
+        return try await self.describeMetricCategories(input, logger: logger)
+    }
+
     ///  This action is deprecated.  Describes your Elastic IP addresses that are being moved from or being restored to the EC2-Classic platform.  This request does not return information about any other Elastic IP addresses in your account.
     @Sendable
     @inlinable
@@ -16253,7 +17371,7 @@ public struct EC2: AWSService {
         return try await self.describeNetworkInterfacePermissions(input, logger: logger)
     }
 
-    /// Describes the specified network interfaces or all your network interfaces. If you have a large number of network interfaces, the operation fails unless you use pagination or one of the following filters: group-id, mac-address, private-dns-name, private-ip-address, subnet-id, or vpc-id.  We strongly recommend using only paginated requests. Unpaginated requests are susceptible to throttling and timeouts.
+    /// Describes the specified network interfaces or all your network interfaces. If you have a large number of network interfaces, the operation fails unless you use pagination or one of the following filters: attachment.instance-id, group-id, mac-address, private-dns-name, private-ip-address, subnet-id, or vpc-id.  We strongly recommend using only paginated requests. Unpaginated requests are susceptible to throttling and timeouts.
     @Sendable
     @inlinable
     public func describeNetworkInterfaces(_ input: DescribeNetworkInterfacesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNetworkInterfacesResult {
@@ -16266,7 +17384,7 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Describes the specified network interfaces or all your network interfaces. If you have a large number of network interfaces, the operation fails unless you use pagination or one of the following filters: group-id, mac-address, private-dns-name, private-ip-address, subnet-id, or vpc-id.  We strongly recommend using only paginated requests. Unpaginated requests are susceptible to throttling and timeouts.
+    /// Describes the specified network interfaces or all your network interfaces. If you have a large number of network interfaces, the operation fails unless you use pagination or one of the following filters: attachment.instance-id, group-id, mac-address, private-dns-name, private-ip-address, subnet-id, or vpc-id.  We strongly recommend using only paginated requests. Unpaginated requests are susceptible to throttling and timeouts.
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
@@ -16295,6 +17413,88 @@ public struct EC2: AWSService {
             nextToken: nextToken
         )
         return try await self.describeNetworkInterfaces(input, logger: logger)
+    }
+
+    /// Describes one or more of your flex cost allocation policies. We recommend using pagination to ensure that the operation returns quickly and successfully.
+    @Sendable
+    @inlinable
+    public func describeNetworkingFlexCostAllocationPolicies(_ input: DescribeNetworkingFlexCostAllocationPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNetworkingFlexCostAllocationPoliciesResult {
+        try await self.client.execute(
+            operation: "DescribeNetworkingFlexCostAllocationPolicies", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one or more of your flex cost allocation policies. We recommend using pagination to ensure that the operation returns quickly and successfully.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - fcaPolicyIds: The IDs of the flex cost allocation policies to describe.
+    ///   - filters: The filters.    fca-policy-id - The ID of the policy.    managed-by - The entity that manages the policy (account | declarative-policy).    network-resource-type - The type of network resource that the policy applies to (natgw | ec2 | pcx).    showback-enabled - Indicates whether showback reporting is enabled for the policy (true | false).
+    ///   - maxResults: The maximum number of results to return in a single call. The range is 5 to 1000. To retrieve the remaining results, make another call with the returned nextToken value. Default: 100
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeNetworkingFlexCostAllocationPolicies(
+        dryRun: Bool? = nil,
+        fcaPolicyIds: [String]? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeNetworkingFlexCostAllocationPoliciesResult {
+        let input = DescribeNetworkingFlexCostAllocationPoliciesRequest(
+            dryRun: dryRun, 
+            fcaPolicyIds: fcaPolicyIds, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeNetworkingFlexCostAllocationPolicies(input, logger: logger)
+    }
+
+    /// Describes the associations between your flex cost allocation policies and network resources. We recommend using pagination to ensure that the operation returns quickly and successfully.
+    @Sendable
+    @inlinable
+    public func describeNetworkingFlexCostAllocationPolicyAssociations(_ input: DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeNetworkingFlexCostAllocationPolicyAssociationsResult {
+        try await self.client.execute(
+            operation: "DescribeNetworkingFlexCostAllocationPolicyAssociations", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the associations between your flex cost allocation policies and network resources. We recommend using pagination to ensure that the operation returns quickly and successfully.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - fcaPolicyAssociationIds: The IDs of the policy associations to describe.
+    ///   - filters: The filters.    fca-policy-id - The ID of the policy.    managed-by - The entity that manages the association (account | declarative-policy).    resource-id - The ID of the associated network resource.
+    ///   - maxResults: The maximum number of results to return in a single call. The range is 5 to 1000. To retrieve the remaining results, make another call with the returned nextToken value. Default: 100
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeNetworkingFlexCostAllocationPolicyAssociations(
+        dryRun: Bool? = nil,
+        fcaPolicyAssociationIds: [String]? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeNetworkingFlexCostAllocationPolicyAssociationsResult {
+        let input = DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest(
+            dryRun: dryRun, 
+            fcaPolicyAssociationIds: fcaPolicyAssociationIds, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeNetworkingFlexCostAllocationPolicyAssociations(input, logger: logger)
     }
 
     /// Describes the Outposts link aggregation groups (LAGs).  LAGs are only available for second-generation Outposts racks at this time.
@@ -17036,7 +18236,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    attachment.attachment-id - The ID of the secondary interface attachment.    attachment.instance-id - The ID of the instance to which the secondary interface is attached.    attachment.instance-owner-id - The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.    attachment.status - The attachment status (attaching | attached | detaching | detached).    private-ipv4-addresses.private-ip-address - The private IPv4 address associated with the secondary interface.    owner-id - The ID of the Amazon Web Services account that owns the secondary interface.    secondary-interface-arn - The ARN of the secondary interface.    secondary-interface-id - The ID of the secondary interface.    secondary-interface-type - The type of secondary interface (secondary).    secondary-network-id - The ID of the secondary network.    secondary-network-type - The type of the secondary network (rdma).    secondary-subnet-id - The ID of the secondary subnet.    status - The status of the secondary interface (available | in-use).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - filters: The filters. The following are the possible values:    attachment.attachment-id – The ID of the secondary interface attachment.    attachment.ena-queue-count – The number of ENA queues for the secondary interface.    attachment.instance-id – The ID of the instance to which the secondary interface is attached.    attachment.instance-owner-id – The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.    attachment.status – The attachment status (attaching | attached | detaching | detached).    ipv6-addresses.ipv6-address – An IPv6 address associated with the secondary interface.    private-ipv4-addresses.private-ip-address – The private IPv4 address associated with the secondary interface.    owner-id – The ID of the Amazon Web Services account that owns the secondary interface.    secondary-interface-arn – The ARN of the secondary interface.    secondary-interface-id – The ID of the secondary interface.    secondary-interface-type – The type of secondary interface (secondary).    secondary-network-id – The ID of the secondary network.    secondary-network-type – The type of the secondary network (rdma | virtual-edge).    secondary-subnet-id – The ID of the secondary subnet.    status – The status of the secondary interface (available | in-use).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    vlan-mode – The VLAN mode of the secondary interface (access).
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - nextToken: The token for the next page of results.
     ///   - secondaryInterfaceIds: The IDs of the secondary interfaces.
@@ -17060,6 +18260,126 @@ public struct EC2: AWSService {
         return try await self.describeSecondaryInterfaces(input, logger: logger)
     }
 
+    /// Describes one or more secondary network ACL associations.
+    @Sendable
+    @inlinable
+    public func describeSecondaryNetworkAclAssociations(_ input: DescribeSecondaryNetworkAclAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSecondaryNetworkAclAssociationsResult {
+        try await self.client.execute(
+            operation: "DescribeSecondaryNetworkAclAssociations", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one or more secondary network ACL associations.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-network-acl-association-arn – The ARN of the association.    secondary-network-acl-association-id – The ID of the association.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - secondaryNetworkAclAssociationIds: The IDs of the secondary network ACL associations.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeSecondaryNetworkAclAssociations(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        secondaryNetworkAclAssociationIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeSecondaryNetworkAclAssociationsResult {
+        let input = DescribeSecondaryNetworkAclAssociationsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            secondaryNetworkAclAssociationIds: secondaryNetworkAclAssociationIds
+        )
+        return try await self.describeSecondaryNetworkAclAssociations(input, logger: logger)
+    }
+
+    /// Describes the entries in your secondary network ACLs.
+    @Sendable
+    @inlinable
+    public func describeSecondaryNetworkAclEntries(_ input: DescribeSecondaryNetworkAclEntriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSecondaryNetworkAclEntriesResult {
+        try await self.client.execute(
+            operation: "DescribeSecondaryNetworkAclEntries", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the entries in your secondary network ACLs.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    action – The action for the entry (allow | deny).    direction – The direction of traffic for the entry (ingress | egress).    ipv4-cidr-block – The IPv4 CIDR block of the entry.    ipv6-cidr-block – The IPv6 CIDR block of the entry.    owner-id – The ID of the Amazon Web Services account that owns the secondary network ACL.    port-range.from – The first port in the port range of the entry.    port-range.to – The last port in the port range of the entry.    protocol – The protocol number of the entry.    rule-number – The rule number of the entry.    secondary-network-acl-id – The ID of the secondary network ACL.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeSecondaryNetworkAclEntries(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeSecondaryNetworkAclEntriesResult {
+        let input = DescribeSecondaryNetworkAclEntriesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeSecondaryNetworkAclEntries(input, logger: logger)
+    }
+
+    /// Describes one or more secondary network ACLs.
+    @Sendable
+    @inlinable
+    public func describeSecondaryNetworkAcls(_ input: DescribeSecondaryNetworkAclsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSecondaryNetworkAclsResult {
+        try await self.client.execute(
+            operation: "DescribeSecondaryNetworkAcls", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one or more secondary network ACLs.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    address-type – The address family of the secondary network ACL (ipv4 | ipv6).    owner-id – The ID of the Amazon Web Services account that owns the secondary network ACL.    secondary-network-acl-arn – The ARN of the secondary network ACL.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-network-id – The ID of the secondary network.    state – The state of the secondary network ACL (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - secondaryNetworkAclIds: The IDs of the secondary network ACLs.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeSecondaryNetworkAcls(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        secondaryNetworkAclIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeSecondaryNetworkAclsResult {
+        let input = DescribeSecondaryNetworkAclsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            secondaryNetworkAclIds: secondaryNetworkAclIds
+        )
+        return try await self.describeSecondaryNetworkAcls(input, logger: logger)
+    }
+
     /// Describes one or more secondary networks.
     @Sendable
     @inlinable
@@ -17077,7 +18397,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters. The following are the possible values:    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary network.    owner-id - The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id - The ID of the secondary network.    secondary-network-arn - The ARN of the secondary network.    state - The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of the secondary network (rdma).
+    ///   - filters: The filters. The following are the possible values:    availability-zone – The Availability Zone of the secondary network.    availability-zone-id – The ID of the Availability Zone of the secondary network.    default-native-vlan – The default native VLAN ID of the secondary network.    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary network.    owner-id – The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id – The ID of the secondary network.    secondary-network-arn – The ARN of the secondary network.    state – The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type – The type of the secondary network (rdma | virtual-edge).    vlan-mode – The VLAN mode of the secondary network (access).
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - nextToken: The token for the next page of results.
     ///   - secondaryNetworkIds: The IDs of the secondary networks.
@@ -17118,7 +18438,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary subnet.    owner-id - The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id - The ID of the secondary network.    secondary-network-type - The type of the secondary network (rdma).    secondary-subnet-id - The ID of the secondary subnet.    secondary-subnet-arn - The ARN of the secondary subnet.    state - The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - filters: The filters. The following are the possible values:    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.association-id – The association ID for an IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.ipv6-cidr-block – An IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.state – The state of an IPv6 CIDR block associated with the secondary subnet.    owner-id – The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id – The ID of the secondary network.    secondary-network-type – The type of the secondary network (rdma | virtual-edge).    secondary-subnet-id – The ID of the secondary subnet.    secondary-subnet-arn – The ARN of the secondary subnet.    state – The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - nextToken: The token for the next page of results.
     ///   - secondarySubnetIds: The IDs of the secondary subnets.
@@ -17624,7 +18944,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    availability-zone-group - The Availability Zone group.    create-time - The time stamp when the Spot Instance request was created.    fault-code - The fault code related to the request.    fault-message - The fault message related to the request.    instance-id - The ID of the instance that fulfilled the request.    launch-group - The Spot Instance launch group.    launch.block-device-mapping.delete-on-termination - Indicates whether the EBS volume is deleted on instance termination.    launch.block-device-mapping.device-name - The device name for the volume in the block device mapping (for example, /dev/sdh or xvdh).    launch.block-device-mapping.snapshot-id - The ID of the snapshot for the EBS volume.    launch.block-device-mapping.volume-size - The size of the EBS volume, in GiB.    launch.block-device-mapping.volume-type - The type of EBS volume: gp2 or gp3 for General Purpose SSD, io1  or io2 for Provisioned IOPS SSD, st1 for Throughput Optimized HDD, sc1 for Cold HDD, or standard for Magnetic.    launch.group-id - The ID of the security group for the instance.    launch.group-name - The name of the security group for the instance.    launch.image-id - The ID of the AMI.    launch.instance-type - The type of instance (for example, m3.medium).    launch.kernel-id - The kernel ID.    launch.key-name - The name of the key pair the instance launched with.    launch.monitoring-enabled - Whether detailed monitoring is enabled for the Spot Instance.    launch.ramdisk-id - The RAM disk ID.    launched-availability-zone - The Availability Zone in which the request is launched.    launched-availability-zone-id - The ID of the Availability Zone in which the request is launched.    network-interface.addresses.primary - Indicates whether the IP address is the primary private IP address.    network-interface.delete-on-termination - Indicates whether the network interface is deleted when the instance is terminated.    network-interface.description - A description of the network interface.    network-interface.device-index - The index of the device for the network interface attachment on the instance.    network-interface.group-id - The ID of the security group associated with the network interface.    network-interface.network-interface-id - The ID of the network interface.    network-interface.private-ip-address - The primary private IP address of the network interface.    network-interface.subnet-id - The ID of the subnet for the instance.    product-description - The product description associated with the instance (Linux/UNIX | Windows).    spot-instance-request-id - The Spot Instance request ID.    spot-price - The maximum hourly price for any Spot Instance launched to fulfill the request.    state - The state of the Spot Instance request (open | active | closed | cancelled | failed). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see Spot request status in the Amazon EC2 User Guide.    status-code - The short code describing the most recent evaluation of your Spot Instance request.    status-message - The message explaining the status of the Spot Instance request.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of Spot Instance request (one-time | persistent).    valid-from - The start date of the request.    valid-until - The end date of the request.
+    ///   - filters: The filters.    availability-zone-group - The Availability Zone group.    create-time - The time stamp when the Spot Instance request was created.    fault-code - The fault code related to the request.    fault-message - The fault message related to the request.    instance-id - The ID of the instance that fulfilled the request.    launch-group - The Spot Instance launch group.    launch.block-device-mapping.delete-on-termination - Indicates whether the EBS volume is deleted on instance termination.    launch.block-device-mapping.device-name - The device name for the volume in the block device mapping (for example, /dev/sdh or xvdh).    launch.block-device-mapping.snapshot-id - The ID of the snapshot for the EBS volume.    launch.block-device-mapping.volume-size - The size of the EBS volume, in GiB.    launch.block-device-mapping.volume-type - The type of EBS volume: gp2 or gp3 for General Purpose SSD, gp3a  for General Purpose Adaptive SSD, io1 or io2 for  Provisioned IOPS SSD, io2a for Provisioned IOPS Adaptive SSD, st1 for Throughput Optimized HDD, sc1 for Cold HDD, or standard for Magnetic.    launch.group-id - The ID of the security group for the instance.    launch.group-name - The name of the security group for the instance.    launch.image-id - The ID of the AMI.    launch.instance-type - The type of instance (for example, m3.medium).    launch.kernel-id - The kernel ID.    launch.key-name - The name of the key pair the instance launched with.    launch.monitoring-enabled - Whether detailed monitoring is enabled for the Spot Instance.    launch.ramdisk-id - The RAM disk ID.    launched-availability-zone - The Availability Zone in which the request is launched.    launched-availability-zone-id - The ID of the Availability Zone in which the request is launched.    network-interface.addresses.primary - Indicates whether the IP address is the primary private IP address.    network-interface.delete-on-termination - Indicates whether the network interface is deleted when the instance is terminated.    network-interface.description - A description of the network interface.    network-interface.device-index - The index of the device for the network interface attachment on the instance.    network-interface.group-id - The ID of the security group associated with the network interface.    network-interface.network-interface-id - The ID of the network interface.    network-interface.private-ip-address - The primary private IP address of the network interface.    network-interface.subnet-id - The ID of the subnet for the instance.    product-description - The product description associated with the instance (Linux/UNIX | Windows).    spot-instance-request-id - The Spot Instance request ID.    spot-price - The maximum hourly price for any Spot Instance launched to fulfill the request.    state - The state of the Spot Instance request (open | active | closed | cancelled | failed). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see Spot request status in the Amazon EC2 User Guide.    status-code - The short code describing the most recent evaluation of your Spot Instance request.    status-message - The message explaining the status of the Spot Instance request.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of Spot Instance request (one-time | persistent).    valid-from - The start date of the request.    valid-until - The end date of the request.
     ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.
     ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
     ///   - spotInstanceRequestIds: The IDs of the Spot Instance requests.
@@ -18236,6 +19556,47 @@ public struct EC2: AWSService {
         return try await self.describeTransitGatewayMulticastDomains(input, logger: logger)
     }
 
+    /// Describes one or more network function attachments. You can describe attachments that you own or that are attached to a transit gateway that you own.
+    @Sendable
+    @inlinable
+    public func describeTransitGatewayNetworkFunctionAttachments(_ input: DescribeTransitGatewayNetworkFunctionAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTransitGatewayNetworkFunctionAttachmentsResult {
+        try await self.client.execute(
+            operation: "DescribeTransitGatewayNetworkFunctionAttachments", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one or more network function attachments. You can describe attachments that you own or that are attached to a transit gateway that you own.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: One or more filters. The possible values are:    service-name - The name of the Gateway Load Balancer endpoint service.    state - The state of the attachment. Valid values are available | deleted | deleting | failed | failing | modifying | pendingAcceptance | pending | rollingBack | rejected | rejecting.    transit-gateway-attachment-id - The ID of the attachment.    transit-gateway-id - The ID of the transit gateway.
+    ///   - maxResults: The maximum number of results to return with a single call.
+    ///   - nextToken: The token for the next page of results.
+    ///   - transitGatewayAttachmentIds: The IDs of the network function attachments.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeTransitGatewayNetworkFunctionAttachments(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        transitGatewayAttachmentIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeTransitGatewayNetworkFunctionAttachmentsResult {
+        let input = DescribeTransitGatewayNetworkFunctionAttachmentsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            transitGatewayAttachmentIds: transitGatewayAttachmentIds
+        )
+        return try await self.describeTransitGatewayNetworkFunctionAttachments(input, logger: logger)
+    }
+
     /// Describes your transit gateway peering attachments.
     @Sendable
     @inlinable
@@ -18737,6 +20098,328 @@ public struct EC2: AWSService {
         return try await self.describeVerifiedAccessTrustProviders(input, logger: logger)
     }
 
+    /// Describes the allowed advertisements for your virtual edge network gateways.
+    @Sendable
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayAllowedAdvertisements(_ input: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult {
+        try await self.client.execute(
+            operation: "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the allowed advertisements for your virtual edge network gateways.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    ipam-pool-id – The ID of the IPAM pool.    ipv4-cidr-block – The IPv4 CIDR block of the allowed advertisement.    ipv6-cidr-block – The IPv6 CIDR block of the allowed advertisement.    owner-id – The ID of the Amazon Web Services account that owns the allowed advertisement.    state – The state of the allowed advertisement (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    types – A location where the CIDR block can be advertised (internet | aws-global-network).    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayAllowedAdvertisements(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult {
+        let input = DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeVirtualEdgeNetworkGatewayAllowedAdvertisements(input, logger: logger)
+    }
+
+    /// Describes one or more virtual edge network gateway route table associations.
+    @Sendable
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableAssociations(_ input: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult {
+        try await self.client.execute(
+            operation: "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one or more virtual edge network gateway route table associations.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    bgp-options.route-filter.max-prefix-length – The maximum prefix length in the route filter of the association.    bgp-options.route-propagation-enabled – Indicates whether route propagation is enabled for the association (true | false).    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-route-table-association-arn – The ARN of the association.    virtual-edge-network-gateway-route-table-association-id – The ID of the association.    virtual-edge-network-gateway-route-table-id – The ID of the virtual edge network gateway route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayRouteTableAssociationIds: The IDs of the virtual edge network gateway route table associations.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableAssociations(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayRouteTableAssociationIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayRouteTableAssociationIds: virtualEdgeNetworkGatewayRouteTableAssociationIds
+        )
+        return try await self.describeVirtualEdgeNetworkGatewayRouteTableAssociations(input, logger: logger)
+    }
+
+    /// Describes the forwarding information base (FIB) of a virtual edge network gateway route table. The FIB contains the routes that are applied to traffic. For more information about viewing all candidate routes, including routes that are filtered out of the FIB, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+    @Sendable
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableFib(_ input: DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualEdgeNetworkGatewayRouteTableFibResult {
+        try await self.client.execute(
+            operation: "DescribeVirtualEdgeNetworkGatewayRouteTableFib", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the forwarding information base (FIB) of a virtual edge network gateway route table. The FIB contains the routes that are applied to traffic. For more information about viewing all candidate routes, including routes that are filtered out of the FIB, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    ipv4-destination-cidr-block – The IPv4 destination CIDR block of the route.    ipv6-destination-cidr-block – The IPv6 destination CIDR block of the route.    mtu – The maximum transmission unit (MTU) of the route.    target-type – The target type of the route (blackhole | internet | subnet).    target.ipv4-address – The IPv4 address of a route target.    target.ipv6-address – The IPv6 address of a route target.    target.secondary-interface-id – The ID of the secondary interface of a route target.    target.secondary-subnet-id – The ID of the secondary subnet of a route target.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayRouteTableId: The ID of the virtual edge network gateway route table.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableFib(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayRouteTableId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeVirtualEdgeNetworkGatewayRouteTableFibResult {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayRouteTableId: virtualEdgeNetworkGatewayRouteTableId
+        )
+        return try await self.describeVirtualEdgeNetworkGatewayRouteTableFib(input, logger: logger)
+    }
+
+    /// Describes the routing information base (RIB) of a virtual edge network gateway route table. The RIB contains all candidate routes for the route table, including static routes and routes learned from route server peers. For each route, filtered indicates whether the route is filtered out of the forwarding information base (FIB), and filteredReason indicates why. To view only the routes that are applied to traffic, use DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+    @Sendable
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableRib(_ input: DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualEdgeNetworkGatewayRouteTableRibResult {
+        try await self.client.execute(
+            operation: "DescribeVirtualEdgeNetworkGatewayRouteTableRib", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the routing information base (RIB) of a virtual edge network gateway route table. The RIB contains all candidate routes for the route table, including static routes and routes learned from route server peers. For each route, filtered indicates whether the route is filtered out of the forwarding information base (FIB), and filteredReason indicates why. To view only the routes that are applied to traffic, use DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    announcement-target – The highest target to which the route is announced (local | aws-global-network | internet).    border-scope – The border scope of the route (region | continental | global).    filtered – Indicates whether the route is filtered out of the FIB (true | false).    filtered-reason – The reason that the route is filtered out of the FIB (another-route-preferred | bogon-or-martian | dampened | internal-error | invalid-prepend-value | invalid-scope-community-value | prefix-length-exceeded | prefix-limit-exceeded | prefix-not-allowed | private-prefix-requires-community | route-propagation-disabled | transit-violation).    internet-scope – The internet scope of the route (city).    ipv4-destination-cidr-block – The IPv4 destination CIDR block of the route.    ipv6-destination-cidr-block – The IPv6 destination CIDR block of the route.    mtu – The maximum transmission unit (MTU) of the route.    origin – The origin of the route (create-virtual-edge-network-gateway-route | route-server-peer-endpoint-1 | route-server-peer-endpoint-2).    prepend-count – The number of AS path prepends for the route.    route-preference – The preference used to choose between routes to the same destination, where a lower value wins.    status – The status of the route (active | mismatch).    target-type – The target type of the route (blackhole | internet | subnet).    target.ipv4-address – The IPv4 address of a route target.    target.ipv6-address – The IPv6 address of a route target.    target.secondary-interface-id – The ID of the secondary interface of a route target.    target.secondary-subnet-id – The ID of the secondary subnet of a route target.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayRouteTableId: The ID of the virtual edge network gateway route table.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableRib(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayRouteTableId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeVirtualEdgeNetworkGatewayRouteTableRibResult {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayRouteTableId: virtualEdgeNetworkGatewayRouteTableId
+        )
+        return try await self.describeVirtualEdgeNetworkGatewayRouteTableRib(input, logger: logger)
+    }
+
+    /// Describes one or more virtual edge network gateway route tables. To view the routes in a route table, use DescribeVirtualEdgeNetworkGatewayRoutes, DescribeVirtualEdgeNetworkGatewayRouteTableRib, or DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+    @Sendable
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTables(_ input: DescribeVirtualEdgeNetworkGatewayRouteTablesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualEdgeNetworkGatewayRouteTablesResult {
+        try await self.client.execute(
+            operation: "DescribeVirtualEdgeNetworkGatewayRouteTables", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one or more virtual edge network gateway route tables. To view the routes in a route table, use DescribeVirtualEdgeNetworkGatewayRoutes, DescribeVirtualEdgeNetworkGatewayRouteTableRib, or DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the route table.    state – The state of the route table (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.    virtual-edge-network-gateway-route-table-arn – The ARN of the route table.    virtual-edge-network-gateway-route-table-id – The ID of the route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayRouteTableIds: The IDs of the virtual edge network gateway route tables.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTables(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayRouteTableIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeVirtualEdgeNetworkGatewayRouteTablesResult {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTablesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayRouteTableIds: virtualEdgeNetworkGatewayRouteTableIds
+        )
+        return try await self.describeVirtualEdgeNetworkGatewayRouteTables(input, logger: logger)
+    }
+
+    /// Describes the static routes in your virtual edge network gateway route tables. This operation returns only static routes. For more information about viewing all routes in a route table, including routes learned from route server peers, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+    @Sendable
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRoutes(_ input: DescribeVirtualEdgeNetworkGatewayRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualEdgeNetworkGatewayRoutesResult {
+        try await self.client.execute(
+            operation: "DescribeVirtualEdgeNetworkGatewayRoutes", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the static routes in your virtual edge network gateway route tables. This operation returns only static routes. For more information about viewing all routes in a route table, including routes learned from route server peers, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    ipv4-destination-cidr-block – The IPv4 destination CIDR block of the route.    ipv6-destination-cidr-block – The IPv6 destination CIDR block of the route.    mtu – The maximum transmission unit (MTU) of the route (1500 | 8500).    owner-id – The ID of the Amazon Web Services account that owns the route.    reachability-scope – A reachability scope of the route (internet | aws-global-network).    route-preference – The preference used to choose between routes to the same destination, where a lower value wins.    target-type – The target type of the route (blackhole | internet | subnet).    target.ipv4-address – The IPv4 address of a route target.    target.ipv6-address – The IPv6 address of a route target.    target.secondary-interface-id – The ID of the secondary interface of a route target.    target.secondary-subnet-id – The ID of the secondary subnet of a route target.    target.weight – The weight of a route target.    virtual-edge-network-gateway-route-table-id – The ID of the virtual edge network gateway route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRoutes(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeVirtualEdgeNetworkGatewayRoutesResult {
+        let input = DescribeVirtualEdgeNetworkGatewayRoutesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeVirtualEdgeNetworkGatewayRoutes(input, logger: logger)
+    }
+
+    /// Describes one or more virtual edge network gateways.
+    @Sendable
+    @inlinable
+    public func describeVirtualEdgeNetworkGateways(_ input: DescribeVirtualEdgeNetworkGatewaysRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualEdgeNetworkGatewaysResult {
+        try await self.client.execute(
+            operation: "DescribeVirtualEdgeNetworkGateways", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one or more virtual edge network gateways.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the virtual edge network gateway.    secondary-network-id – The ID of the secondary network.    state – The state of the virtual edge network gateway (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-arn – The ARN of the virtual edge network gateway.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayIds: The IDs of the virtual edge network gateways.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeVirtualEdgeNetworkGateways(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeVirtualEdgeNetworkGatewaysResult {
+        let input = DescribeVirtualEdgeNetworkGatewaysRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayIds: virtualEdgeNetworkGatewayIds
+        )
+        return try await self.describeVirtualEdgeNetworkGateways(input, logger: logger)
+    }
+
+    /// Describes one or more virtual edge network route server peers.
+    @Sendable
+    @inlinable
+    public func describeVirtualEdgeNetworkRouteServerPeers(_ input: DescribeVirtualEdgeNetworkRouteServerPeersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVirtualEdgeNetworkRouteServerPeersResult {
+        try await self.client.execute(
+            operation: "DescribeVirtualEdgeNetworkRouteServerPeers", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes one or more virtual edge network route server peers.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    amazon-side-asn – The ASN for the Amazon side of the BGP session.    bgp-options.bfd-configuration.duration – The BFD duration, in milliseconds.    bgp-options.bfd-configuration.multiplier – The BFD multiplier.    bgp-options.peer-asn – The ASN of the peer.    bgp-options.peer-liveness-detection – The liveness detection method for the peer (bgp-keepalive | bfd).    owner-id – The ID of the Amazon Web Services account that owns the route server peer.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the route server peer (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-route-server-peer-arn – The ARN of the route server peer.    virtual-edge-network-route-server-peer-id – The ID of the route server peer.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkRouteServerPeerIds: The IDs of the route server peers.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeVirtualEdgeNetworkRouteServerPeers(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkRouteServerPeerIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeVirtualEdgeNetworkRouteServerPeersResult {
+        let input = DescribeVirtualEdgeNetworkRouteServerPeersRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkRouteServerPeerIds: virtualEdgeNetworkRouteServerPeerIds
+        )
+        return try await self.describeVirtualEdgeNetworkRouteServerPeers(input, logger: logger)
+    }
+
     /// Describes the specified attribute of the specified volume. You can specify only one attribute at a time. For more information about EBS volumes, see Amazon EBS volumes in the Amazon EBS User Guide.
     @Sendable
     @inlinable
@@ -18789,7 +20472,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    action.code - The action code for the event (for example, enable-volume-io).    action.description - A description of the action.    action.event-id - The event ID associated with the action.    availability-zone - The Availability Zone of the instance.    event.description - A description of the event.    event.event-id - The event ID.    event.event-type - The event type (for io-enabled: passed | failed; for io-performance: io-performance:degraded | io-performance:severely-degraded | io-performance:stalled).    event.not-after - The latest end time for the event.    event.not-before - The earliest start time for the event.    volume-status.details-name - The cause for volume-status.status (io-enabled | io-performance).    volume-status.details-status - The status of volume-status.details-name (for io-enabled: passed | failed; for io-performance: normal | degraded | severely-degraded | stalled).    volume-status.status - The status of the volume (ok | impaired | warning | insufficient-data).
+    ///   - filters: The filters.    action.code - The action code for the event (for example, enable-volume-io).    action.description - A description of the action.    action.event-id - The event ID associated with the action.    attachment-status.instance-id - The ID of the instance that the volume is attached to.    attachment-status.io-performance - The I/O performance status of the volume's attachment to the instance.    availability-zone - The Availability Zone of the instance.    event.description - A description of the event.    event.event-id - The event ID.    event.event-type - The event type (for io-enabled: passed | failed; for io-performance: io-performance:degraded | io-performance:severely-degraded | io-performance:stalled).    event.not-after - The latest end time for the event.    event.not-before - The earliest start time for the event.    volume-status.details-name - The cause for volume-status.status (io-enabled | io-performance).    volume-status.details-status - The status of volume-status.details-name (for io-enabled: passed | failed; for io-performance: normal | degraded | severely-degraded | stalled).    volume-status.status - The status of the volume (ok | impaired | warning | insufficient-data).
     ///   - includeManagedResources: Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
     ///   - maxResults: The maximum number of items to return for this request.
     ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
@@ -18833,7 +20516,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | io1 | io2 |  st1 | sc1| standard)
+    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | gp3a | io1 | io2 |  io2a | st1 | sc1| standard)
     ///   - includeManagedResources: Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
     ///   - maxResults: The maximum number of items to return for this request.
     ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
@@ -18877,7 +20560,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    modification-state - The current modification state (modifying |  optimizing | completed | failed).    original-iops - The original IOPS rate of the volume.    original-size - The original size of the volume, in GiB.    original-volume-type - The original volume type of the volume (standard |  io1 | io2 | gp2 | sc1 | st1).    originalMultiAttachEnabled - Indicates whether Multi-Attach support was enabled (true | false).    start-time - The modification start time.    target-iops - The target IOPS rate of the volume.    target-size - The target size of the volume, in GiB.    target-volume-type - The target volume type of the volume (standard |  io1 | io2 | gp2 | sc1 | st1).    targetMultiAttachEnabled - Indicates whether Multi-Attach support is to be enabled (true | false).    volume-id - The ID of the volume.
+    ///   - filters: The filters.    modification-state - The current modification state (modifying |  optimizing | completed | failed).    original-iops - The original IOPS rate of the volume.    original-size - The original size of the volume, in GiB.    original-volume-type - The original volume type of the volume (standard |  io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).    originalMultiAttachEnabled - Indicates whether Multi-Attach support was enabled (true | false).    start-time - The modification start time.    target-iops - The target IOPS rate of the volume.    target-size - The target size of the volume, in GiB.    target-volume-type - The target volume type of the volume (standard |  io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).    targetMultiAttachEnabled - Indicates whether Multi-Attach support is to be enabled (true | false).    volume-id - The ID of the volume.
     ///   - includeManagedResources: Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
     ///   - maxResults: The maximum number of results (up to a limit of 500) to be returned in a paginated request. For more information, see Pagination.
     ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
@@ -19222,7 +20905,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    ip-address-type - The IP address type (ipv4 | ipv6).    service-id - The ID of the service.    vpc-endpoint-owner - The ID of the Amazon Web Services account ID
+    ///   - filters: The filters.    ip-address-type - The IP address type (ipv4 | ipv6).    service-id - The ID of the service.    transit-gateway-attachment-id - The ID of the transit gateway
     ///   - maxResults: The maximum number of results to return for the request in a single page. The remaining results of the initial request can be seen by sending another request with the returned NextToken value. This value can be between 5 and 1,000; if MaxResults is given a value larger than 1,000, only 1,000 results are returned.
     ///   - nextToken: The token to retrieve the next page of results.
     ///   - logger: Logger use during operation
@@ -19301,7 +20984,7 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    principal - The ARN of the principal.    principal-type - The principal type (All |
+    ///   - filters: The filters.    permission-type - The permission type (vpc-endpoint |
     ///   - maxResults: The maximum number of results to return for the request in a single page. The remaining results of the initial request can be seen by sending another request with the returned NextToken value. This value can be between 5 and 1,000; if MaxResults is given a value larger than 1,000, only 1,000 results are returned.
     ///   - nextToken: The token to retrieve the next page of results.
     ///   - serviceId: The ID of the service.
@@ -20929,6 +22612,41 @@ public struct EC2: AWSService {
         return try await self.disassociateIpamResourceDiscovery(input, logger: logger)
     }
 
+    /// Removes an associated KMS key from an Amazon EBS snapshot. After you disassociate the key, it can no longer be used to access the snapshot's data. The snapshot's original encryption key is unaffected.
+    @Sendable
+    @inlinable
+    public func disassociateKmsKeyId(_ input: DisassociateKmsKeyIdRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateKmsKeyIdResult {
+        try await self.client.execute(
+            operation: "DisassociateKmsKeyId", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes an associated KMS key from an Amazon EBS snapshot. After you disassociate the key, it can no longer be used to access the snapshot's data. The snapshot's original encryption key is unaffected.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - kmsKeyId: The ID, alias, or ARN of the associated KMS key to remove from the snapshot.
+    ///   - snapshotId: The ID of the Amazon EBS snapshot.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateKmsKeyId(
+        dryRun: Bool? = nil,
+        kmsKeyId: String? = nil,
+        snapshotId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateKmsKeyIdResult {
+        let input = DisassociateKmsKeyIdRequest(
+            dryRun: dryRun, 
+            kmsKeyId: kmsKeyId, 
+            snapshotId: snapshotId
+        )
+        return try await self.disassociateKmsKeyId(input, logger: logger)
+    }
+
     /// Disassociates secondary Elastic IP addresses (EIPs) from a public NAT gateway.  You cannot disassociate your primary EIP. For more information, see Edit secondary IP address associations in the Amazon VPC User Guide. While disassociating is in progress, you cannot associate/disassociate additional EIPs while the connections are being drained. You are, however, allowed to delete the NAT gateway. An EIP is released only at the end of MaxDrainDurationSeconds. It stays associated and supports the existing connections but does not support any new connections (new connections are distributed across the remaining associated EIPs). As the existing connections drain out, the EIPs (and the corresponding private IP addresses mapped to them)  are released.
     @Sendable
     @inlinable
@@ -20965,6 +22683,38 @@ public struct EC2: AWSService {
             natGatewayId: natGatewayId
         )
         return try await self.disassociateNatGatewayAddress(input, logger: logger)
+    }
+
+    /// Disassociates a flex cost allocation policy from one or more network resources.
+    @Sendable
+    @inlinable
+    public func disassociateNetworkingFlexCostAllocationPolicy(_ input: DisassociateNetworkingFlexCostAllocationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateNetworkingFlexCostAllocationPolicyResult {
+        try await self.client.execute(
+            operation: "DisassociateNetworkingFlexCostAllocationPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Disassociates a flex cost allocation policy from one or more network resources.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - fcaPolicyAssociationIds: The IDs of the policy associations to remove. You can specify up to 100 association IDs. This parameter is required.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateNetworkingFlexCostAllocationPolicy(
+        dryRun: Bool? = nil,
+        fcaPolicyAssociationIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateNetworkingFlexCostAllocationPolicyResult {
+        let input = DisassociateNetworkingFlexCostAllocationPolicyRequest(
+            dryRun: dryRun, 
+            fcaPolicyAssociationIds: fcaPolicyAssociationIds
+        )
+        return try await self.disassociateNetworkingFlexCostAllocationPolicy(input, logger: logger)
     }
 
     /// Disassociates a route server from a VPC. A route server association is the connection established between a route server and a VPC. For more information see Dynamic routing in your VPC with VPC Route Server in the Amazon VPC User Guide.
@@ -22359,6 +24109,47 @@ public struct EC2: AWSService {
         return try await self.exportVerifiedAccessInstanceClientConfiguration(input, logger: logger)
     }
 
+    /// Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or fails over all Multi-AZ volumes that are attached to an instance and have their active replica in the instance's Availability Zone. During a failover, EBS promotes the standby replica to the active replica. After the failover, the volume's active and standby Availability Zones are swapped. Specify either a VolumeId or an InstanceId:    VolumeId: Fails over the specified volume.    InstanceId: Fails over all Multi-AZ volumes that are attached to the instance and have their active replica in the instance's Availability Zone. The following attached volumes are not failed over:   Volumes that are not Multi-AZ volumes.   Multi-AZ volumes whose standby replica is in the instance's Availability Zone.   When you specify InstanceId, all of the volumes fail over together, and the failover is crash-consistent across all of the volumes. The failover is atomic: either all of the volumes fail over, or none of them do.
+    @Sendable
+    @inlinable
+    public func failoverVolumes(_ input: FailoverVolumesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> FailoverVolumesResult {
+        try await self.client.execute(
+            operation: "FailoverVolumes", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or fails over all Multi-AZ volumes that are attached to an instance and have their active replica in the instance's Availability Zone. During a failover, EBS promotes the standby replica to the active replica. After the failover, the volume's active and standby Availability Zones are swapped. Specify either a VolumeId or an InstanceId:    VolumeId: Fails over the specified volume.    InstanceId: Fails over all Multi-AZ volumes that are attached to the instance and have their active replica in the instance's Availability Zone. The following attached volumes are not failed over:   Volumes that are not Multi-AZ volumes.   Multi-AZ volumes whose standby replica is in the instance's Availability Zone.   When you specify InstanceId, all of the volumes fail over together, and the failover is crash-consistent across all of the volumes. The failover is atomic: either all of the volumes fail over, or none of them do.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - instanceId: The ID of the instance. The instance must be in the Availability Zone specified by SourceActiveAvailabilityZone or SourceActiveAvailabilityZoneId. EBS fails over all Multi-AZ volumes that are attached to the instance and have their active replica in the specified Availability Zone. Either VolumeId or InstanceId must be specified, but not both.
+    ///   - sourceActiveAvailabilityZone: The name of the Availability Zone that the volume's active replica is in, or that the instance is in. For example, us-east-1a. Either SourceActiveAvailabilityZone or SourceActiveAvailabilityZoneId must be specified, but not both.
+    ///   - sourceActiveAvailabilityZoneId: The ID of the Availability Zone that the volume's active replica is in, or that the instance is in. For example, use1-az1. Either SourceActiveAvailabilityZone or SourceActiveAvailabilityZoneId must be specified, but not both.
+    ///   - volumeId: The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's active replica must be in the Availability Zone specified by SourceActiveAvailabilityZone or SourceActiveAvailabilityZoneId. Either VolumeId or InstanceId must be specified, but not both.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func failoverVolumes(
+        dryRun: Bool? = nil,
+        instanceId: String? = nil,
+        sourceActiveAvailabilityZone: String? = nil,
+        sourceActiveAvailabilityZoneId: String? = nil,
+        volumeId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> FailoverVolumesResult {
+        let input = FailoverVolumesRequest(
+            dryRun: dryRun, 
+            instanceId: instanceId, 
+            sourceActiveAvailabilityZone: sourceActiveAvailabilityZone, 
+            sourceActiveAvailabilityZoneId: sourceActiveAvailabilityZoneId, 
+            volumeId: volumeId
+        )
+        return try await self.failoverVolumes(input, logger: logger)
+    }
+
     /// Returns the currently negotiated security parameters for an active VPN tunnel, including IKE version, DH groups, encryption algorithms, and integrity algorithms.
     @Sendable
     @inlinable
@@ -22714,6 +24505,65 @@ public struct EC2: AWSService {
         return try await self.getCapacityManagerMonitoredTagKeys(input, logger: logger)
     }
 
+    /// Scores how well each instance type and Availability Zone combination can support a capacity request, based on current Amazon EC2 capacity.
+    /// The response includes a score for each combination and an aggregate score for all combinations in the request.
+    /// This action doesn't launch or reserve instances, and a score doesn't guarantee that a later launch will succeed.
+    ///
+    /// Call this action in the Region where you turned on Capacity Manager. A single request can include Availability Zones in any Region.
+    /// Real-time supportability checks are available only to Amazon Web Services Support customers on the Unified Operations plan.
+    ///  For more information, see Check supportability in the Amazon EC2 User Guide.
+    @Sendable
+    @inlinable
+    public func getCapacityManagerSupportabilityScores(_ input: GetCapacityManagerSupportabilityScoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCapacityManagerSupportabilityScoresResult {
+        try await self.client.execute(
+            operation: "GetCapacityManagerSupportabilityScores", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Scores how well each instance type and Availability Zone combination can support a capacity request, based on current Amazon EC2 capacity.
+    /// The response includes a score for each combination and an aggregate score for all combinations in the request.
+    /// This action doesn't launch or reserve instances, and a score doesn't guarantee that a later launch will succeed.
+    ///
+    /// Call this action in the Region where you turned on Capacity Manager. A single request can include Availability Zones in any Region.
+    /// Real-time supportability checks are available only to Amazon Web Services Support customers on the Unified Operations plan.
+    ///  For more information, see Check supportability in the Amazon EC2 User Guide.
+    ///
+    /// Parameters:
+    ///   - capacityAmount: The amount of capacity that you need, in the unit that you specify for CapacityUnit. Each score is relative to this amount.
+    ///   - capacityAvailabilityZoneIds: The IDs of the Availability Zones to score, such as use1-az1. You can specify Availability Zones in different Regions.
+    ///   - capacityUnit: The unit for CapacityAmount.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+    ///   - instanceRequirementsWithMetadata: The attributes that the instance types must have, such as vCPU and memory ranges. Capacity Manager resolves the attributes into matching instance types and scores each one.
+    ///   - instanceTypes: The instance types to score. You can specify up to 50 instance types.
+    ///   - marketType: The capacity market to score.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getCapacityManagerSupportabilityScores(
+        capacityAmount: Int? = nil,
+        capacityAvailabilityZoneIds: [String]? = nil,
+        capacityUnit: CapacityUnit? = nil,
+        dryRun: Bool? = nil,
+        instanceRequirementsWithMetadata: InstanceRequirementsWithMetadataRequest? = nil,
+        instanceTypes: [String]? = nil,
+        marketType: SupportabilityMarketType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetCapacityManagerSupportabilityScoresResult {
+        let input = GetCapacityManagerSupportabilityScoresRequest(
+            capacityAmount: capacityAmount, 
+            capacityAvailabilityZoneIds: capacityAvailabilityZoneIds, 
+            capacityUnit: capacityUnit, 
+            dryRun: dryRun, 
+            instanceRequirementsWithMetadata: instanceRequirementsWithMetadata, 
+            instanceTypes: instanceTypes, 
+            marketType: marketType
+        )
+        return try await self.getCapacityManagerSupportabilityScores(input, logger: logger)
+    }
+
     /// Gets usage information about a Capacity Reservation. If the Capacity Reservation is
     /// 			shared, it shows usage information for the Capacity Reservation owner and each Amazon Web Services account that is currently using the shared capacity. If the Capacity
     /// 			Reservation is not shared, it shows only the Capacity Reservation owner's usage.
@@ -23050,7 +24900,7 @@ public struct EC2: AWSService {
         return try await self.getEnabledIpamPolicy(input, logger: logger)
     }
 
-    /// Generates a CloudFormation template that streamlines and automates the integration of VPC flow logs  with Amazon Athena. This make it easier for you to query and gain insights from VPC flow logs data.  Based on the information that you provide, we configure resources in the template to do the following:   Create a table in Athena that maps fields to a custom log format   Create a Lambda function that updates the table with new partitions on a daily, weekly, or monthly basis   Create a table partitioned between two timestamps in the past   Create a set of named queries in Athena that you can use to get started quickly     GetFlowLogsIntegrationTemplate does not support integration between Amazon Web Services Transit Gateway Flow Logs and Amazon Athena.
+    /// Generates a CloudFormation template that streamlines and automates the integration of VPC flow logs  with Amazon Athena. This make it easier for you to query and gain insights from VPC flow logs data.  Based on the information that you provide, we configure resources in the template to do the following:   Create a table in Athena that maps fields to a custom log format   Create a Lambda function that updates the table with new partitions on a daily, weekly, or monthly basis   Create a table partitioned between two timestamps in the past   Create a set of named queries in Athena that you can use to get started quickly     GetFlowLogsIntegrationTemplate does not support integration between Amazon Web Services Transit Gateway Flow Logs or Amazon Web Services Cloud WAN Flow Logs and Amazon Athena.
     @Sendable
     @inlinable
     public func getFlowLogsIntegrationTemplate(_ input: GetFlowLogsIntegrationTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetFlowLogsIntegrationTemplateResult {
@@ -23063,7 +24913,7 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Generates a CloudFormation template that streamlines and automates the integration of VPC flow logs  with Amazon Athena. This make it easier for you to query and gain insights from VPC flow logs data.  Based on the information that you provide, we configure resources in the template to do the following:   Create a table in Athena that maps fields to a custom log format   Create a Lambda function that updates the table with new partitions on a daily, weekly, or monthly basis   Create a table partitioned between two timestamps in the past   Create a set of named queries in Athena that you can use to get started quickly     GetFlowLogsIntegrationTemplate does not support integration between Amazon Web Services Transit Gateway Flow Logs and Amazon Athena.
+    /// Generates a CloudFormation template that streamlines and automates the integration of VPC flow logs  with Amazon Athena. This make it easier for you to query and gain insights from VPC flow logs data.  Based on the information that you provide, we configure resources in the template to do the following:   Create a table in Athena that maps fields to a custom log format   Create a Lambda function that updates the table with new partitions on a daily, weekly, or monthly basis   Create a table partitioned between two timestamps in the past   Create a set of named queries in Athena that you can use to get started quickly     GetFlowLogsIntegrationTemplate does not support integration between Amazon Web Services Transit Gateway Flow Logs or Amazon Web Services Cloud WAN Flow Logs and Amazon Athena.
     ///
     /// Parameters:
     ///   - configDeliveryS3DestinationArn: To store the CloudFormation template in Amazon S3, specify the location in Amazon S3.
@@ -23217,6 +25067,44 @@ public struct EC2: AWSService {
             dryRun: dryRun
         )
         return try await self.getImageBlockPublicAccessState(input, logger: logger)
+    }
+
+    /// Describes the Amazon Inspector vulnerability findings for the specified AMI. You can get findings for AMIs that you own, AMIs that are shared with you, and public AMIs. Amazon Inspector returns findings only for AMIs that it has scanned.
+    @Sendable
+    @inlinable
+    public func getImageFindings(_ input: GetImageFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetImageFindingsResult {
+        try await self.client.execute(
+            operation: "GetImageFindings", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the Amazon Inspector vulnerability findings for the specified AMI. You can get findings for AMIs that you own, AMIs that are shared with you, and public AMIs. Amazon Inspector returns findings only for AMIs that it has scanned.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,
+    ///   - imageId: The ID of the AMI.
+    ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.
+    ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getImageFindings(
+        dryRun: Bool? = nil,
+        imageId: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetImageFindingsResult {
+        let input = GetImageFindingsRequest(
+            dryRun: dryRun, 
+            imageId: imageId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.getImageFindings(input, logger: logger)
     }
 
     /// Gets the default instance metadata service (IMDS) settings that are set at the account level in the specified Amazon Web Services  Region. For more information, see Order of precedence for instance metadata options in the Amazon EC2 User Guide.
@@ -23695,7 +25583,7 @@ public struct EC2: AWSService {
     ///   - locale: The locale for which to get the allocation rules.
     ///   - maxResults: The maximum number of results to return in a single call.
     ///   - nextToken: The token for the next page of results.
-    ///   - resourceType: The resource type for which to get the allocation rules. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses
+    ///   - resourceType: The resource type for which to get the allocation rules. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses   Application Load Balancers   Amazon RDS   NAT gateways in regional availability mode   Lambda Network Connector   Automated Internet Firewall
     ///   - logger: Logger use during operation
     @inlinable
     public func getIpamPolicyAllocationRules(
@@ -24413,6 +26301,41 @@ public struct EC2: AWSService {
         return try await self.getNetworkInsightsAccessScopeContent(input, logger: logger)
     }
 
+    /// Retrieves the versions of a flex cost allocation policy.
+    @Sendable
+    @inlinable
+    public func getNetworkingFlexCostAllocationPolicyVersions(_ input: GetNetworkingFlexCostAllocationPolicyVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkingFlexCostAllocationPolicyVersionsResult {
+        try await self.client.execute(
+            operation: "GetNetworkingFlexCostAllocationPolicyVersions", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the versions of a flex cost allocation policy.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - fcaPolicyId: The ID of the flex cost allocation policy. This parameter is required.
+    ///   - versionsToInclude: The policy versions to include in the results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getNetworkingFlexCostAllocationPolicyVersions(
+        dryRun: Bool? = nil,
+        fcaPolicyId: String? = nil,
+        versionsToInclude: [Int]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetNetworkingFlexCostAllocationPolicyVersionsResult {
+        let input = GetNetworkingFlexCostAllocationPolicyVersionsRequest(
+            dryRun: dryRun, 
+            fcaPolicyId: fcaPolicyId, 
+            versionsToInclude: versionsToInclude
+        )
+        return try await self.getNetworkingFlexCostAllocationPolicyVersions(input, logger: logger)
+    }
+
     /// Retrieves the encrypted administrator password for a running Windows instance. The Windows password is generated at boot by the EC2Config service or EC2Launch scripts (Windows Server 2016 and later). This usually only happens the first time an instance is launched. For more information, see EC2Config and EC2Launch in the Amazon EC2 User Guide. For the EC2Config service, the password is not generated for rebundled AMIs unless Ec2SetPassword is enabled before bundling. The password is encrypted using the key pair that you specified when you launched the instance. You must provide the corresponding key pair file. When you launch an instance, password generation and encryption may take a few minutes. If you try to retrieve the password before it's available, the output returns an empty string. We recommend that you wait up to 15 minutes after launching an instance before trying to retrieve the generated password.
     @Sendable
     @inlinable
@@ -24792,6 +26715,38 @@ public struct EC2: AWSService {
             subnetId: subnetId
         )
         return try await self.getSubnetCidrReservations(input, logger: logger)
+    }
+
+    /// Describes the NAT configuration for the specified transit gateway attachment. Only the owner of the transit gateway can describe the NAT configuration.
+    @Sendable
+    @inlinable
+    public func getTransitGatewayAttachmentNatConfiguration(_ input: GetTransitGatewayAttachmentNatConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTransitGatewayAttachmentNatConfigurationResult {
+        try await self.client.execute(
+            operation: "GetTransitGatewayAttachmentNatConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the NAT configuration for the specified transit gateway attachment. Only the owner of the transit gateway can describe the NAT configuration.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - transitGatewayAttachmentId: The ID of the transit gateway attachment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getTransitGatewayAttachmentNatConfiguration(
+        dryRun: Bool? = nil,
+        transitGatewayAttachmentId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetTransitGatewayAttachmentNatConfigurationResult {
+        let input = GetTransitGatewayAttachmentNatConfigurationRequest(
+            dryRun: dryRun, 
+            transitGatewayAttachmentId: transitGatewayAttachmentId
+        )
+        return try await self.getTransitGatewayAttachmentNatConfiguration(input, logger: logger)
     }
 
     /// Lists the route tables to which the specified resource attachment propagates routes.
@@ -25832,9 +27787,11 @@ public struct EC2: AWSService {
     /// Modifies the account-level VPC Encryption Control configuration. This sets the encryption control mode and resource exclusions that apply to the VPCs in your account. VPC Encryption Control enables you to enforce encryption for all data in transit within and between VPCs to meet compliance requirements. For more information, see Enforce VPC encryption in transit in the Amazon VPC User Guide.
     ///
     /// Parameters:
+    ///   - apiGatewayV2: Specifies whether to exclude Amazon API Gateway V2 from account-level encryption enforcement.
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - egressOnlyInternetGateway: Specifies whether to exclude egress-only internet gateway resource from account-level encryption enforcement.
     ///   - elasticFileSystem: Specifies whether to exclude Elastic File System service from account-level encryption enforcement.
+    ///   - globalAccelerator: Specifies whether to exclude Amazon Web Services Global Accelerator from account-level encryption enforcement.
     ///   - internetGateway: Specifies whether to exclude internet gateway resource from account-level encryption enforcement.
     ///   - lambda: Specifies whether to exclude Lambda service from account-level encryption enforcement.
     ///   - mode: The encryption mode for the account encryption control configuration.
@@ -25845,9 +27802,11 @@ public struct EC2: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func modifyAccountVpcEncryptionControl(
+        apiGatewayV2: VpcEncryptionControlExclusionStateInput? = nil,
         dryRun: Bool? = nil,
         egressOnlyInternetGateway: VpcEncryptionControlExclusionStateInput? = nil,
         elasticFileSystem: VpcEncryptionControlExclusionStateInput? = nil,
+        globalAccelerator: VpcEncryptionControlExclusionStateInput? = nil,
         internetGateway: VpcEncryptionControlExclusionStateInput? = nil,
         lambda: VpcEncryptionControlExclusionStateInput? = nil,
         mode: AccountVpcEncryptionControlMode? = nil,
@@ -25858,9 +27817,11 @@ public struct EC2: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ModifyAccountVpcEncryptionControlResult {
         let input = ModifyAccountVpcEncryptionControlRequest(
+            apiGatewayV2: apiGatewayV2, 
             dryRun: dryRun, 
             egressOnlyInternetGateway: egressOnlyInternetGateway, 
             elasticFileSystem: elasticFileSystem, 
+            globalAccelerator: globalAccelerator, 
             internetGateway: internetGateway, 
             lambda: lambda, 
             mode: mode, 
@@ -26181,7 +28142,7 @@ public struct EC2: AWSService {
     ///   - clientVpnEndpointId: The ID of the Client VPN endpoint to modify.
     ///   - connectionLogOptions: Information about the client connection logging options. If you enable client connection logging, data about client connections is sent to a
     ///   - description: A brief description of the Client VPN endpoint.
-    ///   - devicePostureOptions: The device posture options for the Client VPN endpoint. Specifying this parameter replaces the entire device posture configuration for the endpoint. To remove all device trust providers, specify an empty list.
+    ///   - devicePostureOptions: The device posture options for the Client VPN endpoint. Specifying this parameter replaces the entire device posture configuration for the endpoint. To disable device posture and remove all device trust providers, specify false for Enabled.
     ///   - disconnectOnSessionTimeout: Indicates whether the client VPN session is disconnected after the maximum timeout specified in sessionTimeoutHours is reached. If true, users are prompted to reconnect client VPN. If false, client VPN attempts to reconnect automatically. The default value is true.
     ///   - dnsServers: Information about the DNS servers to be used by Client VPN connections. A Client VPN endpoint can have
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
@@ -27237,7 +29198,7 @@ public struct EC2: AWSService {
     ///   - dryRun: A check for whether you have the required permissions for the action without actually making the request  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - ipamPolicyId: The ID of the IPAM policy whose allocation rules you want to modify.
     ///   - locale: The locale for which to modify the allocation rules.
-    ///   - resourceType: The resource type for which to modify the allocation rules. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses
+    ///   - resourceType: The resource type for which to modify the allocation rules. The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:   Elastic IP addresses   Application Load Balancers   Amazon RDS   NAT gateways in regional availability mode   Lambda Network Connector   Automated Internet Firewall
     ///   - logger: Logger use during operation
     @inlinable
     public func modifyIpamPolicyAllocationRules(
@@ -27783,6 +29744,41 @@ public struct EC2: AWSService {
         return try await self.modifyManagedResourceVisibility(input, logger: logger)
     }
 
+    /// Modifies the metrics in the specified metric category. The metrics that you specify replace the existing metrics. Instances that are associated with the metric category are updated asynchronously. For more information, see Use metric categories for additional metrics in the Amazon EC2 User Guide.
+    @Sendable
+    @inlinable
+    public func modifyMetricCategory(_ input: ModifyMetricCategoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyMetricCategoryResult {
+        try await self.client.execute(
+            operation: "ModifyMetricCategory", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Modifies the metrics in the specified metric category. The metrics that you specify replace the existing metrics. Instances that are associated with the metric category are updated asynchronously. For more information, see Use metric categories for additional metrics in the Amazon EC2 User Guide.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - metricCategoryId: The ID of the metric category.
+    ///   - metrics: The names of the metrics for the metric category. These metrics replace the existing metrics, and must differ from the current set. Specify each metric by its Amazon CloudWatch metric name or its OpenTelemetry metric name. The two names for a measurement are separate entries, and you can include both. In Regions where Amazon CloudWatch OpenTelemetry metrics aren't available, you can't specify OpenTelemetry metric names.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func modifyMetricCategory(
+        dryRun: Bool? = nil,
+        metricCategoryId: String? = nil,
+        metrics: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ModifyMetricCategoryResult {
+        let input = ModifyMetricCategoryRequest(
+            dryRun: dryRun, 
+            metricCategoryId: metricCategoryId, 
+            metrics: metrics
+        )
+        return try await self.modifyMetricCategory(input, logger: logger)
+    }
+
     /// Modifies the specified network interface attribute. You can specify only one attribute at a time. You can use this action to attach and detach security groups from an existing EC2 instance.
     @Sendable
     @inlinable
@@ -27840,6 +29836,56 @@ public struct EC2: AWSService {
             sourceDestCheck: sourceDestCheck
         )
         return try await self.modifyNetworkInterfaceAttribute(input, logger: logger)
+    }
+
+    /// Modifies a flex cost allocation policy. Changing a policy document or ShowBackEnabled creates a new version of the policy. Changing only the description doesn't create a new version. A policy can have up to 100 versions. Versions are never removed, so after a policy reaches 100 versions, you can't change its policy document or ShowBackEnabled. Policies that are managed by a declarative policy aren't subject to this limit.
+    @Sendable
+    @inlinable
+    public func modifyNetworkingFlexCostAllocationPolicy(_ input: ModifyNetworkingFlexCostAllocationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyNetworkingFlexCostAllocationPolicyResult {
+        try await self.client.execute(
+            operation: "ModifyNetworkingFlexCostAllocationPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Modifies a flex cost allocation policy. Changing a policy document or ShowBackEnabled creates a new version of the policy. Changing only the description doesn't create a new version. A policy can have up to 100 versions. Versions are never removed, so after a policy reaches 100 versions, you can't change its policy document or ShowBackEnabled. Policies that are managed by a declarative policy aren't subject to this limit.
+    ///
+    /// Parameters:
+    ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see Ensuring idempotency.
+    ///   - description: A description for the policy. The description can be up to 1024 characters long.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - fcaPolicyId: The ID of the flex cost allocation policy to modify. This parameter is required.
+    ///   - instanceFcaPolicyDocument: The updated policy document that defines cost allocation for EC2 instances.
+    ///   - natFcaPolicyDocument: The updated policy document that defines cost allocation for NAT gateways.
+    ///   - pcxFcaPolicyDocument: The updated policy document that defines cost allocation for Amazon VPC peering connections.
+    ///   - showBackEnabled: Specifies whether showback reporting is enabled for the policy. If you omit this parameter, the current setting is unchanged.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func modifyNetworkingFlexCostAllocationPolicy(
+        clientToken: String? = ModifyNetworkingFlexCostAllocationPolicyRequest.idempotencyToken(),
+        description: String? = nil,
+        dryRun: Bool? = nil,
+        fcaPolicyId: String? = nil,
+        instanceFcaPolicyDocument: InstanceFlexCostAllocationPolicyDocument? = nil,
+        natFcaPolicyDocument: NatFlexCostAllocationPolicyDocument? = nil,
+        pcxFcaPolicyDocument: PcxFlexCostAllocationPolicyDocument? = nil,
+        showBackEnabled: Bool? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ModifyNetworkingFlexCostAllocationPolicyResult {
+        let input = ModifyNetworkingFlexCostAllocationPolicyRequest(
+            clientToken: clientToken, 
+            description: description, 
+            dryRun: dryRun, 
+            fcaPolicyId: fcaPolicyId, 
+            instanceFcaPolicyDocument: instanceFcaPolicyDocument, 
+            natFcaPolicyDocument: natFcaPolicyDocument, 
+            pcxFcaPolicyDocument: pcxFcaPolicyDocument, 
+            showBackEnabled: showBackEnabled
+        )
+        return try await self.modifyNetworkingFlexCostAllocationPolicy(input, logger: logger)
     }
 
     /// Modifies the options for instance hostnames for the specified instance.
@@ -28407,6 +30453,50 @@ public struct EC2: AWSService {
         return try await self.modifyTransitGateway(input, logger: logger)
     }
 
+    /// Modifies the NAT configuration for the specified transit gateway attachment. Use this operation to do the following:   Enable or disable NAT gateway support for the attachment.   Specify whether the transit gateway installs routes for the NAT CIDRs.   Replace the NAT gateway rules for the attachment.   Only the owner of the transit gateway can modify the NAT configuration. With NAT gateway support enabled, the transit gateway translates addresses in each rule's MatchSourceCidr range  to the corresponding addresses in its NatCidr range. The transit gateway applies changes asynchronously. To check the result, use GetTransitGatewayAttachmentNatConfiguration.
+    @Sendable
+    @inlinable
+    public func modifyTransitGatewayAttachmentNatConfiguration(_ input: ModifyTransitGatewayAttachmentNatConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyTransitGatewayAttachmentNatConfigurationResult {
+        try await self.client.execute(
+            operation: "ModifyTransitGatewayAttachmentNatConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Modifies the NAT configuration for the specified transit gateway attachment. Use this operation to do the following:   Enable or disable NAT gateway support for the attachment.   Specify whether the transit gateway installs routes for the NAT CIDRs.   Replace the NAT gateway rules for the attachment.   Only the owner of the transit gateway can modify the NAT configuration. With NAT gateway support enabled, the transit gateway translates addresses in each rule's MatchSourceCidr range  to the corresponding addresses in its NatCidr range. The transit gateway applies changes asynchronously. To check the result, use GetTransitGatewayAttachmentNatConfiguration.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - natGatewayRules: The NAT gateway rules for the attachment. The rules that you specify replace all existing NAT gateway rules for the attachment.  You can specify up to 50 rules for an attachment. If you omit this parameter, the existing rules don't change.  To remove all rules, use ResetNatGatewayRules.
+    ///   - natGatewaySupport: Specifies whether to enable or disable NAT gateway support for the attachment. To enable NAT gateway support, the attachment  must have at least one NAT gateway rule. You can't modify the NAT configuration while NAT gateway support is enabling  or disabling. If you omit this parameter, the current value doesn't change.
+    ///   - natSystemRouteSupport: Specifies whether the transit gateway installs routes for the NAT CIDRs in the route tables to which the attachment  propagates. For VPC attachments, the transit gateway always installs these routes. You can enable or disable this option only for  Amazon Web Services Direct Connect gateway attachments and Site-to-Site VPN attachments that use dynamic routing. For these  attachments, the default is enable. If you omit this parameter, the current value doesn't change.
+    ///   - resetNatGatewayRules: Specifies whether to remove all NAT gateway rules from the attachment. If you omit this parameter, the transit gateway doesn't  remove any rules. You can't specify this parameter together with NatGatewayRules. Because you can't enable  NAT gateway support without rules, also set NatGatewaySupport to disable in the same request  if NAT gateway support is currently enabled.
+    ///   - transitGatewayAttachmentId: The ID of the transit gateway attachment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func modifyTransitGatewayAttachmentNatConfiguration(
+        dryRun: Bool? = nil,
+        natGatewayRules: [TransitGatewayNatRuleRequest]? = nil,
+        natGatewaySupport: TransitGatewayAttachmentNatGatewaySupportValue? = nil,
+        natSystemRouteSupport: TransitGatewayAttachmentNatSystemRouteSupportValue? = nil,
+        resetNatGatewayRules: Bool? = nil,
+        transitGatewayAttachmentId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ModifyTransitGatewayAttachmentNatConfigurationResult {
+        let input = ModifyTransitGatewayAttachmentNatConfigurationRequest(
+            dryRun: dryRun, 
+            natGatewayRules: natGatewayRules, 
+            natGatewaySupport: natGatewaySupport, 
+            natSystemRouteSupport: natSystemRouteSupport, 
+            resetNatGatewayRules: resetNatGatewayRules, 
+            transitGatewayAttachmentId: transitGatewayAttachmentId
+        )
+        return try await self.modifyTransitGatewayAttachmentNatConfiguration(input, logger: logger)
+    }
+
     /// Modifies a transit gateway metering policy.
     @Sendable
     @inlinable
@@ -28443,6 +30533,85 @@ public struct EC2: AWSService {
             transitGatewayMeteringPolicyId: transitGatewayMeteringPolicyId
         )
         return try await self.modifyTransitGatewayMeteringPolicy(input, logger: logger)
+    }
+
+    /// Adds Availability Zones to or removes Availability Zones from the specified network function attachment. The attachment must be in the available state. You must specify at least one Availability Zone to add or remove, and the attachment must keep at least one Availability Zone. Adding an Availability Zone provisions a new Gateway Load Balancer endpoint in that Availability Zone. If the endpoint service doesn't automatically accept connection requests, the endpoint service owner must accept the endpoint connection for each Availability Zone that you add.
+    @Sendable
+    @inlinable
+    public func modifyTransitGatewayNetworkFunctionAttachment(_ input: ModifyTransitGatewayNetworkFunctionAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyTransitGatewayNetworkFunctionAttachmentResult {
+        try await self.client.execute(
+            operation: "ModifyTransitGatewayNetworkFunctionAttachment", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds Availability Zones to or removes Availability Zones from the specified network function attachment. The attachment must be in the available state. You must specify at least one Availability Zone to add or remove, and the attachment must keep at least one Availability Zone. Adding an Availability Zone provisions a new Gateway Load Balancer endpoint in that Availability Zone. If the endpoint service doesn't automatically accept connection requests, the endpoint service owner must accept the endpoint connection for each Availability Zone that you add.
+    ///
+    /// Parameters:
+    ///   - addAvailabilityZoneIds: The IDs of the Availability Zones to add to the attachment. You can't add and remove the same Availability Zone in a single request.
+    ///   - addAvailabilityZones: The names of the Availability Zones to add to the attachment. You can't add and remove the same Availability Zone in a single request.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - removeAvailabilityZoneIds: The IDs of the Availability Zones to remove from the attachment. Each Availability Zone must be currently in the attachment.
+    ///   - removeAvailabilityZones: The names of the Availability Zones to remove from the attachment. Each Availability Zone must be currently in the attachment.
+    ///   - transitGatewayAttachmentId: The ID of the network function attachment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func modifyTransitGatewayNetworkFunctionAttachment(
+        addAvailabilityZoneIds: [String]? = nil,
+        addAvailabilityZones: [String]? = nil,
+        dryRun: Bool? = nil,
+        removeAvailabilityZoneIds: [String]? = nil,
+        removeAvailabilityZones: [String]? = nil,
+        transitGatewayAttachmentId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ModifyTransitGatewayNetworkFunctionAttachmentResult {
+        let input = ModifyTransitGatewayNetworkFunctionAttachmentRequest(
+            addAvailabilityZoneIds: addAvailabilityZoneIds, 
+            addAvailabilityZones: addAvailabilityZones, 
+            dryRun: dryRun, 
+            removeAvailabilityZoneIds: removeAvailabilityZoneIds, 
+            removeAvailabilityZones: removeAvailabilityZones, 
+            transitGatewayAttachmentId: transitGatewayAttachmentId
+        )
+        return try await self.modifyTransitGatewayNetworkFunctionAttachment(input, logger: logger)
+    }
+
+    /// Modifies the options for a transit gateway peering attachment. The peering attachment must be in the available state. You can allow multipath resilience for your side of an inter-Region transit gateway peering attachment between supported Regions. Multipath resilience isn't supported for transit gateway peering attachments in the same Region. It takes effect only when both the requester and the accepter allow it. To modify the requester side, send the request in the Region of the requester transit gateway. To modify the accepter side, send the request in the Region of the accepter transit gateway. To check whether multipath resilience is in effect, use DescribeTransitGatewayPeeringAttachments and check multipathResilienceStatus.
+    @Sendable
+    @inlinable
+    public func modifyTransitGatewayPeeringAttachment(_ input: ModifyTransitGatewayPeeringAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyTransitGatewayPeeringAttachmentResult {
+        try await self.client.execute(
+            operation: "ModifyTransitGatewayPeeringAttachment", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Modifies the options for a transit gateway peering attachment. The peering attachment must be in the available state. You can allow multipath resilience for your side of an inter-Region transit gateway peering attachment between supported Regions. Multipath resilience isn't supported for transit gateway peering attachments in the same Region. It takes effect only when both the requester and the accepter allow it. To modify the requester side, send the request in the Region of the requester transit gateway. To modify the accepter side, send the request in the Region of the accepter transit gateway. To check whether multipath resilience is in effect, use DescribeTransitGatewayPeeringAttachments and check multipathResilienceStatus.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - options: The options to modify for the transit gateway peering attachment.
+    ///   - transitGatewayAttachmentId: The ID of the transit gateway peering attachment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func modifyTransitGatewayPeeringAttachment(
+        dryRun: Bool? = nil,
+        options: ModifyTransitGatewayPeeringAttachmentRequestOptions? = nil,
+        transitGatewayAttachmentId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ModifyTransitGatewayPeeringAttachmentResult {
+        let input = ModifyTransitGatewayPeeringAttachmentRequest(
+            dryRun: dryRun, 
+            options: options, 
+            transitGatewayAttachmentId: transitGatewayAttachmentId
+        )
+        return try await self.modifyTransitGatewayPeeringAttachment(input, logger: logger)
     }
 
     /// Modifies the specified transit gateway policy table entry.
@@ -28896,10 +31065,12 @@ public struct EC2: AWSService {
     ///
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - iops: The target IOPS rate of the volume. This parameter is valid only for gp3, io1, and io2 volumes. The following are the supported values for each volume type:    gp3: 3,000 - 80,000 IOPS    io1: 100 - 64,000 IOPS    io2: 100 - 256,000 IOPS
+    ///   - iops: The target IOPS rate of the volume. This parameter is valid only for gp3, gp3a, io1, io2, and io2a volumes. The following are the supported values for each volume type:    gp3: 3,000 - 80,000 IOPS    gp3a: 1,000 - 80,000 IOPS    io1: 100 - 64,000 IOPS    io2: 100 - 256,000 IOPS    io2a: 100 - 256,000 IOPS
     ///   - multiAttachEnabled: Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the
-    ///   - size: The target size of the volume, in GiB. The target volume size must be greater than or equal to the existing size of the volume. The following are the supported volumes sizes for each volume type:    gp2: 1 - 16,384 GiB    gp3: 1 - 65,536 GiB    io1: 4 - 16,384 GiB    io2: 4 - 65,536 GiB    st1 and sc1: 125 - 16,384 GiB    standard: 1 - 1024 GiB   Default: The existing size is retained.
-    ///   - throughput: The target throughput of the volume, in MiB/s. This parameter is valid only for gp3 volumes.  The maximum value is 2,000. Default: The existing value is retained if the source and target volume type is gp3. Otherwise, the default value is 125. Valid Range: Minimum value of 125. Maximum value of 2,000.
+    ///   - multiAvailabilityZoneConfiguration: The Multi-Availability Zone configuration for the volume. To move the standby replica to a different Availability Zone, specify the new standby Availability Zone in StandbyAvailabilityZones.
+    ///   - size: The target size of the volume, in GiB. The target volume size must be greater than or equal to the existing size of the volume. The following are the supported volumes sizes for each volume type:    gp2: 1 - 16,384 GiB    gp3: 1 - 65,536 GiB    gp3a: 1 - 65,536 GiB    io1: 4 - 16,384 GiB    io2: 4 - 65,536 GiB    io2a: 4 - 65,536 GiB    st1 and sc1: 125 - 16,384 GiB    standard: 1 - 1024 GiB   Default: The existing size is retained.
+    ///   - throughput: The target throughput of the volume, in MiB/s. This parameter is valid only for gp3 and gp3a volumes.  The maximum value is 2,000. Default: The existing value is retained if the source and target volume type is gp3 or gp3a. Otherwise, the default value is 125. Valid Range: Minimum value of 125. Maximum value of 2,000.
+    ///   - trimOnAttach: Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use TrimState in the attachments of the volume using DescribeVolumes. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see Amazon EBS TRIM in the Amazon EBS User Guide. If you use ModifyVolume to change this setting, you must detach and reattach the volume to the EC2 instance. Valid values:    enabled: The volume reports TRIM support to the operating system.    disabled: The volume does not report TRIM support to the operating system.
     ///   - volumeId: The ID of the volume.
     ///   - volumeType: The target EBS volume type of the volume. For more information, see Amazon EBS volume types in the Amazon EBS User Guide. Default: The existing type is retained.
     ///   - logger: Logger use during operation
@@ -28908,8 +31079,10 @@ public struct EC2: AWSService {
         dryRun: Bool? = nil,
         iops: Int? = nil,
         multiAttachEnabled: Bool? = nil,
+        multiAvailabilityZoneConfiguration: MultiAvailabilityZoneVolumeConfigurationModifyRequest? = nil,
         size: Int? = nil,
         throughput: Int? = nil,
+        trimOnAttach: TrimOnAttach? = nil,
         volumeId: String? = nil,
         volumeType: VolumeType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -28918,8 +31091,10 @@ public struct EC2: AWSService {
             dryRun: dryRun, 
             iops: iops, 
             multiAttachEnabled: multiAttachEnabled, 
+            multiAvailabilityZoneConfiguration: multiAvailabilityZoneConfiguration, 
             size: size, 
             throughput: throughput, 
+            trimOnAttach: trimOnAttach, 
             volumeId: volumeId, 
             volumeType: volumeType
         )
@@ -29082,9 +31257,11 @@ public struct EC2: AWSService {
     /// Modifies the encryption control configuration for a VPC. You can update the encryption mode and exclusion settings for various gateway types and peering connections. For more information, see Enforce VPC encryption in transit in the Amazon VPC User Guide.
     ///
     /// Parameters:
+    ///   - apiGatewayV2Exclusion: Specifies whether to exclude Amazon API Gateway V2 traffic from encryption enforcement.
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - egressOnlyInternetGatewayExclusion: Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
     ///   - elasticFileSystemExclusion: Specifies whether to exclude Elastic File System traffic from encryption enforcement.
+    ///   - globalAcceleratorExclusion: Specifies whether to exclude Amazon Web Services Global Accelerator traffic from encryption enforcement.
     ///   - internetGatewayExclusion: Specifies whether to exclude internet gateway traffic from encryption enforcement.
     ///   - lambdaExclusion: Specifies whether to exclude Lambda function traffic from encryption enforcement.
     ///   - mode: The encryption mode for the VPC Encryption Control configuration.
@@ -29096,9 +31273,11 @@ public struct EC2: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func modifyVpcEncryptionControl(
+        apiGatewayV2Exclusion: VpcEncryptionControlExclusionStateInput? = nil,
         dryRun: Bool? = nil,
         egressOnlyInternetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil,
         elasticFileSystemExclusion: VpcEncryptionControlExclusionStateInput? = nil,
+        globalAcceleratorExclusion: VpcEncryptionControlExclusionStateInput? = nil,
         internetGatewayExclusion: VpcEncryptionControlExclusionStateInput? = nil,
         lambdaExclusion: VpcEncryptionControlExclusionStateInput? = nil,
         mode: VpcEncryptionControlMode? = nil,
@@ -29110,9 +31289,11 @@ public struct EC2: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ModifyVpcEncryptionControlResult {
         let input = ModifyVpcEncryptionControlRequest(
+            apiGatewayV2Exclusion: apiGatewayV2Exclusion, 
             dryRun: dryRun, 
             egressOnlyInternetGatewayExclusion: egressOnlyInternetGatewayExclusion, 
             elasticFileSystemExclusion: elasticFileSystemExclusion, 
+            globalAcceleratorExclusion: globalAcceleratorExclusion, 
             internetGatewayExclusion: internetGatewayExclusion, 
             lambdaExclusion: lambdaExclusion, 
             mode: mode, 
@@ -29374,7 +31555,11 @@ public struct EC2: AWSService {
 
     /// Modifies the permissions for your VPC endpoint service. You can add or remove permissions for service consumers (Amazon Web Services accounts, users, and IAM roles) to connect to your endpoint service. Principal ARNs with path components aren't supported. If you grant permissions to all principals, the service is public. Any users who know the name of a
     /// 	        public service can send a request to attach an endpoint. If the service does not require manual approval,
-    /// 	        attachments are automatically approved.
+    /// 	        attachments are automatically approved. By default, principals that you grant permissions to can create VPC endpoints that connect to
+    /// 	        your endpoint service. For Gateway Load Balancer endpoint services, you can instead grant permissions so that
+    /// 	        principals can create transit gateway attachments that connect to your endpoint service. To do so,
+    /// 	        specify transit-gateway-attachment for PermissionType. The two permission
+    /// 	        types are independent. A principal can have either or both.
     @Sendable
     @inlinable
     public func modifyVpcEndpointServicePermissions(_ input: ModifyVpcEndpointServicePermissionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyVpcEndpointServicePermissionsResult {
@@ -29389,11 +31574,16 @@ public struct EC2: AWSService {
     }
     /// Modifies the permissions for your VPC endpoint service. You can add or remove permissions for service consumers (Amazon Web Services accounts, users, and IAM roles) to connect to your endpoint service. Principal ARNs with path components aren't supported. If you grant permissions to all principals, the service is public. Any users who know the name of a
     /// 	        public service can send a request to attach an endpoint. If the service does not require manual approval,
-    /// 	        attachments are automatically approved.
+    /// 	        attachments are automatically approved. By default, principals that you grant permissions to can create VPC endpoints that connect to
+    /// 	        your endpoint service. For Gateway Load Balancer endpoint services, you can instead grant permissions so that
+    /// 	        principals can create transit gateway attachments that connect to your endpoint service. To do so,
+    /// 	        specify transit-gateway-attachment for PermissionType. The two permission
+    /// 	        types are independent. A principal can have either or both.
     ///
     /// Parameters:
     ///   - addAllowedPrincipals: The Amazon Resource Names (ARN) of the principals.
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - permissionType: The type of permission to add or remove. The permission type applies to all principals
     ///   - removeAllowedPrincipals: The Amazon Resource Names (ARN) of the principals.
     ///   - serviceId: The ID of the service.
     ///   - logger: Logger use during operation
@@ -29401,6 +31591,7 @@ public struct EC2: AWSService {
     public func modifyVpcEndpointServicePermissions(
         addAllowedPrincipals: [String]? = nil,
         dryRun: Bool? = nil,
+        permissionType: PermissionType? = nil,
         removeAllowedPrincipals: [String]? = nil,
         serviceId: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -29408,13 +31599,14 @@ public struct EC2: AWSService {
         let input = ModifyVpcEndpointServicePermissionsRequest(
             addAllowedPrincipals: addAllowedPrincipals, 
             dryRun: dryRun, 
+            permissionType: permissionType, 
             removeAllowedPrincipals: removeAllowedPrincipals, 
             serviceId: serviceId
         )
         return try await self.modifyVpcEndpointServicePermissions(input, logger: logger)
     }
 
-    /// Modifies the VPC peering connection options on one side of a VPC peering connection. If the peered VPCs are in the same Amazon Web Services account, you can enable DNS resolution for queries from the local VPC. This ensures that queries from the local VPC resolve to private IP addresses in the peer VPC. This option is not available if the peered VPCs are in different Amazon Web Services accounts or different Regions. For peered VPCs in different Amazon Web Services accounts, each Amazon Web Services account owner must initiate a separate request to modify the peering connection options. For inter-region peering connections, you must use the Region for the requester VPC to modify the requester VPC peering options and the Region for the accepter VPC to modify the accepter VPC peering options. To verify which VPCs are the accepter and the requester for a VPC peering connection, use the DescribeVpcPeeringConnections command.
+    /// Modifies the VPC peering connection options on one side of a VPC peering connection. If the peered VPCs are in the same Amazon Web Services account, you can enable DNS resolution for queries from the local VPC. This ensures that queries from the local VPC resolve to private IP addresses in the peer VPC. This option is not available if the peered VPCs are in different Amazon Web Services accounts or different Regions. For peered VPCs in different Amazon Web Services accounts, each Amazon Web Services account owner must initiate a separate request to modify the peering connection options. For inter-region peering connections, you must use the Region for the requester VPC to modify the requester VPC peering options and the Region for the accepter VPC to modify the accepter VPC peering options. To verify which VPCs are the accepter and the requester for a VPC peering connection, use the DescribeVpcPeeringConnections command. Multipath resilience replicates the traffic of an inter-Region VPC peering connection across multiple network paths. You can allow multipath resilience for your side of the connection if both of its Regions are supported. It takes effect only when both the requester and the accepter allow it. Additional charges apply when multipath resilience is in effect. For more information, see Amazon VPC pricing. To check whether multipath resilience is in effect, use DescribeVpcPeeringConnections and check multipathResilienceStatus.
     @Sendable
     @inlinable
     public func modifyVpcPeeringConnectionOptions(_ input: ModifyVpcPeeringConnectionOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ModifyVpcPeeringConnectionOptionsResult {
@@ -29427,7 +31619,7 @@ public struct EC2: AWSService {
             logger: logger
         )
     }
-    /// Modifies the VPC peering connection options on one side of a VPC peering connection. If the peered VPCs are in the same Amazon Web Services account, you can enable DNS resolution for queries from the local VPC. This ensures that queries from the local VPC resolve to private IP addresses in the peer VPC. This option is not available if the peered VPCs are in different Amazon Web Services accounts or different Regions. For peered VPCs in different Amazon Web Services accounts, each Amazon Web Services account owner must initiate a separate request to modify the peering connection options. For inter-region peering connections, you must use the Region for the requester VPC to modify the requester VPC peering options and the Region for the accepter VPC to modify the accepter VPC peering options. To verify which VPCs are the accepter and the requester for a VPC peering connection, use the DescribeVpcPeeringConnections command.
+    /// Modifies the VPC peering connection options on one side of a VPC peering connection. If the peered VPCs are in the same Amazon Web Services account, you can enable DNS resolution for queries from the local VPC. This ensures that queries from the local VPC resolve to private IP addresses in the peer VPC. This option is not available if the peered VPCs are in different Amazon Web Services accounts or different Regions. For peered VPCs in different Amazon Web Services accounts, each Amazon Web Services account owner must initiate a separate request to modify the peering connection options. For inter-region peering connections, you must use the Region for the requester VPC to modify the requester VPC peering options and the Region for the accepter VPC to modify the accepter VPC peering options. To verify which VPCs are the accepter and the requester for a VPC peering connection, use the DescribeVpcPeeringConnections command. Multipath resilience replicates the traffic of an inter-Region VPC peering connection across multiple network paths. You can allow multipath resilience for your side of the connection if both of its Regions are supported. It takes effect only when both the requester and the accepter allow it. Additional charges apply when multipath resilience is in effect. For more information, see Amazon VPC pricing. To check whether multipath resilience is in effect, use DescribeVpcPeeringConnections and check multipathResilienceStatus.
     ///
     /// Parameters:
     ///   - accepterPeeringConnectionOptions: The VPC peering connection options for the accepter VPC.
@@ -29674,16 +31866,19 @@ public struct EC2: AWSService {
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the operation, without actually making the  request, and provides an error response. If you have the required permissions, the error response is  DryRunOperation. Otherwise, it is UnauthorizedOperation.
     ///   - instanceIds: The IDs of the instances.
+    ///   - metricCategoryIds: The IDs of the metric categories to associate with the instances. The specified metric categories are added to any metric categories that are already associated with the instances.
     ///   - logger: Logger use during operation
     @inlinable
     public func monitorInstances(
         dryRun: Bool? = nil,
         instanceIds: [String]? = nil,
+        metricCategoryIds: [String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> MonitorInstancesResult {
         let input = MonitorInstancesRequest(
             dryRun: dryRun, 
-            instanceIds: instanceIds
+            instanceIds: instanceIds, 
+            metricCategoryIds: metricCategoryIds
         )
         return try await self.monitorInstances(input, logger: logger)
     }
@@ -30541,6 +32736,38 @@ public struct EC2: AWSService {
         return try await self.rejectTransitGatewayPeeringAttachment(input, logger: logger)
     }
 
+    /// Rejects an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM). The attachment must be in the pendingAcceptance state. To accept the attachment, use AcceptTransitGatewaySseConnectAttachment.
+    @Sendable
+    @inlinable
+    public func rejectTransitGatewaySseConnectAttachment(_ input: RejectTransitGatewaySseConnectAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RejectTransitGatewaySseConnectAttachmentResult {
+        try await self.client.execute(
+            operation: "RejectTransitGatewaySseConnectAttachment", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Rejects an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM). The attachment must be in the pendingAcceptance state. To accept the attachment, use AcceptTransitGatewaySseConnectAttachment.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - transitGatewayAttachmentId: The ID of the SSE Connect attachment to reject.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func rejectTransitGatewaySseConnectAttachment(
+        dryRun: Bool? = nil,
+        transitGatewayAttachmentId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RejectTransitGatewaySseConnectAttachmentResult {
+        let input = RejectTransitGatewaySseConnectAttachmentRequest(
+            dryRun: dryRun, 
+            transitGatewayAttachmentId: transitGatewayAttachmentId
+        )
+        return try await self.rejectTransitGatewaySseConnectAttachment(input, logger: logger)
+    }
+
     /// Rejects a request to attach a VPC to a transit gateway. The VPC attachment must be in the pendingAcceptance state. Use DescribeTransitGatewayVpcAttachments to view your pending VPC attachment requests. Use AcceptTransitGatewayVpcAttachment to accept a VPC attachment request.
     @Sendable
     @inlinable
@@ -30591,18 +32818,21 @@ public struct EC2: AWSService {
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
     ///   - serviceId: The ID of the service.
-    ///   - vpcEndpointIds: The IDs of the VPC endpoints.
+    ///   - transitGatewayAttachmentIds: The IDs of the transit gateway attachments to reject. This parameter is supported only for
+    ///   - vpcEndpointIds: The IDs of the VPC endpoints. You must specify either VpcEndpointIds or TransitGatewayAttachmentIds,
     ///   - logger: Logger use during operation
     @inlinable
     public func rejectVpcEndpointConnections(
         dryRun: Bool? = nil,
         serviceId: String? = nil,
+        transitGatewayAttachmentIds: [String]? = nil,
         vpcEndpointIds: [String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> RejectVpcEndpointConnectionsResult {
         let input = RejectVpcEndpointConnectionsRequest(
             dryRun: dryRun, 
             serviceId: serviceId, 
+            transitGatewayAttachmentIds: transitGatewayAttachmentIds, 
             vpcEndpointIds: vpcEndpointIds
         )
         return try await self.rejectVpcEndpointConnections(input, logger: logger)
@@ -32705,16 +34935,19 @@ public struct EC2: AWSService {
     /// Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the operation, without actually making the  request, and provides an error response. If you have the required permissions, the error response is  DryRunOperation. Otherwise, it is UnauthorizedOperation.
     ///   - instanceIds: The IDs of the instances.
+    ///   - metricCategoryIds: The IDs of the metric categories to remove from the instances. If you specify metric categories, only those metric categories are removed and detailed monitoring remains enabled. If you don't specify metric categories, detailed monitoring and all metric categories are turned off.
     ///   - logger: Logger use during operation
     @inlinable
     public func unmonitorInstances(
         dryRun: Bool? = nil,
         instanceIds: [String]? = nil,
+        metricCategoryIds: [String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UnmonitorInstancesResult {
         let input = UnmonitorInstancesRequest(
             dryRun: dryRun, 
-            instanceIds: instanceIds
+            instanceIds: instanceIds, 
+            metricCategoryIds: metricCategoryIds
         )
         return try await self.unmonitorInstances(input, logger: logger)
     }
@@ -32996,7 +35229,7 @@ public struct EC2: AWSService {
 extension EC2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: EC2, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -33279,6 +35512,7 @@ extension EC2 {
     ///   - endDateRange: The latest end date for the Capacity Block offering.
     ///   - instanceCount: The number of instances for which to reserve capacity. Each Capacity Block can have up
     ///   - instanceType: The type of instance for which the Capacity Block offering reserves capacity.
+    ///   - instanceTypePreferences: List of instance type preferences for the Capacity Block offering search. Accepts one
     ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,  see Pagination.
     ///   - startDateRange: The earliest start date for the Capacity Block offering.
     ///   - ultraserverCount: The number of EC2 UltraServers in the offerings.
@@ -33292,6 +35526,7 @@ extension EC2 {
         endDateRange: Date? = nil,
         instanceCount: Int? = nil,
         instanceType: String? = nil,
+        instanceTypePreferences: [CapacityBlockInstanceTypePreference]? = nil,
         maxResults: Int? = nil,
         startDateRange: Date? = nil,
         ultraserverCount: Int? = nil,
@@ -33305,6 +35540,7 @@ extension EC2 {
             endDateRange: endDateRange, 
             instanceCount: instanceCount, 
             instanceType: instanceType, 
+            instanceTypePreferences: instanceTypePreferences, 
             maxResults: maxResults, 
             startDateRange: startDateRange, 
             ultraserverCount: ultraserverCount, 
@@ -34542,7 +36778,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,
-    ///   - filters: The filters.    account-id - A 12-digit Amazon Web Services account ID.    creation-time - The time when the report was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2025-11-29T11:04:43.305Z. You can use a wildcard (*), for example, 2025-11-29T*, which matches an entire day.    resource-type - The resource type (ec2:Instance | ec2:LaunchTemplate).
+    ///   - filters: The filters.    account-id - A 12-digit Amazon Web Services account ID.    creation-time - The time when the report was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2025-11-29T11:04:43.305Z. You can use a wildcard (*), for example, 2025-11-29T*, which matches an entire day.    resource-type - The resource type (ec2:Instance | ec2:LaunchTemplate | imagebuilder:ImageRecipe | imagebuilder:ContainerRecipe).
     ///   - imageIds: The IDs of the images for filtering the report entries. If specified, only report entries containing these images are returned.
     ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.
     ///   - reportIds: The IDs of the usage reports.
@@ -34635,7 +36871,7 @@ extension EC2 {
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,
     ///   - executableUsers: Scopes the images by users with explicit launch permissions. Specify an Amazon Web Services account ID, self (the sender of the request), or all (public AMIs).   If you specify an Amazon Web Services account ID that is not your own, only AMIs shared with that specific Amazon Web Services account ID are returned. However, AMIs that are shared with the account’s organization or organizational unit (OU) are not returned.   If you specify self or your own Amazon Web Services account ID, AMIs shared with your account are returned. In addition, AMIs that are shared with the organization or OU of which you are member are also returned.    If you specify all, all public AMIs are returned.
-    ///   - filters: The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | gp2 | gp3 | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
+    ///   - filters: The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | io2a | gp2 | gp3 |  gp3a | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    scan-result.critical-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a critical severity finding on the AMI.    scan-result.finding-scan-date - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.    scan-result.high-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a high severity finding on the AMI.    scan-result.highest-finding-severity-label - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels:    informational - CVSS score of 0.    low - CVSS score of 0.1 to 3.9.    medium - CVSS score of 4.0 to 6.9.    high - CVSS score of 7.0 to 8.9.    critical - CVSS score of 9.0 to 10.0.      scan-result.informational-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an informational severity finding on the AMI.    scan-result.low-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a low severity finding on the AMI.    scan-result.medium-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a medium severity finding on the AMI.    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
     ///   - imageIds: The image IDs. Default: Describes all images available to you.
     ///   - includeDeprecated: Specifies whether to include deprecated AMIs. Default: No deprecated AMIs are included in the response.  If you are the AMI owner, all deprecated AMIs appear in the response regardless of what you specify for this parameter.
     ///   - includeDisabled: Specifies whether to include disabled AMIs. Default: No disabled AMIs are included in the response.
@@ -36082,6 +38318,49 @@ extension EC2 {
         return self.describeManagedPrefixListsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``describeMetricCategories(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeMetricCategoriesPaginator(
+        _ input: DescribeMetricCategoriesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeMetricCategoriesRequest, DescribeMetricCategoriesResult> {
+        return .init(
+            input: input,
+            command: self.describeMetricCategories,
+            inputKey: \DescribeMetricCategoriesRequest.nextToken,
+            outputKey: \DescribeMetricCategoriesResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeMetricCategories(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters.    metric-name - The name of a metric in the metric category.
+    ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see Pagination. Valid range: 5 - 100.
+    ///   - metricCategoryIds: The IDs of the metric categories. If you specify IDs, you can't specify MaxResults or NextToken.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeMetricCategoriesPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        metricCategoryIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeMetricCategoriesRequest, DescribeMetricCategoriesResult> {
+        let input = DescribeMetricCategoriesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            metricCategoryIds: metricCategoryIds
+        )
+        return self.describeMetricCategoriesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``describeMovingAddresses(_:logger:)``.
     ///
     /// - Parameters:
@@ -36485,6 +38764,92 @@ extension EC2 {
             networkInterfaceIds: networkInterfaceIds
         )
         return self.describeNetworkInterfacesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeNetworkingFlexCostAllocationPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeNetworkingFlexCostAllocationPoliciesPaginator(
+        _ input: DescribeNetworkingFlexCostAllocationPoliciesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeNetworkingFlexCostAllocationPoliciesRequest, DescribeNetworkingFlexCostAllocationPoliciesResult> {
+        return .init(
+            input: input,
+            command: self.describeNetworkingFlexCostAllocationPolicies,
+            inputKey: \DescribeNetworkingFlexCostAllocationPoliciesRequest.nextToken,
+            outputKey: \DescribeNetworkingFlexCostAllocationPoliciesResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeNetworkingFlexCostAllocationPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - fcaPolicyIds: The IDs of the flex cost allocation policies to describe.
+    ///   - filters: The filters.    fca-policy-id - The ID of the policy.    managed-by - The entity that manages the policy (account | declarative-policy).    network-resource-type - The type of network resource that the policy applies to (natgw | ec2 | pcx).    showback-enabled - Indicates whether showback reporting is enabled for the policy (true | false).
+    ///   - maxResults: The maximum number of results to return in a single call. The range is 5 to 1000. To retrieve the remaining results, make another call with the returned nextToken value. Default: 100
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeNetworkingFlexCostAllocationPoliciesPaginator(
+        dryRun: Bool? = nil,
+        fcaPolicyIds: [String]? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeNetworkingFlexCostAllocationPoliciesRequest, DescribeNetworkingFlexCostAllocationPoliciesResult> {
+        let input = DescribeNetworkingFlexCostAllocationPoliciesRequest(
+            dryRun: dryRun, 
+            fcaPolicyIds: fcaPolicyIds, 
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.describeNetworkingFlexCostAllocationPoliciesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeNetworkingFlexCostAllocationPolicyAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeNetworkingFlexCostAllocationPolicyAssociationsPaginator(
+        _ input: DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest, DescribeNetworkingFlexCostAllocationPolicyAssociationsResult> {
+        return .init(
+            input: input,
+            command: self.describeNetworkingFlexCostAllocationPolicyAssociations,
+            inputKey: \DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest.nextToken,
+            outputKey: \DescribeNetworkingFlexCostAllocationPolicyAssociationsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeNetworkingFlexCostAllocationPolicyAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
+    ///   - fcaPolicyAssociationIds: The IDs of the policy associations to describe.
+    ///   - filters: The filters.    fca-policy-id - The ID of the policy.    managed-by - The entity that manages the association (account | declarative-policy).    resource-id - The ID of the associated network resource.
+    ///   - maxResults: The maximum number of results to return in a single call. The range is 5 to 1000. To retrieve the remaining results, make another call with the returned nextToken value. Default: 100
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeNetworkingFlexCostAllocationPolicyAssociationsPaginator(
+        dryRun: Bool? = nil,
+        fcaPolicyAssociationIds: [String]? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest, DescribeNetworkingFlexCostAllocationPolicyAssociationsResult> {
+        let input = DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest(
+            dryRun: dryRun, 
+            fcaPolicyAssociationIds: fcaPolicyAssociationIds, 
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.describeNetworkingFlexCostAllocationPolicyAssociationsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``describePrefixLists(_:logger:)``.
@@ -37058,7 +39423,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    attachment.attachment-id - The ID of the secondary interface attachment.    attachment.instance-id - The ID of the instance to which the secondary interface is attached.    attachment.instance-owner-id - The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.    attachment.status - The attachment status (attaching | attached | detaching | detached).    private-ipv4-addresses.private-ip-address - The private IPv4 address associated with the secondary interface.    owner-id - The ID of the Amazon Web Services account that owns the secondary interface.    secondary-interface-arn - The ARN of the secondary interface.    secondary-interface-id - The ID of the secondary interface.    secondary-interface-type - The type of secondary interface (secondary).    secondary-network-id - The ID of the secondary network.    secondary-network-type - The type of the secondary network (rdma).    secondary-subnet-id - The ID of the secondary subnet.    status - The status of the secondary interface (available | in-use).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - filters: The filters. The following are the possible values:    attachment.attachment-id – The ID of the secondary interface attachment.    attachment.ena-queue-count – The number of ENA queues for the secondary interface.    attachment.instance-id – The ID of the instance to which the secondary interface is attached.    attachment.instance-owner-id – The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.    attachment.status – The attachment status (attaching | attached | detaching | detached).    ipv6-addresses.ipv6-address – An IPv6 address associated with the secondary interface.    private-ipv4-addresses.private-ip-address – The private IPv4 address associated with the secondary interface.    owner-id – The ID of the Amazon Web Services account that owns the secondary interface.    secondary-interface-arn – The ARN of the secondary interface.    secondary-interface-id – The ID of the secondary interface.    secondary-interface-type – The type of secondary interface (secondary).    secondary-network-id – The ID of the secondary network.    secondary-network-type – The type of the secondary network (rdma | virtual-edge).    secondary-subnet-id – The ID of the secondary subnet.    status – The status of the secondary interface (available | in-use).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    vlan-mode – The VLAN mode of the secondary interface (access).
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - secondaryInterfaceIds: The IDs of the secondary interfaces.
     ///   - logger: Logger used for logging
@@ -37077,6 +39442,132 @@ extension EC2 {
             secondaryInterfaceIds: secondaryInterfaceIds
         )
         return self.describeSecondaryInterfacesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeSecondaryNetworkAclAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSecondaryNetworkAclAssociationsPaginator(
+        _ input: DescribeSecondaryNetworkAclAssociationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeSecondaryNetworkAclAssociationsRequest, DescribeSecondaryNetworkAclAssociationsResult> {
+        return .init(
+            input: input,
+            command: self.describeSecondaryNetworkAclAssociations,
+            inputKey: \DescribeSecondaryNetworkAclAssociationsRequest.nextToken,
+            outputKey: \DescribeSecondaryNetworkAclAssociationsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeSecondaryNetworkAclAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-network-acl-association-arn – The ARN of the association.    secondary-network-acl-association-id – The ID of the association.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - secondaryNetworkAclAssociationIds: The IDs of the secondary network ACL associations.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSecondaryNetworkAclAssociationsPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        secondaryNetworkAclAssociationIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeSecondaryNetworkAclAssociationsRequest, DescribeSecondaryNetworkAclAssociationsResult> {
+        let input = DescribeSecondaryNetworkAclAssociationsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            secondaryNetworkAclAssociationIds: secondaryNetworkAclAssociationIds
+        )
+        return self.describeSecondaryNetworkAclAssociationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeSecondaryNetworkAclEntries(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSecondaryNetworkAclEntriesPaginator(
+        _ input: DescribeSecondaryNetworkAclEntriesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeSecondaryNetworkAclEntriesRequest, DescribeSecondaryNetworkAclEntriesResult> {
+        return .init(
+            input: input,
+            command: self.describeSecondaryNetworkAclEntries,
+            inputKey: \DescribeSecondaryNetworkAclEntriesRequest.nextToken,
+            outputKey: \DescribeSecondaryNetworkAclEntriesResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeSecondaryNetworkAclEntries(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    action – The action for the entry (allow | deny).    direction – The direction of traffic for the entry (ingress | egress).    ipv4-cidr-block – The IPv4 CIDR block of the entry.    ipv6-cidr-block – The IPv6 CIDR block of the entry.    owner-id – The ID of the Amazon Web Services account that owns the secondary network ACL.    port-range.from – The first port in the port range of the entry.    port-range.to – The last port in the port range of the entry.    protocol – The protocol number of the entry.    rule-number – The rule number of the entry.    secondary-network-acl-id – The ID of the secondary network ACL.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSecondaryNetworkAclEntriesPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeSecondaryNetworkAclEntriesRequest, DescribeSecondaryNetworkAclEntriesResult> {
+        let input = DescribeSecondaryNetworkAclEntriesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.describeSecondaryNetworkAclEntriesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeSecondaryNetworkAcls(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSecondaryNetworkAclsPaginator(
+        _ input: DescribeSecondaryNetworkAclsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeSecondaryNetworkAclsRequest, DescribeSecondaryNetworkAclsResult> {
+        return .init(
+            input: input,
+            command: self.describeSecondaryNetworkAcls,
+            inputKey: \DescribeSecondaryNetworkAclsRequest.nextToken,
+            outputKey: \DescribeSecondaryNetworkAclsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeSecondaryNetworkAcls(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    address-type – The address family of the secondary network ACL (ipv4 | ipv6).    owner-id – The ID of the Amazon Web Services account that owns the secondary network ACL.    secondary-network-acl-arn – The ARN of the secondary network ACL.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-network-id – The ID of the secondary network.    state – The state of the secondary network ACL (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - secondaryNetworkAclIds: The IDs of the secondary network ACLs.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSecondaryNetworkAclsPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        secondaryNetworkAclIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeSecondaryNetworkAclsRequest, DescribeSecondaryNetworkAclsResult> {
+        let input = DescribeSecondaryNetworkAclsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            secondaryNetworkAclIds: secondaryNetworkAclIds
+        )
+        return self.describeSecondaryNetworkAclsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``describeSecondaryNetworks(_:logger:)``.
@@ -37101,7 +39592,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters. The following are the possible values:    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary network.    owner-id - The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id - The ID of the secondary network.    secondary-network-arn - The ARN of the secondary network.    state - The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of the secondary network (rdma).
+    ///   - filters: The filters. The following are the possible values:    availability-zone – The Availability Zone of the secondary network.    availability-zone-id – The ID of the Availability Zone of the secondary network.    default-native-vlan – The default native VLAN ID of the secondary network.    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary network.    owner-id – The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id – The ID of the secondary network.    secondary-network-arn – The ARN of the secondary network.    state – The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type – The type of the secondary network (rdma | virtual-edge).    vlan-mode – The VLAN mode of the secondary network (access).
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - secondaryNetworkIds: The IDs of the secondary networks.
     ///   - logger: Logger used for logging
@@ -37144,7 +39635,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary subnet.    owner-id - The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id - The ID of the secondary network.    secondary-network-type - The type of the secondary network (rdma).    secondary-subnet-id - The ID of the secondary subnet.    secondary-subnet-arn - The ARN of the secondary subnet.    state - The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - filters: The filters. The following are the possible values:    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.association-id – The association ID for an IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.ipv6-cidr-block – An IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.state – The state of an IPv6 CIDR block associated with the secondary subnet.    owner-id – The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id – The ID of the secondary network.    secondary-network-type – The type of the secondary network (rdma | virtual-edge).    secondary-subnet-id – The ID of the secondary subnet.    secondary-subnet-arn – The ARN of the secondary subnet.    state – The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - secondarySubnetIds: The IDs of the secondary subnets.
     ///   - logger: Logger used for logging
@@ -37445,7 +39936,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    availability-zone-group - The Availability Zone group.    create-time - The time stamp when the Spot Instance request was created.    fault-code - The fault code related to the request.    fault-message - The fault message related to the request.    instance-id - The ID of the instance that fulfilled the request.    launch-group - The Spot Instance launch group.    launch.block-device-mapping.delete-on-termination - Indicates whether the EBS volume is deleted on instance termination.    launch.block-device-mapping.device-name - The device name for the volume in the block device mapping (for example, /dev/sdh or xvdh).    launch.block-device-mapping.snapshot-id - The ID of the snapshot for the EBS volume.    launch.block-device-mapping.volume-size - The size of the EBS volume, in GiB.    launch.block-device-mapping.volume-type - The type of EBS volume: gp2 or gp3 for General Purpose SSD, io1  or io2 for Provisioned IOPS SSD, st1 for Throughput Optimized HDD, sc1 for Cold HDD, or standard for Magnetic.    launch.group-id - The ID of the security group for the instance.    launch.group-name - The name of the security group for the instance.    launch.image-id - The ID of the AMI.    launch.instance-type - The type of instance (for example, m3.medium).    launch.kernel-id - The kernel ID.    launch.key-name - The name of the key pair the instance launched with.    launch.monitoring-enabled - Whether detailed monitoring is enabled for the Spot Instance.    launch.ramdisk-id - The RAM disk ID.    launched-availability-zone - The Availability Zone in which the request is launched.    launched-availability-zone-id - The ID of the Availability Zone in which the request is launched.    network-interface.addresses.primary - Indicates whether the IP address is the primary private IP address.    network-interface.delete-on-termination - Indicates whether the network interface is deleted when the instance is terminated.    network-interface.description - A description of the network interface.    network-interface.device-index - The index of the device for the network interface attachment on the instance.    network-interface.group-id - The ID of the security group associated with the network interface.    network-interface.network-interface-id - The ID of the network interface.    network-interface.private-ip-address - The primary private IP address of the network interface.    network-interface.subnet-id - The ID of the subnet for the instance.    product-description - The product description associated with the instance (Linux/UNIX | Windows).    spot-instance-request-id - The Spot Instance request ID.    spot-price - The maximum hourly price for any Spot Instance launched to fulfill the request.    state - The state of the Spot Instance request (open | active | closed | cancelled | failed). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see Spot request status in the Amazon EC2 User Guide.    status-code - The short code describing the most recent evaluation of your Spot Instance request.    status-message - The message explaining the status of the Spot Instance request.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of Spot Instance request (one-time | persistent).    valid-from - The start date of the request.    valid-until - The end date of the request.
+    ///   - filters: The filters.    availability-zone-group - The Availability Zone group.    create-time - The time stamp when the Spot Instance request was created.    fault-code - The fault code related to the request.    fault-message - The fault message related to the request.    instance-id - The ID of the instance that fulfilled the request.    launch-group - The Spot Instance launch group.    launch.block-device-mapping.delete-on-termination - Indicates whether the EBS volume is deleted on instance termination.    launch.block-device-mapping.device-name - The device name for the volume in the block device mapping (for example, /dev/sdh or xvdh).    launch.block-device-mapping.snapshot-id - The ID of the snapshot for the EBS volume.    launch.block-device-mapping.volume-size - The size of the EBS volume, in GiB.    launch.block-device-mapping.volume-type - The type of EBS volume: gp2 or gp3 for General Purpose SSD, gp3a  for General Purpose Adaptive SSD, io1 or io2 for  Provisioned IOPS SSD, io2a for Provisioned IOPS Adaptive SSD, st1 for Throughput Optimized HDD, sc1 for Cold HDD, or standard for Magnetic.    launch.group-id - The ID of the security group for the instance.    launch.group-name - The name of the security group for the instance.    launch.image-id - The ID of the AMI.    launch.instance-type - The type of instance (for example, m3.medium).    launch.kernel-id - The kernel ID.    launch.key-name - The name of the key pair the instance launched with.    launch.monitoring-enabled - Whether detailed monitoring is enabled for the Spot Instance.    launch.ramdisk-id - The RAM disk ID.    launched-availability-zone - The Availability Zone in which the request is launched.    launched-availability-zone-id - The ID of the Availability Zone in which the request is launched.    network-interface.addresses.primary - Indicates whether the IP address is the primary private IP address.    network-interface.delete-on-termination - Indicates whether the network interface is deleted when the instance is terminated.    network-interface.description - A description of the network interface.    network-interface.device-index - The index of the device for the network interface attachment on the instance.    network-interface.group-id - The ID of the security group associated with the network interface.    network-interface.network-interface-id - The ID of the network interface.    network-interface.private-ip-address - The primary private IP address of the network interface.    network-interface.subnet-id - The ID of the subnet for the instance.    product-description - The product description associated with the instance (Linux/UNIX | Windows).    spot-instance-request-id - The Spot Instance request ID.    spot-price - The maximum hourly price for any Spot Instance launched to fulfill the request.    state - The state of the Spot Instance request (open | active | closed | cancelled | failed). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see Spot request status in the Amazon EC2 User Guide.    status-code - The short code describing the most recent evaluation of your Spot Instance request.    status-message - The message explaining the status of the Spot Instance request.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of Spot Instance request (one-time | persistent).    valid-from - The start date of the request.    valid-until - The end date of the request.
     ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.
     ///   - spotInstanceRequestIds: The IDs of the Spot Instance requests.
     ///   - logger: Logger used for logging
@@ -38516,6 +41007,344 @@ extension EC2 {
         return self.describeVerifiedAccessTrustProvidersPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayAllowedAdvertisements(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginator(
+        _ input: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest, DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult> {
+        return .init(
+            input: input,
+            command: self.describeVirtualEdgeNetworkGatewayAllowedAdvertisements,
+            inputKey: \DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest.nextToken,
+            outputKey: \DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayAllowedAdvertisements(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    ipam-pool-id – The ID of the IPAM pool.    ipv4-cidr-block – The IPv4 CIDR block of the allowed advertisement.    ipv6-cidr-block – The IPv6 CIDR block of the allowed advertisement.    owner-id – The ID of the Amazon Web Services account that owns the allowed advertisement.    state – The state of the allowed advertisement (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    types – A location where the CIDR block can be advertised (internet | aws-global-network).    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest, DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult> {
+        let input = DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.describeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRouteTableAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginator(
+        _ input: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest, DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult> {
+        return .init(
+            input: input,
+            command: self.describeVirtualEdgeNetworkGatewayRouteTableAssociations,
+            inputKey: \DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest.nextToken,
+            outputKey: \DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRouteTableAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    bgp-options.route-filter.max-prefix-length – The maximum prefix length in the route filter of the association.    bgp-options.route-propagation-enabled – Indicates whether route propagation is enabled for the association (true | false).    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-route-table-association-arn – The ARN of the association.    virtual-edge-network-gateway-route-table-association-id – The ID of the association.    virtual-edge-network-gateway-route-table-id – The ID of the virtual edge network gateway route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - virtualEdgeNetworkGatewayRouteTableAssociationIds: The IDs of the virtual edge network gateway route table associations.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        virtualEdgeNetworkGatewayRouteTableAssociationIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest, DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult> {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            virtualEdgeNetworkGatewayRouteTableAssociationIds: virtualEdgeNetworkGatewayRouteTableAssociationIds
+        )
+        return self.describeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRouteTableFib(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableFibPaginator(
+        _ input: DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest, DescribeVirtualEdgeNetworkGatewayRouteTableFibResult> {
+        return .init(
+            input: input,
+            command: self.describeVirtualEdgeNetworkGatewayRouteTableFib,
+            inputKey: \DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest.nextToken,
+            outputKey: \DescribeVirtualEdgeNetworkGatewayRouteTableFibResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRouteTableFib(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    ipv4-destination-cidr-block – The IPv4 destination CIDR block of the route.    ipv6-destination-cidr-block – The IPv6 destination CIDR block of the route.    mtu – The maximum transmission unit (MTU) of the route.    target-type – The target type of the route (blackhole | internet | subnet).    target.ipv4-address – The IPv4 address of a route target.    target.ipv6-address – The IPv6 address of a route target.    target.secondary-interface-id – The ID of the secondary interface of a route target.    target.secondary-subnet-id – The ID of the secondary subnet of a route target.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - virtualEdgeNetworkGatewayRouteTableId: The ID of the virtual edge network gateway route table.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableFibPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        virtualEdgeNetworkGatewayRouteTableId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest, DescribeVirtualEdgeNetworkGatewayRouteTableFibResult> {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            virtualEdgeNetworkGatewayRouteTableId: virtualEdgeNetworkGatewayRouteTableId
+        )
+        return self.describeVirtualEdgeNetworkGatewayRouteTableFibPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRouteTableRib(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableRibPaginator(
+        _ input: DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest, DescribeVirtualEdgeNetworkGatewayRouteTableRibResult> {
+        return .init(
+            input: input,
+            command: self.describeVirtualEdgeNetworkGatewayRouteTableRib,
+            inputKey: \DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest.nextToken,
+            outputKey: \DescribeVirtualEdgeNetworkGatewayRouteTableRibResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRouteTableRib(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    announcement-target – The highest target to which the route is announced (local | aws-global-network | internet).    border-scope – The border scope of the route (region | continental | global).    filtered – Indicates whether the route is filtered out of the FIB (true | false).    filtered-reason – The reason that the route is filtered out of the FIB (another-route-preferred | bogon-or-martian | dampened | internal-error | invalid-prepend-value | invalid-scope-community-value | prefix-length-exceeded | prefix-limit-exceeded | prefix-not-allowed | private-prefix-requires-community | route-propagation-disabled | transit-violation).    internet-scope – The internet scope of the route (city).    ipv4-destination-cidr-block – The IPv4 destination CIDR block of the route.    ipv6-destination-cidr-block – The IPv6 destination CIDR block of the route.    mtu – The maximum transmission unit (MTU) of the route.    origin – The origin of the route (create-virtual-edge-network-gateway-route | route-server-peer-endpoint-1 | route-server-peer-endpoint-2).    prepend-count – The number of AS path prepends for the route.    route-preference – The preference used to choose between routes to the same destination, where a lower value wins.    status – The status of the route (active | mismatch).    target-type – The target type of the route (blackhole | internet | subnet).    target.ipv4-address – The IPv4 address of a route target.    target.ipv6-address – The IPv6 address of a route target.    target.secondary-interface-id – The ID of the secondary interface of a route target.    target.secondary-subnet-id – The ID of the secondary subnet of a route target.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - virtualEdgeNetworkGatewayRouteTableId: The ID of the virtual edge network gateway route table.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTableRibPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        virtualEdgeNetworkGatewayRouteTableId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest, DescribeVirtualEdgeNetworkGatewayRouteTableRibResult> {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            virtualEdgeNetworkGatewayRouteTableId: virtualEdgeNetworkGatewayRouteTableId
+        )
+        return self.describeVirtualEdgeNetworkGatewayRouteTableRibPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRouteTables(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTablesPaginator(
+        _ input: DescribeVirtualEdgeNetworkGatewayRouteTablesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRouteTablesRequest, DescribeVirtualEdgeNetworkGatewayRouteTablesResult> {
+        return .init(
+            input: input,
+            command: self.describeVirtualEdgeNetworkGatewayRouteTables,
+            inputKey: \DescribeVirtualEdgeNetworkGatewayRouteTablesRequest.nextToken,
+            outputKey: \DescribeVirtualEdgeNetworkGatewayRouteTablesResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRouteTables(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the route table.    state – The state of the route table (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.    virtual-edge-network-gateway-route-table-arn – The ARN of the route table.    virtual-edge-network-gateway-route-table-id – The ID of the route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - virtualEdgeNetworkGatewayRouteTableIds: The IDs of the virtual edge network gateway route tables.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRouteTablesPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        virtualEdgeNetworkGatewayRouteTableIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRouteTablesRequest, DescribeVirtualEdgeNetworkGatewayRouteTablesResult> {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTablesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            virtualEdgeNetworkGatewayRouteTableIds: virtualEdgeNetworkGatewayRouteTableIds
+        )
+        return self.describeVirtualEdgeNetworkGatewayRouteTablesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRoutes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRoutesPaginator(
+        _ input: DescribeVirtualEdgeNetworkGatewayRoutesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRoutesRequest, DescribeVirtualEdgeNetworkGatewayRoutesResult> {
+        return .init(
+            input: input,
+            command: self.describeVirtualEdgeNetworkGatewayRoutes,
+            inputKey: \DescribeVirtualEdgeNetworkGatewayRoutesRequest.nextToken,
+            outputKey: \DescribeVirtualEdgeNetworkGatewayRoutesResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGatewayRoutes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    ipv4-destination-cidr-block – The IPv4 destination CIDR block of the route.    ipv6-destination-cidr-block – The IPv6 destination CIDR block of the route.    mtu – The maximum transmission unit (MTU) of the route (1500 | 8500).    owner-id – The ID of the Amazon Web Services account that owns the route.    reachability-scope – A reachability scope of the route (internet | aws-global-network).    route-preference – The preference used to choose between routes to the same destination, where a lower value wins.    target-type – The target type of the route (blackhole | internet | subnet).    target.ipv4-address – The IPv4 address of a route target.    target.ipv6-address – The IPv6 address of a route target.    target.secondary-interface-id – The ID of the secondary interface of a route target.    target.secondary-subnet-id – The ID of the secondary subnet of a route target.    target.weight – The weight of a route target.    virtual-edge-network-gateway-route-table-id – The ID of the virtual edge network gateway route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewayRoutesPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewayRoutesRequest, DescribeVirtualEdgeNetworkGatewayRoutesResult> {
+        let input = DescribeVirtualEdgeNetworkGatewayRoutesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.describeVirtualEdgeNetworkGatewayRoutesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewaysPaginator(
+        _ input: DescribeVirtualEdgeNetworkGatewaysRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewaysRequest, DescribeVirtualEdgeNetworkGatewaysResult> {
+        return .init(
+            input: input,
+            command: self.describeVirtualEdgeNetworkGateways,
+            inputKey: \DescribeVirtualEdgeNetworkGatewaysRequest.nextToken,
+            outputKey: \DescribeVirtualEdgeNetworkGatewaysResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the virtual edge network gateway.    secondary-network-id – The ID of the secondary network.    state – The state of the virtual edge network gateway (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-arn – The ARN of the virtual edge network gateway.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - virtualEdgeNetworkGatewayIds: The IDs of the virtual edge network gateways.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkGatewaysPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        virtualEdgeNetworkGatewayIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkGatewaysRequest, DescribeVirtualEdgeNetworkGatewaysResult> {
+        let input = DescribeVirtualEdgeNetworkGatewaysRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            virtualEdgeNetworkGatewayIds: virtualEdgeNetworkGatewayIds
+        )
+        return self.describeVirtualEdgeNetworkGatewaysPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkRouteServerPeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkRouteServerPeersPaginator(
+        _ input: DescribeVirtualEdgeNetworkRouteServerPeersRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkRouteServerPeersRequest, DescribeVirtualEdgeNetworkRouteServerPeersResult> {
+        return .init(
+            input: input,
+            command: self.describeVirtualEdgeNetworkRouteServerPeers,
+            inputKey: \DescribeVirtualEdgeNetworkRouteServerPeersRequest.nextToken,
+            outputKey: \DescribeVirtualEdgeNetworkRouteServerPeersResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeVirtualEdgeNetworkRouteServerPeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    amazon-side-asn – The ASN for the Amazon side of the BGP session.    bgp-options.bfd-configuration.duration – The BFD duration, in milliseconds.    bgp-options.bfd-configuration.multiplier – The BFD multiplier.    bgp-options.peer-asn – The ASN of the peer.    bgp-options.peer-liveness-detection – The liveness detection method for the peer (bgp-keepalive | bfd).    owner-id – The ID of the Amazon Web Services account that owns the route server peer.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the route server peer (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-route-server-peer-arn – The ARN of the route server peer.    virtual-edge-network-route-server-peer-id – The ID of the route server peer.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - virtualEdgeNetworkRouteServerPeerIds: The IDs of the route server peers.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeVirtualEdgeNetworkRouteServerPeersPaginator(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        virtualEdgeNetworkRouteServerPeerIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeVirtualEdgeNetworkRouteServerPeersRequest, DescribeVirtualEdgeNetworkRouteServerPeersResult> {
+        let input = DescribeVirtualEdgeNetworkRouteServerPeersRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            virtualEdgeNetworkRouteServerPeerIds: virtualEdgeNetworkRouteServerPeerIds
+        )
+        return self.describeVirtualEdgeNetworkRouteServerPeersPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``describeVolumeStatus(_:logger:)``.
     ///
     /// - Parameters:
@@ -38538,7 +41367,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    action.code - The action code for the event (for example, enable-volume-io).    action.description - A description of the action.    action.event-id - The event ID associated with the action.    availability-zone - The Availability Zone of the instance.    event.description - A description of the event.    event.event-id - The event ID.    event.event-type - The event type (for io-enabled: passed | failed; for io-performance: io-performance:degraded | io-performance:severely-degraded | io-performance:stalled).    event.not-after - The latest end time for the event.    event.not-before - The earliest start time for the event.    volume-status.details-name - The cause for volume-status.status (io-enabled | io-performance).    volume-status.details-status - The status of volume-status.details-name (for io-enabled: passed | failed; for io-performance: normal | degraded | severely-degraded | stalled).    volume-status.status - The status of the volume (ok | impaired | warning | insufficient-data).
+    ///   - filters: The filters.    action.code - The action code for the event (for example, enable-volume-io).    action.description - A description of the action.    action.event-id - The event ID associated with the action.    attachment-status.instance-id - The ID of the instance that the volume is attached to.    attachment-status.io-performance - The I/O performance status of the volume's attachment to the instance.    availability-zone - The Availability Zone of the instance.    event.description - A description of the event.    event.event-id - The event ID.    event.event-type - The event type (for io-enabled: passed | failed; for io-performance: io-performance:degraded | io-performance:severely-degraded | io-performance:stalled).    event.not-after - The latest end time for the event.    event.not-before - The earliest start time for the event.    volume-status.details-name - The cause for volume-status.status (io-enabled | io-performance).    volume-status.details-status - The status of volume-status.details-name (for io-enabled: passed | failed; for io-performance: normal | degraded | severely-degraded | stalled).    volume-status.status - The status of the volume (ok | impaired | warning | insufficient-data).
     ///   - includeManagedResources: Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
     ///   - maxResults: The maximum number of items to return for this request.
     ///   - volumeIds: The IDs of the volumes. Default: Describes all your volumes.
@@ -38584,7 +41413,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | io1 | io2 |  st1 | sc1| standard)
+    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | gp3a | io1 | io2 |  io2a | st1 | sc1| standard)
     ///   - includeManagedResources: Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
     ///   - maxResults: The maximum number of items to return for this request.
     ///   - volumeIds: The volume IDs. If not specified, then all volumes are included in the response.
@@ -38630,7 +41459,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    modification-state - The current modification state (modifying |  optimizing | completed | failed).    original-iops - The original IOPS rate of the volume.    original-size - The original size of the volume, in GiB.    original-volume-type - The original volume type of the volume (standard |  io1 | io2 | gp2 | sc1 | st1).    originalMultiAttachEnabled - Indicates whether Multi-Attach support was enabled (true | false).    start-time - The modification start time.    target-iops - The target IOPS rate of the volume.    target-size - The target size of the volume, in GiB.    target-volume-type - The target volume type of the volume (standard |  io1 | io2 | gp2 | sc1 | st1).    targetMultiAttachEnabled - Indicates whether Multi-Attach support is to be enabled (true | false).    volume-id - The ID of the volume.
+    ///   - filters: The filters.    modification-state - The current modification state (modifying |  optimizing | completed | failed).    original-iops - The original IOPS rate of the volume.    original-size - The original size of the volume, in GiB.    original-volume-type - The original volume type of the volume (standard |  io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).    originalMultiAttachEnabled - Indicates whether Multi-Attach support was enabled (true | false).    start-time - The modification start time.    target-iops - The target IOPS rate of the volume.    target-size - The target size of the volume, in GiB.    target-volume-type - The target volume type of the volume (standard |  io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).    targetMultiAttachEnabled - Indicates whether Multi-Attach support is to be enabled (true | false).    volume-id - The ID of the volume.
     ///   - includeManagedResources: Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
     ///   - maxResults: The maximum number of results (up to a limit of 500) to be returned in a paginated request. For more information, see Pagination.
     ///   - volumeIds: The IDs of the volumes.
@@ -38756,7 +41585,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    ip-address-type - The IP address type (ipv4 | ipv6).    service-id - The ID of the service.    vpc-endpoint-owner - The ID of the Amazon Web Services account ID
+    ///   - filters: The filters.    ip-address-type - The IP address type (ipv4 | ipv6).    service-id - The ID of the service.    transit-gateway-attachment-id - The ID of the transit gateway
     ///   - maxResults: The maximum number of results to return for the request in a single page. The remaining results of the initial request can be seen by sending another request with the returned NextToken value. This value can be between 5 and 1,000; if MaxResults is given a value larger than 1,000, only 1,000 results are returned.
     ///   - logger: Logger used for logging
     @inlinable
@@ -38839,7 +41668,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    principal - The ARN of the principal.    principal-type - The principal type (All |
+    ///   - filters: The filters.    permission-type - The permission type (vpc-endpoint |
     ///   - maxResults: The maximum number of results to return for the request in a single page. The remaining results of the initial request can be seen by sending another request with the returned NextToken value. This value can be between 5 and 1,000; if MaxResults is given a value larger than 1,000, only 1,000 results are returned.
     ///   - serviceId: The ID of the service.
     ///   - logger: Logger used for logging
@@ -39300,6 +42129,46 @@ extension EC2 {
             maxResults: maxResults
         )
         return self.getGroupsForCapacityReservationPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``getImageFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getImageFindingsPaginator(
+        _ input: GetImageFindingsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<GetImageFindingsRequest, GetImageFindingsResult> {
+        return .init(
+            input: input,
+            command: self.getImageFindings,
+            inputKey: \GetImageFindingsRequest.nextToken,
+            outputKey: \GetImageFindingsResult.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getImageFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,
+    ///   - imageId: The ID of the AMI.
+    ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getImageFindingsPaginator(
+        dryRun: Bool? = nil,
+        imageId: String? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<GetImageFindingsRequest, GetImageFindingsResult> {
+        let input = GetImageFindingsRequest(
+            dryRun: dryRun, 
+            imageId: imageId, 
+            maxResults: maxResults
+        )
+        return self.getImageFindingsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``getInstanceTypesFromInstanceRequirements(_:logger:)``.
@@ -40630,6 +43499,7 @@ extension EC2.DescribeCapacityBlockOfferingsRequest: AWSPaginateToken {
             endDateRange: self.endDateRange,
             instanceCount: self.instanceCount,
             instanceType: self.instanceType,
+            instanceTypePreferences: self.instanceTypePreferences,
             maxResults: self.maxResults,
             nextToken: token,
             startDateRange: self.startDateRange,
@@ -41478,6 +44348,19 @@ extension EC2.DescribeManagedPrefixListsRequest: AWSPaginateToken {
     }
 }
 
+extension EC2.DescribeMetricCategoriesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeMetricCategoriesRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            metricCategoryIds: self.metricCategoryIds,
+            nextToken: token
+        )
+    }
+}
+
 extension EC2.DescribeMovingAddressesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeMovingAddressesRequest {
@@ -41596,6 +44479,32 @@ extension EC2.DescribeNetworkInterfacesRequest: AWSPaginateToken {
             includeManagedResources: self.includeManagedResources,
             maxResults: self.maxResults,
             networkInterfaceIds: self.networkInterfaceIds,
+            nextToken: token
+        )
+    }
+}
+
+extension EC2.DescribeNetworkingFlexCostAllocationPoliciesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeNetworkingFlexCostAllocationPoliciesRequest {
+        return .init(
+            dryRun: self.dryRun,
+            fcaPolicyIds: self.fcaPolicyIds,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension EC2.DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest {
+        return .init(
+            dryRun: self.dryRun,
+            fcaPolicyAssociationIds: self.fcaPolicyAssociationIds,
+            filters: self.filters,
+            maxResults: self.maxResults,
             nextToken: token
         )
     }
@@ -41777,6 +44686,44 @@ extension EC2.DescribeSecondaryInterfacesRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             secondaryInterfaceIds: self.secondaryInterfaceIds
+        )
+    }
+}
+
+extension EC2.DescribeSecondaryNetworkAclAssociationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeSecondaryNetworkAclAssociationsRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            secondaryNetworkAclAssociationIds: self.secondaryNetworkAclAssociationIds
+        )
+    }
+}
+
+extension EC2.DescribeSecondaryNetworkAclEntriesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeSecondaryNetworkAclEntriesRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension EC2.DescribeSecondaryNetworkAclsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeSecondaryNetworkAclsRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            secondaryNetworkAclIds: self.secondaryNetworkAclIds
         )
     }
 }
@@ -42216,6 +45163,108 @@ extension EC2.DescribeVerifiedAccessTrustProvidersRequest: AWSPaginateToken {
     }
 }
 
+extension EC2.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension EC2.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            virtualEdgeNetworkGatewayRouteTableAssociationIds: self.virtualEdgeNetworkGatewayRouteTableAssociationIds
+        )
+    }
+}
+
+extension EC2.DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            virtualEdgeNetworkGatewayRouteTableId: self.virtualEdgeNetworkGatewayRouteTableId
+        )
+    }
+}
+
+extension EC2.DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            virtualEdgeNetworkGatewayRouteTableId: self.virtualEdgeNetworkGatewayRouteTableId
+        )
+    }
+}
+
+extension EC2.DescribeVirtualEdgeNetworkGatewayRouteTablesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeVirtualEdgeNetworkGatewayRouteTablesRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            virtualEdgeNetworkGatewayRouteTableIds: self.virtualEdgeNetworkGatewayRouteTableIds
+        )
+    }
+}
+
+extension EC2.DescribeVirtualEdgeNetworkGatewayRoutesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeVirtualEdgeNetworkGatewayRoutesRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension EC2.DescribeVirtualEdgeNetworkGatewaysRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeVirtualEdgeNetworkGatewaysRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            virtualEdgeNetworkGatewayIds: self.virtualEdgeNetworkGatewayIds
+        )
+    }
+}
+
+extension EC2.DescribeVirtualEdgeNetworkRouteServerPeersRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.DescribeVirtualEdgeNetworkRouteServerPeersRequest {
+        return .init(
+            dryRun: self.dryRun,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            virtualEdgeNetworkRouteServerPeerIds: self.virtualEdgeNetworkRouteServerPeerIds
+        )
+    }
+}
+
 extension EC2.DescribeVolumeStatusRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> EC2.DescribeVolumeStatusRequest {
@@ -42448,6 +45497,18 @@ extension EC2.GetGroupsForCapacityReservationRequest: AWSPaginateToken {
         return .init(
             capacityReservationId: self.capacityReservationId,
             dryRun: self.dryRun,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension EC2.GetImageFindingsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> EC2.GetImageFindingsRequest {
+        return .init(
+            dryRun: self.dryRun,
+            imageId: self.imageId,
             maxResults: self.maxResults,
             nextToken: token
         )
@@ -43145,7 +46206,7 @@ extension EC2 {
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,
     ///   - executableUsers: Scopes the images by users with explicit launch permissions. Specify an Amazon Web Services account ID, self (the sender of the request), or all (public AMIs).   If you specify an Amazon Web Services account ID that is not your own, only AMIs shared with that specific Amazon Web Services account ID are returned. However, AMIs that are shared with the account’s organization or organizational unit (OU) are not returned.   If you specify self or your own Amazon Web Services account ID, AMIs shared with your account are returned. In addition, AMIs that are shared with the organization or OU of which you are member are also returned.    If you specify all, all public AMIs are returned.
-    ///   - filters: The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | gp2 | gp3 | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
+    ///   - filters: The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | io2a | gp2 | gp3 |  gp3a | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    scan-result.critical-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a critical severity finding on the AMI.    scan-result.finding-scan-date - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.    scan-result.high-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a high severity finding on the AMI.    scan-result.highest-finding-severity-label - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels:    informational - CVSS score of 0.    low - CVSS score of 0.1 to 3.9.    medium - CVSS score of 4.0 to 6.9.    high - CVSS score of 7.0 to 8.9.    critical - CVSS score of 9.0 to 10.0.      scan-result.informational-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an informational severity finding on the AMI.    scan-result.low-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a low severity finding on the AMI.    scan-result.medium-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a medium severity finding on the AMI.    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
     ///   - imageIds: The image IDs. Default: Describes all images available to you.
     ///   - includeDeprecated: Specifies whether to include deprecated AMIs. Default: No deprecated AMIs are included in the response.  If you are the AMI owner, all deprecated AMIs appear in the response regardless of what you specify for this parameter.
     ///   - includeDisabled: Specifies whether to include disabled AMIs. Default: No disabled AMIs are included in the response.
@@ -43206,7 +46267,7 @@ extension EC2 {
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,
     ///   - executableUsers: Scopes the images by users with explicit launch permissions. Specify an Amazon Web Services account ID, self (the sender of the request), or all (public AMIs).   If you specify an Amazon Web Services account ID that is not your own, only AMIs shared with that specific Amazon Web Services account ID are returned. However, AMIs that are shared with the account’s organization or organizational unit (OU) are not returned.   If you specify self or your own Amazon Web Services account ID, AMIs shared with your account are returned. In addition, AMIs that are shared with the organization or OU of which you are member are also returned.    If you specify all, all public AMIs are returned.
-    ///   - filters: The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | gp2 | gp3 | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
+    ///   - filters: The filters.    architecture - The image architecture (i386 | x86_64 | arm64 | x86_64_mac | arm64_mac).    block-device-mapping.delete-on-termination - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.    block-device-mapping.device-name - The device name specified in the block device mapping (for example, /dev/sdh or xvdh).    block-device-mapping.snapshot-id - The ID of the snapshot used for the Amazon EBS volume.    block-device-mapping.volume-size - The volume size of the Amazon EBS volume, in GiB.    block-device-mapping.volume-type - The volume type of the Amazon EBS volume (io1 | io2 | io2a | gp2 | gp3 |  gp3a | sc1 | st1 | standard).    block-device-mapping.encrypted - A Boolean that indicates whether the Amazon EBS volume is encrypted.    boot-mode – The boot mode of the image (legacy-bios | uefi | uefi-preferred).    creation-date - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, 2021-09-29T11:04:43.305Z. You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    description - The description of the image (provided during image creation).    ena-support - A Boolean that indicates whether enhanced networking with ENA is enabled.    free-tier-eligible - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier  (true | false).    hypervisor - The hypervisor type (ovm | xen).    image-allowed - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.    image-id - The ID of the image.    image-watermark.source-image-creation-time - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.source-image-id - The ID of the AMI to which the watermark was originally attached.    image-watermark.source-image-region - The Region where the watermark was originally attached.    image-watermark.watermark-creation-time - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone ( YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM ). You can use a wildcard (*), for example, 2021-09-29T*, which matches an entire day.    image-watermark.watermark-key - The watermark identifier, in accountId:watermarkName format (for example, 123456789012:approvedAmi).    image-type - The image type (machine | kernel | ramdisk).    instance-type-specification.supported-instance-type – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    instance-type-specification.unsupported-instance-type – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, t3.micro) or wildcard patterns that match multiple instance types (for example, t3.*).    is-public - A Boolean that indicates whether the image is public.    kernel-id - The kernel ID.    manifest-location - The location of the image manifest.    name - The name of the AMI (provided during image creation).    owner-alias - The owner alias (amazon | aws-backup-vault | aws-marketplace). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the Owner request parameter instead of this filter.    owner-id - The Amazon Web Services account ID of the owner. We recommend that you use the Owner request parameter instead of this filter.    platform - The platform. The only supported value is windows.    product-code - The product code.    product-code.type - The type of the product code (marketplace).    public-ssm-parameter-name - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under aws/service/. Returns all AMIs that have ever been associated with the parameter, including previous versions.    ramdisk-id - The RAM disk ID.    root-device-name - The device name of the root device volume (for example, /dev/sda1).    root-device-type - The type of the root device volume (ebs | instance-store).    scan-result.critical-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a critical severity finding on the AMI.    scan-result.finding-scan-date - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.    scan-result.high-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a high severity finding on the AMI.    scan-result.highest-finding-severity-label - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels:    informational - CVSS score of 0.    low - CVSS score of 0.1 to 3.9.    medium - CVSS score of 4.0 to 6.9.    high - CVSS score of 7.0 to 8.9.    critical - CVSS score of 9.0 to 10.0.      scan-result.informational-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an informational severity finding on the AMI.    scan-result.low-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a low severity finding on the AMI.    scan-result.medium-fix-available-since - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a medium severity finding on the AMI.    source-image-id - The ID of the source AMI from which the AMI was created.    source-image-region - The Region of the source AMI.    source-instance-id - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using CreateImage.    state - The state of the image (available | pending | failed).    state-reason-code - The reason code for the state change.    state-reason-message - The message for the state change.    sriov-net-support - A value of simple indicates that enhanced networking with the Intel 82599 VF interface is enabled.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtualization-type - The virtualization type (paravirtual | hvm).
     ///   - imageIds: The image IDs. Default: Describes all images available to you.
     ///   - includeDeprecated: Specifies whether to include deprecated AMIs. Default: No deprecated AMIs are included in the response.  If you are the AMI owner, all deprecated AMIs appear in the response regardless of what you specify for this parameter.
     ///   - includeDisabled: Specifies whether to include disabled AMIs. Default: No disabled AMIs are included in the response.
@@ -43851,6 +46912,204 @@ extension EC2 {
         try await self.waitUntilPasswordDataAvailable(input, logger: logger)
     }
 
+    /// Waiter for operation ``describeSecondaryNetworkAclAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilSecondaryNetworkAclAssociationCreateComplete(
+        _ input: DescribeSecondaryNetworkAclAssociationsRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeSecondaryNetworkAclAssociationsRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("secondaryNetworkAclAssociations[].state", expected: "create-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("secondaryNetworkAclAssociations[].state", expected: "create-failed")),
+                .init(state: .retry, matcher: AWSErrorCodeMatcher("InvalidSecondaryNetworkAclAssociationId.NotFound")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeSecondaryNetworkAclAssociations
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeSecondaryNetworkAclAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-network-acl-association-arn – The ARN of the association.    secondary-network-acl-association-id – The ID of the association.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - secondaryNetworkAclAssociationIds: The IDs of the secondary network ACL associations.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilSecondaryNetworkAclAssociationCreateComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        secondaryNetworkAclAssociationIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeSecondaryNetworkAclAssociationsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            secondaryNetworkAclAssociationIds: secondaryNetworkAclAssociationIds
+        )
+        try await self.waitUntilSecondaryNetworkAclAssociationCreateComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeSecondaryNetworkAclAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilSecondaryNetworkAclAssociationDeleteComplete(
+        _ input: DescribeSecondaryNetworkAclAssociationsRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeSecondaryNetworkAclAssociationsRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("secondaryNetworkAclAssociations[].state", expected: "delete-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("secondaryNetworkAclAssociations[].state", expected: "delete-failed")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeSecondaryNetworkAclAssociations
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeSecondaryNetworkAclAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-network-acl-association-arn – The ARN of the association.    secondary-network-acl-association-id – The ID of the association.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - secondaryNetworkAclAssociationIds: The IDs of the secondary network ACL associations.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilSecondaryNetworkAclAssociationDeleteComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        secondaryNetworkAclAssociationIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeSecondaryNetworkAclAssociationsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            secondaryNetworkAclAssociationIds: secondaryNetworkAclAssociationIds
+        )
+        try await self.waitUntilSecondaryNetworkAclAssociationDeleteComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeSecondaryNetworkAcls(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilSecondaryNetworkAclCreateComplete(
+        _ input: DescribeSecondaryNetworkAclsRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeSecondaryNetworkAclsRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("secondaryNetworkAcls[].state", expected: "create-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("secondaryNetworkAcls[].state", expected: "create-failed")),
+                .init(state: .retry, matcher: AWSErrorCodeMatcher("InvalidSecondaryNetworkAclId.NotFound")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeSecondaryNetworkAcls
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeSecondaryNetworkAcls(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    address-type – The address family of the secondary network ACL (ipv4 | ipv6).    owner-id – The ID of the Amazon Web Services account that owns the secondary network ACL.    secondary-network-acl-arn – The ARN of the secondary network ACL.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-network-id – The ID of the secondary network.    state – The state of the secondary network ACL (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - secondaryNetworkAclIds: The IDs of the secondary network ACLs.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilSecondaryNetworkAclCreateComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        secondaryNetworkAclIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeSecondaryNetworkAclsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            secondaryNetworkAclIds: secondaryNetworkAclIds
+        )
+        try await self.waitUntilSecondaryNetworkAclCreateComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeSecondaryNetworkAcls(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilSecondaryNetworkAclDeleteComplete(
+        _ input: DescribeSecondaryNetworkAclsRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeSecondaryNetworkAclsRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("secondaryNetworkAcls[].state", expected: "delete-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("secondaryNetworkAcls[].state", expected: "delete-failed")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeSecondaryNetworkAcls
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeSecondaryNetworkAcls(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    address-type – The address family of the secondary network ACL (ipv4 | ipv6).    owner-id – The ID of the Amazon Web Services account that owns the secondary network ACL.    secondary-network-acl-arn – The ARN of the secondary network ACL.    secondary-network-acl-id – The ID of the secondary network ACL.    secondary-network-id – The ID of the secondary network.    state – The state of the secondary network ACL (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - secondaryNetworkAclIds: The IDs of the secondary network ACLs.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilSecondaryNetworkAclDeleteComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        secondaryNetworkAclIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeSecondaryNetworkAclsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            secondaryNetworkAclIds: secondaryNetworkAclIds
+        )
+        try await self.waitUntilSecondaryNetworkAclDeleteComplete(input, logger: logger)
+    }
+
     /// Waiter for operation ``describeSecondaryNetworks(_:logger:)``.
     ///
     /// - Parameters:
@@ -43877,7 +47136,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters. The following are the possible values:    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary network.    owner-id - The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id - The ID of the secondary network.    secondary-network-arn - The ARN of the secondary network.    state - The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of the secondary network (rdma).
+    ///   - filters: The filters. The following are the possible values:    availability-zone – The Availability Zone of the secondary network.    availability-zone-id – The ID of the Availability Zone of the secondary network.    default-native-vlan – The default native VLAN ID of the secondary network.    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary network.    owner-id – The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id – The ID of the secondary network.    secondary-network-arn – The ARN of the secondary network.    state – The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type – The type of the secondary network (rdma | virtual-edge).    vlan-mode – The VLAN mode of the secondary network (access).
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - nextToken: The token for the next page of results.
     ///   - secondaryNetworkIds: The IDs of the secondary networks.
@@ -43926,7 +47185,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters. The following are the possible values:    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary network.    owner-id - The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id - The ID of the secondary network.    secondary-network-arn - The ARN of the secondary network.    state - The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of the secondary network (rdma).
+    ///   - filters: The filters. The following are the possible values:    availability-zone – The Availability Zone of the secondary network.    availability-zone-id – The ID of the Availability Zone of the secondary network.    default-native-vlan – The default native VLAN ID of the secondary network.    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary network.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary network.    owner-id – The ID of the Amazon Web Services account that owns the secondary network.    secondary-network-id – The ID of the secondary network.    secondary-network-arn – The ARN of the secondary network.    state – The state of the secondary network (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type – The type of the secondary network (rdma | virtual-edge).    vlan-mode – The VLAN mode of the secondary network (access).
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - nextToken: The token for the next page of results.
     ///   - secondaryNetworkIds: The IDs of the secondary networks.
@@ -43964,6 +47223,7 @@ extension EC2 {
         let waiter = AWSClient.Waiter<DescribeSecondarySubnetsRequest, _>(
             acceptors: [
                 .init(state: .success, matcher: try! JMESAllPathMatcher("secondarySubnets[].state", expected: "create-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("secondarySubnets[].state", expected: "create-failed")),
                 .init(state: .failure, matcher: try! JMESAnyPathMatcher("secondarySubnets[].state", expected: "delete-failed")),
                 .init(state: .retry, matcher: AWSErrorCodeMatcher("InvalidSecondarySubnetId.NotFound")),
             ],
@@ -43976,7 +47236,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary subnet.    owner-id - The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id - The ID of the secondary network.    secondary-network-type - The type of the secondary network (rdma).    secondary-subnet-id - The ID of the secondary subnet.    secondary-subnet-arn - The ARN of the secondary subnet.    state - The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - filters: The filters. The following are the possible values:    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.association-id – The association ID for an IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.ipv6-cidr-block – An IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.state – The state of an IPv6 CIDR block associated with the secondary subnet.    owner-id – The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id – The ID of the secondary network.    secondary-network-type – The type of the secondary network (rdma | virtual-edge).    secondary-subnet-id – The ID of the secondary subnet.    secondary-subnet-arn – The ARN of the secondary subnet.    state – The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - nextToken: The token for the next page of results.
     ///   - secondarySubnetIds: The IDs of the secondary subnets.
@@ -44025,7 +47285,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    ipv4-cidr-block-association.association-id - The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state - The state of an IPv4 CIDR block associated with the secondary subnet.    owner-id - The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id - The ID of the secondary network.    secondary-network-type - The type of the secondary network (rdma).    secondary-subnet-id - The ID of the secondary subnet.    secondary-subnet-arn - The ARN of the secondary subnet.    state - The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
+    ///   - filters: The filters. The following are the possible values:    ipv4-cidr-block-association.association-id – The association ID for an IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with the secondary subnet.    ipv4-cidr-block-association.state – The state of an IPv4 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.association-id – The association ID for an IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.ipv6-cidr-block – An IPv6 CIDR block associated with the secondary subnet.    ipv6-cidr-block-association.state – The state of an IPv6 CIDR block associated with the secondary subnet.    owner-id – The ID of the Amazon Web Services account that owns the secondary subnet.    secondary-network-id – The ID of the secondary network.    secondary-network-type – The type of the secondary network (rdma | virtual-edge).    secondary-subnet-id – The ID of the secondary subnet.    secondary-subnet-arn – The ARN of the secondary subnet.    state – The state of the secondary subnet (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
     ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
     ///   - nextToken: The token for the next page of results.
     ///   - secondarySubnetIds: The IDs of the secondary subnets.
@@ -44330,7 +47590,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    availability-zone-group - The Availability Zone group.    create-time - The time stamp when the Spot Instance request was created.    fault-code - The fault code related to the request.    fault-message - The fault message related to the request.    instance-id - The ID of the instance that fulfilled the request.    launch-group - The Spot Instance launch group.    launch.block-device-mapping.delete-on-termination - Indicates whether the EBS volume is deleted on instance termination.    launch.block-device-mapping.device-name - The device name for the volume in the block device mapping (for example, /dev/sdh or xvdh).    launch.block-device-mapping.snapshot-id - The ID of the snapshot for the EBS volume.    launch.block-device-mapping.volume-size - The size of the EBS volume, in GiB.    launch.block-device-mapping.volume-type - The type of EBS volume: gp2 or gp3 for General Purpose SSD, io1  or io2 for Provisioned IOPS SSD, st1 for Throughput Optimized HDD, sc1 for Cold HDD, or standard for Magnetic.    launch.group-id - The ID of the security group for the instance.    launch.group-name - The name of the security group for the instance.    launch.image-id - The ID of the AMI.    launch.instance-type - The type of instance (for example, m3.medium).    launch.kernel-id - The kernel ID.    launch.key-name - The name of the key pair the instance launched with.    launch.monitoring-enabled - Whether detailed monitoring is enabled for the Spot Instance.    launch.ramdisk-id - The RAM disk ID.    launched-availability-zone - The Availability Zone in which the request is launched.    launched-availability-zone-id - The ID of the Availability Zone in which the request is launched.    network-interface.addresses.primary - Indicates whether the IP address is the primary private IP address.    network-interface.delete-on-termination - Indicates whether the network interface is deleted when the instance is terminated.    network-interface.description - A description of the network interface.    network-interface.device-index - The index of the device for the network interface attachment on the instance.    network-interface.group-id - The ID of the security group associated with the network interface.    network-interface.network-interface-id - The ID of the network interface.    network-interface.private-ip-address - The primary private IP address of the network interface.    network-interface.subnet-id - The ID of the subnet for the instance.    product-description - The product description associated with the instance (Linux/UNIX | Windows).    spot-instance-request-id - The Spot Instance request ID.    spot-price - The maximum hourly price for any Spot Instance launched to fulfill the request.    state - The state of the Spot Instance request (open | active | closed | cancelled | failed). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see Spot request status in the Amazon EC2 User Guide.    status-code - The short code describing the most recent evaluation of your Spot Instance request.    status-message - The message explaining the status of the Spot Instance request.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of Spot Instance request (one-time | persistent).    valid-from - The start date of the request.    valid-until - The end date of the request.
+    ///   - filters: The filters.    availability-zone-group - The Availability Zone group.    create-time - The time stamp when the Spot Instance request was created.    fault-code - The fault code related to the request.    fault-message - The fault message related to the request.    instance-id - The ID of the instance that fulfilled the request.    launch-group - The Spot Instance launch group.    launch.block-device-mapping.delete-on-termination - Indicates whether the EBS volume is deleted on instance termination.    launch.block-device-mapping.device-name - The device name for the volume in the block device mapping (for example, /dev/sdh or xvdh).    launch.block-device-mapping.snapshot-id - The ID of the snapshot for the EBS volume.    launch.block-device-mapping.volume-size - The size of the EBS volume, in GiB.    launch.block-device-mapping.volume-type - The type of EBS volume: gp2 or gp3 for General Purpose SSD, gp3a  for General Purpose Adaptive SSD, io1 or io2 for  Provisioned IOPS SSD, io2a for Provisioned IOPS Adaptive SSD, st1 for Throughput Optimized HDD, sc1 for Cold HDD, or standard for Magnetic.    launch.group-id - The ID of the security group for the instance.    launch.group-name - The name of the security group for the instance.    launch.image-id - The ID of the AMI.    launch.instance-type - The type of instance (for example, m3.medium).    launch.kernel-id - The kernel ID.    launch.key-name - The name of the key pair the instance launched with.    launch.monitoring-enabled - Whether detailed monitoring is enabled for the Spot Instance.    launch.ramdisk-id - The RAM disk ID.    launched-availability-zone - The Availability Zone in which the request is launched.    launched-availability-zone-id - The ID of the Availability Zone in which the request is launched.    network-interface.addresses.primary - Indicates whether the IP address is the primary private IP address.    network-interface.delete-on-termination - Indicates whether the network interface is deleted when the instance is terminated.    network-interface.description - A description of the network interface.    network-interface.device-index - The index of the device for the network interface attachment on the instance.    network-interface.group-id - The ID of the security group associated with the network interface.    network-interface.network-interface-id - The ID of the network interface.    network-interface.private-ip-address - The primary private IP address of the network interface.    network-interface.subnet-id - The ID of the subnet for the instance.    product-description - The product description associated with the instance (Linux/UNIX | Windows).    spot-instance-request-id - The Spot Instance request ID.    spot-price - The maximum hourly price for any Spot Instance launched to fulfill the request.    state - The state of the Spot Instance request (open | active | closed | cancelled | failed). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see Spot request status in the Amazon EC2 User Guide.    status-code - The short code describing the most recent evaluation of your Spot Instance request.    status-message - The message explaining the status of the Spot Instance request.    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    type - The type of Spot Instance request (one-time | persistent).    valid-from - The start date of the request.    valid-until - The end date of the request.
     ///   - maxResults: The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.
     ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
     ///   - spotInstanceRequestIds: The IDs of the Spot Instance requests.
@@ -44506,6 +47766,402 @@ extension EC2 {
         try await self.waitUntilSystemStatusOk(input, logger: logger)
     }
 
+    /// Waiter for operation ``describeVirtualEdgeNetworkGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayCreateComplete(
+        _ input: DescribeVirtualEdgeNetworkGatewaysRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeVirtualEdgeNetworkGatewaysRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("virtualEdgeNetworkGateways[].state", expected: "create-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("virtualEdgeNetworkGateways[].state", expected: "create-failed")),
+                .init(state: .retry, matcher: AWSErrorCodeMatcher("InvalidVirtualEdgeNetworkGatewayId.NotFound")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeVirtualEdgeNetworkGateways
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeVirtualEdgeNetworkGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the virtual edge network gateway.    secondary-network-id – The ID of the secondary network.    state – The state of the virtual edge network gateway (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-arn – The ARN of the virtual edge network gateway.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayIds: The IDs of the virtual edge network gateways.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayCreateComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeVirtualEdgeNetworkGatewaysRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayIds: virtualEdgeNetworkGatewayIds
+        )
+        try await self.waitUntilVirtualEdgeNetworkGatewayCreateComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeVirtualEdgeNetworkGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayDeleteComplete(
+        _ input: DescribeVirtualEdgeNetworkGatewaysRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeVirtualEdgeNetworkGatewaysRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("virtualEdgeNetworkGateways[].state", expected: "delete-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("virtualEdgeNetworkGateways[].state", expected: "delete-failed")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeVirtualEdgeNetworkGateways
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeVirtualEdgeNetworkGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the virtual edge network gateway.    secondary-network-id – The ID of the secondary network.    state – The state of the virtual edge network gateway (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-arn – The ARN of the virtual edge network gateway.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayIds: The IDs of the virtual edge network gateways.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayDeleteComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeVirtualEdgeNetworkGatewaysRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayIds: virtualEdgeNetworkGatewayIds
+        )
+        try await self.waitUntilVirtualEdgeNetworkGatewayDeleteComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeVirtualEdgeNetworkGatewayRouteTableAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete(
+        _ input: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("virtualEdgeNetworkGatewayRouteTableAssociations[].state", expected: "create-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("virtualEdgeNetworkGatewayRouteTableAssociations[].state", expected: "create-failed")),
+                .init(state: .retry, matcher: AWSErrorCodeMatcher("InvalidVirtualEdgeNetworkGatewayRouteTableAssociationId.NotFound")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeVirtualEdgeNetworkGatewayRouteTableAssociations
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeVirtualEdgeNetworkGatewayRouteTableAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    bgp-options.route-filter.max-prefix-length – The maximum prefix length in the route filter of the association.    bgp-options.route-propagation-enabled – Indicates whether route propagation is enabled for the association (true | false).    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-route-table-association-arn – The ARN of the association.    virtual-edge-network-gateway-route-table-association-id – The ID of the association.    virtual-edge-network-gateway-route-table-id – The ID of the virtual edge network gateway route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayRouteTableAssociationIds: The IDs of the virtual edge network gateway route table associations.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayRouteTableAssociationIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayRouteTableAssociationIds: virtualEdgeNetworkGatewayRouteTableAssociationIds
+        )
+        try await self.waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeVirtualEdgeNetworkGatewayRouteTableAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete(
+        _ input: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("virtualEdgeNetworkGatewayRouteTableAssociations[].state", expected: "delete-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("virtualEdgeNetworkGatewayRouteTableAssociations[].state", expected: "delete-failed")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeVirtualEdgeNetworkGatewayRouteTableAssociations
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeVirtualEdgeNetworkGatewayRouteTableAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    bgp-options.route-filter.max-prefix-length – The maximum prefix length in the route filter of the association.    bgp-options.route-propagation-enabled – Indicates whether route propagation is enabled for the association (true | false).    owner-id – The ID of the Amazon Web Services account that owns the association.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the association (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-route-table-association-arn – The ARN of the association.    virtual-edge-network-gateway-route-table-association-id – The ID of the association.    virtual-edge-network-gateway-route-table-id – The ID of the virtual edge network gateway route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayRouteTableAssociationIds: The IDs of the virtual edge network gateway route table associations.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayRouteTableAssociationIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayRouteTableAssociationIds: virtualEdgeNetworkGatewayRouteTableAssociationIds
+        )
+        try await self.waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeVirtualEdgeNetworkGatewayRouteTables(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete(
+        _ input: DescribeVirtualEdgeNetworkGatewayRouteTablesRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeVirtualEdgeNetworkGatewayRouteTablesRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("virtualEdgeNetworkGatewayRouteTables[].state", expected: "create-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("virtualEdgeNetworkGatewayRouteTables[].state", expected: "create-failed")),
+                .init(state: .retry, matcher: AWSErrorCodeMatcher("InvalidVirtualEdgeNetworkGatewayRouteTableId.NotFound")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeVirtualEdgeNetworkGatewayRouteTables
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeVirtualEdgeNetworkGatewayRouteTables(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the route table.    state – The state of the route table (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.    virtual-edge-network-gateway-route-table-arn – The ARN of the route table.    virtual-edge-network-gateway-route-table-id – The ID of the route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayRouteTableIds: The IDs of the virtual edge network gateway route tables.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayRouteTableIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTablesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayRouteTableIds: virtualEdgeNetworkGatewayRouteTableIds
+        )
+        try await self.waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeVirtualEdgeNetworkGatewayRouteTables(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete(
+        _ input: DescribeVirtualEdgeNetworkGatewayRouteTablesRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeVirtualEdgeNetworkGatewayRouteTablesRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("virtualEdgeNetworkGatewayRouteTables[].state", expected: "delete-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("virtualEdgeNetworkGatewayRouteTables[].state", expected: "delete-failed")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeVirtualEdgeNetworkGatewayRouteTables
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeVirtualEdgeNetworkGatewayRouteTables(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    owner-id – The ID of the Amazon Web Services account that owns the route table.    state – The state of the route table (create-in-progress | create-complete | create-failed | update-in-progress | update-complete | update-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-gateway-id – The ID of the virtual edge network gateway.    virtual-edge-network-gateway-route-table-arn – The ARN of the route table.    virtual-edge-network-gateway-route-table-id – The ID of the route table.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkGatewayRouteTableIds: The IDs of the virtual edge network gateway route tables.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkGatewayRouteTableIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeVirtualEdgeNetworkGatewayRouteTablesRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkGatewayRouteTableIds: virtualEdgeNetworkGatewayRouteTableIds
+        )
+        try await self.waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeVirtualEdgeNetworkRouteServerPeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete(
+        _ input: DescribeVirtualEdgeNetworkRouteServerPeersRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeVirtualEdgeNetworkRouteServerPeersRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("virtualEdgeNetworkRouteServerPeers[].state", expected: "create-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("virtualEdgeNetworkRouteServerPeers[].state", expected: "create-failed")),
+                .init(state: .retry, matcher: AWSErrorCodeMatcher("InvalidVirtualEdgeNetworkRouteServerPeerId.NotFound")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeVirtualEdgeNetworkRouteServerPeers
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeVirtualEdgeNetworkRouteServerPeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    amazon-side-asn – The ASN for the Amazon side of the BGP session.    bgp-options.bfd-configuration.duration – The BFD duration, in milliseconds.    bgp-options.bfd-configuration.multiplier – The BFD multiplier.    bgp-options.peer-asn – The ASN of the peer.    bgp-options.peer-liveness-detection – The liveness detection method for the peer (bgp-keepalive | bfd).    owner-id – The ID of the Amazon Web Services account that owns the route server peer.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the route server peer (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-route-server-peer-arn – The ARN of the route server peer.    virtual-edge-network-route-server-peer-id – The ID of the route server peer.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkRouteServerPeerIds: The IDs of the route server peers.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkRouteServerPeerIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeVirtualEdgeNetworkRouteServerPeersRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkRouteServerPeerIds: virtualEdgeNetworkRouteServerPeerIds
+        )
+        try await self.waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete(input, logger: logger)
+    }
+
+    /// Waiter for operation ``describeVirtualEdgeNetworkRouteServerPeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete(
+        _ input: DescribeVirtualEdgeNetworkRouteServerPeersRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeVirtualEdgeNetworkRouteServerPeersRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESAllPathMatcher("virtualEdgeNetworkRouteServerPeers[].state", expected: "delete-complete")),
+                .init(state: .failure, matcher: try! JMESAnyPathMatcher("virtualEdgeNetworkRouteServerPeers[].state", expected: "delete-failed")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeVirtualEdgeNetworkRouteServerPeers
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeVirtualEdgeNetworkRouteServerPeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+    ///   - filters: The filters. The following are the possible values:    amazon-side-asn – The ASN for the Amazon side of the BGP session.    bgp-options.bfd-configuration.duration – The BFD duration, in milliseconds.    bgp-options.bfd-configuration.multiplier – The BFD multiplier.    bgp-options.peer-asn – The ASN of the peer.    bgp-options.peer-liveness-detection – The liveness detection method for the peer (bgp-keepalive | bfd).    owner-id – The ID of the Amazon Web Services account that owns the route server peer.    secondary-subnet-id – The ID of the secondary subnet.    state – The state of the route server peer (create-in-progress | create-complete | create-failed | delete-in-progress | delete-complete | delete-failed).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    virtual-edge-network-route-server-peer-arn – The ARN of the route server peer.    virtual-edge-network-route-server-peer-id – The ID of the route server peer.
+    ///   - maxResults: The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned nextToken value.
+    ///   - nextToken: The token for the next page of results.
+    ///   - virtualEdgeNetworkRouteServerPeerIds: The IDs of the route server peers.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete(
+        dryRun: Bool? = nil,
+        filters: [Filter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        virtualEdgeNetworkRouteServerPeerIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeVirtualEdgeNetworkRouteServerPeersRequest(
+            dryRun: dryRun, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            virtualEdgeNetworkRouteServerPeerIds: virtualEdgeNetworkRouteServerPeerIds
+        )
+        try await self.waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete(input, logger: logger)
+    }
+
     /// Waiter for operation ``describeVolumes(_:logger:)``.
     ///
     /// - Parameters:
@@ -44531,7 +48187,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | io1 | io2 |  st1 | sc1| standard)
+    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | gp3a | io1 | io2 |  io2a | st1 | sc1| standard)
     ///   - includeManagedResources: Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
     ///   - maxResults: The maximum number of items to return for this request.
     ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
@@ -44583,7 +48239,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | io1 | io2 |  st1 | sc1| standard)
+    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | gp3a | io1 | io2 |  io2a | st1 | sc1| standard)
     ///   - includeManagedResources: Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
     ///   - maxResults: The maximum number of items to return for this request.
     ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
@@ -44635,7 +48291,7 @@ extension EC2 {
     ///
     /// - Parameters:
     ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request,  and provides an error response. If you have the required permissions, the error response is DryRunOperation.  Otherwise, it is UnauthorizedOperation.
-    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | io1 | io2 |  st1 | sc1| standard)
+    ///   - filters: The filters.    attachment.attach-time - The time stamp when the attachment initiated.    attachment.delete-on-termination - Whether the volume is deleted on instance termination.    attachment.device - The device name specified in the block device mapping (for example, /dev/sda1).    attachment.instance-id - The ID of the instance the volume is attached to.    attachment.status - The attachment state (attaching | attached | detaching).    availability-zone - The Availability Zone in which the volume was created.    availability-zone-id - The ID of the Availability Zone in which the volume was created.    create-time - The time stamp when the volume was created.    encrypted - Indicates whether the volume is encrypted (true | false)    fast-restored - Indicates whether the volume was created from a  snapshot that is enabled for fast snapshot restore (true |  false).    multi-attach-enabled - Indicates whether the volume is enabled for Multi-Attach (true 			| false)    operator.managed - A Boolean that indicates whether this is a managed volume.    operator.principal - The principal that manages the volume. Only valid for managed volumes, where managed is true.    size - The size of the volume, in GiB.    snapshot-id - The snapshot from which the volume was created.    status - The state of the volume (creating | available | in-use | deleting | deleted | error).    tag: - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key Owner and the value TeamA, specify tag:Owner for the filter name and TeamA for the filter value.    tag-key - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.    volume-id - The volume ID.    volume-type - The Amazon EBS volume type (gp2 | gp3 | gp3a | io1 | io2 |  io2a | st1 | sc1| standard)
     ///   - includeManagedResources: Indicates whether to include managed resources in the output. If this parameter is set to true, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
     ///   - maxResults: The maximum number of items to return for this request.
     ///   - nextToken: The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.

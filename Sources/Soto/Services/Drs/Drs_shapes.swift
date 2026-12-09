@@ -262,6 +262,11 @@ extension Drs {
         public var description: String { return self.rawValue }
     }
 
+    public enum MultiAzEnabledType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case multiAzEnabledVolume = "MULTI_AZ_ENABLED_VOLUME"
+        public var description: String { return self.rawValue }
+    }
+
     public enum OriginEnvironment: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case aws = "AWS"
         case onPremises = "ON_PREMISES"
@@ -416,6 +421,7 @@ extension Drs {
         case gp2 = "GP2"
         case gp3 = "GP3"
         case io1 = "IO1"
+        case io2 = "IO2"
         case sc1 = "SC1"
         case st1 = "ST1"
         case standard = "STANDARD"
@@ -4853,6 +4859,8 @@ extension Drs {
         public let lastLaunchResult: LastLaunchResult?
         /// The lifecycle information of this Source Server.
         public let lifeCycle: LifeCycle?
+        /// Specifies whether Multi-AZ is enabled for the source server.
+        public let multiAzEnabledType: MultiAzEnabledType?
         /// The ID of the Recovery Instance associated with this Source Server.
         public let recoveryInstanceId: String?
         /// Replication direction of the Source Server.
@@ -4873,12 +4881,13 @@ extension Drs {
         public let tags: [String: String]?
 
         @inlinable
-        public init(agentVersion: String? = nil, arn: String? = nil, dataReplicationInfo: DataReplicationInfo? = nil, lastLaunchResult: LastLaunchResult? = nil, lifeCycle: LifeCycle? = nil, recoveryInstanceId: String? = nil, replicationDirection: ReplicationDirection? = nil, reversedDirectionSourceServerArn: String? = nil, sourceCloudProperties: SourceCloudProperties? = nil, sourceNetworkID: String? = nil, sourceProperties: SourceProperties? = nil, sourceServerID: String? = nil, stagingArea: StagingArea? = nil, tags: [String: String]? = nil) {
+        public init(agentVersion: String? = nil, arn: String? = nil, dataReplicationInfo: DataReplicationInfo? = nil, lastLaunchResult: LastLaunchResult? = nil, lifeCycle: LifeCycle? = nil, multiAzEnabledType: MultiAzEnabledType? = nil, recoveryInstanceId: String? = nil, replicationDirection: ReplicationDirection? = nil, reversedDirectionSourceServerArn: String? = nil, sourceCloudProperties: SourceCloudProperties? = nil, sourceNetworkID: String? = nil, sourceProperties: SourceProperties? = nil, sourceServerID: String? = nil, stagingArea: StagingArea? = nil, tags: [String: String]? = nil) {
             self.agentVersion = agentVersion
             self.arn = arn
             self.dataReplicationInfo = dataReplicationInfo
             self.lastLaunchResult = lastLaunchResult
             self.lifeCycle = lifeCycle
+            self.multiAzEnabledType = multiAzEnabledType
             self.recoveryInstanceId = recoveryInstanceId
             self.replicationDirection = replicationDirection
             self.reversedDirectionSourceServerArn = reversedDirectionSourceServerArn
@@ -4896,6 +4905,7 @@ extension Drs {
             case dataReplicationInfo = "dataReplicationInfo"
             case lastLaunchResult = "lastLaunchResult"
             case lifeCycle = "lifeCycle"
+            case multiAzEnabledType = "multiAzEnabledType"
             case recoveryInstanceId = "recoveryInstanceId"
             case replicationDirection = "replicationDirection"
             case reversedDirectionSourceServerArn = "reversedDirectionSourceServerArn"

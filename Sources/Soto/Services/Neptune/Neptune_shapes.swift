@@ -1222,6 +1222,8 @@ extension Neptune {
         public var readReplicaIdentifiers: [String]?
         /// Not supported by Neptune.
         public let replicationSourceIdentifier: String?
+        /// The serverless platform version used by the Neptune Serverless DB cluster. For more information, see Using Amazon Neptune Serverless in the Amazon Neptune User Guide.
+        public let serverlessV2PlatformVersion: String?
         /// Shows the scaling configuration for a Neptune Serverless DB cluster. For more information, see Using Amazon Neptune Serverless in the Amazon Neptune User Guide.
         public let serverlessV2ScalingConfiguration: ServerlessV2ScalingConfigurationInfo?
         /// Specifies the current state of this DB cluster.
@@ -1235,7 +1237,7 @@ extension Neptune {
         public var vpcSecurityGroups: [VpcSecurityGroupMembership]?
 
         @inlinable
-        public init(allocatedStorage: Int? = nil, associatedRoles: [DBClusterRole]? = nil, automaticRestartTime: Date? = nil, availabilityZones: [String]? = nil, backupRetentionPeriod: Int? = nil, characterSetName: String? = nil, cloneGroupId: String? = nil, clusterCreateTime: Date? = nil, copyTagsToSnapshot: Bool? = nil, crossAccountClone: Bool? = nil, databaseName: String? = nil, dbClusterArn: String? = nil, dbClusterIdentifier: String? = nil, dbClusterMembers: [DBClusterMember]? = nil, dbClusterOptionGroupMemberships: [DBClusterOptionGroupStatus]? = nil, dbClusterParameterGroup: String? = nil, dbClusterResourceId: String? = nil, dbSubnetGroup: String? = nil, deletionProtection: Bool? = nil, earliestRestorableTime: Date? = nil, enabledCloudwatchLogsExports: [String]? = nil, endpoint: String? = nil, engine: String? = nil, engineVersion: String? = nil, globalClusterIdentifier: String? = nil, hostedZoneId: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, ioOptimizedNextAllowedModificationTime: Date? = nil, kmsKeyId: String? = nil, latestRestorableTime: Date? = nil, masterUsername: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, pendingModifiedValues: ClusterPendingModifiedValues? = nil, percentProgress: String? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, readerEndpoint: String? = nil, readReplicaIdentifiers: [String]? = nil, replicationSourceIdentifier: String? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfigurationInfo? = nil, status: String? = nil, storageEncrypted: Bool? = nil, storageType: String? = nil, vpcSecurityGroups: [VpcSecurityGroupMembership]? = nil) {
+        public init(allocatedStorage: Int? = nil, associatedRoles: [DBClusterRole]? = nil, automaticRestartTime: Date? = nil, availabilityZones: [String]? = nil, backupRetentionPeriod: Int? = nil, characterSetName: String? = nil, cloneGroupId: String? = nil, clusterCreateTime: Date? = nil, copyTagsToSnapshot: Bool? = nil, crossAccountClone: Bool? = nil, databaseName: String? = nil, dbClusterArn: String? = nil, dbClusterIdentifier: String? = nil, dbClusterMembers: [DBClusterMember]? = nil, dbClusterOptionGroupMemberships: [DBClusterOptionGroupStatus]? = nil, dbClusterParameterGroup: String? = nil, dbClusterResourceId: String? = nil, dbSubnetGroup: String? = nil, deletionProtection: Bool? = nil, earliestRestorableTime: Date? = nil, enabledCloudwatchLogsExports: [String]? = nil, endpoint: String? = nil, engine: String? = nil, engineVersion: String? = nil, globalClusterIdentifier: String? = nil, hostedZoneId: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, ioOptimizedNextAllowedModificationTime: Date? = nil, kmsKeyId: String? = nil, latestRestorableTime: Date? = nil, masterUsername: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, pendingModifiedValues: ClusterPendingModifiedValues? = nil, percentProgress: String? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, readerEndpoint: String? = nil, readReplicaIdentifiers: [String]? = nil, replicationSourceIdentifier: String? = nil, serverlessV2PlatformVersion: String? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfigurationInfo? = nil, status: String? = nil, storageEncrypted: Bool? = nil, storageType: String? = nil, vpcSecurityGroups: [VpcSecurityGroupMembership]? = nil) {
             self.allocatedStorage = allocatedStorage
             self.associatedRoles = associatedRoles
             self.automaticRestartTime = automaticRestartTime
@@ -1277,6 +1279,7 @@ extension Neptune {
             self.readerEndpoint = readerEndpoint
             self.readReplicaIdentifiers = readReplicaIdentifiers
             self.replicationSourceIdentifier = replicationSourceIdentifier
+            self.serverlessV2PlatformVersion = serverlessV2PlatformVersion
             self.serverlessV2ScalingConfiguration = serverlessV2ScalingConfiguration
             self.status = status
             self.storageEncrypted = storageEncrypted
@@ -1326,6 +1329,7 @@ extension Neptune {
             case readerEndpoint = "ReaderEndpoint"
             case readReplicaIdentifiers = "ReadReplicaIdentifiers"
             case replicationSourceIdentifier = "ReplicationSourceIdentifier"
+            case serverlessV2PlatformVersion = "ServerlessV2PlatformVersion"
             case serverlessV2ScalingConfiguration = "ServerlessV2ScalingConfiguration"
             case status = "Status"
             case storageEncrypted = "StorageEncrypted"
@@ -3213,6 +3217,47 @@ extension Neptune {
             case marker = "Marker"
             case maxRecords = "MaxRecords"
             case resourceIdentifier = "ResourceIdentifier"
+        }
+    }
+
+    public struct DescribeServerlessV2PlatformVersionsMessage: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// Specifies whether to return only the default platform versions for each engine. The default platform version is the version used for new DB clusters.
+        public let defaultOnly: Bool?
+        /// The database engine to return platform version details for.
+        public let engine: String?
+        /// This parameter isn't currently supported.
+        @OptionalCustomCoding<ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// Specifies whether to also include platform versions which are no longer in use.
+        public let includeAll: Bool?
+        /// An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more than the MaxRecords value is available, a pagination token called a marker is included in the response so you can retrieve the remaining results. Default: 20 Constraints: Minimum 1, maximum 200.
+        public let maxRecords: Int?
+        /// A specific platform version to return details for. Example: 3
+        public let serverlessV2PlatformVersion: String?
+
+        @inlinable
+        public init(defaultOnly: Bool? = nil, engine: String? = nil, filters: [Filter]? = nil, includeAll: Bool? = nil, marker: String? = nil, maxRecords: Int? = nil, serverlessV2PlatformVersion: String? = nil) {
+            self.defaultOnly = defaultOnly
+            self.engine = engine
+            self.filters = filters
+            self.includeAll = includeAll
+            self.marker = marker
+            self.maxRecords = maxRecords
+            self.serverlessV2PlatformVersion = serverlessV2PlatformVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case defaultOnly = "DefaultOnly"
+            case engine = "Engine"
+            case filters = "Filters"
+            case includeAll = "IncludeAll"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+            case serverlessV2PlatformVersion = "ServerlessV2PlatformVersion"
         }
     }
 
@@ -5146,6 +5191,77 @@ extension Neptune {
 
         private enum CodingKeys: String, CodingKey {
             case dbCluster = "DBCluster"
+        }
+    }
+
+    public struct ServerlessV2FeaturesSupport: AWSDecodableShape {
+        /// Specifies the upper Neptune capacity unit (NCU) limit that a serverless platform version supports.
+        public let maxCapacity: Double?
+        /// Specifies the lower Neptune capacity unit (NCU) limit that a serverless platform version supports.
+        public let minCapacity: Double?
+
+        @inlinable
+        public init(maxCapacity: Double? = nil, minCapacity: Double? = nil) {
+            self.maxCapacity = maxCapacity
+            self.minCapacity = minCapacity
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxCapacity = "MaxCapacity"
+            case minCapacity = "MinCapacity"
+        }
+    }
+
+    public struct ServerlessV2PlatformVersionInfo: AWSDecodableShape {
+        /// The name of the database engine.
+        public let engine: String?
+        /// Indicates whether this platform version is the default version for the engine. The default platform version is the version used for new DB clusters.
+        public let isDefault: Bool?
+        /// Specifies any Neptune Serverless properties or limits that differ between serverless platform versions. You can retrieve the platform version of an existing DB cluster and check whether that version supports certain serverless features before you attempt to use those features.
+        public let serverlessV2FeaturesSupport: ServerlessV2FeaturesSupport?
+        /// The version number of the serverless platform.
+        public let serverlessV2PlatformVersion: String?
+        /// The description of the serverless platform.
+        public let serverlessV2PlatformVersionDescription: String?
+        /// The status of the serverless platform version. Valid statuses are the following:    enabled - The platform version is in use.    disabled - The platform version is not in use.
+        public let status: String?
+
+        @inlinable
+        public init(engine: String? = nil, isDefault: Bool? = nil, serverlessV2FeaturesSupport: ServerlessV2FeaturesSupport? = nil, serverlessV2PlatformVersion: String? = nil, serverlessV2PlatformVersionDescription: String? = nil, status: String? = nil) {
+            self.engine = engine
+            self.isDefault = isDefault
+            self.serverlessV2FeaturesSupport = serverlessV2FeaturesSupport
+            self.serverlessV2PlatformVersion = serverlessV2PlatformVersion
+            self.serverlessV2PlatformVersionDescription = serverlessV2PlatformVersionDescription
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case engine = "Engine"
+            case isDefault = "IsDefault"
+            case serverlessV2FeaturesSupport = "ServerlessV2FeaturesSupport"
+            case serverlessV2PlatformVersion = "ServerlessV2PlatformVersion"
+            case serverlessV2PlatformVersionDescription = "ServerlessV2PlatformVersionDescription"
+            case status = "Status"
+        }
+    }
+
+    public struct ServerlessV2PlatformVersionsMessage: AWSDecodableShape {
+        /// An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// A list of ServerlessV2PlatformVersionInfo elements.
+        @OptionalCustomCoding<StandardArrayCoder<ServerlessV2PlatformVersionInfo>>
+        public var serverlessV2PlatformVersions: [ServerlessV2PlatformVersionInfo]?
+
+        @inlinable
+        public init(marker: String? = nil, serverlessV2PlatformVersions: [ServerlessV2PlatformVersionInfo]? = nil) {
+            self.marker = marker
+            self.serverlessV2PlatformVersions = serverlessV2PlatformVersions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marker = "Marker"
+            case serverlessV2PlatformVersions = "ServerlessV2PlatformVersions"
         }
     }
 

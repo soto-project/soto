@@ -99,6 +99,7 @@ public struct DSQL: AWSService {
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
     ///   - deletionProtectionEnabled: If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster.
     ///   - kmsEncryptionKey: The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.
+    ///   - metricGroups: The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.
     ///   - multiRegionProperties: The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.
     ///   - policy: An optional resource-based policy document in JSON format that defines access permissions for the cluster.
     ///   - tags: A map of key and value pairs to use to tag your cluster.
@@ -109,6 +110,7 @@ public struct DSQL: AWSService {
         clientToken: String? = CreateClusterInput.idempotencyToken(),
         deletionProtectionEnabled: Bool? = nil,
         kmsEncryptionKey: String? = nil,
+        metricGroups: [MetricGroupRequest]? = nil,
         multiRegionProperties: MultiRegionProperties? = nil,
         policy: String? = nil,
         tags: [String: String]? = nil,
@@ -119,6 +121,7 @@ public struct DSQL: AWSService {
             clientToken: clientToken, 
             deletionProtectionEnabled: deletionProtectionEnabled, 
             kmsEncryptionKey: kmsEncryptionKey, 
+            metricGroups: metricGroups, 
             multiRegionProperties: multiRegionProperties, 
             policy: policy, 
             tags: tags
@@ -612,6 +615,7 @@ public struct DSQL: AWSService {
     ///   - deletionProtectionEnabled: Specifies whether to enable deletion protection in your cluster.
     ///   - identifier: The ID of the cluster you want to update.
     ///   - kmsEncryptionKey: The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you. To switch to the key owned by Amazon Web Services, specify the reserved value AWS_OWNED_KMS_KEY.
+    ///   - metricGroups: The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list ([]). If you omit this parameter, the current setting doesn't change. To view the metric groups enabled on a cluster, use GetCluster.
     ///   - multiRegionProperties: The new multi-Region cluster configuration settings to be applied during an update operation.
     ///   - logger: Logger use during operation
     @inlinable
@@ -620,6 +624,7 @@ public struct DSQL: AWSService {
         deletionProtectionEnabled: Bool? = nil,
         identifier: String,
         kmsEncryptionKey: String? = nil,
+        metricGroups: [MetricGroupRequest]? = nil,
         multiRegionProperties: MultiRegionProperties? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateClusterOutput {
@@ -628,6 +633,7 @@ public struct DSQL: AWSService {
             deletionProtectionEnabled: deletionProtectionEnabled, 
             identifier: identifier, 
             kmsEncryptionKey: kmsEncryptionKey, 
+            metricGroups: metricGroups, 
             multiRegionProperties: multiRegionProperties
         )
         return try await self.updateCluster(input, logger: logger)
@@ -637,7 +643,7 @@ public struct DSQL: AWSService {
 extension DSQL {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: DSQL, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

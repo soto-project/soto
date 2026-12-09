@@ -70,6 +70,16 @@ extension RDS {
         public var description: String { return self.rawValue }
     }
 
+    public enum BranchStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "available"
+        case creating = "creating"
+        case deleting = "deleting"
+        case failed = "failed"
+        case incompatibleNetwork = "incompatible-network"
+        case insufficientCapacity = "insufficient-capacity"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ClientPasswordAuthType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case mysqlCachingSha2Password = "MYSQL_CACHING_SHA2_PASSWORD"
         case mysqlNativePassword = "MYSQL_NATIVE_PASSWORD"
@@ -89,6 +99,57 @@ extension RDS {
         case available = "available"
         case inactive = "inactive"
         case inactiveExceptRestore = "inactive-except-restore"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DBCapacityReservationState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "active"
+        case assessing = "assessing"
+        case cancelled = "cancelled"
+        case delayed = "delayed"
+        case expired = "expired"
+        case failed = "failed"
+        case pending = "pending"
+        case scheduled = "scheduled"
+        case unsupported = "unsupported"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DBClusterGroupAutomatedBackupStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "active"
+        case creating = "creating"
+        case deleting = "deleting"
+        case retained = "retained"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DBClusterGroupEngine: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case auroraMysql = "aurora-mysql"
+        case auroraPostgresql = "aurora-postgresql"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DBClusterGroupSnapshotStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "available"
+        case creating = "creating"
+        case deleting = "deleting"
+        case failed = "failed"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DBClusterGroupSnapshotType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case automated = "automated"
+        case awsBackup = "awsbackup"
+        case manual = "manual"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DBClusterGroupStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "available"
+        case creating = "creating"
+        case deleting = "deleting"
+        case incompatibleRestore = "incompatible-restore"
+        case modifying = "modifying"
         public var description: String { return self.rawValue }
     }
 
@@ -121,6 +182,21 @@ extension RDS {
         public var description: String { return self.rawValue }
     }
 
+    public enum DataGroupStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "active"
+        case cancellingMove = "cancelling-move"
+        case createFailed = "create-failed"
+        case creating = "creating"
+        case deleting = "deleting"
+        case inaccessibleEncryptionCredentials = "inaccessible-encryption-credentials"
+        case modifying = "modifying"
+        case moveInProgress = "move-in-progress"
+        case preparingForMove = "preparing-for-move"
+        case readyToMove = "ready-to-move"
+        case restoring = "restoring"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DatabaseInsightsMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case advanced = "advanced"
         case standard = "standard"
@@ -130,6 +206,12 @@ extension RDS {
     public enum DefaultAuthScheme: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case iamAuth = "IAM_AUTH"
         case none = "NONE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum EndDateType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case limited = "limited"
+        case unlimited = "unlimited"
         public var description: String { return self.rawValue }
     }
 
@@ -217,16 +299,36 @@ extension RDS {
         public var description: String { return self.rawValue }
     }
 
+    public enum MoveDataGroupOperation: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cancelMove = "cancel-move"
+        case executeMove = "execute-move"
+        case prepareMove = "prepare-move"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ReplicaMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case mounted = "mounted"
         case openReadOnly = "open-read-only"
         public var description: String { return self.rawValue }
     }
 
+    public enum RoutingEndpointStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "available"
+        case creating = "creating"
+        case deleting = "deleting"
+        case incompatibleNetwork = "incompatible-network"
+        case insufficientResourceLimits = "insufficient-resource-limits"
+        case modifying = "modifying"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case blueGreenDeployment = "blue-green-deployment"
         case customEngineVersion = "custom-engine-version"
+        case dataGroup = "data-group"
         case dbCluster = "db-cluster"
+        case dbClusterGroup = "db-cluster-group"
+        case dbClusterGroupSnapshot = "db-cluster-group-snapshot"
         case dbClusterSnapshot = "db-cluster-snapshot"
         case dbInstance = "db-instance"
         case dbParameterGroup = "db-parameter-group"
@@ -234,6 +336,7 @@ extension RDS {
         case dbSecurityGroup = "db-security-group"
         case dbShardGroup = "db-shard-group"
         case dbSnapshot = "db-snapshot"
+        case integrationS3Tables = "integration-s3tables"
         case zeroEtl = "zero-etl"
         public var description: String { return self.rawValue }
     }
@@ -337,6 +440,34 @@ extension RDS {
             case accountQuotaName = "AccountQuotaName"
             case max = "Max"
             case used = "Used"
+        }
+    }
+
+    public struct AddDBClusterToDBClusterGroupMessage: AWSEncodableShape {
+        /// The identifier of the DB cluster group to add the DB cluster to.
+        public let dbClusterGroupIdentifier: String
+        /// The upgrade wave to assign to the DB cluster in the DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number. To change the wave later, use ModifyDBCluster. Default: 1  Constraints: Must be a value from 1 to 10.
+        public let dbClusterGroupUpgradeWave: Int?
+        /// The identifier of the DB cluster to add to the DB cluster group.
+        public let dbClusterIdentifier: String
+
+        @inlinable
+        public init(dbClusterGroupIdentifier: String, dbClusterGroupUpgradeWave: Int? = nil, dbClusterIdentifier: String) {
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupUpgradeWave = dbClusterGroupUpgradeWave
+            self.dbClusterIdentifier = dbClusterIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupUpgradeWave = "DBClusterGroupUpgradeWave"
+            case dbClusterIdentifier = "DBClusterIdentifier"
         }
     }
 
@@ -523,7 +654,7 @@ extension RDS {
     }
 
     public struct ApplyPendingMaintenanceActionMessage: AWSEncodableShape {
-        /// The pending maintenance action to apply to this resource. Valid Values:    ca-certificate-rotation     db-upgrade     hardware-maintenance     os-upgrade     system-update    For more information about these actions, see Maintenance actions for Amazon Aurora or Maintenance actions for Amazon RDS.
+        /// The pending maintenance action to apply to this resource. Valid Values:    ca-certificate-rotation     db-upgrade     hardware-maintenance     os-upgrade     serverless-platform-version-update     system-update    For more information about these actions, see Maintenance actions for Amazon Aurora or Maintenance actions for Amazon RDS.
         public let applyAction: String?
         /// A value that specifies the type of opt-in request, or undoes an opt-in request. An opt-in request of type immediate can't be undone. Valid Values:    immediate - Apply the maintenance action immediately.    next-maintenance - Apply the maintenance action during the next maintenance window for the resource.    undo-opt-in - Cancel any existing next-maintenance opt-in requests.
         public let optInType: String?
@@ -672,6 +803,24 @@ extension RDS {
         }
     }
 
+    public struct AvailableCapacityPerAvailabilityZone: AWSDecodableShape {
+        /// The name of the Availability Zone.
+        public let availabilityZone: String?
+        /// The number of DB instances that remain available in this Availability Zone. Amazon RDS decreases this value when a DB instance takes a unit of reserved capacity in this Availability Zone, and it increases this value when a DB instance releases that unit. A DB instance with a pending modification also holds a unit of reserved capacity. A DB instance has a pending modification when Amazon RDS accepts a change to the DB instance and applies that change later, during the maintenance window. Amazon RDS holds the unit from the time that it accepts the request. To find a DB instance with a pending modification, check PendingModifiedValues in the response of DescribeDBInstances. Amazon RDS reports available capacity only for a reservation that is in the active state and not past its end date. Otherwise, this value is 0.
+        public let availableCapacity: Int?
+
+        @inlinable
+        public init(availabilityZone: String? = nil, availableCapacity: Int? = nil) {
+            self.availabilityZone = availabilityZone
+            self.availableCapacity = availableCapacity
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZone = "AvailabilityZone"
+            case availableCapacity = "AvailableCapacity"
+        }
+    }
+
     public struct AvailableProcessorFeature: AWSDecodableShape {
         /// The allowed values for the processor feature of the DB instance class.
         public let allowedValues: String?
@@ -793,6 +942,157 @@ extension RDS {
         private enum CodingKeys: String, CodingKey {
             case name = "Name"
             case status = "Status"
+        }
+    }
+
+    public struct Branch: AWSDecodableShape {
+        public struct _TagListEncoding: ArrayCoderProperties { public static let member = "Tag" }
+        public struct _VpcSecurityGroupsEncoding: ArrayCoderProperties { public static let member = "VpcSecurityGroupMembership" }
+
+        /// The Amazon Resource Name (ARN) of the branch.
+        public let branchArn: String?
+        /// The time when the branch was created, in Universal Coordinated Time (UTC).
+        public let branchCreateTime: Date?
+        /// The time when the branch expires, in Universal Coordinated Time (UTC). Amazon RDS deletes the branch at this time.
+        public let branchExpiryTime: Date?
+        /// The name of the branch.
+        public let branchName: String?
+        /// The Amazon Web Services Region-unique, immutable identifier of the branch.
+        public let branchResourceId: String?
+        /// The name of the DB cluster parameter group of the branch.
+        public let dbClusterParameterGroup: String?
+        /// The name of the DB subnet group of the branch.
+        public let dbSubnetGroup: String?
+        /// The DNS address of the branch. Connect to the branch at this address.
+        public let endpoint: String?
+        /// The database engine of the branch.
+        public let engine: String?
+        /// The version of the database engine of the branch.
+        public let engineVersion: String?
+        /// Indicates whether you can use the RDS Data API through the HTTP endpoint of the branch.
+        public let httpEndpointEnabled: Bool?
+        /// Indicates whether mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts is enabled for the branch.
+        public let iamDatabaseAuthenticationEnabled: Bool?
+        /// Indicates whether the branch has internet-based connectivity enabled through an internet access gateway. With an internet access gateway, you connect to the branch over the internet without a VPC.
+        public let internetAccessGatewayEnabled: Bool?
+        /// The port that the branch listens on.
+        public let port: Int?
+        /// The Amazon Resource Name (ARN) of the root DB cluster of the branch.
+        public let rootArn: String?
+        /// The capacity settings of the branch.
+        public let scalingConfiguration: BranchScalingConfiguration?
+        /// The Amazon Resource Name (ARN) of the source of the branch: the root DB cluster, or the branch that the branch was created from.
+        public let sourceArn: String?
+        /// The status of the branch. The branch status can be one of the following values:  creating  The branch is being created.  available  The branch is ready for use.  deleting  The branch is being deleted.  failed  The branch couldn't be created.  insufficient-capacity  The branch couldn't be created because there wasn't enough capacity. Delete the branch and try again later.  incompatible-network  The branch couldn't be created because of the network configuration of the source DB cluster.
+        public let status: BranchStatus?
+        /// The tags assigned to the branch.
+        @OptionalCustomCoding<ArrayCoder<_TagListEncoding, Tag>>
+        public var tagList: [Tag]?
+        /// The time to live (TTL) of the branch, in seconds after the branch was created.
+        public let ttlSeconds: Int64?
+        /// The VPC security groups of the branch.
+        @OptionalCustomCoding<ArrayCoder<_VpcSecurityGroupsEncoding, VpcSecurityGroupMembership>>
+        public var vpcSecurityGroups: [VpcSecurityGroupMembership]?
+
+        @inlinable
+        public init(branchArn: String? = nil, branchCreateTime: Date? = nil, branchExpiryTime: Date? = nil, branchName: String? = nil, branchResourceId: String? = nil, dbClusterParameterGroup: String? = nil, dbSubnetGroup: String? = nil, endpoint: String? = nil, engine: String? = nil, engineVersion: String? = nil, httpEndpointEnabled: Bool? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, internetAccessGatewayEnabled: Bool? = nil, port: Int? = nil, rootArn: String? = nil, scalingConfiguration: BranchScalingConfiguration? = nil, sourceArn: String? = nil, status: BranchStatus? = nil, tagList: [Tag]? = nil, ttlSeconds: Int64? = nil, vpcSecurityGroups: [VpcSecurityGroupMembership]? = nil) {
+            self.branchArn = branchArn
+            self.branchCreateTime = branchCreateTime
+            self.branchExpiryTime = branchExpiryTime
+            self.branchName = branchName
+            self.branchResourceId = branchResourceId
+            self.dbClusterParameterGroup = dbClusterParameterGroup
+            self.dbSubnetGroup = dbSubnetGroup
+            self.endpoint = endpoint
+            self.engine = engine
+            self.engineVersion = engineVersion
+            self.httpEndpointEnabled = httpEndpointEnabled
+            self.iamDatabaseAuthenticationEnabled = iamDatabaseAuthenticationEnabled
+            self.internetAccessGatewayEnabled = internetAccessGatewayEnabled
+            self.port = port
+            self.rootArn = rootArn
+            self.scalingConfiguration = scalingConfiguration
+            self.sourceArn = sourceArn
+            self.status = status
+            self.tagList = tagList
+            self.ttlSeconds = ttlSeconds
+            self.vpcSecurityGroups = vpcSecurityGroups
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case branchArn = "BranchArn"
+            case branchCreateTime = "BranchCreateTime"
+            case branchExpiryTime = "BranchExpiryTime"
+            case branchName = "BranchName"
+            case branchResourceId = "BranchResourceId"
+            case dbClusterParameterGroup = "DBClusterParameterGroup"
+            case dbSubnetGroup = "DBSubnetGroup"
+            case endpoint = "Endpoint"
+            case engine = "Engine"
+            case engineVersion = "EngineVersion"
+            case httpEndpointEnabled = "HttpEndpointEnabled"
+            case iamDatabaseAuthenticationEnabled = "IAMDatabaseAuthenticationEnabled"
+            case internetAccessGatewayEnabled = "InternetAccessGatewayEnabled"
+            case port = "Port"
+            case rootArn = "RootArn"
+            case scalingConfiguration = "ScalingConfiguration"
+            case sourceArn = "SourceArn"
+            case status = "Status"
+            case tagList = "TagList"
+            case ttlSeconds = "TtlSeconds"
+            case vpcSecurityGroups = "VpcSecurityGroups"
+        }
+    }
+
+    public struct BranchScalingConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum capacity of the branch, in Aurora capacity units (ACUs). Default: 16 The following constraints apply to this parameter:   Must be a value from 1 to 64, in steps of 0.5.   For a free plan account, must be a value from 1 to 4. The default is 4.
+        public let maxCapacity: Double?
+        /// The number of seconds the branch can be idle before it pauses. Default: 300 (5 minutes) Constraints: Must be a value from 300 (5 minutes) to 86400 (24 hours).
+        public let secondsUntilAutoPause: Int?
+
+        @inlinable
+        public init(maxCapacity: Double? = nil, secondsUntilAutoPause: Int? = nil) {
+            self.maxCapacity = maxCapacity
+            self.secondsUntilAutoPause = secondsUntilAutoPause
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxCapacity = "MaxCapacity"
+            case secondsUntilAutoPause = "SecondsUntilAutoPause"
+        }
+    }
+
+    public struct CancelDBCapacityReservationRequest: AWSEncodableShape {
+        /// The identifier or the name of the DB capacity reservation to cancel. You can specify the identifier, which has the prefix dbcr-, or the reservation name.
+        public let dbCapacityReservationIdentifier: String?
+
+        @inlinable
+        public init(dbCapacityReservationIdentifier: String? = nil) {
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
+        }
+    }
+
+    public struct CancelDBCapacityReservationResponse: AWSDecodableShape {
+        /// Contains the details of the canceled DB capacity reservation.
+        public let dbCapacityReservation: DBCapacityReservation?
+
+        @inlinable
+        public init(dbCapacityReservation: DBCapacityReservation? = nil) {
+            self.dbCapacityReservation = dbCapacityReservation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbCapacityReservation = "DBCapacityReservation"
         }
     }
 
@@ -945,6 +1245,8 @@ extension RDS {
         public let engineVersion: String?
         /// Indicates whether mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts is enabled.
         public let iamDatabaseAuthenticationEnabled: Bool?
+        /// Indicates whether the DB cluster will use an internet access gateway after a pending networking change completes. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+        public let internetAccessGatewayEnabled: Bool?
         /// The Provisioned IOPS (I/O operations per second) value. This setting is only for non-Aurora Multi-AZ DB clusters.
         public let iops: Int?
         /// The master credentials for the DB cluster.
@@ -954,20 +1256,24 @@ extension RDS {
         public let rdsCustomClusterConfiguration: RdsCustomClusterConfiguration?
         /// The storage type for the DB cluster.
         public let storageType: String?
+        /// Indicates whether the DB cluster will use VPC networking after a pending networking change completes. For a pending move to a different DB subnet group, the value is true. Valid for Cluster Type: Aurora DB clusters only
+        public let vpcNetworkingEnabled: Bool?
 
         @inlinable
-        public init(allocatedStorage: Int? = nil, backupRetentionPeriod: Int? = nil, certificateDetails: CertificateDetails? = nil, dbClusterIdentifier: String? = nil, engineVersion: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, iops: Int? = nil, masterUserPassword: String? = nil, pendingCloudwatchLogsExports: PendingCloudwatchLogsExports? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, storageType: String? = nil) {
+        public init(allocatedStorage: Int? = nil, backupRetentionPeriod: Int? = nil, certificateDetails: CertificateDetails? = nil, dbClusterIdentifier: String? = nil, engineVersion: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, internetAccessGatewayEnabled: Bool? = nil, iops: Int? = nil, masterUserPassword: String? = nil, pendingCloudwatchLogsExports: PendingCloudwatchLogsExports? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, storageType: String? = nil, vpcNetworkingEnabled: Bool? = nil) {
             self.allocatedStorage = allocatedStorage
             self.backupRetentionPeriod = backupRetentionPeriod
             self.certificateDetails = certificateDetails
             self.dbClusterIdentifier = dbClusterIdentifier
             self.engineVersion = engineVersion
             self.iamDatabaseAuthenticationEnabled = iamDatabaseAuthenticationEnabled
+            self.internetAccessGatewayEnabled = internetAccessGatewayEnabled
             self.iops = iops
             self.masterUserPassword = masterUserPassword
             self.pendingCloudwatchLogsExports = pendingCloudwatchLogsExports
             self.rdsCustomClusterConfiguration = rdsCustomClusterConfiguration
             self.storageType = storageType
+            self.vpcNetworkingEnabled = vpcNetworkingEnabled
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -977,11 +1283,13 @@ extension RDS {
             case dbClusterIdentifier = "DBClusterIdentifier"
             case engineVersion = "EngineVersion"
             case iamDatabaseAuthenticationEnabled = "IAMDatabaseAuthenticationEnabled"
+            case internetAccessGatewayEnabled = "InternetAccessGatewayEnabled"
             case iops = "Iops"
             case masterUserPassword = "MasterUserPassword"
             case pendingCloudwatchLogsExports = "PendingCloudwatchLogsExports"
             case rdsCustomClusterConfiguration = "RdsCustomClusterConfiguration"
             case storageType = "StorageType"
+            case vpcNetworkingEnabled = "VPCNetworkingEnabled"
         }
     }
 
@@ -1198,8 +1506,9 @@ extension RDS {
 
     public struct CopyDBSnapshotMessage: AWSEncodableShape {
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
 
-        /// Specifies whether to copy the DB option group associated with the source DB snapshot to the target Amazon Web Services account and associate with the target DB snapshot. The associated option group can be copied only with cross-account snapshot copy calls.
+        /// Specifies whether to copy the DB option group associated with the source DB snapshot to the target Amazon Web Services account or Amazon Web Services Region and associate it with the target DB snapshot.
         public let copyOptionGroup: Bool?
         /// Specifies whether to copy all tags from the source DB snapshot to the target DB snapshot. By default, tags aren't copied.
         public let copyTags: Bool?
@@ -1217,13 +1526,16 @@ extension RDS {
         public let sourceDBSnapshotIdentifier: String?
         @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
         public var tags: [Tag]?
+        /// Tags to assign to the copied option group. By default, the copied option group isn't tagged. Valid Values:     og - The copied option group.   Constraints:   Can only be specified when CopyOptionGroup is true
+        @OptionalCustomCoding<ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
         /// The external custom Availability Zone (CAZ) identifier for the target CAZ. Example: rds-caz-aiqhTgQv.
         public let targetCustomAvailabilityZone: String?
         /// The identifier for the copy of the snapshot. Constraints:   Can't be null, empty, or blank   Must contain from 1 to 255 letters, numbers, or hyphens   First character must be a letter   Can't end with a hyphen or contain two consecutive hyphens   Example: my-db-snapshot
         public let targetDBSnapshotIdentifier: String?
 
         @inlinable
-        public init(copyOptionGroup: Bool? = nil, copyTags: Bool? = nil, kmsKeyId: String? = nil, optionGroupName: String? = nil, preSignedUrl: String? = nil, snapshotAvailabilityZone: String? = nil, snapshotTarget: String? = nil, sourceDBSnapshotIdentifier: String? = nil, tags: [Tag]? = nil, targetCustomAvailabilityZone: String? = nil, targetDBSnapshotIdentifier: String? = nil) {
+        public init(copyOptionGroup: Bool? = nil, copyTags: Bool? = nil, kmsKeyId: String? = nil, optionGroupName: String? = nil, preSignedUrl: String? = nil, snapshotAvailabilityZone: String? = nil, snapshotTarget: String? = nil, sourceDBSnapshotIdentifier: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, targetCustomAvailabilityZone: String? = nil, targetDBSnapshotIdentifier: String? = nil) {
             self.copyOptionGroup = copyOptionGroup
             self.copyTags = copyTags
             self.kmsKeyId = kmsKeyId
@@ -1233,6 +1545,7 @@ extension RDS {
             self.snapshotTarget = snapshotTarget
             self.sourceDBSnapshotIdentifier = sourceDBSnapshotIdentifier
             self.tags = tags
+            self.tagSpecifications = tagSpecifications
             self.targetCustomAvailabilityZone = targetCustomAvailabilityZone
             self.targetDBSnapshotIdentifier = targetDBSnapshotIdentifier
         }
@@ -1247,6 +1560,7 @@ extension RDS {
             case snapshotTarget = "SnapshotTarget"
             case sourceDBSnapshotIdentifier = "SourceDBSnapshotIdentifier"
             case tags = "Tags"
+            case tagSpecifications = "TagSpecifications"
             case targetCustomAvailabilityZone = "TargetCustomAvailabilityZone"
             case targetDBSnapshotIdentifier = "TargetDBSnapshotIdentifier"
         }
@@ -1308,6 +1622,7 @@ extension RDS {
 
     public struct CreateBlueGreenDeploymentRequest: AWSEncodableShape {
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+        public struct _TargetResourceConfigurationsEncoding: ArrayCoderProperties { public static let member = "TargetResourceConfiguration" }
 
         /// The name of the blue/green deployment. Constraints:   Can't be the same as an existing blue/green deployment name in the same account and Amazon Web Services Region.
         public let blueGreenDeploymentName: String?
@@ -1328,6 +1643,9 @@ extension RDS {
         public let targetEngineVersion: String?
         /// The amount of Provisioned IOPS (input/output operations per second) to allocate for the green DB instance. For information about valid IOPS values, see Amazon RDS DB instance storage in the Amazon RDS User Guide. This setting doesn't apply to Amazon Aurora blue/green deployments.
         public let targetIops: Int?
+        /// Specifies resource-level configuration overrides for the green environment. Each entry identifies a resource in the blue environment by its Amazon Resource Name (ARN). It defines the desired configuration for the corresponding resource in the green environment. Any resource that you don't include in this parameter retains the same configuration as its counterpart in the blue environment. Use this parameter when one or more resources in the green environment require a different configuration than what they have in the blue environment. Constraints:   You can't specify the same SourceArn in more than one entry.
+        @OptionalCustomCoding<ArrayCoder<_TargetResourceConfigurationsEncoding, TargetResourceConfiguration>>
+        public var targetResourceConfigurations: [TargetResourceConfiguration]?
         /// The storage throughput value for the green DB instance. This setting applies only to the gp3 storage type. This setting doesn't apply to Amazon Aurora blue/green deployments.
         public let targetStorageThroughput: Int?
         /// The storage type to associate with the green DB instance. Valid Values: gp2 | gp3 | io1 | io2  This setting doesn't apply to Amazon Aurora blue/green deployments.
@@ -1336,7 +1654,7 @@ extension RDS {
         public let upgradeTargetStorageConfig: Bool?
 
         @inlinable
-        public init(blueGreenDeploymentName: String? = nil, source: String? = nil, tags: [Tag]? = nil, targetAllocatedStorage: Int? = nil, targetDBClusterParameterGroupName: String? = nil, targetDBInstanceClass: String? = nil, targetDBParameterGroupName: String? = nil, targetEngineVersion: String? = nil, targetIops: Int? = nil, targetStorageThroughput: Int? = nil, targetStorageType: String? = nil, upgradeTargetStorageConfig: Bool? = nil) {
+        public init(blueGreenDeploymentName: String? = nil, source: String? = nil, tags: [Tag]? = nil, targetAllocatedStorage: Int? = nil, targetDBClusterParameterGroupName: String? = nil, targetDBInstanceClass: String? = nil, targetDBParameterGroupName: String? = nil, targetEngineVersion: String? = nil, targetIops: Int? = nil, targetResourceConfigurations: [TargetResourceConfiguration]? = nil, targetStorageThroughput: Int? = nil, targetStorageType: String? = nil, upgradeTargetStorageConfig: Bool? = nil) {
             self.blueGreenDeploymentName = blueGreenDeploymentName
             self.source = source
             self.tags = tags
@@ -1346,6 +1664,7 @@ extension RDS {
             self.targetDBParameterGroupName = targetDBParameterGroupName
             self.targetEngineVersion = targetEngineVersion
             self.targetIops = targetIops
+            self.targetResourceConfigurations = targetResourceConfigurations
             self.targetStorageThroughput = targetStorageThroughput
             self.targetStorageType = targetStorageType
             self.upgradeTargetStorageConfig = upgradeTargetStorageConfig
@@ -1370,6 +1689,10 @@ extension RDS {
             try self.validate(self.targetEngineVersion, name: "targetEngineVersion", parent: name, max: 64)
             try self.validate(self.targetEngineVersion, name: "targetEngineVersion", parent: name, min: 1)
             try self.validate(self.targetEngineVersion, name: "targetEngineVersion", parent: name, pattern: "^[0-9A-Za-z-_.]+$")
+            try self.targetResourceConfigurations?.forEach {
+                try $0.validate(name: "\(name).targetResourceConfigurations[]")
+            }
+            try self.validate(self.targetResourceConfigurations, name: "targetResourceConfigurations", parent: name, max: 20)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1382,6 +1705,7 @@ extension RDS {
             case targetDBParameterGroupName = "TargetDBParameterGroupName"
             case targetEngineVersion = "TargetEngineVersion"
             case targetIops = "TargetIops"
+            case targetResourceConfigurations = "TargetResourceConfigurations"
             case targetStorageThroughput = "TargetStorageThroughput"
             case targetStorageType = "TargetStorageType"
             case upgradeTargetStorageConfig = "UpgradeTargetStorageConfig"
@@ -1398,6 +1722,65 @@ extension RDS {
 
         private enum CodingKeys: String, CodingKey {
             case blueGreenDeployment = "BlueGreenDeployment"
+        }
+    }
+
+    public struct CreateBranchMessage: AWSEncodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// The name of the branch. The name must be unique among the branches of the root DB cluster. Branch names aren't case-sensitive. Amazon RDS keeps the name in the case that you specify, but a DB cluster can't have two branches whose names differ only in case. The following constraints apply to this parameter:   Must contain from 1 to 63 alphanumeric characters or hyphens.   First character must be a letter.   Example: my-feature-branch
+        public let branchName: String
+        /// The capacity settings of the branch.
+        public let scalingConfiguration: BranchScalingConfiguration?
+        /// The name or Amazon Resource Name (ARN) of the branch to create the branch from. The source branch must belong to the DB cluster that you specify in SourceDBClusterIdentifier. If you don't specify this parameter, Amazon RDS creates the branch from the DB cluster. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.   The source branch must be available.   The source branch can't itself have been created from a branch.   The source branch must expire in at least 3600 seconds (1 hour).   Can't be specified with TtlSeconds.
+        public let sourceBranchName: String?
+        /// The identifier of the DB cluster to create the branch from. If you specify SourceBranchName, this is the root DB cluster of the source branch. You can specify either of the following:   The name of the DB cluster.   The Amazon Resource Name (ARN) of the DB cluster.   You can't specify the DB cluster of a branch. The following constraints apply to this parameter:   Must match the identifier of an existing DB cluster.   The DB cluster and its writer DB instance must be available.   A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.
+        public let sourceDBClusterIdentifier: String
+        /// Tags to assign to the branch.
+        @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// The number of seconds after the branch is created that Amazon RDS deletes it. Default: 86400 (24 hours) The following constraints apply to this parameter:   Must be a value from 3600 (1 hour) to 7776000 (90 days).   Can't be specified with SourceBranchName. A branch created from a branch expires when its source branch expires.
+        public let ttlSeconds: Int64?
+
+        @inlinable
+        public init(branchName: String, scalingConfiguration: BranchScalingConfiguration? = nil, sourceBranchName: String? = nil, sourceDBClusterIdentifier: String, tags: [Tag]? = nil, ttlSeconds: Int64? = nil) {
+            self.branchName = branchName
+            self.scalingConfiguration = scalingConfiguration
+            self.sourceBranchName = sourceBranchName
+            self.sourceDBClusterIdentifier = sourceDBClusterIdentifier
+            self.tags = tags
+            self.ttlSeconds = ttlSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.branchName, name: "branchName", parent: name, max: 63)
+            try self.validate(self.branchName, name: "branchName", parent: name, min: 1)
+            try self.validate(self.sourceBranchName, name: "sourceBranchName", parent: name, max: 255)
+            try self.validate(self.sourceBranchName, name: "sourceBranchName", parent: name, min: 1)
+            try self.validate(self.sourceDBClusterIdentifier, name: "sourceDBClusterIdentifier", parent: name, max: 255)
+            try self.validate(self.sourceDBClusterIdentifier, name: "sourceDBClusterIdentifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case branchName = "BranchName"
+            case scalingConfiguration = "ScalingConfiguration"
+            case sourceBranchName = "SourceBranchName"
+            case sourceDBClusterIdentifier = "SourceDBClusterIdentifier"
+            case tags = "Tags"
+            case ttlSeconds = "TtlSeconds"
+        }
+    }
+
+    public struct CreateBranchResult: AWSDecodableShape {
+        public let branch: Branch?
+
+        @inlinable
+        public init(branch: Branch? = nil) {
+            self.branch = branch
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case branch = "Branch"
         }
     }
 
@@ -1492,6 +1875,84 @@ extension RDS {
         }
     }
 
+    public struct CreateDBCapacityReservationRequest: AWSEncodableShape {
+        public struct _AvailabilityZonesEncoding: ArrayCoderProperties { public static let member = "AvailabilityZone" }
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// A list of Availability Zones for the reservation. You can't change the Availability Zones of a reservation after you create it. Reserved capacity in an Availability Zone that no DB instance uses stays unused. Constraints:   Must specify one or more Availability Zones.   Each Availability Zone can appear only once.   Each Availability Zone must be in the Amazon Web Services Region of the request.   Each Availability Zone must have capacity for the requested DB instance class.   Must include two or more Availability Zones to use the reservation for a Multi-AZ DB instance.   A DB instance can use reserved capacity only in an Availability Zone that its DB subnet group covers.   Example: us-east-1a
+        @OptionalCustomCoding<ArrayCoder<_AvailabilityZonesEncoding, String>>
+        public var availabilityZones: [String]?
+        /// The number of DB instances to reserve in each Availability Zone that you list in AvailabilityZones. Amazon RDS reserves this number of DB instances in every listed Availability Zone. A Single-AZ DB instance uses one unit of reserved capacity, in one Availability Zone. A Multi-AZ DB instance is one DB instance, and it uses one unit of reserved capacity in each of two Availability Zones. Therefore, a Multi-AZ DB instance uses two units in total. A read replica uses one unit of reserved capacity, in the same way as any other DB instance. Amazon RDS reserves capacity in each Availability Zone separately. Reserved capacity in one Availability Zone can't serve a DB instance in another Availability Zone. A request for a DB instance fails when the Availability Zone of the DB instance has no available capacity. Therefore, set this value to the number of DB instances that you want to run at the same time in one Availability Zone. Don't set it to the number that you want in total. This value multiplied by the number of Availability Zones counts against the DB instances quota for your Amazon Web Services account in the Amazon Web Services Region. Your existing DB instances, and the unused capacity of your other reservations, count against the same quota. To find the value of the DB instances quota, see Quotas and constraints for Amazon RDS in the Amazon RDS User Guide. Constraints:   Minimum 1.
+        public let capacityPerAvailabilityZone: Int?
+        /// The length of the capacity commitment that you request for a future-dated reservation, in seconds. Amazon RDS measures this length from StartDate.  Amazon RDS can grant a shorter capacity commitment than you request. Therefore, read CommitmentEndDate in CommitmentInfo for the commitment that Amazon RDS granted.  The commitment doesn't end the reservation. Specify EndDate to set an expiration date. You can't cancel a reservation in the active state during the commitment. Constraints:   Minimum 1209600, which is 14 days. For a db.x DB instance class, such as db.x2g.xlarge, the minimum is 7257600, which is 84 days.   Must be less than 315576000, which is 10 years.   You must also specify StartDate.   Example: 2592000
+        public let commitmentDuration: Int64?
+        /// The name of the DB capacity reservation. This name must be unique for your Amazon Web Services account in the Amazon Web Services Region. Constraints:   Must contain from 1 to 63 lowercase letters, digits, or hyphens.   First character must be a lowercase letter.   Can't end with a hyphen or contain two consecutive hyphens.   Can't contain more than 16 groups of characters separated by hyphens.   Can't begin with dbcr-.
+        public let dbCapacityReservationName: String?
+        /// The compute and memory capacity to reserve, for example db.m5.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB instance classes in the Amazon RDS User Guide. Constraints:   Must be a DB instance class that the specified Engine supports.   For RDS for Oracle with LicenseModel set to license-included, some DB instance classes aren't supported. Either choose a supported DB instance class, or set LicenseModel to bring-your-own-license.
+        public let dbInstanceClass: String?
+        /// The date and time when the reservation expires, in Universal Coordinated Time (UTC). If you don't specify a value, the reservation doesn't expire. To change the expiration of an existing reservation, use ModifyDBCapacityReservation. That operation takes EndDateType along with EndDate. Constraints:   Must be a date and time in the future.   For a future-dated reservation, must be at or after StartDate plus CommitmentDuration. For example, a reservation that starts on 2026-12-01 with a 30-day commitment can't expire before 2026-12-31. To reserve capacity for one calendar month, set CommitmentDuration to 30 days or fewer, not to the length of the month.   Example: 2026-12-31T23:59:59Z
+        public let endDate: Date?
+        /// The database engine to reserve capacity for. Valid Values: aurora-mysql | aurora-postgresql | mysql | postgres | mariadb | oracle-ee | oracle-ee-cdb | oracle-se2 | oracle-se2-cdb | sqlserver-ee | sqlserver-se | sqlserver-web | sqlserver-ex | sqlserver-dev-ee | sqlserver-dev-se | db2-ae | db2-ce | db2-se   The Developer Edition engines sqlserver-dev-ee and sqlserver-dev-se support no Multi-AZ DB instance and no read replica. Therefore, a reservation for either engine serves Single-AZ DB instances only.
+        public let engine: String?
+        /// The license model to reserve capacity for. Specify this parameter only for RDS for Microsoft SQL Server Enterprise Edition, Standard Edition, and Developer Edition, for RDS for Oracle, or for RDS for Db2 Standard Edition and Advanced Edition. Amazon RDS rejects the request for any other engine. This includes Amazon Aurora, the Web and Express editions of RDS for Microsoft SQL Server, and RDS for Db2 Community Edition. Valid Values:   RDS for Microsoft SQL Server Enterprise Edition and Standard Edition - license-included | bring-your-own-media    RDS for Microsoft SQL Server Developer Edition - bring-your-own-license    RDS for Oracle - bring-your-own-license | license-included    RDS for Db2 Standard Edition and Advanced Edition - bring-your-own-license | marketplace-license    A DB instance launches into the reservation only when the license model of the DB instance matches the license model of the reservation. For a reservation that holds no license model, Amazon RDS applies no license model check at launch. For RDS for Microsoft SQL Server Enterprise Edition and Standard Edition, if you don't specify a value, Amazon RDS uses license-included. For RDS for Microsoft SQL Server Developer Edition, if you don't specify a value, Amazon RDS uses bring-your-own-license. That is the only license model that these engines accept, and Amazon RDS rejects any other value. For RDS for Oracle, if you don't specify a value, Amazon RDS uses the only orderable license model for the DB instance class. If more than one license model is orderable, you must specify one. For RDS for Db2 Standard Edition and Advanced Edition, if you don't specify a value, Amazon RDS uses bring-your-own-license. To reserve capacity for Db2 DB instances that you license through Amazon Web Services Marketplace, specify marketplace-license.  For RDS for Oracle, the license models that you can reserve depend on the engine and the DB instance class. RDS for Oracle Enterprise Edition doesn't support license-included.
+        public let licenseModel: String?
+        /// The date and time when the reservation starts, in Universal Coordinated Time (UTC). Specify this parameter to create a future-dated reservation. If you don't specify a value, the reservation starts immediately. A reservation that starts later always carries a capacity commitment. Therefore, a request that specifies StartDate must also meet every constraint of a future-dated reservation, including the minimum reserved capacity in each Availability Zone. Constraints:   Must be from 5 to 120 days in the future.   You must also specify CommitmentDuration.   Example: 2026-12-01T00:00:00Z
+        public let startDate: Date?
+        /// Tags to assign to the DB capacity reservation.
+        @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+
+        @inlinable
+        public init(availabilityZones: [String]? = nil, capacityPerAvailabilityZone: Int? = nil, commitmentDuration: Int64? = nil, dbCapacityReservationName: String? = nil, dbInstanceClass: String? = nil, endDate: Date? = nil, engine: String? = nil, licenseModel: String? = nil, startDate: Date? = nil, tags: [Tag]? = nil) {
+            self.availabilityZones = availabilityZones
+            self.capacityPerAvailabilityZone = capacityPerAvailabilityZone
+            self.commitmentDuration = commitmentDuration
+            self.dbCapacityReservationName = dbCapacityReservationName
+            self.dbInstanceClass = dbInstanceClass
+            self.endDate = endDate
+            self.engine = engine
+            self.licenseModel = licenseModel
+            self.startDate = startDate
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationName, name: "dbCapacityReservationName", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationName, name: "dbCapacityReservationName", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationName, name: "dbCapacityReservationName", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+            try self.validate(self.dbInstanceClass, name: "dbInstanceClass", parent: name, max: 30)
+            try self.validate(self.dbInstanceClass, name: "dbInstanceClass", parent: name, min: 5)
+            try self.validate(self.dbInstanceClass, name: "dbInstanceClass", parent: name, pattern: "^db\\.[0-9a-z]{2,6}\\.[0-9a-z\\.]{4,20}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZones = "AvailabilityZones"
+            case capacityPerAvailabilityZone = "CapacityPerAvailabilityZone"
+            case commitmentDuration = "CommitmentDuration"
+            case dbCapacityReservationName = "DBCapacityReservationName"
+            case dbInstanceClass = "DBInstanceClass"
+            case endDate = "EndDate"
+            case engine = "Engine"
+            case licenseModel = "LicenseModel"
+            case startDate = "StartDate"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateDBCapacityReservationResponse: AWSDecodableShape {
+        /// Contains the details of the newly created DB capacity reservation.
+        public let dbCapacityReservation: DBCapacityReservation?
+
+        @inlinable
+        public init(dbCapacityReservation: DBCapacityReservation? = nil) {
+            self.dbCapacityReservation = dbCapacityReservation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbCapacityReservation = "DBCapacityReservation"
+        }
+    }
+
     public struct CreateDBClusterEndpointMessage: AWSEncodableShape {
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
 
@@ -1528,6 +1989,141 @@ extension RDS {
             case excludedMembers = "ExcludedMembers"
             case staticMembers = "StaticMembers"
             case tags = "Tags"
+        }
+    }
+
+    public struct CreateDBClusterGroupMessage: AWSEncodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The name of the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUsername, you must also specify AdminUserPassword. Default: None. An admin user is required when you enable routing.
+        public let adminUsername: String?
+        /// The password for the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUserPassword, you must also specify AdminUsername. Default: None. An admin user is required when you enable routing.
+        public let adminUserPassword: String?
+        /// The number of days for which automated backups of the DB cluster group are retained. Default: 1 Constraints: Must be a value from 1 to 35.
+        public let backupRetentionPeriod: Int?
+        /// Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.
+        public let copyTagsToSnapshot: Bool?
+        /// The identifier for the new DB cluster group. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.
+        public let dbClusterGroupIdentifier: String
+        /// Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.
+        public let deletionProtection: Bool?
+        /// Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false
+        public let enableRouting: Bool?
+        /// The database engine to use for the DB cluster group. All member DB clusters must use this engine. Valid Values:    aurora-mysql - Aurora MySQL-Compatible Edition    aurora-postgresql - Aurora PostgreSQL-Compatible Edition
+        public let engine: String
+        /// The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, which doesn't overlap the preferred maintenance window. Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.
+        public let preferredBackupWindow: String?
+        /// The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap the preferred backup window. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.
+        public let preferredMaintenanceWindow: String?
+        /// The settings of the routing endpoint. Specify this parameter only when EnableRouting is true, and include VpcSubnetIds.
+        public let routingEndpointConfiguration: RoutingEndpointConfiguration?
+        /// Tags to assign to the DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// Tags to assign to resources associated with the DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+
+        @inlinable
+        public init(adminUsername: String? = nil, adminUserPassword: String? = nil, backupRetentionPeriod: Int? = nil, copyTagsToSnapshot: Bool? = nil, dbClusterGroupIdentifier: String, deletionProtection: Bool? = nil, enableRouting: Bool? = nil, engine: String, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, routingEndpointConfiguration: RoutingEndpointConfiguration? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil) {
+            self.adminUsername = adminUsername
+            self.adminUserPassword = adminUserPassword
+            self.backupRetentionPeriod = backupRetentionPeriod
+            self.copyTagsToSnapshot = copyTagsToSnapshot
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.deletionProtection = deletionProtection
+            self.enableRouting = enableRouting
+            self.engine = engine
+            self.preferredBackupWindow = preferredBackupWindow
+            self.preferredMaintenanceWindow = preferredMaintenanceWindow
+            self.routingEndpointConfiguration = routingEndpointConfiguration
+            self.tags = tags
+            self.tagSpecifications = tagSpecifications
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+            try self.routingEndpointConfiguration?.validate(name: "\(name).routingEndpointConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case adminUsername = "AdminUsername"
+            case adminUserPassword = "AdminUserPassword"
+            case backupRetentionPeriod = "BackupRetentionPeriod"
+            case copyTagsToSnapshot = "CopyTagsToSnapshot"
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case deletionProtection = "DeletionProtection"
+            case enableRouting = "EnableRouting"
+            case engine = "Engine"
+            case preferredBackupWindow = "PreferredBackupWindow"
+            case preferredMaintenanceWindow = "PreferredMaintenanceWindow"
+            case routingEndpointConfiguration = "RoutingEndpointConfiguration"
+            case tags = "Tags"
+            case tagSpecifications = "TagSpecifications"
+        }
+    }
+
+    public struct CreateDBClusterGroupResult: AWSDecodableShape {
+        public let dbClusterGroup: DBClusterGroup?
+
+        @inlinable
+        public init(dbClusterGroup: DBClusterGroup? = nil) {
+            self.dbClusterGroup = dbClusterGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroup = "DBClusterGroup"
+        }
+    }
+
+    public struct CreateDBClusterGroupSnapshotMessage: AWSEncodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// The identifier of the DB cluster group to create a snapshot of.
+        public let dbClusterGroupIdentifier: String
+        /// The identifier of the DB cluster group snapshot. This parameter is stored as a lowercase string.
+        public let dbClusterGroupSnapshotIdentifier: String
+        /// Tags to assign to the DB cluster group snapshot.
+        @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+
+        @inlinable
+        public init(dbClusterGroupIdentifier: String, dbClusterGroupSnapshotIdentifier: String, tags: [Tag]? = nil) {
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupSnapshotIdentifier = dbClusterGroupSnapshotIdentifier
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, max: 255)
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, pattern: "^[a-zA-Z0-9:][a-zA-Z0-9:\\-]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupSnapshotIdentifier = "DBClusterGroupSnapshotIdentifier"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateDBClusterGroupSnapshotResult: AWSDecodableShape {
+        /// The DB cluster group snapshot.
+        public let dbClusterGroupSnapshot: DBClusterGroupSnapshot?
+
+        @inlinable
+        public init(dbClusterGroupSnapshot: DBClusterGroupSnapshot? = nil) {
+            self.dbClusterGroupSnapshot = dbClusterGroupSnapshot
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupSnapshot = "DBClusterGroupSnapshot"
         }
     }
 
@@ -1570,7 +2166,7 @@ extension RDS {
         public let dbClusterInstanceClass: String?
         /// The name of the DB cluster parameter group to associate with this DB cluster. If you don't specify a value, then the default DB cluster parameter group for the specified DB engine and version is used. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   If supplied, must match the name of an existing DB cluster parameter group.
         public let dbClusterParameterGroupName: String?
-        /// A DB subnet group to associate with this DB cluster. This setting is required to create a Multi-AZ DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must match the name of an existing DB subnet group.   Example: mydbsubnetgroup
+        /// A DB subnet group to associate with this DB cluster. This setting is required to create a Multi-AZ DB cluster. Valid only for DB clusters inside a VPC. Don't specify it when you set EnableVPCNetworking to false. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must match the name of an existing DB subnet group.   Example: mydbsubnetgroup
         public let dbSubnetGroupName: String?
         /// Reserved for future use.
         public let dbSystemId: String?
@@ -1589,12 +2185,16 @@ extension RDS {
         public let enableHttpEndpoint: Bool?
         /// Specifies whether to enable mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts. By default, mapping isn't enabled. For more information, see  IAM Database Authentication in the Amazon Aurora User Guide or IAM database authentication for MariaDB, MySQL, and PostgreSQL in the Amazon RDS User Guide. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         public let enableIAMDatabaseAuthentication: Bool?
+        /// Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC. Set to true only when you set EnableVPCNetworking to false. A DB cluster can't use VPC networking and an internet access gateway at the same time. Default: false. With WithExpressConfiguration, the default is true. To create a DB cluster with express configuration in a VPC, set this parameter to false. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+        public let enableInternetAccessGateway: Bool?
         /// Specifies whether to enable Aurora Limitless Database. You must enable Aurora Limitless Database to create a DB shard group. Valid for: Aurora DB clusters only  This setting is no longer used. Instead use the ClusterScalabilityType setting.
         public let enableLimitlessDatabase: Bool?
         /// Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances. Valid for: Aurora DB clusters only
         public let enableLocalWriteForwarding: Bool?
         /// Specifies whether to turn on Performance Insights for the DB cluster. For more information, see  Using Amazon Performance Insights in the Amazon RDS User Guide. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         public let enablePerformanceInsights: Bool?
+        /// Specifies whether VPC networking is enabled for the DB cluster. Set to false to create a DB cluster without VPC networking. A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set EnableInternetAccessGateway and EnableIAMDatabaseAuthentication to true, and set MasterUserAuthenticationType to iam-db-auth. Default: true. With WithExpressConfiguration, the default is false. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+        public let enableVPCNetworking: Bool?
         /// The database engine to use for this DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values:    aurora-mysql     aurora-postgresql     mysql     postgres     neptune - For information about using Amazon Neptune, see the  Amazon Neptune User Guide .
         public let engine: String?
         /// The lifecycle type for this DB cluster.  By default, this value is set to open-source-rds-extended-support, which enrolls your DB cluster into Amazon RDS Extended Support. At the end of standard support, you can avoid charges for Extended Support by setting the value to open-source-rds-extended-support-disabled. In this case, creating the DB cluster will fail if the DB major version is past its end of standard support date.  You can use this setting to enroll your DB cluster into Amazon RDS Extended Support. With RDS Extended Support, you can run the selected major engine version on your DB cluster past the end of standard support for that engine version. For more information, see the following sections:   Amazon Aurora - Amazon RDS Extended Support with Amazon Aurora in the Amazon Aurora User Guide    Amazon RDS - Amazon RDS Extended Support with Amazon RDS in the Amazon RDS User Guide    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values: open-source-rds-extended-support | open-source-rds-extended-support-disabled  Default: open-source-rds-extended-support
@@ -1623,7 +2223,7 @@ extension RDS {
         public let monitoringInterval: Int?
         /// The Amazon Resource Name (ARN) for the IAM role that permits RDS to send Enhanced Monitoring metrics to Amazon CloudWatch Logs. An example is arn:aws:iam:123456789012:role/emaccess. For information on creating a monitoring role, see Setting up and enabling Enhanced Monitoring in the Amazon RDS User Guide. If MonitoringInterval is set to a value other than 0, supply a MonitoringRoleArn value. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         public let monitoringRoleArn: String?
-        /// The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL
+        /// The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Don't specify it when you set EnableVPCNetworking to false. Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL
         public let networkType: String?
         /// The option group to associate the DB cluster with. DB clusters are associated with a default option group that can't be modified.
         public let optionGroupName: String?
@@ -1658,14 +2258,14 @@ extension RDS {
         /// Tags to assign to resources associated with the DB cluster. Valid Values:     cluster-auto-backup - The DB cluster's automated backup.
         @OptionalCustomCoding<ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
         public var tagSpecifications: [TagSpecification]?
-        /// A list of EC2 VPC security groups to associate with this DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+        /// A list of EC2 VPC security groups to associate with this DB cluster. Valid only for DB clusters inside a VPC. Don't specify it when you set EnableVPCNetworking to false. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         @OptionalCustomCoding<ArrayCoder<_VpcSecurityGroupIdsEncoding, String>>
         public var vpcSecurityGroupIds: [String]?
-        /// Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  Valid for Cluster Type: Aurora DB clusters
+        /// Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API.  By default, a DB cluster with express configuration doesn't use VPC networking. You connect to it over the internet through an internet access gateway. To create the DB cluster in a VPC instead, set EnableVPCNetworking to true and EnableInternetAccessGateway to false. You can also specify DBSubnetGroupName, VpcSecurityGroupIds, and NetworkType. If you don't specify DBSubnetGroupName, the DB cluster uses the default DB subnet group for your Amazon Web Services account, in your default VPC. A DB cluster with express configuration in a VPC takes longer to become available than one without VPC networking. Valid for Cluster Type: Aurora DB clusters
         public let withExpressConfiguration: Bool?
 
         @inlinable
-        public init(allocatedStorage: Int? = nil, associatedRoles: [DBClusterAssociatedRole]? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZones: [String]? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, characterSetName: String? = nil, clusterScalabilityType: ClusterScalabilityType? = nil, copyTagsToSnapshot: Bool? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, databaseName: String? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, dbSystemId: String? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainIAMRoleName: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableGlobalWriteForwarding: Bool? = nil, enableHttpEndpoint: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enableLimitlessDatabase: Bool? = nil, enableLocalWriteForwarding: Bool? = nil, enablePerformanceInsights: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, globalClusterIdentifier: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserAuthenticationType: MasterUserAuthenticationType? = nil, masterUsername: String? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, preSignedUrl: String? = nil, publiclyAccessible: Bool? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, replicationSourceIdentifier: String? = nil, scalingConfiguration: ScalingConfiguration? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration? = nil, storageEncrypted: Bool? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, vpcSecurityGroupIds: [String]? = nil, withExpressConfiguration: Bool? = nil) {
+        public init(allocatedStorage: Int? = nil, associatedRoles: [DBClusterAssociatedRole]? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZones: [String]? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, characterSetName: String? = nil, clusterScalabilityType: ClusterScalabilityType? = nil, copyTagsToSnapshot: Bool? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, databaseName: String? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, dbSystemId: String? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainIAMRoleName: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableGlobalWriteForwarding: Bool? = nil, enableHttpEndpoint: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enableInternetAccessGateway: Bool? = nil, enableLimitlessDatabase: Bool? = nil, enableLocalWriteForwarding: Bool? = nil, enablePerformanceInsights: Bool? = nil, enableVPCNetworking: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, globalClusterIdentifier: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserAuthenticationType: MasterUserAuthenticationType? = nil, masterUsername: String? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, preSignedUrl: String? = nil, publiclyAccessible: Bool? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, replicationSourceIdentifier: String? = nil, scalingConfiguration: ScalingConfiguration? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration? = nil, storageEncrypted: Bool? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, vpcSecurityGroupIds: [String]? = nil, withExpressConfiguration: Bool? = nil) {
             self.allocatedStorage = allocatedStorage
             self.associatedRoles = associatedRoles
             self.autoMinorVersionUpgrade = autoMinorVersionUpgrade
@@ -1690,9 +2290,11 @@ extension RDS {
             self.enableGlobalWriteForwarding = enableGlobalWriteForwarding
             self.enableHttpEndpoint = enableHttpEndpoint
             self.enableIAMDatabaseAuthentication = enableIAMDatabaseAuthentication
+            self.enableInternetAccessGateway = enableInternetAccessGateway
             self.enableLimitlessDatabase = enableLimitlessDatabase
             self.enableLocalWriteForwarding = enableLocalWriteForwarding
             self.enablePerformanceInsights = enablePerformanceInsights
+            self.enableVPCNetworking = enableVPCNetworking
             self.engine = engine
             self.engineLifecycleSupport = engineLifecycleSupport
             self.engineMode = engineMode
@@ -1763,9 +2365,11 @@ extension RDS {
             case enableGlobalWriteForwarding = "EnableGlobalWriteForwarding"
             case enableHttpEndpoint = "EnableHttpEndpoint"
             case enableIAMDatabaseAuthentication = "EnableIAMDatabaseAuthentication"
+            case enableInternetAccessGateway = "EnableInternetAccessGateway"
             case enableLimitlessDatabase = "EnableLimitlessDatabase"
             case enableLocalWriteForwarding = "EnableLocalWriteForwarding"
             case enablePerformanceInsights = "EnablePerformanceInsights"
+            case enableVPCNetworking = "EnableVPCNetworking"
             case engine = "Engine"
             case engineLifecycleSupport = "EngineLifecycleSupport"
             case engineMode = "EngineMode"
@@ -1925,6 +2529,8 @@ extension RDS {
         public let customIamInstanceProfile: String?
         /// The mode of Database Insights to enable for the DB instance.  Aurora DB instances inherit this value from the DB cluster, so you can't change this value.
         public let databaseInsightsMode: DatabaseInsightsMode?
+        /// The identifier or the name of the DB capacity reservation to associate with this DB instance. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the DB instance uses reserved capacity from the specified reservation. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
+        public let dbCapacityReservationIdentifier: String?
         /// The identifier of the DB cluster that this DB instance will belong to. This setting doesn't apply to RDS Custom DB instances.
         public let dbClusterIdentifier: String?
         /// The compute and memory capacity of the DB instance, for example db.m5.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB instance classes in the Amazon RDS User Guide or Aurora DB instance classes in the Amazon Aurora User Guide.
@@ -2046,7 +2652,7 @@ extension RDS {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupRetentionPeriod: Int? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, characterSetName: String? = nil, copyTagsToSnapshot: Bool? = nil, customIamInstanceProfile: String? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbClusterIdentifier: String? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbName: String? = nil, dbParameterGroupName: String? = nil, dbSecurityGroups: [String]? = nil, dbSubnetGroupName: String? = nil, dbSystemId: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enablePerformanceInsights: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineVersion: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserAuthenticationType: MasterUserAuthenticationType? = nil, masterUsername: String? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, multiTenant: Bool? = nil, ncharCharacterSetName: String? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, promotionTier: Int? = nil, publiclyAccessible: Bool? = nil, storageEncrypted: Bool? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, tdeCredentialArn: String? = nil, tdeCredentialPassword: String? = nil, timezone: String? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupRetentionPeriod: Int? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, characterSetName: String? = nil, copyTagsToSnapshot: Bool? = nil, customIamInstanceProfile: String? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbCapacityReservationIdentifier: String? = nil, dbClusterIdentifier: String? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbName: String? = nil, dbParameterGroupName: String? = nil, dbSecurityGroups: [String]? = nil, dbSubnetGroupName: String? = nil, dbSystemId: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enablePerformanceInsights: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineVersion: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserAuthenticationType: MasterUserAuthenticationType? = nil, masterUsername: String? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, multiTenant: Bool? = nil, ncharCharacterSetName: String? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, promotionTier: Int? = nil, publiclyAccessible: Bool? = nil, storageEncrypted: Bool? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, tdeCredentialArn: String? = nil, tdeCredentialPassword: String? = nil, timezone: String? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.additionalStorageVolumes = additionalStorageVolumes
             self.allocatedStorage = allocatedStorage
             self.autoMinorVersionUpgrade = autoMinorVersionUpgrade
@@ -2058,6 +2664,7 @@ extension RDS {
             self.copyTagsToSnapshot = copyTagsToSnapshot
             self.customIamInstanceProfile = customIamInstanceProfile
             self.databaseInsightsMode = databaseInsightsMode
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
             self.dbClusterIdentifier = dbClusterIdentifier
             self.dbInstanceClass = dbInstanceClass
             self.dbInstanceIdentifier = dbInstanceIdentifier
@@ -2116,6 +2723,12 @@ extension RDS {
             self.vpcSecurityGroupIds = vpcSecurityGroupIds
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case additionalStorageVolumes = "AdditionalStorageVolumes"
             case allocatedStorage = "AllocatedStorage"
@@ -2128,6 +2741,7 @@ extension RDS {
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
             case customIamInstanceProfile = "CustomIamInstanceProfile"
             case databaseInsightsMode = "DatabaseInsightsMode"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
             case dbClusterIdentifier = "DBClusterIdentifier"
             case dbInstanceClass = "DBInstanceClass"
             case dbInstanceIdentifier = "DBInstanceIdentifier"
@@ -2212,6 +2826,8 @@ extension RDS {
         public let customIamInstanceProfile: String?
         /// The mode of Database Insights to enable for the read replica.  This setting isn't supported.
         public let databaseInsightsMode: DatabaseInsightsMode?
+        /// The identifier or the name of the DB capacity reservation to associate with this read replica. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the read replica uses reserved capacity from the specified reservation. A read replica uses one unit of reserved capacity, in the same way as any other DB instance. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the source DB instance must match it. A read replica inherits its license model from the source DB instance.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
+        public let dbCapacityReservationIdentifier: String?
         /// The compute and memory capacity of the read replica, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide. Default: Inherits the value from the source DB instance.
         public let dbInstanceClass: String?
         /// The DB instance identifier of the read replica. This identifier is the unique key that identifies a DB instance. This parameter is stored as a lowercase string.
@@ -2248,7 +2864,7 @@ extension RDS {
         public let enablePerformanceInsights: Bool?
         /// The amount of Provisioned IOPS (input/output operations per second) to initially allocate for the DB instance.
         public let iops: Int?
-        /// The Amazon Web Services KMS key identifier for an encrypted read replica. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. If you create an encrypted read replica in the same Amazon Web Services Region as the source DB instance or Multi-AZ DB cluster, don't specify a value for this parameter. A read replica in the same Amazon Web Services Region is always encrypted with the same KMS key as the source DB instance or cluster. If you create an encrypted read replica in a different Amazon Web Services Region, then you must specify a KMS key identifier for the destination Amazon Web Services Region. KMS keys are specific to the Amazon Web Services Region that they are created in, and you can't use KMS keys from one Amazon Web Services Region in another Amazon Web Services Region. You can't create an encrypted read replica from an unencrypted DB instance or Multi-AZ DB cluster. This setting doesn't apply to RDS Custom, which uses the same KMS key as the primary replica.
+        /// The Amazon Web Services KMS key identifier for an encrypted read replica. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. For a read replica in the same Amazon Web Services Region as the source DB instance or Multi-AZ DB cluster, specifying this parameter is optional. If you specify a KMS key identifier, the read replica is encrypted with that KMS key, which can be different from the KMS key of the source. If you don't specify a value for this parameter, the read replica is encrypted with the same KMS key as the source DB instance or Multi-AZ DB cluster. If you create an encrypted read replica in a different Amazon Web Services Region, then you must specify a KMS key identifier for the destination Amazon Web Services Region. KMS keys are specific to the Amazon Web Services Region that they are created in, and you can't use KMS keys from one Amazon Web Services Region in another Amazon Web Services Region. You can't create an encrypted read replica from an unencrypted DB instance or Multi-AZ DB cluster. This setting doesn't apply to RDS Custom, which uses the same KMS key as the primary replica.
         public let kmsKeyId: String?
         /// The upper limit in gibibytes (GiB) to which Amazon RDS can automatically scale the storage of the DB instance. For more information about this setting, including limitations that apply to it, see  Managing capacity automatically with Amazon RDS storage autoscaling in the Amazon RDS User Guide.
         public let maxAllocatedStorage: Int?
@@ -2299,7 +2915,7 @@ extension RDS {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, copyTagsToSnapshot: Bool? = nil, customIamInstanceProfile: String? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enablePerformanceInsights: Bool? = nil, iops: Int? = nil, kmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preSignedUrl: String? = nil, processorFeatures: [ProcessorFeature]? = nil, publiclyAccessible: Bool? = nil, replicaMode: ReplicaMode? = nil, sourceDBClusterIdentifier: String? = nil, sourceDBInstanceIdentifier: String? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, upgradeStorageConfig: Bool? = nil, useDefaultProcessorFeatures: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, copyTagsToSnapshot: Bool? = nil, customIamInstanceProfile: String? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbCapacityReservationIdentifier: String? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enablePerformanceInsights: Bool? = nil, iops: Int? = nil, kmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preSignedUrl: String? = nil, processorFeatures: [ProcessorFeature]? = nil, publiclyAccessible: Bool? = nil, replicaMode: ReplicaMode? = nil, sourceDBClusterIdentifier: String? = nil, sourceDBInstanceIdentifier: String? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, upgradeStorageConfig: Bool? = nil, useDefaultProcessorFeatures: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.additionalStorageVolumes = additionalStorageVolumes
             self.allocatedStorage = allocatedStorage
             self.autoMinorVersionUpgrade = autoMinorVersionUpgrade
@@ -2309,6 +2925,7 @@ extension RDS {
             self.copyTagsToSnapshot = copyTagsToSnapshot
             self.customIamInstanceProfile = customIamInstanceProfile
             self.databaseInsightsMode = databaseInsightsMode
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
             self.dbInstanceClass = dbInstanceClass
             self.dbInstanceIdentifier = dbInstanceIdentifier
             self.dbParameterGroupName = dbParameterGroupName
@@ -2351,6 +2968,12 @@ extension RDS {
             self.vpcSecurityGroupIds = vpcSecurityGroupIds
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case additionalStorageVolumes = "AdditionalStorageVolumes"
             case allocatedStorage = "AllocatedStorage"
@@ -2361,6 +2984,7 @@ extension RDS {
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
             case customIamInstanceProfile = "CustomIamInstanceProfile"
             case databaseInsightsMode = "DatabaseInsightsMode"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
             case dbInstanceClass = "DBInstanceClass"
             case dbInstanceIdentifier = "DBInstanceIdentifier"
             case dbParameterGroupName = "DBParameterGroupName"
@@ -2790,6 +3414,76 @@ extension RDS {
         }
     }
 
+    public struct CreateDataGroupMessage: AWSEncodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// An optional set of non-secret key-value pairs that contains additional contextual information about the data. For more information, see Encryption context in the Amazon Web Services Key Management Service Developer Guide. You can only include this parameter if you specify the KmsKeyId parameter.
+        @OptionalCustomCoding<StandardDictionaryCoder<String, String>>
+        public var additionalEncryptionContext: [String: String]?
+        /// The name of the data group endpoint. The name must be unique in your Amazon Web Services account in the current Amazon Web Services Region. Specify this parameter only when EnableEndpoint is true.
+        public let dataGroupEndpointName: String?
+        /// The name of the data group. The name must be unique within the DB cluster. Constraints:   For Aurora PostgreSQL, must contain from 1 to 36 letters or numbers.   First character must be a letter.   The name isn't case-sensitive. Amazon RDS stores it in lowercase.
+        public let dataGroupName: String?
+        /// The identifier of the DB cluster to create the data group in.
+        public let dbClusterIdentifier: String?
+        /// Specifies whether to create an endpoint for the data group. The data group endpoint stays the same when the data group moves to another DB cluster. If you enable the endpoint, you must also specify DataGroupEndpointName.
+        public let enableEndpoint: Bool?
+        /// The Amazon Web Services KMS key identifier for the key to use to encrypt the data group. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. If you don't specify a KMS key, the data group uses the same encryption as the DB cluster.
+        public let kmsKeyId: String?
+        /// Tags to assign to the data group.
+        @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+
+        @inlinable
+        public init(additionalEncryptionContext: [String: String]? = nil, dataGroupEndpointName: String? = nil, dataGroupName: String? = nil, dbClusterIdentifier: String? = nil, enableEndpoint: Bool? = nil, kmsKeyId: String? = nil, tags: [Tag]? = nil) {
+            self.additionalEncryptionContext = additionalEncryptionContext
+            self.dataGroupEndpointName = dataGroupEndpointName
+            self.dataGroupName = dataGroupName
+            self.dbClusterIdentifier = dbClusterIdentifier
+            self.enableEndpoint = enableEndpoint
+            self.kmsKeyId = kmsKeyId
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataGroupEndpointName, name: "dataGroupEndpointName", parent: name, max: 63)
+            try self.validate(self.dataGroupEndpointName, name: "dataGroupEndpointName", parent: name, min: 1)
+            try self.validate(self.dataGroupEndpointName, name: "dataGroupEndpointName", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*$")
+            try self.validate(self.dataGroupName, name: "dataGroupName", parent: name, max: 63)
+            try self.validate(self.dataGroupName, name: "dataGroupName", parent: name, min: 1)
+            try self.validate(self.dataGroupName, name: "dataGroupName", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*$")
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, max: 255)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, pattern: "^[A-Za-z][0-9A-Za-z-:._]*$")
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, min: 1)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, pattern: "^[a-zA-Z0-9_:\\-\\/]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalEncryptionContext = "AdditionalEncryptionContext"
+            case dataGroupEndpointName = "DataGroupEndpointName"
+            case dataGroupName = "DataGroupName"
+            case dbClusterIdentifier = "DBClusterIdentifier"
+            case enableEndpoint = "EnableEndpoint"
+            case kmsKeyId = "KmsKeyId"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateDataGroupResult: AWSDecodableShape {
+        public let dataGroup: DataGroup?
+
+        @inlinable
+        public init(dataGroup: DataGroup? = nil) {
+            self.dataGroup = dataGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroup = "DataGroup"
+        }
+    }
+
     public struct CreateEventSubscriptionMessage: AWSEncodableShape {
         public struct _EventCategoriesEncoding: ArrayCoderProperties { public static let member = "EventCategory" }
         public struct _SourceIdsEncoding: ArrayCoderProperties { public static let member = "SourceId" }
@@ -2923,6 +3617,8 @@ extension RDS {
         public var additionalEncryptionContext: [String: String]?
         /// Data filtering options for the integration. For more information, see Data filtering for Aurora zero-ETL integrations with Amazon Redshift or Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift.
         public let dataFilter: String?
+        /// Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.
+        public let dataRules: String?
         /// A description of the integration.
         public let description: String?
         /// The name of the integration.
@@ -2937,9 +3633,10 @@ extension RDS {
         public let targetArn: String?
 
         @inlinable
-        public init(additionalEncryptionContext: [String: String]? = nil, dataFilter: String? = nil, description: String? = nil, integrationName: String? = nil, kmsKeyId: String? = nil, sourceArn: String? = nil, tags: [Tag]? = nil, targetArn: String? = nil) {
+        public init(additionalEncryptionContext: [String: String]? = nil, dataFilter: String? = nil, dataRules: String? = nil, description: String? = nil, integrationName: String? = nil, kmsKeyId: String? = nil, sourceArn: String? = nil, tags: [Tag]? = nil, targetArn: String? = nil) {
             self.additionalEncryptionContext = additionalEncryptionContext
             self.dataFilter = dataFilter
+            self.dataRules = dataRules
             self.description = description
             self.integrationName = integrationName
             self.kmsKeyId = kmsKeyId
@@ -2952,6 +3649,8 @@ extension RDS {
             try self.validate(self.dataFilter, name: "dataFilter", parent: name, max: 25600)
             try self.validate(self.dataFilter, name: "dataFilter", parent: name, min: 1)
             try self.validate(self.dataFilter, name: "dataFilter", parent: name, pattern: "^[a-zA-Z0-9_ \"\\\\\\-$,*.:?+\\/]*$")
+            try self.validate(self.dataRules, name: "dataRules", parent: name, max: 2097152)
+            try self.validate(self.dataRules, name: "dataRules", parent: name, min: 1)
             try self.validate(self.description, name: "description", parent: name, max: 1000)
             try self.validate(self.description, name: "description", parent: name, pattern: ".*")
             try self.validate(self.integrationName, name: "integrationName", parent: name, max: 63)
@@ -2967,6 +3666,7 @@ extension RDS {
         private enum CodingKeys: String, CodingKey {
             case additionalEncryptionContext = "AdditionalEncryptionContext"
             case dataFilter = "DataFilter"
+            case dataRules = "DataRules"
             case description = "Description"
             case integrationName = "IntegrationName"
             case kmsKeyId = "KMSKeyId"
@@ -3101,6 +3801,95 @@ extension RDS {
         }
     }
 
+    public struct DBCapacityReservation: AWSDecodableShape {
+        public struct _AvailableCapacityPerAvailabilityZoneListEncoding: ArrayCoderProperties { public static let member = "AvailableCapacityPerAvailabilityZone" }
+        public struct _TagListEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// The unused capacity of the reservation, reported for each Availability Zone of the reservation. Each entry names one Availability Zone, and it reports the number of DB instances that remain available in that Availability Zone. Amazon RDS reports available capacity only for a reservation that is in the active state and not past its end date. Otherwise, each entry reports an available capacity of 0. A future-dated reservation that hasn't started reports 0, and a reservation that Amazon RDS is modifying reports 0. A reservation reports the pending state while Amazon RDS modifies it. Therefore, a reservation in the active state that reports no available capacity has no unused capacity.
+        @OptionalCustomCoding<ArrayCoder<_AvailableCapacityPerAvailabilityZoneListEncoding, AvailableCapacityPerAvailabilityZone>>
+        public var availableCapacityPerAvailabilityZoneList: [AvailableCapacityPerAvailabilityZone]?
+        /// The capacity commitment of the reservation. Amazon RDS returns this object only for a future-dated reservation.
+        public let commitmentInfo: DBCapacityReservationCommitmentInfo?
+        /// The date and time when the reservation was created, in Universal Coordinated Time (UTC).
+        public let createDate: Date?
+        /// The Amazon Resource Name (ARN) of the DB capacity reservation.
+        public let dbCapacityReservationArn: String?
+        /// The unique identifier of the DB capacity reservation. The identifier has the prefix dbcr-. Every other DB capacity reservation operation takes this identifier.
+        public let dbCapacityReservationIdentifier: String?
+        /// The name that you specified for the DB capacity reservation.
+        public let dbCapacityReservationName: String?
+        /// The DB instance class for the reserved capacity. You specify this value when you create the reservation, and you can't change it afterward.
+        public let dbInstanceClass: String?
+        /// The date and time when the reservation expires, in Universal Coordinated Time (UTC). Amazon RDS doesn't return this value if the reservation doesn't expire.  A DB instance that uses the reservation keeps running after the reservation expires. It continues on unreserved capacity, and Amazon RDS doesn't stop it or modify it. However, Amazon RDS no longer reserves capacity for the DB instance. Amazon RDS might later move the DB instance to different hardware, for example during hardware maintenance. That move can fail when the Amazon Web Services Region has insufficient capacity for the DB instance class.
+        public let endDate: Date?
+        /// The database engine for the reserved capacity. You specify this value when you create the reservation, and you can't change it afterward.
+        public let engine: String?
+        /// The license model for the reserved capacity. Amazon RDS returns this value only for a reservation that reserves capacity for a specific license model. Amazon RDS doesn't return this value for a reservation whose database engine doesn't support a license model. A DB instance launches into the reservation only when the license model of the DB instance matches this value. For a reservation that holds no license model, Amazon RDS applies no license model check at launch. Valid Values:   RDS for Microsoft SQL Server Enterprise Edition and Standard Edition - license-included | bring-your-own-media    RDS for Microsoft SQL Server Developer Edition - bring-your-own-license    RDS for Oracle - bring-your-own-license | license-included    RDS for Db2 Standard Edition and Advanced Edition - bring-your-own-license | marketplace-license    For RDS for Db2 Standard Edition and Advanced Edition, a reservation created without a license model holds bring-your-own-license.
+        public let licenseModel: String?
+        /// The number of DB instances that Amazon RDS reserves in each Availability Zone of the reservation. This value matches the CapacityPerAvailabilityZone parameter of the request. The total reserved capacity is this value multiplied by the number of Availability Zones of the reservation.
+        public let reservedCapacityPerAvailabilityZone: Int?
+        /// The date and time when a future-dated reservation starts, in Universal Coordinated Time (UTC). Amazon RDS doesn't return this value for a reservation that started immediately.
+        public let startDate: Date?
+        /// The current state of the DB capacity reservation. A DB instance can use the reservation in the active state only. Valid Values:    active - Amazon RDS holds the reserved capacity, and a DB instance can use it.    pending - The reservation isn't ready to use yet. Amazon RDS is creating the reserved capacity, or it is applying a requested modification.    assessing - Amazon RDS is evaluating the request for a future-dated reservation.    scheduled - Amazon RDS accepted a future-dated reservation, and the reservation is waiting for its start date.    delayed - Amazon RDS couldn't provide the reserved capacity of a future-dated reservation by its start date.    unsupported - Amazon RDS can't fulfill the future-dated reservation as requested.    expired - The reservation passed its end date. Amazon RDS releases the reserved capacity.    cancelled - You cancelled the reservation, and Amazon RDS released the reserved capacity.    failed - Amazon RDS couldn't reserve the capacity.   The values assessing, scheduled, delayed, and unsupported apply to a future-dated reservation only.
+        public let state: DBCapacityReservationState?
+        /// The tags associated with the DB capacity reservation.
+        @OptionalCustomCoding<ArrayCoder<_TagListEncoding, Tag>>
+        public var tagList: [Tag]?
+
+        @inlinable
+        public init(availableCapacityPerAvailabilityZoneList: [AvailableCapacityPerAvailabilityZone]? = nil, commitmentInfo: DBCapacityReservationCommitmentInfo? = nil, createDate: Date? = nil, dbCapacityReservationArn: String? = nil, dbCapacityReservationIdentifier: String? = nil, dbCapacityReservationName: String? = nil, dbInstanceClass: String? = nil, endDate: Date? = nil, engine: String? = nil, licenseModel: String? = nil, reservedCapacityPerAvailabilityZone: Int? = nil, startDate: Date? = nil, state: DBCapacityReservationState? = nil, tagList: [Tag]? = nil) {
+            self.availableCapacityPerAvailabilityZoneList = availableCapacityPerAvailabilityZoneList
+            self.commitmentInfo = commitmentInfo
+            self.createDate = createDate
+            self.dbCapacityReservationArn = dbCapacityReservationArn
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
+            self.dbCapacityReservationName = dbCapacityReservationName
+            self.dbInstanceClass = dbInstanceClass
+            self.endDate = endDate
+            self.engine = engine
+            self.licenseModel = licenseModel
+            self.reservedCapacityPerAvailabilityZone = reservedCapacityPerAvailabilityZone
+            self.startDate = startDate
+            self.state = state
+            self.tagList = tagList
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availableCapacityPerAvailabilityZoneList = "AvailableCapacityPerAvailabilityZoneList"
+            case commitmentInfo = "CommitmentInfo"
+            case createDate = "CreateDate"
+            case dbCapacityReservationArn = "DBCapacityReservationArn"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
+            case dbCapacityReservationName = "DBCapacityReservationName"
+            case dbInstanceClass = "DBInstanceClass"
+            case endDate = "EndDate"
+            case engine = "Engine"
+            case licenseModel = "LicenseModel"
+            case reservedCapacityPerAvailabilityZone = "ReservedCapacityPerAvailabilityZone"
+            case startDate = "StartDate"
+            case state = "State"
+            case tagList = "TagList"
+        }
+    }
+
+    public struct DBCapacityReservationCommitmentInfo: AWSDecodableShape {
+        /// The date and time when the commitment ends, in Universal Coordinated Time (UTC). This date reports the capacity commitment that Amazon RDS granted. Amazon RDS can grant a shorter capacity commitment than you request in CommitmentDuration. Therefore, this date can fall earlier than StartDate plus CommitmentDuration.
+        public let commitmentEndDate: Date?
+        /// The number of DB instances that Amazon RDS holds in each Availability Zone of the reservation for the length of the commitment.
+        public let committedCapacityPerAvailabilityZone: Int?
+
+        @inlinable
+        public init(commitmentEndDate: Date? = nil, committedCapacityPerAvailabilityZone: Int? = nil) {
+            self.commitmentEndDate = commitmentEndDate
+            self.committedCapacityPerAvailabilityZone = committedCapacityPerAvailabilityZone
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case commitmentEndDate = "CommitmentEndDate"
+            case committedCapacityPerAvailabilityZone = "CommittedCapacityPerAvailabilityZone"
+        }
+    }
+
     public struct DBCluster: AWSDecodableShape {
         public struct _AssociatedRolesEncoding: ArrayCoderProperties { public static let member = "DBClusterRole" }
         public struct _AvailabilityZonesEncoding: ArrayCoderProperties { public static let member = "AvailabilityZone" }
@@ -3155,6 +3944,8 @@ extension RDS {
         public let copyTagsToSnapshot: Bool?
         /// Indicates whether the DB cluster is a clone of a DB cluster owned by a different Amazon Web Services account.
         public let crossAccountClone: Bool?
+        /// Specifies whether the DB cluster contains data groups that you created.
+        public let customDataGroupPresent: Bool?
         /// The custom endpoints associated with the DB cluster.
         @OptionalCustomCoding<StandardArrayCoder<String>>
         public var customEndpoints: [String]?
@@ -3162,8 +3953,14 @@ extension RDS {
         public let databaseInsightsMode: DatabaseInsightsMode?
         /// The name of the initial database that was specified for the DB cluster when it was created, if one was provided. This same name is returned for the life of the DB cluster.
         public let databaseName: String?
+        /// The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain.
+        public let dataGroupDomainIdentifier: String?
         /// The Amazon Resource Name (ARN) for the DB cluster.
         public let dbClusterArn: String?
+        /// The identifier of the DB cluster group that the DB cluster belongs to. This value is returned only for a DB cluster that belongs to a DB cluster group.
+        public let dbClusterGroupIdentifier: String?
+        /// The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number. This value is returned only for a DB cluster that belongs to a DB cluster group.
+        public let dbClusterGroupUpgradeWave: Int?
         /// The user-supplied identifier for the DB cluster. This identifier is the unique key that identifies a DB cluster.
         public let dbClusterIdentifier: String?
         /// The name of the compute and memory capacity class of the DB instance. This setting is only for non-Aurora Multi-AZ DB clusters.
@@ -3216,7 +4013,7 @@ extension RDS {
         public let httpEndpointEnabled: Bool?
         /// Indicates whether the mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts is enabled.
         public let iamDatabaseAuthenticationEnabled: Bool?
-        /// Indicates whether the DB cluster has internet-based connectivity enabled through an internet access gateway. This setting is applicable only for Aurora PostgreSQL clusters created through express configuration.
+        /// Indicates whether the DB cluster has internet-based connectivity enabled through an internet access gateway. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
         public let internetAccessGatewayEnabled: Bool?
         /// The next time you can modify the DB cluster to use the aurora-iopt1 storage type. This setting is only for Aurora DB clusters.
         public let ioOptimizedNextAllowedModificationTime: Date?
@@ -3278,7 +4075,7 @@ extension RDS {
         /// Reserved for future use.
         @OptionalCustomCoding<ArrayCoder<_StatusInfosEncoding, DBClusterStatusInfo>>
         public var statusInfos: [DBClusterStatusInfo]?
-        /// Indicates whether the DB cluster is encrypted.
+        /// Specifies whether the DB cluster is encrypted with an Amazon Web Services managed key or a customer managed key. If the DB cluster is encrypted with an Amazon Web Services owned key, this value is false and StorageEncryptionType is sse-rds. In that case, the data at rest is still encrypted. To determine how the data at rest is protected, use StorageEncryptionType.
         public let storageEncrypted: Bool?
         /// The type of encryption used to protect data at rest in the DB cluster. Possible values:    none - The DB cluster is not encrypted.    sse-rds - The DB cluster is encrypted using an Amazon Web Services owned KMS key.    sse-kms - The DB cluster is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key.
         public let storageEncryptionType: StorageEncryptionType?
@@ -3290,14 +4087,14 @@ extension RDS {
         public var tagList: [Tag]?
         /// This data type represents the order in which the clusters are upgraded.   [first] - Typically used for development or testing environments.   [second] - Default order for resources not specifically configured.   [last] - Usually reserved for production environments.
         public let upgradeRolloutOrder: UpgradeRolloutOrder?
-        /// Indicates whether the DB cluster uses VPC-based networking. This setting is applicable only for Aurora PostgreSQL clusters created through express configuration.
+        /// Indicates whether the DB cluster uses VPC-based networking. The value is false only for an Aurora PostgreSQL DB cluster without VPC networking. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         public let vpcNetworkingEnabled: Bool?
         /// The list of VPC security groups that the DB cluster belongs to.
         @OptionalCustomCoding<ArrayCoder<_VpcSecurityGroupsEncoding, VpcSecurityGroupMembership>>
         public var vpcSecurityGroups: [VpcSecurityGroupMembership]?
 
         @inlinable
-        public init(activityStreamKinesisStreamName: String? = nil, activityStreamKmsKeyId: String? = nil, activityStreamMode: ActivityStreamMode? = nil, activityStreamStatus: ActivityStreamStatus? = nil, allocatedStorage: Int? = nil, associatedRoles: [DBClusterRole]? = nil, automaticRestartTime: Date? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZones: [String]? = nil, awsBackupRecoveryPointArn: String? = nil, backtrackConsumedChangeRecords: Int64? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, capacity: Int? = nil, certificateDetails: CertificateDetails? = nil, characterSetName: String? = nil, cloneGroupId: String? = nil, clusterCreateTime: Date? = nil, clusterScalabilityType: ClusterScalabilityType? = nil, copyTagsToSnapshot: Bool? = nil, crossAccountClone: Bool? = nil, customEndpoints: [String]? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, databaseName: String? = nil, dbClusterArn: String? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterMembers: [DBClusterMember]? = nil, dbClusterOptionGroupMemberships: [DBClusterOptionGroupStatus]? = nil, dbClusterParameterGroup: String? = nil, dbClusterResourceId: String? = nil, dbSubnetGroup: String? = nil, dbSystemId: String? = nil, deletionProtection: Bool? = nil, domainMemberships: [DomainMembership]? = nil, earliestBacktrackTime: Date? = nil, earliestRestorableTime: Date? = nil, enabledCloudwatchLogsExports: [String]? = nil, endpoint: String? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, globalClusterIdentifier: String? = nil, globalWriteForwardingRequested: Bool? = nil, globalWriteForwardingStatus: WriteForwardingStatus? = nil, hostedZoneId: String? = nil, httpEndpointEnabled: Bool? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, internetAccessGatewayEnabled: Bool? = nil, ioOptimizedNextAllowedModificationTime: Date? = nil, iops: Int? = nil, kmsKeyId: String? = nil, latestRestorableTime: Date? = nil, limitlessDatabase: LimitlessDatabase? = nil, localWriteForwardingStatus: LocalWriteForwardingStatus? = nil, masterUsername: String? = nil, masterUserSecret: MasterUserSecret? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, pendingModifiedValues: ClusterPendingModifiedValues? = nil, percentProgress: String? = nil, performanceInsightsEnabled: Bool? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, readerEndpoint: String? = nil, readReplicaIdentifiers: [String]? = nil, replicationSourceIdentifier: String? = nil, scalingConfigurationInfo: ScalingConfigurationInfo? = nil, serverlessV2PlatformVersion: String? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfigurationInfo? = nil, status: String? = nil, statusInfos: [DBClusterStatusInfo]? = nil, storageEncrypted: Bool? = nil, storageEncryptionType: StorageEncryptionType? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tagList: [Tag]? = nil, upgradeRolloutOrder: UpgradeRolloutOrder? = nil, vpcNetworkingEnabled: Bool? = nil, vpcSecurityGroups: [VpcSecurityGroupMembership]? = nil) {
+        public init(activityStreamKinesisStreamName: String? = nil, activityStreamKmsKeyId: String? = nil, activityStreamMode: ActivityStreamMode? = nil, activityStreamStatus: ActivityStreamStatus? = nil, allocatedStorage: Int? = nil, associatedRoles: [DBClusterRole]? = nil, automaticRestartTime: Date? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZones: [String]? = nil, awsBackupRecoveryPointArn: String? = nil, backtrackConsumedChangeRecords: Int64? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, capacity: Int? = nil, certificateDetails: CertificateDetails? = nil, characterSetName: String? = nil, cloneGroupId: String? = nil, clusterCreateTime: Date? = nil, clusterScalabilityType: ClusterScalabilityType? = nil, copyTagsToSnapshot: Bool? = nil, crossAccountClone: Bool? = nil, customDataGroupPresent: Bool? = nil, customEndpoints: [String]? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, databaseName: String? = nil, dataGroupDomainIdentifier: String? = nil, dbClusterArn: String? = nil, dbClusterGroupIdentifier: String? = nil, dbClusterGroupUpgradeWave: Int? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterMembers: [DBClusterMember]? = nil, dbClusterOptionGroupMemberships: [DBClusterOptionGroupStatus]? = nil, dbClusterParameterGroup: String? = nil, dbClusterResourceId: String? = nil, dbSubnetGroup: String? = nil, dbSystemId: String? = nil, deletionProtection: Bool? = nil, domainMemberships: [DomainMembership]? = nil, earliestBacktrackTime: Date? = nil, earliestRestorableTime: Date? = nil, enabledCloudwatchLogsExports: [String]? = nil, endpoint: String? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, globalClusterIdentifier: String? = nil, globalWriteForwardingRequested: Bool? = nil, globalWriteForwardingStatus: WriteForwardingStatus? = nil, hostedZoneId: String? = nil, httpEndpointEnabled: Bool? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, internetAccessGatewayEnabled: Bool? = nil, ioOptimizedNextAllowedModificationTime: Date? = nil, iops: Int? = nil, kmsKeyId: String? = nil, latestRestorableTime: Date? = nil, limitlessDatabase: LimitlessDatabase? = nil, localWriteForwardingStatus: LocalWriteForwardingStatus? = nil, masterUsername: String? = nil, masterUserSecret: MasterUserSecret? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, pendingModifiedValues: ClusterPendingModifiedValues? = nil, percentProgress: String? = nil, performanceInsightsEnabled: Bool? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, readerEndpoint: String? = nil, readReplicaIdentifiers: [String]? = nil, replicationSourceIdentifier: String? = nil, scalingConfigurationInfo: ScalingConfigurationInfo? = nil, serverlessV2PlatformVersion: String? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfigurationInfo? = nil, status: String? = nil, statusInfos: [DBClusterStatusInfo]? = nil, storageEncrypted: Bool? = nil, storageEncryptionType: StorageEncryptionType? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tagList: [Tag]? = nil, upgradeRolloutOrder: UpgradeRolloutOrder? = nil, vpcNetworkingEnabled: Bool? = nil, vpcSecurityGroups: [VpcSecurityGroupMembership]? = nil) {
             self.activityStreamKinesisStreamName = activityStreamKinesisStreamName
             self.activityStreamKmsKeyId = activityStreamKmsKeyId
             self.activityStreamMode = activityStreamMode
@@ -3319,10 +4116,14 @@ extension RDS {
             self.clusterScalabilityType = clusterScalabilityType
             self.copyTagsToSnapshot = copyTagsToSnapshot
             self.crossAccountClone = crossAccountClone
+            self.customDataGroupPresent = customDataGroupPresent
             self.customEndpoints = customEndpoints
             self.databaseInsightsMode = databaseInsightsMode
             self.databaseName = databaseName
+            self.dataGroupDomainIdentifier = dataGroupDomainIdentifier
             self.dbClusterArn = dbClusterArn
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupUpgradeWave = dbClusterGroupUpgradeWave
             self.dbClusterIdentifier = dbClusterIdentifier
             self.dbClusterInstanceClass = dbClusterInstanceClass
             self.dbClusterMembers = dbClusterMembers
@@ -3410,10 +4211,14 @@ extension RDS {
             case clusterScalabilityType = "ClusterScalabilityType"
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
             case crossAccountClone = "CrossAccountClone"
+            case customDataGroupPresent = "CustomDataGroupPresent"
             case customEndpoints = "CustomEndpoints"
             case databaseInsightsMode = "DatabaseInsightsMode"
             case databaseName = "DatabaseName"
+            case dataGroupDomainIdentifier = "DataGroupDomainIdentifier"
             case dbClusterArn = "DBClusterArn"
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupUpgradeWave = "DBClusterGroupUpgradeWave"
             case dbClusterIdentifier = "DBClusterIdentifier"
             case dbClusterInstanceClass = "DBClusterInstanceClass"
             case dbClusterMembers = "DBClusterMembers"
@@ -3519,6 +4324,8 @@ extension RDS {
         public let backupRetentionPeriod: Int?
         /// The time when the DB cluster was created, in Universal Coordinated Time (UTC).
         public let clusterCreateTime: Date?
+        /// Specifies whether the automated backup contains data groups that you created.
+        public let customDataGroupPresent: Bool?
         /// The Amazon Resource Name (ARN) for the source DB cluster.
         public let dbClusterArn: String?
         /// The Amazon Resource Name (ARN) for the automated backups.
@@ -3566,12 +4373,13 @@ extension RDS {
         public let vpcId: String?
 
         @inlinable
-        public init(allocatedStorage: Int? = nil, availabilityZones: [String]? = nil, awsBackupRecoveryPointArn: String? = nil, backupRetentionPeriod: Int? = nil, clusterCreateTime: Date? = nil, dbClusterArn: String? = nil, dbClusterAutomatedBackupsArn: String? = nil, dbClusterIdentifier: String? = nil, dbClusterResourceId: String? = nil, engine: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, iops: Int? = nil, kmsKeyId: String? = nil, licenseModel: String? = nil, masterUsername: String? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, region: String? = nil, restoreWindow: RestoreWindow? = nil, status: String? = nil, storageEncrypted: Bool? = nil, storageEncryptionType: StorageEncryptionType? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tagList: [Tag]? = nil, vpcId: String? = nil) {
+        public init(allocatedStorage: Int? = nil, availabilityZones: [String]? = nil, awsBackupRecoveryPointArn: String? = nil, backupRetentionPeriod: Int? = nil, clusterCreateTime: Date? = nil, customDataGroupPresent: Bool? = nil, dbClusterArn: String? = nil, dbClusterAutomatedBackupsArn: String? = nil, dbClusterIdentifier: String? = nil, dbClusterResourceId: String? = nil, engine: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, iops: Int? = nil, kmsKeyId: String? = nil, licenseModel: String? = nil, masterUsername: String? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, region: String? = nil, restoreWindow: RestoreWindow? = nil, status: String? = nil, storageEncrypted: Bool? = nil, storageEncryptionType: StorageEncryptionType? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tagList: [Tag]? = nil, vpcId: String? = nil) {
             self.allocatedStorage = allocatedStorage
             self.availabilityZones = availabilityZones
             self.awsBackupRecoveryPointArn = awsBackupRecoveryPointArn
             self.backupRetentionPeriod = backupRetentionPeriod
             self.clusterCreateTime = clusterCreateTime
+            self.customDataGroupPresent = customDataGroupPresent
             self.dbClusterArn = dbClusterArn
             self.dbClusterAutomatedBackupsArn = dbClusterAutomatedBackupsArn
             self.dbClusterIdentifier = dbClusterIdentifier
@@ -3603,6 +4411,7 @@ extension RDS {
             case awsBackupRecoveryPointArn = "AwsBackupRecoveryPointArn"
             case backupRetentionPeriod = "BackupRetentionPeriod"
             case clusterCreateTime = "ClusterCreateTime"
+            case customDataGroupPresent = "CustomDataGroupPresent"
             case dbClusterArn = "DBClusterArn"
             case dbClusterAutomatedBackupsArn = "DBClusterAutomatedBackupsArn"
             case dbClusterIdentifier = "DBClusterIdentifier"
@@ -3808,6 +4617,333 @@ extension RDS {
         }
     }
 
+    public struct DBClusterGroup: AWSDecodableShape {
+        public struct _DBClusterGroupMembersEncoding: ArrayCoderProperties { public static let member = "DBClusterGroupMember" }
+        public struct _TagListEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// The name of the admin user that the routing endpoint uses to connect to the member DB clusters.
+        public let adminUsername: String?
+        /// The number of days for which automated backups of the DB cluster group are retained.
+        public let backupRetentionPeriod: Int?
+        /// Specifies whether tags are copied from the DB cluster group to snapshots of the DB cluster group.
+        public let copyTagsToSnapshot: Bool?
+        /// The Amazon Resource Name (ARN) for the DB cluster group.
+        public let dbClusterGroupArn: String?
+        /// The time when the DB cluster group was created, in Universal Coordinated Time (UTC).
+        public let dbClusterGroupCreateTime: Date?
+        /// The identifier of the DB cluster group.
+        public let dbClusterGroupIdentifier: String?
+        /// The DB clusters that are members of the DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_DBClusterGroupMembersEncoding, DBClusterGroupMember>>
+        public var dbClusterGroupMembers: [DBClusterGroupMember]?
+        /// The Amazon Web Services Region-unique, immutable identifier for the DB cluster group.
+        public let dbClusterGroupResourceId: String?
+        /// Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled.
+        public let deletionProtection: Bool?
+        /// The earliest time to which the DB cluster group can be restored with point-in-time restore.
+        public let earliestRestorableTime: Date?
+        /// The database engine used by the DB cluster group.
+        public let engine: String?
+        /// The latest time to which the DB cluster group can be restored with point-in-time restore.
+        public let latestRestorableTime: Date?
+        /// The highest engine version among the member DB clusters of the DB cluster group.
+        public let maxEngineVersion: String?
+        /// The lowest engine version among the member DB clusters of the DB cluster group.
+        public let minEngineVersion: String?
+        /// Changes to the DB cluster group that are pending.
+        public let pendingModifiedValues: DBClusterGroupPendingModifiedValues?
+        /// The daily time range during which automated backups are created, in Universal Coordinated Time (UTC).
+        public let preferredBackupWindow: String?
+        /// The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).
+        public let preferredMaintenanceWindow: String?
+        /// Specifies whether routing is enabled for the DB cluster group.
+        public let routingEnabled: Bool?
+        /// The details of the routing endpoint of the DB cluster group. This element is returned only when routing is enabled.
+        public let routingEndpointConfigurationInfo: RoutingEndpointConfigurationInfo?
+        /// The status of the DB cluster group. Valid Values:    creating - Amazon RDS is creating the DB cluster group.    available - The DB cluster group is ready to use.    modifying - Amazon RDS is applying a change to the DB cluster group.    deleting - Amazon RDS is deleting the DB cluster group.    incompatible-restore - Amazon RDS couldn't restore the DB cluster group.
+        public let status: DBClusterGroupStatus?
+        /// The tags assigned to the DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_TagListEncoding, Tag>>
+        public var tagList: [Tag]?
+
+        @inlinable
+        public init(adminUsername: String? = nil, backupRetentionPeriod: Int? = nil, copyTagsToSnapshot: Bool? = nil, dbClusterGroupArn: String? = nil, dbClusterGroupCreateTime: Date? = nil, dbClusterGroupIdentifier: String? = nil, dbClusterGroupMembers: [DBClusterGroupMember]? = nil, dbClusterGroupResourceId: String? = nil, deletionProtection: Bool? = nil, earliestRestorableTime: Date? = nil, engine: String? = nil, latestRestorableTime: Date? = nil, maxEngineVersion: String? = nil, minEngineVersion: String? = nil, pendingModifiedValues: DBClusterGroupPendingModifiedValues? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, routingEnabled: Bool? = nil, routingEndpointConfigurationInfo: RoutingEndpointConfigurationInfo? = nil, status: DBClusterGroupStatus? = nil, tagList: [Tag]? = nil) {
+            self.adminUsername = adminUsername
+            self.backupRetentionPeriod = backupRetentionPeriod
+            self.copyTagsToSnapshot = copyTagsToSnapshot
+            self.dbClusterGroupArn = dbClusterGroupArn
+            self.dbClusterGroupCreateTime = dbClusterGroupCreateTime
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupMembers = dbClusterGroupMembers
+            self.dbClusterGroupResourceId = dbClusterGroupResourceId
+            self.deletionProtection = deletionProtection
+            self.earliestRestorableTime = earliestRestorableTime
+            self.engine = engine
+            self.latestRestorableTime = latestRestorableTime
+            self.maxEngineVersion = maxEngineVersion
+            self.minEngineVersion = minEngineVersion
+            self.pendingModifiedValues = pendingModifiedValues
+            self.preferredBackupWindow = preferredBackupWindow
+            self.preferredMaintenanceWindow = preferredMaintenanceWindow
+            self.routingEnabled = routingEnabled
+            self.routingEndpointConfigurationInfo = routingEndpointConfigurationInfo
+            self.status = status
+            self.tagList = tagList
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case adminUsername = "AdminUsername"
+            case backupRetentionPeriod = "BackupRetentionPeriod"
+            case copyTagsToSnapshot = "CopyTagsToSnapshot"
+            case dbClusterGroupArn = "DBClusterGroupArn"
+            case dbClusterGroupCreateTime = "DBClusterGroupCreateTime"
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupMembers = "DBClusterGroupMembers"
+            case dbClusterGroupResourceId = "DBClusterGroupResourceId"
+            case deletionProtection = "DeletionProtection"
+            case earliestRestorableTime = "EarliestRestorableTime"
+            case engine = "Engine"
+            case latestRestorableTime = "LatestRestorableTime"
+            case maxEngineVersion = "MaxEngineVersion"
+            case minEngineVersion = "MinEngineVersion"
+            case pendingModifiedValues = "PendingModifiedValues"
+            case preferredBackupWindow = "PreferredBackupWindow"
+            case preferredMaintenanceWindow = "PreferredMaintenanceWindow"
+            case routingEnabled = "RoutingEnabled"
+            case routingEndpointConfigurationInfo = "RoutingEndpointConfigurationInfo"
+            case status = "Status"
+            case tagList = "TagList"
+        }
+    }
+
+    public struct DBClusterGroupAutomatedBackup: AWSDecodableShape {
+        public struct _TagListEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// The number of days for which the automated backups are retained.
+        public let backupRetentionPeriod: Int?
+        /// The Amazon Resource Name (ARN) for the DB cluster group.
+        public let dbClusterGroupArn: String?
+        /// The Amazon Resource Name (ARN) for the automated backups of the DB cluster group.
+        public let dbClusterGroupAutomatedBackupArn: String?
+        /// The time when the DB cluster group was created, in Universal Coordinated Time (UTC).
+        public let dbClusterGroupCreateTime: Date?
+        /// The identifier of the DB cluster group.
+        public let dbClusterGroupIdentifier: String?
+        /// The resource ID of the DB cluster group.
+        public let dbClusterGroupResourceId: String?
+        /// The database engine used by the DB cluster group.
+        public let engine: DBClusterGroupEngine?
+        /// The daily time range during which automated backups are created, in Universal Coordinated Time (UTC).
+        public let preferredBackupWindow: String?
+        /// The Amazon Web Services Region of the automated backups.
+        public let region: String?
+        /// The earliest and latest times to which you can restore the DB cluster group from these automated backups.
+        public let restoreWindow: RestoreWindow?
+        /// The status of the automated backups. Valid Values:    creating - Amazon RDS is creating the automated backups.    active - Amazon RDS is backing up the DB cluster group.    retained - The DB cluster group was deleted and Amazon RDS kept its automated backups.    deleting - Amazon RDS is deleting the automated backups.   The status is retained for the automated backups of a deleted DB cluster group.
+        public let status: DBClusterGroupAutomatedBackupStatus?
+        /// The tags assigned to the automated backups of the DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_TagListEncoding, Tag>>
+        public var tagList: [Tag]?
+
+        @inlinable
+        public init(backupRetentionPeriod: Int? = nil, dbClusterGroupArn: String? = nil, dbClusterGroupAutomatedBackupArn: String? = nil, dbClusterGroupCreateTime: Date? = nil, dbClusterGroupIdentifier: String? = nil, dbClusterGroupResourceId: String? = nil, engine: DBClusterGroupEngine? = nil, preferredBackupWindow: String? = nil, region: String? = nil, restoreWindow: RestoreWindow? = nil, status: DBClusterGroupAutomatedBackupStatus? = nil, tagList: [Tag]? = nil) {
+            self.backupRetentionPeriod = backupRetentionPeriod
+            self.dbClusterGroupArn = dbClusterGroupArn
+            self.dbClusterGroupAutomatedBackupArn = dbClusterGroupAutomatedBackupArn
+            self.dbClusterGroupCreateTime = dbClusterGroupCreateTime
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupResourceId = dbClusterGroupResourceId
+            self.engine = engine
+            self.preferredBackupWindow = preferredBackupWindow
+            self.region = region
+            self.restoreWindow = restoreWindow
+            self.status = status
+            self.tagList = tagList
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case backupRetentionPeriod = "BackupRetentionPeriod"
+            case dbClusterGroupArn = "DBClusterGroupArn"
+            case dbClusterGroupAutomatedBackupArn = "DBClusterGroupAutomatedBackupArn"
+            case dbClusterGroupCreateTime = "DBClusterGroupCreateTime"
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupResourceId = "DBClusterGroupResourceId"
+            case engine = "Engine"
+            case preferredBackupWindow = "PreferredBackupWindow"
+            case region = "Region"
+            case restoreWindow = "RestoreWindow"
+            case status = "Status"
+            case tagList = "TagList"
+        }
+    }
+
+    public struct DBClusterGroupAutomatedBackupMember: AWSDecodableShape {
+        /// The identifier of the DB cluster.
+        public let dbClusterIdentifier: String?
+        /// The resource ID of the DB cluster.
+        public let dbClusterResourceId: String?
+        /// Specifies whether mapping of Identity and Access Management (IAM) accounts to database accounts is enabled for the DB cluster.
+        public let enableIAMDatabaseAuthentication: Bool?
+        /// The engine version of the DB cluster.
+        public let engineVersion: String?
+        /// The Amazon Web Services Key Management Service (Amazon Web Services KMS) key identifier for the encrypted DB cluster.
+        public let kmsKeyId: String?
+        /// The time interval during which the DB cluster was a member of the DB cluster group.
+        public let membershipInterval: MembershipInterval?
+        /// The type of encryption used to protect the storage of the DB cluster.
+        public let storageEncryptionType: StorageEncryptionType?
+
+        @inlinable
+        public init(dbClusterIdentifier: String? = nil, dbClusterResourceId: String? = nil, enableIAMDatabaseAuthentication: Bool? = nil, engineVersion: String? = nil, kmsKeyId: String? = nil, membershipInterval: MembershipInterval? = nil, storageEncryptionType: StorageEncryptionType? = nil) {
+            self.dbClusterIdentifier = dbClusterIdentifier
+            self.dbClusterResourceId = dbClusterResourceId
+            self.enableIAMDatabaseAuthentication = enableIAMDatabaseAuthentication
+            self.engineVersion = engineVersion
+            self.kmsKeyId = kmsKeyId
+            self.membershipInterval = membershipInterval
+            self.storageEncryptionType = storageEncryptionType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterIdentifier = "DBClusterIdentifier"
+            case dbClusterResourceId = "DBClusterResourceId"
+            case enableIAMDatabaseAuthentication = "EnableIAMDatabaseAuthentication"
+            case engineVersion = "EngineVersion"
+            case kmsKeyId = "KmsKeyId"
+            case membershipInterval = "MembershipInterval"
+            case storageEncryptionType = "StorageEncryptionType"
+        }
+    }
+
+    public struct DBClusterGroupMember: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) for the DB cluster.
+        public let dbClusterArn: String?
+
+        @inlinable
+        public init(dbClusterArn: String? = nil) {
+            self.dbClusterArn = dbClusterArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterArn = "DBClusterArn"
+        }
+    }
+
+    public struct DBClusterGroupMemberSnapshot: AWSDecodableShape {
+        /// The identifier of the DB cluster.
+        public let dbClusterIdentifier: String?
+        /// The resource ID of the DB cluster.
+        public let dbClusterResourceId: String?
+        /// The engine version of the DB cluster.
+        public let engineVersion: String?
+        /// The Amazon Web Services KMS key identifier for the encrypted DB cluster snapshot.
+        public let kmsKeyId: String?
+        /// The type of encryption used to protect the storage of the DB cluster snapshot.
+        public let storageEncryptionType: StorageEncryptionType?
+
+        @inlinable
+        public init(dbClusterIdentifier: String? = nil, dbClusterResourceId: String? = nil, engineVersion: String? = nil, kmsKeyId: String? = nil, storageEncryptionType: StorageEncryptionType? = nil) {
+            self.dbClusterIdentifier = dbClusterIdentifier
+            self.dbClusterResourceId = dbClusterResourceId
+            self.engineVersion = engineVersion
+            self.kmsKeyId = kmsKeyId
+            self.storageEncryptionType = storageEncryptionType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterIdentifier = "DBClusterIdentifier"
+            case dbClusterResourceId = "DBClusterResourceId"
+            case engineVersion = "EngineVersion"
+            case kmsKeyId = "KmsKeyId"
+            case storageEncryptionType = "StorageEncryptionType"
+        }
+    }
+
+    public struct DBClusterGroupPendingModifiedValues: AWSDecodableShape {
+        /// The engine version that the member DB clusters of the DB cluster group will be upgraded to.
+        public let engineVersion: String?
+
+        @inlinable
+        public init(engineVersion: String? = nil) {
+            self.engineVersion = engineVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case engineVersion = "EngineVersion"
+        }
+    }
+
+    public struct DBClusterGroupSnapshot: AWSDecodableShape {
+        public struct _DBClusterGroupMemberSnapshotsEncoding: ArrayCoderProperties { public static let member = "DBClusterGroupMemberSnapshot" }
+        public struct _TagListEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// The name of the admin user of the DB cluster group when the snapshot was taken.
+        public let adminUsername: String?
+        /// The backup retention period of the DB cluster group when the snapshot was taken.
+        public let backupRetentionPeriod: Int?
+        /// The identifier of the DB cluster group that the snapshot was created from.
+        public let dbClusterGroupIdentifier: String?
+        /// The snapshots of the member DB clusters.
+        @OptionalCustomCoding<ArrayCoder<_DBClusterGroupMemberSnapshotsEncoding, DBClusterGroupMemberSnapshot>>
+        public var dbClusterGroupMemberSnapshots: [DBClusterGroupMemberSnapshot]?
+        /// The resource ID of the DB cluster group that the snapshot was created from.
+        public let dbClusterGroupResourceId: String?
+        /// The Amazon Resource Name (ARN) for the DB cluster group snapshot.
+        public let dbClusterGroupSnapshotArn: String?
+        /// The identifier of the DB cluster group snapshot.
+        public let dbClusterGroupSnapshotIdentifier: String?
+        /// The database engine of the DB cluster group that the snapshot was created from.
+        public let engine: DBClusterGroupEngine?
+        /// The preferred backup window of the DB cluster group when the snapshot was taken.
+        public let preferredBackupWindow: String?
+        /// The time when the snapshot was taken, in Universal Coordinated Time (UTC).
+        public let snapshotCreateTime: Date?
+        /// The point in time that the data in the snapshot reflects, in Universal Coordinated Time (UTC).
+        public let snapshotDatabaseTime: Date?
+        /// The type of the DB cluster group snapshot. Valid Values:    manual - You created the snapshot.    automated - Amazon RDS created the snapshot as an automated backup.    awsbackup - Amazon Web Services Backup created the snapshot.
+        public let snapshotType: DBClusterGroupSnapshotType?
+        /// The status of the DB cluster group snapshot. Valid Values:    creating - Amazon RDS is creating the snapshot.    available - The snapshot is ready to use.    deleting - Amazon RDS is deleting the snapshot.    failed - Amazon RDS couldn't create the snapshot.
+        public let status: DBClusterGroupSnapshotStatus?
+        /// The tags assigned to the DB cluster group snapshot.
+        @OptionalCustomCoding<ArrayCoder<_TagListEncoding, Tag>>
+        public var tagList: [Tag]?
+
+        @inlinable
+        public init(adminUsername: String? = nil, backupRetentionPeriod: Int? = nil, dbClusterGroupIdentifier: String? = nil, dbClusterGroupMemberSnapshots: [DBClusterGroupMemberSnapshot]? = nil, dbClusterGroupResourceId: String? = nil, dbClusterGroupSnapshotArn: String? = nil, dbClusterGroupSnapshotIdentifier: String? = nil, engine: DBClusterGroupEngine? = nil, preferredBackupWindow: String? = nil, snapshotCreateTime: Date? = nil, snapshotDatabaseTime: Date? = nil, snapshotType: DBClusterGroupSnapshotType? = nil, status: DBClusterGroupSnapshotStatus? = nil, tagList: [Tag]? = nil) {
+            self.adminUsername = adminUsername
+            self.backupRetentionPeriod = backupRetentionPeriod
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupMemberSnapshots = dbClusterGroupMemberSnapshots
+            self.dbClusterGroupResourceId = dbClusterGroupResourceId
+            self.dbClusterGroupSnapshotArn = dbClusterGroupSnapshotArn
+            self.dbClusterGroupSnapshotIdentifier = dbClusterGroupSnapshotIdentifier
+            self.engine = engine
+            self.preferredBackupWindow = preferredBackupWindow
+            self.snapshotCreateTime = snapshotCreateTime
+            self.snapshotDatabaseTime = snapshotDatabaseTime
+            self.snapshotType = snapshotType
+            self.status = status
+            self.tagList = tagList
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case adminUsername = "AdminUsername"
+            case backupRetentionPeriod = "BackupRetentionPeriod"
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupMemberSnapshots = "DBClusterGroupMemberSnapshots"
+            case dbClusterGroupResourceId = "DBClusterGroupResourceId"
+            case dbClusterGroupSnapshotArn = "DBClusterGroupSnapshotArn"
+            case dbClusterGroupSnapshotIdentifier = "DBClusterGroupSnapshotIdentifier"
+            case engine = "Engine"
+            case preferredBackupWindow = "PreferredBackupWindow"
+            case snapshotCreateTime = "SnapshotCreateTime"
+            case snapshotDatabaseTime = "SnapshotDatabaseTime"
+            case snapshotType = "SnapshotType"
+            case status = "Status"
+            case tagList = "TagList"
+        }
+    }
+
     public struct DBClusterMember: AWSDecodableShape {
         /// Specifies the status of the DB cluster parameter group for this member of the DB cluster.
         public let dbClusterParameterGroupStatus: String?
@@ -3990,6 +5126,8 @@ extension RDS {
         public let backupRetentionPeriod: Int?
         /// The time when the DB cluster was created, in Universal Coordinated Time (UTC).
         public let clusterCreateTime: Date?
+        /// Specifies whether the DB cluster snapshot contains data groups that you created.
+        public let customDataGroupPresent: Bool?
         /// The DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
         public let dbClusterIdentifier: String?
         /// The resource ID of the DB cluster that this DB cluster snapshot was created from.
@@ -4026,9 +5164,9 @@ extension RDS {
         public let snapshotType: String?
         /// If the DB cluster snapshot was copied from a source DB cluster snapshot, the Amazon Resource Name (ARN) for the source DB cluster snapshot, otherwise, a null value.
         public let sourceDBClusterSnapshotArn: String?
-        /// The status of this DB cluster snapshot. Valid statuses are the following:    available     copying     creating
+        /// The status of this DB cluster snapshot. Valid statuses are the following:    available     copying     creating     deleted     failed
         public let status: String?
-        /// Indicates whether the DB cluster snapshot is encrypted.
+        /// Specifies whether the DB cluster snapshot is encrypted with an Amazon Web Services managed key or a customer managed key. If the DB cluster snapshot is encrypted with an Amazon Web Services owned key, this value is false and StorageEncryptionType is sse-rds. In that case, the data at rest is still encrypted. To determine how the data at rest is protected, use StorageEncryptionType.
         public let storageEncrypted: Bool?
         /// The type of encryption used to protect data at rest in the DB cluster snapshot. Possible values:    none - The DB cluster snapshot is not encrypted.    sse-rds - The DB cluster snapshot is encrypted using an Amazon Web Services owned KMS key.    sse-kms - The DB cluster snapshot is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key.
         public let storageEncryptionType: StorageEncryptionType?
@@ -4042,11 +5180,12 @@ extension RDS {
         public let vpcId: String?
 
         @inlinable
-        public init(allocatedStorage: Int? = nil, availabilityZones: [String]? = nil, backupRetentionPeriod: Int? = nil, clusterCreateTime: Date? = nil, dbClusterIdentifier: String? = nil, dbClusterResourceId: String? = nil, dbClusterSnapshotArn: String? = nil, dbClusterSnapshotIdentifier: String? = nil, dbSystemId: String? = nil, engine: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, kmsKeyId: String? = nil, licenseModel: String? = nil, masterUsername: String? = nil, percentProgress: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, snapshotCreateTime: Date? = nil, snapshotType: String? = nil, sourceDBClusterSnapshotArn: String? = nil, status: String? = nil, storageEncrypted: Bool? = nil, storageEncryptionType: StorageEncryptionType? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tagList: [Tag]? = nil, vpcId: String? = nil) {
+        public init(allocatedStorage: Int? = nil, availabilityZones: [String]? = nil, backupRetentionPeriod: Int? = nil, clusterCreateTime: Date? = nil, customDataGroupPresent: Bool? = nil, dbClusterIdentifier: String? = nil, dbClusterResourceId: String? = nil, dbClusterSnapshotArn: String? = nil, dbClusterSnapshotIdentifier: String? = nil, dbSystemId: String? = nil, engine: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, kmsKeyId: String? = nil, licenseModel: String? = nil, masterUsername: String? = nil, percentProgress: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, snapshotCreateTime: Date? = nil, snapshotType: String? = nil, sourceDBClusterSnapshotArn: String? = nil, status: String? = nil, storageEncrypted: Bool? = nil, storageEncryptionType: StorageEncryptionType? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tagList: [Tag]? = nil, vpcId: String? = nil) {
             self.allocatedStorage = allocatedStorage
             self.availabilityZones = availabilityZones
             self.backupRetentionPeriod = backupRetentionPeriod
             self.clusterCreateTime = clusterCreateTime
+            self.customDataGroupPresent = customDataGroupPresent
             self.dbClusterIdentifier = dbClusterIdentifier
             self.dbClusterResourceId = dbClusterResourceId
             self.dbClusterSnapshotArn = dbClusterSnapshotArn
@@ -4079,6 +5218,7 @@ extension RDS {
             case availabilityZones = "AvailabilityZones"
             case backupRetentionPeriod = "BackupRetentionPeriod"
             case clusterCreateTime = "ClusterCreateTime"
+            case customDataGroupPresent = "CustomDataGroupPresent"
             case dbClusterIdentifier = "DBClusterIdentifier"
             case dbClusterResourceId = "DbClusterResourceId"
             case dbClusterSnapshotArn = "DBClusterSnapshotArn"
@@ -4146,6 +5286,49 @@ extension RDS {
         private enum CodingKeys: String, CodingKey {
             case dbClusterSnapshotAttributes = "DBClusterSnapshotAttributes"
             case dbClusterSnapshotIdentifier = "DBClusterSnapshotIdentifier"
+        }
+    }
+
+    public struct DBClusterSnapshotDataGroup: AWSDecodableShape {
+        /// The encryption context for the data group.
+        @OptionalCustomCoding<StandardDictionaryCoder<String, String>>
+        public var additionalEncryptionContext: [String: String]?
+        /// The identifier of the data group.
+        public let dataGroupIdentifier: String?
+        /// The name of the data group.
+        public let dataGroupName: String?
+        /// The identifier of the DB cluster that the snapshot was created from.
+        public let dbClusterIdentifier: String?
+        /// The time when the DB cluster snapshot was created, in Universal Coordinated Time (UTC).
+        public let dbClusterSnapshotCreateTime: Date?
+        /// The identifier of the DB cluster snapshot.
+        public let dbClusterSnapshotIdentifier: String?
+        /// The Amazon Web Services KMS key ARN for the key used to encrypt the data group.
+        public let kmsKeyId: String?
+        /// The type of encryption used to protect data at rest in the data group. Possible values:    none – The data group isn't encrypted.    sse-rds – The data group is encrypted using an Amazon Web Services owned KMS key.    sse-kms – The data group is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key.
+        public let storageEncryptionType: StorageEncryptionType?
+
+        @inlinable
+        public init(additionalEncryptionContext: [String: String]? = nil, dataGroupIdentifier: String? = nil, dataGroupName: String? = nil, dbClusterIdentifier: String? = nil, dbClusterSnapshotCreateTime: Date? = nil, dbClusterSnapshotIdentifier: String? = nil, kmsKeyId: String? = nil, storageEncryptionType: StorageEncryptionType? = nil) {
+            self.additionalEncryptionContext = additionalEncryptionContext
+            self.dataGroupIdentifier = dataGroupIdentifier
+            self.dataGroupName = dataGroupName
+            self.dbClusterIdentifier = dbClusterIdentifier
+            self.dbClusterSnapshotCreateTime = dbClusterSnapshotCreateTime
+            self.dbClusterSnapshotIdentifier = dbClusterSnapshotIdentifier
+            self.kmsKeyId = kmsKeyId
+            self.storageEncryptionType = storageEncryptionType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalEncryptionContext = "AdditionalEncryptionContext"
+            case dataGroupIdentifier = "DataGroupIdentifier"
+            case dataGroupName = "DataGroupName"
+            case dbClusterIdentifier = "DBClusterIdentifier"
+            case dbClusterSnapshotCreateTime = "DBClusterSnapshotCreateTime"
+            case dbClusterSnapshotIdentifier = "DBClusterSnapshotIdentifier"
+            case kmsKeyId = "KmsKeyId"
+            case storageEncryptionType = "StorageEncryptionType"
         }
     }
 
@@ -4267,6 +5450,10 @@ extension RDS {
         public let supportsBabelfish: Bool?
         /// Indicates whether the engine version supports rotating the server certificate without rebooting the DB instance.
         public let supportsCertificateRotationWithoutRestart: Bool?
+        /// Specifies whether the DB engine version supports data groups.
+        public let supportsDataGroups: Bool?
+        /// Indicates whether you can add DB clusters that run this DB engine version to a DB cluster group.
+        public let supportsDBClusterGroup: Bool?
         /// Indicates whether you can use Aurora global databases with a specific DB engine version.
         public let supportsGlobalDatabases: Bool?
         /// Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift.
@@ -4288,7 +5475,7 @@ extension RDS {
         public var validUpgradeTarget: [UpgradeTarget]?
 
         @inlinable
-        public init(createTime: Date? = nil, customDBEngineVersionManifest: String? = nil, databaseInstallationFiles: [String]? = nil, databaseInstallationFilesS3BucketName: String? = nil, databaseInstallationFilesS3Prefix: String? = nil, dbEngineDescription: String? = nil, dbEngineMediaType: String? = nil, dbEngineVersionArn: String? = nil, dbEngineVersionDescription: String? = nil, dbParameterGroupFamily: String? = nil, defaultCharacterSet: CharacterSet? = nil, engine: String? = nil, engineVersion: String? = nil, exportableLogTypes: [String]? = nil, failureReason: String? = nil, image: CustomDBEngineVersionAMI? = nil, kmsKeyId: String? = nil, majorEngineVersion: String? = nil, serverlessV2FeaturesSupport: ServerlessV2FeaturesSupport? = nil, status: String? = nil, supportedCACertificateIdentifiers: [String]? = nil, supportedCharacterSets: [CharacterSet]? = nil, supportedEngineModes: [String]? = nil, supportedFeatureNames: [String]? = nil, supportedNcharCharacterSets: [CharacterSet]? = nil, supportedTimezones: [Timezone]? = nil, supportsBabelfish: Bool? = nil, supportsCertificateRotationWithoutRestart: Bool? = nil, supportsGlobalDatabases: Bool? = nil, supportsIntegrations: Bool? = nil, supportsLimitlessDatabase: Bool? = nil, supportsLocalWriteForwarding: Bool? = nil, supportsLogExportsToCloudwatchLogs: Bool? = nil, supportsParallelQuery: Bool? = nil, supportsReadReplica: Bool? = nil, tagList: [Tag]? = nil, validUpgradeTarget: [UpgradeTarget]? = nil) {
+        public init(createTime: Date? = nil, customDBEngineVersionManifest: String? = nil, databaseInstallationFiles: [String]? = nil, databaseInstallationFilesS3BucketName: String? = nil, databaseInstallationFilesS3Prefix: String? = nil, dbEngineDescription: String? = nil, dbEngineMediaType: String? = nil, dbEngineVersionArn: String? = nil, dbEngineVersionDescription: String? = nil, dbParameterGroupFamily: String? = nil, defaultCharacterSet: CharacterSet? = nil, engine: String? = nil, engineVersion: String? = nil, exportableLogTypes: [String]? = nil, failureReason: String? = nil, image: CustomDBEngineVersionAMI? = nil, kmsKeyId: String? = nil, majorEngineVersion: String? = nil, serverlessV2FeaturesSupport: ServerlessV2FeaturesSupport? = nil, status: String? = nil, supportedCACertificateIdentifiers: [String]? = nil, supportedCharacterSets: [CharacterSet]? = nil, supportedEngineModes: [String]? = nil, supportedFeatureNames: [String]? = nil, supportedNcharCharacterSets: [CharacterSet]? = nil, supportedTimezones: [Timezone]? = nil, supportsBabelfish: Bool? = nil, supportsCertificateRotationWithoutRestart: Bool? = nil, supportsDataGroups: Bool? = nil, supportsDBClusterGroup: Bool? = nil, supportsGlobalDatabases: Bool? = nil, supportsIntegrations: Bool? = nil, supportsLimitlessDatabase: Bool? = nil, supportsLocalWriteForwarding: Bool? = nil, supportsLogExportsToCloudwatchLogs: Bool? = nil, supportsParallelQuery: Bool? = nil, supportsReadReplica: Bool? = nil, tagList: [Tag]? = nil, validUpgradeTarget: [UpgradeTarget]? = nil) {
             self.createTime = createTime
             self.customDBEngineVersionManifest = customDBEngineVersionManifest
             self.databaseInstallationFiles = databaseInstallationFiles
@@ -4317,6 +5504,8 @@ extension RDS {
             self.supportedTimezones = supportedTimezones
             self.supportsBabelfish = supportsBabelfish
             self.supportsCertificateRotationWithoutRestart = supportsCertificateRotationWithoutRestart
+            self.supportsDataGroups = supportsDataGroups
+            self.supportsDBClusterGroup = supportsDBClusterGroup
             self.supportsGlobalDatabases = supportsGlobalDatabases
             self.supportsIntegrations = supportsIntegrations
             self.supportsLimitlessDatabase = supportsLimitlessDatabase
@@ -4357,6 +5546,8 @@ extension RDS {
             case supportedTimezones = "SupportedTimezones"
             case supportsBabelfish = "SupportsBabelfish"
             case supportsCertificateRotationWithoutRestart = "SupportsCertificateRotationWithoutRestart"
+            case supportsDataGroups = "SupportsDataGroups"
+            case supportsDBClusterGroup = "SupportsDBClusterGroup"
             case supportsGlobalDatabases = "SupportsGlobalDatabases"
             case supportsIntegrations = "SupportsIntegrations"
             case supportsLimitlessDatabase = "SupportsLimitlessDatabase"
@@ -4452,6 +5643,8 @@ extension RDS {
         public let customIamInstanceProfile: String?
         /// The mode of Database Insights that is enabled for the instance.
         public let databaseInsightsMode: DatabaseInsightsMode?
+        /// The identifier of the DB capacity reservation associated with this DB instance. Amazon RDS doesn't return this value if the DB instance doesn't use a DB capacity reservation.
+        public let dbCapacityReservationIdentifier: String?
         /// If the DB instance is a member of a DB cluster, indicates the name of the DB cluster that the DB instance is a member of.
         public let dbClusterIdentifier: String?
         /// The Amazon Resource Name (ARN) for the DB instance.
@@ -4552,6 +5745,8 @@ extension RDS {
         public let preferredBackupWindow: String?
         /// The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).
         public let preferredMaintenanceWindow: String?
+        /// Specifies the connection endpoint for the DB instance that currently has the primary role. This endpoint points to the new primary DB instance after a switchover, so you don't have to connect to a different DNS name. A read replica reports the same primary endpoint as the DB instance it replicates from. When you promote a read replica, it reports its own primary endpoint.
+        public let primaryEndpoint: PrimaryEndpoint?
         /// The number of CPU cores and the number of threads per core for the DB instance class of the DB instance.
         @OptionalCustomCoding<ArrayCoder<_ProcessorFeaturesEncoding, ProcessorFeature>>
         public var processorFeatures: [ProcessorFeature]?
@@ -4600,12 +5795,14 @@ extension RDS {
         public let timezone: String?
         /// This data type represents the order in which the instances are upgraded.   [first] - Typically used for development or testing environments.   [second] - Default order for resources not specifically configured.   [last] - Usually reserved for production environments.
         public let upgradeRolloutOrder: UpgradeRolloutOrder?
+        /// Indicates whether the DB instance uses VPC networking. For a DB instance in an Aurora PostgreSQL DB cluster without VPC networking, the value is false.
+        public let vpcNetworkingEnabled: Bool?
         /// The list of Amazon EC2 VPC security groups that the DB instance belongs to.
         @OptionalCustomCoding<ArrayCoder<_VpcSecurityGroupsEncoding, VpcSecurityGroupMembership>>
         public var vpcSecurityGroups: [VpcSecurityGroupMembership]?
 
         @inlinable
-        public init(activityStreamEngineNativeAuditFieldsIncluded: Bool? = nil, activityStreamKinesisStreamName: String? = nil, activityStreamKmsKeyId: String? = nil, activityStreamMode: ActivityStreamMode? = nil, activityStreamPolicyStatus: ActivityStreamPolicyStatus? = nil, activityStreamStatus: ActivityStreamStatus? = nil, additionalStorageVolumes: [AdditionalStorageVolumeOutput]? = nil, allocatedStorage: Int? = nil, associatedRoles: [DBInstanceRole]? = nil, automaticRestartTime: Date? = nil, automationMode: AutomationMode? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, awsBackupRecoveryPointArn: String? = nil, backupRetentionPeriod: Int? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, certificateDetails: CertificateDetails? = nil, characterSetName: String? = nil, copyTagsToSnapshot: Bool? = nil, customerOwnedIpEnabled: Bool? = nil, customIamInstanceProfile: String? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbClusterIdentifier: String? = nil, dbInstanceArn: String? = nil, dbInstanceAutomatedBackupsReplications: [DBInstanceAutomatedBackupsReplication]? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbInstancePort: Int? = nil, dbInstanceStatus: String? = nil, dbiResourceId: String? = nil, dbName: String? = nil, dbParameterGroups: [DBParameterGroupStatus]? = nil, dbSecurityGroups: [DBSecurityGroupMembership]? = nil, dbSubnetGroup: DBSubnetGroup? = nil, dbSystemId: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domainMemberships: [DomainMembership]? = nil, enabledCloudwatchLogsExports: [String]? = nil, endpoint: Endpoint? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineVersion: String? = nil, enhancedMonitoringResourceArn: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, instanceCreateTime: Date? = nil, iops: Int? = nil, isStorageConfigUpgradeAvailable: Bool? = nil, kmsKeyId: String? = nil, latestRestorableTime: Date? = nil, licenseModel: String? = nil, listenerEndpoint: Endpoint? = nil, masterUsername: String? = nil, masterUserSecret: MasterUserSecret? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, multiTenant: Bool? = nil, ncharCharacterSetName: String? = nil, networkType: String? = nil, optionGroupMemberships: [OptionGroupMembership]? = nil, pendingModifiedValues: PendingModifiedValues? = nil, percentProgress: String? = nil, performanceInsightsEnabled: Bool? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, promotionTier: Int? = nil, publiclyAccessible: Bool? = nil, readReplicaDBClusterIdentifiers: [String]? = nil, readReplicaDBInstanceIdentifiers: [String]? = nil, readReplicaSourceDBClusterIdentifier: String? = nil, readReplicaSourceDBInstanceIdentifier: String? = nil, replicaMode: ReplicaMode? = nil, resumeFullAutomationModeTime: Date? = nil, secondaryAvailabilityZone: String? = nil, statusInfos: [DBInstanceStatusInfo]? = nil, storageEncrypted: Bool? = nil, storageEncryptionType: StorageEncryptionType? = nil, storageOperationPercentProgress: Int? = nil, storageOperationStatus: String? = nil, storageThroughput: Int? = nil, storageType: String? = nil, storageVolumeStatus: String? = nil, tagList: [Tag]? = nil, tdeCredentialArn: String? = nil, timezone: String? = nil, upgradeRolloutOrder: UpgradeRolloutOrder? = nil, vpcSecurityGroups: [VpcSecurityGroupMembership]? = nil) {
+        public init(activityStreamEngineNativeAuditFieldsIncluded: Bool? = nil, activityStreamKinesisStreamName: String? = nil, activityStreamKmsKeyId: String? = nil, activityStreamMode: ActivityStreamMode? = nil, activityStreamPolicyStatus: ActivityStreamPolicyStatus? = nil, activityStreamStatus: ActivityStreamStatus? = nil, additionalStorageVolumes: [AdditionalStorageVolumeOutput]? = nil, allocatedStorage: Int? = nil, associatedRoles: [DBInstanceRole]? = nil, automaticRestartTime: Date? = nil, automationMode: AutomationMode? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, awsBackupRecoveryPointArn: String? = nil, backupRetentionPeriod: Int? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, certificateDetails: CertificateDetails? = nil, characterSetName: String? = nil, copyTagsToSnapshot: Bool? = nil, customerOwnedIpEnabled: Bool? = nil, customIamInstanceProfile: String? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbCapacityReservationIdentifier: String? = nil, dbClusterIdentifier: String? = nil, dbInstanceArn: String? = nil, dbInstanceAutomatedBackupsReplications: [DBInstanceAutomatedBackupsReplication]? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbInstancePort: Int? = nil, dbInstanceStatus: String? = nil, dbiResourceId: String? = nil, dbName: String? = nil, dbParameterGroups: [DBParameterGroupStatus]? = nil, dbSecurityGroups: [DBSecurityGroupMembership]? = nil, dbSubnetGroup: DBSubnetGroup? = nil, dbSystemId: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domainMemberships: [DomainMembership]? = nil, enabledCloudwatchLogsExports: [String]? = nil, endpoint: Endpoint? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineVersion: String? = nil, enhancedMonitoringResourceArn: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, instanceCreateTime: Date? = nil, iops: Int? = nil, isStorageConfigUpgradeAvailable: Bool? = nil, kmsKeyId: String? = nil, latestRestorableTime: Date? = nil, licenseModel: String? = nil, listenerEndpoint: Endpoint? = nil, masterUsername: String? = nil, masterUserSecret: MasterUserSecret? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, multiTenant: Bool? = nil, ncharCharacterSetName: String? = nil, networkType: String? = nil, optionGroupMemberships: [OptionGroupMembership]? = nil, pendingModifiedValues: PendingModifiedValues? = nil, percentProgress: String? = nil, performanceInsightsEnabled: Bool? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, primaryEndpoint: PrimaryEndpoint? = nil, processorFeatures: [ProcessorFeature]? = nil, promotionTier: Int? = nil, publiclyAccessible: Bool? = nil, readReplicaDBClusterIdentifiers: [String]? = nil, readReplicaDBInstanceIdentifiers: [String]? = nil, readReplicaSourceDBClusterIdentifier: String? = nil, readReplicaSourceDBInstanceIdentifier: String? = nil, replicaMode: ReplicaMode? = nil, resumeFullAutomationModeTime: Date? = nil, secondaryAvailabilityZone: String? = nil, statusInfos: [DBInstanceStatusInfo]? = nil, storageEncrypted: Bool? = nil, storageEncryptionType: StorageEncryptionType? = nil, storageOperationPercentProgress: Int? = nil, storageOperationStatus: String? = nil, storageThroughput: Int? = nil, storageType: String? = nil, storageVolumeStatus: String? = nil, tagList: [Tag]? = nil, tdeCredentialArn: String? = nil, timezone: String? = nil, upgradeRolloutOrder: UpgradeRolloutOrder? = nil, vpcNetworkingEnabled: Bool? = nil, vpcSecurityGroups: [VpcSecurityGroupMembership]? = nil) {
             self.activityStreamEngineNativeAuditFieldsIncluded = activityStreamEngineNativeAuditFieldsIncluded
             self.activityStreamKinesisStreamName = activityStreamKinesisStreamName
             self.activityStreamKmsKeyId = activityStreamKmsKeyId
@@ -4629,6 +5826,7 @@ extension RDS {
             self.customerOwnedIpEnabled = customerOwnedIpEnabled
             self.customIamInstanceProfile = customIamInstanceProfile
             self.databaseInsightsMode = databaseInsightsMode
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
             self.dbClusterIdentifier = dbClusterIdentifier
             self.dbInstanceArn = dbInstanceArn
             self.dbInstanceAutomatedBackupsReplications = dbInstanceAutomatedBackupsReplications
@@ -4676,6 +5874,7 @@ extension RDS {
             self.performanceInsightsRetentionPeriod = performanceInsightsRetentionPeriod
             self.preferredBackupWindow = preferredBackupWindow
             self.preferredMaintenanceWindow = preferredMaintenanceWindow
+            self.primaryEndpoint = primaryEndpoint
             self.processorFeatures = processorFeatures
             self.promotionTier = promotionTier
             self.publiclyAccessible = publiclyAccessible
@@ -4698,6 +5897,7 @@ extension RDS {
             self.tdeCredentialArn = tdeCredentialArn
             self.timezone = timezone
             self.upgradeRolloutOrder = upgradeRolloutOrder
+            self.vpcNetworkingEnabled = vpcNetworkingEnabled
             self.vpcSecurityGroups = vpcSecurityGroups
         }
 
@@ -4725,6 +5925,7 @@ extension RDS {
             case customerOwnedIpEnabled = "CustomerOwnedIpEnabled"
             case customIamInstanceProfile = "CustomIamInstanceProfile"
             case databaseInsightsMode = "DatabaseInsightsMode"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
             case dbClusterIdentifier = "DBClusterIdentifier"
             case dbInstanceArn = "DBInstanceArn"
             case dbInstanceAutomatedBackupsReplications = "DBInstanceAutomatedBackupsReplications"
@@ -4772,6 +5973,7 @@ extension RDS {
             case performanceInsightsRetentionPeriod = "PerformanceInsightsRetentionPeriod"
             case preferredBackupWindow = "PreferredBackupWindow"
             case preferredMaintenanceWindow = "PreferredMaintenanceWindow"
+            case primaryEndpoint = "PrimaryEndpoint"
             case processorFeatures = "ProcessorFeatures"
             case promotionTier = "PromotionTier"
             case publiclyAccessible = "PubliclyAccessible"
@@ -4794,6 +5996,7 @@ extension RDS {
             case tdeCredentialArn = "TdeCredentialArn"
             case timezone = "Timezone"
             case upgradeRolloutOrder = "UpgradeRolloutOrder"
+            case vpcNetworkingEnabled = "VPCNetworkingEnabled"
             case vpcSecurityGroups = "VpcSecurityGroups"
         }
     }
@@ -5747,7 +6950,7 @@ extension RDS {
         public let sourceDBSnapshotIdentifier: String?
         /// The Amazon Web Services Region that the DB snapshot was created in or copied from.
         public let sourceRegion: String?
-        /// Specifies the status of this DB snapshot.
+        /// The status of this DB snapshot. Valid statuses are the following:    available - The DB snapshot is complete. You can restore from it, copy it, or share it.    creating - Amazon RDS is creating the DB snapshot or copying data into it.    pending - A cross-Region copy of the DB snapshot is scheduled but hasn't started yet.    upgrading - Amazon RDS is upgrading the engine version of the DB snapshot.    sharing - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot is shared with.    deleted - Amazon RDS is deleting the DB snapshot. The DeleteDBSnapshot operation returns this status.    failed - The DB snapshot couldn't be created, copied, or upgraded. You can delete the DB snapshot.    unavailable - The DB snapshot can't be used, for example because the snapshot is corrupted. You can't recover the DB snapshot from this state.
         public let status: String?
         /// The type of encryption used to protect data at rest in the DB snapshot. Possible values:    none - The DB snapshot is not encrypted.    sse-rds - The DB snapshot is encrypted using an Amazon Web Services owned KMS key.    sse-kms - The DB snapshot is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key.
         public let storageEncryptionType: StorageEncryptionType?
@@ -6067,6 +7270,143 @@ extension RDS {
         }
     }
 
+    public struct DataGroup: AWSDecodableShape {
+        public struct _TagListEncoding: ArrayCoderProperties { public static let member = "Tag" }
+
+        /// The encryption context for the data group. For more information, see Encryption context in the Amazon Web Services Key Management Service Developer Guide.
+        @OptionalCustomCoding<StandardDictionaryCoder<String, String>>
+        public var additionalEncryptionContext: [String: String]?
+        /// The Amazon Resource Name (ARN) for the data group.
+        public let dataGroupArn: String?
+        /// The time when the data group was created, in Universal Coordinated Time (UTC).
+        public let dataGroupCreateTime: Date?
+        /// The identifier of the data group.
+        public let dataGroupIdentifier: String?
+        /// The name of the data group.
+        public let dataGroupName: String?
+        /// The identifier of the DB cluster that contains the data group.
+        public let dbClusterIdentifier: String?
+        /// The writer endpoint of the data group. This value is returned only when the data group endpoint is enabled.
+        public let endpoint: String?
+        /// The ID of the Amazon Route 53 hosted zone of the data group endpoint.
+        public let hostedZoneId: String?
+        /// The Amazon Web Services KMS key identifier for the key used to encrypt the data group.
+        public let kmsKeyId: String?
+        /// The reader endpoint of the data group. This value is returned only when the data group endpoint is enabled.
+        public let readerEndpoint: String?
+        /// The status of the data group. Valid Values:    creating – Amazon RDS is creating the data group.    create-failed – Amazon RDS couldn't create the data group. This status is final. Delete the data group and create it again.    active – The data group is ready to use.    modifying – Amazon RDS is modifying the data group.    preparing-for-move – Amazon RDS is preparing to move the data group to the target DB cluster. Schema changes (DDL) are refused until the move ends or is canceled. You can run cancel-move.    ready-to-move – The data group is ready to move. You can run execute-move or cancel-move.    move-in-progress – Amazon RDS is moving the data group to the target DB cluster. Writes to the data group are refused. You can't cancel the move.    cancelling-move – Amazon RDS is canceling the move.    restoring – Amazon RDS is restoring the data group in a restored DB cluster. The data group becomes active after the DB cluster has an available writer DB instance.    inaccessible-encryption-credentials – Amazon RDS can't access the KMS key for the data group. This status is final. Enabling the KMS key again doesn't recover the data group. You can delete the data group, or restore the DB cluster from a backup.    deleting – Amazon RDS is deleting the data group.
+        public let status: DataGroupStatus?
+        /// The type of encryption used to protect data at rest in the data group. Possible values:    none – The data group isn't encrypted.    sse-rds – The data group is encrypted using an Amazon Web Services owned KMS key.    sse-kms – The data group is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key.
+        public let storageEncryptionType: StorageEncryptionType?
+        /// The tags assigned to the data group.
+        @OptionalCustomCoding<ArrayCoder<_TagListEncoding, Tag>>
+        public var tagList: [Tag]?
+        /// The identifier of the DB cluster that the data group is moving to. This value is returned only while a move is pending.
+        public let targetDBClusterIdentifier: String?
+
+        @inlinable
+        public init(additionalEncryptionContext: [String: String]? = nil, dataGroupArn: String? = nil, dataGroupCreateTime: Date? = nil, dataGroupIdentifier: String? = nil, dataGroupName: String? = nil, dbClusterIdentifier: String? = nil, endpoint: String? = nil, hostedZoneId: String? = nil, kmsKeyId: String? = nil, readerEndpoint: String? = nil, status: DataGroupStatus? = nil, storageEncryptionType: StorageEncryptionType? = nil, tagList: [Tag]? = nil, targetDBClusterIdentifier: String? = nil) {
+            self.additionalEncryptionContext = additionalEncryptionContext
+            self.dataGroupArn = dataGroupArn
+            self.dataGroupCreateTime = dataGroupCreateTime
+            self.dataGroupIdentifier = dataGroupIdentifier
+            self.dataGroupName = dataGroupName
+            self.dbClusterIdentifier = dbClusterIdentifier
+            self.endpoint = endpoint
+            self.hostedZoneId = hostedZoneId
+            self.kmsKeyId = kmsKeyId
+            self.readerEndpoint = readerEndpoint
+            self.status = status
+            self.storageEncryptionType = storageEncryptionType
+            self.tagList = tagList
+            self.targetDBClusterIdentifier = targetDBClusterIdentifier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalEncryptionContext = "AdditionalEncryptionContext"
+            case dataGroupArn = "DataGroupArn"
+            case dataGroupCreateTime = "DataGroupCreateTime"
+            case dataGroupIdentifier = "DataGroupIdentifier"
+            case dataGroupName = "DataGroupName"
+            case dbClusterIdentifier = "DBClusterIdentifier"
+            case endpoint = "Endpoint"
+            case hostedZoneId = "HostedZoneId"
+            case kmsKeyId = "KmsKeyId"
+            case readerEndpoint = "ReaderEndpoint"
+            case status = "Status"
+            case storageEncryptionType = "StorageEncryptionType"
+            case tagList = "TagList"
+            case targetDBClusterIdentifier = "TargetDBClusterIdentifier"
+        }
+    }
+
+    public struct DataGroupRestoreConfiguration: AWSEncodableShape {
+        /// An optional set of non-secret key-value pairs that contains additional contextual information about the data. For more information, see Encryption context in the Amazon Web Services Key Management Service Developer Guide.
+        @OptionalCustomCoding<StandardDictionaryCoder<String, String>>
+        public var additionalEncryptionContext: [String: String]?
+        /// The identifier of the data group in the source DB cluster snapshot or automated backup.
+        public let dataGroupIdentifier: String
+        /// The Amazon Web Services KMS key identifier for the key to use to encrypt the restored data group. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. If you don't specify a KMS key, a data group that has its own KMS key keeps that key, and a data group that uses the KMS key of the DB cluster uses the KMS key of the restored DB cluster.
+        public let kmsKeyId: String?
+
+        @inlinable
+        public init(additionalEncryptionContext: [String: String]? = nil, dataGroupIdentifier: String, kmsKeyId: String? = nil) {
+            self.additionalEncryptionContext = additionalEncryptionContext
+            self.dataGroupIdentifier = dataGroupIdentifier
+            self.kmsKeyId = kmsKeyId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, max: 255)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, pattern: "^(arn:aws[a-z\\-]*:rds(-[a-z]*)?:[a-z0-9\\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, min: 1)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, pattern: "^[a-zA-Z0-9_:\\-\\/]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalEncryptionContext = "AdditionalEncryptionContext"
+            case dataGroupIdentifier = "DataGroupIdentifier"
+            case kmsKeyId = "KmsKeyId"
+        }
+    }
+
+    public struct DataGroupRestoreWindow: AWSDecodableShape {
+        /// The encryption context for the data group.
+        @OptionalCustomCoding<StandardDictionaryCoder<String, String>>
+        public var additionalEncryptionContext: [String: String]?
+        /// The identifier of the data group.
+        public let dataGroupIdentifier: String?
+        /// The Amazon Resource Name (ARN) of the automated backup that contains the data group.
+        public let dbClusterAutomatedBackupsArn: String?
+        /// The Amazon Web Services KMS key ARN for the key used to encrypt the data group.
+        public let kmsKeyId: String?
+        /// The earliest and latest times to which you can restore the data group from the automated backup.
+        public let restoreWindow: RestoreWindow?
+        /// The type of encryption used to protect data at rest in the data group. Possible values:    none – The data group isn't encrypted.    sse-rds – The data group is encrypted using an Amazon Web Services owned KMS key.    sse-kms – The data group is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key.
+        public let storageEncryptionType: StorageEncryptionType?
+
+        @inlinable
+        public init(additionalEncryptionContext: [String: String]? = nil, dataGroupIdentifier: String? = nil, dbClusterAutomatedBackupsArn: String? = nil, kmsKeyId: String? = nil, restoreWindow: RestoreWindow? = nil, storageEncryptionType: StorageEncryptionType? = nil) {
+            self.additionalEncryptionContext = additionalEncryptionContext
+            self.dataGroupIdentifier = dataGroupIdentifier
+            self.dbClusterAutomatedBackupsArn = dbClusterAutomatedBackupsArn
+            self.kmsKeyId = kmsKeyId
+            self.restoreWindow = restoreWindow
+            self.storageEncryptionType = storageEncryptionType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalEncryptionContext = "AdditionalEncryptionContext"
+            case dataGroupIdentifier = "DataGroupIdentifier"
+            case dbClusterAutomatedBackupsArn = "DBClusterAutomatedBackupsArn"
+            case kmsKeyId = "KmsKeyId"
+            case restoreWindow = "RestoreWindow"
+            case storageEncryptionType = "StorageEncryptionType"
+        }
+    }
+
     public struct DeleteBlueGreenDeploymentRequest: AWSEncodableShape {
         /// The unique identifier of the blue/green deployment to delete. This parameter isn't case-sensitive. Constraints:    Must match an existing blue/green deployment identifier.
         public let blueGreenDeploymentIdentifier: String?
@@ -6101,6 +7441,44 @@ extension RDS {
 
         private enum CodingKeys: String, CodingKey {
             case blueGreenDeployment = "BlueGreenDeployment"
+        }
+    }
+
+    public struct DeleteBranchMessage: AWSEncodableShape {
+        /// The name or Amazon Resource Name (ARN) of the branch to delete. The branch must belong to the DB cluster that you specify in DBClusterIdentifier. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.
+        public let branchName: String
+        /// The name of the root DB cluster of the branch. Constraints: Must match the name of an existing DB cluster.
+        public let dbClusterIdentifier: String
+
+        @inlinable
+        public init(branchName: String, dbClusterIdentifier: String) {
+            self.branchName = branchName
+            self.dbClusterIdentifier = dbClusterIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.branchName, name: "branchName", parent: name, max: 255)
+            try self.validate(self.branchName, name: "branchName", parent: name, min: 1)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, max: 255)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case branchName = "BranchName"
+            case dbClusterIdentifier = "DBClusterIdentifier"
+        }
+    }
+
+    public struct DeleteBranchResult: AWSDecodableShape {
+        public let branch: Branch?
+
+        @inlinable
+        public init(branch: Branch? = nil) {
+            self.branch = branch
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case branch = "Branch"
         }
     }
 
@@ -6172,20 +7550,128 @@ extension RDS {
         }
     }
 
+    public struct DeleteDBClusterGroupAutomatedBackupMessage: AWSEncodableShape {
+        /// The resource ID of the DB cluster group whose automated backups you want to delete. The resource ID identifies the backups even after the DB cluster group is deleted.
+        public let dbClusterGroupResourceId: String
+
+        @inlinable
+        public init(dbClusterGroupResourceId: String) {
+            self.dbClusterGroupResourceId = dbClusterGroupResourceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupResourceId, name: "dbClusterGroupResourceId", parent: name, max: 64)
+            try self.validate(self.dbClusterGroupResourceId, name: "dbClusterGroupResourceId", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupResourceId, name: "dbClusterGroupResourceId", parent: name, pattern: "^clustergroup-[a-f0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupResourceId = "DBClusterGroupResourceId"
+        }
+    }
+
+    public struct DeleteDBClusterGroupAutomatedBackupResult: AWSDecodableShape {
+        /// The automated backup of the DB cluster group.
+        public let dbClusterGroupAutomatedBackup: DBClusterGroupAutomatedBackup?
+
+        @inlinable
+        public init(dbClusterGroupAutomatedBackup: DBClusterGroupAutomatedBackup? = nil) {
+            self.dbClusterGroupAutomatedBackup = dbClusterGroupAutomatedBackup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupAutomatedBackup = "DBClusterGroupAutomatedBackup"
+        }
+    }
+
+    public struct DeleteDBClusterGroupMessage: AWSEncodableShape {
+        /// The identifier of the DB cluster group to delete.
+        public let dbClusterGroupIdentifier: String
+        /// Specifies whether to remove the automated backups of the DB cluster group immediately after you delete the DB cluster group. If you keep them, Amazon RDS retains them and you can restore from them with RestoreDBClusterGroupToPointInTime. The default is to remove the automated backups immediately after the DB cluster group is deleted.
+        public let deleteAutomatedBackups: Bool?
+
+        @inlinable
+        public init(dbClusterGroupIdentifier: String, deleteAutomatedBackups: Bool? = nil) {
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.deleteAutomatedBackups = deleteAutomatedBackups
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case deleteAutomatedBackups = "DeleteAutomatedBackups"
+        }
+    }
+
+    public struct DeleteDBClusterGroupResult: AWSDecodableShape {
+        public let dbClusterGroup: DBClusterGroup?
+
+        @inlinable
+        public init(dbClusterGroup: DBClusterGroup? = nil) {
+            self.dbClusterGroup = dbClusterGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroup = "DBClusterGroup"
+        }
+    }
+
+    public struct DeleteDBClusterGroupSnapshotMessage: AWSEncodableShape {
+        /// The identifier of the DB cluster group snapshot to delete.
+        public let dbClusterGroupSnapshotIdentifier: String
+
+        @inlinable
+        public init(dbClusterGroupSnapshotIdentifier: String) {
+            self.dbClusterGroupSnapshotIdentifier = dbClusterGroupSnapshotIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, max: 255)
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, pattern: "^[a-zA-Z0-9:][a-zA-Z0-9:\\-]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupSnapshotIdentifier = "DBClusterGroupSnapshotIdentifier"
+        }
+    }
+
+    public struct DeleteDBClusterGroupSnapshotResult: AWSDecodableShape {
+        /// The DB cluster group snapshot.
+        public let dbClusterGroupSnapshot: DBClusterGroupSnapshot?
+
+        @inlinable
+        public init(dbClusterGroupSnapshot: DBClusterGroupSnapshot? = nil) {
+            self.dbClusterGroupSnapshot = dbClusterGroupSnapshot
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupSnapshot = "DBClusterGroupSnapshot"
+        }
+    }
+
     public struct DeleteDBClusterMessage: AWSEncodableShape {
         /// The DB cluster identifier for the DB cluster to be deleted. This parameter isn't case-sensitive. Constraints:   Must match an existing DBClusterIdentifier.
         public let dbClusterIdentifier: String?
         /// Specifies whether to remove automated backups immediately after the DB cluster is deleted. This parameter isn't case-sensitive. The default is to remove automated backups immediately after the DB cluster is deleted, unless the Amazon Web Services Backup policy specifies a point-in-time restore rule.
         public let deleteAutomatedBackups: Bool?
+        /// Specifies whether to delete all DB instances in the DB cluster together with the DB cluster. If you set this value to true, RDS deletes every DB instance in the DB cluster and then deletes the DB cluster. You don't need to call DeleteDBInstance for each DB instance first. If you set this value to false or don't specify it, RDS deletes the DB cluster only after you delete each of its DB instances. You must have permission to call DeleteDBInstance on every DB instance in the DB cluster. If RDS can't delete a DB instance in the DB cluster, the request fails and RDS doesn't delete the DB cluster or any of its DB instances. Constraints:   You can't specify this parameter for a DB cluster that is a member of an Aurora global database. Remove the DB cluster from the global database first.   You can't specify this parameter for an Aurora Limitless Database DB cluster.   Deletion protection must be turned off for the DB cluster.   No DB instance in the DB cluster can be in the deleting state or be switching over, be the blue DB instance of an active blue/green deployment, or have an active zero-ETL integration.   No DB instance in the DB cluster can be the source of an Aurora read replica DB cluster, or have a read replica that is being created or a cross-Region read replica that is being restored.   The DB cluster can't be in the stopping state.   If the DB cluster doesn't contain any DB instances, RDS deletes the DB cluster the same way as when you don't specify this parameter. Default: false  Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB clusters only
+        public let deleteDBInstances: Bool?
         /// The DB cluster snapshot identifier of the new DB cluster snapshot created when SkipFinalSnapshot is disabled.  If you specify this parameter and also skip the creation of a final DB cluster snapshot with the SkipFinalShapshot parameter, the request results in an error.  Constraints:   Must be 1 to 255 letters, numbers, or hyphens.   First character must be a letter   Can't end with a hyphen or contain two consecutive hyphens
         public let finalDBSnapshotIdentifier: String?
         /// Specifies whether to skip the creation of a final DB cluster snapshot before RDS deletes the DB cluster. If you set this value to true, RDS doesn't create a final DB cluster snapshot. If you set this value to false or don't specify it, RDS creates a DB cluster snapshot before it deletes the DB cluster. By default, this parameter is disabled, so RDS creates a final DB cluster snapshot.  If SkipFinalSnapshot is disabled, you must specify a value for the FinalDBSnapshotIdentifier parameter.
         public let skipFinalSnapshot: Bool?
 
         @inlinable
-        public init(dbClusterIdentifier: String? = nil, deleteAutomatedBackups: Bool? = nil, finalDBSnapshotIdentifier: String? = nil, skipFinalSnapshot: Bool? = nil) {
+        public init(dbClusterIdentifier: String? = nil, deleteAutomatedBackups: Bool? = nil, deleteDBInstances: Bool? = nil, finalDBSnapshotIdentifier: String? = nil, skipFinalSnapshot: Bool? = nil) {
             self.dbClusterIdentifier = dbClusterIdentifier
             self.deleteAutomatedBackups = deleteAutomatedBackups
+            self.deleteDBInstances = deleteDBInstances
             self.finalDBSnapshotIdentifier = finalDBSnapshotIdentifier
             self.skipFinalSnapshot = skipFinalSnapshot
         }
@@ -6193,6 +7679,7 @@ extension RDS {
         private enum CodingKeys: String, CodingKey {
             case dbClusterIdentifier = "DBClusterIdentifier"
             case deleteAutomatedBackups = "DeleteAutomatedBackups"
+            case deleteDBInstances = "DeleteDBInstances"
             case finalDBSnapshotIdentifier = "FinalDBSnapshotIdentifier"
             case skipFinalSnapshot = "SkipFinalSnapshot"
         }
@@ -6479,6 +7966,39 @@ extension RDS {
         }
     }
 
+    public struct DeleteDataGroupMessage: AWSEncodableShape {
+        /// The data group to delete. You can specify:   The data group identifier.   The data group ARN.
+        public let dataGroupIdentifier: String?
+
+        @inlinable
+        public init(dataGroupIdentifier: String? = nil) {
+            self.dataGroupIdentifier = dataGroupIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, max: 255)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, pattern: "^(arn:aws[a-z\\-]*:rds(-[a-z]*)?:[a-z0-9\\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroupIdentifier = "DataGroupIdentifier"
+        }
+    }
+
+    public struct DeleteDataGroupResult: AWSDecodableShape {
+        public let dataGroup: DataGroup?
+
+        @inlinable
+        public init(dataGroup: DataGroup? = nil) {
+            self.dataGroup = dataGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroup = "DataGroup"
+        }
+    }
+
     public struct DeleteEventSubscriptionMessage: AWSEncodableShape {
         /// The name of the RDS event notification subscription you want to delete.
         public let subscriptionName: String?
@@ -6713,6 +8233,71 @@ extension RDS {
         }
     }
 
+    public struct DescribeBranchesMessage: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// The branch to describe. If you specify it, the response includes only that branch. Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with DBClusterIdentifier. The following constraints apply to this parameter:   A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.   A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.
+        public let branchName: String?
+        /// The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster. Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.
+        public let dbClusterIdentifier: String?
+        /// A filter that specifies one or more branches to describe. Supported Filters:    root-db-cluster-identifier – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.    source-branch – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.    status – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see Status in Branch.   Each filter accepts up to 100 values.
+        @OptionalCustomCoding<ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// An optional pagination token from a previous DescribeBranches response. If you specify it, the response includes only records beyond the marker, up to the value that you specify in MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more records exist than the MaxRecords value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100
+        public let maxRecords: Int?
+
+        @inlinable
+        public init(branchName: String? = nil, dbClusterIdentifier: String? = nil, filters: [Filter]? = nil, marker: String? = nil, maxRecords: Int? = nil) {
+            self.branchName = branchName
+            self.dbClusterIdentifier = dbClusterIdentifier
+            self.filters = filters
+            self.marker = marker
+            self.maxRecords = maxRecords
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.branchName, name: "branchName", parent: name, max: 255)
+            try self.validate(self.branchName, name: "branchName", parent: name, min: 1)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, max: 255)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, min: 1)
+            try self.validate(self.marker, name: "marker", parent: name, max: 340)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, max: 100)
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case branchName = "BranchName"
+            case dbClusterIdentifier = "DBClusterIdentifier"
+            case filters = "Filters"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+        }
+    }
+
+    public struct DescribeBranchesResponse: AWSDecodableShape {
+        public struct _BranchesEncoding: ArrayCoderProperties { public static let member = "Branch" }
+
+        /// A list of branches.
+        @OptionalCustomCoding<ArrayCoder<_BranchesEncoding, Branch>>
+        public var branches: [Branch]?
+        /// A pagination token. To get the next page of results, specify it as Marker in your next DescribeBranches request.
+        public let marker: String?
+
+        @inlinable
+        public init(branches: [Branch]? = nil, marker: String? = nil) {
+            self.branches = branches
+            self.marker = marker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case branches = "Branches"
+            case marker = "Marker"
+        }
+    }
+
     public struct DescribeCertificatesMessage: AWSEncodableShape {
         public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
 
@@ -6739,6 +8324,62 @@ extension RDS {
             case filters = "Filters"
             case marker = "Marker"
             case maxRecords = "MaxRecords"
+        }
+    }
+
+    public struct DescribeDBCapacityReservationsRequest: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// The identifier or the name of the DB capacity reservation to describe. You can specify the identifier, which has the prefix dbcr-, or the reservation name.
+        public let dbCapacityReservationIdentifier: String?
+        /// A filter that specifies which DB capacity reservations to describe. Supported filters:    db-capacity-reservation-name - Accepts DB capacity reservation names. The response includes only the reservations that these names identify. Use this filter to describe several reservations by name in one request.    state - Accepts reservation states. The response includes only the reservations in these states.    engine - Accepts database engine names. The response includes only the reservations that reserve capacity for these engines.    db-instance-class - Accepts DB instance classes. The response includes only the reservations that reserve capacity for these DB instance classes.    availability-zone - Accepts Availability Zone names. The response includes only the reservations that cover these Availability Zones.   When you specify more than one value for a filter, the response includes the reservations that match any of those values. When you specify more than one filter, the response includes only the reservations that match every filter. Amazon RDS rejects the request when a filter name isn't in this list, or when a filter specifies no values.  The state filter doesn't accept expired. To find an expired reservation, compare EndDate against the current date and time.
+        @OptionalCustomCoding<ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// An optional pagination token provided by a previous DescribeDBCapacityReservations request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, a pagination token called a marker is included in the response so that you can retrieve the remaining results. Default: 100 Constraints:   Must be a minimum of 20.   Can't exceed 100.
+        public let maxRecords: Int?
+
+        @inlinable
+        public init(dbCapacityReservationIdentifier: String? = nil, filters: [Filter]? = nil, marker: String? = nil, maxRecords: Int? = nil) {
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
+            self.filters = filters
+            self.marker = marker
+            self.maxRecords = maxRecords
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, max: 100)
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
+            case filters = "Filters"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+        }
+    }
+
+    public struct DescribeDBCapacityReservationsResponse: AWSDecodableShape {
+        /// A list of DB capacity reservations.
+        @OptionalCustomCoding<StandardArrayCoder<DBCapacityReservation>>
+        public var dbCapacityReservations: [DBCapacityReservation]?
+        /// A pagination token that you can use in a later DescribeDBCapacityReservations request. If this value is returned, more records are available beyond this response.
+        public let marker: String?
+
+        @inlinable
+        public init(dbCapacityReservations: [DBCapacityReservation]? = nil, marker: String? = nil) {
+            self.dbCapacityReservations = dbCapacityReservations
+            self.marker = marker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbCapacityReservations = "DBCapacityReservations"
+            case marker = "Marker"
         }
     }
 
@@ -6841,6 +8482,267 @@ extension RDS {
         }
     }
 
+    public struct DescribeDBClusterGroupAutomatedBackupMembersMessage: AWSEncodableShape {
+        /// The identifier of the DB cluster group.
+        public let dbClusterGroupIdentifier: String?
+        /// The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.
+        public let dbClusterGroupResourceId: String?
+        /// The resource ID of a DB cluster. If you specify it, Amazon RDS returns only the backup members for that DB cluster.
+        public let dbClusterResourceId: String?
+        /// An optional pagination token provided by a previous DescribeDBClusterGroupAutomatedBackupMembers request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+        public let maxRecords: Int?
+        /// The point in time for which to list the member DB clusters, in Universal Coordinated Time (UTC). Amazon RDS returns the DB clusters that were members of the DB cluster group at that time. This parameter is required. Constraints: Must be within the restore window of the automated backups of the DB cluster group.
+        public let restoreToTime: Date?
+
+        @inlinable
+        public init(dbClusterGroupIdentifier: String? = nil, dbClusterGroupResourceId: String? = nil, dbClusterResourceId: String? = nil, marker: String? = nil, maxRecords: Int? = nil, restoreToTime: Date? = nil) {
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupResourceId = dbClusterGroupResourceId
+            self.dbClusterResourceId = dbClusterResourceId
+            self.marker = marker
+            self.maxRecords = maxRecords
+            self.restoreToTime = restoreToTime
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+            try self.validate(self.dbClusterGroupResourceId, name: "dbClusterGroupResourceId", parent: name, max: 64)
+            try self.validate(self.dbClusterGroupResourceId, name: "dbClusterGroupResourceId", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupResourceId, name: "dbClusterGroupResourceId", parent: name, pattern: "^clustergroup-[a-f0-9]+$")
+            try self.validate(self.dbClusterResourceId, name: "dbClusterResourceId", parent: name, max: 64)
+            try self.validate(self.dbClusterResourceId, name: "dbClusterResourceId", parent: name, min: 1)
+            try self.validate(self.dbClusterResourceId, name: "dbClusterResourceId", parent: name, pattern: "^cluster-[A-Z0-9]+$")
+            try self.validate(self.marker, name: "marker", parent: name, max: 340)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, max: 100)
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupResourceId = "DBClusterGroupResourceId"
+            case dbClusterResourceId = "DBClusterResourceId"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+            case restoreToTime = "RestoreToTime"
+        }
+    }
+
+    public struct DescribeDBClusterGroupAutomatedBackupMembersResponse: AWSDecodableShape {
+        public struct _DBClusterGroupAutomatedBackupMembersEncoding: ArrayCoderProperties { public static let member = "DBClusterGroupAutomatedBackupMember" }
+
+        /// A list of the DB clusters that are covered by the automated backups of the DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_DBClusterGroupAutomatedBackupMembersEncoding, DBClusterGroupAutomatedBackupMember>>
+        public var dbClusterGroupAutomatedBackupMembers: [DBClusterGroupAutomatedBackupMember]?
+        /// A pagination token that can be used in a later DescribeDBClusterGroupAutomatedBackupMembers request.
+        public let marker: String?
+
+        @inlinable
+        public init(dbClusterGroupAutomatedBackupMembers: [DBClusterGroupAutomatedBackupMember]? = nil, marker: String? = nil) {
+            self.dbClusterGroupAutomatedBackupMembers = dbClusterGroupAutomatedBackupMembers
+            self.marker = marker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupAutomatedBackupMembers = "DBClusterGroupAutomatedBackupMembers"
+            case marker = "Marker"
+        }
+    }
+
+    public struct DescribeDBClusterGroupAutomatedBackupsMessage: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// The user-supplied identifier of the DB cluster group. If you specify it, Amazon RDS returns the automated backups of DB cluster groups with this identifier, including retained automated backups of deleted DB cluster groups. You can't specify both DBClusterGroupIdentifier and DBClusterGroupResourceId.
+        public let dbClusterGroupIdentifier: String?
+        /// The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.
+        public let dbClusterGroupResourceId: String?
+        /// A filter that specifies one or more automated backups to describe.
+        @OptionalCustomCoding<ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// An optional pagination token provided by a previous DescribeDBClusterGroupAutomatedBackups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+        public let maxRecords: Int?
+
+        @inlinable
+        public init(dbClusterGroupIdentifier: String? = nil, dbClusterGroupResourceId: String? = nil, filters: [Filter]? = nil, marker: String? = nil, maxRecords: Int? = nil) {
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupResourceId = dbClusterGroupResourceId
+            self.filters = filters
+            self.marker = marker
+            self.maxRecords = maxRecords
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+            try self.validate(self.dbClusterGroupResourceId, name: "dbClusterGroupResourceId", parent: name, max: 64)
+            try self.validate(self.dbClusterGroupResourceId, name: "dbClusterGroupResourceId", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupResourceId, name: "dbClusterGroupResourceId", parent: name, pattern: "^clustergroup-[a-f0-9]+$")
+            try self.validate(self.marker, name: "marker", parent: name, max: 340)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, max: 100)
+            try self.validate(self.maxRecords, name: "maxRecords", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupResourceId = "DBClusterGroupResourceId"
+            case filters = "Filters"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+        }
+    }
+
+    public struct DescribeDBClusterGroupAutomatedBackupsResponse: AWSDecodableShape {
+        public struct _DBClusterGroupAutomatedBackupsEncoding: ArrayCoderProperties { public static let member = "DBClusterGroupAutomatedBackup" }
+
+        /// A list of automated backups of DB cluster groups.
+        @OptionalCustomCoding<ArrayCoder<_DBClusterGroupAutomatedBackupsEncoding, DBClusterGroupAutomatedBackup>>
+        public var dbClusterGroupAutomatedBackups: [DBClusterGroupAutomatedBackup]?
+        /// A pagination token that can be used in a later DescribeDBClusterGroupAutomatedBackups request.
+        public let marker: String?
+
+        @inlinable
+        public init(dbClusterGroupAutomatedBackups: [DBClusterGroupAutomatedBackup]? = nil, marker: String? = nil) {
+            self.dbClusterGroupAutomatedBackups = dbClusterGroupAutomatedBackups
+            self.marker = marker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupAutomatedBackups = "DBClusterGroupAutomatedBackups"
+            case marker = "Marker"
+        }
+    }
+
+    public struct DescribeDBClusterGroupSnapshotsMessage: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// The identifier of a DB cluster group. If you specify it, Amazon RDS returns only snapshots of that DB cluster group.
+        public let dbClusterGroupIdentifier: String?
+        /// The identifier of a DB cluster group snapshot. If you specify it, Amazon RDS returns only information about that snapshot.
+        public let dbClusterGroupSnapshotIdentifier: String?
+        /// A filter that specifies one or more DB cluster group snapshots to describe.
+        @OptionalCustomCoding<ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// An optional pagination token provided by a previous DescribeDBClusterGroupSnapshots request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+        public let maxRecords: Int?
+        /// The type of DB cluster group snapshots to return. Valid Values:    manual - Snapshots that you created.    automated - Snapshots that Amazon RDS created as automated backups.    awsbackup - Snapshots that Amazon Web Services Backup created.
+        public let snapshotType: DBClusterGroupSnapshotType?
+
+        @inlinable
+        public init(dbClusterGroupIdentifier: String? = nil, dbClusterGroupSnapshotIdentifier: String? = nil, filters: [Filter]? = nil, marker: String? = nil, maxRecords: Int? = nil, snapshotType: DBClusterGroupSnapshotType? = nil) {
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupSnapshotIdentifier = dbClusterGroupSnapshotIdentifier
+            self.filters = filters
+            self.marker = marker
+            self.maxRecords = maxRecords
+            self.snapshotType = snapshotType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, max: 255)
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, pattern: "^[a-zA-Z0-9:][a-zA-Z0-9:\\-]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupSnapshotIdentifier = "DBClusterGroupSnapshotIdentifier"
+            case filters = "Filters"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+            case snapshotType = "SnapshotType"
+        }
+    }
+
+    public struct DescribeDBClusterGroupSnapshotsResponse: AWSDecodableShape {
+        public struct _DBClusterGroupSnapshotsEncoding: ArrayCoderProperties { public static let member = "DBClusterGroupSnapshot" }
+
+        /// A list of DB cluster group snapshots.
+        @OptionalCustomCoding<ArrayCoder<_DBClusterGroupSnapshotsEncoding, DBClusterGroupSnapshot>>
+        public var dbClusterGroupSnapshots: [DBClusterGroupSnapshot]?
+        /// A pagination token that can be used in a later DescribeDBClusterGroupSnapshots request.
+        public let marker: String?
+
+        @inlinable
+        public init(dbClusterGroupSnapshots: [DBClusterGroupSnapshot]? = nil, marker: String? = nil) {
+            self.dbClusterGroupSnapshots = dbClusterGroupSnapshots
+            self.marker = marker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupSnapshots = "DBClusterGroupSnapshots"
+            case marker = "Marker"
+        }
+    }
+
+    public struct DescribeDBClusterGroupsMessage: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// The identifier of a DB cluster group. If you specify it, Amazon RDS returns only information about that DB cluster group.
+        public let dbClusterGroupIdentifier: String?
+        /// A filter that specifies one or more DB cluster groups to describe.
+        @OptionalCustomCoding<ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// An optional pagination token provided by a previous DescribeDBClusterGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: If you don't specify this parameter, the response includes up to 100 records. Constraints: Minimum 20, maximum 100.
+        public let maxRecords: Int?
+
+        @inlinable
+        public init(dbClusterGroupIdentifier: String? = nil, filters: [Filter]? = nil, marker: String? = nil, maxRecords: Int? = nil) {
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.filters = filters
+            self.marker = marker
+            self.maxRecords = maxRecords
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case filters = "Filters"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+        }
+    }
+
+    public struct DescribeDBClusterGroupsResponse: AWSDecodableShape {
+        public struct _DBClusterGroupsEncoding: ArrayCoderProperties { public static let member = "DBClusterGroup" }
+
+        /// A list of DB cluster groups.
+        @OptionalCustomCoding<ArrayCoder<_DBClusterGroupsEncoding, DBClusterGroup>>
+        public var dbClusterGroups: [DBClusterGroup]?
+        /// A pagination token that can be used in a later DescribeDBClusterGroups request.
+        public let marker: String?
+
+        @inlinable
+        public init(dbClusterGroups: [DBClusterGroup]? = nil, marker: String? = nil) {
+            self.dbClusterGroups = dbClusterGroups
+            self.marker = marker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroups = "DBClusterGroups"
+            case marker = "Marker"
+        }
+    }
+
     public struct DescribeDBClusterParameterGroupsMessage: AWSEncodableShape {
         public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
 
@@ -6927,6 +8829,61 @@ extension RDS {
 
         private enum CodingKeys: String, CodingKey {
             case dbClusterSnapshotAttributesResult = "DBClusterSnapshotAttributesResult"
+        }
+    }
+
+    public struct DescribeDBClusterSnapshotDataGroupsMessage: AWSEncodableShape {
+        /// The identifier of a data group. If you specify this parameter, Amazon RDS returns only the DB cluster snapshots that contain that data group.
+        public let dataGroupIdentifier: String?
+        /// The identifier of a DB cluster snapshot. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster snapshot.
+        public let dbClusterSnapshotIdentifier: String?
+        /// An optional pagination token provided by a previous DescribeDBClusterSnapshotDataGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100.
+        public let maxRecords: Int?
+
+        @inlinable
+        public init(dataGroupIdentifier: String? = nil, dbClusterSnapshotIdentifier: String? = nil, marker: String? = nil, maxRecords: Int? = nil) {
+            self.dataGroupIdentifier = dataGroupIdentifier
+            self.dbClusterSnapshotIdentifier = dbClusterSnapshotIdentifier
+            self.marker = marker
+            self.maxRecords = maxRecords
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, max: 255)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, pattern: "^(arn:aws[a-z\\-]*:rds(-[a-z]*)?:[a-z0-9\\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.marker, name: "marker", parent: name, max: 340)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroupIdentifier = "DataGroupIdentifier"
+            case dbClusterSnapshotIdentifier = "DBClusterSnapshotIdentifier"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+        }
+    }
+
+    public struct DescribeDBClusterSnapshotDataGroupsResponse: AWSDecodableShape {
+        public struct _DBClusterSnapshotDataGroupsEncoding: ArrayCoderProperties { public static let member = "DBClusterSnapshotDataGroup" }
+
+        /// A list of the data groups in DB cluster snapshots.
+        @OptionalCustomCoding<ArrayCoder<_DBClusterSnapshotDataGroupsEncoding, DBClusterSnapshotDataGroup>>
+        public var dbClusterSnapshotDataGroups: [DBClusterSnapshotDataGroup]?
+        /// A pagination token that can be used in a later DescribeDBClusterSnapshotDataGroups request.
+        public let marker: String?
+
+        @inlinable
+        public init(dbClusterSnapshotDataGroups: [DBClusterSnapshotDataGroup]? = nil, marker: String? = nil) {
+            self.dbClusterSnapshotDataGroups = dbClusterSnapshotDataGroups
+            self.marker = marker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterSnapshotDataGroups = "DBClusterSnapshotDataGroups"
+            case marker = "Marker"
         }
     }
 
@@ -7847,6 +9804,133 @@ extension RDS {
             case filters = "Filters"
             case marker = "Marker"
             case maxRecords = "MaxRecords"
+        }
+    }
+
+    public struct DescribeDataGroupRestoreWindowsMessage: AWSEncodableShape {
+        /// The data group to return restore windows for. You can specify:   The data group identifier.   The data group ARN.
+        public let dataGroupIdentifier: String?
+        /// The Amazon Resource Name (ARN) of the automated backup of the DB cluster to return data group restore windows for. If you specify this parameter, you must also specify RestoreToTime.
+        public let dbClusterAutomatedBackupsArn: String?
+        /// An optional pagination token provided by a previous DescribeDataGroupRestoreWindows request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100.
+        public let maxRecords: Int?
+        /// The time to return restore windows for, in Universal Coordinated Time (UTC). If you specify DataGroupIdentifier, Amazon RDS returns the restore window of the data group that contains this time. If you specify DBClusterAutomatedBackupsArn, Amazon RDS returns the data groups that the automated backup contains at this time. Required if you specify DBClusterAutomatedBackupsArn.
+        public let restoreToTime: Date?
+
+        @inlinable
+        public init(dataGroupIdentifier: String? = nil, dbClusterAutomatedBackupsArn: String? = nil, marker: String? = nil, maxRecords: Int? = nil, restoreToTime: Date? = nil) {
+            self.dataGroupIdentifier = dataGroupIdentifier
+            self.dbClusterAutomatedBackupsArn = dbClusterAutomatedBackupsArn
+            self.marker = marker
+            self.maxRecords = maxRecords
+            self.restoreToTime = restoreToTime
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, max: 255)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, pattern: "^(arn:aws[a-z\\-]*:rds(-[a-z]*)?:[a-z0-9\\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.dbClusterAutomatedBackupsArn, name: "dbClusterAutomatedBackupsArn", parent: name, max: 2048)
+            try self.validate(self.dbClusterAutomatedBackupsArn, name: "dbClusterAutomatedBackupsArn", parent: name, min: 1)
+            try self.validate(self.dbClusterAutomatedBackupsArn, name: "dbClusterAutomatedBackupsArn", parent: name, pattern: "^arn:aws[a-z-]*:rds(-[a-z]+)?:[a-z0-9-]*:[0-9]*:cluster-auto-backup:.*$")
+            try self.validate(self.marker, name: "marker", parent: name, max: 340)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroupIdentifier = "DataGroupIdentifier"
+            case dbClusterAutomatedBackupsArn = "DBClusterAutomatedBackupsArn"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+            case restoreToTime = "RestoreToTime"
+        }
+    }
+
+    public struct DescribeDataGroupRestoreWindowsResponse: AWSDecodableShape {
+        public struct _DataGroupRestoreWindowsEncoding: ArrayCoderProperties { public static let member = "DataGroupRestoreWindow" }
+
+        /// A list of data group restore windows.
+        @OptionalCustomCoding<ArrayCoder<_DataGroupRestoreWindowsEncoding, DataGroupRestoreWindow>>
+        public var dataGroupRestoreWindows: [DataGroupRestoreWindow]?
+        /// A pagination token that can be used in a later DescribeDataGroupRestoreWindows request.
+        public let marker: String?
+
+        @inlinable
+        public init(dataGroupRestoreWindows: [DataGroupRestoreWindow]? = nil, marker: String? = nil) {
+            self.dataGroupRestoreWindows = dataGroupRestoreWindows
+            self.marker = marker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroupRestoreWindows = "DataGroupRestoreWindows"
+            case marker = "Marker"
+        }
+    }
+
+    public struct DescribeDataGroupsMessage: AWSEncodableShape {
+        public struct _FiltersEncoding: ArrayCoderProperties { public static let member = "Filter" }
+
+        /// The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:   The data group identifier.   The data group ARN.
+        public let dataGroupIdentifier: String?
+        /// The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster.
+        public let dbClusterIdentifier: String?
+        /// A filter that specifies one or more data groups to describe. Supported Filters:    datagroup-id – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.    datagroup-name – Accepts data group names. The results list only includes information about the data groups with these names.    db-cluster-id – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.    target-db-cluster-id – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.    datagroup-status – Accepts data group statuses. The results list only includes information about the data groups with these statuses.
+        @OptionalCustomCoding<ArrayCoder<_FiltersEncoding, Filter>>
+        public var filters: [Filter]?
+        /// An optional pagination token provided by a previous DescribeDataGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+        public let marker: String?
+        /// The maximum number of records to include in the response. If more records exist than the specified MaxRecords value, the response includes a pagination token called a marker that you can use to retrieve the remaining results. Default: 100 Constraints: Minimum 20, maximum 100.
+        public let maxRecords: Int?
+
+        @inlinable
+        public init(dataGroupIdentifier: String? = nil, dbClusterIdentifier: String? = nil, filters: [Filter]? = nil, marker: String? = nil, maxRecords: Int? = nil) {
+            self.dataGroupIdentifier = dataGroupIdentifier
+            self.dbClusterIdentifier = dbClusterIdentifier
+            self.filters = filters
+            self.marker = marker
+            self.maxRecords = maxRecords
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, max: 255)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, pattern: "^(arn:aws[a-z\\-]*:rds(-[a-z]*)?:[a-z0-9\\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, max: 255)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, pattern: "^[A-Za-z][0-9A-Za-z-:._]*$")
+            try self.validate(self.marker, name: "marker", parent: name, max: 340)
+            try self.validate(self.marker, name: "marker", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroupIdentifier = "DataGroupIdentifier"
+            case dbClusterIdentifier = "DBClusterIdentifier"
+            case filters = "Filters"
+            case marker = "Marker"
+            case maxRecords = "MaxRecords"
+        }
+    }
+
+    public struct DescribeDataGroupsResponse: AWSDecodableShape {
+        public struct _DataGroupsEncoding: ArrayCoderProperties { public static let member = "DataGroup" }
+
+        /// A list of data groups.
+        @OptionalCustomCoding<ArrayCoder<_DataGroupsEncoding, DataGroup>>
+        public var dataGroups: [DataGroup]?
+        /// A pagination token that can be used in a later DescribeDataGroups request.
+        public let marker: String?
+
+        @inlinable
+        public init(dataGroups: [DataGroup]? = nil, marker: String? = nil) {
+            self.dataGroups = dataGroups
+            self.marker = marker
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroups = "DataGroups"
+            case marker = "Marker"
         }
     }
 
@@ -9363,19 +11447,27 @@ extension RDS {
         public let createTime: Date?
         /// Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
         public let dataFilter: String?
+        /// Data rules for the integration, provided as a JSON string.
+        public let dataRules: String?
         /// A description of the integration.
         public let description: String?
+        /// A message describing any error that occurred for the integration.
+        public let errorMessage: String?
         /// Any errors associated with the integration.
         @OptionalCustomCoding<ArrayCoder<_ErrorsEncoding, IntegrationError>>
         public var errors: [IntegrationError]?
         /// The ARN of the integration.
         public let integrationArn: String?
+        /// The time when the integration was created, in Universal Coordinated Time (UTC).
+        public let integrationCreateTime: Date?
         /// The name of the integration.
         public let integrationName: String?
         /// The Amazon Web Services Key Management System (Amazon Web Services KMS) key identifier for the key used to to encrypt the integration.
         public let kmsKeyId: String?
         /// The Amazon Resource Name (ARN) of the database used as the source for replication.
         public let sourceArn: String?
+        /// Replication statistics for the integration. The service returns this field only for integrations with an Amazon S3 Tables target, and only when you describe a single integration.
+        public let statistics: IntegrationStatistics?
         /// The current status of the integration.
         public let status: IntegrationStatus?
         @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
@@ -9384,16 +11476,20 @@ extension RDS {
         public let targetArn: String?
 
         @inlinable
-        public init(additionalEncryptionContext: [String: String]? = nil, createTime: Date? = nil, dataFilter: String? = nil, description: String? = nil, errors: [IntegrationError]? = nil, integrationArn: String? = nil, integrationName: String? = nil, kmsKeyId: String? = nil, sourceArn: String? = nil, status: IntegrationStatus? = nil, tags: [Tag]? = nil, targetArn: String? = nil) {
+        public init(additionalEncryptionContext: [String: String]? = nil, createTime: Date? = nil, dataFilter: String? = nil, dataRules: String? = nil, description: String? = nil, errorMessage: String? = nil, errors: [IntegrationError]? = nil, integrationArn: String? = nil, integrationCreateTime: Date? = nil, integrationName: String? = nil, kmsKeyId: String? = nil, sourceArn: String? = nil, statistics: IntegrationStatistics? = nil, status: IntegrationStatus? = nil, tags: [Tag]? = nil, targetArn: String? = nil) {
             self.additionalEncryptionContext = additionalEncryptionContext
             self.createTime = createTime
             self.dataFilter = dataFilter
+            self.dataRules = dataRules
             self.description = description
+            self.errorMessage = errorMessage
             self.errors = errors
             self.integrationArn = integrationArn
+            self.integrationCreateTime = integrationCreateTime
             self.integrationName = integrationName
             self.kmsKeyId = kmsKeyId
             self.sourceArn = sourceArn
+            self.statistics = statistics
             self.status = status
             self.tags = tags
             self.targetArn = targetArn
@@ -9403,12 +11499,16 @@ extension RDS {
             case additionalEncryptionContext = "AdditionalEncryptionContext"
             case createTime = "CreateTime"
             case dataFilter = "DataFilter"
+            case dataRules = "DataRules"
             case description = "Description"
+            case errorMessage = "ErrorMessage"
             case errors = "Errors"
             case integrationArn = "IntegrationArn"
+            case integrationCreateTime = "IntegrationCreateTime"
             case integrationName = "IntegrationName"
             case kmsKeyId = "KMSKeyId"
             case sourceArn = "SourceArn"
+            case statistics = "Statistics"
             case status = "Status"
             case tags = "Tags"
             case targetArn = "TargetArn"
@@ -9430,6 +11530,32 @@ extension RDS {
         private enum CodingKeys: String, CodingKey {
             case errorCode = "ErrorCode"
             case errorMessage = "ErrorMessage"
+        }
+    }
+
+    public struct IntegrationStatistics: AWSDecodableShape {
+        /// The replication lag, in milliseconds, between the source and the Amazon S3 Tables target.
+        public let replicationLagMilliseconds: Int64?
+        /// The number of tables that the integration has dropped from replication.
+        public let tablesDropped: Int64?
+        /// The number of tables that are in an error state.
+        public let tablesErrored: Int64?
+        /// The number of tables that the integration is currently replicating.
+        public let tablesReplicating: Int64?
+
+        @inlinable
+        public init(replicationLagMilliseconds: Int64? = nil, tablesDropped: Int64? = nil, tablesErrored: Int64? = nil, tablesReplicating: Int64? = nil) {
+            self.replicationLagMilliseconds = replicationLagMilliseconds
+            self.tablesDropped = tablesDropped
+            self.tablesErrored = tablesErrored
+            self.tablesReplicating = tablesReplicating
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case replicationLagMilliseconds = "ReplicationLagMilliseconds"
+            case tablesDropped = "TablesDropped"
+            case tablesErrored = "TablesErrored"
+            case tablesReplicating = "TablesReplicating"
         }
     }
 
@@ -9505,6 +11631,108 @@ extension RDS {
             case kmsKeyId = "KmsKeyId"
             case secretArn = "SecretArn"
             case secretStatus = "SecretStatus"
+        }
+    }
+
+    public struct MemberClusterOverride: AWSEncodableShape {
+        /// The identifier of the DB cluster that is created from the source DB cluster. Default: The identifier of the source DB cluster, followed by a hyphen and the last five characters of the identifier of the restored DB cluster group, in lowercase. If that identifier is already in use, Amazon RDS appends -1, -2, and so on.
+        public let dbClusterIdentifier: String?
+        /// The settings to use for this DB cluster instead of MemberClusterProvisioningConfiguration.
+        public let provisioningConfiguration: MemberClusterProvisioningConfiguration?
+        /// The resource ID of the source DB cluster that these settings apply to.
+        public let sourceDBClusterResourceId: String
+
+        @inlinable
+        public init(dbClusterIdentifier: String? = nil, provisioningConfiguration: MemberClusterProvisioningConfiguration? = nil, sourceDBClusterResourceId: String) {
+            self.dbClusterIdentifier = dbClusterIdentifier
+            self.provisioningConfiguration = provisioningConfiguration
+            self.sourceDBClusterResourceId = sourceDBClusterResourceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, max: 255)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterIdentifier, name: "dbClusterIdentifier", parent: name, pattern: "^[A-Za-z][0-9A-Za-z-:._]*$")
+            try self.provisioningConfiguration?.validate(name: "\(name).provisioningConfiguration")
+            try self.validate(self.sourceDBClusterResourceId, name: "sourceDBClusterResourceId", parent: name, max: 64)
+            try self.validate(self.sourceDBClusterResourceId, name: "sourceDBClusterResourceId", parent: name, min: 1)
+            try self.validate(self.sourceDBClusterResourceId, name: "sourceDBClusterResourceId", parent: name, pattern: "^cluster-[A-Z0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterIdentifier = "DBClusterIdentifier"
+            case provisioningConfiguration = "ProvisioningConfiguration"
+            case sourceDBClusterResourceId = "SourceDBClusterResourceId"
+        }
+    }
+
+    public struct MemberClusterProvisioningConfiguration: AWSEncodableShape {
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// Specifies whether to copy all tags from the DB cluster to snapshots of the DB cluster. Default: false
+        public let copyTagsToSnapshot: Bool?
+        /// The name of the DB subnet group to use for the DB cluster. Constraints: If supplied, must match the name of an existing DB subnet group. Example: mydbsubnetgroup
+        public let dbSubnetGroupName: String?
+        /// Specifies whether the DB cluster has deletion protection enabled. The DB cluster can't be deleted when deletion protection is enabled. Default: false
+        public let deletionProtection: Bool?
+        /// The life cycle type for the DB cluster. Valid Values:    open-source-rds-extended-support - The DB cluster is enrolled in Amazon RDS Extended Support.    open-source-rds-extended-support-disabled - The DB cluster isn't enrolled in Amazon RDS Extended Support.   Default: open-source-rds-extended-support
+        public let engineLifecycleSupport: String?
+        /// The Amazon Web Services KMS key identifier to use to encrypt the DB cluster. Default: The KMS key that encrypts the source. For RestoreDBClusterGroupFromSnapshot, that's the key of the member DB cluster snapshot. For RestoreDBClusterGroupToPointInTime, it's the key of the source DB cluster.
+        public let kmsKeyId: String?
+        /// Tags to assign to the DB cluster.
+        @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// Tags to assign to resources associated with the DB cluster.
+        @OptionalCustomCoding<ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+
+        @inlinable
+        public init(copyTagsToSnapshot: Bool? = nil, dbSubnetGroupName: String? = nil, deletionProtection: Bool? = nil, engineLifecycleSupport: String? = nil, kmsKeyId: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil) {
+            self.copyTagsToSnapshot = copyTagsToSnapshot
+            self.dbSubnetGroupName = dbSubnetGroupName
+            self.deletionProtection = deletionProtection
+            self.engineLifecycleSupport = engineLifecycleSupport
+            self.kmsKeyId = kmsKeyId
+            self.tags = tags
+            self.tagSpecifications = tagSpecifications
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbSubnetGroupName, name: "dbSubnetGroupName", parent: name, max: 255)
+            try self.validate(self.dbSubnetGroupName, name: "dbSubnetGroupName", parent: name, min: 1)
+            try self.validate(self.dbSubnetGroupName, name: "dbSubnetGroupName", parent: name, pattern: "^[A-Za-z][0-9A-Za-z-:._ ]*$")
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, min: 1)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, pattern: "^[a-zA-Z0-9_:\\-\\/]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case copyTagsToSnapshot = "CopyTagsToSnapshot"
+            case dbSubnetGroupName = "DBSubnetGroupName"
+            case deletionProtection = "DeletionProtection"
+            case engineLifecycleSupport = "EngineLifecycleSupport"
+            case kmsKeyId = "KmsKeyId"
+            case tags = "Tags"
+            case tagSpecifications = "TagSpecifications"
+        }
+    }
+
+    public struct MembershipInterval: AWSDecodableShape {
+        /// The time when the DB cluster left the DB cluster group. This element is absent if the DB cluster is still a member.
+        public let end: Date?
+        /// The time when the DB cluster joined the DB cluster group.
+        public let start: Date?
+
+        @inlinable
+        public init(end: Date? = nil, start: Date? = nil) {
+            self.end = end
+            self.start = start
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case end = "End"
+            case start = "Start"
         }
     }
 
@@ -9770,6 +11998,52 @@ extension RDS {
         }
     }
 
+    public struct ModifyDBCapacityReservationRequest: AWSEncodableShape {
+        /// The new number of DB instances to reserve in each Availability Zone of the reservation. Amazon RDS applies this number to every Availability Zone of the reservation. An increase reserves more capacity at the time of the request, so it can fail when the Amazon Web Services Region has insufficient capacity. This value multiplied by the number of Availability Zones counts against the DB instances quota for your Amazon Web Services account in the Amazon Web Services Region. Amazon RDS checks the quota only when you increase the value. Constraints:   Minimum 1.   Can't be less than the highest number of DB instances that use the reservation in any single Availability Zone of the reservation. That number includes a DB instance that holds a unit of reserved capacity for a pending modification. To find that number for an Availability Zone, subtract AvailableCapacity from ReservedCapacityPerAvailabilityZone.   During a capacity commitment, can't be less than CommittedCapacityPerAvailabilityZone.
+        public let capacityPerAvailabilityZone: Int?
+        /// The identifier or the name of the DB capacity reservation to modify. You can specify the identifier, which has the prefix dbcr-, or the reservation name.
+        public let dbCapacityReservationIdentifier: String?
+        /// The new end date for the reservation, in Universal Coordinated Time (UTC). Required when EndDateType is limited. Don't specify a value when EndDateType is unlimited. When you specify EndDate, you must also specify EndDateType. Constraints:   Must be a date and time in the future.   During a capacity commitment, must be at or after CommitmentEndDate.
+        public let endDate: Date?
+        /// The end date type for the reservation. Valid Values:    limited - The reservation has a specific end date. You must also specify EndDate.    unlimited - The reservation doesn't expire. Don't specify EndDate.
+        public let endDateType: EndDateType?
+
+        @inlinable
+        public init(capacityPerAvailabilityZone: Int? = nil, dbCapacityReservationIdentifier: String? = nil, endDate: Date? = nil, endDateType: EndDateType? = nil) {
+            self.capacityPerAvailabilityZone = capacityPerAvailabilityZone
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
+            self.endDate = endDate
+            self.endDateType = endDateType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case capacityPerAvailabilityZone = "CapacityPerAvailabilityZone"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
+            case endDate = "EndDate"
+            case endDateType = "EndDateType"
+        }
+    }
+
+    public struct ModifyDBCapacityReservationResponse: AWSDecodableShape {
+        /// Contains the details of the modified DB capacity reservation.
+        public let dbCapacityReservation: DBCapacityReservation?
+
+        @inlinable
+        public init(dbCapacityReservation: DBCapacityReservation? = nil) {
+            self.dbCapacityReservation = dbCapacityReservation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbCapacityReservation = "DBCapacityReservation"
+        }
+    }
+
     public struct ModifyDBClusterEndpointMessage: AWSEncodableShape {
         /// The identifier of the endpoint to modify. This parameter is stored as a lowercase string.
         public let dbClusterEndpointIdentifier: String?
@@ -9795,6 +12069,84 @@ extension RDS {
             case endpointType = "EndpointType"
             case excludedMembers = "ExcludedMembers"
             case staticMembers = "StaticMembers"
+        }
+    }
+
+    public struct ModifyDBClusterGroupMessage: AWSEncodableShape {
+        /// The name of the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUsername, you must also specify AdminUserPassword. Default: None. An admin user is required when you enable routing.
+        public let adminUsername: String?
+        /// The password for the admin user that the routing endpoint uses to connect to the member DB clusters. If you specify AdminUserPassword, you must also specify AdminUsername. Default: None. An admin user is required when you enable routing.
+        public let adminUserPassword: String?
+        /// Specifies whether to apply the engine version upgrade as soon as possible, regardless of the PreferredMaintenanceWindow setting for the DB cluster group. If this parameter is disabled, the upgrade is applied during the next maintenance window. Default: false
+        public let applyImmediately: Bool?
+        /// The number of days for which automated backups of the DB cluster group are retained. Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.
+        public let backupRetentionPeriod: Int?
+        /// Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.
+        public let copyTagsToSnapshot: Bool?
+        /// The identifier of the DB cluster group to modify.
+        public let dbClusterGroupIdentifier: String
+        /// Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.
+        public let deletionProtection: Bool?
+        /// Specifies whether to enable or disable routing for the DB cluster group. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration.
+        public let enableRouting: Bool?
+        /// The engine version to upgrade the member DB clusters of the DB cluster group to. Until the upgrade is applied, the version is shown in the PendingModifiedValues of the DB cluster group.
+        public let engineVersion: String?
+        /// The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group or the preferred maintenance window of any member DB cluster.
+        public let preferredBackupWindow: String?
+        /// The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.
+        public let preferredMaintenanceWindow: String?
+        /// The settings of the routing endpoint. Specify this parameter with EnableRouting set to true, including VpcSubnetIds, or to change Parameters while routing is enabled.
+        public let routingEndpointConfiguration: RoutingEndpointConfiguration?
+
+        @inlinable
+        public init(adminUsername: String? = nil, adminUserPassword: String? = nil, applyImmediately: Bool? = nil, backupRetentionPeriod: Int? = nil, copyTagsToSnapshot: Bool? = nil, dbClusterGroupIdentifier: String, deletionProtection: Bool? = nil, enableRouting: Bool? = nil, engineVersion: String? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, routingEndpointConfiguration: RoutingEndpointConfiguration? = nil) {
+            self.adminUsername = adminUsername
+            self.adminUserPassword = adminUserPassword
+            self.applyImmediately = applyImmediately
+            self.backupRetentionPeriod = backupRetentionPeriod
+            self.copyTagsToSnapshot = copyTagsToSnapshot
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.deletionProtection = deletionProtection
+            self.enableRouting = enableRouting
+            self.engineVersion = engineVersion
+            self.preferredBackupWindow = preferredBackupWindow
+            self.preferredMaintenanceWindow = preferredMaintenanceWindow
+            self.routingEndpointConfiguration = routingEndpointConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+            try self.routingEndpointConfiguration?.validate(name: "\(name).routingEndpointConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case adminUsername = "AdminUsername"
+            case adminUserPassword = "AdminUserPassword"
+            case applyImmediately = "ApplyImmediately"
+            case backupRetentionPeriod = "BackupRetentionPeriod"
+            case copyTagsToSnapshot = "CopyTagsToSnapshot"
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case deletionProtection = "DeletionProtection"
+            case enableRouting = "EnableRouting"
+            case engineVersion = "EngineVersion"
+            case preferredBackupWindow = "PreferredBackupWindow"
+            case preferredMaintenanceWindow = "PreferredMaintenanceWindow"
+            case routingEndpointConfiguration = "RoutingEndpointConfiguration"
+        }
+    }
+
+    public struct ModifyDBClusterGroupResult: AWSDecodableShape {
+        public let dbClusterGroup: DBClusterGroup?
+
+        @inlinable
+        public init(dbClusterGroup: DBClusterGroup? = nil) {
+            self.dbClusterGroup = dbClusterGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroup = "DBClusterGroup"
         }
     }
 
@@ -9825,6 +12177,8 @@ extension RDS {
         public let copyTagsToSnapshot: Bool?
         /// Specifies the mode of Database Insights to enable for the DB cluster. If you change the value from standard to advanced, you must set the PerformanceInsightsEnabled parameter to true and the PerformanceInsightsRetentionPeriod parameter to 465. If you change the value from advanced to standard, you can set the PerformanceInsightsEnabled parameter to true to collect detailed database counter and per-query metrics. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         public let databaseInsightsMode: DatabaseInsightsMode?
+        /// The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number. You can set this only for a DB cluster that belongs to a DB cluster group. Constraints: Must be a value from 1 to 10.
+        public let dbClusterGroupUpgradeWave: Int?
         /// The DB cluster identifier for the cluster being modified. This parameter isn't case-sensitive. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must match the identifier of an existing DB cluster.
         public let dbClusterIdentifier: String?
         /// The compute and memory capacity of each DB instance in the Multi-AZ DB cluster, for example db.m6gd.xlarge. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes and availability for your engine, see  DB Instance Class in the Amazon RDS User Guide. Valid for Cluster Type: Multi-AZ DB clusters only
@@ -9833,6 +12187,8 @@ extension RDS {
         public let dbClusterParameterGroupName: String?
         /// The name of the DB parameter group to apply to all instances of the DB cluster.  When you apply a parameter group using the DBInstanceParameterGroupName parameter, the DB cluster isn't rebooted automatically. Also, parameter changes are applied immediately rather than during the next maintenance window.  Valid for Cluster Type: Aurora DB clusters only Default: The existing name setting Constraints:   The DB parameter group must be in the same DB parameter group family as this DB cluster.   The DBInstanceParameterGroupName parameter is valid in combination with the AllowMajorVersionUpgrade parameter for a major version upgrade only.
         public let dbInstanceParameterGroupName: String?
+        /// The DB subnet group for the DB cluster. Specify this parameter for one of these purposes:   To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses VPC networking to a different DB subnet group. The new DB subnet group can be in the same VPC or in a different VPC.   To enable VPC networking for an Aurora PostgreSQL DB cluster that uses an internet access gateway. Set EnableVPCNetworking to true and EnableInternetAccessGateway to false.   When you move a DB cluster to a different DB subnet group, you don't need to set EnableVPCNetworking. If you set it to false, Aurora rejects the request. Security groups in VpcSecurityGroupIds must belong to the VPC of the new DB subnet group. If you don't specify VpcSecurityGroupIds, the DB cluster uses the default security group of that VPC. If you don't specify NetworkType, the DB cluster uses IPV4. Both defaults apply even if the DB cluster stays in the same VPC. An outage occurs during the move. The DB cluster uses VPC networking before, during, and after the move, and the move doesn't turn on an internet access gateway. If you specify the DB subnet group that the DB cluster already uses, the DB cluster isn't moved. The change is applied during the next maintenance window unless ApplyImmediately is enabled. Aurora rejects the move if the DB cluster:   Is a member of an Aurora global database.   Uses Aurora Limitless Database.   Is a cross-Region or in-Region read replica, or is the source of one. Aurora Replicas in the DB cluster don't block the move.   Has enhanced binlog (Aurora MySQL), enhanced logical replication (Aurora PostgreSQL), or Babelfish turned on.   Is a target of an RDS Proxy.   Is part of a blue/green deployment.   Is the source of a zero-ETL integration.   Has a database activity stream that isn't stopped.   The move also fails if the DB cluster is switching to a different DB cluster parameter group, or if a change to enhanced binlog, enhanced logical replication, or Babelfish is pending in its DB cluster parameter group. Apply the change, and reboot if required, before you move the DB cluster. If the move fails, Aurora returns the DB cluster to its original DB subnet group and cancels the change. To try again, call ModifyDBCluster again. Aurora can't always return the DB cluster. If the move fails after Aurora starts to update the DB cluster endpoints, or if the rollback fails, the change doesn't complete. If Aurora can't restore the original network configuration, the DB instances in the DB cluster enter the incompatible-network state. In these cases, contact Amazon Web Services Support. Valid for Cluster Type: Aurora DB clusters only Default: If you don't specify this parameter when you enable VPC networking, the DB cluster uses the default DB subnet group for your Amazon Web Services account. Constraints: The DB subnet group must contain a subnet in each Availability Zone that the DB instances in the DB cluster are located in. Example: mydbsubnetgroup
+        public let dbSubnetGroupName: String?
         /// Specifies whether the DB cluster has deletion protection enabled. The database can't be deleted when deletion protection is enabled. By default, deletion protection isn't enabled. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         public let deletionProtection: Bool?
         /// The Active Directory directory ID to move the DB cluster to. Specify none to remove the cluster from its current domain. The domain must be created prior to this operation. For more information, see Kerberos Authentication in the Amazon Aurora User Guide. Valid for Cluster Type: Aurora DB clusters only
@@ -9845,12 +12201,16 @@ extension RDS {
         public let enableHttpEndpoint: Bool?
         /// Specifies whether to enable mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts. By default, mapping isn't enabled. For more information, see  IAM Database Authentication in the Amazon Aurora User Guide or IAM database authentication for MariaDB, MySQL, and PostgreSQL in the Amazon RDS User Guide. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         public let enableIAMDatabaseAuthentication: Bool?
+        /// Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC. Set to true together with EnableVPCNetworking set to false to move the DB cluster out of its VPC. Set to false together with EnableVPCNetworking set to true to move the DB cluster into a VPC. A DB cluster can't use VPC networking and an internet access gateway at the same time. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+        public let enableInternetAccessGateway: Bool?
         /// Specifies whether to enable Aurora Limitless Database. You must enable Aurora Limitless Database to create a DB shard group. Valid for: Aurora DB clusters only  This setting is no longer used. Instead use the ClusterScalabilityType setting when you create your Aurora Limitless Database DB cluster.
         public let enableLimitlessDatabase: Bool?
         /// Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances. Valid for: Aurora DB clusters only
         public let enableLocalWriteForwarding: Bool?
         /// Specifies whether to turn on Performance Insights for the DB cluster. For more information, see  Using Amazon Performance Insights in the Amazon RDS User Guide. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         public let enablePerformanceInsights: Bool?
+        /// Specifies whether VPC networking is enabled for the DB cluster. Set to false to disable VPC networking for the DB cluster. A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set EnableInternetAccessGateway and EnableIAMDatabaseAuthentication to true, and set MasterUserAuthenticationType to iam-db-auth. Set to true to re-enable VPC networking for a DB cluster that uses an internet access gateway. You can also specify DBSubnetGroupName, VpcSecurityGroupIds, and NetworkType. The change is applied during the next maintenance window unless ApplyImmediately is enabled. To move a DB cluster that already uses VPC networking to a different DB subnet group, you don't need to set this parameter. Specify DBSubnetGroupName instead. Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+        public let enableVPCNetworking: Bool?
         /// The lifecycle type for this DB cluster. You can use this setting to enroll your DB cluster into Amazon RDS Extended Support or to opt out. With RDS Extended Support, you can run the selected major engine version on your DB cluster past the end of standard support for that engine version. For more information, see the following sections:   Amazon Aurora - Amazon RDS Extended Support with Amazon Aurora in the Amazon Aurora User Guide    Amazon RDS - Amazon RDS Extended Support with Amazon RDS in the Amazon RDS User Guide    Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values: open-source-rds-extended-support | open-source-rds-extended-support-disabled
         public let engineLifecycleSupport: String?
         /// The DB engine mode of the DB cluster, either provisioned or serverless.  The DB engine mode can be modified only from serverless to provisioned.  For more information, see  CreateDBCluster. Valid for Cluster Type: Aurora DB clusters only
@@ -9871,7 +12231,7 @@ extension RDS {
         public let monitoringInterval: Int?
         /// The Amazon Resource Name (ARN) for the IAM role that permits RDS to send Enhanced Monitoring metrics to Amazon CloudWatch Logs. An example is arn:aws:iam:123456789012:role/emaccess. For information on creating a monitoring role, see To create an IAM role for Amazon RDS Enhanced Monitoring in the Amazon RDS User Guide.  If MonitoringInterval is set to a value other than 0, supply a MonitoringRoleArn value. Valid for Cluster Type: Multi-AZ DB clusters only
         public let monitoringRoleArn: String?
-        /// The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL
+        /// The network type of the DB cluster. The network type is determined by the DBSubnetGroup specified for the DB cluster. A DBSubnetGroup can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (DUAL). If the subnets in the DB subnet group support only the IPv4 protocol, you can't set this parameter to DUAL. If you don't specify this parameter when you move the DB cluster to a different DB subnet group with DBSubnetGroupName, the DB cluster uses IPV4, even if it currently uses DUAL. To keep dual-stack mode, specify DUAL. The new DB subnet group must support the network type. Don't specify it when you set EnableVPCNetworking to false. For more information, see  Working with a DB instance in a VPC in the Amazon Aurora User Guide.  Valid for Cluster Type: Aurora DB clusters only Valid Values: IPV4 | DUAL
         public let networkType: String?
         /// The new DB cluster identifier for the DB cluster when renaming a DB cluster. This value is stored as a lowercase string. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   The first character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Example: my-cluster2
         public let newDBClusterIdentifier: String?
@@ -9894,12 +12254,12 @@ extension RDS {
         public let serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration?
         /// The storage type to associate with the DB cluster. For information on storage types for Aurora DB clusters, see Storage configurations for Amazon Aurora DB clusters. For information on storage types for Multi-AZ DB clusters, see Settings for creating Multi-AZ DB clusters. When specified for a Multi-AZ DB cluster, a value for the Iops parameter is required. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters Valid Values:   Aurora DB clusters - aurora | aurora-iopt1    Multi-AZ DB clusters - io1 | io2 | gp3    Default:   Aurora DB clusters - aurora    Multi-AZ DB clusters - io1
         public let storageType: String?
-        /// A list of EC2 VPC security groups to associate with this DB cluster. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
+        /// A list of EC2 VPC security groups to associate with this DB cluster. Valid only for DB clusters inside a VPC. For a DB cluster that uses an internet access gateway, specify this parameter only when you re-enable VPC networking. Set EnableVPCNetworking to true and EnableInternetAccessGateway to false. When you move the DB cluster to a different DB subnet group with DBSubnetGroupName, or re-enable VPC networking, the security groups must belong to the VPC of the DB subnet group. If you leave out this parameter in those requests, the DB cluster uses the default security group of that VPC, even for a move within the same VPC. To keep the current security groups, specify their IDs. If the VPC is a shared VPC, you must specify this parameter. Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
         @OptionalCustomCoding<ArrayCoder<_VpcSecurityGroupIdsEncoding, String>>
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(allocatedStorage: Int? = nil, allowEngineModeChange: Bool? = nil, allowMajorVersionUpgrade: Bool? = nil, applyImmediately: Bool? = nil, autoMinorVersionUpgrade: Bool? = nil, awsBackupRecoveryPointArn: String? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, cloudwatchLogsExportConfiguration: CloudwatchLogsExportConfiguration? = nil, copyTagsToSnapshot: Bool? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterParameterGroupName: String? = nil, dbInstanceParameterGroupName: String? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainIAMRoleName: String? = nil, enableGlobalWriteForwarding: Bool? = nil, enableHttpEndpoint: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enableLimitlessDatabase: Bool? = nil, enableLocalWriteForwarding: Bool? = nil, enablePerformanceInsights: Bool? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, iops: Int? = nil, manageMasterUserPassword: Bool? = nil, masterUserAuthenticationType: MasterUserAuthenticationType? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, networkType: String? = nil, newDBClusterIdentifier: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, rotateMasterUserPassword: Bool? = nil, scalingConfiguration: ScalingConfiguration? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration? = nil, storageType: String? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(allocatedStorage: Int? = nil, allowEngineModeChange: Bool? = nil, allowMajorVersionUpgrade: Bool? = nil, applyImmediately: Bool? = nil, autoMinorVersionUpgrade: Bool? = nil, awsBackupRecoveryPointArn: String? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, cloudwatchLogsExportConfiguration: CloudwatchLogsExportConfiguration? = nil, copyTagsToSnapshot: Bool? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbClusterGroupUpgradeWave: Int? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterParameterGroupName: String? = nil, dbInstanceParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainIAMRoleName: String? = nil, enableGlobalWriteForwarding: Bool? = nil, enableHttpEndpoint: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enableInternetAccessGateway: Bool? = nil, enableLimitlessDatabase: Bool? = nil, enableLocalWriteForwarding: Bool? = nil, enablePerformanceInsights: Bool? = nil, enableVPCNetworking: Bool? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, iops: Int? = nil, manageMasterUserPassword: Bool? = nil, masterUserAuthenticationType: MasterUserAuthenticationType? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, networkType: String? = nil, newDBClusterIdentifier: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, rotateMasterUserPassword: Bool? = nil, scalingConfiguration: ScalingConfiguration? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration? = nil, storageType: String? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.allocatedStorage = allocatedStorage
             self.allowEngineModeChange = allowEngineModeChange
             self.allowMajorVersionUpgrade = allowMajorVersionUpgrade
@@ -9912,19 +12272,23 @@ extension RDS {
             self.cloudwatchLogsExportConfiguration = cloudwatchLogsExportConfiguration
             self.copyTagsToSnapshot = copyTagsToSnapshot
             self.databaseInsightsMode = databaseInsightsMode
+            self.dbClusterGroupUpgradeWave = dbClusterGroupUpgradeWave
             self.dbClusterIdentifier = dbClusterIdentifier
             self.dbClusterInstanceClass = dbClusterInstanceClass
             self.dbClusterParameterGroupName = dbClusterParameterGroupName
             self.dbInstanceParameterGroupName = dbInstanceParameterGroupName
+            self.dbSubnetGroupName = dbSubnetGroupName
             self.deletionProtection = deletionProtection
             self.domain = domain
             self.domainIAMRoleName = domainIAMRoleName
             self.enableGlobalWriteForwarding = enableGlobalWriteForwarding
             self.enableHttpEndpoint = enableHttpEndpoint
             self.enableIAMDatabaseAuthentication = enableIAMDatabaseAuthentication
+            self.enableInternetAccessGateway = enableInternetAccessGateway
             self.enableLimitlessDatabase = enableLimitlessDatabase
             self.enableLocalWriteForwarding = enableLocalWriteForwarding
             self.enablePerformanceInsights = enablePerformanceInsights
+            self.enableVPCNetworking = enableVPCNetworking
             self.engineLifecycleSupport = engineLifecycleSupport
             self.engineMode = engineMode
             self.engineVersion = engineVersion
@@ -9969,19 +12333,23 @@ extension RDS {
             case cloudwatchLogsExportConfiguration = "CloudwatchLogsExportConfiguration"
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
             case databaseInsightsMode = "DatabaseInsightsMode"
+            case dbClusterGroupUpgradeWave = "DBClusterGroupUpgradeWave"
             case dbClusterIdentifier = "DBClusterIdentifier"
             case dbClusterInstanceClass = "DBClusterInstanceClass"
             case dbClusterParameterGroupName = "DBClusterParameterGroupName"
             case dbInstanceParameterGroupName = "DBInstanceParameterGroupName"
+            case dbSubnetGroupName = "DBSubnetGroupName"
             case deletionProtection = "DeletionProtection"
             case domain = "Domain"
             case domainIAMRoleName = "DomainIAMRoleName"
             case enableGlobalWriteForwarding = "EnableGlobalWriteForwarding"
             case enableHttpEndpoint = "EnableHttpEndpoint"
             case enableIAMDatabaseAuthentication = "EnableIAMDatabaseAuthentication"
+            case enableInternetAccessGateway = "EnableInternetAccessGateway"
             case enableLimitlessDatabase = "EnableLimitlessDatabase"
             case enableLocalWriteForwarding = "EnableLocalWriteForwarding"
             case enablePerformanceInsights = "EnablePerformanceInsights"
+            case enableVPCNetworking = "EnableVPCNetworking"
             case engineLifecycleSupport = "EngineLifecycleSupport"
             case engineMode = "EngineMode"
             case engineVersion = "EngineVersion"
@@ -10119,6 +12487,8 @@ extension RDS {
         public let copyTagsToSnapshot: Bool?
         /// Specifies the mode of Database Insights to enable for the DB instance.  Aurora DB instances inherit this value from the DB cluster, so you can't change this value.
         public let databaseInsightsMode: DatabaseInsightsMode?
+        /// The identifier or the name of the DB capacity reservation for the DB instance to use. You can specify the identifier, which has the prefix dbcr-, or the reservation name. After the modification completes, the DB instance uses reserved capacity from this reservation. You can't change the DB capacity reservation of a DB instance on its own. A request that changes the reservation must also change the DB instance class, the Multi-AZ setting, the license model, or the engine. Therefore, this request always changes the configuration of the DB instance. If the DB instance already uses the reservation that you specify, this requirement doesn't apply. You can then change another setting, such as the Multi-AZ setting, and keep the reservation. For a DB instance that uses no reservation, change DBInstanceClass to the DB instance class that the reservation reserves. A reservation reserves capacity for one DB instance class, so that change moves the DB instance onto the reserved capacity. That change also resizes the DB instance, which interrupts it. If the DB instance already runs the DB instance class that the reservation reserves, change MultiAZ or LicenseModel instead. Only RDS for Oracle and RDS for Microsoft SQL Server accept a change of license model, so MultiAZ is the remaining choice for every other engine.  If you don't specify this parameter, Amazon RDS moves the DB instance to unreserved capacity, and it releases the reserved capacity that the DB instance holds. A request that changes the DB instance class, the Multi-AZ setting, the license model, or the engine moves the DB instance to different hardware, and Amazon RDS places the DB instance on unreserved capacity. Therefore, to keep the DB instance on reserved capacity, specify this parameter in every request that changes any of those settings. The DB instance keeps its current reservation until Amazon RDS applies the modification. Until then, the DBCapacityReservationIdentifier field of the DB instance still reports that reservation, and PendingModifiedValues reports no reservation. Amazon RDS releases the reserved capacity when it moves the DB instance.  Constraints:   If the request changes which DB capacity reservation the DB instance uses, it must also set a new value for DBInstanceClass, MultiAZ, LicenseModel, or Engine. The new value must differ from the current value. The only engine change that ModifyDBInstance supports is a conversion to the CDB architecture. Repeating the current value doesn't satisfy this requirement. This requirement applies both when the DB instance uses no reservation, and when it moves to a different reservation.   The reservation must reserve capacity for the DB instance class that the DB instance uses after the modification, and for the database engine of the DB instance. Therefore, when the request changes DBInstanceClass, the reservation reserves capacity for a DB instance class that the DB instance doesn't use today.   The reservation must be in the active state, and it must not be past its end date.   The reservation must have available capacity in each Availability Zone that the DB instance uses after the modification.   The reservation must cover the Availability Zone of the DB instance, except when the request changes the DB instance from Multi-AZ to Single-AZ.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones.   If the DB instance is already Multi-AZ, the reservation must cover both of its Availability Zones. If the request converts the DB instance to Multi-AZ, the reservation must cover the current Availability Zone of the DB instance, and Amazon RDS chooses the second Availability Zone from the reservation.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it. Amazon RDS checks the license model only when the request specifies LicenseModel.   You can't specify this parameter together with a change to DBSubnetGroupName.   You can't specify this parameter together with a change to both DBInstanceClass and LicenseModel. Submit those changes as two separate requests.   Can't be specified together with a change to DBInstanceClass when the request also changes the DB instance from Multi-AZ to Single-AZ.   When the request changes the DB instance from Multi-AZ to Single-AZ, the reservation must cover either the primary or the secondary Availability Zone of the DB instance. Amazon RDS keeps the DB instance in its primary Availability Zone, and it removes the standby replica. Therefore, the primary Availability Zone keeps its unit of reserved capacity, and the secondary Availability Zone releases its unit.   Can't be specified together with LicenseModel while a modification of the DB instance class or the Multi-AZ setting is pending.   Can't be specified together with DBInstanceClass or MultiAZ while a modification of the license model is pending.   When a modification is already pending, the reservation must reserve capacity for the DB instance as it will be after both the pending modification and the requested modification complete.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.   Isn't supported for an RDS on Outposts DB instance.   If the reservation expires within one week, you must also enable ApplyImmediately. Otherwise, choose a reservation with a later end date.   Amazon RDS holds a unit of reserved capacity for the DB instance when it accepts the request, even when the modification waits for the maintenance window.
+        public let dbCapacityReservationIdentifier: String?
         /// The new compute and memory capacity of the DB instance, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide or Aurora DB instance classes in the Amazon Aurora User Guide. For RDS Custom, see DB instance class support for RDS Custom for Oracle and  DB instance class support for RDS Custom for SQL Server. If you modify the DB instance class, an outage occurs during the change. The change is applied during the next maintenance window, unless you specify ApplyImmediately in your request.  Default: Uses existing setting Constraints:   If you are modifying the DB instance class and upgrading the engine version at the same time, the currently running engine version must be supported on the specified DB instance class. Otherwise, the operation returns an error. In this case, first run the operation to upgrade the engine version, and then run it again to modify the DB instance class.
         public let dbInstanceClass: String?
         /// The identifier of DB instance to modify. This value is stored as a lowercase string. Constraints:   Must match the identifier of an existing DB instance.
@@ -10230,7 +12600,7 @@ extension RDS {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(additionalStorageVolumes: [ModifyAdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, allowMajorVersionUpgrade: Bool? = nil, applyImmediately: Bool? = nil, automationMode: AutomationMode? = nil, autoMinorVersionUpgrade: Bool? = nil, awsBackupRecoveryPointArn: String? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, certificateRotationRestart: Bool? = nil, cloudwatchLogsExportConfiguration: CloudwatchLogsExportConfiguration? = nil, copyTagsToSnapshot: Bool? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbParameterGroupName: String? = nil, dbPortNumber: Int? = nil, dbSecurityGroups: [String]? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, disableDomain: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enablePerformanceInsights: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineVersion: String? = nil, iops: Int? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserAuthenticationType: MasterUserAuthenticationType? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, multiTenant: Bool? = nil, networkType: String? = nil, newDBInstanceIdentifier: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, promotionTier: Int? = nil, publiclyAccessible: Bool? = nil, replicaMode: ReplicaMode? = nil, resumeFullAutomationModeMinutes: Int? = nil, rotateMasterUserPassword: Bool? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tagSpecifications: [TagSpecification]? = nil, tdeCredentialArn: String? = nil, tdeCredentialPassword: String? = nil, useDefaultProcessorFeatures: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(additionalStorageVolumes: [ModifyAdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, allowMajorVersionUpgrade: Bool? = nil, applyImmediately: Bool? = nil, automationMode: AutomationMode? = nil, autoMinorVersionUpgrade: Bool? = nil, awsBackupRecoveryPointArn: String? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, certificateRotationRestart: Bool? = nil, cloudwatchLogsExportConfiguration: CloudwatchLogsExportConfiguration? = nil, copyTagsToSnapshot: Bool? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbCapacityReservationIdentifier: String? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbParameterGroupName: String? = nil, dbPortNumber: Int? = nil, dbSecurityGroups: [String]? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, disableDomain: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enablePerformanceInsights: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineVersion: String? = nil, iops: Int? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserAuthenticationType: MasterUserAuthenticationType? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, multiTenant: Bool? = nil, networkType: String? = nil, newDBInstanceIdentifier: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, promotionTier: Int? = nil, publiclyAccessible: Bool? = nil, replicaMode: ReplicaMode? = nil, resumeFullAutomationModeMinutes: Int? = nil, rotateMasterUserPassword: Bool? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tagSpecifications: [TagSpecification]? = nil, tdeCredentialArn: String? = nil, tdeCredentialPassword: String? = nil, useDefaultProcessorFeatures: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.additionalStorageVolumes = additionalStorageVolumes
             self.allocatedStorage = allocatedStorage
             self.allowMajorVersionUpgrade = allowMajorVersionUpgrade
@@ -10244,6 +12614,7 @@ extension RDS {
             self.cloudwatchLogsExportConfiguration = cloudwatchLogsExportConfiguration
             self.copyTagsToSnapshot = copyTagsToSnapshot
             self.databaseInsightsMode = databaseInsightsMode
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
             self.dbInstanceClass = dbInstanceClass
             self.dbInstanceIdentifier = dbInstanceIdentifier
             self.dbParameterGroupName = dbParameterGroupName
@@ -10302,6 +12673,9 @@ extension RDS {
             try self.validate(self.awsBackupRecoveryPointArn, name: "awsBackupRecoveryPointArn", parent: name, max: 350)
             try self.validate(self.awsBackupRecoveryPointArn, name: "awsBackupRecoveryPointArn", parent: name, min: 43)
             try self.validate(self.awsBackupRecoveryPointArn, name: "awsBackupRecoveryPointArn", parent: name, pattern: "^arn:aws[a-z-]*:backup:[-a-z0-9]+:[0-9]{12}:[-a-z]+:([a-z0-9\\-]+:)?[a-z][a-z0-9\\-]{0,255}$")
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -10318,6 +12692,7 @@ extension RDS {
             case cloudwatchLogsExportConfiguration = "CloudwatchLogsExportConfiguration"
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
             case databaseInsightsMode = "DatabaseInsightsMode"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
             case dbInstanceClass = "DBInstanceClass"
             case dbInstanceIdentifier = "DBInstanceIdentifier"
             case dbParameterGroupName = "DBParameterGroupName"
@@ -10755,6 +13130,50 @@ extension RDS {
         }
     }
 
+    public struct ModifyDataGroupMessage: AWSEncodableShape {
+        /// The name of the data group endpoint. The name must be unique in your Amazon Web Services account in the current Amazon Web Services Region. To rename an existing endpoint, specify the new name without EnableEndpoint.
+        public let dataGroupEndpointName: String?
+        /// The data group to modify. You can specify:   The data group identifier.   The data group ARN.
+        public let dataGroupIdentifier: String?
+        /// Specifies whether to enable the data group endpoint. To enable the endpoint, specify true and DataGroupEndpointName. To disable it, specify false.
+        public let enableEndpoint: Bool?
+
+        @inlinable
+        public init(dataGroupEndpointName: String? = nil, dataGroupIdentifier: String? = nil, enableEndpoint: Bool? = nil) {
+            self.dataGroupEndpointName = dataGroupEndpointName
+            self.dataGroupIdentifier = dataGroupIdentifier
+            self.enableEndpoint = enableEndpoint
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataGroupEndpointName, name: "dataGroupEndpointName", parent: name, max: 63)
+            try self.validate(self.dataGroupEndpointName, name: "dataGroupEndpointName", parent: name, min: 1)
+            try self.validate(self.dataGroupEndpointName, name: "dataGroupEndpointName", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*$")
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, max: 255)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, pattern: "^(arn:aws[a-z\\-]*:rds(-[a-z]*)?:[a-z0-9\\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroupEndpointName = "DataGroupEndpointName"
+            case dataGroupIdentifier = "DataGroupIdentifier"
+            case enableEndpoint = "EnableEndpoint"
+        }
+    }
+
+    public struct ModifyDataGroupResult: AWSDecodableShape {
+        public let dataGroup: DataGroup?
+
+        @inlinable
+        public init(dataGroup: DataGroup? = nil) {
+            self.dataGroup = dataGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroup = "DataGroup"
+        }
+    }
+
     public struct ModifyEventSubscriptionMessage: AWSEncodableShape {
         public struct _EventCategoriesEncoding: ArrayCoderProperties { public static let member = "EventCategory" }
 
@@ -10856,6 +13275,8 @@ extension RDS {
     public struct ModifyIntegrationMessage: AWSEncodableShape {
         /// A new data filter for the integration. For more information, see Data filtering for Aurora zero-ETL integrations with Amazon Redshift or Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift.
         public let dataFilter: String?
+        /// New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.
+        public let dataRules: String?
         /// A new description for the integration.
         public let description: String?
         /// The unique identifier of the integration to modify.
@@ -10864,8 +13285,9 @@ extension RDS {
         public let integrationName: String?
 
         @inlinable
-        public init(dataFilter: String? = nil, description: String? = nil, integrationIdentifier: String? = nil, integrationName: String? = nil) {
+        public init(dataFilter: String? = nil, dataRules: String? = nil, description: String? = nil, integrationIdentifier: String? = nil, integrationName: String? = nil) {
             self.dataFilter = dataFilter
+            self.dataRules = dataRules
             self.description = description
             self.integrationIdentifier = integrationIdentifier
             self.integrationName = integrationName
@@ -10875,6 +13297,8 @@ extension RDS {
             try self.validate(self.dataFilter, name: "dataFilter", parent: name, max: 25600)
             try self.validate(self.dataFilter, name: "dataFilter", parent: name, min: 1)
             try self.validate(self.dataFilter, name: "dataFilter", parent: name, pattern: "^[a-zA-Z0-9_ \"\\\\\\-$,*.:?+\\/]*$")
+            try self.validate(self.dataRules, name: "dataRules", parent: name, max: 2097152)
+            try self.validate(self.dataRules, name: "dataRules", parent: name, min: 1)
             try self.validate(self.description, name: "description", parent: name, max: 1000)
             try self.validate(self.description, name: "description", parent: name, pattern: ".*")
             try self.validate(self.integrationIdentifier, name: "integrationIdentifier", parent: name, max: 255)
@@ -10887,6 +13311,7 @@ extension RDS {
 
         private enum CodingKeys: String, CodingKey {
             case dataFilter = "DataFilter"
+            case dataRules = "DataRules"
             case description = "Description"
             case integrationIdentifier = "IntegrationIdentifier"
             case integrationName = "IntegrationName"
@@ -10984,6 +13409,50 @@ extension RDS {
 
         private enum CodingKeys: String, CodingKey {
             case tenantDatabase = "TenantDatabase"
+        }
+    }
+
+    public struct MoveDataGroupMessage: AWSEncodableShape {
+        /// The data group to move. You can specify:   The data group identifier.   The data group ARN.
+        public let dataGroupIdentifier: String
+        /// The move step to run. Valid Values:    prepare-move – Prepares the target DB cluster for the data group. The data group status changes to preparing-for-move, and then to ready-to-move.    execute-move – Moves the data group to the target DB cluster. Specify the same TargetDBClusterIdentifier that you specified for prepare-move.    cancel-move – Cancels a move before you execute it, when the data group status is preparing-for-move or ready-to-move. The data group returns to active on its current DB cluster. You can't cancel a move after the status is move-in-progress.
+        public let moveOperation: MoveDataGroupOperation
+        /// The identifier of the DB cluster to move the data group to. Required for prepare-move and execute-move. For execute-move, specify the same DB cluster that you specified for prepare-move.
+        public let targetDBClusterIdentifier: String?
+
+        @inlinable
+        public init(dataGroupIdentifier: String, moveOperation: MoveDataGroupOperation, targetDBClusterIdentifier: String? = nil) {
+            self.dataGroupIdentifier = dataGroupIdentifier
+            self.moveOperation = moveOperation
+            self.targetDBClusterIdentifier = targetDBClusterIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, max: 255)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dataGroupIdentifier, name: "dataGroupIdentifier", parent: name, pattern: "^(arn:aws[a-z\\-]*:rds(-[a-z]*)?:[a-z0-9\\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.targetDBClusterIdentifier, name: "targetDBClusterIdentifier", parent: name, max: 255)
+            try self.validate(self.targetDBClusterIdentifier, name: "targetDBClusterIdentifier", parent: name, min: 1)
+            try self.validate(self.targetDBClusterIdentifier, name: "targetDBClusterIdentifier", parent: name, pattern: "^[A-Za-z][0-9A-Za-z-:._]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroupIdentifier = "DataGroupIdentifier"
+            case moveOperation = "MoveOperation"
+            case targetDBClusterIdentifier = "TargetDBClusterIdentifier"
+        }
+    }
+
+    public struct MoveDataGroupResult: AWSDecodableShape {
+        public let dataGroup: DataGroup?
+
+        @inlinable
+        public init(dataGroup: DataGroup? = nil) {
+            self.dataGroup = dataGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataGroup = "DataGroup"
         }
     }
 
@@ -11105,11 +13574,13 @@ extension RDS {
         public let sourceAccountId: String?
         /// Specifies the name of the option group from which this option group is copied.
         public let sourceOptionGroup: String?
+        /// Specifies the Amazon Web Services Region for the option group from which this option group is copied.
+        public let sourceRegion: String?
         /// If AllowsVpcAndNonVpcInstanceMemberships is false, this field is blank. If AllowsVpcAndNonVpcInstanceMemberships is true and this field is blank, then this option group can be applied to both VPC and non-VPC instances. If this field contains a value, then this option group can only be applied to instances that are in the VPC indicated by this field.
         public let vpcId: String?
 
         @inlinable
-        public init(allowsVpcAndNonVpcInstanceMemberships: Bool? = nil, copyTimestamp: Date? = nil, engineName: String? = nil, majorEngineVersion: String? = nil, optionGroupArn: String? = nil, optionGroupDescription: String? = nil, optionGroupName: String? = nil, options: [Option]? = nil, sourceAccountId: String? = nil, sourceOptionGroup: String? = nil, vpcId: String? = nil) {
+        public init(allowsVpcAndNonVpcInstanceMemberships: Bool? = nil, copyTimestamp: Date? = nil, engineName: String? = nil, majorEngineVersion: String? = nil, optionGroupArn: String? = nil, optionGroupDescription: String? = nil, optionGroupName: String? = nil, options: [Option]? = nil, sourceAccountId: String? = nil, sourceOptionGroup: String? = nil, sourceRegion: String? = nil, vpcId: String? = nil) {
             self.allowsVpcAndNonVpcInstanceMemberships = allowsVpcAndNonVpcInstanceMemberships
             self.copyTimestamp = copyTimestamp
             self.engineName = engineName
@@ -11120,6 +13591,7 @@ extension RDS {
             self.options = options
             self.sourceAccountId = sourceAccountId
             self.sourceOptionGroup = sourceOptionGroup
+            self.sourceRegion = sourceRegion
             self.vpcId = vpcId
         }
 
@@ -11134,6 +13606,7 @@ extension RDS {
             case options = "Options"
             case sourceAccountId = "SourceAccountId"
             case sourceOptionGroup = "SourceOptionGroup"
+            case sourceRegion = "SourceRegion"
             case vpcId = "VpcId"
         }
     }
@@ -11164,6 +13637,8 @@ extension RDS {
 
         /// Indicates whether the option can be copied across Amazon Web Services accounts.
         public let copyableCrossAccount: Bool?
+        /// Indicates whether the option can be copied across Amazon Web Services Regions.
+        public let copyableCrossRegion: Bool?
         /// If the option requires a port, specifies the default port for the option.
         public let defaultPort: Int?
         /// The description of the option.
@@ -11202,8 +13677,9 @@ extension RDS {
         public let vpcOnly: Bool?
 
         @inlinable
-        public init(copyableCrossAccount: Bool? = nil, defaultPort: Int? = nil, description: String? = nil, engineName: String? = nil, majorEngineVersion: String? = nil, minimumRequiredMinorEngineVersion: String? = nil, name: String? = nil, optionGroupOptionSettings: [OptionGroupOptionSetting]? = nil, optionGroupOptionVersions: [OptionVersion]? = nil, optionsConflictsWith: [String]? = nil, optionsDependedOn: [String]? = nil, permanent: Bool? = nil, persistent: Bool? = nil, portRequired: Bool? = nil, requiresAutoMinorEngineVersionUpgrade: Bool? = nil, supportsOptionVersionDowngrade: Bool? = nil, vpcOnly: Bool? = nil) {
+        public init(copyableCrossAccount: Bool? = nil, copyableCrossRegion: Bool? = nil, defaultPort: Int? = nil, description: String? = nil, engineName: String? = nil, majorEngineVersion: String? = nil, minimumRequiredMinorEngineVersion: String? = nil, name: String? = nil, optionGroupOptionSettings: [OptionGroupOptionSetting]? = nil, optionGroupOptionVersions: [OptionVersion]? = nil, optionsConflictsWith: [String]? = nil, optionsDependedOn: [String]? = nil, permanent: Bool? = nil, persistent: Bool? = nil, portRequired: Bool? = nil, requiresAutoMinorEngineVersionUpgrade: Bool? = nil, supportsOptionVersionDowngrade: Bool? = nil, vpcOnly: Bool? = nil) {
             self.copyableCrossAccount = copyableCrossAccount
+            self.copyableCrossRegion = copyableCrossRegion
             self.defaultPort = defaultPort
             self.description = description
             self.engineName = engineName
@@ -11224,6 +13700,7 @@ extension RDS {
 
         private enum CodingKeys: String, CodingKey {
             case copyableCrossAccount = "CopyableCrossAccount"
+            case copyableCrossRegion = "CopyableCrossRegion"
             case defaultPort = "DefaultPort"
             case description = "Description"
             case engineName = "EngineName"
@@ -11458,6 +13935,8 @@ extension RDS {
         public let supportsAdditionalStorageVolumes: Bool?
         /// Indicates whether DB instances can be configured as a Multi-AZ DB cluster. For more information on Multi-AZ DB clusters, see  Multi-AZ deployments with two readable standby DB instances in the Amazon RDS User Guide.
         public let supportsClusters: Bool?
+        /// Indicates whether you can use this DB instance class with this DB engine version in a DB cluster that belongs to a DB cluster group.
+        public let supportsDBClusterGroup: Bool?
         /// Indicates whether a DB instance supports using a dedicated log volume (DLV).
         public let supportsDedicatedLogVolume: Bool?
         /// Indicates whether a DB instance supports Enhanced Monitoring at intervals from 1 to 60 seconds.
@@ -11484,7 +13963,7 @@ extension RDS {
         public let vpc: Bool?
 
         @inlinable
-        public init(availabilityZoneGroup: String? = nil, availabilityZones: [AvailabilityZone]? = nil, availableAdditionalStorageVolumesOptions: [AvailableAdditionalStorageVolumesOption]? = nil, availableProcessorFeatures: [AvailableProcessorFeature]? = nil, dbInstanceClass: String? = nil, engine: String? = nil, engineVersion: String? = nil, licenseModel: String? = nil, maxIopsPerDbInstance: Int? = nil, maxIopsPerGib: Double? = nil, maxStorageSize: Int? = nil, maxStorageThroughputPerDbInstance: Int? = nil, maxStorageThroughputPerIops: Double? = nil, minIopsPerDbInstance: Int? = nil, minIopsPerGib: Double? = nil, minStorageSize: Int? = nil, minStorageThroughputPerDbInstance: Int? = nil, minStorageThroughputPerIops: Double? = nil, multiAZCapable: Bool? = nil, outpostCapable: Bool? = nil, readReplicaCapable: Bool? = nil, storageType: String? = nil, supportedActivityStreamModes: [String]? = nil, supportedEngineModes: [String]? = nil, supportedNetworkTypes: [String]? = nil, supportsAdditionalStorageVolumes: Bool? = nil, supportsClusters: Bool? = nil, supportsDedicatedLogVolume: Bool? = nil, supportsEnhancedMonitoring: Bool? = nil, supportsGlobalDatabases: Bool? = nil, supportsHttpEndpoint: Bool? = nil, supportsIAMDatabaseAuthentication: Bool? = nil, supportsIops: Bool? = nil, supportsKerberosAuthentication: Bool? = nil, supportsPerformanceInsights: Bool? = nil, supportsStorageAutoscaling: Bool? = nil, supportsStorageEncryption: Bool? = nil, supportsStorageThroughput: Bool? = nil, vpc: Bool? = nil) {
+        public init(availabilityZoneGroup: String? = nil, availabilityZones: [AvailabilityZone]? = nil, availableAdditionalStorageVolumesOptions: [AvailableAdditionalStorageVolumesOption]? = nil, availableProcessorFeatures: [AvailableProcessorFeature]? = nil, dbInstanceClass: String? = nil, engine: String? = nil, engineVersion: String? = nil, licenseModel: String? = nil, maxIopsPerDbInstance: Int? = nil, maxIopsPerGib: Double? = nil, maxStorageSize: Int? = nil, maxStorageThroughputPerDbInstance: Int? = nil, maxStorageThroughputPerIops: Double? = nil, minIopsPerDbInstance: Int? = nil, minIopsPerGib: Double? = nil, minStorageSize: Int? = nil, minStorageThroughputPerDbInstance: Int? = nil, minStorageThroughputPerIops: Double? = nil, multiAZCapable: Bool? = nil, outpostCapable: Bool? = nil, readReplicaCapable: Bool? = nil, storageType: String? = nil, supportedActivityStreamModes: [String]? = nil, supportedEngineModes: [String]? = nil, supportedNetworkTypes: [String]? = nil, supportsAdditionalStorageVolumes: Bool? = nil, supportsClusters: Bool? = nil, supportsDBClusterGroup: Bool? = nil, supportsDedicatedLogVolume: Bool? = nil, supportsEnhancedMonitoring: Bool? = nil, supportsGlobalDatabases: Bool? = nil, supportsHttpEndpoint: Bool? = nil, supportsIAMDatabaseAuthentication: Bool? = nil, supportsIops: Bool? = nil, supportsKerberosAuthentication: Bool? = nil, supportsPerformanceInsights: Bool? = nil, supportsStorageAutoscaling: Bool? = nil, supportsStorageEncryption: Bool? = nil, supportsStorageThroughput: Bool? = nil, vpc: Bool? = nil) {
             self.availabilityZoneGroup = availabilityZoneGroup
             self.availabilityZones = availabilityZones
             self.availableAdditionalStorageVolumesOptions = availableAdditionalStorageVolumesOptions
@@ -11512,6 +13991,7 @@ extension RDS {
             self.supportedNetworkTypes = supportedNetworkTypes
             self.supportsAdditionalStorageVolumes = supportsAdditionalStorageVolumes
             self.supportsClusters = supportsClusters
+            self.supportsDBClusterGroup = supportsDBClusterGroup
             self.supportsDedicatedLogVolume = supportsDedicatedLogVolume
             self.supportsEnhancedMonitoring = supportsEnhancedMonitoring
             self.supportsGlobalDatabases = supportsGlobalDatabases
@@ -11554,6 +14034,7 @@ extension RDS {
             case supportedNetworkTypes = "SupportedNetworkTypes"
             case supportsAdditionalStorageVolumes = "SupportsAdditionalStorageVolumes"
             case supportsClusters = "SupportsClusters"
+            case supportsDBClusterGroup = "SupportsDBClusterGroup"
             case supportsDedicatedLogVolume = "SupportsDedicatedLogVolume"
             case supportsEnhancedMonitoring = "SupportsEnhancedMonitoring"
             case supportsGlobalDatabases = "SupportsGlobalDatabases"
@@ -11748,6 +14229,8 @@ extension RDS {
         public let backupRetentionPeriod: Int?
         /// The identifier of the CA certificate for the DB instance. For more information, see Using SSL/TLS to encrypt a connection to a DB instance in the Amazon RDS User Guide and  Using SSL/TLS to encrypt a connection to a DB cluster in the Amazon Aurora User Guide.
         public let caCertificateIdentifier: String?
+        /// The identifier of the DB capacity reservation that the DB instance uses after a pending modification completes. Amazon RDS returns this value when a ModifyDBInstance request changes the DB capacity reservation, and the change hasn't been applied yet.
+        public let dbCapacityReservationIdentifier: String?
         /// The name of the compute and memory capacity class for the DB instance.
         public let dbInstanceClass: String?
         /// The database identifier for the DB instance.
@@ -11786,12 +14269,13 @@ extension RDS {
         public let storageType: String?
 
         @inlinable
-        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, automationMode: AutomationMode? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, engine: String? = nil, engineVersion: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, iops: Int? = nil, licenseModel: String? = nil, masterUserPassword: String? = nil, multiAZ: Bool? = nil, multiTenant: Bool? = nil, pendingCloudwatchLogsExports: PendingCloudwatchLogsExports? = nil, port: Int? = nil, processorFeatures: [ProcessorFeature]? = nil, resumeFullAutomationModeTime: Date? = nil, storageThroughput: Int? = nil, storageType: String? = nil) {
+        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, automationMode: AutomationMode? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, dbCapacityReservationIdentifier: String? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, engine: String? = nil, engineVersion: String? = nil, iamDatabaseAuthenticationEnabled: Bool? = nil, iops: Int? = nil, licenseModel: String? = nil, masterUserPassword: String? = nil, multiAZ: Bool? = nil, multiTenant: Bool? = nil, pendingCloudwatchLogsExports: PendingCloudwatchLogsExports? = nil, port: Int? = nil, processorFeatures: [ProcessorFeature]? = nil, resumeFullAutomationModeTime: Date? = nil, storageThroughput: Int? = nil, storageType: String? = nil) {
             self.additionalStorageVolumes = additionalStorageVolumes
             self.allocatedStorage = allocatedStorage
             self.automationMode = automationMode
             self.backupRetentionPeriod = backupRetentionPeriod
             self.caCertificateIdentifier = caCertificateIdentifier
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
             self.dbInstanceClass = dbInstanceClass
             self.dbInstanceIdentifier = dbInstanceIdentifier
             self.dbSubnetGroupName = dbSubnetGroupName
@@ -11818,6 +14302,7 @@ extension RDS {
             case automationMode = "AutomationMode"
             case backupRetentionPeriod = "BackupRetentionPeriod"
             case caCertificateIdentifier = "CACertificateIdentifier"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
             case dbInstanceClass = "DBInstanceClass"
             case dbInstanceIdentifier = "DBInstanceIdentifier"
             case dbSubnetGroupName = "DBSubnetGroupName"
@@ -11904,6 +14389,24 @@ extension RDS {
             case endTime = "EndTime"
             case metrics = "Metrics"
             case startTime = "StartTime"
+        }
+    }
+
+    public struct PrimaryEndpoint: AWSDecodableShape {
+        /// Specifies the DNS address of the DB instance that currently has the primary role. This address doesn't change when the DB instance is renamed.
+        public let address: String?
+        /// Specifies the ID that Amazon Route 53 assigns when you create a hosted zone.
+        public let hostedZoneId: String?
+
+        @inlinable
+        public init(address: String? = nil, hostedZoneId: String? = nil) {
+            self.address = address
+            self.hostedZoneId = hostedZoneId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case address = "Address"
+            case hostedZoneId = "HostedZoneId"
         }
     }
 
@@ -12323,6 +14826,30 @@ extension RDS {
 
         private enum CodingKeys: String, CodingKey {
             case dbProxyTargets = "DBProxyTargets"
+        }
+    }
+
+    public struct RemoveDBClusterFromDBClusterGroupMessage: AWSEncodableShape {
+        /// The identifier of the DB cluster group to remove the DB cluster from.
+        public let dbClusterGroupIdentifier: String
+        /// The identifier of the DB cluster to remove from the DB cluster group.
+        public let dbClusterIdentifier: String
+
+        @inlinable
+        public init(dbClusterGroupIdentifier: String, dbClusterIdentifier: String) {
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterIdentifier = dbClusterIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterIdentifier = "DBClusterIdentifier"
         }
     }
 
@@ -12905,6 +15432,7 @@ extension RDS {
     public struct RestoreDBClusterFromSnapshotMessage: AWSEncodableShape {
         public struct _AssociatedRolesEncoding: ArrayCoderProperties { public static let member = "DBClusterAssociatedRole" }
         public struct _AvailabilityZonesEncoding: ArrayCoderProperties { public static let member = "AvailabilityZone" }
+        public struct _DataGroupRestoreConfigurationsEncoding: ArrayCoderProperties { public static let member = "DataGroupRestoreConfiguration" }
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
         public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _VpcSecurityGroupIdsEncoding: ArrayCoderProperties { public static let member = "VpcSecurityGroupId" }
@@ -12923,6 +15451,9 @@ extension RDS {
         public let copyTagsToSnapshot: Bool?
         /// The database name for the restored DB cluster. Valid for: Aurora DB clusters and Multi-AZ DB clusters
         public let databaseName: String?
+        /// A list of the data groups to restore, with optional encryption settings for each one. If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.
+        @OptionalCustomCoding<ArrayCoder<_DataGroupRestoreConfigurationsEncoding, DataGroupRestoreConfiguration>>
+        public var dataGroupRestoreConfigurations: [DataGroupRestoreConfiguration]?
         /// The name of the DB cluster to create from the DB snapshot or DB cluster snapshot. This parameter isn't case-sensitive. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens   First character must be a letter   Can't end with a hyphen or contain two consecutive hyphens   Example: my-snapshot-id  Valid for: Aurora DB clusters and Multi-AZ DB clusters
         public let dbClusterIdentifier: String?
         /// The compute and memory capacity of the each DB instance in the Multi-AZ DB cluster, for example db.m6gd.xlarge. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide.  Valid for: Multi-AZ DB clusters only
@@ -12998,13 +15529,14 @@ extension RDS {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(associatedRoles: [DBClusterAssociatedRole]? = nil, availabilityZones: [String]? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, copyTagsToSnapshot: Bool? = nil, databaseName: String? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainIAMRoleName: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enableInternetAccessGateway: Bool? = nil, enablePerformanceInsights: Bool? = nil, enableVPCNetworking: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, publiclyAccessible: Bool? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, scalingConfiguration: ScalingConfiguration? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration? = nil, snapshotIdentifier: String? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(associatedRoles: [DBClusterAssociatedRole]? = nil, availabilityZones: [String]? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, copyTagsToSnapshot: Bool? = nil, databaseName: String? = nil, dataGroupRestoreConfigurations: [DataGroupRestoreConfiguration]? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainIAMRoleName: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enableInternetAccessGateway: Bool? = nil, enablePerformanceInsights: Bool? = nil, enableVPCNetworking: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, engineVersion: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, publiclyAccessible: Bool? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, scalingConfiguration: ScalingConfiguration? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration? = nil, snapshotIdentifier: String? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.associatedRoles = associatedRoles
             self.availabilityZones = availabilityZones
             self.backtrackWindow = backtrackWindow
             self.backupRetentionPeriod = backupRetentionPeriod
             self.copyTagsToSnapshot = copyTagsToSnapshot
             self.databaseName = databaseName
+            self.dataGroupRestoreConfigurations = dataGroupRestoreConfigurations
             self.dbClusterIdentifier = dbClusterIdentifier
             self.dbClusterInstanceClass = dbClusterInstanceClass
             self.dbClusterParameterGroupName = dbClusterParameterGroupName
@@ -13047,6 +15579,10 @@ extension RDS {
                 try $0.validate(name: "\(name).associatedRoles[]")
             }
             try self.validate(self.associatedRoles, name: "associatedRoles", parent: name, max: 15)
+            try self.dataGroupRestoreConfigurations?.forEach {
+                try $0.validate(name: "\(name).dataGroupRestoreConfigurations[]")
+            }
+            try self.validate(self.dataGroupRestoreConfigurations, name: "dataGroupRestoreConfigurations", parent: name, max: 100)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -13056,6 +15592,7 @@ extension RDS {
             case backupRetentionPeriod = "BackupRetentionPeriod"
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
             case databaseName = "DatabaseName"
+            case dataGroupRestoreConfigurations = "DataGroupRestoreConfigurations"
             case dbClusterIdentifier = "DBClusterIdentifier"
             case dbClusterInstanceClass = "DBClusterInstanceClass"
             case dbClusterParameterGroupName = "DBClusterParameterGroupName"
@@ -13107,8 +15644,244 @@ extension RDS {
         }
     }
 
+    public struct RestoreDBClusterGroupFromSnapshotMessage: AWSEncodableShape {
+        public struct _MemberClusterOverridesEncoding: ArrayCoderProperties { public static let member = "MemberClusterOverride" }
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The name of the admin user that the routing endpoint uses to connect to the member DB clusters. You can specify this parameter only when the source has no admin user. Otherwise, the restored DB cluster group uses the admin user of the source.
+        public let adminUsername: String?
+        /// The password for the admin user. If you specify this parameter without AdminUsername, it changes the password of the admin user that the restored DB cluster group inherits from the source.
+        public let adminUserPassword: String?
+        /// The number of days for which automated backups of the restored DB cluster group are retained. Default: The backup retention period stored in the DB cluster group snapshot. Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.
+        public let backupRetentionPeriod: Int?
+        /// Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.
+        public let copyTagsToSnapshot: Bool?
+        /// The identifier for the new DB cluster group. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.
+        public let dbClusterGroupIdentifier: String
+        /// The identifier of the DB cluster group snapshot to restore from.
+        public let dbClusterGroupSnapshotIdentifier: String
+        /// Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.
+        public let deletionProtection: Bool?
+        /// Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false, even when routing is enabled on the source DB cluster group.
+        public let enableRouting: Bool?
+        /// A list of per-DB cluster settings that override MemberClusterProvisioningConfiguration for specific source DB clusters.
+        @OptionalCustomCoding<ArrayCoder<_MemberClusterOverridesEncoding, MemberClusterOverride>>
+        public var memberClusterOverrides: [MemberClusterOverride]?
+        /// The settings to use for every DB cluster that Amazon RDS creates in the restored DB cluster group. To use different settings for specific DB clusters, use MemberClusterOverrides.
+        public let memberClusterProvisioningConfiguration: MemberClusterProvisioningConfiguration?
+        /// The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Default: The preferred backup window stored in the DB cluster group snapshot. Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.
+        public let preferredBackupWindow: String?
+        /// The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap the preferred backup window. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.
+        public let preferredMaintenanceWindow: String?
+        /// The settings of the routing endpoint. Specify this parameter only when EnableRouting is true, and include VpcSubnetIds.
+        public let routingEndpointConfiguration: RoutingEndpointConfiguration?
+        /// Tags to assign to the restored DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// Tags to assign to resources associated with the DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+
+        @inlinable
+        public init(adminUsername: String? = nil, adminUserPassword: String? = nil, backupRetentionPeriod: Int? = nil, copyTagsToSnapshot: Bool? = nil, dbClusterGroupIdentifier: String, dbClusterGroupSnapshotIdentifier: String, deletionProtection: Bool? = nil, enableRouting: Bool? = nil, memberClusterOverrides: [MemberClusterOverride]? = nil, memberClusterProvisioningConfiguration: MemberClusterProvisioningConfiguration? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, routingEndpointConfiguration: RoutingEndpointConfiguration? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil) {
+            self.adminUsername = adminUsername
+            self.adminUserPassword = adminUserPassword
+            self.backupRetentionPeriod = backupRetentionPeriod
+            self.copyTagsToSnapshot = copyTagsToSnapshot
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.dbClusterGroupSnapshotIdentifier = dbClusterGroupSnapshotIdentifier
+            self.deletionProtection = deletionProtection
+            self.enableRouting = enableRouting
+            self.memberClusterOverrides = memberClusterOverrides
+            self.memberClusterProvisioningConfiguration = memberClusterProvisioningConfiguration
+            self.preferredBackupWindow = preferredBackupWindow
+            self.preferredMaintenanceWindow = preferredMaintenanceWindow
+            self.routingEndpointConfiguration = routingEndpointConfiguration
+            self.tags = tags
+            self.tagSpecifications = tagSpecifications
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, max: 255)
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupSnapshotIdentifier, name: "dbClusterGroupSnapshotIdentifier", parent: name, pattern: "^[a-zA-Z0-9:][a-zA-Z0-9:\\-]*$")
+            try self.memberClusterOverrides?.forEach {
+                try $0.validate(name: "\(name).memberClusterOverrides[]")
+            }
+            try self.memberClusterProvisioningConfiguration?.validate(name: "\(name).memberClusterProvisioningConfiguration")
+            try self.validate(self.preferredBackupWindow, name: "preferredBackupWindow", parent: name, max: 32)
+            try self.validate(self.preferredBackupWindow, name: "preferredBackupWindow", parent: name, min: 1)
+            try self.validate(self.preferredBackupWindow, name: "preferredBackupWindow", parent: name, pattern: "^[0-9:\\-]+$")
+            try self.validate(self.preferredMaintenanceWindow, name: "preferredMaintenanceWindow", parent: name, max: 32)
+            try self.validate(self.preferredMaintenanceWindow, name: "preferredMaintenanceWindow", parent: name, min: 1)
+            try self.validate(self.preferredMaintenanceWindow, name: "preferredMaintenanceWindow", parent: name, pattern: "^[a-zA-Z0-9:\\-]+$")
+            try self.routingEndpointConfiguration?.validate(name: "\(name).routingEndpointConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case adminUsername = "AdminUsername"
+            case adminUserPassword = "AdminUserPassword"
+            case backupRetentionPeriod = "BackupRetentionPeriod"
+            case copyTagsToSnapshot = "CopyTagsToSnapshot"
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case dbClusterGroupSnapshotIdentifier = "DBClusterGroupSnapshotIdentifier"
+            case deletionProtection = "DeletionProtection"
+            case enableRouting = "EnableRouting"
+            case memberClusterOverrides = "MemberClusterOverrides"
+            case memberClusterProvisioningConfiguration = "MemberClusterProvisioningConfiguration"
+            case preferredBackupWindow = "PreferredBackupWindow"
+            case preferredMaintenanceWindow = "PreferredMaintenanceWindow"
+            case routingEndpointConfiguration = "RoutingEndpointConfiguration"
+            case tags = "Tags"
+            case tagSpecifications = "TagSpecifications"
+        }
+    }
+
+    public struct RestoreDBClusterGroupFromSnapshotResult: AWSDecodableShape {
+        public let dbClusterGroup: DBClusterGroup?
+
+        @inlinable
+        public init(dbClusterGroup: DBClusterGroup? = nil) {
+            self.dbClusterGroup = dbClusterGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroup = "DBClusterGroup"
+        }
+    }
+
+    public struct RestoreDBClusterGroupToPointInTimeMessage: AWSEncodableShape {
+        public struct _MemberClusterOverridesEncoding: ArrayCoderProperties { public static let member = "MemberClusterOverride" }
+        public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
+        public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
+
+        /// The name of the admin user that the routing endpoint uses to connect to the member DB clusters. You can specify this parameter only when the source has no admin user. Otherwise, the restored DB cluster group uses the admin user of the source.
+        public let adminUsername: String?
+        /// The password for the admin user. If you specify this parameter without AdminUsername, it changes the password of the admin user that the restored DB cluster group inherits from the source.
+        public let adminUserPassword: String?
+        /// The number of days for which automated backups of the restored DB cluster group are retained. Default: The backup retention period of the source DB cluster group. Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.
+        public let backupRetentionPeriod: Int?
+        /// Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.
+        public let copyTagsToSnapshot: Bool?
+        /// The identifier for the new DB cluster group. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.
+        public let dbClusterGroupIdentifier: String
+        /// Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.
+        public let deletionProtection: Bool?
+        /// Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster. When you enable routing, you must specify VpcSubnetIds in RoutingEndpointConfiguration, and you must specify AdminUsername and AdminUserPassword. Default: false, even when routing is enabled on the source DB cluster group.
+        public let enableRouting: Bool?
+        /// A list of per-DB cluster settings that override MemberClusterProvisioningConfiguration for specific source DB clusters.
+        @OptionalCustomCoding<ArrayCoder<_MemberClusterOverridesEncoding, MemberClusterOverride>>
+        public var memberClusterOverrides: [MemberClusterOverride]?
+        /// The settings to use for every DB cluster that Amazon RDS creates in the restored DB cluster group. To use different settings for specific DB clusters, use MemberClusterOverrides.
+        public let memberClusterProvisioningConfiguration: MemberClusterProvisioningConfiguration?
+        /// The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC). Format: hh24:mi-hh24:mi  Default: The preferred backup window of the source DB cluster group. Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.
+        public let preferredBackupWindow: String?
+        /// The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC). Format: ddd:hh24:mi-ddd:hh24:mi  Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun. Default: The preferred maintenance window of the source DB cluster group. Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window. The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.
+        public let preferredMaintenanceWindow: String?
+        /// The date and time to restore the DB cluster group to, in Universal Coordinated Time (UTC). Constraints: Must be within the restore window of the source DB cluster group. Can't be specified if UseLatestRestorableTime is enabled.
+        public let restoreToTime: Date?
+        /// The settings of the routing endpoint. Specify this parameter only when EnableRouting is true, and include VpcSubnetIds.
+        public let routingEndpointConfiguration: RoutingEndpointConfiguration?
+        /// The identifier of the source DB cluster group. Specify either SourceDBClusterGroupIdentifier or SourceDBClusterGroupResourceId.
+        public let sourceDBClusterGroupIdentifier: String?
+        /// The resource ID of the source DB cluster group. Use the resource ID to restore from the retained automated backups of a deleted DB cluster group. Specify either SourceDBClusterGroupIdentifier or SourceDBClusterGroupResourceId.
+        public let sourceDBClusterGroupResourceId: String?
+        /// Tags to assign to the restored DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
+        public var tags: [Tag]?
+        /// Tags to assign to resources associated with the DB cluster group.
+        @OptionalCustomCoding<ArrayCoder<_TagSpecificationsEncoding, TagSpecification>>
+        public var tagSpecifications: [TagSpecification]?
+        /// Specifies whether to restore the DB cluster group to the latest restorable backup time. Can't be specified if RestoreToTime is specified.
+        public let useLatestRestorableTime: Bool?
+
+        @inlinable
+        public init(adminUsername: String? = nil, adminUserPassword: String? = nil, backupRetentionPeriod: Int? = nil, copyTagsToSnapshot: Bool? = nil, dbClusterGroupIdentifier: String, deletionProtection: Bool? = nil, enableRouting: Bool? = nil, memberClusterOverrides: [MemberClusterOverride]? = nil, memberClusterProvisioningConfiguration: MemberClusterProvisioningConfiguration? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, restoreToTime: Date? = nil, routingEndpointConfiguration: RoutingEndpointConfiguration? = nil, sourceDBClusterGroupIdentifier: String? = nil, sourceDBClusterGroupResourceId: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, useLatestRestorableTime: Bool? = nil) {
+            self.adminUsername = adminUsername
+            self.adminUserPassword = adminUserPassword
+            self.backupRetentionPeriod = backupRetentionPeriod
+            self.copyTagsToSnapshot = copyTagsToSnapshot
+            self.dbClusterGroupIdentifier = dbClusterGroupIdentifier
+            self.deletionProtection = deletionProtection
+            self.enableRouting = enableRouting
+            self.memberClusterOverrides = memberClusterOverrides
+            self.memberClusterProvisioningConfiguration = memberClusterProvisioningConfiguration
+            self.preferredBackupWindow = preferredBackupWindow
+            self.preferredMaintenanceWindow = preferredMaintenanceWindow
+            self.restoreToTime = restoreToTime
+            self.routingEndpointConfiguration = routingEndpointConfiguration
+            self.sourceDBClusterGroupIdentifier = sourceDBClusterGroupIdentifier
+            self.sourceDBClusterGroupResourceId = sourceDBClusterGroupResourceId
+            self.tags = tags
+            self.tagSpecifications = tagSpecifications
+            self.useLatestRestorableTime = useLatestRestorableTime
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.dbClusterGroupIdentifier, name: "dbClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+            try self.memberClusterOverrides?.forEach {
+                try $0.validate(name: "\(name).memberClusterOverrides[]")
+            }
+            try self.memberClusterProvisioningConfiguration?.validate(name: "\(name).memberClusterProvisioningConfiguration")
+            try self.validate(self.preferredBackupWindow, name: "preferredBackupWindow", parent: name, max: 32)
+            try self.validate(self.preferredBackupWindow, name: "preferredBackupWindow", parent: name, min: 1)
+            try self.validate(self.preferredBackupWindow, name: "preferredBackupWindow", parent: name, pattern: "^[0-9:\\-]+$")
+            try self.validate(self.preferredMaintenanceWindow, name: "preferredMaintenanceWindow", parent: name, max: 32)
+            try self.validate(self.preferredMaintenanceWindow, name: "preferredMaintenanceWindow", parent: name, min: 1)
+            try self.validate(self.preferredMaintenanceWindow, name: "preferredMaintenanceWindow", parent: name, pattern: "^[a-zA-Z0-9:\\-]+$")
+            try self.routingEndpointConfiguration?.validate(name: "\(name).routingEndpointConfiguration")
+            try self.validate(self.sourceDBClusterGroupIdentifier, name: "sourceDBClusterGroupIdentifier", parent: name, max: 63)
+            try self.validate(self.sourceDBClusterGroupIdentifier, name: "sourceDBClusterGroupIdentifier", parent: name, min: 1)
+            try self.validate(self.sourceDBClusterGroupIdentifier, name: "sourceDBClusterGroupIdentifier", parent: name, pattern: "^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$")
+            try self.validate(self.sourceDBClusterGroupResourceId, name: "sourceDBClusterGroupResourceId", parent: name, max: 64)
+            try self.validate(self.sourceDBClusterGroupResourceId, name: "sourceDBClusterGroupResourceId", parent: name, min: 1)
+            try self.validate(self.sourceDBClusterGroupResourceId, name: "sourceDBClusterGroupResourceId", parent: name, pattern: "^clustergroup-[a-f0-9]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case adminUsername = "AdminUsername"
+            case adminUserPassword = "AdminUserPassword"
+            case backupRetentionPeriod = "BackupRetentionPeriod"
+            case copyTagsToSnapshot = "CopyTagsToSnapshot"
+            case dbClusterGroupIdentifier = "DBClusterGroupIdentifier"
+            case deletionProtection = "DeletionProtection"
+            case enableRouting = "EnableRouting"
+            case memberClusterOverrides = "MemberClusterOverrides"
+            case memberClusterProvisioningConfiguration = "MemberClusterProvisioningConfiguration"
+            case preferredBackupWindow = "PreferredBackupWindow"
+            case preferredMaintenanceWindow = "PreferredMaintenanceWindow"
+            case restoreToTime = "RestoreToTime"
+            case routingEndpointConfiguration = "RoutingEndpointConfiguration"
+            case sourceDBClusterGroupIdentifier = "SourceDBClusterGroupIdentifier"
+            case sourceDBClusterGroupResourceId = "SourceDBClusterGroupResourceId"
+            case tags = "Tags"
+            case tagSpecifications = "TagSpecifications"
+            case useLatestRestorableTime = "UseLatestRestorableTime"
+        }
+    }
+
+    public struct RestoreDBClusterGroupToPointInTimeResult: AWSDecodableShape {
+        public let dbClusterGroup: DBClusterGroup?
+
+        @inlinable
+        public init(dbClusterGroup: DBClusterGroup? = nil) {
+            self.dbClusterGroup = dbClusterGroup
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dbClusterGroup = "DBClusterGroup"
+        }
+    }
+
     public struct RestoreDBClusterToPointInTimeMessage: AWSEncodableShape {
         public struct _AssociatedRolesEncoding: ArrayCoderProperties { public static let member = "DBClusterAssociatedRole" }
+        public struct _DataGroupRestoreConfigurationsEncoding: ArrayCoderProperties { public static let member = "DataGroupRestoreConfiguration" }
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
         public struct _TagSpecificationsEncoding: ArrayCoderProperties { public static let member = "item" }
         public struct _VpcSecurityGroupIdsEncoding: ArrayCoderProperties { public static let member = "VpcSecurityGroupId" }
@@ -13122,6 +15895,9 @@ extension RDS {
         public let backupRetentionPeriod: Int?
         /// Specifies whether to copy all tags from the restored DB cluster to snapshots of the restored DB cluster. The default is not to copy them. Valid for: Aurora DB clusters and Multi-AZ DB clusters
         public let copyTagsToSnapshot: Bool?
+        /// A list of the data groups to restore, with optional encryption settings for each one. If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.
+        @OptionalCustomCoding<ArrayCoder<_DataGroupRestoreConfigurationsEncoding, DataGroupRestoreConfiguration>>
+        public var dataGroupRestoreConfigurations: [DataGroupRestoreConfiguration]?
         /// The name of the new DB cluster to be created. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens   First character must be a letter   Can't end with a hyphen or contain two consecutive hyphens   Valid for: Aurora DB clusters and Multi-AZ DB clusters
         public let dbClusterIdentifier: String?
         /// The compute and memory capacity of the each DB instance in the Multi-AZ DB cluster, for example db.m6gd.xlarge. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB instance class in the Amazon RDS User Guide. Valid for: Multi-AZ DB clusters only
@@ -13200,11 +15976,12 @@ extension RDS {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(associatedRoles: [DBClusterAssociatedRole]? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, copyTagsToSnapshot: Bool? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainIAMRoleName: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enableInternetAccessGateway: Bool? = nil, enablePerformanceInsights: Bool? = nil, enableVPCNetworking: Bool? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, publiclyAccessible: Bool? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, restoreToTime: Date? = nil, restoreType: String? = nil, scalingConfiguration: ScalingConfiguration? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration? = nil, sourceDBClusterIdentifier: String? = nil, sourceDbClusterResourceId: String? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, useLatestRestorableTime: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(associatedRoles: [DBClusterAssociatedRole]? = nil, backtrackWindow: Int64? = nil, backupRetentionPeriod: Int? = nil, copyTagsToSnapshot: Bool? = nil, dataGroupRestoreConfigurations: [DataGroupRestoreConfiguration]? = nil, dbClusterIdentifier: String? = nil, dbClusterInstanceClass: String? = nil, dbClusterParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainIAMRoleName: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enableInternetAccessGateway: Bool? = nil, enablePerformanceInsights: Bool? = nil, enableVPCNetworking: Bool? = nil, engineLifecycleSupport: String? = nil, engineMode: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, publiclyAccessible: Bool? = nil, rdsCustomClusterConfiguration: RdsCustomClusterConfiguration? = nil, restoreToTime: Date? = nil, restoreType: String? = nil, scalingConfiguration: ScalingConfiguration? = nil, serverlessV2ScalingConfiguration: ServerlessV2ScalingConfiguration? = nil, sourceDBClusterIdentifier: String? = nil, sourceDbClusterResourceId: String? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, useLatestRestorableTime: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.associatedRoles = associatedRoles
             self.backtrackWindow = backtrackWindow
             self.backupRetentionPeriod = backupRetentionPeriod
             self.copyTagsToSnapshot = copyTagsToSnapshot
+            self.dataGroupRestoreConfigurations = dataGroupRestoreConfigurations
             self.dbClusterIdentifier = dbClusterIdentifier
             self.dbClusterInstanceClass = dbClusterInstanceClass
             self.dbClusterParameterGroupName = dbClusterParameterGroupName
@@ -13249,6 +16026,10 @@ extension RDS {
                 try $0.validate(name: "\(name).associatedRoles[]")
             }
             try self.validate(self.associatedRoles, name: "associatedRoles", parent: name, max: 15)
+            try self.dataGroupRestoreConfigurations?.forEach {
+                try $0.validate(name: "\(name).dataGroupRestoreConfigurations[]")
+            }
+            try self.validate(self.dataGroupRestoreConfigurations, name: "dataGroupRestoreConfigurations", parent: name, max: 100)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -13256,6 +16037,7 @@ extension RDS {
             case backtrackWindow = "BacktrackWindow"
             case backupRetentionPeriod = "BackupRetentionPeriod"
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
+            case dataGroupRestoreConfigurations = "DataGroupRestoreConfigurations"
             case dbClusterIdentifier = "DBClusterIdentifier"
             case dbClusterInstanceClass = "DBClusterInstanceClass"
             case dbClusterParameterGroupName = "DBClusterParameterGroupName"
@@ -13334,6 +16116,8 @@ extension RDS {
         public let copyTagsToSnapshot: Bool?
         /// The instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance. The instance profile must meet the following requirements:   The profile must exist in your account.   The profile must have an IAM role that Amazon EC2 has permissions to assume.   The instance profile name and the associated IAM role name must start with the prefix AWSRDSCustom.   For the list of permissions required for the IAM role, see  Configure IAM and your VPC in the Amazon RDS User Guide. This setting is required for RDS Custom.
         public let customIamInstanceProfile: String?
+        /// The identifier or the name of the DB capacity reservation to associate with this DB instance. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the DB instance uses reserved capacity from the specified reservation. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
+        public let dbCapacityReservationIdentifier: String?
         /// The identifier for the Multi-AZ DB cluster snapshot to restore from. For more information on Multi-AZ DB clusters, see  Multi-AZ DB cluster deployments in the Amazon RDS User Guide. Constraints:   Must match the identifier of an existing Multi-AZ DB cluster snapshot.   Can't be specified when DBSnapshotIdentifier is specified.   Must be specified when DBSnapshotIdentifier isn't specified.   If you are restoring from a shared manual Multi-AZ DB cluster snapshot, the DBClusterSnapshotIdentifier must be the ARN of the shared snapshot.   Can't be the identifier of an Aurora DB cluster snapshot.
         public let dbClusterSnapshotIdentifier: String?
         /// The compute and memory capacity of the Amazon RDS DB instance, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide.  Default: The same DBInstanceClass as the original DB instance.
@@ -13419,7 +16203,7 @@ extension RDS {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupRetentionPeriod: Int? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, copyTagsToSnapshot: Bool? = nil, customIamInstanceProfile: String? = nil, dbClusterSnapshotIdentifier: String? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbName: String? = nil, dbParameterGroupName: String? = nil, dbSnapshotIdentifier: String? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, iops: Int? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserSecretKmsKeyId: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, optionGroupName: String? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, publiclyAccessible: Bool? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, tdeCredentialArn: String? = nil, tdeCredentialPassword: String? = nil, useDefaultProcessorFeatures: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupRetentionPeriod: Int? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, copyTagsToSnapshot: Bool? = nil, customIamInstanceProfile: String? = nil, dbCapacityReservationIdentifier: String? = nil, dbClusterSnapshotIdentifier: String? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbName: String? = nil, dbParameterGroupName: String? = nil, dbSnapshotIdentifier: String? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, iops: Int? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserSecretKmsKeyId: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, optionGroupName: String? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, publiclyAccessible: Bool? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, tdeCredentialArn: String? = nil, tdeCredentialPassword: String? = nil, useDefaultProcessorFeatures: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.additionalStorageVolumes = additionalStorageVolumes
             self.allocatedStorage = allocatedStorage
             self.autoMinorVersionUpgrade = autoMinorVersionUpgrade
@@ -13429,6 +16213,7 @@ extension RDS {
             self.caCertificateIdentifier = caCertificateIdentifier
             self.copyTagsToSnapshot = copyTagsToSnapshot
             self.customIamInstanceProfile = customIamInstanceProfile
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
             self.dbClusterSnapshotIdentifier = dbClusterSnapshotIdentifier
             self.dbInstanceClass = dbInstanceClass
             self.dbInstanceIdentifier = dbInstanceIdentifier
@@ -13470,6 +16255,12 @@ extension RDS {
             self.vpcSecurityGroupIds = vpcSecurityGroupIds
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case additionalStorageVolumes = "AdditionalStorageVolumes"
             case allocatedStorage = "AllocatedStorage"
@@ -13480,6 +16271,7 @@ extension RDS {
             case caCertificateIdentifier = "CACertificateIdentifier"
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
             case customIamInstanceProfile = "CustomIamInstanceProfile"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
             case dbClusterSnapshotIdentifier = "DBClusterSnapshotIdentifier"
             case dbInstanceClass = "DBInstanceClass"
             case dbInstanceIdentifier = "DBInstanceIdentifier"
@@ -13559,6 +16351,8 @@ extension RDS {
         public let copyTagsToSnapshot: Bool?
         /// Specifies the mode of Database Insights to enable for the DB instance.  Aurora DB instances inherit this value from the DB cluster, so you can't change this value.
         public let databaseInsightsMode: DatabaseInsightsMode?
+        /// The identifier or the name of the DB capacity reservation to associate with this DB instance. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the DB instance uses reserved capacity from the specified reservation. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
+        public let dbCapacityReservationIdentifier: String?
         /// The compute and memory capacity of the DB instance, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide.  Importing from Amazon S3 isn't supported on the db.t2.micro DB instance class.
         public let dbInstanceClass: String?
         /// The DB instance identifier. This parameter is stored as a lowercase string. Constraints:   Must contain from 1 to 63 letters, numbers, or hyphens.   First character must be a letter.   Can't end with a hyphen or contain two consecutive hyphens.   Example: mydbinstance
@@ -13659,7 +16453,7 @@ extension RDS {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, copyTagsToSnapshot: Bool? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbName: String? = nil, dbParameterGroupName: String? = nil, dbSecurityGroups: [String]? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, enableCloudwatchLogsExports: [String]? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enablePerformanceInsights: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineVersion: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUsername: String? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, publiclyAccessible: Bool? = nil, s3BucketName: String? = nil, s3IngestionRoleArn: String? = nil, s3Prefix: String? = nil, sourceEngine: String? = nil, sourceEngineVersion: String? = nil, storageEncrypted: Bool? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, useDefaultProcessorFeatures: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupRetentionPeriod: Int? = nil, caCertificateIdentifier: String? = nil, copyTagsToSnapshot: Bool? = nil, databaseInsightsMode: DatabaseInsightsMode? = nil, dbCapacityReservationIdentifier: String? = nil, dbInstanceClass: String? = nil, dbInstanceIdentifier: String? = nil, dbName: String? = nil, dbParameterGroupName: String? = nil, dbSecurityGroups: [String]? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, enableCloudwatchLogsExports: [String]? = nil, enableIAMDatabaseAuthentication: Bool? = nil, enablePerformanceInsights: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, engineVersion: String? = nil, iops: Int? = nil, kmsKeyId: String? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUsername: String? = nil, masterUserPassword: String? = nil, masterUserSecretKmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, monitoringInterval: Int? = nil, monitoringRoleArn: String? = nil, multiAZ: Bool? = nil, networkType: String? = nil, optionGroupName: String? = nil, performanceInsightsKMSKeyId: String? = nil, performanceInsightsRetentionPeriod: Int? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, preferredMaintenanceWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, publiclyAccessible: Bool? = nil, s3BucketName: String? = nil, s3IngestionRoleArn: String? = nil, s3Prefix: String? = nil, sourceEngine: String? = nil, sourceEngineVersion: String? = nil, storageEncrypted: Bool? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, useDefaultProcessorFeatures: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.additionalStorageVolumes = additionalStorageVolumes
             self.allocatedStorage = allocatedStorage
             self.autoMinorVersionUpgrade = autoMinorVersionUpgrade
@@ -13668,6 +16462,7 @@ extension RDS {
             self.caCertificateIdentifier = caCertificateIdentifier
             self.copyTagsToSnapshot = copyTagsToSnapshot
             self.databaseInsightsMode = databaseInsightsMode
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
             self.dbInstanceClass = dbInstanceClass
             self.dbInstanceIdentifier = dbInstanceIdentifier
             self.dbName = dbName
@@ -13716,6 +16511,12 @@ extension RDS {
             self.vpcSecurityGroupIds = vpcSecurityGroupIds
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case additionalStorageVolumes = "AdditionalStorageVolumes"
             case allocatedStorage = "AllocatedStorage"
@@ -13725,6 +16526,7 @@ extension RDS {
             case caCertificateIdentifier = "CACertificateIdentifier"
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
             case databaseInsightsMode = "DatabaseInsightsMode"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
             case dbInstanceClass = "DBInstanceClass"
             case dbInstanceIdentifier = "DBInstanceIdentifier"
             case dbName = "DBName"
@@ -13812,6 +16614,8 @@ extension RDS {
         public let copyTagsToSnapshot: Bool?
         /// The instance profile associated with the underlying Amazon EC2 instance of an RDS Custom DB instance. The instance profile must meet the following requirements:   The profile must exist in your account.   The profile must have an IAM role that Amazon EC2 has permissions to assume.   The instance profile name and the associated IAM role name must start with the prefix AWSRDSCustom.   For the list of permissions required for the IAM role, see  Configure IAM and your VPC in the Amazon RDS User Guide. This setting is required for RDS Custom.
         public let customIamInstanceProfile: String?
+        /// The identifier or the name of the DB capacity reservation to associate with this DB instance. You can specify the identifier, which has the prefix dbcr-, or the reservation name. When you specify this parameter, the DB instance uses reserved capacity from the specified reservation. If you specify AvailabilityZone, Amazon RDS places the DB instance in that Availability Zone, and the reservation must cover it. Constraints:   The reservation must reserve capacity for the DB instance class and the database engine of the DB instance.   If the reservation reserves capacity for a specific license model, the license model of the DB instance must match it.   The reservation must be in the active state, and it must not be past its end date.   If you specify AvailabilityZone, it must be one of the Availability Zones of the reservation.   For a Multi-AZ DB instance, the reservation must cover two or more Availability Zones. A Multi-AZ DB instance uses one unit of reserved capacity in each of two Availability Zones. If the reservation covers more than two Availability Zones, Amazon RDS chooses the two that the DB instance uses.   The reservation must have available capacity in each Availability Zone that the DB instance uses.   The DB subnet group must be in a VPC with default tenancy.   The DB subnet group must cover each Availability Zone that the DB instance uses.
+        public let dbCapacityReservationIdentifier: String?
         /// The compute and memory capacity of the Amazon RDS DB instance, for example db.m4.large. Not all DB instance classes are available in all Amazon Web Services Regions, or for all database engines. For the full list of DB instance classes, and availability for your engine, see DB Instance Class in the Amazon RDS User Guide. Default: The same DB instance class as the original DB instance.
         public let dbInstanceClass: String?
         /// The database name for the restored DB instance. This parameter doesn't apply to the following DB instances:   RDS Custom   RDS for Db2   RDS for MariaDB   RDS for MySQL
@@ -13905,7 +16709,7 @@ extension RDS {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupRetentionPeriod: Int? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, copyTagsToSnapshot: Bool? = nil, customIamInstanceProfile: String? = nil, dbInstanceClass: String? = nil, dbName: String? = nil, dbParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, iops: Int? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserSecretKmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, multiAZ: Bool? = nil, networkType: String? = nil, optionGroupName: String? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, publiclyAccessible: Bool? = nil, restoreTime: Date? = nil, sourceDBInstanceAutomatedBackupsArn: String? = nil, sourceDBInstanceIdentifier: String? = nil, sourceDbiResourceId: String? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, targetDBInstanceIdentifier: String? = nil, tdeCredentialArn: String? = nil, tdeCredentialPassword: String? = nil, useDefaultProcessorFeatures: Bool? = nil, useLatestRestorableTime: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(additionalStorageVolumes: [AdditionalStorageVolume]? = nil, allocatedStorage: Int? = nil, autoMinorVersionUpgrade: Bool? = nil, availabilityZone: String? = nil, backupRetentionPeriod: Int? = nil, backupTarget: String? = nil, caCertificateIdentifier: String? = nil, copyTagsToSnapshot: Bool? = nil, customIamInstanceProfile: String? = nil, dbCapacityReservationIdentifier: String? = nil, dbInstanceClass: String? = nil, dbName: String? = nil, dbParameterGroupName: String? = nil, dbSubnetGroupName: String? = nil, dedicatedLogVolume: Bool? = nil, deletionProtection: Bool? = nil, domain: String? = nil, domainAuthSecretArn: String? = nil, domainDnsIps: [String]? = nil, domainFqdn: String? = nil, domainIAMRoleName: String? = nil, domainOu: String? = nil, enableCloudwatchLogsExports: [String]? = nil, enableCustomerOwnedIp: Bool? = nil, enableIAMDatabaseAuthentication: Bool? = nil, engine: String? = nil, engineLifecycleSupport: String? = nil, iops: Int? = nil, licenseModel: String? = nil, manageMasterUserPassword: Bool? = nil, masterUserSecretKmsKeyId: String? = nil, maxAllocatedStorage: Int? = nil, multiAZ: Bool? = nil, networkType: String? = nil, optionGroupName: String? = nil, port: Int? = nil, preferredBackupWindow: String? = nil, processorFeatures: [ProcessorFeature]? = nil, publiclyAccessible: Bool? = nil, restoreTime: Date? = nil, sourceDBInstanceAutomatedBackupsArn: String? = nil, sourceDBInstanceIdentifier: String? = nil, sourceDbiResourceId: String? = nil, storageThroughput: Int? = nil, storageType: String? = nil, tags: [Tag]? = nil, tagSpecifications: [TagSpecification]? = nil, targetDBInstanceIdentifier: String? = nil, tdeCredentialArn: String? = nil, tdeCredentialPassword: String? = nil, useDefaultProcessorFeatures: Bool? = nil, useLatestRestorableTime: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.additionalStorageVolumes = additionalStorageVolumes
             self.allocatedStorage = allocatedStorage
             self.autoMinorVersionUpgrade = autoMinorVersionUpgrade
@@ -13915,6 +16719,7 @@ extension RDS {
             self.caCertificateIdentifier = caCertificateIdentifier
             self.copyTagsToSnapshot = copyTagsToSnapshot
             self.customIamInstanceProfile = customIamInstanceProfile
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
             self.dbInstanceClass = dbInstanceClass
             self.dbName = dbName
             self.dbParameterGroupName = dbParameterGroupName
@@ -13960,6 +16765,12 @@ extension RDS {
             self.vpcSecurityGroupIds = vpcSecurityGroupIds
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case additionalStorageVolumes = "AdditionalStorageVolumes"
             case allocatedStorage = "AllocatedStorage"
@@ -13970,6 +16781,7 @@ extension RDS {
             case caCertificateIdentifier = "CACertificateIdentifier"
             case copyTagsToSnapshot = "CopyTagsToSnapshot"
             case customIamInstanceProfile = "CustomIamInstanceProfile"
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
             case dbInstanceClass = "DBInstanceClass"
             case dbName = "DBName"
             case dbParameterGroupName = "DBParameterGroupName"
@@ -14047,6 +16859,42 @@ extension RDS {
         }
     }
 
+    public struct ResyncIntegrationMessage: AWSEncodableShape {
+        /// Specifies whether to resynchronize all tables in the integration. Specify either FullResync or Tables, but not both.
+        public let fullResync: Bool?
+        /// The unique identifier of the integration to resynchronize.
+        public let integrationIdentifier: String
+        /// The tables to resynchronize. Each entry is database.schema.table, database.schema.*, or database.*.*. You can specify up to 99 entries. Specify either Tables or FullResync, but not both.
+        @OptionalCustomCoding<StandardArrayCoder<String>>
+        public var tables: [String]?
+
+        @inlinable
+        public init(fullResync: Bool? = nil, integrationIdentifier: String, tables: [String]? = nil) {
+            self.fullResync = fullResync
+            self.integrationIdentifier = integrationIdentifier
+            self.tables = tables
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.integrationIdentifier, name: "integrationIdentifier", parent: name, max: 255)
+            try self.validate(self.integrationIdentifier, name: "integrationIdentifier", parent: name, min: 1)
+            try self.validate(self.integrationIdentifier, name: "integrationIdentifier", parent: name, pattern: "^[a-zA-Z0-9_:\\-\\/]+$")
+            try self.tables?.forEach {
+                try validate($0, name: "tables[]", parent: name, max: 256)
+                try validate($0, name: "tables[]", parent: name, min: 1)
+                try validate($0, name: "tables[]", parent: name, pattern: "^([a-zA-Z0-9_-]+|[*])([.]([a-zA-Z0-9_-]+|[*]))*$")
+            }
+            try self.validate(self.tables, name: "tables", parent: name, max: 100)
+            try self.validate(self.tables, name: "tables", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fullResync = "FullResync"
+            case integrationIdentifier = "IntegrationIdentifier"
+            case tables = "Tables"
+        }
+    }
+
     public struct RevokeDBSecurityGroupIngressMessage: AWSEncodableShape {
         /// The IP range to revoke access from. Must be a valid CIDR range. If CIDRIP is specified, EC2SecurityGroupName, EC2SecurityGroupId and EC2SecurityGroupOwnerId can't be provided.
         public let cidrip: String?
@@ -14087,6 +16935,94 @@ extension RDS {
 
         private enum CodingKeys: String, CodingKey {
             case dbSecurityGroup = "DBSecurityGroup"
+        }
+    }
+
+    public struct RoutingEndpointConfiguration: AWSEncodableShape {
+        public struct _VpcSecurityGroupIdsEncoding: ArrayCoderProperties { public static let member = "VpcSecurityGroupId" }
+        public struct _VpcSubnetIdsEncoding: ArrayCoderProperties { public static let member = "SubnetIdentifier" }
+
+        /// The network type of the routing endpoint. Default: IPV4
+        public let networkType: EndpointNetworkType?
+        /// The routing parameters to set, as name-value pairs. The valid names depend on the database engine of the DB cluster group. For any parameter that you don't specify, Amazon RDS uses the default value for the engine.
+        @OptionalCustomCoding<StandardDictionaryCoder<String, String>>
+        public var parameters: [String: String]?
+        /// The IDs of the VPC security groups to associate with the routing endpoint. The default is the default security group for the VPC.
+        @OptionalCustomCoding<ArrayCoder<_VpcSecurityGroupIdsEncoding, String>>
+        public var vpcSecurityGroupIds: [String]?
+        /// The IDs of the subnets in which to create the routing endpoint. Specify subnets in at least two Availability Zones of the same VPC.
+        @OptionalCustomCoding<ArrayCoder<_VpcSubnetIdsEncoding, String>>
+        public var vpcSubnetIds: [String]?
+
+        @inlinable
+        public init(networkType: EndpointNetworkType? = nil, parameters: [String: String]? = nil, vpcSecurityGroupIds: [String]? = nil, vpcSubnetIds: [String]? = nil) {
+            self.networkType = networkType
+            self.parameters = parameters
+            self.vpcSecurityGroupIds = vpcSecurityGroupIds
+            self.vpcSubnetIds = vpcSubnetIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.parameters, name: "parameters", parent: name, max: 100)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkType = "NetworkType"
+            case parameters = "Parameters"
+            case vpcSecurityGroupIds = "VpcSecurityGroupIds"
+            case vpcSubnetIds = "VpcSubnetIds"
+        }
+    }
+
+    public struct RoutingEndpointConfigurationInfo: AWSDecodableShape {
+        public struct _VpcSecurityGroupIdsEncoding: ArrayCoderProperties { public static let member = "VpcSecurityGroupId" }
+        public struct _VpcSubnetIdsEncoding: ArrayCoderProperties { public static let member = "SubnetIdentifier" }
+
+        /// The DNS address of the router endpoint.
+        public let endpoint: String?
+        /// The network type of the routing endpoint.
+        public let networkType: EndpointNetworkType?
+        /// The routing parameters of the routing endpoint, as name-value pairs. Includes parameters set to their default values.
+        @OptionalCustomCoding<StandardDictionaryCoder<String, String>>
+        public var parameters: [String: String]?
+        /// The port on which the routing endpoint accepts connections.
+        public let port: Int?
+        /// The DNS address of the reader router endpoint.
+        public let readerEndpoint: String?
+        /// The status of the routing endpoint. Valid Values:    creating - Amazon RDS is creating the routing endpoint.    available - The routing endpoint is ready to use.    modifying - Amazon RDS is applying a change to the routing endpoint.    deleting - Amazon RDS is deleting the routing endpoint.    incompatible-network - Amazon RDS can't use the network settings of the routing endpoint, for example because a subnet or security group no longer exists.    insufficient-resource-limits - Amazon RDS can't create or update the routing endpoint because an Amazon Web Services account quota was reached.
+        public let status: RoutingEndpointStatus?
+        /// The ID of the VPC of the routing endpoint.
+        public let vpcId: String?
+        /// The IDs of the VPC security groups that are associated with the routing endpoint.
+        @OptionalCustomCoding<ArrayCoder<_VpcSecurityGroupIdsEncoding, String>>
+        public var vpcSecurityGroupIds: [String]?
+        /// The IDs of the subnets in which the routing endpoint is created.
+        @OptionalCustomCoding<ArrayCoder<_VpcSubnetIdsEncoding, String>>
+        public var vpcSubnetIds: [String]?
+
+        @inlinable
+        public init(endpoint: String? = nil, networkType: EndpointNetworkType? = nil, parameters: [String: String]? = nil, port: Int? = nil, readerEndpoint: String? = nil, status: RoutingEndpointStatus? = nil, vpcId: String? = nil, vpcSecurityGroupIds: [String]? = nil, vpcSubnetIds: [String]? = nil) {
+            self.endpoint = endpoint
+            self.networkType = networkType
+            self.parameters = parameters
+            self.port = port
+            self.readerEndpoint = readerEndpoint
+            self.status = status
+            self.vpcId = vpcId
+            self.vpcSecurityGroupIds = vpcSecurityGroupIds
+            self.vpcSubnetIds = vpcSubnetIds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpoint = "Endpoint"
+            case networkType = "NetworkType"
+            case parameters = "Parameters"
+            case port = "Port"
+            case readerEndpoint = "ReaderEndpoint"
+            case status = "Status"
+            case vpcId = "VpcId"
+            case vpcSecurityGroupIds = "VpcSecurityGroupIds"
+            case vpcSubnetIds = "VpcSubnetIds"
         }
     }
 
@@ -14472,15 +17408,25 @@ extension RDS {
     }
 
     public struct StartDBInstanceMessage: AWSEncodableShape {
+        /// The identifier or the name of the DB capacity reservation for the DB instance to use after it starts. You can specify the identifier, which has the prefix dbcr-, or the reservation name. Specify this parameter when the DB instance stopped using a reservation, or when you want the DB instance to use a different reservation. If you omit this parameter, and the DB instance kept a DB capacity reservation when it stopped, Amazon RDS starts the DB instance in that reservation. If that reservation is deleted, ended, or cancelled, the DB instance still starts. Amazon RDS starts the DB instance outside the reservation, on unreserved capacity, and it charges on-demand prices for the DB instance. If that reservation has no available capacity in the Availability Zone of the DB instance, the request fails. Amazon RDS doesn't start the DB instance, and it doesn't wait for capacity in that Availability Zone. Specify a reservation that has available capacity in that Availability Zone, or retry the request after the reservation has available capacity. Constraints:   The reservation must be in the active state.   The reservation must reserve capacity for the DB instance class and the engine of the DB instance.   The reservation must cover the Availability Zone of the DB instance, and it must have available capacity in that Availability Zone.
+        public let dbCapacityReservationIdentifier: String?
         /// The user-supplied instance identifier.
         public let dbInstanceIdentifier: String?
 
         @inlinable
-        public init(dbInstanceIdentifier: String? = nil) {
+        public init(dbCapacityReservationIdentifier: String? = nil, dbInstanceIdentifier: String? = nil) {
+            self.dbCapacityReservationIdentifier = dbCapacityReservationIdentifier
             self.dbInstanceIdentifier = dbInstanceIdentifier
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, max: 63)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, min: 1)
+            try self.validate(self.dbCapacityReservationIdentifier, name: "dbCapacityReservationIdentifier", parent: name, pattern: "^[a-z](?:-?[a-z0-9]+){0,15}$")
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case dbCapacityReservationIdentifier = "DBCapacityReservationIdentifier"
             case dbInstanceIdentifier = "DBInstanceIdentifier"
         }
     }
@@ -14636,16 +17582,20 @@ extension RDS {
         public let dbInstanceIdentifier: String?
         /// The user-supplied instance identifier of the DB Snapshot created immediately before the DB instance is stopped.
         public let dbSnapshotIdentifier: String?
+        /// Specifies whether the DB instance stops using its DB capacity reservation when the DB instance stops. When you specify true, the DB instance belongs to no reservation after it stops, and a later start launches it outside the reservation. By default, a stopped DB instance keeps its DB capacity reservation, and a later start returns the DB instance to the same reservation. Every stop releases the unit of reserved capacity that the DB instance holds, for either value of this parameter. Another DB instance can then use that capacity. This parameter controls the reservation that the DB instance belongs to, and it does not control the release of the capacity. If the DB instance uses no DB capacity reservation, this parameter has no effect.  Amazon RDS holds no capacity for a stopped DB instance. When the reservation has no available capacity in the Availability Zone of the DB instance, a later start waits for capacity in that Availability Zone. When the DB instance belongs to no reservation, a later start can fail because the Amazon Web Services Region has insufficient capacity for the DB instance class.
+        public let detachFromDBCapacityReservation: Bool?
 
         @inlinable
-        public init(dbInstanceIdentifier: String? = nil, dbSnapshotIdentifier: String? = nil) {
+        public init(dbInstanceIdentifier: String? = nil, dbSnapshotIdentifier: String? = nil, detachFromDBCapacityReservation: Bool? = nil) {
             self.dbInstanceIdentifier = dbInstanceIdentifier
             self.dbSnapshotIdentifier = dbSnapshotIdentifier
+            self.detachFromDBCapacityReservation = detachFromDBCapacityReservation
         }
 
         private enum CodingKeys: String, CodingKey {
             case dbInstanceIdentifier = "DBInstanceIdentifier"
             case dbSnapshotIdentifier = "DBSnapshotIdentifier"
+            case detachFromDBCapacityReservation = "DetachFromDBCapacityReservation"
         }
     }
 
@@ -14874,7 +17824,7 @@ extension RDS {
     public struct TagSpecification: AWSEncodableShape {
         public struct _TagsEncoding: ArrayCoderProperties { public static let member = "Tag" }
 
-        /// The type of resource to tag on creation. Valid Values:     auto-backup - The DB instance's automated backup.    cluster-auto-backup - The DB cluster's automated backup.
+        /// The type of resource to tag on creation. Valid Values:     auto-backup - The DB instance's automated backup.    cluster-auto-backup - The DB cluster's automated backup.    og - The copied option group. Valid only for CopyDBSnapshot.
         public let resourceType: String?
         @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
         public var tags: [Tag]?
@@ -14910,6 +17860,33 @@ extension RDS {
             case description = "Description"
             case reason = "Reason"
             case state = "State"
+        }
+    }
+
+    public struct TargetResourceConfiguration: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the DB cluster or DB instance in the blue environment to which this configuration applies.
+        public let sourceArn: String
+        /// The Amazon Web Services KMS key identifier for encryption of the corresponding resource in the green environment. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. Specify this setting in either of the following cases:   You want the green resource to use a different KMS key than the blue resource.   The blue resource is unencrypted and you want to encrypt the green resource.   For Aurora, encryption applies at the DB cluster level. Specify a DB cluster ARN in SourceArn. All DB instances in that cluster use the same KMS key. For RDS, encryption applies at the DB instance level. Specify a DB instance ARN in SourceArn. To encrypt read replicas, include a separate entry for each one. Each entry can specify a different KMS key.
+        public let targetKmsKeyId: String?
+
+        @inlinable
+        public init(sourceArn: String, targetKmsKeyId: String? = nil) {
+            self.sourceArn = sourceArn
+            self.targetKmsKeyId = targetKmsKeyId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sourceArn, name: "sourceArn", parent: name, max: 255)
+            try self.validate(self.sourceArn, name: "sourceArn", parent: name, min: 39)
+            try self.validate(self.sourceArn, name: "sourceArn", parent: name, pattern: "^arn:aws[a-z-]*:rds(-[a-z]+)?:[a-z0-9-]*:[0-9]{12}:(cluster|db):[a-zA-Z][a-zA-Z0-9-]{0,62}$")
+            try self.validate(self.targetKmsKeyId, name: "targetKmsKeyId", parent: name, max: 2048)
+            try self.validate(self.targetKmsKeyId, name: "targetKmsKeyId", parent: name, min: 1)
+            try self.validate(self.targetKmsKeyId, name: "targetKmsKeyId", parent: name, pattern: "^[a-zA-Z0-9_:\\-\\/]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sourceArn = "SourceArn"
+            case targetKmsKeyId = "TargetKmsKeyId"
         }
     }
 
@@ -15049,6 +18026,8 @@ extension RDS {
         public var supportedEngineModes: [String]?
         /// Indicates whether you can use Babelfish for Aurora PostgreSQL with the target engine version.
         public let supportsBabelfish: Bool?
+        /// Specifies whether the target engine version supports data groups.
+        public let supportsDataGroups: Bool?
         /// Indicates whether you can use Aurora global databases with the target engine version.
         public let supportsGlobalDatabases: Bool?
         /// Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift.
@@ -15061,7 +18040,7 @@ extension RDS {
         public let supportsParallelQuery: Bool?
 
         @inlinable
-        public init(autoUpgrade: Bool? = nil, description: String? = nil, engine: String? = nil, engineVersion: String? = nil, isMajorVersionUpgrade: Bool? = nil, supportedEngineModes: [String]? = nil, supportsBabelfish: Bool? = nil, supportsGlobalDatabases: Bool? = nil, supportsIntegrations: Bool? = nil, supportsLimitlessDatabase: Bool? = nil, supportsLocalWriteForwarding: Bool? = nil, supportsParallelQuery: Bool? = nil) {
+        public init(autoUpgrade: Bool? = nil, description: String? = nil, engine: String? = nil, engineVersion: String? = nil, isMajorVersionUpgrade: Bool? = nil, supportedEngineModes: [String]? = nil, supportsBabelfish: Bool? = nil, supportsDataGroups: Bool? = nil, supportsGlobalDatabases: Bool? = nil, supportsIntegrations: Bool? = nil, supportsLimitlessDatabase: Bool? = nil, supportsLocalWriteForwarding: Bool? = nil, supportsParallelQuery: Bool? = nil) {
             self.autoUpgrade = autoUpgrade
             self.description = description
             self.engine = engine
@@ -15069,6 +18048,7 @@ extension RDS {
             self.isMajorVersionUpgrade = isMajorVersionUpgrade
             self.supportedEngineModes = supportedEngineModes
             self.supportsBabelfish = supportsBabelfish
+            self.supportsDataGroups = supportsDataGroups
             self.supportsGlobalDatabases = supportsGlobalDatabases
             self.supportsIntegrations = supportsIntegrations
             self.supportsLimitlessDatabase = supportsLimitlessDatabase
@@ -15084,6 +18064,7 @@ extension RDS {
             case isMajorVersionUpgrade = "IsMajorVersionUpgrade"
             case supportedEngineModes = "SupportedEngineModes"
             case supportsBabelfish = "SupportsBabelfish"
+            case supportsDataGroups = "SupportsDataGroups"
             case supportsGlobalDatabases = "SupportsGlobalDatabases"
             case supportsIntegrations = "SupportsIntegrations"
             case supportsLimitlessDatabase = "SupportsLimitlessDatabase"
@@ -15320,12 +18301,25 @@ public struct RDSErrorType: AWSErrorType {
         case backupPolicyNotFoundFault = "BackupPolicyNotFoundFault"
         case blueGreenDeploymentAlreadyExistsFault = "BlueGreenDeploymentAlreadyExistsFault"
         case blueGreenDeploymentNotFoundFault = "BlueGreenDeploymentNotFoundFault"
+        case branchAlreadyExistsFault = "BranchAlreadyExists"
+        case branchNotFoundFault = "BranchNotFound"
+        case branchQuotaExceededFault = "BranchQuotaExceeded"
         case certificateNotFoundFault = "CertificateNotFound"
         case createCustomDBEngineVersionFault = "CreateCustomDBEngineVersionFault"
         case customAvailabilityZoneNotFoundFault = "CustomAvailabilityZoneNotFound"
         case customDBEngineVersionAlreadyExistsFault = "CustomDBEngineVersionAlreadyExistsFault"
         case customDBEngineVersionNotFoundFault = "CustomDBEngineVersionNotFoundFault"
         case customDBEngineVersionQuotaExceededFault = "CustomDBEngineVersionQuotaExceededFault"
+        case dataGroupEndpointAlreadyExistsFault = "DataGroupEndpointAlreadyExistsFault"
+        case dataGroupEndpointNameRequiredFault = "DataGroupEndpointNameRequiredFault"
+        case dataGroupEndpointQuotaExceededFault = "DataGroupEndpointQuotaExceededFault"
+        case dataGroupNameInUseFault = "DataGroupNameInUseFault"
+        case dataGroupNotFoundFault = "DataGroupNotFoundFault"
+        case dataGroupQuotaExceededFault = "DataGroupQuotaExceededFault"
+        case dataGroupRestoreWindowNotFoundFault = "DataGroupRestoreWindowNotFoundFault"
+        case dbCapacityReservationAlreadyExistsFault = "DBCapacityReservationAlreadyExists"
+        case dbCapacityReservationNotFoundFault = "DBCapacityReservationNotFound"
+        case dbCapacityReservationUnsupportedFault = "DBCapacityReservationUnsupported"
         case dbClusterAlreadyExistsFault = "DBClusterAlreadyExistsFault"
         case dbClusterAutomatedBackupNotFoundFault = "DBClusterAutomatedBackupNotFoundFault"
         case dbClusterAutomatedBackupQuotaExceededFault = "DBClusterAutomatedBackupQuotaExceededFault"
@@ -15333,6 +18327,14 @@ public struct RDSErrorType: AWSErrorType {
         case dbClusterEndpointAlreadyExistsFault = "DBClusterEndpointAlreadyExistsFault"
         case dbClusterEndpointNotFoundFault = "DBClusterEndpointNotFoundFault"
         case dbClusterEndpointQuotaExceededFault = "DBClusterEndpointQuotaExceededFault"
+        case dbClusterGroupAlreadyExistsFault = "DBClusterGroupAlreadyExists"
+        case dbClusterGroupAutomatedBackupNotFoundFault = "DBClusterGroupAutomatedBackupNotFound"
+        case dbClusterGroupMemberQuotaExceededFault = "DBClusterGroupMemberQuotaExceeded"
+        case dbClusterGroupNotFoundFault = "DBClusterGroupNotFound"
+        case dbClusterGroupQuotaExceededFault = "DBClusterGroupQuotaExceeded"
+        case dbClusterGroupSnapshotAlreadyExistsFault = "DBClusterGroupSnapshotAlreadyExists"
+        case dbClusterGroupSnapshotNotFoundFault = "DBClusterGroupSnapshotNotFound"
+        case dbClusterGroupSnapshotQuotaExceededFault = "DBClusterGroupSnapshotQuotaExceeded"
         case dbClusterNotFoundFault = "DBClusterNotFoundFault"
         case dbClusterParameterGroupNotFoundFault = "DBClusterParameterGroupNotFound"
         case dbClusterQuotaExceededFault = "DBClusterQuotaExceededFault"
@@ -15340,6 +18342,7 @@ public struct RDSErrorType: AWSErrorType {
         case dbClusterRoleNotFoundFault = "DBClusterRoleNotFound"
         case dbClusterRoleQuotaExceededFault = "DBClusterRoleQuotaExceeded"
         case dbClusterSnapshotAlreadyExistsFault = "DBClusterSnapshotAlreadyExistsFault"
+        case dbClusterSnapshotDataGroupNotFoundFault = "DBClusterSnapshotDataGroupNotFoundFault"
         case dbClusterSnapshotNotFoundFault = "DBClusterSnapshotNotFoundFault"
         case dbInstanceAlreadyExistsFault = "DBInstanceAlreadyExists"
         case dbInstanceAutomatedBackupNotFoundFault = "DBInstanceAutomatedBackupNotFound"
@@ -15390,6 +18393,7 @@ public struct RDSErrorType: AWSErrorType {
         case iamRoleNotFoundFault = "IamRoleNotFound"
         case instanceQuotaExceededFault = "InstanceQuotaExceeded"
         case insufficientAvailableIPsInSubnetFault = "InsufficientAvailableIPsInSubnetFault"
+        case insufficientCapacityFault = "InsufficientCapacity"
         case insufficientDBClusterCapacityFault = "InsufficientDBClusterCapacityFault"
         case insufficientDBInstanceCapacityFault = "InsufficientDBInstanceCapacity"
         case insufficientStorageClusterCapacityFault = "InsufficientStorageClusterCapacity"
@@ -15398,10 +18402,16 @@ public struct RDSErrorType: AWSErrorType {
         case integrationNotFoundFault = "IntegrationNotFoundFault"
         case integrationQuotaExceededFault = "IntegrationQuotaExceededFault"
         case invalidBlueGreenDeploymentStateFault = "InvalidBlueGreenDeploymentStateFault"
+        case invalidBranchSourceFault = "InvalidBranchSource"
+        case invalidBranchStateFault = "InvalidBranchState"
         case invalidCustomDBEngineVersionStateFault = "InvalidCustomDBEngineVersionStateFault"
+        case invalidDBCapacityReservationStateFault = "InvalidDBCapacityReservationState"
         case invalidDBClusterAutomatedBackupStateFault = "InvalidDBClusterAutomatedBackupStateFault"
         case invalidDBClusterCapacityFault = "InvalidDBClusterCapacityFault"
         case invalidDBClusterEndpointStateFault = "InvalidDBClusterEndpointStateFault"
+        case invalidDBClusterGroupAutomatedBackupStateFault = "InvalidDBClusterGroupAutomatedBackupState"
+        case invalidDBClusterGroupSnapshotStateFault = "InvalidDBClusterGroupSnapshotState"
+        case invalidDBClusterGroupStateFault = "InvalidDBClusterGroupState"
         case invalidDBClusterSnapshotStateFault = "InvalidDBClusterSnapshotStateFault"
         case invalidDBClusterStateFault = "InvalidDBClusterStateFault"
         case invalidDBInstanceAutomatedBackupStateFault = "InvalidDBInstanceAutomatedBackupState"
@@ -15415,6 +18425,7 @@ public struct RDSErrorType: AWSErrorType {
         case invalidDBSubnetGroupFault = "InvalidDBSubnetGroupFault"
         case invalidDBSubnetGroupStateFault = "InvalidDBSubnetGroupStateFault"
         case invalidDBSubnetStateFault = "InvalidDBSubnetStateFault"
+        case invalidDataGroupStateFault = "InvalidDataGroupStateFault"
         case invalidEventSubscriptionStateFault = "InvalidEventSubscriptionState"
         case invalidExportOnlyFault = "InvalidExportOnly"
         case invalidExportSourceStateFault = "InvalidExportSourceState"
@@ -15491,6 +18502,12 @@ public struct RDSErrorType: AWSErrorType {
     public static var blueGreenDeploymentAlreadyExistsFault: Self { .init(.blueGreenDeploymentAlreadyExistsFault) }
     ///  BlueGreenDeploymentIdentifier doesn't refer to an existing blue/green deployment.
     public static var blueGreenDeploymentNotFoundFault: Self { .init(.blueGreenDeploymentNotFoundFault) }
+    /// The DB cluster already has a branch with the specified name.
+    public static var branchAlreadyExistsFault: Self { .init(.branchAlreadyExistsFault) }
+    /// The specified branch doesn't exist.
+    public static var branchNotFoundFault: Self { .init(.branchNotFoundFault) }
+    /// You can't create the branch because the quota for branches of the DB cluster, or for branches of the account, has been reached.
+    public static var branchQuotaExceededFault: Self { .init(.branchQuotaExceededFault) }
     ///  CertificateIdentifier doesn't refer to an existing certificate.
     public static var certificateNotFoundFault: Self { .init(.certificateNotFoundFault) }
     /// An error occurred while trying to create the CEV.
@@ -15503,6 +18520,26 @@ public struct RDSErrorType: AWSErrorType {
     public static var customDBEngineVersionNotFoundFault: Self { .init(.customDBEngineVersionNotFoundFault) }
     /// You have exceeded your CEV quota.
     public static var customDBEngineVersionQuotaExceededFault: Self { .init(.customDBEngineVersionQuotaExceededFault) }
+    /// The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different name.
+    public static var dataGroupEndpointAlreadyExistsFault: Self { .init(.dataGroupEndpointAlreadyExistsFault) }
+    /// You must specify DataGroupEndpointName when you enable the data group endpoint.
+    public static var dataGroupEndpointNameRequiredFault: Self { .init(.dataGroupEndpointNameRequiredFault) }
+    /// The request would result in you exceeding the allowed number of data group endpoints.
+    public static var dataGroupEndpointQuotaExceededFault: Self { .init(.dataGroupEndpointQuotaExceededFault) }
+    /// The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.
+    public static var dataGroupNameInUseFault: Self { .init(.dataGroupNameInUseFault) }
+    /// Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.
+    public static var dataGroupNotFoundFault: Self { .init(.dataGroupNotFoundFault) }
+    /// The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data groups.
+    public static var dataGroupQuotaExceededFault: Self { .init(.dataGroupQuotaExceededFault) }
+    /// Amazon RDS didn't find a restore window for the specified data group or automated backup. If you specified RestoreToTime, no restore window contains that time.
+    public static var dataGroupRestoreWindowNotFoundFault: Self { .init(.dataGroupRestoreWindowNotFoundFault) }
+    /// You already have a DB capacity reservation with the given name. Choose a different name for the new reservation, or use the existing reservation.
+    public static var dbCapacityReservationAlreadyExistsFault: Self { .init(.dbCapacityReservationAlreadyExistsFault) }
+    ///  DBCapacityReservationIdentifier doesn't refer to an existing DB capacity reservation.
+    public static var dbCapacityReservationNotFoundFault: Self { .init(.dbCapacityReservationNotFoundFault) }
+    /// The specified configuration isn't supported for DB capacity reservations.
+    public static var dbCapacityReservationUnsupportedFault: Self { .init(.dbCapacityReservationUnsupportedFault) }
     /// The user already has a DB cluster with the given identifier.
     public static var dbClusterAlreadyExistsFault: Self { .init(.dbClusterAlreadyExistsFault) }
     /// No automated backup for this DB cluster was found.
@@ -15517,6 +18554,22 @@ public struct RDSErrorType: AWSErrorType {
     public static var dbClusterEndpointNotFoundFault: Self { .init(.dbClusterEndpointNotFoundFault) }
     /// The cluster already has the maximum number of custom endpoints.
     public static var dbClusterEndpointQuotaExceededFault: Self { .init(.dbClusterEndpointQuotaExceededFault) }
+    /// The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.
+    public static var dbClusterGroupAlreadyExistsFault: Self { .init(.dbClusterGroupAlreadyExistsFault) }
+    /// The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.
+    public static var dbClusterGroupAutomatedBackupNotFoundFault: Self { .init(.dbClusterGroupAutomatedBackupNotFoundFault) }
+    /// The DB cluster group already has the maximum number of member DB clusters.
+    public static var dbClusterGroupMemberQuotaExceededFault: Self { .init(.dbClusterGroupMemberQuotaExceededFault) }
+    /// The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.
+    public static var dbClusterGroupNotFoundFault: Self { .init(.dbClusterGroupNotFoundFault) }
+    /// The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or request a quota increase.
+    public static var dbClusterGroupQuotaExceededFault: Self { .init(.dbClusterGroupQuotaExceededFault) }
+    /// A DB cluster group snapshot with the specified identifier already exists.
+    public static var dbClusterGroupSnapshotAlreadyExistsFault: Self { .init(.dbClusterGroupSnapshotAlreadyExistsFault) }
+    /// The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.
+    public static var dbClusterGroupSnapshotNotFoundFault: Self { .init(.dbClusterGroupSnapshotNotFoundFault) }
+    /// The request would result in you exceeding the allowed number of DB cluster group snapshots. Delete DB cluster group snapshots that you no longer need, or request a quota increase.
+    public static var dbClusterGroupSnapshotQuotaExceededFault: Self { .init(.dbClusterGroupSnapshotQuotaExceededFault) }
     ///  DBClusterIdentifier doesn't refer to an existing DB cluster.
     public static var dbClusterNotFoundFault: Self { .init(.dbClusterNotFoundFault) }
     ///  DBClusterParameterGroupName doesn't refer to an existing DB cluster parameter group.
@@ -15531,6 +18584,8 @@ public struct RDSErrorType: AWSErrorType {
     public static var dbClusterRoleQuotaExceededFault: Self { .init(.dbClusterRoleQuotaExceededFault) }
     /// The user already has a DB cluster snapshot with the given identifier.
     public static var dbClusterSnapshotAlreadyExistsFault: Self { .init(.dbClusterSnapshotAlreadyExistsFault) }
+    /// Amazon RDS couldn't find the specified data group in the DB cluster snapshot.
+    public static var dbClusterSnapshotDataGroupNotFoundFault: Self { .init(.dbClusterSnapshotDataGroupNotFoundFault) }
     ///  DBClusterSnapshotIdentifier doesn't refer to an existing DB cluster snapshot.
     public static var dbClusterSnapshotNotFoundFault: Self { .init(.dbClusterSnapshotNotFoundFault) }
     /// The user already has a DB instance with the given identifier.
@@ -15631,6 +18686,8 @@ public struct RDSErrorType: AWSErrorType {
     public static var instanceQuotaExceededFault: Self { .init(.instanceQuotaExceededFault) }
     /// The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.
     public static var insufficientAvailableIPsInSubnetFault: Self { .init(.insufficientAvailableIPsInSubnetFault) }
+    /// There isn't enough capacity to create the branch. Try again later.
+    public static var insufficientCapacityFault: Self { .init(.insufficientCapacityFault) }
     /// The DB cluster doesn't have enough capacity for the current operation.
     public static var insufficientDBClusterCapacityFault: Self { .init(.insufficientDBClusterCapacityFault) }
     /// The specified DB instance class isn't available in the specified Availability Zone.
@@ -15647,14 +18704,26 @@ public struct RDSErrorType: AWSErrorType {
     public static var integrationQuotaExceededFault: Self { .init(.integrationQuotaExceededFault) }
     /// The blue/green deployment can't be switched over or deleted because there is an invalid configuration in the green environment.
     public static var invalidBlueGreenDeploymentStateFault: Self { .init(.invalidBlueGreenDeploymentStateFault) }
+    /// You can't create a branch from the specified source because its configuration doesn't support branches.
+    public static var invalidBranchSourceFault: Self { .init(.invalidBranchSourceFault) }
+    /// The branch isn't in a valid state for the operation.
+    public static var invalidBranchStateFault: Self { .init(.invalidBranchStateFault) }
     /// You can't delete the CEV.
     public static var invalidCustomDBEngineVersionStateFault: Self { .init(.invalidCustomDBEngineVersionStateFault) }
+    /// The DB capacity reservation isn't in a valid state.
+    public static var invalidDBCapacityReservationStateFault: Self { .init(.invalidDBCapacityReservationStateFault) }
     /// The automated backup is in an invalid state. For example, this automated backup is associated with an active cluster.
     public static var invalidDBClusterAutomatedBackupStateFault: Self { .init(.invalidDBClusterAutomatedBackupStateFault) }
     ///  Capacity isn't a valid Aurora Serverless DB cluster capacity. Valid capacity values are 2, 4, 8, 16, 32, 64, 128, and 256.
     public static var invalidDBClusterCapacityFault: Self { .init(.invalidDBClusterCapacityFault) }
     /// The requested operation can't be performed on the endpoint while the endpoint is in this state.
     public static var invalidDBClusterEndpointStateFault: Self { .init(.invalidDBClusterEndpointStateFault) }
+    /// The automated backup of the DB cluster group isn't in a valid state.
+    public static var invalidDBClusterGroupAutomatedBackupStateFault: Self { .init(.invalidDBClusterGroupAutomatedBackupStateFault) }
+    /// The DB cluster group snapshot isn't in a valid state.
+    public static var invalidDBClusterGroupSnapshotStateFault: Self { .init(.invalidDBClusterGroupSnapshotStateFault) }
+    /// The DB cluster group isn't in a valid state.
+    public static var invalidDBClusterGroupStateFault: Self { .init(.invalidDBClusterGroupStateFault) }
     /// The supplied value isn't a valid DB cluster snapshot state.
     public static var invalidDBClusterSnapshotStateFault: Self { .init(.invalidDBClusterSnapshotStateFault) }
     /// The requested operation can't be performed while the cluster is in this state.
@@ -15681,6 +18750,8 @@ public struct RDSErrorType: AWSErrorType {
     public static var invalidDBSubnetGroupStateFault: Self { .init(.invalidDBSubnetGroupStateFault) }
     /// The DB subnet isn't in the available state.
     public static var invalidDBSubnetStateFault: Self { .init(.invalidDBSubnetStateFault) }
+    /// The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.
+    public static var invalidDataGroupStateFault: Self { .init(.invalidDataGroupStateFault) }
     /// This error can occur if someone else is modifying a subscription. You should retry the action.
     public static var invalidEventSubscriptionStateFault: Self { .init(.invalidEventSubscriptionStateFault) }
     /// The export is invalid for exporting to an Amazon S3 bucket.
